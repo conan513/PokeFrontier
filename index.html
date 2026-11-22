@@ -3,6 +3,32 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no" />
+  <script>
+    (function() {
+      var gen = function() {
+        if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {
+          return ([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g, function(c) {
+            return (c ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (c / 4)))).toString(16);
+          });
+        }
+        return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+          var r = Math.random() * 16 | 0;
+          return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
+        });
+      };
+      try {
+        if (typeof crypto !== 'undefined') {
+          if (typeof crypto.randomUUID !== 'function') {
+            try { crypto.randomUUID = gen; } catch (e) {}
+            try { Object.defineProperty(crypto, 'randomUUID', { value: gen, configurable: true, writable: true }); } catch (e) {}
+          }
+        }
+        if (typeof Crypto !== 'undefined' && Crypto.prototype && typeof Crypto.prototype.randomUUID !== 'function') {
+          try { Crypto.prototype.randomUUID = gen; } catch (e) {}
+        }
+      } catch (e) {}
+    })();
+  </script>
   <title>Pokéfrontier</title>
   <!-- launched from the Home Screen the game opens as its own app, no browser bars (iPhone Safari has no fullscreen for a page) -->
   <link rel="manifest" href="/manifest.webmanifest" />

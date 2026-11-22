@@ -12199,7 +12199,7 @@ function Jge(e, t) {
 function Yge(e, t, n) {
   return n && n.a === e ? n.to : t;
 }
-var my = crypto.randomUUID().replace(/-/g, ``),
+var my = (typeof crypto < "u" && typeof crypto.randomUUID === "function" ? crypto.randomUUID() : (typeof crypto < "u" && typeof crypto.getRandomValues === "function" ? ([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g, (e) => (e ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (e / 4)))).toString(16)) : Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2))).replace(/-/g, ``),
   Xge = fu(() => ({
     def: k(`net.evDefender`, `Defender`),
     raid: k(`net.evRaider`, `Raider`),
