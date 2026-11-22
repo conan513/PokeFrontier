@@ -1,5 +1,5 @@
 {
-  "name": "pokem-onl-local-protocol-server",
+  "name": "pokefrontier-local-protocol-server",
   "private": true,
   "type": "module",
   "scripts": {

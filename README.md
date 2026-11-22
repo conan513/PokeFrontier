@@ -1,4 +1,4 @@
-# Local pokem-compatible protocol prototype
+# Pokéfrontier
 
 ## Tested local server
 
@@ -86,4 +86,4 @@ Still incomplete compared with the original backend:
 
 The public browser bundle can be mirrored for local testing. ROM data must come only from copies you own. This project does not redistribute any ROM or official server implementation.
 
-ROM data is served from `roms-source/`. Use only game copies you own. The local protocol server is an independent compatibility prototype and is not affiliated with pokem.onl.
+ROM data is served from `roms-source/`. Use only game copies you own. Pokéfrontier is an independent fan project and is not affiliated with Nintendo, The Pokémon Company, GAME FREAK, or Creatures.

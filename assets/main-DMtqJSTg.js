@@ -22555,12 +22555,12 @@ async function Bve(e, t, n, r, i) {
         l.length > 1
           ? k(
               `intake.packedMany`,
-              `{files} are compressed, and a Private Browsing tab has no storage to unpack them into. Open pokem.onl in a normal Safari tab, or unzip the archive in Files (tap it) and choose the games themselves.`,
+              `{files} are compressed, and a Private Browsing tab has no storage to unpack them into. Open Pokéfrontier in a normal Safari tab, or unzip the archive in Files (tap it) and choose the games themselves.`,
               { files: l.join(`, `) },
             )
           : k(
               `intake.packedOne`,
-              `{files} is compressed, and a Private Browsing tab has no storage to unpack it into. Open pokem.onl in a normal Safari tab, or unzip the archive in Files (tap it) and choose the games themselves.`,
+              `{files} is compressed, and a Private Browsing tab has no storage to unpack it into. Open Pokéfrontier in a normal Safari tab, or unzip the archive in Files (tap it) and choose the games themselves.`,
               { files: l.join(`, `) },
             ),
     });
@@ -22692,7 +22692,7 @@ async function Jve(e) {
         { what: r },
       )
     : n === `QuotaExceededError`
-      ? `${k(`intake.quotaFull`, `{what} This browser has no more room for pokem.onl's files. Free up space on this device (Settings › General › iPhone Storage), or add pokem.onl to your Home Screen so Safari keeps its files, then try again.`, { what: r })}${await dx()}`
+      ? `${k(`intake.quotaFull`, `{what} This browser has no more room for Pokéfrontier's files. Free up space on this device (Settings › General › iPhone Storage), or add Pokéfrontier to your Home Screen so Safari keeps its files, then try again.`, { what: r })}${await dx()}`
       : t === `reading the file` &&
           (n === `NotReadableError` || n === `NotFoundError`)
         ? k(
@@ -22701,7 +22701,7 @@ async function Jve(e) {
             { what: r },
           )
         : n === `UnknownError` && t === `opening storage`
-          ? `${k(`intake.refusedStorage`, `{what} This browser refused storage: in a Private Browsing tab, open pokem.onl in a normal tab.`, { what: r })}${await dx()}`
+          ? `${k(`intake.refusedStorage`, `{what} This browser refused storage: in a Private Browsing tab, open Pokéfrontier in a normal tab.`, { what: r })}${await dx()}`
           : t === `writing to storage` || t === `opening storage`
             ? `${r}${await dx()}`
             : r;
@@ -28542,8 +28542,8 @@ typeof addEventListener == `function` &&
 var Vbe = `<svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M10 2v10M6 6l4-4 4 4M4 9v8h12V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 function jS() {
   return kS()
-    ? `<li>${k(`homescreen.openSafari`, `Open <b>pokem.onl</b> in <b>Safari</b>.`)}</li><li>${k(`homescreen.tapShare`, `Tap <b>Share</b> {icon} (at the bottom, or by the address bar).`, { icon: Vbe })}</li><li>${k(`homescreen.addToHome`, `Tap <b>Add to Home Screen</b>, then <b>Add</b>.`)}</li><li>${k(`homescreen.playFromIcon`, `Play from the new icon.`)}</li>`
-    : `<li>${k(`homescreen.openChrome`, `Open <b>pokem.onl</b> in <b>Chrome</b>.`)}</li><li>${k(`homescreen.tapMenu`, `Tap the <b>⋮</b> menu.`)}</li><li>${k(`homescreen.addToHomeAndroid`, `Tap <b>Add to Home screen</b> (or <b>Install app</b>).`)}</li><li>${k(`homescreen.playFromIcon`, `Play from the new icon.`)}</li>`;
+    ? `<li>${k(`homescreen.openSafari`, `Open <b>Pokéfrontier</b> in <b>Safari</b>.`)}</li><li>${k(`homescreen.tapShare`, `Tap <b>Share</b> {icon} (at the bottom, or by the address bar).`, { icon: Vbe })}</li><li>${k(`homescreen.addToHome`, `Tap <b>Add to Home Screen</b>, then <b>Add</b>.`)}</li><li>${k(`homescreen.playFromIcon`, `Play from the new icon.`)}</li>`
+    : `<li>${k(`homescreen.openChrome`, `Open <b>Pokéfrontier</b> in <b>Chrome</b>.`)}</li><li>${k(`homescreen.tapMenu`, `Tap the <b>⋮</b> menu.`)}</li><li>${k(`homescreen.addToHomeAndroid`, `Tap <b>Add to Home screen</b> (or <b>Install app</b>).`)}</li><li>${k(`homescreen.playFromIcon`, `Play from the new icon.`)}</li>`;
 }
 function Hbe() {
   let e = document.createElement(`div`);
@@ -28763,7 +28763,7 @@ var nxe = { pct: 0, msg: `` },
       o.className = `box`;
       let s = document.createElement(`h1`);
       ((s.className = `mark`),
-        s.setAttribute(`aria-label`, `pokem.onl`),
+        s.setAttribute(`aria-label`, `Pokéfrontier`),
         (s.innerHTML = `<span>p</span><i class="pokeball" aria-hidden="true"></i><span>kem</span><span class="tld">.onl</span>`));
       let c = document.createElement(`div`);
       c.className = `card`;
@@ -28873,7 +28873,7 @@ var nxe = { pct: 0, msg: `` },
         ((S.className = `legal`),
         (S.textContent = k(
           `gate.legal`,
-          `Use only copies of games you own. pokem.onl is an unofficial fan game, not affiliated with Nintendo, The Pokémon Company or GAME FREAK, and supplies no game files.`,
+          `Use only copies of games you own. Pokéfrontier is an unofficial fan game, not affiliated with Nintendo, The Pokémon Company or GAME FREAK, and supplies no game files.`,
         )),
         o.append(gu(), s, c, S),
         OS() && s.after(Hbe()),
@@ -28884,7 +28884,7 @@ var nxe = { pct: 0, msg: `` },
         ((e.className = `private`),
           (e.textContent = k(
             `gate.private`,
-            `This is a Private Browsing tab, and Safari gives private tabs no storage: the games will be read straight from the files you choose and forgotten when this tab closes, so you would choose them again next time. To set up once and keep them, open pokem.onl in a normal tab, or add it to your Home Screen.`,
+            `This is a Private Browsing tab, and Safari gives private tabs no storage: the games will be read straight from the files you choose and forgotten when this tab closes, so you would choose them again next time. To set up once and keep them, open Pokéfrontier in a normal tab, or add it to your Home Screen.`,
           )),
           c.before(e));
       }
@@ -63533,7 +63533,7 @@ function Sj(e) {
           ${e.length < 6 && !v() ? `<button type="button" class="go" data-go="newchar">${k(`title.newCharacter`, `New character`)}</button>` : ``}${!v() && oe(t.roles) ? `<div class="workshop"><div class="acts"><button type="button" data-work="review">${k(`title.review`, `Review submissions`)}</button></div></div>` : ``}${ie([`logout`, k(`title.logOut`, `Log out`)], ...(v() && !e.length ? [ae()] : []))}`;
         }
         if (
-          ((a.innerHTML = `<div class="box"><h1 class="mark" aria-label="pokem.onl"><span>p</span><i class="pokeball" aria-hidden="true"></i><span>kem</span><span class="tld">.onl</span></h1><div class="panel">${r}<p class="note${u ? ` bad` : ``}" role="status">${M(l)}</p></div><div class="foot"><a class="live" href="${ore}" data-panel="${M(k(`title.panelOnlineStatus`, `Online status`))}"><b>${M(x)}</b> ${k(`title.status`, `Status`)}</a>${`<a class="discord" href="${zr}" target="_blank" rel="noopener">${k(`title.joinDiscord`, `Join the Discord`)}</a>`}<a href="${lre}" data-panel="${M(k(`title.panelChangelog`, `Changelog`))}">${k(`title.changelog`, `Changelog`)}${Gr ? ` ${M(Gr)}` : ``}</a><a href="${Br}" target="_blank" rel="noopener">${k(`title.wiki`, `Wiki`)}</a><a href="${ire}" data-panel="${M(k(`title.panelCredits`, `Credits`))}">${k(`title.credits`, `Credits`)}</a><a href="${cre}" target="_blank" rel="noopener">${k(`title.supportCreator`, `Support the creator`)}</a><a href="/?home" data-home>${k(`title.home`, `Home`)}</a></div><p class="legal">${k(`title.legal`, `Unofficial fan game, not affiliated with or endorsed by Nintendo, The Pokémon Company, GAME FREAK or Creatures. Pokémon © Nintendo / Creatures Inc. / GAME FREAK Inc.`)}</p></div>`),
+          ((a.innerHTML = `<div class="box"><h1 class="mark" aria-label="Pokéfrontier">Pokéfrontier</h1><div class="panel">${r}<p class="note${u ? ` bad` : ``}" role="status">${M(l)}</p></div><div class="foot"><a class="live" href="${ore}" data-panel="${M(k(`title.panelOnlineStatus`, `Online status`))}"><b>${M(x)}</b> ${k(`title.status`, `Status`)}</a>${`<a class="discord" href="${zr}" target="_blank" rel="noopener">${k(`title.joinDiscord`, `Join the Discord`)}</a>`}<a href="${lre}" data-panel="${M(k(`title.panelChangelog`, `Changelog`))}">${k(`title.changelog`, `Changelog`)}${Gr ? ` ${M(Gr)}` : ``}</a><a href="${Br}" target="_blank" rel="noopener">${k(`title.wiki`, `Wiki`)}</a><a href="${ire}" data-panel="${M(k(`title.panelCredits`, `Credits`))}">${k(`title.credits`, `Credits`)}</a><a href="${cre}" target="_blank" rel="noopener">${k(`title.supportCreator`, `Support the creator`)}</a><a href="/?home" data-home>${k(`title.home`, `Home`)}</a></div><p class="legal">${k(`title.legal`, `Unofficial fan game, not affiliated with or endorsed by Nintendo, The Pokémon Company, GAME FREAK or Creatures. Pokémon © Nintendo / Creatures Inc. / GAME FREAK Inc.`)}</p></div>`),
           a.querySelector(`.box`)?.prepend(gu()),
           matchMedia(`(pointer: coarse)`).matches ||
             a.querySelector(`input:not([value]), input[value=""]`)?.focus(),
@@ -64495,7 +64495,7 @@ var Rj = (e) =>
             k(`capture.readyCard`, `Clip ready ({size})`, { size: n }),
             async () => {
               try {
-                await navigator.share({ files: [r], title: `pokem.onl clip` });
+                await navigator.share({ files: [r], title: `Pokéfrontier clip` });
               } catch (n) {
                 n.name !== `AbortError` && Vj(e, t);
               }
@@ -65980,7 +65980,7 @@ var jM = class {
       () =>
         k(
           `loading-tips.iphone`,
-          `On iPhone, add pokem.onl to your Home Screen from the Share menu to play it full screen.`,
+          `On iPhone, add Pokéfrontier to your Home Screen from the Share menu to play it full screen.`,
         ),
     ],
     [
@@ -66152,7 +66152,7 @@ var VM = 600,
       e.className = `box`;
       let t = document.createElement(`h1`);
       ((t.className = `mark`),
-        t.setAttribute(`aria-label`, `pokem.onl`),
+        t.setAttribute(`aria-label`, `Pokéfrontier`),
         (t.innerHTML = `<span>p</span><i class="pokeball" aria-hidden="true"></i><span>kem</span><span class="tld">.onl</span>`),
         (this.sceneEl.className = `scene`),
         this.sceneEl.setAttribute(`aria-hidden`, `true`));

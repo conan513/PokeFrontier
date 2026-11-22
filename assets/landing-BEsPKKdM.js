@@ -1160,7 +1160,7 @@ function le() {
     <nav class="corner"><a class="live" href="${l}" data-panel="${v(`landing.onlineStatus`, `Online status`)}"><i></i><b>${v(`landing.connecting`, `Connecting…`)}</b></a><a href="#news">${v(`landing.whatsNew`, `What’s new`)}</a>${`<a href="${r}" target="_blank" rel="noopener">Discord</a>`}<a href="${u}" target="_blank" rel="noopener">${v(`title.supportCreator`, `Support the creator`)}</a></nav>
     <div class="lead">
       <div class="intro">
-      <h1 class="mark" aria-label="pokem.onl"><span>p</span><i class="pokeball" aria-hidden="true"></i><span>kem</span><span class="tld">.onl</span></h1>
+      <h1 class="mark" aria-label="Pokéfrontier">Pokéfrontier</h1>
       <p class="tag">${v(`landing.tag`, `A Pokémon world that is always online.`)}</p>
       <p class="sub">${v(`landing.sub`, `Explore Kanto, Johto and the Sevii Islands alongside everyone else playing: catch wild Pokémon in the tall grass, battle in real time, ride and fly, and take on the Gyms and the League. Free, in your browser.`)}</p>
       <div class="cta"><button type="button" class="play" data-play>${X}<span>${v(`landing.playNow`, `Play now`)}</span></button><a class="ghost" href="#news">${v(`landing.seeWhatsNew`, `See what’s new`)}</a></div>
@@ -1202,13 +1202,13 @@ function le() {
     <p class="more">${n(f, v(`landing.changelog`, `Changelog`), v(`landing.everyRelease`, `Every release`))}</p>
   </section>
   <section class="files">
-    <div class="side"><h2 data-reveal="left">${v(`landing.bringGames`, `Bring your own games`)}</h2><p data-reveal="left">${v(`landing.bringGamesText`, `pokem.onl draws its world, music and Pokémon from the games themselves, read from copies you own. You choose the files once in each browser; they are read on your device and never uploaded.`)}</p></div>
+    <div class="side"><h2 data-reveal="left">${v(`landing.bringGames`, `Bring your own games`)}</h2><p data-reveal="left">${v(`landing.bringGamesText`, `Pokéfrontier draws its world, music and Pokémon from the games themselves, read from copies you own. You choose the files once in each browser; they are read on your device and never uploaded.`)}</p></div>
     <div class="need" data-reveal-stagger>
       <h3>${v(`landing.youWillNeed`, `You will need`)}</h3>
       <ul>${e.map((e) => `<li data-reveal><b>${x(e.label)}</b><span>${x(e.use)}</span></li>`).join(``)}</ul>
       <h3>${v(`landing.optionalExtras`, `Optional extras`)}</h3>
       <ul class="opt">${t.map((e) => `<li data-reveal><b>${x(e.label)}</b><span>${x(e.use)}</span></li>`).join(``)}</ul>
-      <p class="own">${v(`landing.ownOnly`, `Use only copies of games you own. pokem.onl supplies no game files.`)}</p>
+      <p class="own">${v(`landing.ownOnly`, `Use only copies of games you own. Pokéfrontier supplies no game files.`)}</p>
     </div>
   </section>
   <section class="final">
@@ -1217,7 +1217,7 @@ function le() {
   </section>
   <footer>
     <nav>${n(l, v(`landing.onlineStatus`, `Online status`), v(`landing.status`, `Status`))}${n(f, v(`landing.changelog`, `Changelog`), d ? v(`landing.changelogVersion`, `Changelog {version}`, { version: x(d) }) : v(`landing.changelog`, `Changelog`))}<a href="${i}" target="_blank" rel="noopener">${v(`landing.wiki`, `Wiki`)}</a>${n(o, v(`landing.credits`, `Credits`))}${`<a href="${r}" target="_blank" rel="noopener">Discord</a>`}<a href="${u}" target="_blank" rel="noopener">${v(`title.supportCreator`, `Support the creator`)}</a></nav>
-    <p>${v(`landing.disclaimer`, `pokem.onl is an unofficial, free fan game. It is not affiliated with or endorsed by Nintendo, The Pokémon Company, GAME FREAK or Creatures, and it supplies no game files: everything from the games is read from copies you provide.`)}</p>
+    <p>${v(`landing.disclaimer`, `Pokéfrontier is an unofficial, free fan game. It is not affiliated with or endorsed by Nintendo, The Pokémon Company, GAME FREAK or Creatures, and it supplies no game files: everything from the games is read from copies you provide.`)}</p>
     <p>${v(`landing.trademarks`, `Pokémon and Pokémon character names are trademarks of Nintendo. Pokémon © Nintendo / Creatures Inc. / GAME FREAK Inc.`)}</p>
   </footer>
 </div>`;
@@ -1556,7 +1556,7 @@ function _e(e) {
   let t = e.querySelector(`.frame`);
   e.querySelector(`.track`).onclick = () => {
     (t.classList.remove(`paused`),
-      (t.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${$}?autoplay=1&playsinline=1&rel=0" title="${v(`landing.trailerTitle`, `pokem.onl trailer`)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`));
+      (t.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${$}?autoplay=1&playsinline=1&rel=0" title="${v(`landing.trailerTitle`, `Pokéfrontier trailer`)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`));
   };
 }
 var ve = () => me(),

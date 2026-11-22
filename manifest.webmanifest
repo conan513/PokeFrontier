@@ -1,6 +1,6 @@
 {
-  "name": "pokem.onl",
-  "short_name": "pokem.onl",
+  "name": "Pokéfrontier",
+  "short_name": "Pokéfrontier",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#1b2850",
