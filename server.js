@@ -6,7 +6,7 @@ import crypto from "node:crypto";
 import { WebSocketServer, WebSocket } from "ws";
 import { SqliteStore } from "./sqlite-store.mjs";
 
-const port = Number(process.env.PORT ?? 8080);
+const port = Number(process.env.PORT ?? 8090);
 const host = process.env.HOST ?? "0.0.0.0";
 const root = process.cwd();
 
@@ -48,6 +48,7 @@ const battles = loadMap("battles");
 const trades = loadMap("trades");
 const friends = loadMap("friends");
 const guilds = loadMap("guilds");
+const guildInvites = loadMap("guild-invites");
 const mounts = loadMap("mounts");
 const gymState = loadMap("gym-state");
 const economy = loadMap("economy");
@@ -1223,9 +1224,63 @@ async function api(req, res, url) {
     const account = auth(req);
     if (!account) { json(res, 401, { reason: "login required" }); return; }
     const char = url.searchParams.get("char") ?? "";
-    if (req.method === "GET") { json(res, 200, guilds.get(char) ?? { guild: null, role: null }); return; }
+    if (req.method === "GET") {
+      const gEntry = guilds.get(char);
+      const currentGuildName = typeof gEntry?.guild === "object" ? gEntry?.guild?.name : gEntry?.guild;
+      if (!currentGuildName) {
+        json(res, 200, {
+          guild: null,
+          role: null,
+          invites: guildInvites.get(char) ?? []
+        });
+        return;
+      }
+
+      const isLeader = gEntry.role === "Leader" || gEntry.role === "leader" || gEntry.leader === true || gEntry.guild?.leads === true;
+      const members = [];
+      for (const [cId, entry] of guilds.entries()) {
+        const entryGName = typeof entry?.guild === "object" ? entry?.guild?.name : entry?.guild;
+        if (entryGName && entryGName.toLowerCase() === currentGuildName.toLowerCase()) {
+          const charData = characters.get(cId);
+          const entryIsLead = entry.role === "Leader" || entry.role === "leader" || entry.leader === true || entry.guild?.leads === true;
+          members.push({
+            name: charData?.name || cId,
+            user: charData?.user || "",
+            leader: entryIsLead
+          });
+        }
+      }
+
+      const selfChar = characters.get(char);
+      if (!members.some(m => m.name === (selfChar?.name || char))) {
+        members.push({
+          name: selfChar?.name || char,
+          user: account.username,
+          leader: isLeader
+        });
+      }
+
+      json(res, 200, {
+        ok: true,
+        guild: {
+          name: currentGuildName,
+          leads: isLeader
+        },
+        role: isLeader ? "Leader" : (gEntry.role || "Member"),
+        members,
+        invites: []
+      });
+      return;
+    }
     if (req.method === "PUT") {
-      guilds.set(char, { guild: body?.guild ?? null, role: body?.role ?? null, updatedAt: Date.now() });
+      const gName = typeof body?.guild === "object" ? body?.guild?.name : body?.guild;
+      const isLead = body?.role === "Leader" || body?.role === "leader" || body?.leader === true || body?.guild?.leads === true;
+      guilds.set(char, {
+        guild: gName ?? null,
+        role: body?.role ?? (isLead ? "Leader" : "Member"),
+        leader: isLead,
+        updatedAt: Date.now()
+      });
       saveMap("guilds", guilds);
       json(res, 200, { ok: true, guild: guilds.get(char) }); return;
     }
@@ -1624,7 +1679,7 @@ async function api(req, res, url) {
       `Badges: ${badgesCount}`,
       `Pokédex: ${dexCount}`,
       `PvP Rating: ${leadChar?.ratings?.standard?.elo ?? 1200}`,
-      `Guild: ${leadChar?.guild || "None"}`,
+      `Guild: ${leadChar?.guild || (typeof guilds.get(leadChar?.id)?.guild === "object" ? guilds.get(leadChar?.id)?.guild?.name : guilds.get(leadChar?.id)?.guild) || "None"}`,
     ];
 
     json(res, 200, {
@@ -2244,6 +2299,251 @@ wss.on("connection", (ws, req, url) => {
             return;
           }
 
+          if (cmd === "p" || cmd === "party") {
+            const party = findActiveParty(id);
+            const partyText = args.join(" ").trim();
+            if (!partyText) { ws.send(JSON.stringify({ t: "sys", text: "Usage: /p <message>" })); return; }
+            if (party) {
+              const partyPayload = JSON.stringify({
+                t: "chat",
+                from: id,
+                name: char.name,
+                user: account.username,
+                text: partyText,
+                ch: "p",
+                ...(senderBadge ? { st: senderBadge } : {}),
+              });
+              for (const m of party.members) {
+                if (m.ws.readyState === WebSocket.OPEN) m.ws.send(partyPayload);
+              }
+            } else {
+              ws.send(JSON.stringify({ t: "sys", text: "You are not in a party." }));
+            }
+            return;
+          }
+
+          if (cmd === "g" || cmd === "global") {
+            const globalText = args.join(" ").trim();
+            if (!globalText) { ws.send(JSON.stringify({ t: "sys", text: "Usage: /g <message>" })); return; }
+            const globalPayload = JSON.stringify({
+              t: "chat",
+              from: id,
+              name: char.name,
+              user: account.username,
+              text: globalText,
+              ch: "g",
+              ...(senderBadge ? { st: senderBadge } : {}),
+            });
+            for (const [, r] of rooms) {
+              for (const [, p] of r) {
+                if (p.ws.readyState === WebSocket.OPEN) p.ws.send(globalPayload);
+              }
+            }
+            return;
+          }
+
+          if (cmd === "guild") {
+            const sub = (args[0] ?? "").toLowerCase();
+            const targetArg = args.slice(1).join(" ").trim();
+
+            if (sub === "create") {
+              const guildName = targetArg;
+              if (!guildName) {
+                ws.send(JSON.stringify({ t: "sys", text: "Usage: /guild create <name>" }));
+                return;
+              }
+              if (guildName.length < 2 || guildName.length > 20) {
+                ws.send(JSON.stringify({ t: "sys", text: "Guild name must be 2-20 characters long." }));
+                return;
+              }
+              const currentG = guilds.get(char.id);
+              if (currentG && (typeof currentG.guild === "object" ? currentG.guild?.name : currentG.guild)) {
+                ws.send(JSON.stringify({ t: "sys", text: "You are in a guild already." }));
+                return;
+              }
+              for (const [, g] of guilds.entries()) {
+                const existingName = typeof g.guild === "object" ? g.guild?.name : g.guild;
+                if (existingName && existingName.toLowerCase() === guildName.toLowerCase()) {
+                  ws.send(JSON.stringify({ t: "sys", text: "That guild name is already taken." }));
+                  return;
+                }
+              }
+              guilds.set(char.id, { guild: guildName, role: "Leader", leader: true, updatedAt: Date.now() });
+              saveMap("guilds", guilds);
+              ws.send(JSON.stringify({ t: "sys", text: `You founded the guild "${guildName}".` }));
+              return;
+            }
+
+            if (sub === "invite") {
+              const targetName = targetArg;
+              if (!targetName) {
+                ws.send(JSON.stringify({ t: "sys", text: "Usage: /guild invite <trainer>" }));
+                return;
+              }
+              const currentG = guilds.get(char.id);
+              const guildName = typeof currentG?.guild === "object" ? currentG?.guild?.name : currentG?.guild;
+              if (!guildName) {
+                ws.send(JSON.stringify({ t: "sys", text: "You are not in a guild." }));
+                return;
+              }
+              let targetPlayer = null;
+              for (const [, r] of rooms) {
+                for (const [, p] of r) {
+                  if (p.char?.name?.toLowerCase() === targetName.toLowerCase() || p.char?.user?.toLowerCase() === targetName.toLowerCase()) {
+                    targetPlayer = p;
+                    break;
+                  }
+                }
+                if (targetPlayer) break;
+              }
+              let targetCharId = null;
+              let targetDisplayName = targetName;
+              if (targetPlayer) {
+                targetCharId = targetPlayer.char.id;
+                targetDisplayName = targetPlayer.char.name;
+              } else {
+                for (const [cId, c] of characters.entries()) {
+                  if (c.name?.toLowerCase() === targetName.toLowerCase() || c.user?.toLowerCase() === targetName.toLowerCase()) {
+                    targetCharId = cId;
+                    targetDisplayName = c.name;
+                    break;
+                  }
+                }
+              }
+              if (!targetCharId) {
+                ws.send(JSON.stringify({ t: "sys", text: `Trainer "${targetName}" not found.` }));
+                return;
+              }
+              const targetG = guilds.get(targetCharId);
+              const targetGName = typeof targetG?.guild === "object" ? targetG?.guild?.name : targetG?.guild;
+              if (targetGName) {
+                if (targetGName.toLowerCase() === guildName.toLowerCase()) {
+                  ws.send(JSON.stringify({ t: "sys", text: `${targetDisplayName} is in your guild already.` }));
+                } else {
+                  ws.send(JSON.stringify({ t: "sys", text: `${targetDisplayName} is in another guild.` }));
+                }
+                return;
+              }
+              const invList = guildInvites.get(targetCharId) ?? [];
+              if (!invList.some(inv => inv.name.toLowerCase() === guildName.toLowerCase())) {
+                invList.push({ name: guildName, by: char.name });
+                guildInvites.set(targetCharId, invList);
+                saveMap("guild-invites", guildInvites);
+              }
+              ws.send(JSON.stringify({ t: "sys", text: `Invited ${targetDisplayName} to ${guildName}.` }));
+              if (targetPlayer && targetPlayer.ws.readyState === WebSocket.OPEN) {
+                targetPlayer.ws.send(JSON.stringify({ t: "sys", text: `${char.name} invited you to join ${guildName}.` }));
+              }
+              return;
+            }
+
+            if (sub === "join") {
+              const guildName = targetArg;
+              if (!guildName) {
+                ws.send(JSON.stringify({ t: "sys", text: "Usage: /guild join <guild>" }));
+                return;
+              }
+              const currentG = guilds.get(char.id);
+              const curGName = typeof currentG?.guild === "object" ? currentG?.guild?.name : currentG?.guild;
+              if (curGName) {
+                ws.send(JSON.stringify({ t: "sys", text: "You are in a guild already." }));
+                return;
+              }
+              const invList = guildInvites.get(char.id) ?? [];
+              const invIdx = invList.findIndex(inv => inv.name.toLowerCase() === guildName.toLowerCase());
+              if (invIdx === -1) {
+                ws.send(JSON.stringify({ t: "sys", text: `You do not have an invite to "${guildName}".` }));
+                return;
+              }
+              const realGuildName = invList[invIdx].name;
+              invList.splice(invIdx, 1);
+              guildInvites.set(char.id, invList);
+              saveMap("guild-invites", guildInvites);
+
+              guilds.set(char.id, { guild: realGuildName, role: "Member", leader: false, updatedAt: Date.now() });
+              saveMap("guilds", guilds);
+
+              ws.send(JSON.stringify({ t: "sys", text: `You joined ${realGuildName}.` }));
+              for (const [, r] of rooms) {
+                for (const [, p] of r) {
+                  if (p.char?.id !== char.id && guilds.get(p.char?.id)?.guild?.toLowerCase() === realGuildName.toLowerCase()) {
+                    if (p.ws.readyState === WebSocket.OPEN) {
+                      p.ws.send(JSON.stringify({ t: "sys", text: `${char.name} joined the guild.` }));
+                    }
+                  }
+                }
+              }
+              return;
+            }
+
+            if (sub === "leave") {
+              const currentG = guilds.get(char.id);
+              const guildName = typeof currentG?.guild === "object" ? currentG?.guild?.name : currentG?.guild;
+              if (!guildName) {
+                ws.send(JSON.stringify({ t: "sys", text: "You are not in a guild." }));
+                return;
+              }
+              const wasLeader = currentG.leader === true || currentG.role === "Leader";
+              guilds.delete(char.id);
+              if (wasLeader) {
+                for (const [cId, g] of guilds.entries()) {
+                  if (g.guild && g.guild.toLowerCase() === guildName.toLowerCase()) {
+                    g.role = "Leader";
+                    g.leader = true;
+                    guilds.set(cId, g);
+                    break;
+                  }
+                }
+              }
+              saveMap("guilds", guilds);
+              ws.send(JSON.stringify({ t: "sys", text: `You left ${guildName}.` }));
+              for (const [, r] of rooms) {
+                for (const [, p] of r) {
+                  if (guilds.get(p.char?.id)?.guild?.toLowerCase() === guildName.toLowerCase()) {
+                    if (p.ws.readyState === WebSocket.OPEN) {
+                      p.ws.send(JSON.stringify({ t: "sys", text: `${char.name} left the guild.` }));
+                    }
+                  }
+                }
+              }
+              return;
+            }
+
+            // Otherwise, guild chat!
+            const currentG = guilds.get(char.id);
+            const guildName = typeof currentG?.guild === "object" ? currentG?.guild?.name : currentG?.guild;
+            if (!guildName) {
+              ws.send(JSON.stringify({ t: "sys", text: "You are not in a guild." }));
+              return;
+            }
+            const chatText = args.join(" ").trim();
+            if (!chatText) {
+              ws.send(JSON.stringify({ t: "sys", text: "Guild commands: /guild create <name>, /guild invite <player>, /guild join <guild>, /guild leave, or /guild <message>" }));
+              return;
+            }
+            const guildChatPayload = JSON.stringify({
+              t: "chat",
+              from: id,
+              name: char.name,
+              user: account.username,
+              text: chatText,
+              ch: "u",
+              ...(senderBadge ? { st: senderBadge } : {}),
+            });
+            for (const [, r] of rooms) {
+              for (const [, p] of r) {
+                const pG = guilds.get(p.char?.id);
+                const pGName = typeof pG?.guild === "object" ? pG?.guild?.name : pG?.guild;
+                if (pGName && pGName.toLowerCase() === guildName.toLowerCase()) {
+                  if (p.ws.readyState === WebSocket.OPEN) {
+                    p.ws.send(guildChatPayload);
+                  }
+                }
+              }
+            }
+            return;
+          }
+
           if (!isStaff(account)) {
             ws.send(JSON.stringify({ t: "sys", text: "You do not have permission to use staff commands." }));
             return;
@@ -2460,6 +2760,34 @@ wss.on("connection", (ws, req, url) => {
             for (const m of party.members) {
               if (m.ws.readyState === WebSocket.OPEN) m.ws.send(partyPayload);
             }
+          }
+          return;
+        }
+
+        if (message.ch === "u") {
+          const currentG = guilds.get(char.id);
+          const guildName = typeof currentG?.guild === "object" ? currentG?.guild?.name : currentG?.guild;
+          if (guildName) {
+            const guildPayload = JSON.stringify({
+              t: "chat",
+              from: id,
+              name: char.name,
+              user: account.username,
+              text: rawText,
+              ch: "u",
+              ...(senderBadge ? { st: senderBadge } : {}),
+            });
+            for (const [, r] of rooms) {
+              for (const [, p] of r) {
+                const pG = guilds.get(p.char?.id);
+                const pGName = typeof pG?.guild === "object" ? pG?.guild?.name : pG?.guild;
+                if (pGName && pGName.toLowerCase() === guildName.toLowerCase()) {
+                  if (p.ws.readyState === WebSocket.OPEN) p.ws.send(guildPayload);
+                }
+              }
+            }
+          } else {
+            ws.send(JSON.stringify({ t: "sys", text: "You are not in a guild." }));
           }
           return;
         }

@@ -103,6 +103,17 @@ const saidTests = [
   ["+10% prize money from trainers.", "+10% pénzdíj edzőktől."],
   ["(+100 for a rich offering)", "(+100 bőséges felajánlásért)"],
   ["@{0}'s messages are full for now.", "@{0} üzenetei pillanatnyilag megteltek."],
+  ["...Hm? I'm awake. It's quiet out, isn't it? Wake me if it gets loud.", "...Hm? Ébren vagyok. Olyan csend van odakint, nem? Ébressz fel, ha zajos lesz."],
+  ["...If the Jigglypuff starts singing, run for the door. Quick...", "...Ha Jigglypuff énekelni kezd, rohanj az ajtóhoz. Gyorsan..."],
+  ["...Mm? Oh. Hello, stranger. Nao and I have been here forty years, or so. We never counted. Counting's for people who plan to leave.", "...Hm? Ó. Üdv, idegen. Naóval úgy negyven éve vagyunk itt. Soha nem számoltuk. Az számolgat, aki el akar menni."],
+  ["...You noticed me. That is unfortunate. International Police. You may call me Looker. Everyone does. I do not know why.", "...Észrevettél. Ez sajnálatos. A Nemzetközi Rendőrségtől vagyok. Hívj Lookernek. Mindenki így tesz. Nem tudom, miért."],
+  ["A Poochyena barked at you every day on the walk home, until the day you barked back.", "Poochyena minden nap rád ugatott hazafelé menet, míg egy nap vissza nem ugattál neki."],
+  ["A Togepi hatched in your hands, and you were the first thing it ever saw.", "Togepi a kezedben kelt ki, és téged látott meg először."],
+  ["A barred gate. Something nearby must work it.", "Elzárt kapu. Valaminek a közelben ki kell nyitnia."],
+  ["A berry it eats comes back up four seconds later and works again.", "Az elfogyasztott bogyó négy másodperc múlva visszajön, és újra használható."],
+  ["A Boulder Badge! Now that's a story. Slow start, hard middle, satisfying rock. Mind if I steal it?", "Szikla-jelvény! Na, ez aztán a történet. Lassú kezdés, kemény közép, ütős befejezés. Kölcsönvehetem?"],
+  ["A Cascade Badge! I'm putting that in my research under \"empirical results\". Please don't let your Pokémon read it.", "Csobogójelvény! Ezt beírom a kutatásomba a „tapasztalati eredmények” cím alá. Kérlek, ne hagyd, hogy a Pokémonod elolvassa."],
+  ["A Charmander waits on a shore rock for a trainer who abandoned it. Rei wants someone to give it a real home.", "Charmander egy parti sziklán várja az edzőt, aki magára hagyta. Rei azt szeretné, ha valaki igazi otthont adna neki."],
 ];
 
 for (const [en, expected] of saidTests) {

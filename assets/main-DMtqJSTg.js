@@ -50329,7 +50329,7 @@ var KDe = class {
       let n = (e, t, n) =>
         `<div class="fadd sx-guild"><input type="text" maxlength="16" spellcheck="false" placeholder="${n}" aria-label="${n}"><button type="button" data-sx="${e}">${t}</button></div>`;
       if (!e.guild) {
-        let r = e.invites
+        let r = (e.invites || [])
           .map(
             (e) =>
               `<li><span class="who"><b>${pO(e.name)}</b><small>${k(`socials.invitedBy`, `Invited by {name}`, { name: pO(e.by) })}</small></span><button data-sx="join" data-name="${pO(e.name)}">${k(`socials.join`, `Join`)}</button></li>`,
@@ -50338,8 +50338,8 @@ var KDe = class {
         return `${t}<h4>${k(`socials.noGuild`, `You are in no guild`)}</h4>${r ? `<h4>${k(`socials.invites`, `Invites`)}</h4><ul>${r}</ul>` : ``}<h4>${k(`socials.found`, `Found a guild`)}</h4>${n(`create`, k(`socials.create`, `Found`), k(`socials.guildName`, `guild name`))}`;
       }
       let r = this.h.me().toLowerCase(),
-        i = e.members.filter((e) => e.user && e.user.toLowerCase() !== r),
-        a = e.members
+        i = (e.members || []).filter((e) => e.user && e.user.toLowerCase() !== r),
+        a = (e.members || [])
           .map(
             (e) =>
               `<li><span class="who"><b>${pO(pu(e.name))}</b><small>${e.user ? `@${pO(pu(e.user))}` : ``}${e.leader ? k(`socials.leads`, ` · leads`) : ``}</small></span>${e.user && e.user.toLowerCase() !== r ? `<button data-sx="dm" data-user="${pO(e.user)}" data-name="${pO(e.name)}">${k(`socials.message`, `Message`)}</button>` : ``}</li>`,
@@ -50349,7 +50349,7 @@ var KDe = class {
           i.length > 1 && i.length <= 12
             ? `<button data-sx="all">${k(`socials.messageAll`, `Message the guild`)}</button>`
             : ``;
-      return `${t}<h4>${pO(e.guild.name)} <small>${e.members.length === 1 ? k(`socials.oneMember`, `1 member`) : k(`socials.members`, `{n} members`, { n: e.members.length })}${e.guild.leads ? k(`socials.youLead`, ` · you lead it`) : ``}</small></h4><ul>${a}</ul><div class="sx-keys">${o}<button data-sx="leave">${k(`socials.leave`, `Leave the guild`)}</button></div><h4>${k(`socials.invite`, `Invite a trainer`)}</h4>${n(`invite`, k(`socials.inviteButton`, `Invite`), k(`socials.trainerName`, `trainer's name`))}`;
+      return `${t}<h4>${pO(typeof e.guild === "object" ? e.guild?.name : (e.guild || ""))} <small>${(e.members || []).length === 1 ? k(`socials.oneMember`, `1 member`) : k(`socials.members`, `{n} members`, { n: (e.members || []).length })}${e.guild?.leads ? k(`socials.youLead`, ` · you lead it`) : ``}</small></h4><ul>${a}</ul><div class="sx-keys">${o}<button data-sx="leave">${k(`socials.leave`, `Leave the guild`)}</button></div><h4>${k(`socials.invite`, `Invite a trainer`)}</h4>${n(`invite`, k(`socials.inviteButton`, `Invite`), k(`socials.trainerName`, `trainer's name`))}`;
     }
   },
   mO = fu(() => ({

@@ -2,15 +2,15 @@
 
 ## Tested local server
 
-The current server runs on port 8082:
+The current server runs on port 8090:
 
 ```fish
-PORT=8082 npm start
+PORT=8090 npm start
 ```
 
-Open `http://127.0.0.1:8082/`.
+Open `http://127.0.0.1:8090/`.
 
-LAN address: `http://192.168.0.173:8082/` (other devices must be on the same network).
+LAN address: `http://192.168.0.173:8090/` (other devices must be on the same network).
 
 Verified:
 
@@ -27,9 +27,9 @@ npm install
 npm start
 ```
 
-Open `http://localhost:8080/`.
+Open `http://localhost:8090/`.
 
-For the currently running LAN setup, use `PORT=8082 npm start`; other devices on this LAN can open `http://192.168.0.173:8082/`.
+For the currently running LAN setup, use `PORT=8090 npm start`; other devices on this LAN can open `http://192.168.0.173:8090/`.
 
 ### Local TLS
 
@@ -42,7 +42,7 @@ npm run start:tls
 
 The generated certificate is self-signed, so browsers will warn until it is trusted. Do not expose this development certificate or the prototype server directly to the public Internet. For Internet access, use a properly trusted certificate and a hardened reverse proxy.
 
-Run only one server process against `data/local-server.sqlite` at a time. Choose either HTTP on port 8082 or TLS on port 8443; two simultaneous processes can hold stale in-memory snapshots.
+Run only one server process against `data/local-server.sqlite` at a time. Choose either HTTP on port 8090 or TLS on port 8443; two simultaneous processes can hold stale in-memory snapshots.
 
 The server exposes:
 
