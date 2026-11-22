@@ -4407,7 +4407,7 @@ var Xg = fu(() => ({
       this.h = e;
     }
     wearing() {
-      return this.kits.find((e) => e.id === this.worn) ?? null;
+      return (this.kits || []).find((e) => e.id === this.worn) ?? null;
     }
     talk(e) {
       let t = e.id ? Zg[e.id] : void 0;
@@ -4459,10 +4459,10 @@ var Xg = fu(() => ({
     receive(e) {
       switch (((this.busy = !1), e.op)) {
         case `kits`:
-          ((this.kits = e.list), (this.worn = e.worn), (this.at = e.at));
+          ((this.kits = Array.isArray(e.list) ? e.list : []), (this.worn = e.worn), (this.at = e.at));
           break;
         case `made`:
-          ((this.kits = [...this.kits.filter((t) => t.id !== e.kit.id), e.kit]),
+          ((this.kits = [...(this.kits || []).filter((t) => t.id !== e.kit.id), e.kit]),
             (this.shop = ``),
             (this.note = k(
               `disguise-ui.yourNewFace`,
@@ -4527,7 +4527,7 @@ var Xg = fu(() => ({
       return this.note ? `<p class="note">${M(this.note)}</p>` : ``;
     }
     looks() {
-      let e = this.kits.filter((e) => !e.burnt);
+      let e = (this.kits || []).filter((e) => !e.burnt);
       return e.length
         ? `<section class="disguises"><b>${k(`disguise-ui.disguises`, `Disguises`)}</b>${this.waitLine()}<ul class="kits">${this.rows(e)}</ul>${this.noteLine()}</section>`
         : ``;
@@ -4561,7 +4561,7 @@ var Xg = fu(() => ({
             o = r
               ? `<section class="kit-make"><h4>${r === `rocket` ? k(`disguise-ui.newRocketKit`, `A new face, Rocket cut`) : k(`disguise-ui.newKit`, `A new face`)}</h4>${a}<div class="kit-name"><input type="text" maxlength="16" data-k="alias" placeholder="${k(`disguise-ui.theNameThatGoes`, `The name that goes with it`)}" aria-label="${k(`disguise-ui.alias`, `Alias`)}"><button data-make${this.busy ? ` disabled` : ``}>${k(`disguise-ui.makeIt`, `Make it · ₽{fee}`, { fee: Oc(oce[r], Ku).toLocaleString(`en-US`) })}</button></div><p class="hint">${k(`disguise-ui.bodyStays`, `Your body, height and skin stay your own, and so do your Pokémon: people who know them may know you.`)}</p></section>`
               : ``,
-            s = this.rows(this.kits.filter((e) => e.by === this.counter));
+            s = this.rows((this.kits || []).filter((e) => e.by === this.counter));
           return `<div class="disguises">${o}${this.waitLine()}<ul class="kits">${s || `<li class="hint">${k(`disguise-ui.noDisguises`, `No disguises yet. A tailor or a stylist who asks no questions can make you one.`)}</li>`}</ul>${this.noteLine()}</div>`;
         },
         click: (e) => this.click(e),
@@ -118019,11 +118019,33 @@ var e8 = new Uje({
 });
 G.quest = (e) => {
   switch (e.op) {
-    case `state`:
-      (Z.epicState(e.list, e.qp, e.unlocks),
-        e.unlocks?.length && Q5(),
+    case `state`: {
+      const normList = (Array.isArray(e.list) ? e.list : []).map((it) =>
+        Array.isArray(it)
+          ? it
+          : [
+              it?.quest,
+              it?.stage,
+              Array.isArray(it?.chose)
+                ? it.chose
+                : Object.entries(it?.chose ?? {}),
+              it?.parts ?? it?.done ?? [],
+              it?.level ?? it?.lv ?? 0,
+            ],
+      );
+      const normUnlocks = (Array.isArray(e.unlocks) ? e.unlocks : []).map(
+        (u) =>
+          Array.isArray(u)
+            ? u
+            : typeof u === "string" && u.includes(".")
+              ? u.split(".", 2)
+              : [u, "1"],
+      );
+      (Z.epicState(normList, e.qp, normUnlocks),
+        normUnlocks?.length && Q5(),
         (CH = qze()));
       return;
+    }
     case `worn`:
       if (
         CH !== null &&
@@ -118035,9 +118057,19 @@ G.quest = (e) => {
       }
       ((CH = null), r2(e.title));
       return;
-    case `credit`:
+    case `credit`: {
+      if (Array.isArray(e.unlocks)) {
+        e.unlocks = e.unlocks.map((u) =>
+          Array.isArray(u)
+            ? u
+            : typeof u === "string" && u.includes(".")
+              ? u.split(".", 2)
+              : [u, "1"],
+        );
+      }
       (Z.epicCredit(e), B7(), e.unlocks?.length && Q5());
       return;
+    }
     case `served`: {
       let t = [...Z.book.byId.values()]
           .filter(Hu)

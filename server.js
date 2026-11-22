@@ -258,11 +258,46 @@ const homeLeases = loadMap("home-leases");
 const homeLayouts = loadMap("home-layouts");
 const homeStations = loadMap("home-stations");
 const charQuests = loadMap("char-quests");
+
+function formatQuestList(list) {
+  if (!Array.isArray(list)) return [];
+  return list.map(item => {
+    if (Array.isArray(item)) return item;
+    const q = item.quest || "";
+    const stage = item.stage || "done";
+    const chose = Array.isArray(item.chose) ? item.chose : Object.entries(item.chose || {});
+    const parts = item.parts || item.done || [];
+    const lv = item.level || item.lv || 0;
+    return [q, stage, chose, parts, lv];
+  });
+}
+
+function formatQuestUnlocks(unlocks) {
+  if (!Array.isArray(unlocks)) return [];
+  return unlocks.map(u => {
+    if (Array.isArray(u)) return u;
+    if (typeof u === "string" && u.includes(".")) {
+      const idx = u.indexOf(".");
+      return [u.slice(0, idx), u.slice(idx + 1)];
+    }
+    return [String(u), "1"];
+  });
+}
+
+// Normalize any existing quest records in database
+for (const [cId, qs] of charQuests.entries()) {
+  if (qs) {
+    if (Array.isArray(qs.list)) qs.list = formatQuestList(qs.list);
+    if (Array.isArray(qs.unlocks)) qs.unlocks = formatQuestUnlocks(qs.unlocks);
+  }
+}
+saveMap("char-quests", charQuests);
 const charFactions = loadMap("char-factions");
 const daycareState = loadMap("daycare-state");
 const activeTrades = new Map();
 const mutedUsers = new Map();
 const loginAttempts = new Map();
+const accountCreationAttempts = new Map();
 const activeNpcLocks = new Map();
 
 let itemSaleData = {};
@@ -292,10 +327,7 @@ try {
 function getUserRoles(username) {
   const lower = String(username || "").toLowerCase();
   const user = users.get(lower);
-  if (!user) return lower.startsWith("admin") ? ["admin"] : ["player"];
-  if (user.roles && Array.isArray(user.roles)) return user.roles;
-  if (lower === "admin" || lower.startsWith("admin")) return ["admin"];
-  return ["player"];
+  return Array.isArray(user?.roles) ? user.roles : ["player"];
 }
 
 function isStaff(usernameOrAccount) {
@@ -447,6 +479,23 @@ function auth(req) {
   const value = req.headers.authorization ?? "";
   const token = value.startsWith("Bearer ") ? value.slice(7) : "";
   return tokens.get(token) ?? null;
+}
+
+function allowAccountCreation(req, res) {
+  const ip = req.socket.remoteAddress || "local";
+  const now = Date.now();
+  const attempts = accountCreationAttempts.get(ip) || { count: 0, resetAt: now + 60000 };
+  if (now > attempts.resetAt) {
+    attempts.count = 0;
+    attempts.resetAt = now + 60000;
+  }
+  if (attempts.count >= 5) {
+    json(res, 429, { reason: "Too many account creation attempts. Try again in a minute." });
+    return false;
+  }
+  attempts.count++;
+  accountCreationAttempts.set(ip, attempts);
+  return true;
 }
 
 function roomFor(region, channel) {
@@ -691,6 +740,7 @@ async function api(req, res, url) {
   }
 
   if (url.pathname === "/api/register" && req.method === "POST") {
+    if (!allowAccountCreation(req, res)) return;
     const username = String(body?.username ?? "").trim();
     const password = String(body?.password ?? "");
     if (!/^[-_a-zA-Z0-9]{3,24}$/.test(username)) {
@@ -717,6 +767,7 @@ async function api(req, res, url) {
   }
 
   if (url.pathname === "/api/convert" && req.method === "POST") {
+    if (!allowAccountCreation(req, res)) return;
     const tokenHeader = req.headers.authorization?.startsWith("Bearer ")
       ? req.headers.authorization.slice(7).trim()
       : null;
@@ -2052,9 +2103,9 @@ wss.on("connection", (ws, req, url) => {
     ws.send(JSON.stringify({
       t: "quest",
       op: "state",
-      list: charQuestState.list || [],
+      list: formatQuestList(charQuestState.list || []),
       qp: charQuestState.qp || 0,
-      unlocks: charQuestState.unlocks || [],
+      unlocks: formatQuestUnlocks(charQuestState.unlocks || []),
     }));
     if (charQuestState.wornTitle) {
       ws.send(JSON.stringify({ t: "quest", op: "worn", title: charQuestState.wornTitle }));
@@ -4569,7 +4620,22 @@ wss.on("connection", (ws, req, url) => {
       }
 
       if (type === "mask") {
-        ws.send(JSON.stringify({ t: "mask", op: "change", ms: 0, ...message }));
+        if (message.op === "kits") {
+          ws.send(JSON.stringify({ t: "mask", op: "kits", list: [], worn: null, at: 0 }));
+          return;
+        }
+        if (message.op === "make") {
+          const kit = {
+            id: crypto.randomBytes(6).toString("hex"),
+            alias: message.alias || "Agent",
+            look: message.look || {},
+            by: message.counter || "salon",
+            burnt: false,
+          };
+          ws.send(JSON.stringify({ t: "mask", op: "made", kit }));
+          return;
+        }
+        ws.send(JSON.stringify({ t: "mask", op: "change", ms: 0, worn: message.worn ?? null, ...message }));
         return;
       }
 
@@ -4687,9 +4753,9 @@ wss.on("connection", (ws, req, url) => {
           ws.send(JSON.stringify({
             t: "quest",
             op: "state",
-            list: charQuestState.list,
+            list: formatQuestList(charQuestState.list || []),
             qp: charQuestState.qp || 0,
-            unlocks: charQuestState.unlocks || [],
+            unlocks: formatQuestUnlocks(charQuestState.unlocks || []),
           }));
           return;
         }
@@ -4744,7 +4810,7 @@ wss.on("connection", (ws, req, url) => {
             op: "credit",
             quest: "visit-oak",
             stage: "done",
-            unlocks: ["dex", "starter-balls", "title.pokedex_bearer"],
+            unlocks: formatQuestUnlocks(["dex", "starter-balls", "title.pokedex_bearer"]),
           }));
           return;
         }
@@ -4790,7 +4856,7 @@ wss.on("connection", (ws, req, url) => {
             op: "credit",
             quest: "visit-elm",
             stage: "done",
-            unlocks: ["dex", "starter-balls", "title.egg_researcher"],
+            unlocks: formatQuestUnlocks(["dex", "starter-balls", "title.egg_researcher"]),
           }));
           return;
         }
@@ -5102,6 +5168,9 @@ const cleanupInterval = setInterval(() => {
   }
   for (const [ip, attempts] of loginAttempts) {
     if (now > attempts.resetAt) loginAttempts.delete(ip);
+  }
+  for (const [ip, attempts] of accountCreationAttempts) {
+    if (now > attempts.resetAt) accountCreationAttempts.delete(ip);
   }
   for (const [roomKey, r] of rooms) {
     if (r.size === 0) rooms.delete(roomKey);

@@ -189,6 +189,25 @@ try {
   assert(p1LeaveNotif);
   console.log("OK: /guild leave works and notifies guild members");
 
+  // 12. Mask kits test (Ame.looks filter error prevention)
+  p1.ws.send(JSON.stringify({ t: "mask", op: "kits" }));
+  const maskKitsMsg = await p1.waitFor((m) => m.t === "mask" && m.op === "kits");
+  assert(Array.isArray(maskKitsMsg.list), "mask kits list must be an array");
+  console.log("OK: Mask kits response returns valid array list");
+
+  // 13. Quest state verification (epicState tuple format test)
+  p1.ws.send(JSON.stringify({ t: "quest", op: "state" }));
+  const questStateMsg = await p1.waitFor((m) => m.t === "quest" && m.op === "state");
+  assert(Array.isArray(questStateMsg.list), "quest list must be an array");
+  for (const item of questStateMsg.list) {
+    assert(Array.isArray(item), "each quest item must be an array tuple [quest, stage, chose, parts, lv]");
+  }
+  assert(Array.isArray(questStateMsg.unlocks), "quest unlocks must be an array");
+  for (const u of questStateMsg.unlocks) {
+    assert(Array.isArray(u), "each unlock item must be an array tuple [category, value]");
+  }
+  console.log("OK: Quest state response verified with valid tuple formats");
+
   p1.ws.close();
   p2.ws.close();
 

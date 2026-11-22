@@ -1,7 +1,7 @@
 import WebSocket from "ws";
 import assert from "assert";
 
-const baseUrl = process.env.BASE_URL || "http://127.0.0.1:8082";
+const baseUrl = process.env.BASE_URL || "http://127.0.0.1:8090";
 const wsUrl = baseUrl.replace(/^http/, "ws") + "/ws?region=world-kanto&n=1";
 
 async function post(path, body, token) {
@@ -38,11 +38,13 @@ async function patch(path, body, token) {
 async function runTests() {
   console.log("=== Testing Phase 5: Administration, GM Tools & Security ===");
 
-  const adminName = "admin_" + Date.now();
+  const adminName = process.env.ADMIN_TEST_USERNAME;
+  const adminPassword = process.env.ADMIN_TEST_PASSWORD;
+  assert(adminName && adminPassword, "Set ADMIN_TEST_USERNAME and ADMIN_TEST_PASSWORD to an explicitly provisioned staff account");
   const player1Name = "p1_" + Date.now();
 
-  // 1. Register admin and player
-  const regAdmin = await post("/api/register", { username: adminName, password: "password123" });
+  // 1. Log in as a pre-provisioned admin and register a player
+  const regAdmin = await post("/api/login", { username: adminName, password: adminPassword });
   assert.strictEqual(regAdmin.status, 200);
   const adminToken = regAdmin.body.token;
 
