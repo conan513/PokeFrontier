@@ -72452,7 +72452,6 @@ var U6 = Math.cos(Math.PI / 7),
           !0);
     }
     grant(e, t) {
-      if (this.serverDecides) return;
       let n = Math.round(t * this.held.expMul(e));
       ((this.exp[e] = this.exp[e] + n),
         this.events.push({
