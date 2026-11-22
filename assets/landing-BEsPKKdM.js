@@ -1157,7 +1157,7 @@ function le() {
   return `<div class="inner">
   <section class="hero">
     <canvas class="scene" aria-hidden="true"></canvas>
-    <nav class="corner"><a class="live" href="${l}" data-panel="${v(`landing.onlineStatus`, `Online status`)}"><i></i><b>${v(`landing.connecting`, `Connecting…`)}</b></a><a href="#news">${v(`landing.whatsNew`, `What’s new`)}</a>${`<a href="${r}" target="_blank" rel="noopener">Discord</a>`}<a href="${u}" target="_blank" rel="noopener">${v(`title.supportCreator`, `Support the creator`)}</a></nav>
+    <nav class="corner"><a class="live" href="${l}" data-panel="${v(`landing.onlineStatus`, `Online status`)}"><i></i><b>${v(`landing.connecting`, `Connecting…`)}</b></a><a href="#news">${v(`landing.whatsNew`, `What’s new`)}</a></nav>
     <div class="lead">
       <div class="intro">
       <h1 class="mark" aria-label="Pokéfrontier">Pokéfrontier</h1>
@@ -1192,7 +1192,7 @@ function le() {
         <li data-reveal><b>${v(`landing.addHome`, `Add to Home Screen`)}</b><span>${v(`landing.addHomeText`, `It opens full screen, like an app.`)}</span></li>
       </ul>
     </div>
-    <div class="device" data-reveal="right" aria-hidden="true"><div class="phone"><div class="screen"><canvas class="scene"></canvas><span class="splash">p<i class="pokeball"></i>kem<b>.onl</b></span></div></div></div>
+    <div class="device" data-reveal="right" aria-hidden="true"><div class="phone"><div class="screen"><canvas class="scene"></canvas><span class="splash">Pokéfrontier</span></div></div></div>
   </section>
   <section class="events" id="events" data-events hidden aria-label="${v(`landing.eventsOn`, `Events on now`)}"></section>
   <section class="calendar" id="calendar" data-calendar hidden></section>
@@ -1216,7 +1216,7 @@ function le() {
     <button type="button" class="play" data-play>${X}<span>${v(`landing.playNow`, `Play now`)}</span></button>
   </section>
   <footer>
-    <nav>${n(l, v(`landing.onlineStatus`, `Online status`), v(`landing.status`, `Status`))}${n(f, v(`landing.changelog`, `Changelog`), d ? v(`landing.changelogVersion`, `Changelog {version}`, { version: x(d) }) : v(`landing.changelog`, `Changelog`))}<a href="${i}" target="_blank" rel="noopener">${v(`landing.wiki`, `Wiki`)}</a>${n(o, v(`landing.credits`, `Credits`))}${`<a href="${r}" target="_blank" rel="noopener">Discord</a>`}<a href="${u}" target="_blank" rel="noopener">${v(`title.supportCreator`, `Support the creator`)}</a></nav>
+    <nav>${n(l, v(`landing.onlineStatus`, `Online status`), v(`landing.status`, `Status`))}${n(f, v(`landing.changelog`, `Changelog`), d ? v(`landing.changelogVersion`, `Changelog {version}`, { version: x(d) }) : v(`landing.changelog`, `Changelog`))}<a href="${i}" target="_blank" rel="noopener">${v(`landing.wiki`, `Wiki`)}</a></nav>
     <p>${v(`landing.disclaimer`, `Pokéfrontier is an unofficial, free fan game. It is not affiliated with or endorsed by Nintendo, The Pokémon Company, GAME FREAK or Creatures, and it supplies no game files: everything from the games is read from copies you provide.`)}</p>
     <p>${v(`landing.trademarks`, `Pokémon and Pokémon character names are trademarks of Nintendo. Pokémon © Nintendo / Creatures Inc. / GAME FREAK Inc.`)}</p>
   </footer>
@@ -1360,7 +1360,7 @@ function me() {
     s().then((e) => {
       let n = t(`.live`);
       if (n) {
-        let t = e ? (e.playing ?? e.online) : 0;
+        let t = e ? (e.playing ?? e.online) :  0;
         (n.classList.toggle(`off`, !e),
           (n.querySelector(`b`).textContent = e
             ? t === void 0
@@ -1551,7 +1551,7 @@ function ge(e) {
       })
       .catch(() => void 0));
 }
-var $ = `c-5AdS4UtBk`;
+var $ = `aY2aqP_jO_o`;
 function _e(e) {
   let t = e.querySelector(`.frame`);
   e.querySelector(`.track`).onclick = () => {

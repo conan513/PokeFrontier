@@ -17,6 +17,8 @@ console.log("   -> OK! i18n initialized.");
 // 3. Switch language to 'hu'
 console.log("3. Switching language to 'hu'...");
 await setLang("hu");
+// Wait for async words/ background loader to populate
+await new Promise(r => setTimeout(r, 150));
 console.log("   -> OK! Active language set to 'hu'.");
 
 // 4. Test UI translations across all key areas
@@ -108,5 +110,40 @@ for (const [en, expected] of saidTests) {
   assert.strictEqual(actual, expected, `Mismatch for said text "${en}": expected "${expected}", got "${actual}"`);
 }
 console.log(`   -> OK! All ${saidTests.length} dialogue strings translated correctly.`);
+
+// 6. Test Quest & NPC dialogue strings
+console.log("6. Testing Quest titles and NPC dialogue translations...");
+const questTests = [
+  ["The Bird Census", "A madárszámlálás"],
+  ["Lost on the Quarry Road", "Eltévedve a kőfejtő úton"],
+  ["Bug Season", "Bogárszezon"],
+  ["The Burrow Study", "A járat-tanulmány"],
+  ["Oh, you've got a Pokédex now! Then you can help with my bird census.", "Ó, most már van Pokédexed! Akkor tudsz segíteni a madárszámlálásomban."],
+  ["Petrel: Hats on. Smile. You're salesmen, tourists, men waiting for a bus. Nobody looks twice at a man waiting for a bus.", "Petrel: Kalapokat fel. Mosolyogjatok. Kereskedők vagytok, turisták, buszra váró emberek. Senki sem néz meg kétszer egy férfit, aki a buszra vár."],
+  ["Giovanni: Quiet. All of you. The League thinks we're finished. They're wrong.", "Giovanni: Csendet! Mindannyian! A Liga azt hiszi, végeztünk. Ténykedésük téves."],
+];
+
+for (const [en, expected] of questTests) {
+  const actual = translateText(en);
+  assert.strictEqual(actual, expected, `Mismatch for quest text "${en}": expected "${expected}", got "${actual}"`);
+}
+console.log(`   -> OK! All ${questTests.length} sample quest and dialogue lines translated correctly.`);
+
+// 7. Test NPC UI Dialogues
+console.log("7. Testing NPC UI dialogue keys...");
+const npcUiTests = [
+  ["rooms.nurseWelcome", "Welcome to the Pokémon Center!", "[happy] Üdvözlünk a Pokémon Központban! Hadd lássam el a Pokémonjaidat egy pillanatra."],
+  ["rooms.nurseDone", "All done!", "[heart] …Készen is vagyunk! A Pokémonjaid újra makkegészségesek. Gyere vissza bármikor!"],
+  ["opening.aweEmber", "Look at that flame!", "[!] Hű, nézd azt a lángot! Igazi harcos, az biztos."],
+  ["phone.bragHi1", "Lucky you", "Á, te vagy az! Mázlista vagy, épp két győzelem között kaptál el."],
+  ["riding.cardRide", "{key}: ride", "{key}: lovaglás"],
+  ["cruise.promenadeDeck", "Promenade Deck", "Sétálófedélzet"],
+];
+
+for (const [key, fallback, expected] of npcUiTests) {
+  const actual = translate(key, fallback);
+  assert.strictEqual(actual, expected, `Mismatch for NPC UI key "${key}": expected "${expected}", got "${actual}"`);
+}
+console.log(`   -> OK! All ${npcUiTests.length} NPC UI keys translated correctly.`);
 
 console.log("=== ALL HUNGARIAN LOCALIZATION TESTS PASSED! ===");

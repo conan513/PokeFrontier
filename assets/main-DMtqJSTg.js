@@ -28764,7 +28764,7 @@ var nxe = { pct: 0, msg: `` },
       let s = document.createElement(`h1`);
       ((s.className = `mark`),
         s.setAttribute(`aria-label`, `Pokéfrontier`),
-        (s.innerHTML = `<span>p</span><i class="pokeball" aria-hidden="true"></i><span>kem</span><span class="tld">.onl</span>`));
+        (s.textContent = `Pokéfrontier`));
       let c = document.createElement(`div`);
       c.className = `card`;
       let l = document.createElement(`header`);
@@ -28877,7 +28877,6 @@ var nxe = { pct: 0, msg: `` },
         )),
         o.append(gu(), s, c, S),
         OS() && s.after(Hbe()),
-        PS(s),
         n)
       ) {
         let e = document.createElement(`p`);
@@ -63533,7 +63532,7 @@ function Sj(e) {
           ${e.length < 6 && !v() ? `<button type="button" class="go" data-go="newchar">${k(`title.newCharacter`, `New character`)}</button>` : ``}${!v() && oe(t.roles) ? `<div class="workshop"><div class="acts"><button type="button" data-work="review">${k(`title.review`, `Review submissions`)}</button></div></div>` : ``}${ie([`logout`, k(`title.logOut`, `Log out`)], ...(v() && !e.length ? [ae()] : []))}`;
         }
         if (
-          ((a.innerHTML = `<div class="box"><h1 class="mark" aria-label="Pokéfrontier">Pokéfrontier</h1><div class="panel">${r}<p class="note${u ? ` bad` : ``}" role="status">${M(l)}</p></div><div class="foot"><a class="live" href="${ore}" data-panel="${M(k(`title.panelOnlineStatus`, `Online status`))}"><b>${M(x)}</b> ${k(`title.status`, `Status`)}</a>${`<a class="discord" href="${zr}" target="_blank" rel="noopener">${k(`title.joinDiscord`, `Join the Discord`)}</a>`}<a href="${lre}" data-panel="${M(k(`title.panelChangelog`, `Changelog`))}">${k(`title.changelog`, `Changelog`)}${Gr ? ` ${M(Gr)}` : ``}</a><a href="${Br}" target="_blank" rel="noopener">${k(`title.wiki`, `Wiki`)}</a><a href="${ire}" data-panel="${M(k(`title.panelCredits`, `Credits`))}">${k(`title.credits`, `Credits`)}</a><a href="${cre}" target="_blank" rel="noopener">${k(`title.supportCreator`, `Support the creator`)}</a><a href="/?home" data-home>${k(`title.home`, `Home`)}</a></div><p class="legal">${k(`title.legal`, `Unofficial fan game, not affiliated with or endorsed by Nintendo, The Pokémon Company, GAME FREAK or Creatures. Pokémon © Nintendo / Creatures Inc. / GAME FREAK Inc.`)}</p></div>`),
+          ((a.innerHTML = `<div class="box"><h1 class="mark" aria-label="Pokéfrontier">Pokéfrontier</h1><div class="panel">${r}<p class="note${u ? ` bad` : ``}" role="status">${M(l)}</p></div><div class="foot"><a class="live" href="${ore}" data-panel="${M(k(`title.panelOnlineStatus`, `Online status`))}"><b>${M(x)}</b> ${k(`title.status`, `Status`)}</a>${``}<a href="${lre}" data-panel="${M(k(`title.panelChangelog`, `Changelog`))}">${k(`title.changelog`, `Changelog`)}${Gr ? ` ${M(Gr)}` : ``}</a><a href="${Br}" target="_blank" rel="noopener">${k(`title.wiki`, `Wiki`)}</a><a href="/?home" data-home>${k(`title.home`, `Home`)}</a></div><p class="legal">${k(`title.legal`, `Unofficial fan game, not affiliated with or endorsed by Nintendo, The Pokémon Company, GAME FREAK or Creatures. Pokémon © Nintendo / Creatures Inc. / GAME FREAK Inc.`)}</p></div>`),
           a.querySelector(`.box`)?.prepend(gu()),
           matchMedia(`(pointer: coarse)`).matches ||
             a.querySelector(`input:not([value]), input[value=""]`)?.focus(),
@@ -63948,7 +63947,7 @@ function Ej(e, t) {
     <div class="row"><span>${k(`game-tab.reportBug`, `Report a bug`)}</span><button type="button" data-g="report">${k(`game-tab.reportBugButton`, `Report a bug…`)}</button>
       <form data-f="report" hidden autocomplete="off"><textarea data-dvkb maxlength="4000" rows="4" placeholder="${k(`game-tab.wrongHint`, `What went wrong? A few words is plenty.`)}" aria-label="${k(`game-tab.wrongAria`, `What went wrong`)}"></textarea><div class="seg"><button type="submit">${k(`game-tab.send`, `Send`)}</button><button type="button" data-g="cancel">${k(`game-tab.cancel`, `Cancel`)}</button></div></form>
       <small class="note" data-v="rnote" role="status"></small>
-      <small class="note">${k(`game-tab.reportNote`, `Sends what you write along with the last few minutes of play (where you were, your party, any errors) and your device, so you don't have to explain it all.`)}${` ${k(`game-tab.discordPost`, `You can also post it, or an idea, on {link}.`, { link: `<a href="${zr}" target="_blank" rel="noopener">${k(`game-tab.ourDiscord`, `our Discord`)}</a>` })}`}</small></div>
+      <small class="note">${k(`game-tab.reportNote`, `Sends what you write along with the last few minutes of play (where you were, your party, any errors) and your device, so you don't have to explain it all.`)}</small></div>
     <h3>${k(`game-tab.startOver`, `Start over`)}</h3>
     <div class="row danger"><span>${k(`game-tab.startNewGame`, `Start a new game`)}</span><button type="button" data-g="newgame">${k(`game-tab.newGame`, `Start a new game…`)}</button>
       <div class="confirm" hidden role="alertdialog" aria-label="${k(`game-tab.newGameAsk`, `Start a new game?`)}"><p data-v="lost"></p><div class="seg"><button type="button" data-g="wipe" class="danger">${k(`game-tab.wipe`, `Delete my save and start over`)}</button><button type="button" data-g="cancel">${k(`game-tab.keepPlaying`, `Keep playing`)}</button></div></div>
@@ -66153,7 +66152,7 @@ var VM = 600,
       let t = document.createElement(`h1`);
       ((t.className = `mark`),
         t.setAttribute(`aria-label`, `Pokéfrontier`),
-        (t.innerHTML = `<span>p</span><i class="pokeball" aria-hidden="true"></i><span>kem</span><span class="tld">.onl</span>`),
+        (t.textContent = `Pokéfrontier`),
         (this.sceneEl.className = `scene`),
         this.sceneEl.setAttribute(`aria-hidden`, `true`));
       let n = document.createElement(`div`);
