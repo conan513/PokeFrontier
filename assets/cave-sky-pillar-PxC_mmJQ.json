@@ -1,0 +1,796 @@
+{
+ "name": "Sky Pillar",
+ "league": "hoenn",
+ "size": 192,
+ "base": 2,
+ "seaLevel": 0,
+ "ground": "cave",
+ "underground": true,
+ "wall": "rock",
+ "scatter": 0,
+ "wilderness": false,
+ "relief": false,
+ "start": [
+  20.5,
+  169.5
+ ],
+ "areas": [
+  {
+   "poly": [
+    [
+     -6,
+     -6
+    ],
+    [
+     198,
+     -6
+    ],
+    [
+     198,
+     198
+    ],
+    [
+     -6,
+     198
+    ]
+   ],
+   "mat": "rock"
+  },
+  {
+   "poly": [
+    [
+     10,
+     154
+    ],
+    [
+     182,
+     154
+    ],
+    [
+     182,
+     184
+    ],
+    [
+     10,
+     184
+    ]
+   ],
+   "mat": "cave"
+  },
+  {
+   "poly": [
+    [
+     142,
+     12
+    ],
+    [
+     182,
+     12
+    ],
+    [
+     182,
+     150
+    ],
+    [
+     142,
+     150
+    ]
+   ],
+   "mat": "cave"
+  },
+  {
+   "poly": [
+    [
+     10,
+     12
+    ],
+    [
+     138,
+     12
+    ],
+    [
+     138,
+     44
+    ],
+    [
+     10,
+     44
+    ]
+   ],
+   "mat": "cave"
+  },
+  {
+   "poly": [
+    [
+     10,
+     50
+    ],
+    [
+     46,
+     50
+    ],
+    [
+     46,
+     150
+    ],
+    [
+     10,
+     150
+    ]
+   ],
+   "mat": "cave"
+  },
+  {
+   "poly": [
+    [
+     56,
+     56
+    ],
+    [
+     134,
+     56
+    ],
+    [
+     134,
+     146
+    ],
+    [
+     56,
+     146
+    ]
+   ],
+   "mat": "cave"
+  },
+  {
+   "poly": [
+    [
+     137,
+     28
+    ],
+    [
+     143,
+     28
+    ],
+    [
+     143,
+     40
+    ],
+    [
+     137,
+     40
+    ]
+   ],
+   "mat": "cave"
+  },
+  {
+   "poly": [
+    [
+     45,
+     94
+    ],
+    [
+     57,
+     94
+    ],
+    [
+     57,
+     108
+    ],
+    [
+     45,
+     108
+    ]
+   ],
+   "mat": "cave"
+  },
+  {
+   "poly": [
+    [
+     60,
+     4
+    ],
+    [
+     80,
+     4
+    ],
+    [
+     80,
+     13
+    ],
+    [
+     60,
+     13
+    ]
+   ],
+   "mat": "cave"
+  }
+ ],
+ "plateaus": [
+  {
+   "poly": [
+    [
+     -6,
+     -6
+    ],
+    [
+     198,
+     -6
+    ],
+    [
+     198,
+     198
+    ],
+    [
+     -6,
+     198
+    ]
+   ],
+   "height": 44,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     10,
+     154
+    ],
+    [
+     182,
+     154
+    ],
+    [
+     182,
+     184
+    ],
+    [
+     10,
+     184
+    ]
+   ],
+   "height": 2,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     142,
+     12
+    ],
+    [
+     182,
+     12
+    ],
+    [
+     182,
+     150
+    ],
+    [
+     142,
+     150
+    ]
+   ],
+   "height": 8,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     10,
+     12
+    ],
+    [
+     138,
+     12
+    ],
+    [
+     138,
+     44
+    ],
+    [
+     10,
+     44
+    ]
+   ],
+   "height": 14,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     10,
+     50
+    ],
+    [
+     46,
+     50
+    ],
+    [
+     46,
+     150
+    ],
+    [
+     10,
+     150
+    ]
+   ],
+   "height": 20,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     56,
+     56
+    ],
+    [
+     134,
+     56
+    ],
+    [
+     134,
+     146
+    ],
+    [
+     56,
+     146
+    ]
+   ],
+   "height": 26,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     137,
+     28
+    ],
+    [
+     143,
+     28
+    ],
+    [
+     143,
+     40
+    ],
+    [
+     137,
+     40
+    ]
+   ],
+   "height": 14,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     45,
+     94
+    ],
+    [
+     57,
+     94
+    ],
+    [
+     57,
+     108
+    ],
+    [
+     45,
+     108
+    ]
+   ],
+   "height": 26,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     60,
+     4
+    ],
+    [
+     80,
+     4
+    ],
+    [
+     80,
+     13
+    ],
+    [
+     60,
+     13
+    ]
+   ],
+   "height": 14,
+   "edge": "cliff"
+  }
+ ],
+ "paths": [
+  {
+   "points": [
+    [
+     18,
+     169
+    ],
+    [
+     90,
+     170
+    ],
+    [
+     164,
+     170
+    ]
+   ],
+   "width": 4,
+   "mat": "pavement",
+   "border": "cobble"
+  },
+  {
+   "points": [
+    [
+     164,
+     170
+    ],
+    [
+     164,
+     140
+    ]
+   ],
+   "width": 4,
+   "mat": "pavement",
+   "border": "cobble"
+  },
+  {
+   "points": [
+    [
+     164,
+     140
+    ],
+    [
+     162,
+     80
+    ],
+    [
+     158,
+     22
+    ],
+    [
+     150,
+     22
+    ]
+   ],
+   "width": 4,
+   "mat": "pavement",
+   "border": "cobble"
+  },
+  {
+   "points": [
+    [
+     150,
+     22
+    ],
+    [
+     126,
+     22
+    ]
+   ],
+   "width": 4,
+   "mat": "pavement",
+   "border": "cobble"
+  },
+  {
+   "points": [
+    [
+     126,
+     22
+    ],
+    [
+     80,
+     26
+    ],
+    [
+     28,
+     34
+    ]
+   ],
+   "width": 4,
+   "mat": "pavement",
+   "border": "cobble"
+  },
+  {
+   "points": [
+    [
+     28,
+     34
+    ],
+    [
+     28,
+     64
+    ]
+   ],
+   "width": 4,
+   "mat": "pavement",
+   "border": "cobble"
+  },
+  {
+   "points": [
+    [
+     28,
+     64
+    ],
+    [
+     30,
+     100
+    ],
+    [
+     34,
+     130
+    ]
+   ],
+   "width": 4,
+   "mat": "pavement",
+   "border": "cobble"
+  },
+  {
+   "points": [
+    [
+     34,
+     130
+    ],
+    [
+     70,
+     130
+    ]
+   ],
+   "width": 4,
+   "mat": "pavement",
+   "border": "cobble"
+  },
+  {
+   "points": [
+    [
+     70,
+     130
+    ],
+    [
+     96,
+     110
+    ],
+    [
+     96,
+     66
+    ]
+   ],
+   "width": 4,
+   "mat": "pavement",
+   "border": "cobble"
+  }
+ ],
+ "places": [
+  {
+   "name": "Sky Pillar",
+   "poly": [
+    [
+     0,
+     0
+    ],
+    [
+     192,
+     0
+    ],
+    [
+     192,
+     192
+    ],
+    [
+     0,
+     192
+    ]
+   ],
+   "music": "cave-of-origin",
+   "blurb": "Inside the ancient tower: stairs worn into dips, floors that crack under a careless step, and wind whistling down from somewhere very high."
+  }
+ ],
+ "obstacles": [
+  {
+   "id": "pillar-dark-2f",
+   "kind": "dark",
+   "at": [
+    162,
+    80
+   ],
+   "r": 14,
+   "hint": "The second floor's windows were bricked up long ago. A light, or a Pokémon's glow, would show the way."
+  },
+  {
+   "id": "pillar-dark-4f",
+   "kind": "dark",
+   "at": [
+    28,
+    100
+   ],
+   "r": 12,
+   "hint": "Pitch dark, and the floor creaks. Something with a light would help."
+  },
+  {
+   "id": "pillar-rubble-3f",
+   "kind": "cracked",
+   "hint": "A heap of fallen masonry closes off an alcove. A heavy blow would clear it.",
+   "at": [
+    70.5,
+    12.5
+   ],
+   "r": 1,
+   "wall": {
+    "points": [
+     [
+      59.3,
+      12.5
+     ],
+     [
+      80.7,
+      12.5
+     ]
+    ],
+    "r": 1.2
+   }
+  }
+ ],
+ "items": [
+  {
+   "id": "pillar-tm30",
+   "x": 70.5,
+   "z": 7.5,
+   "item": "tm30"
+  },
+  {
+   "id": "pillar-1f-tag",
+   "x": 100.5,
+   "z": 178.5,
+   "item": "spellTag",
+   "hidden": true
+  },
+  {
+   "id": "pillar-2f-revive",
+   "x": 172.5,
+   "z": 110.5,
+   "item": "revive"
+  },
+  {
+   "id": "pillar-4f-nugget",
+   "x": 18.5,
+   "z": 142.5,
+   "item": "nugget",
+   "hidden": true
+  },
+  {
+   "id": "pillar-5f-restore",
+   "x": 124.5,
+   "z": 140.5,
+   "item": "fullRestore"
+  }
+ ],
+ "niches": [
+  {
+   "at": [
+    100,
+    100
+   ],
+   "r": 10,
+   "groups": 2,
+   "species": [
+    {
+     "national": 334,
+     "min": 46,
+     "max": 48
+    }
+   ]
+  },
+  {
+   "at": [
+    162,
+    56
+   ],
+   "r": 8,
+   "groups": 1,
+   "species": [
+    {
+     "national": 354,
+     "min": 45,
+     "max": 47
+    },
+    {
+     "national": 353,
+     "min": 44,
+     "max": 45
+    }
+   ]
+  }
+ ],
+ "discoveries": [
+  {
+   "id": "crumbled-floor",
+   "name": "The Crumbled Floor",
+   "at": [
+    134,
+    34
+   ],
+   "r": 6,
+   "blurb": "Half the third floor has fallen through. You can see the second floor six steps down, and a lot of old stone on it."
+  },
+  {
+   "id": "pillar-top-stair",
+   "name": "The Top Stair",
+   "at": [
+    96,
+    74
+   ],
+   "r": 8,
+   "blurb": "The last stair, open at the top. The wind pouring down it smells of rain and of something like cut metal."
+  }
+ ],
+ "caves": [
+  {
+   "id": "foot",
+   "at": [
+    10.5,
+    169.5
+   ],
+   "to": "pacifidlog",
+   "toAt": [501.5, 133.5],
+   "name": "Route 131"
+  },
+  {
+   "id": "summit",
+   "at": [
+    96.5,
+    56.5
+   ],
+   "to": "pacifidlog",
+   "toAt": [
+    505.5,
+    112.5
+   ],
+   "name": "Sky Pillar Summit"
+  }
+ ],
+ "signs": [
+  {
+   "x": 26.5,
+   "z": 160.5,
+   "text": [
+    "Sky Pillar",
+    "Mind the floors. The ones that sound hollow are."
+   ],
+   "kind": "notice"
+  }
+ ],
+ "wild": {
+  "budget": 60,
+  "pools": {
+   "cave": [
+    {
+     "national": 42,
+     "min": 44,
+     "max": 46
+    },
+    {
+     "national": 302,
+     "min": 44,
+     "max": 46,
+     "rare": 0
+    },
+    {
+     "national": 344,
+     "min": 45,
+     "max": 47
+    },
+    {
+     "national": 354,
+     "min": 45,
+     "max": 47
+    }
+   ]
+  }
+ }
+}

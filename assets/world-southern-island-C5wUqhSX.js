@@ -1,0 +1,1 @@
+var e=`/assets/world-southern-island-y_mAA5Ni.json`;export{e as default};

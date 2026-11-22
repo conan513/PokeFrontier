@@ -1,0 +1,473 @@
+{
+"name": "Goldenrod Gym",
+"size": 128,
+"base": 2,
+"seaLevel": 0,
+"ground": "planks",
+"start": [64.5, 84.5],
+"wild": {
+  "budget": 0
+ },
+"plateaus": [
+  {
+   "poly": [
+    [-8, 88],
+    [30, 88],
+    [64, 88],
+    [98, 88],
+    [136, 88],
+    [140, 112],
+    [136, 136],
+    [64, 140],
+    [-8, 136],
+    [-12, 112]
+   ],
+   "height": 0.5,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [-10, 85],
+    [30, 86],
+    [64, 86],
+    [98, 86],
+    [138, 85],
+    [138, 88.5],
+    [64, 88],
+    [-10, 88.5]
+   ],
+   "height": 2.8,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [-10, -10],
+    [40, -14],
+    [90, -12],
+    [138, -8],
+    [140, 40],
+    [136, 86],
+    [-8, 86],
+    [-12, 40]
+   ],
+   "height": 11,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [30, 22],
+    [36, 16],
+    [64, 15],
+    [92, 16],
+    [98, 22],
+    [99, 54],
+    [98, 86],
+    [64, 86],
+    [30, 86],
+    [29, 54]
+   ],
+   "height": 2,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [32, 28],
+    [35, 26],
+    [42, 26],
+    [45, 28],
+    [45, 60],
+    [42, 62],
+    [35, 62],
+    [32, 60]
+   ],
+   "height": 3.4,
+   "edge": "slope",
+   "slope": 4
+  },
+  {
+   "poly": [
+    [83, 28],
+    [86, 26],
+    [93, 26],
+    [96, 28],
+    [96, 60],
+    [93, 62],
+    [86, 62],
+    [83, 60]
+   ],
+   "height": 3.4,
+   "edge": "slope",
+   "slope": 4
+  }
+ ],
+"areas": [
+  {
+   "poly": [
+    [-8, -8],
+    [136, -8],
+    [136, 88],
+    [-8, 88]
+   ],
+   "mat": "rock"
+  },
+  {
+   "poly": [
+    [-8, 88],
+    [136, 88],
+    [136, 136],
+    [-8, 136]
+   ],
+   "mat": "cave"
+  },
+  {
+   "poly": [
+    [30, 16],
+    [98, 16],
+    [98, 86],
+    [30, 86]
+   ],
+   "mat": "cobble"
+  },
+  {
+   "poly": [
+    [50, 24],
+    [78, 24],
+    [78, 62],
+    [50, 62]
+   ],
+   "mat": "pavement"
+  },
+  {
+   "poly": [
+    [50, 24],
+    [78, 24],
+    [78, 25],
+    [50, 25]
+   ],
+   "mat": "cobble"
+  },
+  {
+   "poly": [
+    [50, 61],
+    [78, 61],
+    [78, 62],
+    [50, 62]
+   ],
+   "mat": "cobble"
+  },
+  {
+   "poly": [
+    [50, 24],
+    [51, 24],
+    [51, 62],
+    [50, 62]
+   ],
+   "mat": "cobble"
+  },
+  {
+   "poly": [
+    [77, 24],
+    [78, 24],
+    [78, 62],
+    [77, 62]
+   ],
+   "mat": "cobble"
+  },
+  {
+   "poly": [
+    [32, 26],
+    [45, 26],
+    [45, 62],
+    [32, 62]
+   ],
+   "mat": "planks"
+  },
+  {
+   "poly": [
+    [83, 26],
+    [96, 26],
+    [96, 62],
+    [83, 62]
+   ],
+   "mat": "planks"
+  },
+  {
+   "poly": [
+    [55.64, 26.73],
+    [64.0, 26.84],
+    [72.36, 26.61],
+    [75.9, 30.96],
+    [76.48, 43.5],
+    [76.94, 56.04],
+    [72.36, 62.1],
+    [64.0, 61.9],
+    [55.64, 61.42],
+    [52.17, 56.04],
+    [52.65, 43.5],
+    [52.85, 30.96]
+   ],
+   "mat": "planks"
+  }
+ ],
+"buildings": [
+  {
+   "x": 34.5,
+   "z": 29.75,
+   "w": 4,
+   "d": 2.5,
+   "model": "poke_c_bench",
+   "interior": "none"
+  },
+  {
+   "x": 34.5,
+   "z": 36.75,
+   "w": 4,
+   "d": 2.5,
+   "model": "poke_c_bench",
+   "interior": "none"
+  },
+  {
+   "x": 34.5,
+   "z": 43.75,
+   "w": 4,
+   "d": 2.5,
+   "model": "poke_c_bench",
+   "interior": "none"
+  },
+  {
+   "x": 34.5,
+   "z": 50.75,
+   "w": 4,
+   "d": 2.5,
+   "model": "poke_c_bench",
+   "interior": "none"
+  },
+  {
+   "x": 39.5,
+   "z": 29.75,
+   "w": 4,
+   "d": 2.5,
+   "model": "poke_c_bench",
+   "interior": "none"
+  },
+  {
+   "x": 39.5,
+   "z": 36.75,
+   "w": 4,
+   "d": 2.5,
+   "model": "poke_c_bench",
+   "interior": "none"
+  },
+  {
+   "x": 39.5,
+   "z": 43.75,
+   "w": 4,
+   "d": 2.5,
+   "model": "poke_c_bench",
+   "interior": "none"
+  },
+  {
+   "x": 39.5,
+   "z": 50.75,
+   "w": 4,
+   "d": 2.5,
+   "model": "poke_c_bench",
+   "interior": "none"
+  },
+  {
+   "x": 85.5,
+   "z": 29.75,
+   "w": 4,
+   "d": 2.5,
+   "model": "poke_c_bench",
+   "interior": "none"
+  },
+  {
+   "x": 85.5,
+   "z": 36.75,
+   "w": 4,
+   "d": 2.5,
+   "model": "poke_c_bench",
+   "interior": "none"
+  },
+  {
+   "x": 85.5,
+   "z": 43.75,
+   "w": 4,
+   "d": 2.5,
+   "model": "poke_c_bench",
+   "interior": "none"
+  },
+  {
+   "x": 85.5,
+   "z": 50.75,
+   "w": 4,
+   "d": 2.5,
+   "model": "poke_c_bench",
+   "interior": "none"
+  },
+  {
+   "x": 90.5,
+   "z": 29.75,
+   "w": 4,
+   "d": 2.5,
+   "model": "poke_c_bench",
+   "interior": "none"
+  },
+  {
+   "x": 90.5,
+   "z": 36.75,
+   "w": 4,
+   "d": 2.5,
+   "model": "poke_c_bench",
+   "interior": "none"
+  },
+  {
+   "x": 90.5,
+   "z": 43.75,
+   "w": 4,
+   "d": 2.5,
+   "model": "poke_c_bench",
+   "interior": "none"
+  },
+  {
+   "x": 90.5,
+   "z": 50.75,
+   "w": 4,
+   "d": 2.5,
+   "model": "poke_c_bench",
+   "interior": "none"
+  },
+  {
+   "x": 41.0,
+   "z": 16.5,
+   "w": 6,
+   "d": 5.3,
+   "model": "poke_c_light",
+   "interior": "none"
+  },
+  {
+   "x": 82.0,
+   "z": 16.5,
+   "w": 6,
+   "d": 5.3,
+   "model": "poke_c_light",
+   "interior": "none"
+  },
+  {
+   "x": 41.0,
+   "z": 63.0,
+   "w": 6,
+   "d": 5.3,
+   "model": "poke_c_light",
+   "interior": "none"
+  },
+  {
+   "x": 82.0,
+   "z": 63.0,
+   "w": 6,
+   "d": 5.3,
+   "model": "poke_c_light",
+   "interior": "none"
+  },
+  {
+   "x": 50.5,
+   "z": 17.0,
+   "w": 4,
+   "d": 2.4,
+   "model": "ko_flag",
+   "interior": "none"
+  },
+  {
+   "x": 62.5,
+   "z": 17.0,
+   "w": 4,
+   "d": 2.4,
+   "model": "ko_flag",
+   "interior": "none"
+  },
+  {
+   "x": 74.5,
+   "z": 17.0,
+   "w": 4,
+   "d": 2.4,
+   "model": "ko_flag",
+   "interior": "none"
+  },
+  {
+   "x": 60.2,
+   "z": 42.2,
+   "w": 2.6,
+   "d": 2.6,
+   "model": "kk_tourou",
+   "interior": "none"
+  },
+  {
+   "x": 66.2,
+   "z": 42.2,
+   "w": 2.6,
+   "d": 2.6,
+   "model": "kk_tourou",
+   "interior": "none"
+  }
+ ],
+"places": [
+  {
+   "name": "Goldenrod Gym",
+   "poly": [
+    [30, 16],
+    [98, 16],
+    [98, 86],
+    [30, 86]
+   ],
+   "music": "johto-gym",
+   "blurb": "Whitney's Gym, her Miltank's stage: a raised wooden stage carries the whole field, with gentle ramps on every side. High ground for whoever holds it, two stone lanterns up top for cover, and the crowd on the galleries."
+  }
+ ],
+"scatter": 0,
+"wilderness": false,
+"sheer": [
+  {
+   "poly": [
+    [-8, -8],
+    [136, -8],
+    [136, 15],
+    [-8, 15]
+   ]
+  },
+  {
+   "poly": [
+    [-8, 86],
+    [136, 86],
+    [136, 136],
+    [-8, 136]
+   ]
+  },
+  {
+   "poly": [
+    [-8, -8],
+    [29, -8],
+    [29, 136],
+    [-8, 136]
+   ]
+  },
+  {
+   "poly": [
+    [99, -8],
+    [136, -8],
+    [136, 136],
+    [99, 136]
+   ]
+  }
+ ],
+"arena": {"lid":"g03yuka_a@0,0,64,64",
+  "cover": [50, 24, 78, 62.1],
+  "marks": [
+   [64.5, 56.5],
+   [64.5, 30.5]
+  ],
+  "door": [64.5, 84.5],
+  "guide": [59.5, 81.5],
+  "queue": [69.5, 79.5]
+ }
+}

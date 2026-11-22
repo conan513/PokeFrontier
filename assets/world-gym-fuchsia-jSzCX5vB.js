@@ -1,0 +1,1 @@
+var e=`/assets/world-gym-fuchsia.spec-8sZI_uuc.json`;export{e as default};

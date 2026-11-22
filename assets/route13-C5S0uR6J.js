@@ -1,0 +1,1 @@
+var e=`/assets/route13-Dz3dCVdv.json`;export{e as default};

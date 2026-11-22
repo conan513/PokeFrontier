@@ -1,0 +1,14 @@
+const origin='http://127.0.0.1:8082';
+const suffix=Math.random().toString(36).slice(2,8);
+const reg=await fetch(origin+'/api/register',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({username:'s_'+suffix,password:'Social123!'})});
+const session=await reg.json();
+const charRes=await fetch(origin+'/api/characters',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+session.token},body:JSON.stringify({name:'Social'})});
+const char=await charRes.json();
+const headers={authorization:'Bearer '+session.token,'content-type':'application/json'};
+await fetch(origin+'/api/friends?char='+char.id,{method:'PUT',headers,body:JSON.stringify({friends:['friend-one','friend-two']})});
+await fetch(origin+'/api/guild?char='+char.id,{method:'PUT',headers,body:JSON.stringify({guild:'Rangers',role:'Cadet'})});
+await fetch(origin+'/api/mounts?char='+char.id,{method:'PUT',headers,body:JSON.stringify({riding:false,flying:true,species:'Pidgeot',place:'ride:air-violet-olivine'})});
+const friends=await (await fetch(origin+'/api/friends?char='+char.id,{headers})).json();
+const guild=await (await fetch(origin+'/api/guild?char='+char.id,{headers})).json();
+const mount=await (await fetch(origin+'/api/mounts?char='+char.id,{headers})).json();
+console.log(JSON.stringify({friends,guild,mount},null,2));

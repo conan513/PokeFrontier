@@ -1,0 +1,11 @@
+const origin='http://127.0.0.1:8082';
+const suffix=Math.random().toString(36).slice(2,8);
+const reg=await fetch(origin+'/api/register',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({username:'g_'+suffix,password:'Gym12345!'})});
+const session=await reg.json();
+const charRes=await fetch(origin+'/api/characters',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+session.token},body:JSON.stringify({name:'Gym'})});
+const char=await charRes.json();
+const headers={authorization:'Bearer '+session.token,'content-type':'application/json'};
+await fetch(origin+'/api/gym-state?char='+char.id,{method:'PUT',headers,body:JSON.stringify({badges:['Zephyr'],league:null,tower:{streak:2}})});
+await fetch(origin+'/api/economy?char='+char.id,{method:'PUT',headers,body:JSON.stringify({money:5000,stall:{name:'Bell Stall'},inventory:['Oran Berry']})});
+await fetch(origin+'/api/world-events',{method:'PUT',headers,body:JSON.stringify({id:'bell-quarry-outbreak',type:'outbreak',region:'bell-quarry',state:'active'})});
+console.log(JSON.stringify({gym:await (await fetch(origin+'/api/gym-state?char='+char.id,{headers})).json(),economy:await (await fetch(origin+'/api/economy?char='+char.id,{headers})).json(),events:await (await fetch(origin+'/api/world-events',{headers})).json()},null,2));

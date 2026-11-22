@@ -1,0 +1,75 @@
+{
+ "name": "Cianwood Gym",
+ "size": 128,
+ "base": 2,
+ "seaLevel": 0,
+ "ground": "rock",
+ "start": [64.5,84.5],
+ "scatter": 0,
+ "wilderness": false,
+ "wild": {"budget":0},
+ "plateaus": [
+  {"poly":[[-8,88],[136,88],[136,136],[-8,136]],"height":0.5,"edge":"cliff"},
+  {"poly":[[-8,86],[136,86],[136,88],[-8,88]],"height":2.8,"edge":"cliff"},
+  {"poly":[[-8,-8],[136,-8],[136,86],[-8,86]],"height":11,"edge":"cliff"},
+  {"poly":[[30,16],[98,16],[98,86],[30,86]],"height":2,"edge":"cliff"},
+  {"poly":[[32,26],[45,26],[45,62],[32,62]],"height":3.4,"edge":"slope"},
+  {"poly":[[83,26],[96,26],[96,62],[83,62]],"height":3.4,"edge":"slope"},
+  {"poly":[[58,17],[70,17],[70,23],[58,23]],"height":-0.3,"edge":"slope","slope":8},
+  {"poly":[[51,38],[56,38],[56,48],[51,48]],"height":3.6,"edge":"slope"},
+  {"poly":[[73,38],[78,38],[78,48],[73,48]],"height":3.6,"edge":"slope"}
+ ],
+ "sheer": [
+  {"poly":[[-8,-8],[136,-8],[136,15],[-8,15]]},
+  {"poly":[[-8,86],[136,86],[136,136],[-8,136]]},
+  {"poly":[[-8,-8],[29,-8],[29,136],[-8,136]]},
+  {"poly":[[99,-8],[136,-8],[136,136],[99,136]]}
+ ],
+ "areas": [
+  {"poly":[[30,16],[98,16],[98,86],[30,86]],"mat":"cobble"},
+  {"poly":[[-8,87],[136,87],[136,136],[-8,136]],"mat":"cave"},
+  {"poly":[[50,24],[78,24],[78,62],[50,62]],"mat":"planks"},
+  {"poly":[[56,17],[72,17],[72,24],[56,24]],"mat":"gravel"},
+  {"poly":[[32,26],[45,26],[45,62],[32,62]],"mat":"cobble"},
+  {"poly":[[83,26],[96,26],[96,62],[83,62]],"mat":"cobble"},
+  {"poly":[[50,24],[78,24],[78,25],[50,25]],"mat":"pavement"},
+  {"poly":[[50,61],[78,61],[78,62],[50,62]],"mat":"pavement"},
+  {"poly":[[50,24],[51,24],[51,62],[50,62]],"mat":"pavement"},
+  {"poly":[[77,24],[78,24],[78,62],[77,62]],"mat":"pavement"},
+  {"poly":[[50,43],[78,43],[78,44],[50,44]],"mat":"pavement"},
+  {"poly":[[62,54],[67,54],[67,59],[62,59]],"mat":"pavement"},
+  {"poly":[[62,28],[67,28],[67,33],[62,33]],"mat":"pavement"}
+ ],
+ "terrains": [
+  {"poly":[[52,14],[76,14],[76,26],[52,26]],"kind":"misty"}
+ ],
+ "places": [
+  {"name":"Cianwood Gym","poly":[[30,16],[98,16],[98,86],[30,86]],"music":"johto-gym","blurb":"Chuck's dojo under a waterfall. The falls hang a mist over the back of the field, the stone is worn smooth, and the galleries watch from the sides."}
+ ],
+ "buildings": [
+  {"x":34.5,"z":29.75,"w":4,"d":2.5,"model":"poke_c_bench","interior":"none"},
+  {"x":39.5,"z":29.75,"w":4,"d":2.5,"model":"poke_c_bench","interior":"none"},
+  {"x":34.5,"z":36.75,"w":4,"d":2.5,"model":"poke_c_bench","interior":"none"},
+  {"x":39.5,"z":36.75,"w":4,"d":2.5,"model":"poke_c_bench","interior":"none"},
+  {"x":34.5,"z":43.75,"w":4,"d":2.5,"model":"poke_c_bench","interior":"none"},
+  {"x":39.5,"z":43.75,"w":4,"d":2.5,"model":"poke_c_bench","interior":"none"},
+  {"x":34.5,"z":50.75,"w":4,"d":2.5,"model":"poke_c_bench","interior":"none"},
+  {"x":39.5,"z":50.75,"w":4,"d":2.5,"model":"poke_c_bench","interior":"none"},
+  {"x":84.5,"z":29.75,"w":4,"d":2.5,"model":"poke_c_bench","interior":"none"},
+  {"x":89.5,"z":29.75,"w":4,"d":2.5,"model":"poke_c_bench","interior":"none"},
+  {"x":84.5,"z":36.75,"w":4,"d":2.5,"model":"poke_c_bench","interior":"none"},
+  {"x":89.5,"z":36.75,"w":4,"d":2.5,"model":"poke_c_bench","interior":"none"},
+  {"x":84.5,"z":43.75,"w":4,"d":2.5,"model":"poke_c_bench","interior":"none"},
+  {"x":89.5,"z":43.75,"w":4,"d":2.5,"model":"poke_c_bench","interior":"none"},
+  {"x":84.5,"z":50.75,"w":4,"d":2.5,"model":"poke_c_bench","interior":"none"},
+  {"x":89.5,"z":50.75,"w":4,"d":2.5,"model":"poke_c_bench","interior":"none"},
+  {"x":35.0,"z":17.35,"w":6,"d":5.3,"model":"poke_c_light","interior":"none"},
+  {"x":87.0,"z":17.35,"w":6,"d":5.3,"model":"poke_c_light","interior":"none"},
+  {"x":50.65,"z":17.8,"w":4.7,"d":4.4,"model":"fu_rock","interior":"none"},
+  {"x":73.65,"z":17.8,"w":4.7,"d":4.4,"model":"fu_rock","interior":"none"},
+  {"x":39.0,"z":21.0,"w":2.6,"d":2.6,"model":"kk_tourou","interior":"none"},
+  {"x":89.0,"z":21.0,"w":2.6,"d":2.6,"model":"kk_tourou","interior":"none"}
+ ],
+ "arena": {"lid":"mg6_pt02@0,0,32,32",
+  "cover": [50, 24, 78, 62],"marks":[[64.5,56.5],[64.5,30.5]],"door":[64.5,84.5],"guide":[59.5,81.5],"queue":[69.5,79.5]}
+}

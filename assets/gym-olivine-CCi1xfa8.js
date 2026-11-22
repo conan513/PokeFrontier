@@ -1,0 +1,1 @@
+var e=`/assets/gym-olivine-CszdSXRn.json`;export{e as default};

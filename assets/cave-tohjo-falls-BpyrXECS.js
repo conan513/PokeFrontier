@@ -1,0 +1,1 @@
+var e=`/assets/cave-tohjo-falls-BDkd8TAC.json`;export{e as default};

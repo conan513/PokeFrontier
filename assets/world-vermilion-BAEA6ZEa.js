@@ -1,0 +1,1 @@
+var e=`/assets/world-vermilion-BonW8Wnt.json`;export{e as default};

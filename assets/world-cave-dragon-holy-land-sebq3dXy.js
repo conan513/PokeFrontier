@@ -1,0 +1,1 @@
+var e=`/assets/world-cave-dragon-holy-land.spec-UWwQm_Y6.json`;export{e as default};

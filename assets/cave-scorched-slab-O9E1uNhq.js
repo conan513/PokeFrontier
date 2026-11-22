@@ -1,0 +1,1 @@
+var e=`/assets/cave-scorched-slab-DNr2vvmr.json`;export{e as default};

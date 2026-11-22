@@ -1,0 +1,1 @@
+var e=`/assets/world-mauville-DfI7Dhk-.json`;export{e as default};

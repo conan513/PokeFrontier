@@ -1,0 +1,1 @@
+var e=`/assets/eterna-DK6Wei_j.json`;export{e as default};

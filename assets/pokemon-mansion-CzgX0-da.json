@@ -1,0 +1,3531 @@
+{
+ "name": "Pokémon Mansion",
+ "size": 256,
+ "base": 0,
+ "seaLevel": -20,
+ "ground": "cave",
+ "start": [
+  46,
+  82
+ ],
+ "scatter": 0,
+ "wilderness": false,
+ "relief": false,
+ "places": [
+  {
+   "name": "Pokémon Mansion 1F",
+   "music": "pokemon-mansion",
+   "poly": [
+    [
+     0,
+     0
+    ],
+    [
+     92,
+     0
+    ],
+    [
+     92,
+     92
+    ],
+    [
+     0,
+     92
+    ]
+   ]
+  },
+  {
+   "name": "Pokémon Mansion 2F",
+   "music": "pokemon-mansion",
+   "poly": [
+    [
+     124,
+     0
+    ],
+    [
+     216,
+     0
+    ],
+    [
+     216,
+     92
+    ],
+    [
+     124,
+     92
+    ]
+   ]
+  },
+  {
+   "name": "Pokémon Mansion 3F",
+   "music": "pokemon-mansion",
+   "poly": [
+    [
+     0,
+     124
+    ],
+    [
+     92,
+     124
+    ],
+    [
+     92,
+     216
+    ],
+    [
+     0,
+     216
+    ]
+   ]
+  },
+  {
+   "name": "Pokémon Mansion B1F",
+   "music": "pokemon-mansion",
+   "poly": [
+    [
+     124,
+     124
+    ],
+    [
+     216,
+     124
+    ],
+    [
+     216,
+     216
+    ],
+    [
+     124,
+     216
+    ]
+   ]
+  }
+ ],
+ "caves": [
+  {
+   "id": "1f-stairs-0",
+   "at": [
+    45.5,
+    46.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    170,
+    51.0
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "2f-stairs-1",
+   "at": [
+    169.5,
+    46.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    51.0
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "1f-stairs-2",
+   "at": [
+    46.5,
+    46.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    170,
+    51.0
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "2f-stairs-3",
+   "at": [
+    170.5,
+    46.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    51.0
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "door-4",
+   "at": [
+    43.5,
+    87.5
+   ],
+   "to": "cinnabar",
+   "toAt": [
+    180.5,
+    865.5
+   ],
+   "name": "Cinnabar Island"
+  },
+  {
+   "id": "door-5",
+   "at": [
+    44.5,
+    87.5
+   ],
+   "to": "cinnabar",
+   "toAt": [
+    180.5,
+    865.5
+   ],
+   "name": "Cinnabar Island"
+  },
+  {
+   "id": "door-6",
+   "at": [
+    45.5,
+    87.5
+   ],
+   "to": "cinnabar",
+   "toAt": [
+    180.5,
+    865.5
+   ],
+   "name": "Cinnabar Island"
+  },
+  {
+   "id": "door-7",
+   "at": [
+    46.5,
+    87.5
+   ],
+   "to": "cinnabar",
+   "toAt": [
+    180.5,
+    865.5
+   ],
+   "name": "Cinnabar Island"
+  },
+  {
+   "id": "door-8",
+   "at": [
+    47.5,
+    87.5
+   ],
+   "to": "cinnabar",
+   "toAt": [
+    180.5,
+    865.5
+   ],
+   "name": "Cinnabar Island"
+  },
+  {
+   "id": "door-9",
+   "at": [
+    48.5,
+    87.5
+   ],
+   "to": "cinnabar",
+   "toAt": [
+    180.5,
+    865.5
+   ],
+   "name": "Cinnabar Island"
+  },
+  {
+   "id": "1f-stairs-10",
+   "at": [
+    45.5,
+    4.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    170,
+    133.0
+   ],
+   "name": "Pokémon Mansion B1F"
+  },
+  {
+   "id": "b1f-stairs-11",
+   "at": [
+    169.5,
+    128.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    9.0
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "1f-stairs-12",
+   "at": [
+    46.5,
+    4.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    170,
+    133.0
+   ],
+   "name": "Pokémon Mansion B1F"
+  },
+  {
+   "id": "b1f-stairs-13",
+   "at": [
+    170.5,
+    128.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    9.0
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "2f-stairs-14",
+   "at": [
+    169.5,
+    4.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    133.0
+   ],
+   "name": "Pokémon Mansion 3F"
+  },
+  {
+   "id": "3f-stairs-15",
+   "at": [
+    45.5,
+    128.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    170,
+    9.0
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "2f-stairs-16",
+   "at": [
+    170.5,
+    4.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    133.0
+   ],
+   "name": "Pokémon Mansion 3F"
+  },
+  {
+   "id": "3f-stairs-17",
+   "at": [
+    46.5,
+    128.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    170,
+    9.0
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-18",
+   "at": [
+    38.5,
+    186.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-19",
+   "at": [
+    39.5,
+    186.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-20",
+   "at": [
+    40.5,
+    186.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-21",
+   "at": [
+    41.5,
+    186.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-22",
+   "at": [
+    42.5,
+    186.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-23",
+   "at": [
+    43.5,
+    186.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-24",
+   "at": [
+    44.5,
+    186.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-25",
+   "at": [
+    45.5,
+    186.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-26",
+   "at": [
+    46.5,
+    186.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-27",
+   "at": [
+    47.5,
+    186.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-28",
+   "at": [
+    48.5,
+    186.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-29",
+   "at": [
+    49.5,
+    186.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-30",
+   "at": [
+    50.5,
+    186.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-31",
+   "at": [
+    51.5,
+    186.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-32",
+   "at": [
+    52.5,
+    186.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-33",
+   "at": [
+    53.5,
+    186.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-34",
+   "at": [
+    38.5,
+    187.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-35",
+   "at": [
+    39.5,
+    187.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-36",
+   "at": [
+    40.5,
+    187.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-37",
+   "at": [
+    41.5,
+    187.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-38",
+   "at": [
+    42.5,
+    187.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-39",
+   "at": [
+    43.5,
+    187.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-40",
+   "at": [
+    44.5,
+    187.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-41",
+   "at": [
+    45.5,
+    187.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-42",
+   "at": [
+    46.5,
+    187.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-43",
+   "at": [
+    47.5,
+    187.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-44",
+   "at": [
+    48.5,
+    187.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-45",
+   "at": [
+    49.5,
+    187.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-46",
+   "at": [
+    50.5,
+    187.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-47",
+   "at": [
+    51.5,
+    187.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-48",
+   "at": [
+    52.5,
+    187.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-49",
+   "at": [
+    53.5,
+    187.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-50",
+   "at": [
+    38.5,
+    188.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-51",
+   "at": [
+    39.5,
+    188.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-52",
+   "at": [
+    40.5,
+    188.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-53",
+   "at": [
+    41.5,
+    188.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-54",
+   "at": [
+    42.5,
+    188.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-55",
+   "at": [
+    43.5,
+    188.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-56",
+   "at": [
+    44.5,
+    188.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-57",
+   "at": [
+    45.5,
+    188.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-58",
+   "at": [
+    46.5,
+    188.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-59",
+   "at": [
+    47.5,
+    188.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-60",
+   "at": [
+    48.5,
+    188.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-61",
+   "at": [
+    49.5,
+    188.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-62",
+   "at": [
+    50.5,
+    188.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-63",
+   "at": [
+    51.5,
+    188.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-64",
+   "at": [
+    52.5,
+    188.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-65",
+   "at": [
+    53.5,
+    188.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-66",
+   "at": [
+    38.5,
+    189.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-67",
+   "at": [
+    39.5,
+    189.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-68",
+   "at": [
+    40.5,
+    189.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-69",
+   "at": [
+    41.5,
+    189.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-70",
+   "at": [
+    42.5,
+    189.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-71",
+   "at": [
+    43.5,
+    189.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-72",
+   "at": [
+    44.5,
+    189.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-73",
+   "at": [
+    45.5,
+    189.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-74",
+   "at": [
+    46.5,
+    189.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-75",
+   "at": [
+    47.5,
+    189.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-76",
+   "at": [
+    48.5,
+    189.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-77",
+   "at": [
+    49.5,
+    189.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-78",
+   "at": [
+    50.5,
+    189.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-79",
+   "at": [
+    51.5,
+    189.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-80",
+   "at": [
+    52.5,
+    189.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-81",
+   "at": [
+    53.5,
+    189.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-82",
+   "at": [
+    38.5,
+    190.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-83",
+   "at": [
+    39.5,
+    190.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-84",
+   "at": [
+    40.5,
+    190.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-85",
+   "at": [
+    41.5,
+    190.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-86",
+   "at": [
+    42.5,
+    190.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-87",
+   "at": [
+    43.5,
+    190.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-88",
+   "at": [
+    44.5,
+    190.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-89",
+   "at": [
+    45.5,
+    190.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-90",
+   "at": [
+    46.5,
+    190.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-91",
+   "at": [
+    47.5,
+    190.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-92",
+   "at": [
+    48.5,
+    190.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-93",
+   "at": [
+    49.5,
+    190.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-94",
+   "at": [
+    50.5,
+    190.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-95",
+   "at": [
+    51.5,
+    190.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-96",
+   "at": [
+    52.5,
+    190.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-97",
+   "at": [
+    53.5,
+    190.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-98",
+   "at": [
+    38.5,
+    191.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-99",
+   "at": [
+    39.5,
+    191.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-100",
+   "at": [
+    40.5,
+    191.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-101",
+   "at": [
+    41.5,
+    191.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-102",
+   "at": [
+    42.5,
+    191.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-103",
+   "at": [
+    43.5,
+    191.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-104",
+   "at": [
+    44.5,
+    191.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-105",
+   "at": [
+    45.5,
+    191.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-106",
+   "at": [
+    46.5,
+    191.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-107",
+   "at": [
+    47.5,
+    191.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-108",
+   "at": [
+    48.5,
+    191.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-109",
+   "at": [
+    49.5,
+    191.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-110",
+   "at": [
+    50.5,
+    191.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-111",
+   "at": [
+    51.5,
+    191.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-112",
+   "at": [
+    52.5,
+    191.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-113",
+   "at": [
+    53.5,
+    191.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-114",
+   "at": [
+    38.5,
+    192.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-115",
+   "at": [
+    39.5,
+    192.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-116",
+   "at": [
+    40.5,
+    192.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-117",
+   "at": [
+    41.5,
+    192.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-118",
+   "at": [
+    42.5,
+    192.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-119",
+   "at": [
+    43.5,
+    192.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-120",
+   "at": [
+    44.5,
+    192.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-121",
+   "at": [
+    45.5,
+    192.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-122",
+   "at": [
+    46.5,
+    192.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-123",
+   "at": [
+    47.5,
+    192.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-124",
+   "at": [
+    48.5,
+    192.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-125",
+   "at": [
+    49.5,
+    192.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-126",
+   "at": [
+    50.5,
+    192.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-127",
+   "at": [
+    51.5,
+    192.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-128",
+   "at": [
+    52.5,
+    192.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-129",
+   "at": [
+    53.5,
+    192.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-130",
+   "at": [
+    38.5,
+    193.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-131",
+   "at": [
+    39.5,
+    193.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-132",
+   "at": [
+    40.5,
+    193.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-133",
+   "at": [
+    41.5,
+    193.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-134",
+   "at": [
+    42.5,
+    193.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-135",
+   "at": [
+    43.5,
+    193.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-136",
+   "at": [
+    44.5,
+    193.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-137",
+   "at": [
+    45.5,
+    193.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-138",
+   "at": [
+    46.5,
+    193.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-139",
+   "at": [
+    47.5,
+    193.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-140",
+   "at": [
+    48.5,
+    193.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-141",
+   "at": [
+    49.5,
+    193.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-142",
+   "at": [
+    50.5,
+    193.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-143",
+   "at": [
+    51.5,
+    193.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-144",
+   "at": [
+    52.5,
+    193.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-145",
+   "at": [
+    53.5,
+    193.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    46,
+    75
+   ],
+   "name": "Pokémon Mansion 1F"
+  },
+  {
+   "id": "3f-hole-146",
+   "at": [
+    8.5,
+    178.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-147",
+   "at": [
+    9.5,
+    178.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-148",
+   "at": [
+    10.5,
+    178.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-149",
+   "at": [
+    11.5,
+    178.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-150",
+   "at": [
+    12.5,
+    178.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-151",
+   "at": [
+    13.5,
+    178.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-152",
+   "at": [
+    14.5,
+    178.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-153",
+   "at": [
+    15.5,
+    178.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-154",
+   "at": [
+    16.5,
+    178.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-155",
+   "at": [
+    17.5,
+    178.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-156",
+   "at": [
+    8.5,
+    179.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-157",
+   "at": [
+    9.5,
+    179.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-158",
+   "at": [
+    10.5,
+    179.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-159",
+   "at": [
+    11.5,
+    179.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-160",
+   "at": [
+    12.5,
+    179.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-161",
+   "at": [
+    13.5,
+    179.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-162",
+   "at": [
+    14.5,
+    179.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-163",
+   "at": [
+    15.5,
+    179.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-164",
+   "at": [
+    16.5,
+    179.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-165",
+   "at": [
+    17.5,
+    179.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-166",
+   "at": [
+    8.5,
+    180.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-167",
+   "at": [
+    9.5,
+    180.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-168",
+   "at": [
+    10.5,
+    180.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-169",
+   "at": [
+    11.5,
+    180.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-170",
+   "at": [
+    12.5,
+    180.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-171",
+   "at": [
+    13.5,
+    180.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-172",
+   "at": [
+    14.5,
+    180.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-173",
+   "at": [
+    15.5,
+    180.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-174",
+   "at": [
+    16.5,
+    180.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-175",
+   "at": [
+    17.5,
+    180.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-176",
+   "at": [
+    8.5,
+    181.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-177",
+   "at": [
+    9.5,
+    181.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-178",
+   "at": [
+    10.5,
+    181.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-179",
+   "at": [
+    11.5,
+    181.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-180",
+   "at": [
+    12.5,
+    181.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-181",
+   "at": [
+    13.5,
+    181.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-182",
+   "at": [
+    14.5,
+    181.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-183",
+   "at": [
+    15.5,
+    181.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-184",
+   "at": [
+    16.5,
+    181.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-185",
+   "at": [
+    17.5,
+    181.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-186",
+   "at": [
+    8.5,
+    182.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-187",
+   "at": [
+    9.5,
+    182.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-188",
+   "at": [
+    10.5,
+    182.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-189",
+   "at": [
+    11.5,
+    182.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-190",
+   "at": [
+    12.5,
+    182.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-191",
+   "at": [
+    13.5,
+    182.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-192",
+   "at": [
+    14.5,
+    182.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-193",
+   "at": [
+    15.5,
+    182.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-194",
+   "at": [
+    16.5,
+    182.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-195",
+   "at": [
+    17.5,
+    182.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-196",
+   "at": [
+    8.5,
+    183.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-197",
+   "at": [
+    9.5,
+    183.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-198",
+   "at": [
+    10.5,
+    183.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-199",
+   "at": [
+    11.5,
+    183.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-200",
+   "at": [
+    12.5,
+    183.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-201",
+   "at": [
+    13.5,
+    183.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-202",
+   "at": [
+    14.5,
+    183.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-203",
+   "at": [
+    15.5,
+    183.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-204",
+   "at": [
+    16.5,
+    183.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  },
+  {
+   "id": "3f-hole-205",
+   "at": [
+    17.5,
+    183.5
+   ],
+   "to": "pokemon-mansion",
+   "toAt": [
+    138,
+    50
+   ],
+   "name": "Pokémon Mansion 2F"
+  }
+ ],
+ "items": [
+  {
+   "id": "1f-hyperpotion",
+   "x": 24.5,
+   "z": 14.5,
+   "item": "hyperPotion"
+  },
+  {
+   "id": "1f-escaperope",
+   "x": 84.5,
+   "z": 10.5,
+   "item": "escapeRope"
+  },
+  {
+   "id": "1f-moonstone",
+   "x": 6.5,
+   "z": 66.5,
+   "item": "moonStone",
+   "hidden": true
+  },
+  {
+   "id": "1f-charcoal",
+   "x": 86.5,
+   "z": 66.5,
+   "item": "charcoal"
+  },
+  {
+   "id": "2f-firestone",
+   "x": 130.5,
+   "z": 64.5,
+   "item": "fireStone"
+  },
+  {
+   "id": "2f-ultraball",
+   "x": 208.5,
+   "z": 62.5,
+   "item": "ultraBall"
+  },
+  {
+   "id": "2f-revive",
+   "x": 130.5,
+   "z": 16.5,
+   "item": "revive"
+  },
+  {
+   "id": "3f-maxpotion",
+   "x": 24.5,
+   "z": 140.5,
+   "item": "maxPotion"
+  },
+  {
+   "id": "3f-maxrepel",
+   "x": 84.5,
+   "z": 128.5,
+   "item": "maxRepel"
+  },
+  {
+   "id": "3f-nugget",
+   "x": 86.5,
+   "z": 188.5,
+   "item": "nugget",
+   "hidden": true
+  },
+  {
+   "id": "b1f-fullrestore",
+   "x": 130.5,
+   "z": 138.5,
+   "item": "fullRestore"
+  },
+  {
+   "id": "b1f-tm14",
+   "x": 208.5,
+   "z": 130.5,
+   "item": "tm14"
+  },
+  {
+   "id": "b1f-elixir",
+   "x": 190.5,
+   "z": 138.5,
+   "item": "elixir",
+   "hidden": true
+  },
+  {
+   "id": "b1f-tm22",
+   "x": 144.5,
+   "z": 184.5,
+   "item": "tm22"
+  },
+  {
+   "id": "secret-key",
+   "x": 204.5,
+   "z": 184.5,
+   "item": "secretKey"
+  }
+ ],
+ "obstacles": [
+  {
+   "id": "1f-statue-1",
+   "kind": "switch",
+   "at": [
+    46,
+    34
+   ],
+   "circuit": "mansion-switch",
+   "links": [
+    "1f-gate-1",
+    "1f-gate-2",
+    "1f-gate-3"
+   ],
+   "shuts": [
+    "1f-gate-4"
+   ],
+   "hint": "A stone Pokémon's eye gleams. It looks like it could be pressed."
+  },
+  {
+   "id": "1f-gate-1",
+   "kind": "gate",
+   "points": [
+    [
+     28,
+     45
+    ],
+    [
+     34,
+     45
+    ]
+   ],
+   "r": 0.9,
+   "hint": "An iron barrier. No handle, no keyhole: something somewhere works it."
+  },
+  {
+   "id": "1f-gate-4",
+   "kind": "gate",
+   "points": [
+    [
+     58,
+     45
+    ],
+    [
+     64,
+     45
+    ]
+   ],
+   "r": 0.9,
+   "hint": "An iron barrier. No handle, no keyhole: something somewhere works it."
+  },
+  {
+   "id": "1f-gate-2",
+   "kind": "gate",
+   "points": [
+    [
+     42,
+     25
+    ],
+    [
+     50,
+     25
+    ]
+   ],
+   "r": 0.9,
+   "hint": "An iron barrier. No handle, no keyhole: something somewhere works it."
+  },
+  {
+   "id": "1f-gate-3",
+   "kind": "gate",
+   "points": [
+    [
+     72,
+     25
+    ],
+    [
+     80,
+     25
+    ]
+   ],
+   "r": 0.9,
+   "hint": "An iron barrier. No handle, no keyhole: something somewhere works it."
+  },
+  {
+   "id": "1f-statue-2",
+   "kind": "switch",
+   "at": [
+    54,
+    16
+   ],
+   "circuit": "mansion-switch",
+   "links": [
+    "1f-gate-1",
+    "1f-gate-2",
+    "1f-gate-3"
+   ],
+   "shuts": [
+    "1f-gate-4"
+   ],
+   "hint": "A stone Pokémon's eye gleams. It looks like it could be pressed."
+  },
+  {
+   "id": "2f-statue-1",
+   "kind": "switch",
+   "at": [
+    170,
+    34
+   ],
+   "circuit": "mansion-switch",
+   "links": [
+    "2f-gate-5",
+    "2f-gate-6"
+   ],
+   "shuts": [
+    "2f-gate-7"
+   ],
+   "hint": "A stone Pokémon's eye gleams. It looks like it could be pressed."
+  },
+  {
+   "id": "2f-gate-5",
+   "kind": "gate",
+   "points": [
+    [
+     152,
+     45
+    ],
+    [
+     158,
+     45
+    ]
+   ],
+   "r": 0.9,
+   "hint": "An iron barrier. No handle, no keyhole: something somewhere works it."
+  },
+  {
+   "id": "2f-gate-7",
+   "kind": "gate",
+   "points": [
+    [
+     182,
+     45
+    ],
+    [
+     188,
+     45
+    ]
+   ],
+   "r": 0.9,
+   "hint": "An iron barrier. No handle, no keyhole: something somewhere works it."
+  },
+  {
+   "id": "2f-gate-6",
+   "kind": "gate",
+   "points": [
+    [
+     166,
+     25
+    ],
+    [
+     174,
+     25
+    ]
+   ],
+   "r": 0.9,
+   "hint": "An iron barrier. No handle, no keyhole: something somewhere works it."
+  },
+  {
+   "id": "3f-statue-1",
+   "kind": "switch",
+   "at": [
+    46,
+    158
+   ],
+   "circuit": "mansion-switch",
+   "links": [
+    "3f-gate-8"
+   ],
+   "shuts": [
+    "3f-gate-9"
+   ],
+   "hint": "A stone Pokémon's eye gleams. It looks like it could be pressed."
+  },
+  {
+   "id": "3f-gate-8",
+   "kind": "gate",
+   "points": [
+    [
+     28,
+     169
+    ],
+    [
+     34,
+     169
+    ]
+   ],
+   "r": 0.9,
+   "hint": "An iron barrier. No handle, no keyhole: something somewhere works it."
+  },
+  {
+   "id": "3f-gate-9",
+   "kind": "gate",
+   "points": [
+    [
+     58,
+     169
+    ],
+    [
+     64,
+     169
+    ]
+   ],
+   "r": 0.9,
+   "hint": "An iron barrier. No handle, no keyhole: something somewhere works it."
+  },
+  {
+   "id": "b1f-gate-10",
+   "kind": "gate",
+   "points": [
+    [
+     136,
+     149
+    ],
+    [
+     144,
+     149
+    ]
+   ],
+   "r": 0.9,
+   "hint": "An iron barrier. No handle, no keyhole: something somewhere works it."
+  },
+  {
+   "id": "b1f-gate-12",
+   "kind": "gate",
+   "points": [
+    [
+     196,
+     149
+    ],
+    [
+     204,
+     149
+    ]
+   ],
+   "r": 0.9,
+   "hint": "An iron barrier. No handle, no keyhole: something somewhere works it."
+  },
+  {
+   "id": "b1f-gate-11",
+   "kind": "gate",
+   "points": [
+    [
+     149,
+     178
+    ],
+    [
+     149,
+     186
+    ]
+   ],
+   "r": 0.9,
+   "hint": "An iron barrier. No handle, no keyhole: something somewhere works it."
+  },
+  {
+   "id": "b1f-gate-13",
+   "kind": "gate",
+   "points": [
+    [
+     191,
+     178
+    ],
+    [
+     191,
+     186
+    ]
+   ],
+   "r": 0.9,
+   "hint": "An iron barrier. No handle, no keyhole: something somewhere works it."
+  },
+  {
+   "id": "b1f-statue-1",
+   "kind": "switch",
+   "at": [
+    170,
+    184
+   ],
+   "circuit": "mansion-switch",
+   "links": [
+    "b1f-gate-10",
+    "b1f-gate-11"
+   ],
+   "shuts": [
+    "b1f-gate-12",
+    "b1f-gate-13"
+   ],
+   "hint": "A stone Pokémon's eye gleams. It looks like it could be pressed."
+  },
+  {
+   "id": "b1f-statue-2",
+   "kind": "switch",
+   "at": [
+    170,
+    158
+   ],
+   "circuit": "mansion-switch",
+   "links": [
+    "b1f-gate-10",
+    "b1f-gate-11"
+   ],
+   "shuts": [
+    "b1f-gate-12",
+    "b1f-gate-13"
+   ],
+   "hint": "A stone Pokémon's eye gleams. It looks like it could be pressed."
+  }
+ ],
+ "niches": [
+  {
+   "at": [
+    46,
+    74
+   ],
+   "r": 5,
+   "groups": 2,
+   "species": [
+    {
+     "national": 19,
+     "min": 26,
+     "max": 30
+    },
+    {
+     "national": 58,
+     "min": 26,
+     "max": 30,
+     "rare": 0
+    },
+    {
+     "national": 109,
+     "min": 28,
+     "max": 30
+    }
+   ]
+  },
+  {
+   "at": [
+    14,
+    30
+   ],
+   "r": 5,
+   "groups": 2,
+   "species": [
+    {
+     "national": 77,
+     "min": 28,
+     "max": 32
+    },
+    {
+     "national": 37,
+     "min": 26,
+     "max": 30,
+     "rare": 0
+    },
+    {
+     "national": 88,
+     "min": 28,
+     "max": 30
+    }
+   ]
+  },
+  {
+   "at": [
+    78,
+    6
+   ],
+   "r": 5,
+   "groups": 2,
+   "species": [
+    {
+     "national": 20,
+     "min": 32,
+     "max": 34
+    },
+    {
+     "national": 109,
+     "min": 28,
+     "max": 30
+    },
+    {
+     "national": 58,
+     "min": 28,
+     "max": 30,
+     "rare": 0
+    }
+   ]
+  },
+  {
+   "at": [
+    138,
+    30
+   ],
+   "r": 5,
+   "groups": 2,
+   "species": [
+    {
+     "national": 19,
+     "min": 28,
+     "max": 30
+    },
+    {
+     "national": 37,
+     "min": 28,
+     "max": 32,
+     "rare": 0
+    },
+    {
+     "national": 88,
+     "min": 30,
+     "max": 32
+    }
+   ]
+  },
+  {
+   "at": [
+    170,
+    56
+   ],
+   "r": 5,
+   "groups": 2,
+   "species": [
+    {
+     "national": 77,
+     "min": 30,
+     "max": 34
+    },
+    {
+     "national": 58,
+     "min": 28,
+     "max": 32,
+     "rare": 0
+    }
+   ]
+  },
+  {
+   "at": [
+    202,
+    30
+   ],
+   "r": 5,
+   "groups": 2,
+   "species": [
+    {
+     "national": 109,
+     "min": 30,
+     "max": 32
+    },
+    {
+     "national": 20,
+     "min": 32,
+     "max": 36
+    }
+   ]
+  },
+  {
+   "at": [
+    46,
+    160
+   ],
+   "r": 5,
+   "groups": 2,
+   "species": [
+    {
+     "national": 132,
+     "min": 30,
+     "max": 34,
+     "rare": 1
+    },
+    {
+     "national": 37,
+     "min": 30,
+     "max": 34,
+     "rare": 0
+    },
+    {
+     "national": 77,
+     "min": 32,
+     "max": 34
+    }
+   ]
+  },
+  {
+   "at": [
+    14,
+    184
+   ],
+   "r": 5,
+   "groups": 2,
+   "species": [
+    {
+     "national": 58,
+     "min": 30,
+     "max": 34,
+     "rare": 0
+    },
+    {
+     "national": 88,
+     "min": 32,
+     "max": 34
+    },
+    {
+     "national": 20,
+     "min": 34,
+     "max": 36
+    }
+   ]
+  },
+  {
+   "at": [
+    78,
+    130
+   ],
+   "r": 5,
+   "groups": 2,
+   "species": [
+    {
+     "national": 109,
+     "min": 32,
+     "max": 34
+    },
+    {
+     "national": 132,
+     "min": 32,
+     "max": 34,
+     "rare": 1
+    }
+   ]
+  },
+  {
+   "at": [
+    170,
+    190
+   ],
+   "r": 5,
+   "groups": 2,
+   "species": [
+    {
+     "national": 126,
+     "min": 34,
+     "max": 38,
+     "rare": 1
+    },
+    {
+     "national": 132,
+     "min": 32,
+     "max": 36,
+     "rare": 1
+    }
+   ]
+  },
+  {
+   "at": [
+    138,
+    154
+   ],
+   "r": 5,
+   "groups": 2,
+   "species": [
+    {
+     "national": 110,
+     "min": 34,
+     "max": 38
+    },
+    {
+     "national": 89,
+     "min": 34,
+     "max": 38
+    },
+    {
+     "national": 20,
+     "min": 34,
+     "max": 38
+    }
+   ]
+  },
+  {
+   "at": [
+    202,
+    130
+   ],
+   "r": 5,
+   "groups": 2,
+   "species": [
+    {
+     "national": 126,
+     "min": 36,
+     "max": 38,
+     "rare": 1
+    },
+    {
+     "national": 58,
+     "min": 34,
+     "max": 36,
+     "rare": 0
+    },
+    {
+     "national": 88,
+     "min": 34,
+     "max": 36
+    }
+   ]
+  },
+  {
+   "at": [
+    134,
+    184
+   ],
+   "r": 5,
+   "groups": 2,
+   "species": [
+    {
+     "national": 132,
+     "min": 34,
+     "max": 36,
+     "rare": 1
+    },
+    {
+     "national": 109,
+     "min": 34,
+     "max": 36
+    },
+    {
+     "national": 37,
+     "min": 34,
+     "max": 36,
+     "rare": 0
+    }
+   ]
+  }
+ ],
+ "wild": {
+  "budget": 48
+ },
+ "discoveries": [
+  {
+   "id": "mansion-lab",
+   "name": "The Mansion Laboratory",
+   "at": [
+    170,
+    190
+   ],
+   "r": 14,
+   "blurb": "Under the burnt house, a laboratory nobody cleared out: benches, smashed tanks, and journals about a Pokémon that should not exist."
+  }
+ ]
+}

@@ -1,0 +1,3 @@
+/api/presence
+/ws
+new WebSocket

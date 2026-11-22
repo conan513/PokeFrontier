@@ -1,0 +1,516 @@
+{
+  "about": "The Game Corners' prize shelves, priced in coins (docs/12-game-corner.md; apps/web/src/gamecorner.ts). `fixed` is always there; each `rotating` shelf shows `show` of its `pool`, the same for everyone, changing every `days` days at midnight UTC. A prize is an item (`item`, a bag item id) or a Pokémon (`national`, `level`). Celadon's shelf is its Prize Corner next door; Goldenrod's is the Game Corner's own counter.",
+  "shelves": {
+    "celadon": {
+      "name": "Celadon Prize Corner",
+      "hello": "Welcome to the Prize Corner! We trade coins for prizes. The featured shelves change every day, and the Pokémon every week.",
+      "fixed": [
+        {
+          "item": "tm13",
+          "coins": 4000
+        },
+        {
+          "item": "tm24",
+          "coins": 4000
+        },
+        {
+          "item": "tm35",
+          "coins": 4000
+        },
+        {
+          "item": "tm15",
+          "coins": 8000
+        },
+        {
+          "national": 63,
+          "level": 9,
+          "coins": 180
+        },
+        {
+          "national": 35,
+          "level": 8,
+          "coins": 500
+        },
+        {
+          "national": 137,
+          "level": 26,
+          "coins": 9999
+        }
+      ],
+      "rotating": [
+        {
+          "id": "dolls",
+          "title": "Poké Doll of the week",
+          "days": 7,
+          "show": 3,
+          "pool": [
+            {
+              "item": "decor.doll-mewtwo",
+              "coins": 9000
+            },
+            {
+              "item": "decor.doll-mew",
+              "coins": 9000
+            },
+            {
+              "item": "decor.doll-lugia",
+              "coins": 9000
+            },
+            {
+              "item": "decor.doll-hooh",
+              "coins": 9000
+            },
+            {
+              "item": "decor.doll-articuno",
+              "coins": 6000
+            },
+            {
+              "item": "decor.doll-zapdos",
+              "coins": 6000
+            },
+            {
+              "item": "decor.doll-moltres",
+              "coins": 6000
+            },
+            {
+              "item": "decor.doll-raikou",
+              "coins": 6000
+            },
+            {
+              "item": "decor.doll-entei",
+              "coins": 6000
+            },
+            {
+              "item": "decor.doll-suicune",
+              "coins": 6000
+            },
+            {
+              "item": "decor.doll-celebi",
+              "coins": 7000
+            },
+            {
+              "item": "decor.big-doll-charizard",
+              "coins": 5000
+            },
+            {
+              "item": "decor.big-doll-venusaur",
+              "coins": 5000
+            },
+            {
+              "item": "decor.big-doll-blastoise",
+              "coins": 5000
+            },
+            {
+              "item": "decor.big-doll-lapras",
+              "coins": 5000
+            },
+            {
+              "item": "decor.ug-cup-gold",
+              "coins": 7000
+            },
+            {
+              "item": "decor.ug-cup-jade",
+              "coins": 7000
+            },
+            {
+              "item": "decor.ug-cup-pink",
+              "coins": 5000
+            },
+            {
+              "item": "decor.ug-statuette-gold",
+              "coins": 7000
+            },
+            {
+              "item": "decor.ug-statuette-winged-gold",
+              "coins": 9000
+            },
+            {
+              "item": "decor.ug-orb-pink",
+              "coins": 8000
+            },
+            {
+              "item": "decor.ug-orb-blue",
+              "coins": 8000
+            }
+          ]
+        },
+        {
+          "id": "tm",
+          "title": "TM of the day",
+          "days": 1,
+          "show": 2,
+          "pool": [
+            {
+              "item": "tm29",
+              "coins": 4500
+            },
+            {
+              "item": "tm30",
+              "coins": 4500
+            },
+            {
+              "item": "tm22",
+              "coins": 4500
+            },
+            {
+              "item": "tm25",
+              "coins": 5500
+            },
+            {
+              "item": "tm14",
+              "coins": 5500
+            },
+            {
+              "item": "tm38",
+              "coins": 5500
+            },
+            {
+              "item": "tm02",
+              "coins": 5000
+            },
+            {
+              "item": "tm26",
+              "coins": 8000
+            },
+            {
+              "item": "tm04",
+              "coins": 4000
+            },
+            {
+              "item": "tm08",
+              "coins": 4000
+            },
+            {
+              "item": "tm06",
+              "coins": 3000
+            },
+            {
+              "item": "tm86",
+              "coins": 4500
+            }
+          ]
+        },
+        {
+          "id": "items",
+          "title": "Today's shelf",
+          "days": 1,
+          "show": 4,
+          "pool": [
+            {
+              "item": "leftovers",
+              "coins": 5000
+            },
+            {
+              "item": "choiceBand",
+              "coins": 6000
+            },
+            {
+              "item": "expShare",
+              "coins": 2500
+            },
+            {
+              "item": "amuletCoin",
+              "coins": 4000
+            },
+            {
+              "item": "shellBell",
+              "coins": 3000
+            },
+            {
+              "item": "kingsRock",
+              "coins": 3500
+            },
+            {
+              "item": "metronome",
+              "coins": 2500
+            }
+          ]
+        },
+        {
+          "id": "mons",
+          "title": "Pokémon of the week",
+          "days": 7,
+          "show": 2,
+          "pool": [
+            {
+              "national": 147,
+              "level": 18,
+              "coins": 2800
+            },
+            {
+              "national": 133,
+              "level": 25,
+              "coins": 6666
+            },
+            {
+              "national": 122,
+              "level": 25,
+              "coins": 3333
+            },
+            {
+              "national": 113,
+              "level": 25,
+              "coins": 7777
+            },
+            {
+              "national": 115,
+              "level": 25,
+              "coins": 7000
+            },
+            {
+              "national": 125,
+              "level": 25,
+              "coins": 6500
+            }
+          ]
+        }
+      ]
+    },
+    "goldenrod": {
+      "name": "Goldenrod Game Corner",
+      "hello": "Prizes for coins, right here at the counter! The featured shelf changes every day, and the star Pokémon every week.",
+      "fixed": [
+        {
+          "item": "tm35",
+          "coins": 4000
+        },
+        {
+          "item": "tm13",
+          "coins": 4000
+        },
+        {
+          "item": "tm24",
+          "coins": 4000
+        },
+        {
+          "national": 63,
+          "level": 15,
+          "coins": 200
+        },
+        {
+          "national": 23,
+          "level": 15,
+          "coins": 700
+        },
+        {
+          "national": 27,
+          "level": 15,
+          "coins": 700
+        },
+        {
+          "national": 147,
+          "level": 15,
+          "coins": 2100
+        }
+      ],
+      "rotating": [
+        {
+          "id": "dolls",
+          "title": "Poké Doll of the week",
+          "days": 7,
+          "show": 3,
+          "pool": [
+            {
+              "item": "decor.doll-mewtwo",
+              "coins": 9000
+            },
+            {
+              "item": "decor.doll-mew",
+              "coins": 9000
+            },
+            {
+              "item": "decor.doll-lugia",
+              "coins": 9000
+            },
+            {
+              "item": "decor.doll-hooh",
+              "coins": 9000
+            },
+            {
+              "item": "decor.doll-articuno",
+              "coins": 6000
+            },
+            {
+              "item": "decor.doll-zapdos",
+              "coins": 6000
+            },
+            {
+              "item": "decor.doll-moltres",
+              "coins": 6000
+            },
+            {
+              "item": "decor.doll-raikou",
+              "coins": 6000
+            },
+            {
+              "item": "decor.doll-entei",
+              "coins": 6000
+            },
+            {
+              "item": "decor.doll-suicune",
+              "coins": 6000
+            },
+            {
+              "item": "decor.doll-celebi",
+              "coins": 7000
+            },
+            {
+              "item": "decor.big-doll-charizard",
+              "coins": 5000
+            },
+            {
+              "item": "decor.big-doll-venusaur",
+              "coins": 5000
+            },
+            {
+              "item": "decor.big-doll-blastoise",
+              "coins": 5000
+            },
+            {
+              "item": "decor.big-doll-lapras",
+              "coins": 5000
+            },
+            {
+              "item": "decor.ug-cup-gold",
+              "coins": 7000
+            },
+            {
+              "item": "decor.ug-cup-jade",
+              "coins": 7000
+            },
+            {
+              "item": "decor.ug-cup-pink",
+              "coins": 5000
+            },
+            {
+              "item": "decor.ug-statuette-gold",
+              "coins": 7000
+            },
+            {
+              "item": "decor.ug-statuette-winged-gold",
+              "coins": 9000
+            },
+            {
+              "item": "decor.ug-orb-pink",
+              "coins": 8000
+            },
+            {
+              "item": "decor.ug-orb-blue",
+              "coins": 8000
+            }
+          ]
+        },
+        {
+          "id": "tm",
+          "title": "TM of the day",
+          "days": 1,
+          "show": 2,
+          "pool": [
+            {
+              "item": "tm29",
+              "coins": 4500
+            },
+            {
+              "item": "tm30",
+              "coins": 4500
+            },
+            {
+              "item": "tm19",
+              "coins": 3500
+            },
+            {
+              "item": "tm36",
+              "coins": 4500
+            },
+            {
+              "item": "tm03",
+              "coins": 3000
+            },
+            {
+              "item": "tm91",
+              "coins": 5000
+            }
+          ]
+        },
+        {
+          "id": "items",
+          "title": "Today's shelf",
+          "days": 1,
+          "show": 4,
+          "pool": [
+            {
+              "item": "leftovers",
+              "coins": 5000
+            },
+            {
+              "item": "expShare",
+              "coins": 2500
+            },
+            {
+              "item": "amuletCoin",
+              "coins": 4000
+            },
+            {
+              "item": "kingsRock",
+              "coins": 3500
+            },
+            {
+              "item": "metalCoat",
+              "coins": 3500
+            },
+            {
+              "item": "dragonScale",
+              "coins": 4000
+            },
+            {
+              "item": "upGrade",
+              "coins": 4000
+            },
+            {
+              "item": "metronome",
+              "coins": 2500
+            }
+          ]
+        },
+        {
+          "id": "mons",
+          "title": "Star Pokémon of the week",
+          "days": 7,
+          "show": 1,
+          "pool": [
+            {
+              "national": 239,
+              "level": 20,
+              "coins": 6000
+            },
+            {
+              "national": 371,
+              "level": 20,
+              "coins": 8888
+            },
+            {
+              "national": 374,
+              "level": 20,
+              "coins": 8888
+            },
+            {
+              "national": 175,
+              "level": 5,
+              "coins": 5000
+            },
+            {
+              "national": 240,
+              "level": 20,
+              "coins": 6000
+            },
+            {
+              "national": 227,
+              "level": 25,
+              "coins": 6000
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

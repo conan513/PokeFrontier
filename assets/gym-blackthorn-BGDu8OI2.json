@@ -1,0 +1,748 @@
+{
+ "name": "Blackthorn Gym",
+ "size": 128,
+ "base": 2,
+ "seaLevel": 0,
+ "ground": "cobble",
+ "start": [
+  64.5,
+  84.5
+ ],
+ "scatter": 0,
+ "wilderness": false,
+ "plateaus": [
+  {
+   "poly": [
+    [
+     -8,
+     88
+    ],
+    [
+     40,
+     88
+    ],
+    [
+     90,
+     88
+    ],
+    [
+     136,
+     88
+    ],
+    [
+     140,
+     112
+    ],
+    [
+     136,
+     136
+    ],
+    [
+     64,
+     140
+    ],
+    [
+     -8,
+     136
+    ],
+    [
+     -12,
+     110
+    ]
+   ],
+   "height": 0.5,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     -8,
+     86
+    ],
+    [
+     40,
+     86
+    ],
+    [
+     90,
+     86
+    ],
+    [
+     136,
+     86
+    ],
+    [
+     136,
+     89
+    ],
+    [
+     100,
+     88.5
+    ],
+    [
+     60,
+     89.5
+    ],
+    [
+     20,
+     88.5
+    ],
+    [
+     -8,
+     89
+    ]
+   ],
+   "height": 2.8,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     -8,
+     -8
+    ],
+    [
+     64,
+     -12
+    ],
+    [
+     136,
+     -8
+    ],
+    [
+     140,
+     40
+    ],
+    [
+     136,
+     86
+    ],
+    [
+     64,
+     86
+    ],
+    [
+     -8,
+     86
+    ],
+    [
+     -12,
+     40
+    ]
+   ],
+   "height": 11,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     33,
+     16
+    ],
+    [
+     64,
+     15.5
+    ],
+    [
+     95,
+     16
+    ],
+    [
+     98,
+     19
+    ],
+    [
+     98.5,
+     52
+    ],
+    [
+     98,
+     86
+    ],
+    [
+     64,
+     86
+    ],
+    [
+     30,
+     86
+    ],
+    [
+     29.5,
+     50
+    ],
+    [
+     30,
+     19
+    ]
+   ],
+   "height": 2,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     32,
+     26
+    ],
+    [
+     38,
+     25
+    ],
+    [
+     45,
+     26
+    ],
+    [
+     46,
+     44
+    ],
+    [
+     45,
+     62
+    ],
+    [
+     38,
+     63
+    ],
+    [
+     32,
+     62
+    ],
+    [
+     31,
+     44
+    ]
+   ],
+   "height": 3.4,
+   "edge": "slope",
+   "slope": 4
+  },
+  {
+   "poly": [
+    [
+     83,
+     26
+    ],
+    [
+     90,
+     25
+    ],
+    [
+     96,
+     26
+    ],
+    [
+     97,
+     44
+    ],
+    [
+     96,
+     62
+    ],
+    [
+     90,
+     63
+    ],
+    [
+     83,
+     62
+    ],
+    [
+     82,
+     44
+    ]
+   ],
+   "height": 3.4,
+   "edge": "slope",
+   "slope": 4
+  }
+ ],
+ "sheer": [
+  {
+   "poly": [
+    [
+     -8,
+     -8
+    ],
+    [
+     136,
+     -8
+    ],
+    [
+     136,
+     15
+    ],
+    [
+     -8,
+     15
+    ]
+   ]
+  },
+  {
+   "poly": [
+    [
+     -8,
+     86
+    ],
+    [
+     136,
+     86
+    ],
+    [
+     136,
+     136
+    ],
+    [
+     -8,
+     136
+    ]
+   ]
+  },
+  {
+   "poly": [
+    [
+     -8,
+     -8
+    ],
+    [
+     29,
+     -8
+    ],
+    [
+     29,
+     136
+    ],
+    [
+     -8,
+     136
+    ]
+   ]
+  },
+  {
+   "poly": [
+    [
+     99,
+     -8
+    ],
+    [
+     136,
+     -8
+    ],
+    [
+     136,
+     136
+    ],
+    [
+     99,
+     136
+    ]
+   ]
+  }
+ ],
+ "areas": [
+  {
+   "poly": [
+    [
+     30,
+     16
+    ],
+    [
+     98,
+     16
+    ],
+    [
+     98,
+     86
+    ],
+    [
+     30,
+     86
+    ]
+   ],
+   "mat": "cobble"
+  },
+  {
+   "poly": [
+    [
+     -8,
+     87
+    ],
+    [
+     136,
+     87
+    ],
+    [
+     136,
+     136
+    ],
+    [
+     -8,
+     136
+    ]
+   ],
+   "mat": "cave"
+  },
+  {
+   "poly": [
+    [
+     32,
+     26
+    ],
+    [
+     45,
+     26
+    ],
+    [
+     45,
+     62
+    ],
+    [
+     32,
+     62
+    ]
+   ],
+   "mat": "rock"
+  },
+  {
+   "poly": [
+    [
+     83,
+     26
+    ],
+    [
+     96,
+     26
+    ],
+    [
+     96,
+     62
+    ],
+    [
+     83,
+     62
+    ]
+   ],
+   "mat": "rock"
+  },
+  {
+   "poly": [
+    [
+     50,
+     24
+    ],
+    [
+     78,
+     24
+    ],
+    [
+     78,
+     62
+    ],
+    [
+     50,
+     62
+    ]
+   ],
+   "mat": "moss"
+  }
+ ],
+ "places": [
+  {
+   "name": "Blackthorn Gym",
+   "poly": [
+    [
+     30,
+     16
+    ],
+    [
+     98,
+     16
+    ],
+    [
+     98,
+     86
+    ],
+    [
+     30,
+     86
+    ]
+   ],
+   "music": "johto-gym",
+   "blurb": "Clair's hall: a stone court of moss between the galleries, the shrine on its dais at the far end, and a deep pool across the lobby, crossed by a dry causeway, that the Dragon Clan says the dragons come up to look at."
+  }
+ ],
+ "wild": {
+  "budget": 0
+ },
+ "arena": {
+  "lid": "mg08_r13@0,0,16,16",
+  "cover": [
+   50,
+   24,
+   78,
+   62
+  ],
+  "marks": [
+   [
+    64.5,
+    56.5
+   ],
+   [
+    64.5,
+    30.5
+   ]
+  ],
+  "door": [
+   64.5,
+   84.5
+  ],
+  "guide": [
+   59.5,
+   81.5
+  ],
+  "queue": [
+   69.5,
+   79.5
+  ]
+ },
+ "buildings": [
+  {
+   "x": 34.5,
+   "z": 29.75,
+   "w": 4,
+   "d": 2.5,
+   "model": "poke_c_bench",
+   "interior": "none"
+  },
+  {
+   "x": 34.5,
+   "z": 36.75,
+   "w": 4,
+   "d": 2.5,
+   "model": "poke_c_bench",
+   "interior": "none"
+  },
+  {
+   "x": 34.5,
+   "z": 43.75,
+   "w": 4,
+   "d": 2.5,
+   "model": "poke_c_bench",
+   "interior": "none"
+  },
+  {
+   "x": 34.5,
+   "z": 50.75,
+   "w": 4,
+   "d": 2.5,
+   "model": "poke_c_bench",
+   "interior": "none"
+  },
+  {
+   "x": 39.5,
+   "z": 29.75,
+   "w": 4,
+   "d": 2.5,
+   "model": "poke_c_bench",
+   "interior": "none"
+  },
+  {
+   "x": 39.5,
+   "z": 36.75,
+   "w": 4,
+   "d": 2.5,
+   "model": "poke_c_bench",
+   "interior": "none"
+  },
+  {
+   "x": 39.5,
+   "z": 43.75,
+   "w": 4,
+   "d": 2.5,
+   "model": "poke_c_bench",
+   "interior": "none"
+  },
+  {
+   "x": 39.5,
+   "z": 50.75,
+   "w": 4,
+   "d": 2.5,
+   "model": "poke_c_bench",
+   "interior": "none"
+  },
+  {
+   "x": 84.5,
+   "z": 29.75,
+   "w": 4,
+   "d": 2.5,
+   "model": "poke_c_bench",
+   "interior": "none"
+  },
+  {
+   "x": 84.5,
+   "z": 36.75,
+   "w": 4,
+   "d": 2.5,
+   "model": "poke_c_bench",
+   "interior": "none"
+  },
+  {
+   "x": 84.5,
+   "z": 43.75,
+   "w": 4,
+   "d": 2.5,
+   "model": "poke_c_bench",
+   "interior": "none"
+  },
+  {
+   "x": 84.5,
+   "z": 50.75,
+   "w": 4,
+   "d": 2.5,
+   "model": "poke_c_bench",
+   "interior": "none"
+  },
+  {
+   "x": 89.5,
+   "z": 29.75,
+   "w": 4,
+   "d": 2.5,
+   "model": "poke_c_bench",
+   "interior": "none"
+  },
+  {
+   "x": 89.5,
+   "z": 36.75,
+   "w": 4,
+   "d": 2.5,
+   "model": "poke_c_bench",
+   "interior": "none"
+  },
+  {
+   "x": 89.5,
+   "z": 43.75,
+   "w": 4,
+   "d": 2.5,
+   "model": "poke_c_bench",
+   "interior": "none"
+  },
+  {
+   "x": 89.5,
+   "z": 50.75,
+   "w": 4,
+   "d": 2.5,
+   "model": "poke_c_bench",
+   "interior": "none"
+  },
+  {
+   "x": 50.5,
+   "z": 40,
+   "w": 4.3,
+   "d": 4.3,
+   "model": "d15_pillar",
+   "interior": "none"
+  },
+  {
+   "x": 74.2,
+   "z": 40,
+   "w": 4.3,
+   "d": 4.3,
+   "model": "d15_pillar",
+   "interior": "none"
+  },
+  {
+   "x": 50.5,
+   "z": 62,
+   "w": 4.3,
+   "d": 4.3,
+   "model": "d15_pillar",
+   "interior": "none"
+  },
+  {
+   "x": 74.2,
+   "z": 62,
+   "w": 4.3,
+   "d": 4.3,
+   "model": "d15_pillar",
+   "interior": "none"
+  },
+  {
+   "x": 62.05,
+   "z": 17.5,
+   "w": 4.9,
+   "d": 4.7,
+   "model": "uba_hokora",
+   "interior": "none"
+  },
+  {
+   "x": 57,
+   "z": 19,
+   "w": 2.6,
+   "d": 2.6,
+   "model": "kk_tourou",
+   "interior": "none"
+  },
+  {
+   "x": 69.4,
+   "z": 19,
+   "w": 2.6,
+   "d": 2.6,
+   "model": "kk_tourou",
+   "interior": "none"
+  },
+  {
+   "x": 51,
+   "z": 54.7,
+   "w": 2.6,
+   "d": 2.6,
+   "model": "kk_tourou",
+   "interior": "none"
+  },
+  {
+   "x": 75.4,
+   "z": 54.7,
+   "w": 2.6,
+   "d": 2.6,
+   "model": "kk_tourou",
+   "interior": "none"
+  }
+ ],
+ "obstacles": [],
+ "paths": [
+  {
+   "points": [
+    [
+     64.5,
+     30
+    ],
+    [
+     64.5,
+     40
+    ]
+   ],
+   "width": 4,
+   "mat": "pavement",
+   "border": "cobble"
+  },
+  {
+   "points": [
+    [
+     64.5,
+     60
+    ],
+    [
+     64.5,
+     51
+    ]
+   ],
+   "width": 4,
+   "mat": "pavement",
+   "border": "cobble"
+  }
+ ],
+ "signs": [],
+ "items": [],
+ "niches": [],
+ "discoveries": []
+}

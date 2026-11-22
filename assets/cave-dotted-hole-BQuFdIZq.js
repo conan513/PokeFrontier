@@ -1,0 +1,1 @@
+var e=`/assets/cave-dotted-hole-SqFpCYrv.json`;export{e as default};

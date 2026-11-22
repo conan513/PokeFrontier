@@ -1,0 +1,1 @@
+var e=`/assets/world-azalea.spec-CrKBSDIb.json`;export{e as default};

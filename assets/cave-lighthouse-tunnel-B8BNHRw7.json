@@ -1,0 +1,573 @@
+{
+ "name": "Headland Tunnel",
+ "size": 128,
+ "base": 2,
+ "seaLevel": 0,
+ "ground": "cave",
+ "underground": true,
+ "start": [
+  20.5,
+  102.5
+ ],
+ "scatter": 0,
+ "areas": [
+  {
+   "poly": [
+    [
+     -5.5,
+     -5.5
+    ],
+    [
+     134.5,
+     -5.5
+    ],
+    [
+     134.5,
+     134.5
+    ],
+    [
+     -5.5,
+     134.5
+    ]
+   ],
+   "mat": "rock"
+  },
+  {
+   "poly": [
+    [
+     12.5,
+     96.5
+    ],
+    [
+     26.5,
+     92.5
+    ],
+    [
+     34.5,
+     104.5
+    ],
+    [
+     30.5,
+     116.5
+    ],
+    [
+     16.5,
+     118.5
+    ],
+    [
+     10.5,
+     108.5
+    ]
+   ],
+   "mat": "cave"
+  },
+  {
+   "poly": [
+    [
+     24.2,
+     95.8
+    ],
+    [
+     52.2,
+     71.8
+    ],
+    [
+     56.8,
+     77.2
+    ],
+    [
+     28.8,
+     101.2
+    ]
+   ],
+   "mat": "cave"
+  },
+  {
+   "poly": [
+    [
+     50.5,
+     64.5
+    ],
+    [
+     64.5,
+     56.5
+    ],
+    [
+     76.5,
+     62.5
+    ],
+    [
+     78.5,
+     76.5
+    ],
+    [
+     66.5,
+     84.5
+    ],
+    [
+     52.5,
+     78.5
+    ]
+   ],
+   "mat": "cave"
+  },
+  {
+   "poly": [
+    [
+     72.1,
+     61.9
+    ],
+    [
+     96.1,
+     39.9
+    ],
+    [
+     100.9,
+     45.1
+    ],
+    [
+     76.9,
+     67.1
+    ]
+   ],
+   "mat": "cave"
+  },
+  {
+   "poly": [
+    [
+     92.5,
+     30.5
+    ],
+    [
+     110.5,
+     22.5
+    ],
+    [
+     122.5,
+     30.5
+    ],
+    [
+     120.5,
+     42.5
+    ],
+    [
+     104.5,
+     48.5
+    ],
+    [
+     94.5,
+     42.5
+    ]
+   ],
+   "mat": "cave"
+  }
+ ],
+ "plateaus": [
+  {
+   "poly": [
+    [
+     -5.5,
+     -5.5
+    ],
+    [
+     134.5,
+     -5.5
+    ],
+    [
+     134.5,
+     134.5
+    ],
+    [
+     -5.5,
+     134.5
+    ]
+   ],
+   "height": 14,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     12.5,
+     96.5
+    ],
+    [
+     26.5,
+     92.5
+    ],
+    [
+     34.5,
+     104.5
+    ],
+    [
+     30.5,
+     116.5
+    ],
+    [
+     16.5,
+     118.5
+    ],
+    [
+     10.5,
+     108.5
+    ]
+   ],
+   "height": 4,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     24.2,
+     95.8
+    ],
+    [
+     52.2,
+     71.8
+    ],
+    [
+     56.8,
+     77.2
+    ],
+    [
+     28.8,
+     101.2
+    ]
+   ],
+   "height": 4,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     50.5,
+     64.5
+    ],
+    [
+     64.5,
+     56.5
+    ],
+    [
+     76.5,
+     62.5
+    ],
+    [
+     78.5,
+     76.5
+    ],
+    [
+     66.5,
+     84.5
+    ],
+    [
+     52.5,
+     78.5
+    ]
+   ],
+   "height": 2,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     72.1,
+     61.9
+    ],
+    [
+     96.1,
+     39.9
+    ],
+    [
+     100.9,
+     45.1
+    ],
+    [
+     76.9,
+     67.1
+    ]
+   ],
+   "height": 4,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     92.5,
+     30.5
+    ],
+    [
+     110.5,
+     22.5
+    ],
+    [
+     122.5,
+     30.5
+    ],
+    [
+     120.5,
+     42.5
+    ],
+    [
+     104.5,
+     48.5
+    ],
+    [
+     94.5,
+     42.5
+    ]
+   ],
+   "height": 4,
+   "edge": "cliff"
+  }
+ ],
+ "paths": [
+  {
+   "points": [
+    [
+     22,
+     106
+    ],
+    [
+     28,
+     98
+    ],
+    [
+     36,
+     90
+    ],
+    [
+     46,
+     82
+    ],
+    [
+     56,
+     74
+    ],
+    [
+     68,
+     68
+    ]
+   ],
+   "width": 3,
+   "mat": "gravel"
+  },
+  {
+   "points": [
+    [
+     70,
+     66
+    ],
+    [
+     78,
+     62
+    ],
+    [
+     84,
+     56
+    ],
+    [
+     90,
+     48
+    ],
+    [
+     98,
+     40
+    ],
+    [
+     104,
+     36
+    ]
+   ],
+   "width": 3,
+   "mat": "gravel"
+  }
+ ],
+ "places": [
+  {
+   "name": "Headland Tunnel",
+   "poly": [
+    [
+     6,
+     84
+    ],
+    [
+     62,
+     58
+    ],
+    [
+     72,
+     70
+    ],
+    [
+     32,
+     122
+    ],
+    [
+     6,
+     122
+    ]
+   ],
+   "music": "johto-cave",
+   "blurb": "A wet cut through the headland. Lighthouse men carved it so the boats could be fetched without the long walk."
+  },
+  {
+   "name": "Cove Passage",
+   "poly": [
+    [
+     60,
+     50
+    ],
+    [
+     126,
+     14
+    ],
+    [
+     126,
+     50
+    ],
+    [
+     78,
+     80
+    ]
+   ],
+   "music": "johto-cave",
+   "blurb": "The far end opens on cold sea air, with a light sweeping the shaft overhead."
+  }
+ ],
+ "obstacles": [
+  {
+   "id": "tunnel-dark",
+   "kind": "dark",
+   "at": [
+    64,
+    70
+   ],
+   "r": 6,
+   "hint": "The passage goes black here. Something that glows would help."
+  }
+ ],
+ "items": [
+  {
+   "id": "tunnel-superpotion",
+   "x": 16.5,
+   "z": 112.5,
+   "item": "superPotion"
+  },
+  {
+   "id": "tunnel-pearl-cove",
+   "x": 112.5,
+   "z": 38.5,
+   "item": "pearl",
+   "hidden": true
+  }
+ ],
+ "niches": [
+  {
+   "at": [
+    60,
+    74
+   ],
+   "r": 6,
+   "groups": 1,
+   "species": [
+    {
+     "national": 41,
+     "min": 27,
+     "max": 31
+    }
+   ]
+  },
+  {
+   "at": [
+    30,
+    110
+   ],
+   "r": 3,
+   "groups": 1,
+   "species": [
+    {
+     "national": 74,
+     "min": 26,
+     "max": 31
+    }
+   ]
+  },
+  {
+   "at": [
+    100,
+    38
+   ],
+   "r": 4,
+   "groups": 1,
+   "species": [
+    {
+     "national": 50,
+     "min": 27,
+     "max": 32
+    }
+   ]
+  }
+ ],
+ "discoveries": [
+  {
+   "id": "tunnel-sea-smell",
+   "name": "The Sea Smell",
+   "at": [
+    20,
+    104
+   ],
+   "r": 4,
+   "blurb": "Salt comes down the shaft from the port. The air tastes of rope."
+  },
+  {
+   "id": "tunnel-cove-light",
+   "name": "The Cove Light",
+   "at": [
+    110,
+    32
+   ],
+   "r": 5,
+   "blurb": "Through a crack in the rock, the lighthouse beam sweeps past every few seconds."
+  }
+ ],
+ "signs": [
+  {
+   "x": 14.5,
+   "z": 102.5,
+   "text": [
+    "Headland Tunnel",
+    "Port: eight steps south.",
+    "Cove: keep going north-east."
+   ],
+   "kind": "notice"
+  }
+ ],
+ "caves": [
+  {
+   "id": "port-mouth",
+   "at": [
+    20.5,
+    116.5
+   ],
+   "to": "olivine",
+   "toAt": [
+    270,
+    536
+   ],
+   "name": "Headland Tunnel"
+  },
+  {
+   "id": "cove-mouth",
+   "at": [
+    111.5,
+    44.5
+   ],
+   "to": "olivine",
+   "toAt": [
+    186.5,
+    411.5
+   ],
+   "name": "Headland Tunnel"
+  }
+ ]
+}

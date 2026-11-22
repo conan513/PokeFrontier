@@ -1,0 +1,1 @@
+var e=`/assets/world-cinnabar.spec-CHoC_3-O.json`;export{e as default};

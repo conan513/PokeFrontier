@@ -1,0 +1,1298 @@
+{
+ "league": "hoenn",
+ "name": "Abandoned Ship",
+ "size": 128,
+ "base": 2,
+ "seaLevel": 0,
+ "ground": "planks",
+ "underground": true, "wall": "rock",
+ "start": [
+  22.5,
+  64.5
+ ],
+ "scatter": 0,
+ "plateaus": [
+  {
+   "poly": [
+    [
+     -6,
+     -6
+    ],
+    [
+     134,
+     -6
+    ],
+    [
+     134,
+     134
+    ],
+    [
+     -6,
+     134
+    ]
+   ],
+   "height": 14,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     14,
+     56
+    ],
+    [
+     30,
+     56
+    ],
+    [
+     30,
+     72
+    ],
+    [
+     14,
+     72
+    ]
+   ],
+   "height": 3,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     30,
+     60
+    ],
+    [
+     110,
+     60
+    ],
+    [
+     110,
+     68
+    ],
+    [
+     30,
+     68
+    ]
+   ],
+   "height": 3,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     38,
+     44
+    ],
+    [
+     50,
+     44
+    ],
+    [
+     50,
+     58
+    ],
+    [
+     38,
+     58
+    ]
+   ],
+   "height": 3,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     38,
+     70
+    ],
+    [
+     50,
+     70
+    ],
+    [
+     50,
+     84
+    ],
+    [
+     38,
+     84
+    ]
+   ],
+   "height": 3,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     42,
+     57
+    ],
+    [
+     46,
+     57
+    ],
+    [
+     46,
+     61
+    ],
+    [
+     42,
+     61
+    ]
+   ],
+   "height": 3,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     42,
+     67
+    ],
+    [
+     46,
+     67
+    ],
+    [
+     46,
+     71
+    ],
+    [
+     42,
+     71
+    ]
+   ],
+   "height": 3,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     56,
+     44
+    ],
+    [
+     68,
+     44
+    ],
+    [
+     68,
+     58
+    ],
+    [
+     56,
+     58
+    ]
+   ],
+   "height": 3,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     56,
+     70
+    ],
+    [
+     68,
+     70
+    ],
+    [
+     68,
+     84
+    ],
+    [
+     56,
+     84
+    ]
+   ],
+   "height": 3,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     60,
+     57
+    ],
+    [
+     64,
+     57
+    ],
+    [
+     64,
+     61
+    ],
+    [
+     60,
+     61
+    ]
+   ],
+   "height": 3,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     60,
+     67
+    ],
+    [
+     64,
+     67
+    ],
+    [
+     64,
+     71
+    ],
+    [
+     60,
+     71
+    ]
+   ],
+   "height": 3,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     74,
+     44
+    ],
+    [
+     86,
+     44
+    ],
+    [
+     86,
+     58
+    ],
+    [
+     74,
+     58
+    ]
+   ],
+   "height": 3,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     74,
+     70
+    ],
+    [
+     86,
+     70
+    ],
+    [
+     86,
+     84
+    ],
+    [
+     74,
+     84
+    ]
+   ],
+   "height": 3,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     78,
+     57
+    ],
+    [
+     82,
+     57
+    ],
+    [
+     82,
+     61
+    ],
+    [
+     78,
+     61
+    ]
+   ],
+   "height": 3,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     78,
+     67
+    ],
+    [
+     82,
+     67
+    ],
+    [
+     82,
+     71
+    ],
+    [
+     78,
+     71
+    ]
+   ],
+   "height": 3,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     92,
+     44
+    ],
+    [
+     104,
+     44
+    ],
+    [
+     104,
+     58
+    ],
+    [
+     92,
+     58
+    ]
+   ],
+   "height": 3,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     92,
+     70
+    ],
+    [
+     104,
+     70
+    ],
+    [
+     104,
+     84
+    ],
+    [
+     92,
+     84
+    ]
+   ],
+   "height": 3,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     96,
+     57
+    ],
+    [
+     100,
+     57
+    ],
+    [
+     100,
+     61
+    ],
+    [
+     96,
+     61
+    ]
+   ],
+   "height": 3,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     96,
+     67
+    ],
+    [
+     100,
+     67
+    ],
+    [
+     100,
+     71
+    ],
+    [
+     96,
+     71
+    ]
+   ],
+   "height": 3,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     106,
+     40
+    ],
+    [
+     122,
+     40
+    ],
+    [
+     122,
+     88
+    ],
+    [
+     106,
+     88
+    ]
+   ],
+   "height": 1.0,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     64,
+     92
+    ],
+    [
+     124,
+     92
+    ],
+    [
+     124,
+     120
+    ],
+    [
+     64,
+     120
+    ]
+   ],
+   "height": -0.6,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     108,
+     86
+    ],
+    [
+     120,
+     86
+    ],
+    [
+     120,
+     94
+    ],
+    [
+     108,
+     94
+    ]
+   ],
+   "height": 0.2,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     66,
+     98
+    ],
+    [
+     80,
+     98
+    ],
+    [
+     80,
+     112
+    ],
+    [
+     66,
+     112
+    ]
+   ],
+   "height": 1.0,
+   "edge": "cliff"
+  }
+ ],
+ "areas": [
+  {
+   "poly": [
+    [
+     -6,
+     -6
+    ],
+    [
+     134,
+     -6
+    ],
+    [
+     134,
+     134
+    ],
+    [
+     -6,
+     134
+    ]
+   ],
+   "mat": "rock"
+  },
+  {
+   "poly": [
+    [
+     14,
+     56
+    ],
+    [
+     30,
+     56
+    ],
+    [
+     30,
+     72
+    ],
+    [
+     14,
+     72
+    ]
+   ],
+   "mat": "planks"
+  },
+  {
+   "poly": [
+    [
+     30,
+     60
+    ],
+    [
+     110,
+     60
+    ],
+    [
+     110,
+     68
+    ],
+    [
+     30,
+     68
+    ]
+   ],
+   "mat": "planks"
+  },
+  {
+   "poly": [
+    [
+     38,
+     44
+    ],
+    [
+     50,
+     44
+    ],
+    [
+     50,
+     58
+    ],
+    [
+     38,
+     58
+    ]
+   ],
+   "mat": "planks"
+  },
+  {
+   "poly": [
+    [
+     38,
+     70
+    ],
+    [
+     50,
+     70
+    ],
+    [
+     50,
+     84
+    ],
+    [
+     38,
+     84
+    ]
+   ],
+   "mat": "planks"
+  },
+  {
+   "poly": [
+    [
+     42,
+     57
+    ],
+    [
+     46,
+     57
+    ],
+    [
+     46,
+     61
+    ],
+    [
+     42,
+     61
+    ]
+   ],
+   "mat": "planks"
+  },
+  {
+   "poly": [
+    [
+     42,
+     67
+    ],
+    [
+     46,
+     67
+    ],
+    [
+     46,
+     71
+    ],
+    [
+     42,
+     71
+    ]
+   ],
+   "mat": "planks"
+  },
+  {
+   "poly": [
+    [
+     56,
+     44
+    ],
+    [
+     68,
+     44
+    ],
+    [
+     68,
+     58
+    ],
+    [
+     56,
+     58
+    ]
+   ],
+   "mat": "planks"
+  },
+  {
+   "poly": [
+    [
+     56,
+     70
+    ],
+    [
+     68,
+     70
+    ],
+    [
+     68,
+     84
+    ],
+    [
+     56,
+     84
+    ]
+   ],
+   "mat": "planks"
+  },
+  {
+   "poly": [
+    [
+     60,
+     57
+    ],
+    [
+     64,
+     57
+    ],
+    [
+     64,
+     61
+    ],
+    [
+     60,
+     61
+    ]
+   ],
+   "mat": "planks"
+  },
+  {
+   "poly": [
+    [
+     60,
+     67
+    ],
+    [
+     64,
+     67
+    ],
+    [
+     64,
+     71
+    ],
+    [
+     60,
+     71
+    ]
+   ],
+   "mat": "planks"
+  },
+  {
+   "poly": [
+    [
+     74,
+     44
+    ],
+    [
+     86,
+     44
+    ],
+    [
+     86,
+     58
+    ],
+    [
+     74,
+     58
+    ]
+   ],
+   "mat": "planks"
+  },
+  {
+   "poly": [
+    [
+     74,
+     70
+    ],
+    [
+     86,
+     70
+    ],
+    [
+     86,
+     84
+    ],
+    [
+     74,
+     84
+    ]
+   ],
+   "mat": "planks"
+  },
+  {
+   "poly": [
+    [
+     78,
+     57
+    ],
+    [
+     82,
+     57
+    ],
+    [
+     82,
+     61
+    ],
+    [
+     78,
+     61
+    ]
+   ],
+   "mat": "planks"
+  },
+  {
+   "poly": [
+    [
+     78,
+     67
+    ],
+    [
+     82,
+     67
+    ],
+    [
+     82,
+     71
+    ],
+    [
+     78,
+     71
+    ]
+   ],
+   "mat": "planks"
+  },
+  {
+   "poly": [
+    [
+     92,
+     44
+    ],
+    [
+     104,
+     44
+    ],
+    [
+     104,
+     58
+    ],
+    [
+     92,
+     58
+    ]
+   ],
+   "mat": "planks"
+  },
+  {
+   "poly": [
+    [
+     92,
+     70
+    ],
+    [
+     104,
+     70
+    ],
+    [
+     104,
+     84
+    ],
+    [
+     92,
+     84
+    ]
+   ],
+   "mat": "planks"
+  },
+  {
+   "poly": [
+    [
+     96,
+     57
+    ],
+    [
+     100,
+     57
+    ],
+    [
+     100,
+     61
+    ],
+    [
+     96,
+     61
+    ]
+   ],
+   "mat": "planks"
+  },
+  {
+   "poly": [
+    [
+     96,
+     67
+    ],
+    [
+     100,
+     67
+    ],
+    [
+     100,
+     71
+    ],
+    [
+     96,
+     71
+    ]
+   ],
+   "mat": "planks"
+  },
+  {
+   "poly": [
+    [
+     106,
+     40
+    ],
+    [
+     122,
+     40
+    ],
+    [
+     122,
+     88
+    ],
+    [
+     106,
+     88
+    ]
+   ],
+   "mat": "planks"
+  },
+  {
+   "poly": [
+    [
+     64,
+     92
+    ],
+    [
+     124,
+     92
+    ],
+    [
+     124,
+     120
+    ],
+    [
+     64,
+     120
+    ]
+   ],
+   "mat": "cave"
+  },
+  {
+   "poly": [
+    [
+     108,
+     86
+    ],
+    [
+     120,
+     86
+    ],
+    [
+     120,
+     94
+    ],
+    [
+     108,
+     94
+    ]
+   ],
+   "mat": "planks"
+  },
+  {
+   "poly": [
+    [
+     66,
+     98
+    ],
+    [
+     80,
+     98
+    ],
+    [
+     80,
+     112
+    ],
+    [
+     66,
+     112
+    ]
+   ],
+   "mat": "planks"
+  }
+ ],
+ "paths": [
+  {
+   "points": [
+    [
+     100,
+     64
+    ],
+    [
+     114,
+     64
+    ],
+    [
+     114,
+     80
+    ],
+    [
+     114,
+     92
+    ],
+    [
+     104,
+     100
+    ],
+    [
+     90,
+     104
+    ]
+   ],
+   "width": 3,
+   "mat": "planks"
+  }
+ ],
+ "places": [
+  {
+   "name": "Abandoned Ship",
+   "poly": [
+    [
+     0,
+     0
+    ],
+    [
+     128,
+     0
+    ],
+    [
+     128,
+     90
+    ],
+    [
+     0,
+     90
+    ]
+   ],
+   "music": "abandoned-ship",
+   "blurb": "The ship's passenger deck, all doors and dark cabins. The floor tilts, and every so often the hull groans."
+  },
+  {
+   "name": "The Flooded Hold",
+   "poly": [
+    [
+     60,
+     88
+    ],
+    [
+     128,
+     88
+    ],
+    [
+     128,
+     128
+    ],
+    [
+     60,
+     128
+    ]
+   ],
+   "music": "abandoned-ship",
+   "blurb": "The hold below the bow, half full of sea water. Tentacool drift in it, and something heavier moves under the surface."
+  }
+ ],
+ "items": [
+  {
+   "id": "ship-cabin-ultraball",
+   "x": 44.5,
+   "z": 50.5,
+   "item": "ultraBall"
+  },
+  {
+   "id": "ship-cabin-revive",
+   "x": 80.5,
+   "z": 78.5,
+   "item": "revive"
+  },
+  {
+   "id": "ship-cabin-hidden",
+   "x": 98.5,
+   "z": 48.5,
+   "item": "luxuryBall",
+   "hidden": true
+  },
+  {
+   "id": "ship-cabin-spelltag",
+   "x": 62.5,
+   "z": 80.5,
+   "item": "spellTag"
+  },
+  {
+   "id": "ship-hold-deepsea",
+   "x": 72.5,
+   "z": 104.5,
+   "item": "deepSeaScale",
+   "hidden": true
+  },
+  {
+   "id": "ship-hold-tm13",
+   "x": 118.5,
+   "z": 116.5,
+   "item": "tm13",
+   "hidden": true
+  }
+ ],
+ "obstacles": [
+  {
+   "id": "ship-cabin-web",
+   "kind": "web",
+   "points": [
+    [
+     94,
+     58.5
+    ],
+    [
+     102,
+     58.5
+    ]
+   ],
+   "r": 0.8,
+   "regrow": 1800,
+   "hint": "Cobwebs across the cabin door. Something sharp or hot would clear them."
+  },
+  {
+   "id": "ship-corridor-dark",
+   "kind": "dark",
+   "at": [
+    80,
+    64
+   ],
+   "r": 3.4,
+   "hint": "The lamps are long dead. A light would help."
+  },
+  {
+   "id": "ship-hold-dark",
+   "kind": "dark",
+   "at": [
+    100,
+    106
+   ],
+   "r": 6,
+   "hint": "The hold is black below the waterline. A light would help."
+  },
+  {
+   "id": "ship-hold-boulder",
+   "kind": "boulder",
+   "at": [
+    112.5,
+    114.5
+   ],
+   "r": 1.4,
+   "hint": "A fallen crate wedged in the corner. Something strong could shove it."
+  }
+ ],
+ "niches": [
+  {
+   "at": [
+    96,
+    108
+   ],
+   "r": 10,
+   "groups": 2,
+   "species": [
+    {
+     "national": 72,
+     "min": 26,
+     "max": 30
+    },
+    {
+     "national": 73,
+     "min": 30,
+     "max": 33
+    }
+   ]
+  },
+  {
+   "at": [
+    80,
+    52
+   ],
+   "r": 6,
+   "groups": 1,
+   "species": [
+    {
+     "national": 353,
+     "min": 27,
+     "max": 30
+    },
+    {
+     "national": 355,
+     "min": 27,
+     "max": 30
+    }
+   ]
+  },
+  {
+   "at": [
+    50,
+    78
+   ],
+   "r": 5,
+   "groups": 1,
+   "species": [
+    {
+     "national": 302,
+     "min": 28,
+     "max": 31,
+     "rare": 0
+    }
+   ]
+  },
+  {
+   "at": [
+    72,
+    104
+   ],
+   "r": 5,
+   "groups": 1,
+   "species": [
+    {
+     "national": 259,
+     "min": 28,
+     "max": 30,
+     "tame": true
+    }
+   ]
+  }
+ ],
+ "discoveries": [
+  {
+   "id": "ship-corridor",
+   "name": "The Passenger Deck",
+   "at": [
+    60,
+    64
+   ],
+   "r": 8,
+   "blurb": "A corridor of numbered doors. One of them knocks back."
+  },
+  {
+   "id": "ship-hold",
+   "name": "The Flooded Hold",
+   "at": [
+    90,
+    104
+   ],
+   "r": 10,
+   "blurb": "Sea water to the knee, and cold. A Marshtomp has made a dry bay in the corner its home."
+  },
+  {
+   "id": "ship-captains-log",
+   "name": "The Captain's Cabin",
+   "at": [
+    98,
+    78
+   ],
+   "r": 5,
+   "blurb": "A log book swollen with water. The last page reads: 'Ran aground on the bars in fog. All passengers ashore. Will come back for her.' Nobody did."
+  }
+ ],
+ "caves": [
+  {
+   "id": "ship-out",
+   "at": [
+    14.5,
+    60.5
+   ],
+   "to": "slateport",
+   "toAt": [
+    236.5,
+    909.5
+   ],
+   "name": "Route 108"
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+var e=`/assets/cave-kamome-Cz3KWjJ5.json`;export{e as default};

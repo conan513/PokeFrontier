@@ -1,0 +1,21 @@
+node_modules/
+roms-source/
+
+# Local TLS certificates and private keys
+certs/*.pem
+
+# Runtime database and mutable local game state
+data/*.sqlite
+data/*.sqlite-*
+data/*.json
+!data/gamecorner-prizes.json
+!data/item-sale.json
+!data/wardrobe.json
+
+# Local process and development artifacts
+*.log
+*.pid
+*.bak
+.env
+.env.*
+.DS_Store

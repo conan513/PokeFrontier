@@ -1,0 +1,1 @@
+var e=`/assets/cave-donto-hollow-BpgXVSFW.json`;export{e as default};

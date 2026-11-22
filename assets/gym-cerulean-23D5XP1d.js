@@ -1,0 +1,1 @@
+var e=`/assets/gym-cerulean-BMlz3Gk_.json`;export{e as default};

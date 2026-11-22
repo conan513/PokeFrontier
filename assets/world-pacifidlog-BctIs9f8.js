@@ -1,0 +1,1 @@
+var e=`/assets/world-pacifidlog.spec-BaWZ92A9.json`;export{e as default};

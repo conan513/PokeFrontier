@@ -1,0 +1,1 @@
+var e=`/assets/cianwood-C90VuzXV.json`;export{e as default};

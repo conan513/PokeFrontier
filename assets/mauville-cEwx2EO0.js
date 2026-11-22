@@ -1,0 +1,1 @@
+var e=`/assets/mauville-CPBUJJRS.json`;export{e as default};

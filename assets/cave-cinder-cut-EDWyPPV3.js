@@ -1,0 +1,1 @@
+var e=`/assets/cave-cinder-cut-D6-nArGp.json`;export{e as default};

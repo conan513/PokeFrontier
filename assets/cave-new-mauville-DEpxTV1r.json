@@ -1,0 +1,1541 @@
+{
+ "name": "New Mauville",
+ "league": "hoenn",
+ "size": 256,
+ "base": 2,
+ "seaLevel": 0,
+ "ground": "cave",
+ "underground": true,
+ "wall": "rock",
+ "scatter": 0,
+ "wilderness": false,
+ "relief": false,
+ "start": [
+  24.5,
+  128.5
+ ],
+ "areas": [
+  {
+   "poly": [
+    [
+     -6,
+     -6
+    ],
+    [
+     262,
+     -6
+    ],
+    [
+     262,
+     262
+    ],
+    [
+     -6,
+     262
+    ]
+   ],
+   "mat": "rock"
+  },
+  {
+   "poly": [
+    [
+     44,
+     128
+    ],
+    [
+     42.4,
+     134.9
+    ],
+    [
+     38,
+     140.5
+    ],
+    [
+     31.6,
+     143.6
+    ],
+    [
+     24.4,
+     143.6
+    ],
+    [
+     18,
+     140.5
+    ],
+    [
+     13.6,
+     134.9
+    ],
+    [
+     12,
+     128
+    ],
+    [
+     13.6,
+     121.1
+    ],
+    [
+     18,
+     115.5
+    ],
+    [
+     24.4,
+     112.4
+    ],
+    [
+     31.6,
+     112.4
+    ],
+    [
+     38,
+     115.5
+    ],
+    [
+     42.4,
+     121.1
+    ]
+   ],
+   "mat": "gravel"
+  },
+  {
+   "poly": [
+    [
+     40,
+     122
+    ],
+    [
+     82,
+     122
+    ],
+    [
+     82,
+     134
+    ],
+    [
+     40,
+     134
+    ]
+   ],
+   "mat": "pavement"
+  },
+  {
+   "poly": [
+    [
+     132,
+     128
+    ],
+    [
+     130,
+     136.4
+    ],
+    [
+     124.4,
+     143.6
+    ],
+    [
+     115.9,
+     148.3
+    ],
+    [
+     106,
+     150
+    ],
+    [
+     96.1,
+     148.3
+    ],
+    [
+     87.6,
+     143.6
+    ],
+    [
+     82,
+     136.4
+    ],
+    [
+     80,
+     128
+    ],
+    [
+     82,
+     119.6
+    ],
+    [
+     87.6,
+     112.4
+    ],
+    [
+     96.1,
+     107.7
+    ],
+    [
+     106,
+     106
+    ],
+    [
+     115.9,
+     107.7
+    ],
+    [
+     124.4,
+     112.4
+    ],
+    [
+     130,
+     119.6
+    ]
+   ],
+   "mat": "pavement"
+  },
+  {
+   "poly": [
+    [
+     99,
+     66
+    ],
+    [
+     111,
+     66
+    ],
+    [
+     111,
+     108
+    ],
+    [
+     99,
+     108
+    ]
+   ],
+   "mat": "pavement"
+  },
+  {
+   "poly": [
+    [
+     123,
+     50
+    ],
+    [
+     121.2,
+     56.9
+    ],
+    [
+     116.2,
+     62.5
+    ],
+    [
+     109,
+     65.6
+    ],
+    [
+     101,
+     65.6
+    ],
+    [
+     93.8,
+     62.5
+    ],
+    [
+     88.8,
+     56.9
+    ],
+    [
+     87,
+     50
+    ],
+    [
+     88.8,
+     43.1
+    ],
+    [
+     93.8,
+     37.5
+    ],
+    [
+     101,
+     34.4
+    ],
+    [
+     109,
+     34.4
+    ],
+    [
+     116.2,
+     37.5
+    ],
+    [
+     121.2,
+     43.1
+    ]
+   ],
+   "mat": "gravel"
+  },
+  {
+   "poly": [
+    [
+     99,
+     146
+    ],
+    [
+     111,
+     146
+    ],
+    [
+     111,
+     196
+    ],
+    [
+     99,
+     196
+    ]
+   ],
+   "mat": "pavement"
+  },
+  {
+   "poly": [
+    [
+     123,
+     206
+    ],
+    [
+     121.2,
+     212.9
+    ],
+    [
+     116.2,
+     218.5
+    ],
+    [
+     109,
+     221.6
+    ],
+    [
+     101,
+     221.6
+    ],
+    [
+     93.8,
+     218.5
+    ],
+    [
+     88.8,
+     212.9
+    ],
+    [
+     87,
+     206
+    ],
+    [
+     88.8,
+     199.1
+    ],
+    [
+     93.8,
+     193.5
+    ],
+    [
+     101,
+     190.4
+    ],
+    [
+     109,
+     190.4
+    ],
+    [
+     116.2,
+     193.5
+    ],
+    [
+     121.2,
+     199.1
+    ]
+   ],
+   "mat": "gravel"
+  },
+  {
+   "poly": [
+    [
+     130,
+     122
+    ],
+    [
+     164,
+     122
+    ],
+    [
+     164,
+     134
+    ],
+    [
+     130,
+     134
+    ]
+   ],
+   "mat": "pavement"
+  },
+  {
+   "poly": [
+    [
+     212,
+     128
+    ],
+    [
+     210.2,
+     137.2
+    ],
+    [
+     205,
+     145
+    ],
+    [
+     197.2,
+     150.2
+    ],
+    [
+     188,
+     152
+    ],
+    [
+     178.8,
+     150.2
+    ],
+    [
+     171,
+     145
+    ],
+    [
+     165.8,
+     137.2
+    ],
+    [
+     164,
+     128
+    ],
+    [
+     165.8,
+     118.8
+    ],
+    [
+     171,
+     111
+    ],
+    [
+     178.8,
+     105.8
+    ],
+    [
+     188,
+     104
+    ],
+    [
+     197.2,
+     105.8
+    ],
+    [
+     205,
+     111
+    ],
+    [
+     210.2,
+     118.8
+    ]
+   ],
+   "mat": "pavement"
+  },
+  {
+   "poly": [
+    [
+     196,
+     98
+    ],
+    [
+     240,
+     98
+    ],
+    [
+     240,
+     112
+    ],
+    [
+     196,
+     112
+    ]
+   ],
+   "mat": "pavement"
+  },
+  {
+   "poly": [
+    [
+     226,
+     40
+    ],
+    [
+     240,
+     40
+    ],
+    [
+     240,
+     110
+    ],
+    [
+     226,
+     110
+    ]
+   ],
+   "mat": "pavement"
+  },
+  {
+   "poly": [
+    [
+     244,
+     34
+    ],
+    [
+     242.5,
+     39.5
+    ],
+    [
+     238.5,
+     43.5
+    ],
+    [
+     233,
+     45
+    ],
+    [
+     227.5,
+     43.5
+    ],
+    [
+     223.5,
+     39.5
+    ],
+    [
+     222,
+     34
+    ],
+    [
+     223.5,
+     28.5
+    ],
+    [
+     227.5,
+     24.5
+    ],
+    [
+     233,
+     23
+    ],
+    [
+     238.5,
+     24.5
+    ],
+    [
+     242.5,
+     28.5
+    ]
+   ],
+   "mat": "gravel"
+  }
+ ],
+ "plateaus": [
+  {
+   "poly": [
+    [
+     -6,
+     -6
+    ],
+    [
+     262,
+     -6
+    ],
+    [
+     262,
+     262
+    ],
+    [
+     -6,
+     262
+    ]
+   ],
+   "height": 22,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     44,
+     128
+    ],
+    [
+     42.4,
+     134.9
+    ],
+    [
+     38,
+     140.5
+    ],
+    [
+     31.6,
+     143.6
+    ],
+    [
+     24.4,
+     143.6
+    ],
+    [
+     18,
+     140.5
+    ],
+    [
+     13.6,
+     134.9
+    ],
+    [
+     12,
+     128
+    ],
+    [
+     13.6,
+     121.1
+    ],
+    [
+     18,
+     115.5
+    ],
+    [
+     24.4,
+     112.4
+    ],
+    [
+     31.6,
+     112.4
+    ],
+    [
+     38,
+     115.5
+    ],
+    [
+     42.4,
+     121.1
+    ]
+   ],
+   "height": 4,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     40,
+     122
+    ],
+    [
+     82,
+     122
+    ],
+    [
+     82,
+     134
+    ],
+    [
+     40,
+     134
+    ]
+   ],
+   "height": 4,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     132,
+     128
+    ],
+    [
+     130,
+     136.4
+    ],
+    [
+     124.4,
+     143.6
+    ],
+    [
+     115.9,
+     148.3
+    ],
+    [
+     106,
+     150
+    ],
+    [
+     96.1,
+     148.3
+    ],
+    [
+     87.6,
+     143.6
+    ],
+    [
+     82,
+     136.4
+    ],
+    [
+     80,
+     128
+    ],
+    [
+     82,
+     119.6
+    ],
+    [
+     87.6,
+     112.4
+    ],
+    [
+     96.1,
+     107.7
+    ],
+    [
+     106,
+     106
+    ],
+    [
+     115.9,
+     107.7
+    ],
+    [
+     124.4,
+     112.4
+    ],
+    [
+     130,
+     119.6
+    ]
+   ],
+   "height": 4,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     99,
+     66
+    ],
+    [
+     111,
+     66
+    ],
+    [
+     111,
+     108
+    ],
+    [
+     99,
+     108
+    ]
+   ],
+   "height": 4,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     123,
+     50
+    ],
+    [
+     121.2,
+     56.9
+    ],
+    [
+     116.2,
+     62.5
+    ],
+    [
+     109,
+     65.6
+    ],
+    [
+     101,
+     65.6
+    ],
+    [
+     93.8,
+     62.5
+    ],
+    [
+     88.8,
+     56.9
+    ],
+    [
+     87,
+     50
+    ],
+    [
+     88.8,
+     43.1
+    ],
+    [
+     93.8,
+     37.5
+    ],
+    [
+     101,
+     34.4
+    ],
+    [
+     109,
+     34.4
+    ],
+    [
+     116.2,
+     37.5
+    ],
+    [
+     121.2,
+     43.1
+    ]
+   ],
+   "height": 4,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     99,
+     146
+    ],
+    [
+     111,
+     146
+    ],
+    [
+     111,
+     196
+    ],
+    [
+     99,
+     196
+    ]
+   ],
+   "height": 4,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     123,
+     206
+    ],
+    [
+     121.2,
+     212.9
+    ],
+    [
+     116.2,
+     218.5
+    ],
+    [
+     109,
+     221.6
+    ],
+    [
+     101,
+     221.6
+    ],
+    [
+     93.8,
+     218.5
+    ],
+    [
+     88.8,
+     212.9
+    ],
+    [
+     87,
+     206
+    ],
+    [
+     88.8,
+     199.1
+    ],
+    [
+     93.8,
+     193.5
+    ],
+    [
+     101,
+     190.4
+    ],
+    [
+     109,
+     190.4
+    ],
+    [
+     116.2,
+     193.5
+    ],
+    [
+     121.2,
+     199.1
+    ]
+   ],
+   "height": 4,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     130,
+     122
+    ],
+    [
+     164,
+     122
+    ],
+    [
+     164,
+     134
+    ],
+    [
+     130,
+     134
+    ]
+   ],
+   "height": 4,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     212,
+     128
+    ],
+    [
+     210.2,
+     137.2
+    ],
+    [
+     205,
+     145
+    ],
+    [
+     197.2,
+     150.2
+    ],
+    [
+     188,
+     152
+    ],
+    [
+     178.8,
+     150.2
+    ],
+    [
+     171,
+     145
+    ],
+    [
+     165.8,
+     137.2
+    ],
+    [
+     164,
+     128
+    ],
+    [
+     165.8,
+     118.8
+    ],
+    [
+     171,
+     111
+    ],
+    [
+     178.8,
+     105.8
+    ],
+    [
+     188,
+     104
+    ],
+    [
+     197.2,
+     105.8
+    ],
+    [
+     205,
+     111
+    ],
+    [
+     210.2,
+     118.8
+    ]
+   ],
+   "height": 4,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     196,
+     98
+    ],
+    [
+     240,
+     98
+    ],
+    [
+     240,
+     112
+    ],
+    [
+     196,
+     112
+    ]
+   ],
+   "height": 4,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     226,
+     40
+    ],
+    [
+     240,
+     40
+    ],
+    [
+     240,
+     110
+    ],
+    [
+     226,
+     110
+    ]
+   ],
+   "height": 4,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     244,
+     34
+    ],
+    [
+     242.5,
+     39.5
+    ],
+    [
+     238.5,
+     43.5
+    ],
+    [
+     233,
+     45
+    ],
+    [
+     227.5,
+     43.5
+    ],
+    [
+     223.5,
+     39.5
+    ],
+    [
+     222,
+     34
+    ],
+    [
+     223.5,
+     28.5
+    ],
+    [
+     227.5,
+     24.5
+    ],
+    [
+     233,
+     23
+    ],
+    [
+     238.5,
+     24.5
+    ],
+    [
+     242.5,
+     28.5
+    ]
+   ],
+   "height": 4,
+   "edge": "cliff"
+  }
+ ],
+ "paths": [
+  {
+   "points": [
+    [
+     20,
+     128
+    ],
+    [
+     40,
+     128
+    ],
+    [
+     82,
+     128
+    ]
+   ],
+   "width": 4,
+   "mat": "pavement",
+   "border": "cobble"
+  },
+  {
+   "points": [
+    [
+     130,
+     128
+    ],
+    [
+     164,
+     128
+    ]
+   ],
+   "width": 4,
+   "mat": "pavement",
+   "border": "cobble"
+  },
+  {
+   "points": [
+    [
+     105,
+     108
+    ],
+    [
+     105,
+     66
+    ]
+   ],
+   "width": 4,
+   "mat": "pavement",
+   "border": "cobble"
+  },
+  {
+   "points": [
+    [
+     105,
+     148
+    ],
+    [
+     105,
+     190
+    ]
+   ],
+   "width": 4,
+   "mat": "pavement",
+   "border": "cobble"
+  }
+ ],
+ "places": [
+  {
+   "name": "New Mauville",
+   "poly": [
+    [
+     0,
+     0
+    ],
+    [
+     256,
+     0
+    ],
+    [
+     256,
+     256
+    ],
+    [
+     0,
+     256
+    ]
+   ],
+   "music": "mt-pyre",
+   "blurb": "Mauville's old power plant, under the bay. The turbines still turn on their own, the lights do not, and the Magnemite have moved in."
+  },
+  {
+   "name": "Generator Core",
+   "poly": [
+    [
+     160,
+     100
+    ],
+    [
+     214,
+     100
+    ],
+    [
+     214,
+     156
+    ],
+    [
+     160,
+     156
+    ]
+   ],
+   "music": "mt-pyre",
+   "blurb": "The heart of the plant: one huge generator, crackling, with nobody at the controls."
+  }
+ ],
+ "obstacles": [
+  {
+   "id": "turbine-dark",
+   "kind": "dark",
+   "at": [
+    106,
+    128
+   ],
+   "r": 20,
+   "hint": "The turbine hall's lights are out. Something electric would light the way."
+  },
+  {
+   "id": "store-dark",
+   "kind": "dark",
+   "at": [
+    105,
+    206
+   ],
+   "r": 14,
+   "hint": "Pitch black. Something in here is ticking."
+  },
+  {
+   "id": "core-generator",
+   "kind": "machine",
+   "at": [
+    196.5,
+    128.5
+   ],
+   "links": [
+    "service-gate"
+   ],
+   "hint": "The generator, stalled and sparking. A strong jolt of electricity would set it running smoothly again."
+  },
+  {
+   "id": "service-gate",
+   "kind": "gate",
+   "points": [
+    [
+     225,
+     80
+    ],
+    [
+     241,
+     80
+    ]
+   ],
+   "hint": "A shutter across the service shaft. It runs off the generator."
+  },
+  {
+   "id": "store-crate",
+   "kind": "cracked",
+   "at": [
+    96.5,
+    46.5
+   ],
+   "r": 0.9,
+   "gives": {
+    "item": "magnet",
+    "n": 1,
+    "once": true
+   },
+   "hint": "A sealed crate stencilled MAUVILLE ELECTRIC. A heavy blow would spring it."
+  }
+ ],
+ "items": [
+  {
+   "id": "nm-store-tm25",
+   "x": 112.5,
+   "z": 40.5,
+   "item": "tm25"
+  },
+  {
+   "id": "nm-store-fullheal",
+   "x": 92.5,
+   "z": 58.5,
+   "item": "fullHeal"
+  },
+  {
+   "id": "nm-voltorb-hidden",
+   "x": 112.5,
+   "z": 214.5,
+   "item": "thunderStone",
+   "hidden": true
+  },
+  {
+   "id": "nm-intake-escaperope",
+   "x": 22.5,
+   "z": 120.5,
+   "item": "escapeRope"
+  },
+  {
+   "id": "nm-core-hidden",
+   "x": 180.5,
+   "z": 112.5,
+   "item": "ultraBall",
+   "n": 2,
+   "hidden": true
+  },
+  {
+   "id": "nm-turbine-potion",
+   "x": 120.5,
+   "z": 140.5,
+   "item": "hyperPotion"
+  }
+ ],
+ "niches": [
+  {
+   "at": [
+    30,
+    128
+   ],
+   "r": 8,
+   "groups": 1,
+   "species": [
+    {
+     "national": 81,
+     "min": 30,
+     "max": 32
+    }
+   ]
+  },
+  {
+   "at": [
+    106,
+    128
+   ],
+   "r": 14,
+   "groups": 2,
+   "species": [
+    {
+     "national": 81,
+     "min": 30,
+     "max": 33
+    },
+    {
+     "national": 100,
+     "min": 30,
+     "max": 33
+    }
+   ]
+  },
+  {
+   "at": [
+    105,
+    206
+   ],
+   "r": 10,
+   "groups": 2,
+   "species": [
+    {
+     "national": 100,
+     "min": 31,
+     "max": 33
+    },
+    {
+     "national": 101,
+     "min": 33,
+     "max": 34
+    }
+   ]
+  },
+  {
+   "at": [
+    105,
+    50
+   ],
+   "r": 10,
+   "groups": 1,
+   "species": [
+    {
+     "national": 81,
+     "min": 31,
+     "max": 33
+    },
+    {
+     "national": 82,
+     "min": 33,
+     "max": 34
+    }
+   ]
+  },
+  {
+   "at": [
+    188,
+    128
+   ],
+   "r": 14,
+   "groups": 2,
+   "species": [
+    {
+     "national": 82,
+     "min": 33,
+     "max": 34
+    },
+    {
+     "national": 101,
+     "min": 33,
+     "max": 34
+    },
+    {
+     "national": 81,
+     "min": 32,
+     "max": 34
+    }
+   ]
+  }
+ ],
+ "wild": {
+  "budget": 60,
+  "pools": {
+   "cave": [
+    {
+     "national": 81,
+     "min": 30,
+     "max": 33
+    },
+    {
+     "national": 100,
+     "min": 30,
+     "max": 33
+    }
+   ],
+   "mountain": [
+    {
+     "national": 81,
+     "min": 30,
+     "max": 33
+    },
+    {
+     "national": 100,
+     "min": 30,
+     "max": 33
+    }
+   ],
+   "grassland": [
+    {
+     "national": 81,
+     "min": 30,
+     "max": 33
+    },
+    {
+     "national": 100,
+     "min": 30,
+     "max": 33
+    }
+   ],
+   "urban": [
+    {
+     "national": 81,
+     "min": 30,
+     "max": 33
+    },
+    {
+     "national": 100,
+     "min": 30,
+     "max": 33
+    }
+   ]
+  }
+ },
+ "discoveries": [
+  {
+   "id": "nm-intake",
+   "name": "The Intake Hall",
+   "at": [
+    30,
+    128
+   ],
+   "r": 9,
+   "blurb": "Sea water once ran through here to cool the plant. Now there is only the hum, and Magnemite clustered on the pipes."
+  },
+  {
+   "id": "turbine-hall",
+   "name": "Turbine Hall",
+   "at": [
+    106,
+    128
+   ],
+   "r": 14,
+   "blurb": "Four turbines as tall as houses, still turning in the dark. Nobody has told them to stop."
+  },
+  {
+   "id": "voltorb-store",
+   "name": "The Ball Store",
+   "at": [
+    105,
+    206
+   ],
+   "r": 10,
+   "blurb": "Shelves of Poké Balls, row on row. Some of them are looking at you."
+  },
+  {
+   "id": "generator-core",
+   "name": "Generator Core",
+   "at": [
+    188,
+    128
+   ],
+   "r": 12,
+   "blurb": "The great generator, crackling blue. Every light in Mauville once ran off this, and some of them still do."
+  }
+ ],
+ "signs": [
+  {
+   "x": 36.5,
+   "z": 116.5,
+   "text": [
+    "New Mauville",
+    "Mauville Electric. Turbine hall east. Generator core beyond.",
+    "Report faults to Wattson. He will laugh, then fix them."
+   ],
+   "kind": "notice"
+  },
+  {
+   "x": 220.5,
+   "z": 92.5,
+   "text": [
+    "Service Shaft",
+    "Up to Mauville City. The shutter runs off the generator."
+   ],
+   "kind": "notice"
+  }
+ ],
+ "caves": [
+  {
+   "id": "intake",
+   "at": [
+    14.5,
+    128.5
+   ],
+   "to": "mauville",
+   "toAt": [
+    802.5,
+    646.5
+   ],
+   "name": "New Mauville Islet"
+  },
+  {
+   "id": "service",
+   "at": [
+    233.5,
+    24.5
+   ],
+   "to": "mauville",
+   "toAt": [
+    690.5,
+    300.5
+   ],
+   "name": "Mauville City"
+  }
+ ]
+}

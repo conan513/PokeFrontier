@@ -1,0 +1,1 @@
+var e=`/assets/world-olivine.spec-h3Q-UJzO.json`;export{e as default};

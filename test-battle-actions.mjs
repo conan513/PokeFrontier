@@ -1,0 +1,11 @@
+const origin='http://127.0.0.1:8082';
+const suffix=Math.random().toString(36).slice(2,8);
+const reg=await fetch(origin+'/api/register',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({username:'ba_'+suffix,password:'Battle123!'})});
+const session=await reg.json();
+const charRes=await fetch(origin+'/api/characters',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+session.token},body:JSON.stringify({name:'Action'})});
+const char=await charRes.json();
+const headers={authorization:'Bearer '+session.token,'content-type':'application/json'};
+const created=await (await fetch(origin+'/api/battles?char='+char.id,{method:'PUT',headers,body:JSON.stringify({phase:'active',players:[char.id],state:{enemyHp:57,turn:0}})})).json();
+const cosmic=await (await fetch(origin+'/api/battles?char='+char.id,{method:'PUT',headers,body:JSON.stringify({action:{move:'Cosmic Power',power:0}})})).json();
+const ancient=await (await fetch(origin+'/api/battles?char='+char.id,{method:'PUT',headers,body:JSON.stringify({action:{move:'AncientPower',power:60}})})).json();
+console.log(JSON.stringify({created,cosmic,ancient},null,2));

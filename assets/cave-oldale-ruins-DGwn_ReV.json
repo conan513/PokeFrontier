@@ -1,0 +1,616 @@
+{
+ "league": "hoenn",
+ "name": "Oldale Ruins Den",
+ "size": 96,
+ "base": 2,
+ "seaLevel": 0,
+ "ground": "cave",
+ "underground": true,
+ "start": [
+  48.5,
+  80.5
+ ],
+ "scatter": 0,
+ "plateaus": [
+  {
+   "poly": [
+    [
+     -6,
+     -6
+    ],
+    [
+     102,
+     -6
+    ],
+    [
+     102,
+     102
+    ],
+    [
+     -6,
+     102
+    ]
+   ],
+   "height": 14,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     57,
+     82
+    ],
+    [
+     55.8,
+     85.5
+    ],
+    [
+     52.5,
+     88.1
+    ],
+    [
+     48,
+     89
+    ],
+    [
+     43.5,
+     88.1
+    ],
+    [
+     40.2,
+     85.5
+    ],
+    [
+     39,
+     82
+    ],
+    [
+     40.2,
+     78.5
+    ],
+    [
+     43.5,
+     75.9
+    ],
+    [
+     48,
+     75
+    ],
+    [
+     52.5,
+     75.9
+    ],
+    [
+     55.8,
+     78.5
+    ]
+   ],
+   "height": 3,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     51,
+     76
+    ],
+    [
+     51,
+     56
+    ],
+    [
+     45,
+     56
+    ],
+    [
+     45,
+     76
+    ]
+   ],
+   "height": 3,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     30,
+     30
+    ],
+    [
+     66,
+     30
+    ],
+    [
+     66,
+     56
+    ],
+    [
+     30,
+     56
+    ]
+   ],
+   "height": 3,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     40,
+     18
+    ],
+    [
+     56,
+     18
+    ],
+    [
+     56,
+     30
+    ],
+    [
+     40,
+     30
+    ]
+   ],
+   "height": 4.4,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     66,
+     46
+    ],
+    [
+     78,
+     46
+    ],
+    [
+     78,
+     42
+    ],
+    [
+     66,
+     42
+    ]
+   ],
+   "height": 3,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     87,
+     44
+    ],
+    [
+     86.1,
+     47
+    ],
+    [
+     83.5,
+     49.2
+    ],
+    [
+     80,
+     50
+    ],
+    [
+     76.5,
+     49.2
+    ],
+    [
+     73.9,
+     47
+    ],
+    [
+     73,
+     44
+    ],
+    [
+     73.9,
+     41
+    ],
+    [
+     76.5,
+     38.8
+    ],
+    [
+     80,
+     38
+    ],
+    [
+     83.5,
+     38.8
+    ],
+    [
+     86.1,
+     41
+    ]
+   ],
+   "height": 2.6,
+   "edge": "cliff"
+  }
+ ],
+ "areas": [
+  {
+   "poly": [
+    [
+     -6,
+     -6
+    ],
+    [
+     102,
+     -6
+    ],
+    [
+     102,
+     102
+    ],
+    [
+     -6,
+     102
+    ]
+   ],
+   "mat": "rock"
+  },
+  {
+   "poly": [
+    [
+     57,
+     82
+    ],
+    [
+     55.8,
+     85.5
+    ],
+    [
+     52.5,
+     88.1
+    ],
+    [
+     48,
+     89
+    ],
+    [
+     43.5,
+     88.1
+    ],
+    [
+     40.2,
+     85.5
+    ],
+    [
+     39,
+     82
+    ],
+    [
+     40.2,
+     78.5
+    ],
+    [
+     43.5,
+     75.9
+    ],
+    [
+     48,
+     75
+    ],
+    [
+     52.5,
+     75.9
+    ],
+    [
+     55.8,
+     78.5
+    ]
+   ],
+   "mat": "cave"
+  },
+  {
+   "poly": [
+    [
+     51,
+     76
+    ],
+    [
+     51,
+     56
+    ],
+    [
+     45,
+     56
+    ],
+    [
+     45,
+     76
+    ]
+   ],
+   "mat": "cave"
+  },
+  {
+   "poly": [
+    [
+     30,
+     30
+    ],
+    [
+     66,
+     30
+    ],
+    [
+     66,
+     56
+    ],
+    [
+     30,
+     56
+    ]
+   ],
+   "mat": "cobble"
+  },
+  {
+   "poly": [
+    [
+     40,
+     18
+    ],
+    [
+     56,
+     18
+    ],
+    [
+     56,
+     30
+    ],
+    [
+     40,
+     30
+    ]
+   ],
+   "mat": "cobble"
+  },
+  {
+   "poly": [
+    [
+     66,
+     46
+    ],
+    [
+     78,
+     46
+    ],
+    [
+     78,
+     42
+    ],
+    [
+     66,
+     42
+    ]
+   ],
+   "mat": "cave"
+  },
+  {
+   "poly": [
+    [
+     87,
+     44
+    ],
+    [
+     86.1,
+     47
+    ],
+    [
+     83.5,
+     49.2
+    ],
+    [
+     80,
+     50
+    ],
+    [
+     76.5,
+     49.2
+    ],
+    [
+     73.9,
+     47
+    ],
+    [
+     73,
+     44
+    ],
+    [
+     73.9,
+     41
+    ],
+    [
+     76.5,
+     38.8
+    ],
+    [
+     80,
+     38
+    ],
+    [
+     83.5,
+     38.8
+    ],
+    [
+     86.1,
+     41
+    ]
+   ],
+   "mat": "cave"
+  }
+ ],
+ "paths": [
+  {
+   "points": [
+    [
+     48,
+     82
+    ],
+    [
+     48,
+     56
+    ],
+    [
+     48,
+     40
+    ]
+   ],
+   "width": 3,
+   "mat": "pavement",
+   "border": "cobble"
+  }
+ ],
+ "places": [
+  {
+   "name": "Oldale Ruins",
+   "poly": [
+    [
+     0,
+     0
+    ],
+    [
+     96,
+     0
+    ],
+    [
+     96,
+     96
+    ],
+    [
+     0,
+     96
+    ]
+   ],
+   "music": "sealed-chamber",
+   "blurb": "A hall under the ruins' hill, cut square and carved on every wall. The people who made it knew Pokémon nobody has a name for now."
+  }
+ ],
+ "items": [
+  {
+   "id": "od-dais-tm17",
+   "x": 48.5,
+   "z": 22.5,
+   "item": "tm17",
+   "y": 4.4
+  },
+  {
+   "id": "od-pit-hidden",
+   "x": 82.5,
+   "z": 46.5,
+   "item": "stardust",
+   "n": 3,
+   "hidden": true
+  },
+  {
+   "id": "od-hall-revive",
+   "x": 34.5,
+   "z": 52.5,
+   "item": "revive"
+  }
+ ],
+ "obstacles": [
+  {
+   "id": "od-hall-dark",
+   "kind": "dark",
+   "at": [
+    48,
+    40
+   ],
+   "r": 9,
+   "hint": "The carvings vanish into the dark. A light would show them."
+  }
+ ],
+ "niches": [
+  {
+   "at": [
+    80,
+    44
+   ],
+   "r": 5,
+   "groups": 1,
+   "species": [
+    {
+     "national": 343,
+     "min": 25,
+     "max": 28
+    },
+    {
+     "national": 344,
+     "min": 30,
+     "max": 32
+    }
+   ]
+  },
+  {
+   "at": [
+    36,
+    36
+   ],
+   "r": 5,
+   "groups": 1,
+   "species": [
+    {
+     "national": 302,
+     "min": 26,
+     "max": 29,
+     "rare": 0
+    }
+   ]
+  }
+ ],
+ "discoveries": [
+  {
+   "id": "ruins-mural",
+   "name": "The Three-Shape Mural",
+   "at": [
+    48,
+    24
+   ],
+   "r": 7,
+   "sacred": true,
+   "blurb": "A carving across the whole north wall: a beast of the land raising mountains, a beast of the sea raising waves, and above them both a long shape in the sky that ends their quarrel. Small figures kneel along the bottom, holding up stones."
+  },
+  {
+   "id": "ruins-hall",
+   "name": "The Carved Hall",
+   "at": [
+    48,
+    44
+   ],
+   "r": 9,
+   "blurb": "Every wall is carved: Pokémon with no names, in rows, each with a little picture of what it ate and where it slept. Somebody kept a Pokédex here before there were Poké Balls."
+  }
+ ],
+ "signs": [
+  {
+   "x": 40.5,
+   "z": 58.5,
+   "text": [
+    "(A carved stone)",
+    "We were here before the mountains moved.",
+    "We will be here after."
+   ],
+   "kind": "notice"
+  }
+ ],
+ "caves": [
+  {
+   "id": "od-out",
+   "at": [
+    48,
+    88
+   ],
+   "to": "rustboro",
+   "toAt": [
+    724,
+    843
+   ],
+   "name": "Oldale Ruins"
+  }
+ ]
+}

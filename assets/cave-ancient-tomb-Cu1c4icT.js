@@ -1,0 +1,1 @@
+var e=`/assets/cave-ancient-tomb-Cxc6Mu53.json`;export{e as default};

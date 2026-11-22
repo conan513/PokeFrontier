@@ -1,0 +1,465 @@
+{
+ "name": "Pewter Gym",
+ "size": 128,
+ "base": 2,
+ "seaLevel": 0,
+ "ground": "rock",
+ "start": [
+  64.5,
+  84.5
+ ],
+ "scatter": 0,
+ "wilderness": false,
+ "plateaus": [
+  {
+   "poly": [
+    [
+     -8,
+     88
+    ],
+    [
+     136,
+     88
+    ],
+    [
+     136,
+     136
+    ],
+    [
+     -8,
+     136
+    ]
+   ],
+   "height": 0.5,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     -8,
+     86
+    ],
+    [
+     136,
+     86
+    ],
+    [
+     136,
+     88
+    ],
+    [
+     -8,
+     88
+    ]
+   ],
+   "height": 2.8,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     -8,
+     -8
+    ],
+    [
+     136,
+     -8
+    ],
+    [
+     136,
+     86
+    ],
+    [
+     -8,
+     86
+    ]
+   ],
+   "height": 11,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     30,
+     16
+    ],
+    [
+     98,
+     16
+    ],
+    [
+     98,
+     86
+    ],
+    [
+     30,
+     86
+    ]
+   ],
+   "height": 2,
+   "edge": "cliff"
+  }
+ ],
+ "sheer": [
+  {
+   "poly": [
+    [
+     -8,
+     -8
+    ],
+    [
+     136,
+     -8
+    ],
+    [
+     136,
+     15
+    ],
+    [
+     -8,
+     15
+    ]
+   ]
+  },
+  {
+   "poly": [
+    [
+     -8,
+     86
+    ],
+    [
+     136,
+     86
+    ],
+    [
+     136,
+     136
+    ],
+    [
+     -8,
+     136
+    ]
+   ]
+  },
+  {
+   "poly": [
+    [
+     -8,
+     -8
+    ],
+    [
+     29,
+     -8
+    ],
+    [
+     29,
+     136
+    ],
+    [
+     -8,
+     136
+    ]
+   ]
+  },
+  {
+   "poly": [
+    [
+     99,
+     -8
+    ],
+    [
+     136,
+     -8
+    ],
+    [
+     136,
+     136
+    ],
+    [
+     99,
+     136
+    ]
+   ]
+  }
+ ],
+ "areas": [
+  {
+   "poly": [
+    [
+     30,
+     16
+    ],
+    [
+     98,
+     16
+    ],
+    [
+     98,
+     86
+    ],
+    [
+     30,
+     86
+    ]
+   ],
+   "mat": "cobble"
+  },
+  {
+   "poly": [
+    [
+     -8,
+     87
+    ],
+    [
+     136,
+     87
+    ],
+    [
+     136,
+     136
+    ],
+    [
+     -8,
+     136
+    ]
+   ],
+   "mat": "cave"
+  },
+  {
+   "poly": [
+    [
+     42,
+     36
+    ],
+    [
+     86,
+     36
+    ],
+    [
+     86,
+     64
+    ],
+    [
+     42,
+     64
+    ]
+   ],
+   "mat": "sand"
+  }
+ ],
+ "places": [
+  {
+   "name": "Pewter Gym",
+   "poly": [
+    [
+     30,
+     16
+    ],
+    [
+     98,
+     16
+    ],
+    [
+     98,
+     86
+    ],
+    [
+     30,
+     86
+    ]
+   ],
+   "music": "gym",
+   "blurb": "Brock's Gym. The floor slides back on a field of pale rock heaped with boulders and sharp peaks: cover for anyone, footing for a Rock type."
+  }
+ ],
+ "wild": {
+  "budget": 0
+ },
+ "arena": {
+  "cover": [
+   42,
+   36,
+   86,
+   64
+  ],
+  "marks": [
+   [
+    64.5,
+    66.5
+   ],
+   [
+    64.5,
+    32.5
+   ]
+  ],
+  "door": [
+   64.5,
+   84.5
+  ],
+  "guide": [
+   59.5,
+   81.5
+  ],
+  "queue": [
+   69.5,
+   79.5
+  ],
+  "lid": "proc:marble-ice"
+ },
+ "buildings": [
+  {
+   "x": 43,
+   "z": 37,
+   "w": 8,
+   "d": 5,
+   "model": "kit:pewter-peaks",
+   "interior": "none",
+   "name": "Rock Peaks"
+  },
+  {
+   "x": 52,
+   "z": 38,
+   "w": 6,
+   "d": 4,
+   "model": "kit:pewter-boulders",
+   "interior": "none",
+   "name": "Boulders"
+  },
+  {
+   "x": 72,
+   "z": 37,
+   "w": 6,
+   "d": 4,
+   "model": "kit:pewter-boulders",
+   "interior": "none",
+   "name": "Boulders"
+  },
+  {
+   "x": 78,
+   "z": 38,
+   "w": 8,
+   "d": 5,
+   "model": "kit:pewter-peaks",
+   "interior": "none",
+   "name": "Rock Peaks"
+  },
+  {
+   "x": 44,
+   "z": 45,
+   "w": 6,
+   "d": 4,
+   "model": "kit:pewter-boulders",
+   "interior": "none",
+   "name": "Boulders"
+  },
+  {
+   "x": 51,
+   "z": 47,
+   "w": 6,
+   "d": 4,
+   "model": "kit:pewter-boulders",
+   "interior": "none",
+   "name": "Boulders"
+  },
+  {
+   "x": 71,
+   "z": 45,
+   "w": 8,
+   "d": 5,
+   "model": "kit:pewter-peaks",
+   "interior": "none",
+   "name": "Rock Peaks"
+  },
+  {
+   "x": 80,
+   "z": 46,
+   "w": 6,
+   "d": 4,
+   "model": "kit:pewter-boulders",
+   "interior": "none",
+   "name": "Boulders"
+  },
+  {
+   "x": 43,
+   "z": 54,
+   "w": 8,
+   "d": 5,
+   "model": "kit:pewter-peaks",
+   "interior": "none",
+   "name": "Rock Peaks"
+  },
+  {
+   "x": 52,
+   "z": 56,
+   "w": 6,
+   "d": 4,
+   "model": "kit:pewter-boulders",
+   "interior": "none",
+   "name": "Boulders"
+  },
+  {
+   "x": 72,
+   "z": 57,
+   "w": 6,
+   "d": 4,
+   "model": "kit:pewter-boulders",
+   "interior": "none",
+   "name": "Boulders"
+  },
+  {
+   "x": 78,
+   "z": 55,
+   "w": 8,
+   "d": 5,
+   "model": "kit:pewter-peaks",
+   "interior": "none",
+   "name": "Rock Peaks"
+  },
+  {
+   "x": 55,
+   "z": 42,
+   "w": 4,
+   "d": 3,
+   "model": "kit:pewter-rocks",
+   "interior": "none",
+   "name": "Rocks"
+  },
+  {
+   "x": 66,
+   "z": 39,
+   "w": 4,
+   "d": 3,
+   "model": "kit:pewter-rocks",
+   "interior": "none",
+   "name": "Rocks"
+  },
+  {
+   "x": 60,
+   "z": 49,
+   "w": 4,
+   "d": 3,
+   "model": "kit:pewter-rocks",
+   "interior": "none",
+   "name": "Rocks"
+  },
+  {
+   "x": 69,
+   "z": 52,
+   "w": 4,
+   "d": 3,
+   "model": "kit:pewter-rocks",
+   "interior": "none",
+   "name": "Rocks"
+  },
+  {
+   "x": 57.5,
+   "z": 57,
+   "w": 4,
+   "d": 3,
+   "model": "kit:pewter-rocks",
+   "interior": "none",
+   "name": "Rocks"
+  }
+ ],
+ "props": []
+}

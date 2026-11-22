@@ -1,0 +1,1 @@
+var e=`/assets/world-cave-caldera-heart.spec-DipTgHDN.json`;export{e as default};

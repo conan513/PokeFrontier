@@ -1,0 +1,1 @@
+var e=`/assets/pacifidlog-fkDLCCyj.json`;export{e as default};

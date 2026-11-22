@@ -1,0 +1,42 @@
+{
+  "presence": {
+    "url": "/api/presence?c=<character-id>",
+    "subprotocol": ["pmp", "key.<token>"],
+    "sent": [
+      { "t": "state", "state": "solo", "region": "" },
+      { "t": "state", "state": "solo", "region": "ride:air-violet-olivine" },
+      { "t": "state", "state": "online", "region": "ride:air-violet-olivine" }
+    ]
+  },
+  "world": {
+    "url": "/ws?region=<region>&n=<channel>&c=<character-id>",
+    "subprotocol": ["pmp", "key.<token>"],
+    "join": {
+      "t": "join",
+      "v": 6,
+      "place": "ride:air-violet-olivine:973546456",
+      "look": { "body": "ben", "skin": "#f6d5c5", "hair": "#946241", "outfit": "#4d65b4", "trim": "#e83b3b", "scarf": "#f9c22b", "height": 0 },
+      "party": [],
+      "a": [42.5, 33.1, 0, 0, 0],
+      "m": null,
+      "fr": 1
+    },
+    "info": {
+      "t": "info",
+      "look": { "body": "ben", "skin": "#f6d5c5", "hair": "#946241", "outfit": "#4d65b4", "trim": "#e83b3b", "scarf": "#f9c22b", "height": 0 },
+      "party": [],
+      "card": { "money": 3000, "seen": -1, "caught": 0, "badges": [], "flags": [], "quests": 0, "places": 0, "tower": 0, "bp": 0 },
+      "tower": 0,
+      "away": 0
+    },
+    "state": {
+      "t": "s",
+      "a": [42.5, 33.1, 0, 0, 0],
+      "m": null,
+      "ts": 72005,
+      "v": [0, 0],
+      "fx": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2]
+    },
+    "active": { "t": "active", "on": false }
+  }
+}

@@ -1,0 +1,1 @@
+var e=`/assets/cerulean-C_70zrnA.json`;export{e as default};

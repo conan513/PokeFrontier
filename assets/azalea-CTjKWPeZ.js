@@ -1,0 +1,1 @@
+var e=`/assets/azalea-ofp565w3.json`;export{e as default};

@@ -1,0 +1,1 @@
+var e=`/assets/world-jubilife-DJI6EZgw.json`;export{e as default};

@@ -1,0 +1,1 @@
+var e=e=>e.replace(/[&<>"']/g,e=>`&#${e.charCodeAt(0)};`);export{e as t};

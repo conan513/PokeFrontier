@@ -1,0 +1,1 @@
+var e=`/assets/cave-tide-hollow-mkMOGMHf.json`;export{e as default};

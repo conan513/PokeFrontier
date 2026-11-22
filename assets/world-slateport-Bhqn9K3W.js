@@ -1,0 +1,1 @@
+var e=`/assets/world-slateport.spec-SvMIQtWZ.json`;export{e as default};

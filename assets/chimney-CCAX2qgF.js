@@ -1,0 +1,1 @@
+var e=`/assets/chimney-B6qXNAUc.json`;export{e as default};

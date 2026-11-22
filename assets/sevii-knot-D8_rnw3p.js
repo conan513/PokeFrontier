@@ -1,0 +1,1 @@
+var e=`/assets/sevii-knot-V6P-QEAD.json`;export{e as default};

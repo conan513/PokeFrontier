@@ -1,0 +1,1 @@
+var e=`/assets/world-violet.spec-BqF3Iy96.json`;export{e as default};

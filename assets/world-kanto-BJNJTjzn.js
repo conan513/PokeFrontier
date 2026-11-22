@@ -1,0 +1,1 @@
+var e=`/assets/world-kanto-Blp_tGUu.json`;export{e as default};

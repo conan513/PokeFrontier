@@ -1,0 +1,938 @@
+{
+ "name": "Azalea Gym",
+ "size": 128,
+ "base": 2,
+ "seaLevel": 0,
+ "ground": "meadow",
+ "start": [
+  64.5,
+  84.5
+ ],
+ "scatter": 0,
+ "wilderness": false,
+ "plateaus": [
+  {
+   "poly": [
+    [
+     -8,
+     88
+    ],
+    [
+     136,
+     88
+    ],
+    [
+     136,
+     136
+    ],
+    [
+     -8,
+     136
+    ]
+   ],
+   "height": 0.5,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     -8,
+     86
+    ],
+    [
+     136,
+     86
+    ],
+    [
+     136,
+     88
+    ],
+    [
+     -8,
+     88
+    ]
+   ],
+   "height": 2.8,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     -8,
+     -8
+    ],
+    [
+     136,
+     -8
+    ],
+    [
+     136,
+     86
+    ],
+    [
+     -8,
+     86
+    ]
+   ],
+   "height": 11,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     30,
+     16
+    ],
+    [
+     98,
+     16
+    ],
+    [
+     98,
+     86
+    ],
+    [
+     30,
+     86
+    ]
+   ],
+   "height": 2,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     32,
+     26
+    ],
+    [
+     45,
+     26
+    ],
+    [
+     45,
+     62
+    ],
+    [
+     32,
+     62
+    ]
+   ],
+   "height": 3.4,
+   "edge": "slope",
+   "slope": 4
+  },
+  {
+   "poly": [
+    [
+     83,
+     26
+    ],
+    [
+     96,
+     26
+    ],
+    [
+     96,
+     62
+    ],
+    [
+     83,
+     62
+    ]
+   ],
+   "height": 3.4,
+   "edge": "slope",
+   "slope": 4
+  },
+  {
+   "poly": [
+    [
+     56,
+     17
+    ],
+    [
+     73,
+     17
+    ],
+    [
+     73,
+     25
+    ],
+    [
+     56,
+     25
+    ]
+   ],
+   "height": 2.6,
+   "edge": "slope",
+   "slope": 2
+  },
+  {
+   "poly": [
+    [
+     51,
+     38
+    ],
+    [
+     56,
+     38
+    ],
+    [
+     56,
+     48
+    ],
+    [
+     51,
+     48
+    ]
+   ],
+   "height": 3.6,
+   "edge": "slope",
+   "slope": 4
+  },
+  {
+   "poly": [
+    [
+     73,
+     38
+    ],
+    [
+     78,
+     38
+    ],
+    [
+     78,
+     48
+    ],
+    [
+     73,
+     48
+    ]
+   ],
+   "height": 3.6,
+   "edge": "slope",
+   "slope": 4
+  }
+ ],
+ "sheer": [
+  {
+   "poly": [
+    [
+     -8,
+     -8
+    ],
+    [
+     136,
+     -8
+    ],
+    [
+     136,
+     15
+    ],
+    [
+     -8,
+     15
+    ]
+   ]
+  },
+  {
+   "poly": [
+    [
+     -8,
+     86
+    ],
+    [
+     136,
+     86
+    ],
+    [
+     136,
+     136
+    ],
+    [
+     -8,
+     136
+    ]
+   ]
+  },
+  {
+   "poly": [
+    [
+     -8,
+     -8
+    ],
+    [
+     29,
+     -8
+    ],
+    [
+     29,
+     136
+    ],
+    [
+     -8,
+     136
+    ]
+   ]
+  },
+  {
+   "poly": [
+    [
+     99,
+     -8
+    ],
+    [
+     136,
+     -8
+    ],
+    [
+     136,
+     136
+    ],
+    [
+     99,
+     136
+    ]
+   ]
+  }
+ ],
+ "areas": [
+  {
+   "poly": [
+    [
+     30,
+     16
+    ],
+    [
+     98,
+     16
+    ],
+    [
+     98,
+     86
+    ],
+    [
+     30,
+     86
+    ]
+   ],
+   "mat": "pavement"
+  },
+  {
+   "poly": [
+    [
+     -8,
+     87
+    ],
+    [
+     136,
+     87
+    ],
+    [
+     136,
+     136
+    ],
+    [
+     -8,
+     136
+    ]
+   ],
+   "mat": "cave"
+  },
+  {
+   "poly": [
+    [
+     32,
+     26
+    ],
+    [
+     45,
+     26
+    ],
+    [
+     45,
+     62
+    ],
+    [
+     32,
+     62
+    ]
+   ],
+   "mat": "pavement"
+  },
+  {
+   "poly": [
+    [
+     83,
+     26
+    ],
+    [
+     96,
+     26
+    ],
+    [
+     96,
+     62
+    ],
+    [
+     83,
+     62
+    ]
+   ],
+   "mat": "pavement"
+  },
+  {
+   "poly": [
+    [
+     50,
+     24
+    ],
+    [
+     78,
+     24
+    ],
+    [
+     78,
+     62
+    ],
+    [
+     50,
+     62
+    ]
+   ],
+   "mat": "moss"
+  },
+  {
+   "poly": [
+    [
+     55,
+     34
+    ],
+    [
+     74,
+     34
+    ],
+    [
+     74,
+     52
+    ],
+    [
+     55,
+     52
+    ]
+   ],
+   "mat": "meadow"
+  },
+  {
+   "poly": [
+    [
+     50,
+     24
+    ],
+    [
+     78,
+     24
+    ],
+    [
+     78,
+     25
+    ],
+    [
+     50,
+     25
+    ]
+   ],
+   "mat": "pavement"
+  },
+  {
+   "poly": [
+    [
+     50,
+     61
+    ],
+    [
+     78,
+     61
+    ],
+    [
+     78,
+     62
+    ],
+    [
+     50,
+     62
+    ]
+   ],
+   "mat": "pavement"
+  },
+  {
+   "poly": [
+    [
+     50,
+     24
+    ],
+    [
+     51,
+     24
+    ],
+    [
+     51,
+     62
+    ],
+    [
+     50,
+     62
+    ]
+   ],
+   "mat": "pavement"
+  },
+  {
+   "poly": [
+    [
+     77,
+     24
+    ],
+    [
+     78,
+     24
+    ],
+    [
+     78,
+     62
+    ],
+    [
+     77,
+     62
+    ]
+   ],
+   "mat": "pavement"
+  },
+  {
+   "poly": [
+    [
+     50,
+     43
+    ],
+    [
+     78,
+     43
+    ],
+    [
+     78,
+     44
+    ],
+    [
+     50,
+     44
+    ]
+   ],
+   "mat": "pavement"
+  },
+  {
+   "poly": [
+    [
+     62,
+     54
+    ],
+    [
+     67,
+     54
+    ],
+    [
+     67,
+     59
+    ],
+    [
+     62,
+     59
+    ]
+   ],
+   "mat": "pavement"
+  },
+  {
+   "poly": [
+    [
+     62,
+     28
+    ],
+    [
+     67,
+     28
+    ],
+    [
+     67,
+     33
+    ],
+    [
+     62,
+     33
+    ]
+   ],
+   "mat": "pavement"
+  }
+ ],
+ "places": [
+  {
+   "name": "Azalea Gym",
+   "poly": [
+    [
+     30,
+     16
+    ],
+    [
+     98,
+     16
+    ],
+    [
+     98,
+     86
+    ],
+    [
+     30,
+     86
+    ]
+   ],
+   "music": "johto-gym",
+   "blurb": "Bugsy's Gym, a greenhouse of planted beds and clipped hedges under glass-green light. Cover for anyone who can hide, and a healing bed in each corner for the Bug types."
+  }
+ ],
+ "wild": {
+  "budget": 0
+ },
+ "arena": {"lid":"g02yuka_b@0,0,32,32",
+  "cover": [50, 24, 78, 62],
+  "marks": [
+   [
+    64.5,
+    56.5
+   ],
+   [
+    64.5,
+    30.5
+   ]
+  ],
+  "door": [
+   64.5,
+   84.5
+  ],
+  "guide": [
+   59.5,
+   81.5
+  ],
+  "queue": [
+   69.5,
+   79.5
+  ]
+ },
+ "buildings": [
+  {
+   "x": 34.5,
+   "z": 29.75,
+   "w": 4,
+   "d": 2.5,
+   "model": "poke_c_bench",
+   "interior": "none"
+  },
+  {
+   "x": 39.5,
+   "z": 29.75,
+   "w": 4,
+   "d": 2.5,
+   "model": "poke_c_bench",
+   "interior": "none"
+  },
+  {
+   "x": 34.5,
+   "z": 36.75,
+   "w": 4,
+   "d": 2.5,
+   "model": "poke_c_bench",
+   "interior": "none"
+  },
+  {
+   "x": 39.5,
+   "z": 36.75,
+   "w": 4,
+   "d": 2.5,
+   "model": "poke_c_bench",
+   "interior": "none"
+  },
+  {
+   "x": 34.5,
+   "z": 43.75,
+   "w": 4,
+   "d": 2.5,
+   "model": "poke_c_bench",
+   "interior": "none"
+  },
+  {
+   "x": 39.5,
+   "z": 43.75,
+   "w": 4,
+   "d": 2.5,
+   "model": "poke_c_bench",
+   "interior": "none"
+  },
+  {
+   "x": 34.5,
+   "z": 50.75,
+   "w": 4,
+   "d": 2.5,
+   "model": "poke_c_bench",
+   "interior": "none"
+  },
+  {
+   "x": 39.5,
+   "z": 50.75,
+   "w": 4,
+   "d": 2.5,
+   "model": "poke_c_bench",
+   "interior": "none"
+  },
+  {
+   "x": 84.5,
+   "z": 29.75,
+   "w": 4,
+   "d": 2.5,
+   "model": "poke_c_bench",
+   "interior": "none"
+  },
+  {
+   "x": 89.5,
+   "z": 29.75,
+   "w": 4,
+   "d": 2.5,
+   "model": "poke_c_bench",
+   "interior": "none"
+  },
+  {
+   "x": 84.5,
+   "z": 36.75,
+   "w": 4,
+   "d": 2.5,
+   "model": "poke_c_bench",
+   "interior": "none"
+  },
+  {
+   "x": 89.5,
+   "z": 36.75,
+   "w": 4,
+   "d": 2.5,
+   "model": "poke_c_bench",
+   "interior": "none"
+  },
+  {
+   "x": 84.5,
+   "z": 43.75,
+   "w": 4,
+   "d": 2.5,
+   "model": "poke_c_bench",
+   "interior": "none"
+  },
+  {
+   "x": 89.5,
+   "z": 43.75,
+   "w": 4,
+   "d": 2.5,
+   "model": "poke_c_bench",
+   "interior": "none"
+  },
+  {
+   "x": 84.5,
+   "z": 50.75,
+   "w": 4,
+   "d": 2.5,
+   "model": "poke_c_bench",
+   "interior": "none"
+  },
+  {
+   "x": 89.5,
+   "z": 50.75,
+   "w": 4,
+   "d": 2.5,
+   "model": "poke_c_bench",
+   "interior": "none"
+  },
+  {
+   "x": 35.0,
+   "z": 17.35,
+   "w": 6,
+   "d": 5.3,
+   "model": "poke_c_light",
+   "interior": "none"
+  },
+  {
+   "x": 87.0,
+   "z": 17.35,
+   "w": 6,
+   "d": 5.3,
+   "model": "poke_c_light",
+   "interior": "none"
+  },
+  {
+   "x": 50.65,
+   "z": 17.8,
+   "w": 2.6,
+   "d": 2.6,
+   "model": "kk_tourou",
+   "interior": "none"
+  },
+  {
+   "x": 73.65,
+   "z": 17.8,
+   "w": 2.6,
+   "d": 2.6,
+   "model": "kk_tourou",
+   "interior": "none"
+  },
+  {
+   "x": 37.0,
+   "z": 71.0,
+   "w": 6.7,
+   "d": 6.7,
+   "model": "ta_fountain",
+   "interior": "none"
+  }
+ ],
+ "props": [
+  {
+   "kind": "bush",
+   "x": 52.5,
+   "z": 28.5,
+   "scale": 1.1
+  },
+  {
+   "kind": "bush",
+   "x": 76.5,
+   "z": 28.5,
+   "scale": 1.1
+  },
+  {
+   "kind": "bush",
+   "x": 52.5,
+   "z": 54.5,
+   "scale": 1.0
+  },
+  {
+   "kind": "bush",
+   "x": 76.5,
+   "z": 54.5,
+   "scale": 1.0
+  },
+  {
+   "kind": "round",
+   "x": 33.5,
+   "z": 22.5,
+   "scale": 1.3
+  },
+  {
+   "kind": "round",
+   "x": 94.5,
+   "z": 22.5,
+   "scale": 1.3
+  },
+  {
+   "kind": "round",
+   "x": 33.5,
+   "z": 80.5,
+   "scale": 1.2
+  },
+  {
+   "kind": "round",
+   "x": 94.5,
+   "z": 80.5,
+   "scale": 1.2
+  }
+ ],
+ "terrains": [
+  {
+   "poly": [
+    [
+     51,
+     26
+    ],
+    [
+     57,
+     26
+    ],
+    [
+     57,
+     32
+    ],
+    [
+     51,
+     32
+    ]
+   ],
+   "kind": "grassy"
+  },
+  {
+   "poly": [
+    [
+     71,
+     26
+    ],
+    [
+     77,
+     26
+    ],
+    [
+     77,
+     32
+    ],
+    [
+     71,
+     32
+    ]
+   ],
+   "kind": "grassy"
+  },
+  {
+   "poly": [
+    [
+     51,
+     56
+    ],
+    [
+     57,
+     56
+    ],
+    [
+     57,
+     60
+    ],
+    [
+     51,
+     60
+    ]
+   ],
+   "kind": "grassy"
+  },
+  {
+   "poly": [
+    [
+     71,
+     56
+    ],
+    [
+     77,
+     56
+    ],
+    [
+     77,
+     60
+    ],
+    [
+     71,
+     60
+    ]
+   ],
+   "kind": "grassy"
+  }
+ ],
+ "obstacles": [
+  {"id": "azalea-hedge-w", "kind": "brush", "hp": 1, "regrow": 90, "hint": "A clipped hedge between the beds. Something sharp or hot might clear it.", "at": [55.5,43.5], "r": 1, "wall": {"points": [[55,35.4],[55,50.6]], "kind": "bush"}},
+  {"id": "azalea-hedge-e", "kind": "brush", "hp": 1, "regrow": 90, "hint": "A clipped hedge between the beds. Something sharp or hot might clear it.", "at": [74.5,43.5], "r": 1, "wall": {"points": [[74,35.4],[74,50.6]], "kind": "bush"}}
+ ]
+}

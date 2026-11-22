@@ -1,0 +1,92 @@
+{
+ "league": "sinnoh",
+ "name": "Eterna Gym",
+ "size": 128,
+ "base": 2,
+ "seaLevel": 0,
+ "ground": "rock",
+ "start": [64.5,84.5],
+ "scatter": 0,
+ "wilderness": false,
+ "plateaus": [
+  {"poly":[[-8,88],[136,88],[136,136],[-8,136]],"height":0.5,"edge":"cliff"},
+  {"poly":[[-8,86],[136,86],[136,88],[-8,88]],"height":2.8,"edge":"cliff"},
+  {"poly":[[-8,-8],[136,-8],[136,86],[-8,86]],"height":11,"edge":"cliff"},
+  {"poly":[[30,16],[98,16],[98,86],[30,86]],"height":2,"edge":"cliff"},
+  {"poly":[[32,26],[45,26],[45,62],[32,62]],"height":3.4,"edge":"slope","slope":4},
+  {"poly":[[83,26],[96,26],[96,62],[83,62]],"height":3.4,"edge":"slope","slope":4},
+  {"poly":[[56,17],[73,17],[73,25],[56,25]],"height":2.6,"edge":"slope","slope":2},
+  {"poly":[[57,43],[56.6,45],[55.5,46.46],[54,47],[52.5,46.46],[51.4,45],[51,43],[51.4,41],[52.5,39.54],[54,39],[55.5,39.54],[56.6,41]],"height":2.9,"edge":"slope","slope":3},
+  {"poly":[[78,43],[77.6,45],[76.5,46.46],[75,47],[73.5,46.46],[72.4,45],[72,43],[72.4,41],[73.5,39.54],[75,39],[76.5,39.54],[77.6,41]],"height":2.9,"edge":"slope","slope":3}
+ ],
+ "sheer": [
+  {"poly":[[-8,-8],[136,-8],[136,15],[-8,15]]},
+  {"poly":[[-8,86],[136,86],[136,136],[-8,136]]},
+  {"poly":[[-8,-8],[29,-8],[29,136],[-8,136]]},
+  {"poly":[[99,-8],[136,-8],[136,136],[99,136]]}
+ ],
+ "areas": [
+  {"poly":[[30,16],[98,16],[98,86],[30,86]],"mat":"moss"},
+  {"poly":[[-8,87],[136,87],[136,136],[-8,136]],"mat":"cave"},
+  {"poly":[[32,26],[45,26],[45,62],[32,62]],"mat":"planks"},
+  {"poly":[[83,26],[96,26],[96,62],[83,62]],"mat":"planks"},
+  {"poly":[[50,24],[78,24],[78,62],[50,62]],"mat":"meadow"},
+  {"poly":[[34,66],[94,66],[94,84],[34,84]],"mat":"grass"},
+  {"poly":[[68.5,43.5],[67.96,45],[66.5,46.1],[64.5,46.5],[62.5,46.1],[61.04,45],[60.5,43.5],[61.04,42],[62.5,40.9],[64.5,40.5],[66.5,40.9],[67.96,42]],"mat":"dirt"},
+  {"poly":[[56,17],[73,17],[73,25],[56,25]],"mat":"meadow"}
+ ],
+ "terrains": [
+  {"poly":[[50,24],[78,24],[78,62],[50,62]],"kind":"grassy"},
+  {"poly":[[56,17],[73,17],[73,25],[56,25]],"kind":"grassy"}
+ ],
+ "grass": [
+  {"poly":[[51,27],[58,27],[58,36],[51,36]]},
+  {"poly":[[71,27],[78,27],[78,36],[71,36]]},
+  {"poly":[[51,50],[58,50],[58,59],[51,59]]},
+  {"poly":[[71,50],[78,50],[78,59],[71,59]]}
+ ],
+ "forests": [
+  {"poly":[[56,38.6],[61,38.6],[61,40],[56,40]],"kinds":["bush"],"density":1.4},
+  {"poly":[[68,38.6],[73,38.6],[73,40],[68,40]],"kinds":["bush"],"density":1.4},
+  {"poly":[[56,47],[61,47],[61,48.4],[56,48.4]],"kinds":["bush"],"density":1.4},
+  {"poly":[[68,47],[73,47],[73,48.4],[68,48.4]],"kinds":["bush"],"density":1.4}
+ ],
+ "props": [
+  {"kind":"round","x":64.5,"z":19,"scale":2.4},
+  {"kind":"round","x":54,"z":43,"scale":1.3},
+  {"kind":"round","x":75,"z":43,"scale":1.3},
+  {"kind":"round","x":36,"z":70,"scale":1.2},
+  {"kind":"round","x":92,"z":70,"scale":1.2},
+  {"kind":"round","x":36,"z":81,"scale":1.2},
+  {"kind":"round","x":92,"z":81,"scale":1.2},
+  {"kind":"round","x":36,"z":20,"scale":1.4},
+  {"kind":"round","x":92,"z":20,"scale":1.4},
+  {"kind":"bush","x":48,"z":70,"scale":1},
+  {"kind":"bush","x":80,"z":70,"scale":1}
+ ],
+ "buildings": [
+  {"x":34.5,"z":29.75,"w":4,"d":2.5,"model":"poke_c_bench","interior":"none"},
+  {"x":34.5,"z":36.75,"w":4,"d":2.5,"model":"poke_c_bench","interior":"none"},
+  {"x":34.5,"z":43.75,"w":4,"d":2.5,"model":"poke_c_bench","interior":"none"},
+  {"x":34.5,"z":50.75,"w":4,"d":2.5,"model":"poke_c_bench","interior":"none"},
+  {"x":39.5,"z":29.75,"w":4,"d":2.5,"model":"poke_c_bench","interior":"none"},
+  {"x":39.5,"z":36.75,"w":4,"d":2.5,"model":"poke_c_bench","interior":"none"},
+  {"x":39.5,"z":43.75,"w":4,"d":2.5,"model":"poke_c_bench","interior":"none"},
+  {"x":39.5,"z":50.75,"w":4,"d":2.5,"model":"poke_c_bench","interior":"none"},
+  {"x":84.5,"z":29.75,"w":4,"d":2.5,"model":"poke_c_bench","interior":"none"},
+  {"x":84.5,"z":36.75,"w":4,"d":2.5,"model":"poke_c_bench","interior":"none"},
+  {"x":84.5,"z":43.75,"w":4,"d":2.5,"model":"poke_c_bench","interior":"none"},
+  {"x":84.5,"z":50.75,"w":4,"d":2.5,"model":"poke_c_bench","interior":"none"},
+  {"x":89.5,"z":29.75,"w":4,"d":2.5,"model":"poke_c_bench","interior":"none"},
+  {"x":89.5,"z":36.75,"w":4,"d":2.5,"model":"poke_c_bench","interior":"none"},
+  {"x":89.5,"z":43.75,"w":4,"d":2.5,"model":"poke_c_bench","interior":"none"},
+  {"x":89.5,"z":50.75,"w":4,"d":2.5,"model":"poke_c_bench","interior":"none"},
+  {"x":61.15,"z":70.15,"w":6.7,"d":6.7,"model":"ta_fountain","interior":"none"}
+ ],
+ "places": [
+  {"name":"Eterna Gym","poly":[[30,16],[98,16],[98,86],[30,86]],"music":"sinnoh-gym","blurb":"Gardenia's greenhouse: a lawn for a battlefield, tall grass at its corners, hedges and two trees for cover, and a great tree over the leader's knoll. Everything here grows, and everything here helps a Grass type."}
+ ],
+ "wild": {"budget":0},
+ "arena": {
+  "cover": [50, 24, 78, 62],"marks":[[64.5,56.5],[64.5,30.5]],"door":[64.5,84.5],"guide":[59.5,81.5],"queue":[69.5,79.5]}
+}

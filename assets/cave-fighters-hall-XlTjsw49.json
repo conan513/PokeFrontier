@@ -1,0 +1,731 @@
+{
+ "name": "Fighters' Hall",
+ "size": 192,
+ "base": 2,
+ "seaLevel": 0,
+ "ground": "cave",
+ "underground": true, "wall": "rock",
+ "start": [20.5, 96.5],
+ "scatter": 0,
+ "plateaus": [
+  {
+   "poly": [
+    [-10, -10],
+    [202, -10],
+    [202, 202],
+    [-10, 202]
+   ],
+   "height": 10,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [8, 66],
+    [64, 66],
+    [64, 126],
+    [8, 126]
+   ],
+   "height": 6,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [34.0, 70.6],
+    [34.0, 65.4],
+    [26.0, 65.4],
+    [26.0, 70.6]
+   ],
+   "height": 6.0,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [34.0, 66.6],
+    [34.0, 61.4],
+    [26.0, 61.4],
+    [26.0, 66.6]
+   ],
+   "height": 6.0,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [34.0, 62.6],
+    [34.0, 57.4],
+    [26.0, 57.4],
+    [26.0, 62.6]
+   ],
+   "height": 6.0,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [34.0, 58.6],
+    [34.0, 53.4],
+    [26.0, 53.4],
+    [26.0, 58.6]
+   ],
+   "height": 6.0,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [34.0, 54.6],
+    [34.0, 49.4],
+    [26.0, 49.4],
+    [26.0, 54.6]
+   ],
+   "height": 6.0,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [34.0, 50.6],
+    [34.0, 45.4],
+    [26.0, 45.4],
+    [26.0, 50.6]
+   ],
+   "height": 6.0,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [31.72, 49.66],
+    [35.72, 47.0],
+    [31.28, 40.34],
+    [27.28, 43.0]
+   ],
+   "height": 6.0,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [34.72, 47.66],
+    [38.72, 45.0],
+    [34.28, 38.34],
+    [30.28, 41.0]
+   ],
+   "height": 6.0,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [37.72, 45.66],
+    [41.72, 43.0],
+    [37.28, 36.34],
+    [33.28, 39.0]
+   ],
+   "height": 6.0,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [40.72, 43.66],
+    [44.72, 41.0],
+    [40.28, 34.34],
+    [36.28, 37.0]
+   ],
+   "height": 6.0,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [43.72, 41.66],
+    [47.72, 39.0],
+    [43.28, 32.34],
+    [39.28, 35.0]
+   ],
+   "height": 6.0,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [46.72, 39.66],
+    [50.72, 37.0],
+    [46.28, 30.34],
+    [42.28, 33.0]
+   ],
+   "height": 6.0,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [57.4, 102.0],
+    [62.35, 102.0],
+    [62.35, 90.0],
+    [57.4, 90.0]
+   ],
+   "height": 5.88,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [61.15, 102.0],
+    [66.1, 102.0],
+    [66.1, 90.0],
+    [61.15, 90.0]
+   ],
+   "height": 5.62,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [64.9, 102.0],
+    [69.85, 102.0],
+    [69.85, 90.0],
+    [64.9, 90.0]
+   ],
+   "height": 5.38,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [68.65, 102.0],
+    [73.6, 102.0],
+    [73.6, 90.0],
+    [68.65, 90.0]
+   ],
+   "height": 5.12,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [72.4, 102.0],
+    [77.35, 102.0],
+    [77.35, 90.0],
+    [72.4, 90.0]
+   ],
+   "height": 4.88,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [76.15, 102.0],
+    [81.1, 102.0],
+    [81.1, 90.0],
+    [76.15, 90.0]
+   ],
+   "height": 4.62,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [79.9, 102.0],
+    [84.85, 102.0],
+    [84.85, 90.0],
+    [79.9, 90.0]
+   ],
+   "height": 4.38,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [83.65, 102.0],
+    [88.6, 102.0],
+    [88.6, 90.0],
+    [83.65, 90.0]
+   ],
+   "height": 4.12,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [84, 72],
+    [126, 72],
+    [126, 120],
+    [84, 120]
+   ],
+   "height": 4,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [123.4, 100.0],
+    [128.2, 100.0],
+    [128.2, 92.0],
+    [123.4, 92.0]
+   ],
+   "height": 4.0,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [127.0, 100.0],
+    [131.8, 100.0],
+    [131.8, 92.0],
+    [127.0, 92.0]
+   ],
+   "height": 4.0,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [130.6, 100.0],
+    [135.4, 100.0],
+    [135.4, 92.0],
+    [130.6, 92.0]
+   ],
+   "height": 4.0,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [134.2, 100.0],
+    [139.0, 100.0],
+    [139.0, 92.0],
+    [134.2, 92.0]
+   ],
+   "height": 4.0,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [137.8, 100.0],
+    [142.6, 100.0],
+    [142.6, 92.0],
+    [137.8, 92.0]
+   ],
+   "height": 4.0,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [108.57, 118.15],
+    [111.75, 121.86],
+    [117.83, 116.65],
+    [114.65, 112.94]
+   ],
+   "height": 3.92,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [110.97, 120.95],
+    [114.15, 124.66],
+    [120.23, 119.45],
+    [117.05, 115.74]
+   ],
+   "height": 3.75,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [113.37, 123.75],
+    [116.55, 127.46],
+    [122.63, 122.25],
+    [119.45, 118.54]
+   ],
+   "height": 3.58,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [115.77, 126.55],
+    [118.95, 130.26],
+    [125.03, 125.05],
+    [121.85, 121.34]
+   ],
+   "height": 3.42,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [118.17, 129.35],
+    [121.35, 133.06],
+    [127.43, 127.85],
+    [124.25, 124.14]
+   ],
+   "height": 3.25,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [120.75, 132.4],
+    [124.0, 135.65],
+    [129.65, 130.0],
+    [126.4, 126.75]
+   ],
+   "height": 3.09,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [123.15, 134.8],
+    [126.4, 138.05],
+    [132.05, 132.4],
+    [128.8, 129.15]
+   ],
+   "height": 2.94,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [125.55, 137.2],
+    [128.8, 140.45],
+    [134.45, 134.8],
+    [131.2, 131.55]
+   ],
+   "height": 2.78,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [127.95, 139.6],
+    [131.2, 142.85],
+    [136.85, 137.2],
+    [133.6, 133.95]
+   ],
+   "height": 2.63,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [130.35, 142.0],
+    [133.6, 145.25],
+    [139.25, 139.6],
+    [136.0, 136.35]
+   ],
+   "height": 2.48,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [132.94, 144.65],
+    [136.65, 147.83],
+    [141.86, 141.75],
+    [138.15, 138.57]
+   ],
+   "height": 2.32,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [135.74, 147.05],
+    [139.45, 150.23],
+    [144.66, 144.15],
+    [140.95, 140.97]
+   ],
+   "height": 2.15,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [138.54, 149.45],
+    [142.25, 152.63],
+    [147.46, 146.55],
+    [143.75, 143.37]
+   ],
+   "height": 1.98,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [141.34, 151.85],
+    [145.05, 155.03],
+    [150.26, 148.95],
+    [146.55, 145.77]
+   ],
+   "height": 1.82,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [144.14, 154.25],
+    [147.85, 157.43],
+    [153.06, 151.35],
+    [149.35, 148.17]
+   ],
+   "height": 1.65,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [146.75, 156.4],
+    [150.0, 159.65],
+    [155.65, 154.0],
+    [152.4, 150.75]
+   ],
+   "height": 1.49,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [149.15, 158.8],
+    [152.4, 162.05],
+    [158.05, 156.4],
+    [154.8, 153.15]
+   ],
+   "height": 1.34,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [151.55, 161.2],
+    [154.8, 164.45],
+    [160.45, 158.8],
+    [157.2, 155.55]
+   ],
+   "height": 1.18,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [153.95, 163.6],
+    [157.2, 166.85],
+    [162.85, 161.2],
+    [159.6, 157.95]
+   ],
+   "height": 1.03,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [156.35, 166.0],
+    [159.6, 169.25],
+    [165.25, 163.6],
+    [162.0, 160.35]
+   ],
+   "height": 0.88,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [136, 148],
+    [184, 148],
+    [184, 188],
+    [136, 188]
+   ],
+   "height": 2,
+   "edge": "cliff"
+  }
+ ],
+ "wild": {
+  "budget": 30
+ },
+ "places": [
+  {
+   "name": "Fighters' Gate",
+   "music": "sinnoh-victory-road",
+   "poly": [
+    [8, 44],
+    [64, 44],
+    [64, 126],
+    [8, 126]
+   ],
+   "blurb": "The first hall under the mountain, where the fighters leave their shoes and their pride."
+  },
+  {
+   "name": "The Sparring Floor",
+   "music": "sinnoh-victory-road",
+   "poly": [
+    [84, 72],
+    [126, 72],
+    [126, 120],
+    [84, 120]
+   ],
+   "blurb": "A flat floor the size of a dojo. Sand is raked into lines, and the lines are scuffed into patterns by the morning."
+  },
+  {
+   "name": "Hitmon Walk",
+   "music": "sinnoh-victory-road",
+   "poly": [
+    [104, 110],
+    [124, 110],
+    [150, 140],
+    [170, 164],
+    [160, 176],
+    [148, 166],
+    [122, 140],
+    [104, 124]
+   ],
+   "blurb": "A long slope down into the mountain, worn into steps by people who ran down it on purpose."
+  },
+  {
+   "name": "The Deep Dojo",
+   "music": "sinnoh-victory-road",
+   "poly": [
+    [136, 148],
+    [184, 148],
+    [184, 188],
+    [136, 188]
+   ],
+   "blurb": "The floor of the mountain. The fighters who trained here once stood on one hand for a day, and they have not stopped."
+  }
+ ],
+ "niches": [
+  {
+   "at": [30, 96],
+   "r": 16,
+   "groups": 2,
+   "species": [
+    {
+     "national": 66,
+     "min": 14,
+     "max": 17
+    },
+    {
+     "national": 56,
+     "min": 14,
+     "max": 17
+    }
+   ]
+  },
+  {
+   "at": [104, 96],
+   "r": 16,
+   "groups": 2,
+   "species": [
+    {
+     "national": 57,
+     "min": 18,
+     "max": 21
+    },
+    {
+     "national": 297,
+     "min": 16,
+     "max": 19
+    },
+    {
+     "national": 307,
+     "min": 16,
+     "max": 19
+    }
+   ]
+  },
+  {
+   "at": [160, 168],
+   "r": 12,
+   "groups": 1,
+   "species": [
+    {
+     "national": 106,
+     "min": 22,
+     "max": 24,
+     "rare": 1
+    },
+    {
+     "national": 107,
+     "min": 22,
+     "max": 24,
+     "rare": 1
+    },
+    {
+     "national": 236,
+     "min": 16,
+     "max": 18,
+     "rare": 1
+    }
+   ]
+  }
+ ],
+ "discoveries": [
+  {
+   "id": "fighters-gate",
+   "name": "Fighters' Gate",
+   "at": [30, 96],
+   "r": 14,
+   "blurb": "The first hall under the mountain. The walls are scraped smooth where people have leaned on them."
+  },
+  {
+   "id": "sparring-floor",
+   "name": "The Sparring Floor",
+   "at": [104, 96],
+   "r": 16,
+   "blurb": "A flat floor the size of a dojo, raked into lines that somebody keeps scuffing up on purpose."
+  },
+  {
+   "id": "hitmon-walk",
+   "name": "Hitmon Walk",
+   "at": [136, 132],
+   "r": 10,
+   "blurb": "Footprints go down the slope in pairs, one heavy, one light, both very determined."
+  },
+  {
+   "id": "kiyo-alcove",
+   "name": "Kiyo's Alcove",
+   "at": [134, 96],
+   "r": 8,
+   "blurb": "A side room with one training post, worn down in a neat circle. Someone was counting the blows."
+  },
+  {
+   "id": "deep-dojo",
+   "name": "The Deep Dojo",
+   "at": [160, 168],
+   "r": 14,
+   "blurb": "Three fighters once trained here until each could stand on one hand, and the floor still holds the shape of their stance."
+  }
+ ],
+ "items": [
+  {
+   "id": "gate-super",
+   "x": 20.5,
+   "z": 112.5,
+   "item": "superPotion"
+  },
+  {
+   "id": "kiyo-hidden-ether",
+   "x": 134.5,
+   "z": 96.5,
+   "item": "ether",
+   "hidden": true
+  },
+  {
+   "id": "dojo-reward",
+   "x": 166.5,
+   "z": 176.5,
+   "item": "blackBelt"
+  }
+ ],
+ "obstacles": [
+  {
+   "id": "alcove-cracked",
+   "kind": "cracked",
+   "at": [48.5, 34.5],
+   "gives": {
+    "item": "stardust",
+    "n": 1,
+    "once": true
+   },
+   "hint": "A cracked block sealing the end of a side passage. A heavy blow might split it."
+  },
+  {
+   "id": "walk-dark",
+   "kind": "dark",
+   "at": [124, 140],
+   "r": 14,
+   "hint": "The slope runs down into the dark, and the air is warm."
+  },
+  {
+   "id": "dojo-brazier",
+   "kind": "brazier",
+   "at": [152.5, 180.5],
+   "hint": "An old lamplighter’s brazier, cold. Light it and the dojo floor would show."
+  }
+ ],
+ "signs": [
+  {
+   "x": 16.5,
+   "z": 84.5,
+   "text": [
+    "Fighters' Hall",
+    "Sparring is welcome. Ask before you challenge anyone, and stop when the referee says so."
+   ],
+   "kind": "notice"
+  }
+ ],
+ "caves": [
+  {
+   "id": "slot-mouth",
+   "at": [
+    8.5,
+    96.5
+   ],
+   "to": "rock-tunnel",
+   "toAt": [
+    722.5,
+    339.5
+   ],
+   "name": "The Sparring Slot"
+  }
+ ]
+}

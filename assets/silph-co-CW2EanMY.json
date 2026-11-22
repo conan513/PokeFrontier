@@ -1,0 +1,2114 @@
+{
+ "name": "Silph Co.",
+ "size": 256,
+ "base": 0,
+ "seaLevel": -20,
+ "ground": "cave",
+ "start": [
+  23,
+  42.5
+ ],
+ "scatter": 0,
+ "wilderness": false,
+ "relief": false,
+ "places": [
+  {
+   "name": "Silph Co. 1F",
+   "music": "silph",
+   "poly": [
+    [
+     2,
+     16
+    ],
+    [
+     50,
+     16
+    ],
+    [
+     50,
+     47
+    ],
+    [
+     2,
+     47
+    ]
+   ],
+   "blurb": "Silph Co.'s headquarters, eleven floors of offices and labs. Team Rocket holds every one of them."
+  },
+  {
+   "name": "Silph Co. 2F",
+   "music": "silph",
+   "poly": [
+    [
+     82,
+     2
+    ],
+    [
+     158,
+     2
+    ],
+    [
+     158,
+     58
+    ],
+    [
+     82,
+     58
+    ]
+   ]
+  },
+  {
+   "name": "Silph Co. 3F",
+   "music": "silph",
+   "poly": [
+    [
+     162,
+     2
+    ],
+    [
+     238,
+     2
+    ],
+    [
+     238,
+     58
+    ],
+    [
+     162,
+     58
+    ]
+   ]
+  },
+  {
+   "name": "Silph Co. 4F",
+   "music": "silph",
+   "poly": [
+    [
+     2,
+     62
+    ],
+    [
+     78,
+     62
+    ],
+    [
+     78,
+     118
+    ],
+    [
+     2,
+     118
+    ]
+   ]
+  },
+  {
+   "name": "Silph Co. 5F",
+   "music": "silph",
+   "poly": [
+    [
+     82,
+     62
+    ],
+    [
+     158,
+     62
+    ],
+    [
+     158,
+     118
+    ],
+    [
+     82,
+     118
+    ]
+   ]
+  },
+  {
+   "name": "Silph Co. 6F",
+   "music": "silph",
+   "poly": [
+    [
+     162,
+     62
+    ],
+    [
+     238,
+     62
+    ],
+    [
+     238,
+     118
+    ],
+    [
+     162,
+     118
+    ]
+   ]
+  },
+  {
+   "name": "Silph Co. 7F",
+   "music": "silph",
+   "poly": [
+    [
+     2,
+     122
+    ],
+    [
+     78,
+     122
+    ],
+    [
+     78,
+     178
+    ],
+    [
+     2,
+     178
+    ]
+   ]
+  },
+  {
+   "name": "Silph Co. 8F",
+   "music": "silph",
+   "poly": [
+    [
+     82,
+     122
+    ],
+    [
+     158,
+     122
+    ],
+    [
+     158,
+     178
+    ],
+    [
+     82,
+     178
+    ]
+   ]
+  },
+  {
+   "name": "Silph Co. 9F",
+   "music": "silph",
+   "poly": [
+    [
+     162,
+     122
+    ],
+    [
+     238,
+     122
+    ],
+    [
+     238,
+     178
+    ],
+    [
+     162,
+     178
+    ]
+   ]
+  },
+  {
+   "name": "Silph Co. 10F",
+   "music": "silph",
+   "poly": [
+    [
+     2,
+     182
+    ],
+    [
+     62,
+     182
+    ],
+    [
+     62,
+     238
+    ],
+    [
+     2,
+     238
+    ]
+   ]
+  },
+  {
+   "name": "Silph Co. 11F",
+   "music": "silph",
+   "poly": [
+    [
+     82,
+     182
+    ],
+    [
+     142,
+     182
+    ],
+    [
+     142,
+     238
+    ],
+    [
+     82,
+     238
+    ]
+   ]
+  }
+ ],
+ "caves": [
+  {
+   "id": "door-1",
+   "at": [
+    23,
+    45
+   ],
+   "to": "saffron",
+   "toAt": [
+    680,
+    521.5
+   ],
+   "name": "Saffron City"
+  },
+  {
+   "id": "1f-stairs-3",
+   "at": [
+    22.5,
+    26.5
+   ],
+   "to": "silph-co",
+   "toAt": [
+    116.5,
+    9.5
+   ],
+   "name": "Silph Co. 2F"
+  },
+  {
+   "id": "2f-stairs-0",
+   "at": [
+    121.5,
+    9.5
+   ],
+   "to": "silph-co",
+   "toAt": [
+    227.5,
+    9.5
+   ],
+   "name": "Silph Co. 3F"
+  },
+  {
+   "id": "2f-pad-1",
+   "door": true,
+   "at": [
+    97,
+    41
+   ],
+   "to": "silph-co",
+   "toAt": [
+    233,
+    53
+   ],
+   "name": "Silph Co. 3F",
+   "pad": true
+  },
+  {
+   "id": "2f-pad-2",
+   "door": true,
+   "at": [
+    125,
+    41
+   ],
+   "to": "silph-co",
+   "toAt": [
+    125,
+    161
+   ],
+   "name": "Silph Co. 8F",
+   "pad": true
+  },
+  {
+   "id": "2f-stairs-3",
+   "at": [
+    114.5,
+    9.5
+   ],
+   "to": "silph-co",
+   "toAt": [
+    22.5,
+    28.5
+   ],
+   "name": "Silph Co. 1F"
+  },
+  {
+   "id": "2f-pad-4",
+   "door": true,
+   "at": [
+    143,
+    27
+   ],
+   "to": "silph-co",
+   "toAt": [
+    167,
+    113
+   ],
+   "name": "Silph Co. 6F",
+   "pad": true
+  },
+  {
+   "id": "2f-pad-5",
+   "door": true,
+   "at": [
+    153,
+    53
+   ],
+   "to": "silph-co",
+   "toAt": [
+    143,
+    149
+   ],
+   "name": "Silph Co. 8F",
+   "pad": true
+  },
+  {
+   "id": "3f-stairs-0",
+   "at": [
+    229.5,
+    9.5
+   ],
+   "to": "silph-co",
+   "toAt": [
+    119.5,
+    9.5
+   ],
+   "name": "Silph Co. 2F"
+  },
+  {
+   "id": "3f-pad-1",
+   "door": true,
+   "at": [
+    167,
+    29
+   ],
+   "to": "silph-co",
+   "toAt": [
+    143,
+    101
+   ],
+   "name": "Silph Co. 5F",
+   "pad": true
+  },
+  {
+   "id": "3f-pad-2",
+   "door": true,
+   "at": [
+    233,
+    29
+   ],
+   "to": "silph-co",
+   "toAt": [
+    33,
+    149
+   ],
+   "name": "Silph Co. 7F",
+   "pad": true
+  },
+  {
+   "id": "3f-stairs-3",
+   "at": [
+    222.5,
+    9.5
+   ],
+   "to": "silph-co",
+   "toAt": [
+    12.5,
+    69.5
+   ],
+   "name": "Silph Co. 4F"
+  },
+  {
+   "id": "3f-pad-4",
+   "door": true,
+   "at": [
+    167,
+    35
+   ],
+   "to": "silph-co",
+   "toAt": [
+    167,
+    149
+   ],
+   "name": "Silph Co. 9F",
+   "pad": true
+  },
+  {
+   "id": "3f-pad-5",
+   "door": true,
+   "at": [
+    167,
+    53
+   ],
+   "to": "silph-co",
+   "toAt": [
+    97,
+    101
+   ],
+   "name": "Silph Co. 5F",
+   "pad": true
+  },
+  {
+   "id": "3f-pad-6",
+   "door": true,
+   "at": [
+    199,
+    53
+   ],
+   "to": "silph-co",
+   "toAt": [
+    209,
+    47
+   ],
+   "name": "Silph Co. 3F",
+   "pad": true
+  },
+  {
+   "id": "3f-pad-7",
+   "door": true,
+   "at": [
+    209,
+    47
+   ],
+   "to": "silph-co",
+   "toAt": [
+    199,
+    53
+   ],
+   "name": "Silph Co. 3F",
+   "pad": true
+  },
+  {
+   "id": "3f-pad-8",
+   "door": true,
+   "at": [
+    233,
+    53
+   ],
+   "to": "silph-co",
+   "toAt": [
+    97,
+    41
+   ],
+   "name": "Silph Co. 2F",
+   "pad": true
+  },
+  {
+   "id": "4f-stairs-0",
+   "at": [
+    17.5,
+    69.5
+   ],
+   "to": "silph-co",
+   "toAt": [
+    133.5,
+    69.5
+   ],
+   "name": "Silph Co. 5F"
+  },
+  {
+   "id": "4f-pad-1",
+   "door": true,
+   "at": [
+    73,
+    89
+   ],
+   "to": "silph-co",
+   "toAt": [
+    167,
+    95
+   ],
+   "name": "Silph Co. 6F",
+   "pad": true
+  },
+  {
+   "id": "4f-stairs-2",
+   "at": [
+    10.5,
+    69.5
+   ],
+   "to": "silph-co",
+   "toAt": [
+    224.5,
+    9.5
+   ],
+   "name": "Silph Co. 3F"
+  },
+  {
+   "id": "4f-pad-3",
+   "door": true,
+   "at": [
+    47,
+    101
+   ],
+   "to": "silph-co",
+   "toAt": [
+    57,
+    221
+   ],
+   "name": "Silph Co. 10F",
+   "pad": true
+  },
+  {
+   "id": "4f-pad-4",
+   "door": true,
+   "at": [
+    7,
+    101
+   ],
+   "to": "silph-co",
+   "toAt": [
+    31,
+    221
+   ],
+   "name": "Silph Co. 10F",
+   "pad": true
+  },
+  {
+   "id": "4f-pad-5",
+   "door": true,
+   "at": [
+    73,
+    113
+   ],
+   "to": "silph-co",
+   "toAt": [
+    57,
+    233
+   ],
+   "name": "Silph Co. 10F",
+   "pad": true
+  },
+  {
+   "id": "5f-stairs-0",
+   "at": [
+    135.5,
+    69.5
+   ],
+   "to": "silph-co",
+   "toAt": [
+    15.5,
+    69.5
+   ],
+   "name": "Silph Co. 4F"
+  },
+  {
+   "id": "5f-pad-1",
+   "door": true,
+   "at": [
+    143,
+    101
+   ],
+   "to": "silph-co",
+   "toAt": [
+    167,
+    29
+   ],
+   "name": "Silph Co. 3F",
+   "pad": true
+  },
+  {
+   "id": "5f-stairs-2",
+   "at": [
+    128.5,
+    69.5
+   ],
+   "to": "silph-co",
+   "toAt": [
+    172.5,
+    69.5
+   ],
+   "name": "Silph Co. 6F"
+  },
+  {
+   "id": "5f-pad-3",
+   "door": true,
+   "at": [
+    125,
+    87
+   ],
+   "to": "silph-co",
+   "toAt": [
+    233,
+    149
+   ],
+   "name": "Silph Co. 9F",
+   "pad": true
+  },
+  {
+   "id": "5f-pad-4",
+   "door": true,
+   "at": [
+    97,
+    101
+   ],
+   "to": "silph-co",
+   "toAt": [
+    167,
+    53
+   ],
+   "name": "Silph Co. 3F",
+   "pad": true
+  },
+  {
+   "id": "5f-pad-5",
+   "door": true,
+   "at": [
+    87,
+    113
+   ],
+   "to": "silph-co",
+   "toAt": [
+    7,
+    173
+   ],
+   "name": "Silph Co. 7F",
+   "pad": true
+  },
+  {
+   "id": "6f-stairs-0",
+   "at": [
+    177.5,
+    69.5
+   ],
+   "to": "silph-co",
+   "toAt": [
+    67.5,
+    129.5
+   ],
+   "name": "Silph Co. 7F"
+  },
+  {
+   "id": "6f-pad-1",
+   "door": true,
+   "at": [
+    167,
+    113
+   ],
+   "to": "silph-co",
+   "toAt": [
+    143,
+    27
+   ],
+   "name": "Silph Co. 2F",
+   "pad": true
+  },
+  {
+   "id": "6f-stairs-2",
+   "at": [
+    170.5,
+    69.5
+   ],
+   "to": "silph-co",
+   "toAt": [
+    130.5,
+    69.5
+   ],
+   "name": "Silph Co. 5F"
+  },
+  {
+   "id": "6f-pad-3",
+   "door": true,
+   "at": [
+    167,
+    95
+   ],
+   "to": "silph-co",
+   "toAt": [
+    73,
+    89
+   ],
+   "name": "Silph Co. 4F",
+   "pad": true
+  },
+  {
+   "id": "7f-stairs-0",
+   "at": [
+    69.5,
+    129.5
+   ],
+   "to": "silph-co",
+   "toAt": [
+    175.5,
+    69.5
+   ],
+   "name": "Silph Co. 6F"
+  },
+  {
+   "id": "7f-pad-1",
+   "door": true,
+   "at": [
+    47,
+    161
+   ],
+   "to": "silph-co",
+   "toAt": [
+    135,
+    231
+   ],
+   "name": "Silph Co. 11F",
+   "pad": true
+  },
+  {
+   "id": "7f-pad-2",
+   "door": true,
+   "at": [
+    7,
+    173
+   ],
+   "to": "silph-co",
+   "toAt": [
+    87,
+    113
+   ],
+   "name": "Silph Co. 5F",
+   "pad": true
+  },
+  {
+   "id": "7f-stairs-3",
+   "at": [
+    62.5,
+    129.5
+   ],
+   "to": "silph-co",
+   "toAt": [
+    100.5,
+    129.5
+   ],
+   "name": "Silph Co. 8F"
+  },
+  {
+   "id": "7f-pad-4",
+   "door": true,
+   "at": [
+    33,
+    149
+   ],
+   "to": "silph-co",
+   "toAt": [
+    233,
+    29
+   ],
+   "name": "Silph Co. 3F",
+   "pad": true
+  },
+  {
+   "id": "8f-stairs-0",
+   "at": [
+    105.5,
+    129.5
+   ],
+   "to": "silph-co",
+   "toAt": [
+    201.5,
+    129.5
+   ],
+   "name": "Silph Co. 9F"
+  },
+  {
+   "id": "8f-pad-1",
+   "door": true,
+   "at": [
+    97,
+    161
+   ],
+   "to": "silph-co",
+   "toAt": [
+    115,
+    149
+   ],
+   "name": "Silph Co. 8F",
+   "pad": true
+  },
+  {
+   "id": "8f-pad-2",
+   "door": true,
+   "at": [
+    143,
+    149
+   ],
+   "to": "silph-co",
+   "toAt": [
+    153,
+    53
+   ],
+   "name": "Silph Co. 2F",
+   "pad": true
+  },
+  {
+   "id": "8f-stairs-3",
+   "at": [
+    98.5,
+    129.5
+   ],
+   "to": "silph-co",
+   "toAt": [
+    64.5,
+    129.5
+   ],
+   "name": "Silph Co. 7F"
+  },
+  {
+   "id": "8f-pad-4",
+   "door": true,
+   "at": [
+    115,
+    149
+   ],
+   "to": "silph-co",
+   "toAt": [
+    97,
+    161
+   ],
+   "name": "Silph Co. 8F",
+   "pad": true
+  },
+  {
+   "id": "8f-pad-5",
+   "door": true,
+   "at": [
+    125,
+    161
+   ],
+   "to": "silph-co",
+   "toAt": [
+    125,
+    41
+   ],
+   "name": "Silph Co. 2F",
+   "pad": true
+  },
+  {
+   "id": "9f-stairs-0",
+   "at": [
+    203.5,
+    129.5
+   ],
+   "to": "silph-co",
+   "toAt": [
+    103.5,
+    129.5
+   ],
+   "name": "Silph Co. 8F"
+  },
+  {
+   "id": "9f-pad-1",
+   "door": true,
+   "at": [
+    233,
+    149
+   ],
+   "to": "silph-co",
+   "toAt": [
+    125,
+    87
+   ],
+   "name": "Silph Co. 5F",
+   "pad": true
+  },
+  {
+   "id": "9f-pad-2",
+   "door": true,
+   "at": [
+    167,
+    149
+   ],
+   "to": "silph-co",
+   "toAt": [
+    167,
+    35
+   ],
+   "name": "Silph Co. 3F",
+   "pad": true
+  },
+  {
+   "id": "9f-stairs-3",
+   "at": [
+    196.5,
+    129.5
+   ],
+   "to": "silph-co",
+   "toAt": [
+    30.5,
+    189.5
+   ],
+   "name": "Silph Co. 10F"
+  },
+  {
+   "id": "10f-stairs-0",
+   "at": [
+    35.5,
+    189.5
+   ],
+   "to": "silph-co",
+   "toAt": [
+    110.5,
+    189.5
+   ],
+   "name": "Silph Co. 11F"
+  },
+  {
+   "id": "10f-pad-1",
+   "door": true,
+   "at": [
+    57,
+    221
+   ],
+   "to": "silph-co",
+   "toAt": [
+    47,
+    101
+   ],
+   "name": "Silph Co. 4F",
+   "pad": true
+  },
+  {
+   "id": "10f-pad-2",
+   "door": true,
+   "at": [
+    57,
+    233
+   ],
+   "to": "silph-co",
+   "toAt": [
+    73,
+    113
+   ],
+   "name": "Silph Co. 4F",
+   "pad": true
+  },
+  {
+   "id": "10f-stairs-3",
+   "at": [
+    28.5,
+    189.5
+   ],
+   "to": "silph-co",
+   "toAt": [
+    198.5,
+    129.5
+   ],
+   "name": "Silph Co. 9F"
+  },
+  {
+   "id": "10f-pad-4",
+   "door": true,
+   "at": [
+    31,
+    221
+   ],
+   "to": "silph-co",
+   "toAt": [
+    7,
+    101
+   ],
+   "name": "Silph Co. 4F",
+   "pad": true
+  },
+  {
+   "id": "11f-stairs-0",
+   "at": [
+    108.5,
+    189.5
+   ],
+   "to": "silph-co",
+   "toAt": [
+    33.5,
+    189.5
+   ],
+   "name": "Silph Co. 10F"
+  },
+  {
+   "id": "11f-pad-1",
+   "door": true,
+   "at": [
+    135,
+    231
+   ],
+   "to": "silph-co",
+   "toAt": [
+    47,
+    161
+   ],
+   "name": "Silph Co. 7F",
+   "pad": true
+  }
+ ],
+ "items": [
+  {
+   "id": "2f-hidden-11-21",
+   "x": 133,
+   "z": 41,
+   "item": "ultraBall",
+   "hidden": true
+  },
+  {
+   "id": "3f-hyperpotion-8-10",
+   "x": 187,
+   "z": 51,
+   "item": "hyperPotion"
+  },
+  {
+   "id": "3f-hidden-34-18",
+   "x": 223,
+   "z": 49,
+   "item": "maxPotion",
+   "hidden": true
+  },
+  {
+   "id": "4f-revive-3-11",
+   "x": 9,
+   "z": 89,
+   "item": "revive"
+  },
+  {
+   "id": "4f-escaperope-4-12",
+   "x": 13,
+   "z": 89,
+   "item": "escapeRope"
+  },
+  {
+   "id": "4f-fullheal-2-13",
+   "x": 9,
+   "z": 93,
+   "item": "fullHeal"
+  },
+  {
+   "id": "4f-tm41-30-18",
+   "x": 73,
+   "z": 101,
+   "item": "tm41"
+  },
+  {
+   "id": "4f-hidden-35-20",
+   "x": 7,
+   "z": 113,
+   "item": "nugget",
+   "hidden": true
+  },
+  {
+   "id": "5f-maxpotion-4-9",
+   "x": 133,
+   "z": 91,
+   "item": "maxPotion"
+  },
+  {
+   "id": "5f-tm01-1-18",
+   "x": 107,
+   "z": 89,
+   "item": "tm01"
+  },
+  {
+   "id": "5f-cardkey-22-21",
+   "x": 153,
+   "z": 113,
+   "item": "cardKey"
+  },
+  {
+   "id": "5f-hidden-13-16",
+   "x": 115,
+   "z": 101,
+   "item": "elixir",
+   "hidden": true
+  },
+  {
+   "id": "5f-hidden-32-9",
+   "x": 153,
+   "z": 93,
+   "item": "maxEther",
+   "hidden": true
+  },
+  {
+   "id": "6f-fullrestore-2-14",
+   "x": 177,
+   "z": 105,
+   "item": "fullRestore"
+  },
+  {
+   "id": "6f-maxether-1-17",
+   "x": 183,
+   "z": 105,
+   "item": "maxEther"
+  },
+  {
+   "id": "6f-hidden-1-8",
+   "x": 233,
+   "z": 113,
+   "item": "maxPotion",
+   "hidden": true
+  },
+  {
+   "id": "7f-ultraball-0-12",
+   "x": 7,
+   "z": 149,
+   "item": "ultraBall"
+  },
+  {
+   "id": "7f-tm08-30-11",
+   "x": 73,
+   "z": 161,
+   "item": "tm08"
+  },
+  {
+   "id": "7f-hidden-22-11",
+   "x": 23,
+   "z": 165,
+   "item": "fullRestore",
+   "hidden": true
+  },
+  {
+   "id": "8f-nugget-24-8",
+   "x": 125,
+   "z": 149,
+   "item": "nugget"
+  },
+  {
+   "id": "8f-hidden-29-10",
+   "x": 133,
+   "z": 161,
+   "item": "nugget",
+   "hidden": true
+  },
+  {
+   "id": "9f-hidden-11-14",
+   "x": 167,
+   "z": 173,
+   "item": "maxPotion",
+   "hidden": true
+  },
+  {
+   "id": "9f-hidden-5-8",
+   "x": 167,
+   "z": 155,
+   "item": "ultraBall",
+   "hidden": true
+  },
+  {
+   "id": "10f-maxpotion-5-15",
+   "x": 19,
+   "z": 209,
+   "item": "maxPotion"
+  },
+  {
+   "id": "10f-ultraball-2-15",
+   "x": 23,
+   "z": 209,
+   "item": "ultraBall"
+  },
+  {
+   "id": "10f-upgrade-3-17",
+   "x": 27,
+   "z": 209,
+   "item": "upGrade"
+  },
+  {
+   "id": "10f-hidden-9-9",
+   "x": 7,
+   "z": 233,
+   "item": "fullRestore",
+   "hidden": true
+  },
+  {
+   "id": "11f-fullrestore-16-18",
+   "x": 135,
+   "z": 209,
+   "item": "fullRestore"
+  },
+  {
+   "id": "11f-hidden-10-18",
+   "x": 137,
+   "z": 189,
+   "item": "revive",
+   "hidden": true
+  }
+ ],
+ "obstacles": [
+  {
+   "id": "2f-door-1",
+   "kind": "gate",
+   "points": [
+    [
+     118,
+     22
+    ],
+    [
+     122,
+     22
+    ]
+   ],
+   "r": 0.9,
+   "hint": "A locked security door. A card-key reader beside it blinks red."
+  },
+  {
+   "id": "2f-door-1-reader-0",
+   "kind": "switch",
+   "at": [
+    119,
+    19
+   ],
+   "circuit": "2f-door-1-reader",
+   "links": [
+    "2f-door-1"
+   ],
+   "key": "cardKey",
+   "hint": "A card-key reader. Silph Co.'s doors open for the Card Key and nothing else."
+  },
+  {
+   "id": "2f-door-1-reader-1",
+   "kind": "switch",
+   "at": [
+    119,
+    25
+   ],
+   "circuit": "2f-door-1-reader",
+   "links": [
+    "2f-door-1"
+   ],
+   "key": "cardKey",
+   "hint": "A card-key reader. Silph Co.'s doors open for the Card Key and nothing else."
+  },
+  {
+   "id": "2f-door-2",
+   "kind": "gate",
+   "points": [
+    [
+     136,
+     46
+    ],
+    [
+     140,
+     46
+    ]
+   ],
+   "r": 0.9,
+   "hint": "A locked security door. A card-key reader beside it blinks red."
+  },
+  {
+   "id": "2f-door-2-reader-0",
+   "kind": "switch",
+   "at": [
+    137,
+    43
+   ],
+   "circuit": "2f-door-2-reader",
+   "links": [
+    "2f-door-2"
+   ],
+   "key": "cardKey",
+   "hint": "A card-key reader. Silph Co.'s doors open for the Card Key and nothing else."
+  },
+  {
+   "id": "2f-door-2-reader-1",
+   "kind": "switch",
+   "at": [
+    137,
+    49
+   ],
+   "circuit": "2f-door-2-reader",
+   "links": [
+    "2f-door-2"
+   ],
+   "key": "cardKey",
+   "hint": "A card-key reader. Silph Co.'s doors open for the Card Key and nothing else."
+  },
+  {
+   "id": "3f-door-1",
+   "kind": "gate",
+   "points": [
+    [
+     195,
+     28
+    ],
+    [
+     195,
+     32
+    ]
+   ],
+   "r": 0.9,
+   "hint": "A locked security door. A card-key reader beside it blinks red."
+  },
+  {
+   "id": "3f-door-1-reader-0",
+   "kind": "switch",
+   "at": [
+    193,
+    29
+   ],
+   "circuit": "3f-door-1-reader",
+   "links": [
+    "3f-door-1"
+   ],
+   "key": "cardKey",
+   "hint": "A card-key reader. Silph Co.'s doors open for the Card Key and nothing else."
+  },
+  {
+   "id": "3f-door-1-reader-1",
+   "kind": "switch",
+   "at": [
+    197,
+    29
+   ],
+   "circuit": "3f-door-1-reader",
+   "links": [
+    "3f-door-1"
+   ],
+   "key": "cardKey",
+   "hint": "A card-key reader. Silph Co.'s doors open for the Card Key and nothing else."
+  },
+  {
+   "id": "3f-door-2",
+   "kind": "gate",
+   "points": [
+    [
+     205,
+     28
+    ],
+    [
+     205,
+     32
+    ]
+   ],
+   "r": 0.9,
+   "hint": "A locked security door. A card-key reader beside it blinks red."
+  },
+  {
+   "id": "3f-door-2-reader-0",
+   "kind": "switch",
+   "at": [
+    203,
+    29
+   ],
+   "circuit": "3f-door-2-reader",
+   "links": [
+    "3f-door-2"
+   ],
+   "key": "cardKey",
+   "hint": "A card-key reader. Silph Co.'s doors open for the Card Key and nothing else."
+  },
+  {
+   "id": "3f-door-2-reader-1",
+   "kind": "switch",
+   "at": [
+    207,
+    29
+   ],
+   "circuit": "3f-door-2-reader",
+   "links": [
+    "3f-door-2"
+   ],
+   "key": "cardKey",
+   "hint": "A card-key reader. Silph Co.'s doors open for the Card Key and nothing else."
+  },
+  {
+   "id": "4f-door-1",
+   "kind": "gate",
+   "points": [
+    [
+     19,
+     92
+    ],
+    [
+     19,
+     96
+    ]
+   ],
+   "r": 0.9,
+   "hint": "A locked security door. A card-key reader beside it blinks red."
+  },
+  {
+   "id": "4f-door-1-reader-0",
+   "kind": "switch",
+   "at": [
+    17,
+    93
+   ],
+   "circuit": "4f-door-1-reader",
+   "links": [
+    "4f-door-1"
+   ],
+   "key": "cardKey",
+   "hint": "A card-key reader. Silph Co.'s doors open for the Card Key and nothing else."
+  },
+  {
+   "id": "4f-door-1-reader-1",
+   "kind": "switch",
+   "at": [
+    21,
+    93
+   ],
+   "circuit": "4f-door-1-reader",
+   "links": [
+    "4f-door-1"
+   ],
+   "key": "cardKey",
+   "hint": "A card-key reader. Silph Co.'s doors open for the Card Key and nothing else."
+  },
+  {
+   "id": "4f-door-2",
+   "kind": "gate",
+   "points": [
+    [
+     38,
+     82
+    ],
+    [
+     42,
+     82
+    ]
+   ],
+   "r": 0.9,
+   "hint": "A locked security door. A card-key reader beside it blinks red."
+  },
+  {
+   "id": "4f-door-2-reader-0",
+   "kind": "switch",
+   "at": [
+    39,
+    79
+   ],
+   "circuit": "4f-door-2-reader",
+   "links": [
+    "4f-door-2"
+   ],
+   "key": "cardKey",
+   "hint": "A card-key reader. Silph Co.'s doors open for the Card Key and nothing else."
+  },
+  {
+   "id": "4f-door-2-reader-1",
+   "kind": "switch",
+   "at": [
+    39,
+    85
+   ],
+   "circuit": "4f-door-2-reader",
+   "links": [
+    "4f-door-2"
+   ],
+   "key": "cardKey",
+   "hint": "A card-key reader. Silph Co.'s doors open for the Card Key and nothing else."
+  },
+  {
+   "id": "5f-door-1",
+   "kind": "gate",
+   "points": [
+    [
+     100,
+     82
+    ],
+    [
+     104,
+     82
+    ]
+   ],
+   "r": 0.9,
+   "hint": "A locked security door. A card-key reader beside it blinks red."
+  },
+  {
+   "id": "5f-door-1-reader-0",
+   "kind": "switch",
+   "at": [
+    101,
+    79
+   ],
+   "circuit": "5f-door-1-reader",
+   "links": [
+    "5f-door-1"
+   ],
+   "key": "cardKey",
+   "hint": "A card-key reader. Silph Co.'s doors open for the Card Key and nothing else."
+  },
+  {
+   "id": "5f-door-1-reader-1",
+   "kind": "switch",
+   "at": [
+    101,
+    85
+   ],
+   "circuit": "5f-door-1-reader",
+   "links": [
+    "5f-door-1"
+   ],
+   "key": "cardKey",
+   "hint": "A card-key reader. Silph Co.'s doors open for the Card Key and nothing else."
+  },
+  {
+   "id": "5f-door-2",
+   "kind": "gate",
+   "points": [
+    [
+     118,
+     106
+    ],
+    [
+     122,
+     106
+    ]
+   ],
+   "r": 0.9,
+   "hint": "A locked security door. A card-key reader beside it blinks red."
+  },
+  {
+   "id": "5f-door-2-reader-0",
+   "kind": "switch",
+   "at": [
+    119,
+    103
+   ],
+   "circuit": "5f-door-2-reader",
+   "links": [
+    "5f-door-2"
+   ],
+   "key": "cardKey",
+   "hint": "A card-key reader. Silph Co.'s doors open for the Card Key and nothing else."
+  },
+  {
+   "id": "5f-door-2-reader-1",
+   "kind": "switch",
+   "at": [
+    119,
+    109
+   ],
+   "circuit": "5f-door-2-reader",
+   "links": [
+    "5f-door-2"
+   ],
+   "key": "cardKey",
+   "hint": "A card-key reader. Silph Co.'s doors open for the Card Key and nothing else."
+  },
+  {
+   "id": "5f-door-3",
+   "kind": "gate",
+   "points": [
+    [
+     136,
+     82
+    ],
+    [
+     140,
+     82
+    ]
+   ],
+   "r": 0.9,
+   "hint": "A locked security door. A card-key reader beside it blinks red."
+  },
+  {
+   "id": "5f-door-3-reader-0",
+   "kind": "switch",
+   "at": [
+    137,
+    79
+   ],
+   "circuit": "5f-door-3-reader",
+   "links": [
+    "5f-door-3"
+   ],
+   "key": "cardKey",
+   "hint": "A card-key reader. Silph Co.'s doors open for the Card Key and nothing else."
+  },
+  {
+   "id": "5f-door-3-reader-1",
+   "kind": "switch",
+   "at": [
+    137,
+    85
+   ],
+   "circuit": "5f-door-3-reader",
+   "links": [
+    "5f-door-3"
+   ],
+   "key": "cardKey",
+   "hint": "A card-key reader. Silph Co.'s doors open for the Card Key and nothing else."
+  },
+  {
+   "id": "6f-door-1",
+   "kind": "gate",
+   "points": [
+    [
+     195,
+     106
+    ],
+    [
+     195,
+     110
+    ]
+   ],
+   "r": 0.9,
+   "hint": "A locked security door. A card-key reader beside it blinks red."
+  },
+  {
+   "id": "6f-door-1-reader-0",
+   "kind": "switch",
+   "at": [
+    193,
+    107
+   ],
+   "circuit": "6f-door-1-reader",
+   "links": [
+    "6f-door-1"
+   ],
+   "key": "cardKey",
+   "hint": "A card-key reader. Silph Co.'s doors open for the Card Key and nothing else."
+  },
+  {
+   "id": "6f-door-1-reader-1",
+   "kind": "switch",
+   "at": [
+    197,
+    107
+   ],
+   "circuit": "6f-door-1-reader",
+   "links": [
+    "6f-door-1"
+   ],
+   "key": "cardKey",
+   "hint": "A card-key reader. Silph Co.'s doors open for the Card Key and nothing else."
+  },
+  {
+   "id": "7f-door-1",
+   "kind": "gate",
+   "points": [
+    [
+     19,
+     152
+    ],
+    [
+     19,
+     156
+    ]
+   ],
+   "r": 0.9,
+   "hint": "A locked security door. A card-key reader beside it blinks red."
+  },
+  {
+   "id": "7f-door-1-reader-0",
+   "kind": "switch",
+   "at": [
+    17,
+    153
+   ],
+   "circuit": "7f-door-1-reader",
+   "links": [
+    "7f-door-1"
+   ],
+   "key": "cardKey",
+   "hint": "A card-key reader. Silph Co.'s doors open for the Card Key and nothing else."
+  },
+  {
+   "id": "7f-door-1-reader-1",
+   "kind": "switch",
+   "at": [
+    21,
+    153
+   ],
+   "circuit": "7f-door-1-reader",
+   "links": [
+    "7f-door-1"
+   ],
+   "key": "cardKey",
+   "hint": "A card-key reader. Silph Co.'s doors open for the Card Key and nothing else."
+  },
+  {
+   "id": "7f-door-2",
+   "kind": "gate",
+   "points": [
+    [
+     38,
+     142
+    ],
+    [
+     42,
+     142
+    ]
+   ],
+   "r": 0.9,
+   "hint": "A locked security door. A card-key reader beside it blinks red."
+  },
+  {
+   "id": "7f-door-2-reader-0",
+   "kind": "switch",
+   "at": [
+    39,
+    139
+   ],
+   "circuit": "7f-door-2-reader",
+   "links": [
+    "7f-door-2"
+   ],
+   "key": "cardKey",
+   "hint": "A card-key reader. Silph Co.'s doors open for the Card Key and nothing else."
+  },
+  {
+   "id": "7f-door-2-reader-1",
+   "kind": "switch",
+   "at": [
+    39,
+    145
+   ],
+   "circuit": "7f-door-2-reader",
+   "links": [
+    "7f-door-2"
+   ],
+   "key": "cardKey",
+   "hint": "A card-key reader. Silph Co.'s doors open for the Card Key and nothing else."
+  },
+  {
+   "id": "7f-door-3",
+   "kind": "gate",
+   "points": [
+    [
+     61,
+     152
+    ],
+    [
+     61,
+     156
+    ]
+   ],
+   "r": 0.9,
+   "hint": "A locked security door. A card-key reader beside it blinks red."
+  },
+  {
+   "id": "7f-door-3-reader-0",
+   "kind": "switch",
+   "at": [
+    59,
+    153
+   ],
+   "circuit": "7f-door-3-reader",
+   "links": [
+    "7f-door-3"
+   ],
+   "key": "cardKey",
+   "hint": "A card-key reader. Silph Co.'s doors open for the Card Key and nothing else."
+  },
+  {
+   "id": "7f-door-3-reader-1",
+   "kind": "switch",
+   "at": [
+    63,
+    153
+   ],
+   "circuit": "7f-door-3-reader",
+   "links": [
+    "7f-door-3"
+   ],
+   "key": "cardKey",
+   "hint": "A card-key reader. Silph Co.'s doors open for the Card Key and nothing else."
+  },
+  {
+   "id": "8f-door-1",
+   "kind": "gate",
+   "points": [
+    [
+     136,
+     166
+    ],
+    [
+     140,
+     166
+    ]
+   ],
+   "r": 0.9,
+   "hint": "A locked security door. A card-key reader beside it blinks red."
+  },
+  {
+   "id": "8f-door-1-reader-0",
+   "kind": "switch",
+   "at": [
+    137,
+    163
+   ],
+   "circuit": "8f-door-1-reader",
+   "links": [
+    "8f-door-1"
+   ],
+   "key": "cardKey",
+   "hint": "A card-key reader. Silph Co.'s doors open for the Card Key and nothing else."
+  },
+  {
+   "id": "8f-door-1-reader-1",
+   "kind": "switch",
+   "at": [
+    137,
+    169
+   ],
+   "circuit": "8f-door-1-reader",
+   "links": [
+    "8f-door-1"
+   ],
+   "key": "cardKey",
+   "hint": "A card-key reader. Silph Co.'s doors open for the Card Key and nothing else."
+  },
+  {
+   "id": "9f-door-1",
+   "kind": "gate",
+   "points": [
+    [
+     195,
+     148
+    ],
+    [
+     195,
+     152
+    ]
+   ],
+   "r": 0.9,
+   "hint": "A locked security door. A card-key reader beside it blinks red."
+  },
+  {
+   "id": "9f-door-1-reader-0",
+   "kind": "switch",
+   "at": [
+    193,
+    149
+   ],
+   "circuit": "9f-door-1-reader",
+   "links": [
+    "9f-door-1"
+   ],
+   "key": "cardKey",
+   "hint": "A card-key reader. Silph Co.'s doors open for the Card Key and nothing else."
+  },
+  {
+   "id": "9f-door-1-reader-1",
+   "kind": "switch",
+   "at": [
+    197,
+    149
+   ],
+   "circuit": "9f-door-1-reader",
+   "links": [
+    "9f-door-1"
+   ],
+   "key": "cardKey",
+   "hint": "A card-key reader. Silph Co.'s doors open for the Card Key and nothing else."
+  },
+  {
+   "id": "9f-door-2",
+   "kind": "gate",
+   "points": [
+    [
+     205,
+     148
+    ],
+    [
+     205,
+     152
+    ]
+   ],
+   "r": 0.9,
+   "hint": "A locked security door. A card-key reader beside it blinks red."
+  },
+  {
+   "id": "9f-door-2-reader-0",
+   "kind": "switch",
+   "at": [
+    203,
+    149
+   ],
+   "circuit": "9f-door-2-reader",
+   "links": [
+    "9f-door-2"
+   ],
+   "key": "cardKey",
+   "hint": "A card-key reader. Silph Co.'s doors open for the Card Key and nothing else."
+  },
+  {
+   "id": "9f-door-2-reader-1",
+   "kind": "switch",
+   "at": [
+    207,
+    149
+   ],
+   "circuit": "9f-door-2-reader",
+   "links": [
+    "9f-door-2"
+   ],
+   "key": "cardKey",
+   "hint": "A card-key reader. Silph Co.'s doors open for the Card Key and nothing else."
+  },
+  {
+   "id": "9f-door-3",
+   "kind": "gate",
+   "points": [
+    [
+     195,
+     166
+    ],
+    [
+     195,
+     170
+    ]
+   ],
+   "r": 0.9,
+   "hint": "A locked security door. A card-key reader beside it blinks red."
+  },
+  {
+   "id": "9f-door-3-reader-0",
+   "kind": "switch",
+   "at": [
+    193,
+    167
+   ],
+   "circuit": "9f-door-3-reader",
+   "links": [
+    "9f-door-3"
+   ],
+   "key": "cardKey",
+   "hint": "A card-key reader. Silph Co.'s doors open for the Card Key and nothing else."
+  },
+  {
+   "id": "9f-door-3-reader-1",
+   "kind": "switch",
+   "at": [
+    197,
+    167
+   ],
+   "circuit": "9f-door-3-reader",
+   "links": [
+    "9f-door-3"
+   ],
+   "key": "cardKey",
+   "hint": "A card-key reader. Silph Co.'s doors open for the Card Key and nothing else."
+  },
+  {
+   "id": "9f-door-4",
+   "kind": "gate",
+   "points": [
+    [
+     205,
+     166
+    ],
+    [
+     205,
+     170
+    ]
+   ],
+   "r": 0.9,
+   "hint": "A locked security door. A card-key reader beside it blinks red."
+  },
+  {
+   "id": "9f-door-4-reader-0",
+   "kind": "switch",
+   "at": [
+    203,
+    167
+   ],
+   "circuit": "9f-door-4-reader",
+   "links": [
+    "9f-door-4"
+   ],
+   "key": "cardKey",
+   "hint": "A card-key reader. Silph Co.'s doors open for the Card Key and nothing else."
+  },
+  {
+   "id": "9f-door-4-reader-1",
+   "kind": "switch",
+   "at": [
+    207,
+    167
+   ],
+   "circuit": "9f-door-4-reader",
+   "links": [
+    "9f-door-4"
+   ],
+   "key": "cardKey",
+   "hint": "A card-key reader. Silph Co.'s doors open for the Card Key and nothing else."
+  },
+  {
+   "id": "10f-door-1",
+   "kind": "gate",
+   "points": [
+    [
+     13,
+     212
+    ],
+    [
+     13,
+     216
+    ]
+   ],
+   "r": 0.9,
+   "hint": "A locked security door. A card-key reader beside it blinks red."
+  },
+  {
+   "id": "10f-door-1-reader-0",
+   "kind": "switch",
+   "at": [
+    11,
+    213
+   ],
+   "circuit": "10f-door-1-reader",
+   "links": [
+    "10f-door-1"
+   ],
+   "key": "cardKey",
+   "hint": "A card-key reader. Silph Co.'s doors open for the Card Key and nothing else."
+  },
+  {
+   "id": "10f-door-1-reader-1",
+   "kind": "switch",
+   "at": [
+    15,
+    213
+   ],
+   "circuit": "10f-door-1-reader",
+   "links": [
+    "10f-door-1"
+   ],
+   "key": "cardKey",
+   "hint": "A card-key reader. Silph Co.'s doors open for the Card Key and nothing else."
+  },
+  {
+   "id": "11f-door-1",
+   "kind": "gate",
+   "points": [
+    [
+     92,
+     202
+    ],
+    [
+     96,
+     202
+    ]
+   ],
+   "r": 0.9,
+   "hint": "A locked security door. A card-key reader beside it blinks red."
+  },
+  {
+   "id": "11f-door-1-reader-0",
+   "kind": "switch",
+   "at": [
+    93,
+    199
+   ],
+   "circuit": "11f-door-1-reader",
+   "links": [
+    "11f-door-1"
+   ],
+   "key": "cardKey",
+   "hint": "A card-key reader. Silph Co.'s doors open for the Card Key and nothing else."
+  },
+  {
+   "id": "11f-door-1-reader-1",
+   "kind": "switch",
+   "at": [
+    93,
+    205
+   ],
+   "circuit": "11f-door-1-reader",
+   "links": [
+    "11f-door-1"
+   ],
+   "key": "cardKey",
+   "hint": "A card-key reader. Silph Co.'s doors open for the Card Key and nothing else."
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+var e=`/assets/world-cave-silver-mine.spec-WXHAn4c1.json`;export{e as default};

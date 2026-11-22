@@ -1,0 +1,1 @@
+var e=`/assets/cave-ilex-shrine-CgxWj4cs.json`;export{e as default};

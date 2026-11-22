@@ -1,0 +1,1 @@
+var e=`/assets/world-new-bark.spec-DXBxD7Sv.json`;export{e as default};

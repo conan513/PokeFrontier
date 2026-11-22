@@ -1,0 +1,1 @@
+var e=`/assets/world-rustboro-CKXy5Sjp.json`;export{e as default};

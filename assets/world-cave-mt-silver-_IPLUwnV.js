@@ -1,0 +1,1 @@
+var e=`/assets/world-cave-mt-silver.spec-B9UF5rjl.json`;export{e as default};

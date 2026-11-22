@@ -1,0 +1,1 @@
+var e=`/assets/world-fortree-BcZbb-99.json`;export{e as default};

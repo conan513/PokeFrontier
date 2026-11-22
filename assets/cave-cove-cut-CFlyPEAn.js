@@ -1,0 +1,1 @@
+var e=`/assets/cave-cove-cut-D1jkCgAA.json`;export{e as default};

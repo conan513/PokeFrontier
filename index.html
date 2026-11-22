@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no" />
+  <title>pokem.onl</title>
+  <!-- launched from the Home Screen the game opens as its own app, no browser bars (iPhone Safari has no fullscreen for a page) -->
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="pokem.onl" />
+  <meta name="theme-color" content="#1b2850" />
+  <meta name="description" content="An online Pokémon world to explore with friends: Kanto, Johto and the Sevii Islands, real-time battles, riding, gyms and the League." />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <meta property="og:title" content="pokem.onl" />
+  <meta property="og:description" content="An online Pokémon world to explore with friends." />
+  <meta property="og:image" content="https://pokem.onl/share.png" />
+  <meta property="og:image:width" content="512" />
+  <meta property="og:image:height" content="512" />
+  <meta name="twitter:image" content="https://pokem.onl/share.png" />
+  <meta property="og:url" content="https://pokem.onl/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <!-- the UI's type (designer, 2026-10-16: no DS fonts; Japanese fonts in their spirit): JK Maru Gothic, self-hosted (public/fonts, style.css), and M PLUS Rounded 1c for the keys' heavy words -->
+  <link rel="preload" href="/fonts/jk-maru-gothic-m.woff" as="font" type="font/woff" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" />
+  <script type="module" crossorigin src="/assets/main-D5mxPXcB.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/aspect-DRAqWgaR.js">
+  <link rel="modulepreload" crossorigin href="/assets/src-MHw_pOCf.js">
+  <link rel="modulepreload" crossorigin href="/assets/i18n-CZk-z1vk.js">
+  <link rel="stylesheet" crossorigin href="/assets/main-CE3JQyTw.css">
+  <link rel="stylesheet" crossorigin href="/assets/landing-DcAIVeKZ.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <div id="hud">
+    <div id="stats"></div>
+    <div id="target"></div>
+    <div id="party"></div>
+    <div id="monpanel"></div>
+  </div>
+  <div id="popups"></div>
+  <div id="reticle"></div>
+  <div id="movetarget"><div><i></i><i></i><i></i><i></i></div></div>
+  <div id="talk"></div>
+  <div id="caption"></div>
+  <div id="where"></div>
+  <div id="sign"></div>
+  <div id="aimhint">Click to throw · Esc or right click to cancel</div>
+  <div id="fade"></div>
+  <div id="flash"></div>
+  <div id="vignette"></div>
+  <div id="creation"></div>
+  <div id="dialog" class="speech"></div>
+  <!-- the device (device.ts; style.css "the device"): the rail holds the menu, the orders (Ride and Teleport among them), the trainer's keys (Talk only with someone in reach) and the catch chamber; the deck holds Dodge, the selected Pokémon's moves and, on its top edge, a key for each of the trainer's active skills -->
+  <div id="rail"><button id="btn-menu" aria-expanded="false"><b>Menu</b></button><div id="quick"><button data-win="bag">Bag</button></div><div id="tc-orders"><button id="btn-all">All</button><button id="btn-follow">Follow</button><button id="btn-hold">Hold</button><button id="btn-back">Back off</button><button id="btn-ride" hidden>Ride</button><button id="btn-fly" hidden>Fly</button><button id="btn-tele" hidden>Teleport</button><button id="btn-out">Recall</button></div><div id="actions"><i class="dv-lens" aria-hidden="true"></i><button id="btn-talk" class="idle">Talk</button><button id="btn-party">Party</button></div><button id="btn-ball"><span class="pball"></span><b>BALL</b><small class="bn"></small></button></div>
+  <div id="tc"><div id="tc-skills"></div><button id="btn-dodge">Dodge</button><div id="tc-moves"><button data-slot="0"></button><button data-slot="1"></button><button data-slot="2"></button><button data-slot="3"></button></div></div>
+  <svg id="cmdline" aria-hidden="true"><line /><circle r="14" /></svg><svg id="foelock" aria-hidden="true"><line /></svg><div id="cmdlabel"></div>
+  <!-- the landing page (landing.ts), small enough to show at once; the game (main.ts) is fetched when Play now is pressed -->
+</body>
+</html>

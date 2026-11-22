@@ -1,0 +1,1 @@
+var e=`/assets/indigo-BLMbFwcE.json`;export{e as default};

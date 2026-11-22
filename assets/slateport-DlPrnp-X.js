@@ -1,0 +1,1 @@
+var e=`/assets/slateport-CUdVAukK.json`;export{e as default};

@@ -1,0 +1,1 @@
+var e=`/assets/cave-abandoned-ship-DjGLgScd.json`;export{e as default};

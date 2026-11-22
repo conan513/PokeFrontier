@@ -1,0 +1,1 @@
+var e=`/assets/world-ecruteak.spec-BLc7i6yW.json`;export{e as default};

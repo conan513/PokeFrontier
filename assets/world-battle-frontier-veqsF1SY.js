@@ -1,0 +1,1 @@
+var e=`/assets/world-battle-frontier.spec-BHcN0fro.json`;export{e as default};

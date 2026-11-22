@@ -1,0 +1,1 @@
+var e=`/assets/cave-castaway-tunnel-aAtyLxw0.json`;export{e as default};

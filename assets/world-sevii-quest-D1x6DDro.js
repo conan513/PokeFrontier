@@ -1,0 +1,1 @@
+var e=`/assets/world-sevii-quest.spec-CDSxErvd.json`;export{e as default};

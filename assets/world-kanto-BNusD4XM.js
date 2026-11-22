@@ -1,0 +1,1 @@
+var e=`/assets/world-kanto.spec-DIcNrnF7.json`;export{e as default};

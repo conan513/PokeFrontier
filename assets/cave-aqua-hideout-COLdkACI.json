@@ -1,0 +1,824 @@
+{
+ "name": "Team Aqua Hideout",
+ "league": "hoenn",
+ "size": 256,
+ "base": 2,
+ "seaLevel": 0,
+ "ground": "cave",
+ "underground": true,
+ "wall": "rock",
+ "scatter": 0,
+ "wilderness": false,
+ "relief": false,
+ "start": [
+  224.5,
+  214.5
+ ],
+ "areas": [
+  {
+   "poly": [
+    [
+     -6,
+     -6
+    ],
+    [
+     262,
+     -6
+    ],
+    [
+     262,
+     262
+    ],
+    [
+     -6,
+     262
+    ]
+   ],
+   "mat": "rock"
+  },
+  {
+   "poly": [
+    [
+     196,
+     196
+    ],
+    [
+     244,
+     196
+    ],
+    [
+     244,
+     232
+    ],
+    [
+     196,
+     232
+    ]
+   ],
+   "mat": "cave"
+  },
+  {
+   "poly": [
+    [
+     60,
+     120
+    ],
+    [
+     200,
+     120
+    ],
+    [
+     200,
+     220
+    ],
+    [
+     60,
+     220
+    ]
+   ],
+   "mat": "planks"
+  },
+  {
+   "poly": [
+    [
+     16,
+     120
+    ],
+    [
+     60,
+     120
+    ],
+    [
+     60,
+     230
+    ],
+    [
+     16,
+     230
+    ]
+   ],
+   "mat": "pavement"
+  },
+  {
+   "poly": [
+    [
+     16,
+     20
+    ],
+    [
+     120,
+     20
+    ],
+    [
+     120,
+     116
+    ],
+    [
+     16,
+     116
+    ]
+   ],
+   "mat": "pavement"
+  },
+  {
+   "poly": [
+    [
+     124,
+     20
+    ],
+    [
+     190,
+     20
+    ],
+    [
+     190,
+     100
+    ],
+    [
+     124,
+     100
+    ]
+   ],
+   "mat": "pavement"
+  },
+  {
+   "poly": [
+    [
+     194,
+     20
+    ],
+    [
+     244,
+     20
+    ],
+    [
+     244,
+     100
+    ],
+    [
+     194,
+     100
+    ]
+   ],
+   "mat": "pavement"
+  },
+  {
+   "poly": [
+    [
+     86,
+     140
+    ],
+    [
+     176,
+     140
+    ],
+    [
+     176,
+     200
+    ],
+    [
+     86,
+     200
+    ]
+   ],
+   "mat": "cave"
+  }
+ ],
+ "plateaus": [
+  {
+   "poly": [
+    [
+     -6,
+     -6
+    ],
+    [
+     262,
+     -6
+    ],
+    [
+     262,
+     262
+    ],
+    [
+     -6,
+     262
+    ]
+   ],
+   "height": 18,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     196,
+     196
+    ],
+    [
+     244,
+     196
+    ],
+    [
+     244,
+     232
+    ],
+    [
+     196,
+     232
+    ]
+   ],
+   "height": 2,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     60,
+     120
+    ],
+    [
+     200,
+     120
+    ],
+    [
+     200,
+     220
+    ],
+    [
+     60,
+     220
+    ]
+   ],
+   "height": 2,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     16,
+     120
+    ],
+    [
+     60,
+     120
+    ],
+    [
+     60,
+     230
+    ],
+    [
+     16,
+     230
+    ]
+   ],
+   "height": 2,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     16,
+     20
+    ],
+    [
+     120,
+     20
+    ],
+    [
+     120,
+     116
+    ],
+    [
+     16,
+     116
+    ]
+   ],
+   "height": 2,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     124,
+     20
+    ],
+    [
+     190,
+     20
+    ],
+    [
+     190,
+     100
+    ],
+    [
+     124,
+     100
+    ]
+   ],
+   "height": 5,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     194,
+     20
+    ],
+    [
+     244,
+     20
+    ],
+    [
+     244,
+     100
+    ],
+    [
+     194,
+     100
+    ]
+   ],
+   "height": 5,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     86,
+     140
+    ],
+    [
+     176,
+     140
+    ],
+    [
+     176,
+     200
+    ],
+    [
+     86,
+     200
+    ]
+   ],
+   "height": -3.6,
+   "edge": "cliff"
+  }
+ ],
+ "paths": [
+  {
+   "points": [
+    [
+     224,
+     214
+    ],
+    [
+     200,
+     214
+    ],
+    [
+     176,
+     210
+    ],
+    [
+     120,
+     210
+    ],
+    [
+     60,
+     210
+    ],
+    [
+     40,
+     200
+    ]
+   ],
+   "width": 5,
+   "mat": "planks"
+  },
+  {
+   "points": [
+    [
+     40,
+     200
+    ],
+    [
+     40,
+     140
+    ],
+    [
+     40,
+     116
+    ],
+    [
+     40,
+     60
+    ],
+    [
+     80,
+     40
+    ]
+   ],
+   "width": 4,
+   "mat": "pavement",
+   "border": "cobble"
+  },
+  {
+   "points": [
+    [
+     80,
+     40
+    ],
+    [
+     110,
+     60
+    ],
+    [
+     140,
+     60
+    ],
+    [
+     160,
+     60
+    ]
+   ],
+   "width": 4,
+   "mat": "pavement",
+   "border": "cobble"
+  },
+  {
+   "points": [
+    [
+     160,
+     60
+    ],
+    [
+     200,
+     60
+    ],
+    [
+     220,
+     60
+    ]
+   ],
+   "width": 4,
+   "mat": "pavement",
+   "border": "cobble"
+  },
+  {
+   "points": [
+    [
+     180,
+     210
+    ],
+    [
+     190,
+     180
+    ],
+    [
+     190,
+     140
+    ],
+    [
+     180,
+     130
+    ]
+   ],
+   "width": 4,
+   "mat": "planks"
+  }
+ ],
+ "buildings": [
+  {
+   "x": 110,
+   "z": 176,
+   "w": 12,
+   "d": 6,
+   "kind": "house",
+   "name": "Aqua Submarine",
+   "model": "as_yacht",
+   "interior": "none"
+  },
+  {
+   "x": 30,
+   "z": 130,
+   "w": 9,
+   "d": 5,
+   "kind": "house",
+   "name": "Bench",
+   "model": "as_bench",
+   "interior": "none"
+  },
+  {
+   "x": 30,
+   "z": 160,
+   "w": 9,
+   "d": 5,
+   "kind": "house",
+   "name": "Bench",
+   "model": "as_bench",
+   "interior": "none"
+  },
+  {
+   "x": 226,
+   "z": 40,
+   "w": 3,
+   "d": 2,
+   "kind": "house",
+   "name": "Vault Lamp",
+   "model": "as_light",
+   "interior": "none"
+  },
+  {
+   "x": 206,
+   "z": 40,
+   "w": 3,
+   "d": 2,
+   "kind": "house",
+   "name": "Vault Lamp",
+   "model": "as_light",
+   "interior": "none"
+  }
+ ],
+ "places": [
+  {
+   "name": "Team Aqua Hideout",
+   "poly": [
+    [
+     0,
+     0
+    ],
+    [
+     256,
+     0
+    ],
+    [
+     256,
+     256
+    ],
+    [
+     0,
+     256
+    ]
+   ],
+   "music": "hoenn-cave",
+   "blurb": "A sea cave under the Horn, fitted out by Team Aqua with catwalks, crates and a submarine pen. Everything is painted blue, including, somehow, the rats."
+  }
+ ],
+ "items": [
+  {
+   "id": "aqua-stores-ultra",
+   "x": 30.5,
+   "z": 30.5,
+   "item": "ultraBall",
+   "n": 3
+  },
+  {
+   "id": "aqua-stores-hidden",
+   "x": 110.5,
+   "z": 110.5,
+   "item": "fullRestore",
+   "hidden": true
+  },
+  {
+   "id": "aqua-barracks-hyper",
+   "x": 22.5,
+   "z": 224.5,
+   "item": "hyperPotion",
+   "n": 2
+  },
+  {
+   "id": "aqua-office-tm12",
+   "x": 160.5,
+   "z": 30.5,
+   "item": "tm12"
+  },
+  {
+   "id": "aqua-vault-mystic",
+   "x": 236.5,
+   "z": 90.5,
+   "item": "mysticWater"
+  },
+  {
+   "id": "aqua-pen-dive",
+   "x": 180.5,
+   "z": 130.5,
+   "item": "diveBall",
+   "n": 3,
+   "hidden": true
+  }
+ ],
+ "obstacles": [
+  {
+   "id": "aqua-crates",
+   "kind": "boulder",
+   "at": [
+    100.5,
+    100.5
+   ],
+   "r": 1.4,
+   "gives": {
+    "item": "nugget",
+    "n": 1,
+    "once": true
+   },
+   "hint": "A stack of crates shoved across a doorway. Something strong could push them over."
+  },
+  {
+   "id": "aqua-locker",
+   "kind": "cracked",
+   "at": [
+    236.5,
+    30.5
+   ],
+   "r": 0.9,
+   "gives": {
+    "item": "tm49",
+    "n": 1,
+    "once": true
+   },
+   "hint": "A dented steel locker, its door buckled. A heavy blow would spring it."
+  }
+ ],
+ "niches": [
+  {
+   "at": [
+    130,
+    160
+   ],
+   "r": 12,
+   "groups": 2,
+   "species": [
+    {
+     "national": 72,
+     "min": 41,
+     "max": 44
+    },
+    {
+     "national": 318,
+     "min": 41,
+     "max": 44
+    },
+    {
+     "national": 319,
+     "min": 44,
+     "max": 46
+    }
+   ]
+  },
+  {
+   "at": [
+    60,
+    60
+   ],
+   "r": 10,
+   "groups": 1,
+   "species": [
+    {
+     "national": 41,
+     "min": 41,
+     "max": 43
+    },
+    {
+     "national": 42,
+     "min": 43,
+     "max": 45
+    }
+   ]
+  }
+ ],
+ "discoveries": [
+  {
+   "id": "sub-pen",
+   "name": "The Submarine Pen",
+   "at": [
+    130,
+    170
+   ],
+   "r": 14,
+   "blurb": "A flooded cavern with a catwalk across it and a stubby submarine tied up below. The paint on its fin is fresh and blue."
+  },
+  {
+   "id": "aqua-vault",
+   "name": "The Aqua Vault",
+   "at": [
+    220,
+    70
+   ],
+   "r": 10,
+   "blurb": "A steel room behind a shutter. An empty cradle sized for an orb, a chart of the sea round Sootopolis, and a note: 'The red one goes to the boss. Nobody touch it.'"
+  }
+ ],
+ "caves": [
+  {
+   "id": "cove",
+   "at": [
+    242.5,
+    214.5
+   ],
+   "to": "lilycove",
+   "toAt": [
+    725.5,
+    480.5
+   ],
+   "name": "Aqua's Cove"
+  }
+ ],
+ "signs": [
+  {
+   "x": 214.5,
+   "z": 206.5,
+   "text": [
+    "Notice",
+    "Members only. If you are not a member, you did not see this sign."
+   ],
+   "kind": "notice"
+  }
+ ],
+ "bridges": [
+  {
+   "points": [
+    [
+     86,
+     170
+    ],
+    [
+     176,
+     170
+    ]
+   ],
+   "width": 4,
+   "heights": [
+    2,
+    2
+   ],
+   "mat": "planks"
+  }
+ ],
+ "props": [
+  {
+   "kind": "boulder",
+   "x": 30,
+   "z": 40,
+   "scale": 0.8
+  },
+  {
+   "kind": "boulder",
+   "x": 100,
+   "z": 30,
+   "scale": 0.8
+  }
+ ],
+ "rails": [
+  {
+   "points": [
+    [
+     86,
+     167.6
+    ],
+    [
+     176,
+     167.6
+    ]
+   ]
+  },
+  {
+   "points": [
+    [
+     86,
+     172.4
+    ],
+    [
+     176,
+     172.4
+    ]
+   ]
+  }
+ ],
+ "wild": {
+  "budget": 30,
+  "pools": {
+   "cave": [
+    {
+     "national": 41,
+     "min": 41,
+     "max": 43
+    },
+    {
+     "national": 42,
+     "min": 43,
+     "max": 45
+    }
+   ],
+   "water": [
+    {
+     "national": 72,
+     "min": 41,
+     "max": 44
+    },
+    {
+     "national": 318,
+     "min": 41,
+     "max": 44
+    }
+   ]
+  }
+ }
+}

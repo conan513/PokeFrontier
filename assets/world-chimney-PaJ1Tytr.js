@@ -1,0 +1,1 @@
+var e=`/assets/world-chimney.spec-CWwIgXDP.json`;export{e as default};

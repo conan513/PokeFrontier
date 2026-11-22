@@ -1,0 +1,887 @@
+{
+ "name": "Mt. Pyre",
+ "league": "hoenn",
+ "size": 256,
+ "base": 2,
+ "seaLevel": 0,
+ "ground": "cave",
+ "underground": true,
+ "scatter": 0,
+ "wilderness": false,
+ "relief": false,
+ "start": [
+  28.5,
+  206.5
+ ],
+ "areas": [
+  {
+   "poly": [
+    [
+     -6,
+     -6
+    ],
+    [
+     262,
+     -6
+    ],
+    [
+     262,
+     262
+    ],
+    [
+     -6,
+     262
+    ]
+   ],
+   "mat": "rock"
+  },
+  {
+   "poly": [
+    [
+     14,
+     180
+    ],
+    [
+     116,
+     176
+    ],
+    [
+     120,
+     236
+    ],
+    [
+     14,
+     236
+    ]
+   ],
+   "mat": "cave"
+  },
+  {
+   "poly": [
+    [
+     112,
+     150
+    ],
+    [
+     204,
+     146
+    ],
+    [
+     208,
+     240
+    ],
+    [
+     112,
+     240
+    ]
+   ],
+   "mat": "cave"
+  },
+  {
+   "poly": [
+    [
+     120,
+     66
+    ],
+    [
+     238,
+     62
+    ],
+    [
+     240,
+     150
+    ],
+    [
+     156,
+     154
+    ],
+    [
+     120,
+     140
+    ]
+   ],
+   "mat": "cave"
+  },
+  {
+   "poly": [
+    [
+     150,
+     14
+    ],
+    [
+     244,
+     14
+    ],
+    [
+     244,
+     66
+    ],
+    [
+     150,
+     70
+    ]
+   ],
+   "mat": "cave"
+  }
+ ],
+ "plateaus": [
+  {
+   "poly": [
+    [
+     -6,
+     -6
+    ],
+    [
+     262,
+     -6
+    ],
+    [
+     262,
+     262
+    ],
+    [
+     -6,
+     262
+    ]
+   ],
+   "height": 18,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     14,
+     180
+    ],
+    [
+     116,
+     176
+    ],
+    [
+     120,
+     236
+    ],
+    [
+     14,
+     236
+    ]
+   ],
+   "height": 2,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     112,
+     150
+    ],
+    [
+     204,
+     146
+    ],
+    [
+     208,
+     240
+    ],
+    [
+     112,
+     240
+    ]
+   ],
+   "height": 6,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     120,
+     66
+    ],
+    [
+     238,
+     62
+    ],
+    [
+     240,
+     150
+    ],
+    [
+     156,
+     154
+    ],
+    [
+     120,
+     140
+    ]
+   ],
+   "height": 10,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     150,
+     14
+    ],
+    [
+     244,
+     14
+    ],
+    [
+     244,
+     66
+    ],
+    [
+     150,
+     70
+    ]
+   ],
+   "height": 14,
+   "edge": "cliff"
+  }
+ ],
+ "paths": [
+  {
+   "points": [
+    [
+     28,
+     206
+    ],
+    [
+     80,
+     206
+    ],
+    [
+     100,
+     206
+    ],
+    [
+     134,
+     206
+    ],
+    [
+     170,
+     206
+    ]
+   ],
+   "width": 5,
+   "mat": "gravel"
+  },
+  {
+   "points": [
+    [
+     170,
+     206
+    ],
+    [
+     176,
+     176
+    ],
+    [
+     176,
+     150
+    ],
+    [
+     176,
+     118
+    ],
+    [
+     190,
+     100
+    ]
+   ],
+   "width": 5,
+   "mat": "gravel"
+  },
+  {
+   "points": [
+    [
+     190,
+     100
+    ],
+    [
+     210,
+     84
+    ],
+    [
+     212,
+     60
+    ],
+    [
+     214,
+     40
+    ],
+    [
+     226,
+     32
+    ]
+   ],
+   "width": 5,
+   "mat": "gravel"
+  },
+  {
+   "points": [
+    [
+     140,
+     110
+    ],
+    [
+     176,
+     110
+    ]
+   ],
+   "width": 3,
+   "mat": "gravel"
+  }
+ ],
+ "buildings": [
+  {
+   "x": 30,
+   "z": 186,
+   "w": 2.5,
+   "d": 2.6,
+   "kind": "house",
+   "name": "Grave Lantern",
+   "model": "kk_tourou",
+   "interior": "none"
+  },
+  {
+   "x": 30,
+   "z": 226,
+   "w": 2.5,
+   "d": 2.6,
+   "kind": "house",
+   "name": "Grave Lantern",
+   "model": "kk_tourou",
+   "interior": "none"
+  },
+  {
+   "x": 42,
+   "z": 186,
+   "w": 2.5,
+   "d": 2.6,
+   "kind": "house",
+   "name": "Grave Lantern",
+   "model": "kk_tourou",
+   "interior": "none"
+  },
+  {
+   "x": 42,
+   "z": 226,
+   "w": 2.5,
+   "d": 2.6,
+   "kind": "house",
+   "name": "Grave Lantern",
+   "model": "kk_tourou",
+   "interior": "none"
+  },
+  {
+   "x": 54,
+   "z": 186,
+   "w": 2.5,
+   "d": 2.6,
+   "kind": "house",
+   "name": "Grave Lantern",
+   "model": "kk_tourou",
+   "interior": "none"
+  },
+  {
+   "x": 54,
+   "z": 226,
+   "w": 2.5,
+   "d": 2.6,
+   "kind": "house",
+   "name": "Grave Lantern",
+   "model": "kk_tourou",
+   "interior": "none"
+  },
+  {
+   "x": 66,
+   "z": 186,
+   "w": 2.5,
+   "d": 2.6,
+   "kind": "house",
+   "name": "Grave Lantern",
+   "model": "kk_tourou",
+   "interior": "none"
+  },
+  {
+   "x": 66,
+   "z": 226,
+   "w": 2.5,
+   "d": 2.6,
+   "kind": "house",
+   "name": "Grave Lantern",
+   "model": "kk_tourou",
+   "interior": "none"
+  },
+  {
+   "x": 78,
+   "z": 186,
+   "w": 2.5,
+   "d": 2.6,
+   "kind": "house",
+   "name": "Grave Lantern",
+   "model": "kk_tourou",
+   "interior": "none"
+  },
+  {
+   "x": 78,
+   "z": 226,
+   "w": 2.5,
+   "d": 2.6,
+   "kind": "house",
+   "name": "Grave Lantern",
+   "model": "kk_tourou",
+   "interior": "none"
+  },
+  {
+   "x": 90,
+   "z": 186,
+   "w": 2.5,
+   "d": 2.6,
+   "kind": "house",
+   "name": "Grave Lantern",
+   "model": "kk_tourou",
+   "interior": "none"
+  },
+  {
+   "x": 90,
+   "z": 226,
+   "w": 2.5,
+   "d": 2.6,
+   "kind": "house",
+   "name": "Grave Lantern",
+   "model": "kk_tourou",
+   "interior": "none"
+  },
+  {
+   "x": 102,
+   "z": 186,
+   "w": 2.5,
+   "d": 2.6,
+   "kind": "house",
+   "name": "Grave Lantern",
+   "model": "kk_tourou",
+   "interior": "none"
+  },
+  {
+   "x": 102,
+   "z": 226,
+   "w": 2.5,
+   "d": 2.6,
+   "kind": "house",
+   "name": "Grave Lantern",
+   "model": "kk_tourou",
+   "interior": "none"
+  },
+  {
+   "x": 124,
+   "z": 162,
+   "w": 2.5,
+   "d": 2.6,
+   "kind": "house",
+   "name": "Grave Lantern",
+   "model": "kk_tourou",
+   "interior": "none"
+  },
+  {
+   "x": 124,
+   "z": 232,
+   "w": 2.5,
+   "d": 2.6,
+   "kind": "house",
+   "name": "Grave Lantern",
+   "model": "kk_tourou",
+   "interior": "none"
+  },
+  {
+   "x": 138,
+   "z": 162,
+   "w": 2.5,
+   "d": 2.6,
+   "kind": "house",
+   "name": "Grave Lantern",
+   "model": "kk_tourou",
+   "interior": "none"
+  },
+  {
+   "x": 138,
+   "z": 232,
+   "w": 2.5,
+   "d": 2.6,
+   "kind": "house",
+   "name": "Grave Lantern",
+   "model": "kk_tourou",
+   "interior": "none"
+  },
+  {
+   "x": 152,
+   "z": 162,
+   "w": 2.5,
+   "d": 2.6,
+   "kind": "house",
+   "name": "Grave Lantern",
+   "model": "kk_tourou",
+   "interior": "none"
+  },
+  {
+   "x": 152,
+   "z": 232,
+   "w": 2.5,
+   "d": 2.6,
+   "kind": "house",
+   "name": "Grave Lantern",
+   "model": "kk_tourou",
+   "interior": "none"
+  },
+  {
+   "x": 166,
+   "z": 162,
+   "w": 2.5,
+   "d": 2.6,
+   "kind": "house",
+   "name": "Grave Lantern",
+   "model": "kk_tourou",
+   "interior": "none"
+  },
+  {
+   "x": 166,
+   "z": 232,
+   "w": 2.5,
+   "d": 2.6,
+   "kind": "house",
+   "name": "Grave Lantern",
+   "model": "kk_tourou",
+   "interior": "none"
+  },
+  {
+   "x": 180,
+   "z": 162,
+   "w": 2.5,
+   "d": 2.6,
+   "kind": "house",
+   "name": "Grave Lantern",
+   "model": "kk_tourou",
+   "interior": "none"
+  },
+  {
+   "x": 180,
+   "z": 232,
+   "w": 2.5,
+   "d": 2.6,
+   "kind": "house",
+   "name": "Grave Lantern",
+   "model": "kk_tourou",
+   "interior": "none"
+  },
+  {
+   "x": 194,
+   "z": 162,
+   "w": 2.5,
+   "d": 2.6,
+   "kind": "house",
+   "name": "Grave Lantern",
+   "model": "kk_tourou",
+   "interior": "none"
+  },
+  {
+   "x": 194,
+   "z": 232,
+   "w": 2.5,
+   "d": 2.6,
+   "kind": "house",
+   "name": "Grave Lantern",
+   "model": "kk_tourou",
+   "interior": "none"
+  }
+ ],
+ "places": [
+  {
+   "name": "Mt. Pyre",
+   "poly": [
+    [
+     0,
+     0
+    ],
+    [
+     256,
+     0
+    ],
+    [
+     256,
+     256
+    ],
+    [
+     0,
+     256
+    ]
+   ],
+   "music": "mt-pyre",
+   "blurb": "Inside the mountain of graves: hall after hall of stones and lanterns, climbing toward the summit. It is very quiet, until it isn't."
+  }
+ ],
+ "items": [
+  {
+   "id": "pyre-3f-tm30",
+   "x": 128.5,
+   "z": 110.5,
+   "item": "tm30"
+  },
+  {
+   "id": "pyre-1f-hidden-tag",
+   "x": 22.5,
+   "z": 230.5,
+   "item": "spellTag",
+   "hidden": true
+  },
+  {
+   "id": "pyre-2f-revive",
+   "x": 196.5,
+   "z": 236.5,
+   "item": "revive"
+  },
+  {
+   "id": "pyre-4f-hidden-ash",
+   "x": 168.5,
+   "z": 22.5,
+   "item": "cleanseTag",
+   "hidden": true
+  },
+  {
+   "id": "pyre-3f-ultra",
+   "x": 232.5,
+   "z": 140.5,
+   "item": "ultraBall",
+   "n": 2
+  }
+ ],
+ "obstacles": [
+  {
+   "id": "pyre-dark-2f",
+   "kind": "dark",
+   "at": [
+    150,
+    196
+   ],
+   "r": 14,
+   "hint": "The lanterns here have gone out. Something with a light would help."
+  },
+  {
+   "id": "pyre-dark-3f",
+   "kind": "dark",
+   "at": [
+    200,
+    110
+   ],
+   "r": 16,
+   "hint": "Darkness thick as cloth. A light, or a Pokémon's glow, would show the way."
+  },
+  {
+   "id": "pyre-web",
+   "kind": "web",
+   "points": [
+    [
+     132,
+     96
+    ],
+    [
+     132,
+     124
+    ]
+   ],
+   "r": 1,
+   "regrow": 1200,
+   "hint": "Old webs strung across a side passage. Something sharp or hot could clear them."
+  }
+ ],
+ "niches": [
+  {
+   "at": [
+    60,
+    206
+   ],
+   "r": 14,
+   "groups": 2,
+   "species": [
+    {
+     "national": 353,
+     "min": 40,
+     "max": 43
+    },
+    {
+     "national": 355,
+     "min": 40,
+     "max": 43
+    }
+   ]
+  },
+  {
+   "at": [
+    160,
+    196
+   ],
+   "r": 12,
+   "groups": 2,
+   "species": [
+    {
+     "national": 353,
+     "min": 41,
+     "max": 44
+    },
+    {
+     "national": 354,
+     "min": 44,
+     "max": 46
+    }
+   ]
+  },
+  {
+   "at": [
+    190,
+    110
+   ],
+   "r": 14,
+   "groups": 2,
+   "species": [
+    {
+     "national": 355,
+     "min": 42,
+     "max": 44
+    },
+    {
+     "national": 356,
+     "min": 44,
+     "max": 46
+    }
+   ]
+  },
+  {
+   "at": [
+    200,
+    40
+   ],
+   "r": 10,
+   "groups": 1,
+   "species": [
+    {
+     "national": 358,
+     "min": 42,
+     "max": 45,
+     "rare": 1
+    }
+   ]
+  }
+ ],
+ "discoveries": [
+  {
+   "id": "hall-of-graves",
+   "name": "The Hall of Graves",
+   "at": [
+    60,
+    206
+   ],
+   "r": 12,
+   "blurb": "Row on row of small stones, each with a name. Some have Poké Blocks left on them, some have flowers, one has a well-chewed ball."
+  },
+  {
+   "id": "summit-stair",
+   "name": "The Summit Stair",
+   "at": [
+    214,
+    40
+   ],
+   "r": 10,
+   "blurb": "The last flight inside the mountain. Cold air and fog come down it from the top."
+  }
+ ],
+ "caves": [
+  {
+   "id": "foot",
+   "at": [
+    14.5,
+    206.5
+   ],
+   "to": "lilycove",
+   "toAt": [
+    198.5,
+    906.5
+   ],
+   "name": "Mt. Pyre"
+  },
+  {
+   "id": "summit",
+   "at": [
+    242.5,
+    30.5
+   ],
+   "to": "lilycove",
+   "toAt": [281.5, 908.5],
+   "name": "Mt. Pyre Summit"
+  }
+ ],
+ "signs": [
+  {
+   "x": 34.5,
+   "z": 196.5,
+   "text": [
+    "Mt. Pyre",
+    "Please speak softly. Those resting here were somebody's friends."
+   ],
+   "kind": "notice"
+  }
+ ],
+ "props": [
+  {
+   "kind": "boulder",
+   "x": 132,
+   "z": 80,
+   "scale": 0.7
+  },
+  {
+   "kind": "boulder",
+   "x": 150,
+   "z": 128,
+   "scale": 0.7
+  },
+  {
+   "kind": "boulder",
+   "x": 226,
+   "z": 120,
+   "scale": 0.7
+  },
+  {
+   "kind": "boulder",
+   "x": 220,
+   "z": 76,
+   "scale": 0.7
+  }
+ ],
+ "wild": {
+  "budget": 60,
+  "pools": {
+   "cave": [
+    {
+     "national": 353,
+     "min": 40,
+     "max": 43
+    },
+    {
+     "national": 355,
+     "min": 40,
+     "max": 43
+    },
+    {
+     "national": 41,
+     "min": 40,
+     "max": 42
+    },
+    {
+     "national": 42,
+     "min": 42,
+     "max": 44
+    }
+   ]
+  }
+ }
+}

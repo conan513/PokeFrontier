@@ -1,0 +1,1 @@
+var e=`/assets/gym-dewford-CjJ1xvjj.json`;export{e as default};

@@ -1,0 +1,2414 @@
+{
+  "//": "The wardrobe (docs/design/economy.md, \"Cosmetics\"; packages/sim wardrobe.ts). Colour belongs to each piece: a headgear in one colour or an outfit in three (outfit, trim, scarf), each a bag item `wear.hat.<gear>.<colour>` / `wear.fit.<outfit>.<trim>.<scarf>` by ramp name in lower case (packages/net ramps.ts). Hand-kept: `starter` (outfits every trainer owns), `basic` (the colours that cost least), `hats` (each headgear's name, base price and the shops that may stock it), `shops` (how many outfits, hats and dyes each shop stocks) and `recipes` (three berries that mix into one dye). `pieces` and `dyes` (each with its price and shops) are made from those by tools/wardrobe-combos.ts with its colour rules, and may be edited by hand after. Prices are × the spend knob.",
+  "basic": [
+    "Red",
+    "Blue",
+    "Green",
+    "Yellow",
+    "Brown",
+    "Grey",
+    "Black",
+    "White"
+  ],
+  "starter": [
+    "wear.fit.blue.red.yellow",
+    "wear.fit.red.black.white",
+    "wear.fit.green.yellow.brown",
+    "wear.fit.grey.blue.white",
+    "wear.fit.brown.white.green"
+  ],
+  "hats": [
+    {
+      "id": 9000,
+      "name": "Practice beanie",
+      "price": 8000,
+      "shops": [],
+      "art": "practice-beanie",
+      "wear": "top"
+    },
+    {
+      "id": 2090,
+      "name": "Camouflage cap",
+      "price": 14000,
+      "shops": [
+        "celadon-department-store",
+        "fuchsia-poke-mart",
+        "fortree-poke-mart"
+      ]
+    },
+    {
+      "id": 2099,
+      "name": "Hair band",
+      "price": 9000,
+      "shops": [
+        "goldenrod-department-store",
+        "cerulean-poke-mart",
+        "floaroma-poke-mart"
+      ]
+    },
+    {
+      "id": 2115,
+      "name": "Bandana",
+      "price": 10000,
+      "shops": [
+        "fuchsia-poke-mart",
+        "slateport-poke-mart",
+        "dewford-poke-mart"
+      ]
+    },
+    {
+      "id": 2120,
+      "name": "Military cap",
+      "price": 18000,
+      "shops": [
+        "mahogany-poke-mart",
+        "vermilion-poke-mart"
+      ]
+    },
+    {
+      "id": 2121,
+      "name": "Peaked military cap",
+      "price": 20000,
+      "shops": [
+        "mahogany-poke-mart",
+        "celadon-department-store"
+      ]
+    },
+    {
+      "id": 2123,
+      "name": "Headband",
+      "price": 9000,
+      "shops": [
+        "blackthorn-poke-mart",
+        "lavaridge-poke-mart",
+        "oreburgh-poke-mart"
+      ]
+    },
+    {
+      "id": 2125,
+      "name": "Crown headpiece",
+      "price": 55000,
+      "shops": [
+        "lilycove-department-store",
+        "ecruteak-poke-mart"
+      ]
+    },
+    {
+      "id": 2126,
+      "name": "Wide-brim hat",
+      "price": 28000,
+      "shops": [
+        "saffron-poke-mart",
+        "lilycove-department-store",
+        "eterna-poke-mart"
+      ]
+    },
+    {
+      "id": 2128,
+      "name": "Cap",
+      "price": 12000,
+      "shops": [
+        "viridian-poke-mart",
+        "cherrygrove-mart",
+        "oldale-poke-mart",
+        "sandgem-poke-mart"
+      ]
+    },
+    {
+      "id": 2131,
+      "name": "Pith helmet",
+      "price": 34000,
+      "shops": [
+        "pewter-poke-mart",
+        "cinnabar-souvenirs",
+        "fallarbor-poke-mart"
+      ]
+    },
+    {
+      "id": 2132,
+      "name": "Sporty cap",
+      "price": 12000,
+      "shops": [
+        "goldenrod-department-store",
+        "petalburg-poke-mart",
+        "jubilife-poke-mart"
+      ]
+    },
+    {
+      "id": 2144,
+      "name": "Crown",
+      "price": 90000,
+      "shops": [
+        "celadon-department-store",
+        "sootopolis-poke-mart"
+      ]
+    },
+    {
+      "id": 2145,
+      "name": "Top hat",
+      "price": 45000,
+      "shops": [
+        "saffron-poke-mart",
+        "goldenrod-department-store",
+        "canalave-poke-mart"
+      ]
+    },
+    {
+      "id": 2147,
+      "name": "Round cap",
+      "price": 15000,
+      "shops": [
+        "slateport-sea-goods",
+        "olivine-poke-mart",
+        "azalea-mart"
+      ]
+    },
+    {
+      "id": 2150,
+      "name": "Head scarf",
+      "price": 10000,
+      "shops": [
+        "lavender-poke-mart",
+        "verdanturf-poke-mart",
+        "violet-poke-mart"
+      ]
+    },
+    {
+      "id": 2152,
+      "name": "Peaked cap",
+      "price": 16000,
+      "shops": [
+        "vermilion-poke-mart",
+        "lilycove-department-store",
+        "mossdeep-poke-mart"
+      ]
+    },
+    {
+      "id": 2154,
+      "name": "Hair clip",
+      "price": 8000,
+      "shops": [
+        "general-store",
+        "floaroma-poke-mart",
+        "celadon-department-store",
+        "pretty-petal-flower-shop"
+      ]
+    },
+    {
+      "id": 2159,
+      "name": "Bush cap",
+      "price": 15000,
+      "shops": [
+        "fortree-poke-mart",
+        "cianwood-mart",
+        "eterna-poke-mart"
+      ]
+    },
+    {
+      "id": 2167,
+      "name": "Bowl hat",
+      "price": 30000,
+      "shops": []
+    },
+    {
+      "id": 2173,
+      "name": "Sweatband",
+      "price": 9000,
+      "shops": [
+        "rustboro-poke-mart",
+        "blackthorn-poke-mart",
+        "goldenrod-poke-mart"
+      ]
+    },
+    {
+      "id": 2174,
+      "name": "Baseball cap",
+      "price": 12000,
+      "shops": [
+        "celadon-department-store",
+        "mauville-poke-mart",
+        "cerulean-poke-mart"
+      ]
+    },
+    {
+      "id": 2180,
+      "name": "Wide headband",
+      "price": 9500,
+      "shops": [
+        "lilycove-department-store",
+        "olivine-poke-mart",
+        "oreburgh-poke-mart"
+      ]
+    },
+    {
+      "id": 2181,
+      "name": "Cap and goggles",
+      "price": 32000,
+      "shops": [
+        "mauville-poke-mart",
+        "goldenrod-department-store",
+        "cinnabar-poke-mart"
+      ]
+    }
+  ],
+  "shops": {
+    "azalea-mart": {
+      "fits": 3,
+      "hats": 2,
+      "dyes": 3
+    },
+    "blackthorn-poke-mart": {
+      "fits": 3,
+      "hats": 2,
+      "dyes": 3
+    },
+    "canalave-poke-mart": {
+      "fits": 3,
+      "hats": 2,
+      "dyes": 3
+    },
+    "celadon-department-store": {
+      "fits": 8,
+      "hats": 6,
+      "dyes": 8
+    },
+    "cerulean-poke-mart": {
+      "fits": 3,
+      "hats": 2,
+      "dyes": 3
+    },
+    "cherrygrove-mart": {
+      "fits": 3,
+      "hats": 2,
+      "dyes": 3
+    },
+    "cianwood-mart": {
+      "fits": 3,
+      "hats": 2,
+      "dyes": 3
+    },
+    "cinnabar-poke-mart": {
+      "fits": 3,
+      "hats": 2,
+      "dyes": 3
+    },
+    "cinnabar-souvenirs": {
+      "fits": 3,
+      "hats": 2,
+      "dyes": 3
+    },
+    "dewford-poke-mart": {
+      "fits": 3,
+      "hats": 2,
+      "dyes": 3
+    },
+    "ecruteak-poke-mart": {
+      "fits": 3,
+      "hats": 2,
+      "dyes": 3
+    },
+    "eterna-poke-mart": {
+      "fits": 3,
+      "hats": 2,
+      "dyes": 3
+    },
+    "fallarbor-poke-mart": {
+      "fits": 3,
+      "hats": 2,
+      "dyes": 3
+    },
+    "floaroma-poke-mart": {
+      "fits": 3,
+      "hats": 2,
+      "dyes": 3
+    },
+    "fortree-poke-mart": {
+      "fits": 3,
+      "hats": 2,
+      "dyes": 3
+    },
+    "fuchsia-poke-mart": {
+      "fits": 3,
+      "hats": 2,
+      "dyes": 3
+    },
+    "general-store": {
+      "fits": 3,
+      "hats": 2,
+      "dyes": 3
+    },
+    "goldenrod-department-store": {
+      "fits": 8,
+      "hats": 6,
+      "dyes": 8
+    },
+    "goldenrod-poke-mart": {
+      "fits": 3,
+      "hats": 2,
+      "dyes": 3
+    },
+    "jubilife-poke-mart": {
+      "fits": 3,
+      "hats": 2,
+      "dyes": 3
+    },
+    "lavaridge-poke-mart": {
+      "fits": 3,
+      "hats": 2,
+      "dyes": 3
+    },
+    "lavender-poke-mart": {
+      "fits": 3,
+      "hats": 2,
+      "dyes": 3
+    },
+    "lilycove-department-store": {
+      "fits": 8,
+      "hats": 6,
+      "dyes": 8
+    },
+    "mahogany-poke-mart": {
+      "fits": 3,
+      "hats": 2,
+      "dyes": 3
+    },
+    "mauville-poke-mart": {
+      "fits": 3,
+      "hats": 2,
+      "dyes": 3
+    },
+    "mossdeep-poke-mart": {
+      "fits": 3,
+      "hats": 2,
+      "dyes": 3
+    },
+    "oldale-poke-mart": {
+      "fits": 3,
+      "hats": 2,
+      "dyes": 3
+    },
+    "olivine-poke-mart": {
+      "fits": 3,
+      "hats": 2,
+      "dyes": 3
+    },
+    "oreburgh-poke-mart": {
+      "fits": 3,
+      "hats": 2,
+      "dyes": 3
+    },
+    "petalburg-poke-mart": {
+      "fits": 3,
+      "hats": 2,
+      "dyes": 3
+    },
+    "pewter-poke-mart": {
+      "fits": 3,
+      "hats": 2,
+      "dyes": 3
+    },
+    "pretty-petal-flower-shop": {
+      "fits": 3,
+      "hats": 2,
+      "dyes": 3
+    },
+    "rustboro-poke-mart": {
+      "fits": 3,
+      "hats": 2,
+      "dyes": 3
+    },
+    "saffron-poke-mart": {
+      "fits": 3,
+      "hats": 2,
+      "dyes": 3
+    },
+    "sandgem-poke-mart": {
+      "fits": 3,
+      "hats": 2,
+      "dyes": 3
+    },
+    "slateport-poke-mart": {
+      "fits": 3,
+      "hats": 2,
+      "dyes": 3
+    },
+    "slateport-sea-goods": {
+      "fits": 3,
+      "hats": 2,
+      "dyes": 3
+    },
+    "sootopolis-poke-mart": {
+      "fits": 3,
+      "hats": 2,
+      "dyes": 3
+    },
+    "verdanturf-poke-mart": {
+      "fits": 3,
+      "hats": 2,
+      "dyes": 3
+    },
+    "vermilion-poke-mart": {
+      "fits": 3,
+      "hats": 2,
+      "dyes": 3
+    },
+    "violet-poke-mart": {
+      "fits": 3,
+      "hats": 2,
+      "dyes": 3
+    },
+    "viridian-poke-mart": {
+      "fits": 3,
+      "hats": 2,
+      "dyes": 3
+    }
+  },
+  "recipes": [
+    {
+      "colour": "red",
+      "berries": {
+        "cheriBerry": 2,
+        "figyBerry": 1
+      }
+    },
+    {
+      "colour": "crimson",
+      "berries": {
+        "cheriBerry": 1,
+        "leppaBerry": 1,
+        "wikiBerry": 1
+      }
+    },
+    {
+      "colour": "orange",
+      "berries": {
+        "cheriBerry": 1,
+        "aspearBerry": 1,
+        "figyBerry": 1
+      }
+    },
+    {
+      "colour": "rust",
+      "berries": {
+        "figyBerry": 2,
+        "rawstBerry": 1
+      }
+    },
+    {
+      "colour": "yellow",
+      "berries": {
+        "aspearBerry": 2,
+        "sitrusBerry": 1
+      }
+    },
+    {
+      "colour": "tan",
+      "berries": {
+        "sitrusBerry": 1,
+        "pechaBerry": 1,
+        "aspearBerry": 1
+      }
+    },
+    {
+      "colour": "lime",
+      "berries": {
+        "rawstBerry": 1,
+        "aspearBerry": 2
+      }
+    },
+    {
+      "colour": "olive",
+      "berries": {
+        "aguavBerry": 1,
+        "iapapaBerry": 1,
+        "figyBerry": 1
+      }
+    },
+    {
+      "colour": "green",
+      "berries": {
+        "rawstBerry": 2,
+        "lumBerry": 1
+      }
+    },
+    {
+      "colour": "forest",
+      "berries": {
+        "lumBerry": 2,
+        "oranBerry": 1
+      }
+    },
+    {
+      "colour": "sage",
+      "berries": {
+        "aguavBerry": 1,
+        "pechaBerry": 1,
+        "oranBerry": 1
+      }
+    },
+    {
+      "colour": "teal",
+      "berries": {
+        "rawstBerry": 1,
+        "oranBerry": 2
+      }
+    },
+    {
+      "colour": "aqua",
+      "berries": {
+        "oranBerry": 1,
+        "aspearBerry": 1,
+        "rawstBerry": 1
+      }
+    },
+    {
+      "colour": "sky",
+      "berries": {
+        "oranBerry": 2,
+        "aspearBerry": 1
+      }
+    },
+    {
+      "colour": "blue",
+      "berries": {
+        "oranBerry": 2,
+        "chestoBerry": 1
+      }
+    },
+    {
+      "colour": "navy",
+      "berries": {
+        "chestoBerry": 2,
+        "oranBerry": 1
+      }
+    },
+    {
+      "colour": "lavender",
+      "berries": {
+        "wikiBerry": 1,
+        "pechaBerry": 2
+      }
+    },
+    {
+      "colour": "purple",
+      "berries": {
+        "wikiBerry": 2,
+        "chestoBerry": 1
+      }
+    },
+    {
+      "colour": "pink",
+      "berries": {
+        "pechaBerry": 2,
+        "persimBerry": 1
+      }
+    },
+    {
+      "colour": "rose",
+      "berries": {
+        "magoBerry": 1,
+        "cheriBerry": 1,
+        "pechaBerry": 1
+      }
+    },
+    {
+      "colour": "mauve",
+      "berries": {
+        "magoBerry": 2,
+        "wikiBerry": 1
+      }
+    },
+    {
+      "colour": "brown",
+      "berries": {
+        "figyBerry": 1,
+        "rawstBerry": 1,
+        "chestoBerry": 1
+      }
+    },
+    {
+      "colour": "taupe",
+      "berries": {
+        "magoBerry": 1,
+        "aguavBerry": 1,
+        "chestoBerry": 1
+      }
+    },
+    {
+      "colour": "white",
+      "berries": {
+        "pechaBerry": 1,
+        "aspearBerry": 1,
+        "persimBerry": 1
+      }
+    },
+    {
+      "colour": "silver",
+      "berries": {
+        "persimBerry": 1,
+        "oranBerry": 1,
+        "aspearBerry": 1
+      }
+    },
+    {
+      "colour": "grey",
+      "berries": {
+        "chestoBerry": 1,
+        "aspearBerry": 1,
+        "pechaBerry": 1
+      }
+    },
+    {
+      "colour": "charcoal",
+      "berries": {
+        "wikiBerry": 1,
+        "chestoBerry": 1,
+        "rawstBerry": 1
+      }
+    },
+    {
+      "colour": "black",
+      "berries": {
+        "wikiBerry": 1,
+        "chestoBerry": 2,
+        "figyBerry": 1
+      }
+    }
+  ],
+  "pieces": [
+    {
+      "item": "wear.fit.aqua.silver.pink",
+      "price": 13500,
+      "shops": [
+        "goldenrod-department-store"
+      ]
+    },
+    {
+      "item": "wear.fit.aqua.silver.silver",
+      "price": 13500,
+      "shops": [
+        "goldenrod-department-store"
+      ]
+    },
+    {
+      "item": "wear.fit.black.aqua.aqua",
+      "price": 11000,
+      "shops": [
+        "lilycove-department-store"
+      ]
+    },
+    {
+      "item": "wear.fit.black.lime.blue",
+      "price": 8500,
+      "shops": [
+        "saffron-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.black.navy.navy",
+      "price": 11000,
+      "shops": [
+        "lilycove-department-store"
+      ]
+    },
+    {
+      "item": "wear.fit.black.navy.white",
+      "price": 8500,
+      "shops": [
+        "mahogany-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.black.olive.taupe",
+      "price": 11000,
+      "shops": [
+        "ecruteak-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.black.pink.crimson",
+      "price": 11000,
+      "shops": [
+        "lavender-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.black.rust.lime",
+      "price": 11000,
+      "shops": [
+        "saffron-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.black.sage.crimson",
+      "price": 11000,
+      "shops": [
+        "sandgem-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.black.tan.sky",
+      "price": 11000,
+      "shops": [
+        "fortree-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.black.white.sage",
+      "price": 8500,
+      "shops": [
+        "cerulean-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.black.yellow.sky",
+      "price": 8500,
+      "shops": [
+        "sootopolis-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.blue.silver.rust",
+      "price": 11000,
+      "shops": [
+        "canalave-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.blue.silver.sky",
+      "price": 11000,
+      "shops": [
+        "fallarbor-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.brown.black.sky",
+      "price": 8500,
+      "shops": [
+        "verdanturf-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.brown.pink.grey",
+      "price": 8500,
+      "shops": [
+        "rustboro-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.brown.rose.grey",
+      "price": 8500,
+      "shops": [
+        "viridian-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.brown.silver.taupe",
+      "price": 11000,
+      "shops": [
+        "sandgem-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.charcoal.grey.aqua",
+      "price": 11000,
+      "shops": [
+        "goldenrod-department-store"
+      ]
+    },
+    {
+      "item": "wear.fit.charcoal.grey.blue",
+      "price": 8500,
+      "shops": [
+        "general-store"
+      ]
+    },
+    {
+      "item": "wear.fit.charcoal.grey.grey",
+      "price": 8500,
+      "shops": [
+        "cherrygrove-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.charcoal.lavender.lime",
+      "price": 13500,
+      "shops": [
+        "fallarbor-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.charcoal.purple.sage",
+      "price": 13500,
+      "shops": [
+        "goldenrod-department-store"
+      ]
+    },
+    {
+      "item": "wear.fit.charcoal.purple.taupe",
+      "price": 13500,
+      "shops": [
+        "goldenrod-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.charcoal.sage.blue",
+      "price": 11000,
+      "shops": [
+        "oreburgh-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.charcoal.sage.forest",
+      "price": 13500,
+      "shops": [
+        "lavaridge-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.charcoal.silver.lime",
+      "price": 13500,
+      "shops": [
+        "oldale-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.charcoal.sky.aqua",
+      "price": 13500,
+      "shops": [
+        "general-store"
+      ]
+    },
+    {
+      "item": "wear.fit.charcoal.taupe.aqua",
+      "price": 13500,
+      "shops": [
+        "dewford-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.charcoal.white.pink",
+      "price": 11000,
+      "shops": [
+        "viridian-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.crimson.black.orange",
+      "price": 11000,
+      "shops": [
+        "slateport-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.crimson.sage.sage",
+      "price": 13500,
+      "shops": [
+        "lavender-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.forest.red.sage",
+      "price": 11000,
+      "shops": [
+        "ecruteak-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.forest.taupe.teal",
+      "price": 13500,
+      "shops": [
+        "goldenrod-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.green.grey.teal",
+      "price": 8500,
+      "shops": [
+        "dewford-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.green.red.black",
+      "price": 6000,
+      "shops": [
+        "lilycove-department-store"
+      ]
+    },
+    {
+      "item": "wear.fit.green.rose.grey",
+      "price": 8500,
+      "shops": [
+        "goldenrod-department-store"
+      ]
+    },
+    {
+      "item": "wear.fit.green.sage.sage",
+      "price": 11000,
+      "shops": [
+        "jubilife-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.green.sage.teal",
+      "price": 11000,
+      "shops": [
+        "mahogany-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.grey.charcoal.crimson",
+      "price": 11000,
+      "shops": [
+        "viridian-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.grey.charcoal.tan",
+      "price": 11000,
+      "shops": [
+        "lilycove-department-store"
+      ]
+    },
+    {
+      "item": "wear.fit.grey.forest.red",
+      "price": 8500,
+      "shops": [
+        "oldale-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.grey.mauve.taupe",
+      "price": 11000,
+      "shops": [
+        "lavaridge-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.grey.silver.green",
+      "price": 8500,
+      "shops": [
+        "mauville-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.grey.taupe.green",
+      "price": 8500,
+      "shops": [
+        "fortree-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.lavender.sage.olive",
+      "price": 13500,
+      "shops": [
+        "mauville-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.lavender.white.silver",
+      "price": 11000,
+      "shops": [
+        "blackthorn-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.lime.black.grey",
+      "price": 8500,
+      "shops": [
+        "blackthorn-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.mauve.grey.silver",
+      "price": 11000,
+      "shops": [
+        "cinnabar-souvenirs"
+      ]
+    },
+    {
+      "item": "wear.fit.mauve.silver.grey",
+      "price": 11000,
+      "shops": [
+        "mahogany-poke-mart",
+        "pretty-petal-flower-shop"
+      ]
+    },
+    {
+      "item": "wear.fit.mauve.silver.silver",
+      "price": 13500,
+      "shops": [
+        "petalburg-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.navy.taupe.forest",
+      "price": 13500,
+      "shops": [
+        "oldale-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.navy.white.taupe",
+      "price": 11000,
+      "shops": [
+        "celadon-department-store"
+      ]
+    },
+    {
+      "item": "wear.fit.olive.black.black",
+      "price": 8500,
+      "shops": [
+        "vermilion-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.olive.black.grey",
+      "price": 8500,
+      "shops": [
+        "dewford-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.olive.white.lavender",
+      "price": 11000,
+      "shops": [
+        "goldenrod-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.orange.black.silver",
+      "price": 11000,
+      "shops": [
+        "oreburgh-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.orange.silver.silver",
+      "price": 13500,
+      "shops": [
+        "fallarbor-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.orange.teal.black",
+      "price": 11000,
+      "shops": [
+        "olivine-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.pink.green.taupe",
+      "price": 11000,
+      "shops": [
+        "fortree-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.pink.teal.charcoal",
+      "price": 13500,
+      "shops": [
+        "celadon-department-store"
+      ]
+    },
+    {
+      "item": "wear.fit.purple.black.taupe",
+      "price": 11000,
+      "shops": [
+        "verdanturf-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.red.black.silver",
+      "price": 8500,
+      "shops": [
+        "pewter-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.rose.black.brown",
+      "price": 8500,
+      "shops": [
+        "celadon-department-store",
+        "ecruteak-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.rose.black.forest",
+      "price": 11000,
+      "shops": [
+        "mauville-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.rose.charcoal.orange",
+      "price": 13500,
+      "shops": [
+        "cinnabar-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.rose.forest.sage",
+      "price": 13500,
+      "shops": [
+        "cinnabar-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.rose.green.grey",
+      "price": 8500,
+      "shops": [
+        "petalburg-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.rust.black.black",
+      "price": 8500,
+      "shops": [
+        "vermilion-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.rust.grey.lime",
+      "price": 11000,
+      "shops": [
+        "pretty-petal-flower-shop"
+      ]
+    },
+    {
+      "item": "wear.fit.rust.grey.olive",
+      "price": 11000,
+      "shops": [
+        "vermilion-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.rust.silver.olive",
+      "price": 13500,
+      "shops": [
+        "floaroma-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.rust.white.rose",
+      "price": 11000,
+      "shops": [
+        "cianwood-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.sage.charcoal.tan",
+      "price": 13500,
+      "shops": [
+        "cerulean-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.sage.green.red",
+      "price": 8500,
+      "shops": [
+        "lilycove-department-store"
+      ]
+    },
+    {
+      "item": "wear.fit.sage.navy.navy",
+      "price": 13500,
+      "shops": [
+        "slateport-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.sage.pink.teal",
+      "price": 13500,
+      "shops": [
+        "cerulean-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.sage.silver.black",
+      "price": 11000,
+      "shops": [
+        "celadon-department-store"
+      ]
+    },
+    {
+      "item": "wear.fit.sage.silver.charcoal",
+      "price": 13500,
+      "shops": [
+        "petalburg-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.sage.silver.rose",
+      "price": 13500,
+      "shops": [
+        "mossdeep-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.sage.teal.silver",
+      "price": 13500,
+      "shops": [
+        "celadon-department-store"
+      ]
+    },
+    {
+      "item": "wear.fit.sage.white.olive",
+      "price": 11000,
+      "shops": [
+        "slateport-sea-goods"
+      ]
+    },
+    {
+      "item": "wear.fit.silver.black.grey",
+      "price": 8500,
+      "shops": [
+        "canalave-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.silver.black.white",
+      "price": 8500,
+      "shops": [
+        "sandgem-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.silver.charcoal.navy",
+      "price": 13500,
+      "shops": [
+        "goldenrod-department-store"
+      ]
+    },
+    {
+      "item": "wear.fit.silver.charcoal.tan",
+      "price": 13500,
+      "shops": [
+        "canalave-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.silver.forest.navy",
+      "price": 13500,
+      "shops": [
+        "rustboro-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.silver.forest.rose",
+      "price": 13500,
+      "shops": [
+        "jubilife-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.silver.green.teal",
+      "price": 11000,
+      "shops": [
+        "lavender-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.silver.grey.purple",
+      "price": 11000,
+      "shops": [
+        "violet-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.silver.grey.sky",
+      "price": 11000,
+      "shops": [
+        "pretty-petal-flower-shop"
+      ]
+    },
+    {
+      "item": "wear.fit.silver.olive.black",
+      "price": 11000,
+      "shops": [
+        "lilycove-department-store"
+      ]
+    },
+    {
+      "item": "wear.fit.silver.olive.sage",
+      "price": 13500,
+      "shops": [
+        "jubilife-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.silver.orange.rose",
+      "price": 13500,
+      "shops": [
+        "saffron-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.silver.red.charcoal",
+      "price": 11000,
+      "shops": [
+        "eterna-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.silver.red.forest",
+      "price": 11000,
+      "shops": [
+        "blackthorn-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.silver.red.tan",
+      "price": 11000,
+      "shops": [
+        "fuchsia-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.silver.rose.orange",
+      "price": 13500,
+      "shops": [
+        "celadon-department-store"
+      ]
+    },
+    {
+      "item": "wear.fit.silver.rust.tan",
+      "price": 13500,
+      "shops": [
+        "floaroma-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.silver.sage.orange",
+      "price": 13500,
+      "shops": [
+        "azalea-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.silver.taupe.brown",
+      "price": 11000,
+      "shops": [
+        "cherrygrove-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.silver.taupe.forest",
+      "price": 13500,
+      "shops": [
+        "lilycove-department-store"
+      ]
+    },
+    {
+      "item": "wear.fit.silver.taupe.rust",
+      "price": 13500,
+      "shops": [
+        "mossdeep-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.silver.teal.black",
+      "price": 11000,
+      "shops": [
+        "celadon-department-store"
+      ]
+    },
+    {
+      "item": "wear.fit.sky.charcoal.aqua",
+      "price": 13500,
+      "shops": [
+        "eterna-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.sky.charcoal.tan",
+      "price": 13500,
+      "shops": [
+        "slateport-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.sky.silver.blue",
+      "price": 11000,
+      "shops": [
+        "azalea-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.sky.silver.white",
+      "price": 11000,
+      "shops": [
+        "eterna-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.sky.teal.sage",
+      "price": 13500,
+      "shops": [
+        "cianwood-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.sky.white.taupe",
+      "price": 11000,
+      "shops": [
+        "rustboro-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.tan.black.black",
+      "price": 8500,
+      "shops": [
+        "cianwood-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.tan.silver.orange",
+      "price": 13500,
+      "shops": [
+        "olivine-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.tan.silver.red",
+      "price": 11000,
+      "shops": [
+        "sootopolis-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.tan.white.grey",
+      "price": 8500,
+      "shops": [
+        "celadon-department-store"
+      ]
+    },
+    {
+      "item": "wear.fit.taupe.black.charcoal",
+      "price": 11000,
+      "shops": [
+        "oreburgh-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.taupe.forest.red",
+      "price": 11000,
+      "shops": [
+        "cinnabar-souvenirs"
+      ]
+    },
+    {
+      "item": "wear.fit.taupe.grey.sky",
+      "price": 11000,
+      "shops": [
+        "floaroma-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.taupe.lavender.grey",
+      "price": 11000,
+      "shops": [
+        "lavaridge-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.taupe.silver.white",
+      "price": 11000,
+      "shops": [
+        "fuchsia-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.taupe.tan.red",
+      "price": 11000,
+      "shops": [
+        "olivine-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.taupe.white.teal",
+      "price": 11000,
+      "shops": [
+        "violet-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.teal.black.crimson",
+      "price": 11000,
+      "shops": [
+        "pewter-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.teal.grey.charcoal",
+      "price": 11000,
+      "shops": [
+        "slateport-sea-goods"
+      ]
+    },
+    {
+      "item": "wear.fit.teal.rust.grey",
+      "price": 11000,
+      "shops": [
+        "goldenrod-department-store"
+      ]
+    },
+    {
+      "item": "wear.fit.teal.sage.pink",
+      "price": 13500,
+      "shops": [
+        "mossdeep-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.white.aqua.forest",
+      "price": 11000,
+      "shops": [
+        "violet-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.white.aqua.red",
+      "price": 8500,
+      "shops": [
+        "cinnabar-souvenirs"
+      ]
+    },
+    {
+      "item": "wear.fit.white.blue.olive",
+      "price": 8500,
+      "shops": [
+        "fuchsia-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.white.brown.rose",
+      "price": 8500,
+      "shops": [
+        "lilycove-department-store"
+      ]
+    },
+    {
+      "item": "wear.fit.white.green.taupe",
+      "price": 8500,
+      "shops": [
+        "general-store"
+      ]
+    },
+    {
+      "item": "wear.fit.white.lavender.olive",
+      "price": 11000,
+      "shops": [
+        "verdanturf-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.white.red.taupe",
+      "price": 8500,
+      "shops": [
+        "sootopolis-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.white.rose.orange",
+      "price": 11000,
+      "shops": [
+        "cinnabar-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.white.rust.rust",
+      "price": 11000,
+      "shops": [
+        "cherrygrove-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.white.silver.mauve",
+      "price": 11000,
+      "shops": [
+        "slateport-sea-goods"
+      ]
+    },
+    {
+      "item": "wear.fit.white.taupe.mauve",
+      "price": 11000,
+      "shops": [
+        "goldenrod-department-store"
+      ]
+    },
+    {
+      "item": "wear.fit.white.yellow.sky",
+      "price": 8500,
+      "shops": [
+        "pewter-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.fit.yellow.silver.lime",
+      "price": 11000,
+      "shops": [
+        "azalea-mart"
+      ]
+    },
+    {
+      "item": "wear.hat.2090.crimson",
+      "price": 16000,
+      "shops": [
+        "fortree-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.hat.2090.lime",
+      "price": 16000,
+      "shops": [
+        "celadon-department-store"
+      ]
+    },
+    {
+      "item": "wear.hat.2090.pink",
+      "price": 16000,
+      "shops": [
+        "fuchsia-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.hat.2099.lime",
+      "price": 11000,
+      "shops": [
+        "goldenrod-department-store"
+      ]
+    },
+    {
+      "item": "wear.hat.2099.navy",
+      "price": 11000,
+      "shops": [
+        "cerulean-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.hat.2099.silver",
+      "price": 11000,
+      "shops": [
+        "floaroma-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.hat.2115.mauve",
+      "price": 12000,
+      "shops": [
+        "fuchsia-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.hat.2115.purple",
+      "price": 12000,
+      "shops": [
+        "dewford-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.hat.2115.red",
+      "price": 10000,
+      "shops": [
+        "slateport-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.hat.2120.green",
+      "price": 18000,
+      "shops": [
+        "mahogany-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.hat.2120.navy",
+      "price": 20000,
+      "shops": [
+        "vermilion-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.hat.2121.navy",
+      "price": 22000,
+      "shops": [
+        "celadon-department-store"
+      ]
+    },
+    {
+      "item": "wear.hat.2121.rust",
+      "price": 22000,
+      "shops": [
+        "mahogany-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.hat.2123.crimson",
+      "price": 11000,
+      "shops": [
+        "oreburgh-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.hat.2123.purple",
+      "price": 11000,
+      "shops": [
+        "lavaridge-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.hat.2123.yellow",
+      "price": 9000,
+      "shops": [
+        "blackthorn-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.hat.2125.navy",
+      "price": 57000,
+      "shops": [
+        "ecruteak-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.hat.2125.tan",
+      "price": 57000,
+      "shops": [
+        "lilycove-department-store"
+      ]
+    },
+    {
+      "item": "wear.hat.2126.navy",
+      "price": 30000,
+      "shops": [
+        "saffron-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.hat.2126.red",
+      "price": 28000,
+      "shops": [
+        "eterna-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.hat.2126.rose",
+      "price": 30000,
+      "shops": [
+        "lilycove-department-store"
+      ]
+    },
+    {
+      "item": "wear.hat.2128.aqua",
+      "price": 14000,
+      "shops": [
+        "sandgem-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.hat.2128.pink",
+      "price": 14000,
+      "shops": [
+        "viridian-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.hat.2128.purple",
+      "price": 14000,
+      "shops": [
+        "oldale-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.hat.2128.white",
+      "price": 12000,
+      "shops": [
+        "cherrygrove-mart"
+      ]
+    },
+    {
+      "item": "wear.hat.2131.pink",
+      "price": 36000,
+      "shops": [
+        "fallarbor-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.hat.2131.rose",
+      "price": 36000,
+      "shops": [
+        "pewter-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.hat.2131.sage",
+      "price": 36000,
+      "shops": [
+        "cinnabar-souvenirs"
+      ]
+    },
+    {
+      "item": "wear.hat.2132.rose",
+      "price": 14000,
+      "shops": [
+        "jubilife-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.hat.2132.rust",
+      "price": 14000,
+      "shops": [
+        "petalburg-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.hat.2132.tan",
+      "price": 14000,
+      "shops": [
+        "goldenrod-department-store"
+      ]
+    },
+    {
+      "item": "wear.hat.2144.charcoal",
+      "price": 92000,
+      "shops": [
+        "celadon-department-store"
+      ]
+    },
+    {
+      "item": "wear.hat.2144.green",
+      "price": 90000,
+      "shops": [
+        "sootopolis-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.hat.2145.blue",
+      "price": 45000,
+      "shops": [
+        "saffron-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.hat.2145.brown",
+      "price": 45000,
+      "shops": [
+        "canalave-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.hat.2145.silver",
+      "price": 47000,
+      "shops": [
+        "goldenrod-department-store"
+      ]
+    },
+    {
+      "item": "wear.hat.2147.brown",
+      "price": 15000,
+      "shops": [
+        "azalea-mart"
+      ]
+    },
+    {
+      "item": "wear.hat.2147.navy",
+      "price": 17000,
+      "shops": [
+        "slateport-sea-goods"
+      ]
+    },
+    {
+      "item": "wear.hat.2147.rose",
+      "price": 17000,
+      "shops": [
+        "olivine-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.hat.2150.forest",
+      "price": 12000,
+      "shops": [
+        "lavender-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.hat.2150.lime",
+      "price": 12000,
+      "shops": [
+        "verdanturf-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.hat.2150.tan",
+      "price": 12000,
+      "shops": [
+        "violet-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.hat.2152.aqua",
+      "price": 18000,
+      "shops": [
+        "vermilion-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.hat.2152.orange",
+      "price": 18000,
+      "shops": [
+        "mossdeep-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.hat.2152.red",
+      "price": 16000,
+      "shops": [
+        "lilycove-department-store"
+      ]
+    },
+    {
+      "item": "wear.hat.2154.orange",
+      "price": 10000,
+      "shops": [
+        "pretty-petal-flower-shop"
+      ]
+    },
+    {
+      "item": "wear.hat.2154.red",
+      "price": 8000,
+      "shops": [
+        "celadon-department-store"
+      ]
+    },
+    {
+      "item": "wear.hat.2154.rose",
+      "price": 10000,
+      "shops": [
+        "general-store"
+      ]
+    },
+    {
+      "item": "wear.hat.2154.white",
+      "price": 8000,
+      "shops": [
+        "floaroma-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.hat.2159.aqua",
+      "price": 17000,
+      "shops": [
+        "eterna-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.hat.2159.pink",
+      "price": 17000,
+      "shops": [
+        "cianwood-mart"
+      ]
+    },
+    {
+      "item": "wear.hat.2159.silver",
+      "price": 17000,
+      "shops": [
+        "fortree-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.hat.2173.red",
+      "price": 9000,
+      "shops": [
+        "rustboro-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.hat.2173.rust",
+      "price": 11000,
+      "shops": [
+        "blackthorn-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.hat.2173.silver",
+      "price": 11000,
+      "shops": [
+        "goldenrod-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.hat.2174.blue",
+      "price": 12000,
+      "shops": [
+        "celadon-department-store"
+      ]
+    },
+    {
+      "item": "wear.hat.2174.green",
+      "price": 12000,
+      "shops": [
+        "mauville-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.hat.2174.yellow",
+      "price": 12000,
+      "shops": [
+        "cerulean-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.hat.2180.crimson",
+      "price": 11500,
+      "shops": [
+        "oreburgh-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.hat.2180.rust",
+      "price": 11500,
+      "shops": [
+        "olivine-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.hat.2180.tan",
+      "price": 11500,
+      "shops": [
+        "lilycove-department-store"
+      ]
+    },
+    {
+      "item": "wear.hat.2181.grey",
+      "price": 32000,
+      "shops": [
+        "cinnabar-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.hat.2181.sky",
+      "price": 34000,
+      "shops": [
+        "mauville-poke-mart"
+      ]
+    },
+    {
+      "item": "wear.hat.2181.tan",
+      "price": 34000,
+      "shops": [
+        "goldenrod-department-store"
+      ]
+    }
+  ],
+  "dyes": [
+    {
+      "colour": "aqua",
+      "price": 3500,
+      "shops": [
+        "cianwood-mart",
+        "cinnabar-souvenirs",
+        "jubilife-poke-mart",
+        "pewter-poke-mart"
+      ]
+    },
+    {
+      "colour": "black",
+      "price": 1500,
+      "shops": [
+        "canalave-poke-mart",
+        "dewford-poke-mart",
+        "general-store",
+        "slateport-poke-mart"
+      ]
+    },
+    {
+      "colour": "blue",
+      "price": 1500,
+      "shops": [
+        "fallarbor-poke-mart",
+        "jubilife-poke-mart",
+        "lilycove-department-store",
+        "mossdeep-poke-mart",
+        "petalburg-poke-mart",
+        "verdanturf-poke-mart"
+      ]
+    },
+    {
+      "colour": "brown",
+      "price": 1500,
+      "shops": [
+        "azalea-mart",
+        "cinnabar-poke-mart",
+        "floaroma-poke-mart",
+        "goldenrod-poke-mart",
+        "lilycove-department-store",
+        "mahogany-poke-mart",
+        "pewter-poke-mart",
+        "saffron-poke-mart",
+        "violet-poke-mart",
+        "viridian-poke-mart"
+      ]
+    },
+    {
+      "colour": "charcoal",
+      "price": 3500,
+      "shops": [
+        "ecruteak-poke-mart",
+        "floaroma-poke-mart",
+        "fortree-poke-mart",
+        "pretty-petal-flower-shop",
+        "sandgem-poke-mart",
+        "verdanturf-poke-mart",
+        "vermilion-poke-mart"
+      ]
+    },
+    {
+      "colour": "crimson",
+      "price": 5000,
+      "shops": [
+        "blackthorn-poke-mart",
+        "cianwood-mart",
+        "goldenrod-department-store",
+        "oreburgh-poke-mart",
+        "petalburg-poke-mart",
+        "verdanturf-poke-mart",
+        "violet-poke-mart"
+      ]
+    },
+    {
+      "colour": "forest",
+      "price": 3000,
+      "shops": [
+        "azalea-mart",
+        "celadon-department-store",
+        "goldenrod-department-store",
+        "lilycove-department-store",
+        "mossdeep-poke-mart"
+      ]
+    },
+    {
+      "colour": "green",
+      "price": 1500,
+      "shops": [
+        "canalave-poke-mart",
+        "celadon-department-store",
+        "goldenrod-department-store",
+        "lavaridge-poke-mart",
+        "oreburgh-poke-mart"
+      ]
+    },
+    {
+      "colour": "grey",
+      "price": 1500,
+      "shops": [
+        "lilycove-department-store"
+      ]
+    },
+    {
+      "colour": "lavender",
+      "price": 5000,
+      "shops": [
+        "blackthorn-poke-mart",
+        "celadon-department-store",
+        "cerulean-poke-mart",
+        "fallarbor-poke-mart",
+        "goldenrod-department-store"
+      ]
+    },
+    {
+      "colour": "lime",
+      "price": 3000,
+      "shops": [
+        "fuchsia-poke-mart",
+        "olivine-poke-mart",
+        "saffron-poke-mart",
+        "vermilion-poke-mart"
+      ]
+    },
+    {
+      "colour": "mauve",
+      "price": 5000,
+      "shops": [
+        "eterna-poke-mart",
+        "fallarbor-poke-mart",
+        "general-store",
+        "lavaridge-poke-mart",
+        "olivine-poke-mart",
+        "pewter-poke-mart",
+        "rustboro-poke-mart"
+      ]
+    },
+    {
+      "colour": "navy",
+      "price": 3000,
+      "shops": [
+        "blackthorn-poke-mart",
+        "cinnabar-souvenirs",
+        "eterna-poke-mart",
+        "floaroma-poke-mart",
+        "goldenrod-department-store",
+        "pretty-petal-flower-shop",
+        "rustboro-poke-mart",
+        "slateport-poke-mart"
+      ]
+    },
+    {
+      "colour": "olive",
+      "price": 2500,
+      "shops": [
+        "celadon-department-store",
+        "cherrygrove-mart",
+        "ecruteak-poke-mart",
+        "mauville-poke-mart"
+      ]
+    },
+    {
+      "colour": "orange",
+      "price": 3000,
+      "shops": [
+        "goldenrod-department-store",
+        "petalburg-poke-mart",
+        "rustboro-poke-mart"
+      ]
+    },
+    {
+      "colour": "pink",
+      "price": 3000,
+      "shops": [
+        "celadon-department-store",
+        "ecruteak-poke-mart",
+        "goldenrod-department-store",
+        "lavender-poke-mart",
+        "oldale-poke-mart"
+      ]
+    },
+    {
+      "colour": "purple",
+      "price": 3500,
+      "shops": [
+        "cinnabar-poke-mart",
+        "cinnabar-souvenirs"
+      ]
+    },
+    {
+      "colour": "red",
+      "price": 1500,
+      "shops": [
+        "celadon-department-store",
+        "cerulean-poke-mart",
+        "cianwood-mart",
+        "dewford-poke-mart",
+        "mauville-poke-mart",
+        "sootopolis-poke-mart"
+      ]
+    },
+    {
+      "colour": "rose",
+      "price": 5000,
+      "shops": [
+        "celadon-department-store",
+        "fuchsia-poke-mart",
+        "lavaridge-poke-mart",
+        "lavender-poke-mart",
+        "mauville-poke-mart",
+        "olivine-poke-mart",
+        "pretty-petal-flower-shop"
+      ]
+    },
+    {
+      "colour": "rust",
+      "price": 2500,
+      "shops": [
+        "azalea-mart",
+        "eterna-poke-mart",
+        "fortree-poke-mart",
+        "lilycove-department-store",
+        "mahogany-poke-mart",
+        "mossdeep-poke-mart",
+        "slateport-sea-goods"
+      ]
+    },
+    {
+      "colour": "sage",
+      "price": 2500,
+      "shops": [
+        "celadon-department-store",
+        "fuchsia-poke-mart",
+        "lavender-poke-mart",
+        "lilycove-department-store",
+        "sandgem-poke-mart"
+      ]
+    },
+    {
+      "colour": "silver",
+      "price": 5000,
+      "shops": [
+        "cherrygrove-mart",
+        "goldenrod-poke-mart",
+        "saffron-poke-mart",
+        "sandgem-poke-mart",
+        "slateport-poke-mart"
+      ]
+    },
+    {
+      "colour": "sky",
+      "price": 3000,
+      "shops": [
+        "general-store",
+        "goldenrod-poke-mart",
+        "jubilife-poke-mart",
+        "slateport-sea-goods",
+        "sootopolis-poke-mart",
+        "violet-poke-mart"
+      ]
+    },
+    {
+      "colour": "tan",
+      "price": 2500,
+      "shops": [
+        "sootopolis-poke-mart"
+      ]
+    },
+    {
+      "colour": "taupe",
+      "price": 2500,
+      "shops": [
+        "cerulean-poke-mart",
+        "goldenrod-department-store",
+        "mahogany-poke-mart"
+      ]
+    },
+    {
+      "colour": "teal",
+      "price": 5000,
+      "shops": [
+        "canalave-poke-mart",
+        "cherrygrove-mart",
+        "fortree-poke-mart",
+        "oldale-poke-mart",
+        "slateport-sea-goods",
+        "vermilion-poke-mart",
+        "viridian-poke-mart"
+      ]
+    },
+    {
+      "colour": "white",
+      "price": 1500,
+      "shops": [
+        "cinnabar-poke-mart",
+        "dewford-poke-mart",
+        "lilycove-department-store",
+        "oldale-poke-mart"
+      ]
+    },
+    {
+      "colour": "yellow",
+      "price": 1500,
+      "shops": [
+        "lilycove-department-store",
+        "oreburgh-poke-mart",
+        "viridian-poke-mart"
+      ]
+    }
+  ]
+}

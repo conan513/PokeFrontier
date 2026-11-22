@@ -1,0 +1,1 @@
+var e=`/assets/cave-coronet-west-DvyEVSOq.json`;export{e as default};

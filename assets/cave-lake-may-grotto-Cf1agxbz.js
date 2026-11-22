@@ -1,0 +1,1 @@
+var e=`/assets/cave-lake-may-grotto-ClLXYeM3.json`;export{e as default};

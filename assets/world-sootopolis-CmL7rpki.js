@@ -1,0 +1,1 @@
+var e=`/assets/world-sootopolis-ioGMPSOg.json`;export{e as default};

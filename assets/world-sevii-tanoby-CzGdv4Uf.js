@@ -1,0 +1,1 @@
+var e=`/assets/world-sevii-tanoby-DGlKJb2V.json`;export{e as default};

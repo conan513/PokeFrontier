@@ -1,0 +1,1 @@
+var e=`/assets/world-cave-lighthouse-tunnel.spec-BumGMe3X.json`;export{e as default};

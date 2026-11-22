@@ -1,0 +1,1 @@
+var e=`/assets/lavender-X1mM9HI8.json`;export{e as default};

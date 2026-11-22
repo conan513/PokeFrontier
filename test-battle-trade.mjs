@@ -1,0 +1,12 @@
+const origin='http://127.0.0.1:8082';
+const suffix=Math.random().toString(36).slice(2,8);
+const reg=await fetch(origin+'/api/register',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({username:'b_'+suffix,password:'Battle123!'})});
+const session=await reg.json();
+const charRes=await fetch(origin+'/api/characters',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+session.token},body:JSON.stringify({name:'Battle'})});
+const char=await charRes.json();
+const headers={authorization:'Bearer '+session.token,'content-type':'application/json'};
+const battle=await (await fetch(origin+'/api/battles?char='+char.id,{method:'PUT',headers,body:JSON.stringify({phase:'pending',players:[char.id],state:{hp:57}})})).json();
+const trade=await (await fetch(origin+'/api/trades?char='+char.id,{method:'PUT',headers,body:JSON.stringify({offer:{species:'Baltoy'},state:'pending'})})).json();
+await fetch(origin+'/api/quests?char='+char.id,{method:'PUT',headers,body:JSON.stringify({quests:[{id:'lost-on-quarry-road',step:2}],npc:{tetsu:{battled:true}}})});
+await fetch(origin+'/api/party?char='+char.id,{method:'PUT',headers,body:JSON.stringify({members:[char.id]})});
+console.log(JSON.stringify({battle,trade,quests:await (await fetch(origin+'/api/quests?char='+char.id,{headers})).json(),party:await (await fetch(origin+'/api/party?char='+char.id,{headers})).json()},null,2));

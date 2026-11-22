@@ -1,0 +1,927 @@
+{
+ "name": "Dragon Holy Land",
+ "size": 192,
+ "base": 2,
+ "seaLevel": 0,
+ "ground": "cave",
+ "underground": true,
+ "start": [
+  96.5,
+  172.5
+ ],
+ "wild": {
+  "budget": 80,
+  "pools": {
+   "cave": [
+    {
+     "national": 116,
+     "min": 38,
+     "max": 42
+    },
+    {
+     "national": 129,
+     "min": 36,
+     "max": 40
+    }
+   ]
+  }
+ },
+ "plateaus": [
+  {
+   "poly": [
+    [
+     -14,
+     70
+    ],
+    [
+     40,
+     -14
+    ],
+    [
+     150,
+     -14
+    ],
+    [
+     206,
+     40
+    ],
+    [
+     206,
+     206
+    ],
+    [
+     -14,
+     206
+    ]
+   ],
+   "height": 30,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     116.6,
+     166.0
+    ],
+    [
+     114.5,
+     174.1
+    ],
+    [
+     104.4,
+     178.5
+    ],
+    [
+     92.6,
+     182.0
+    ],
+    [
+     82.5,
+     176.6
+    ],
+    [
+     74.6,
+     170.3
+    ],
+    [
+     72.7,
+     161.3
+    ],
+    [
+     81.9,
+     154.9
+    ],
+    [
+     92.5,
+     149.5
+    ],
+    [
+     105.6,
+     151.6
+    ],
+    [
+     114.7,
+     157.8
+    ]
+   ],
+   "height": 6.0,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     142.7,
+     124.0
+    ],
+    [
+     140.7,
+     133.8
+    ],
+    [
+     129.9,
+     139.4
+    ],
+    [
+     118.0,
+     142.9
+    ],
+    [
+     104.7,
+     141.2
+    ],
+    [
+     97.1,
+     133.0
+    ],
+    [
+     92.7,
+     124.0
+    ],
+    [
+     96.1,
+     114.5
+    ],
+    [
+     105.0,
+     107.1
+    ],
+    [
+     118.0,
+     108.0
+    ],
+    [
+     129.0,
+     109.6
+    ],
+    [
+     141.3,
+     113.9
+    ]
+   ],
+   "height": 4.5,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     92.0,
+     96.0
+    ],
+    [
+     92.6,
+     105.6
+    ],
+    [
+     81.6,
+     109.3
+    ],
+    [
+     71.0,
+     112.7
+    ],
+    [
+     59.8,
+     109.1
+    ],
+    [
+     53.7,
+     100.8
+    ],
+    [
+     55.7,
+     91.7
+    ],
+    [
+     61.4,
+     84.3
+    ],
+    [
+     71.0,
+     79.3
+    ],
+    [
+     83.2,
+     79.8
+    ],
+    [
+     91.5,
+     87.0
+    ]
+   ],
+   "height": 3.0,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     125.8,
+     62.0
+    ],
+    [
+     125.2,
+     70.8
+    ],
+    [
+     115.3,
+     74.9
+    ],
+    [
+     105.1,
+     77.9
+    ],
+    [
+     93.4,
+     75.5
+    ],
+    [
+     89.8,
+     66.3
+    ],
+    [
+     86.6,
+     57.0
+    ],
+    [
+     94.5,
+     49.5
+    ],
+    [
+     104.9,
+     44.7
+    ],
+    [
+     115.4,
+     49.1
+    ],
+    [
+     125.8,
+     52.9
+    ]
+   ],
+   "height": 1.5,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     128.9,
+     26.0
+    ],
+    [
+     128.3,
+     34.4
+    ],
+    [
+     119.5,
+     39.7
+    ],
+    [
+     109.6,
+     36.9
+    ],
+    [
+     100.0,
+     34.3
+    ],
+    [
+     97.2,
+     26.0
+    ],
+    [
+     100.5,
+     18.0
+    ],
+    [
+     109.6,
+     15.1
+    ],
+    [
+     119.3,
+     12.7
+    ],
+    [
+     126.6,
+     18.6
+    ]
+   ],
+   "height": 0.5,
+   "edge": "cliff"
+  },
+  {
+   "poly": [
+    [
+     170.0,
+     126.0
+    ],
+    [
+     167.5,
+     133.1
+    ],
+    [
+     160.6,
+     138.3
+    ],
+    [
+     151.9,
+     136.9
+    ],
+    [
+     145.2,
+     132.8
+    ],
+    [
+     141.4,
+     126.0
+    ],
+    [
+     144.7,
+     119.0
+    ],
+    [
+     151.8,
+     115.0
+    ],
+    [
+     160.2,
+     114.8
+    ],
+    [
+     166.9,
+     119.2
+    ]
+   ],
+   "height": 3.0,
+   "edge": "cliff"
+  }
+ ],
+ "waters": [
+  {
+   "poly": [
+    [
+     131.9,
+     130.0
+    ],
+    [
+     129.8,
+     133.7
+    ],
+    [
+     125.5,
+     136.5
+    ],
+    [
+     120.0,
+     135.2
+    ],
+    [
+     117.2,
+     131.8
+    ],
+    [
+     116.0,
+     127.8
+    ],
+    [
+     120.4,
+     125.3
+    ],
+    [
+     125.3,
+     124.5
+    ],
+    [
+     129.5,
+     126.5
+    ]
+   ],
+   "depth": 1.8,
+   "beach": 2,
+   "species": [
+    {
+     "national": 116,
+     "min": 38,
+     "max": 42
+    },
+    {
+     "national": 129,
+     "min": 36,
+     "max": 40
+    }
+   ]
+  }
+ ],
+ "paths": [
+  {
+   "points": [
+    [
+     96,
+     166
+    ],
+    [
+     118,
+     150
+    ],
+    [
+     118,
+     124
+    ]
+   ],
+   "width": 6,
+   "mat": "gravel"
+  },
+  {
+   "points": [
+    [
+     118,
+     124
+    ],
+    [
+     96,
+     110
+    ],
+    [
+     74,
+     96
+    ]
+   ],
+   "width": 6,
+   "mat": "gravel"
+  },
+  {
+   "points": [
+    [
+     74,
+     96
+    ],
+    [
+     92,
+     80
+    ],
+    [
+     108,
+     62
+    ]
+   ],
+   "width": 6,
+   "mat": "gravel"
+  },
+  {
+   "points": [
+    [
+     108,
+     62
+    ],
+    [
+     112,
+     44
+    ],
+    [
+     114,
+     26
+    ]
+   ],
+   "width": 6,
+   "mat": "gravel"
+  },
+  {
+   "points": [
+    [
+     118,
+     124
+    ],
+    [
+     140,
+     124
+    ],
+    [
+     156,
+     126
+    ]
+   ],
+   "width": 4,
+   "mat": "gravel"
+  }
+ ],
+ "areas": [
+  {
+   "poly": [
+    [
+     126.7,
+     26.0
+    ],
+    [
+     124.0,
+     31.6
+    ],
+    [
+     118.3,
+     36.3
+    ],
+    [
+     110.0,
+     35.4
+    ],
+    [
+     103.4,
+     31.9
+    ],
+    [
+     100.8,
+     26.0
+    ],
+    [
+     103.9,
+     20.3
+    ],
+    [
+     109.8,
+     16.2
+    ],
+    [
+     118.4,
+     15.6
+    ],
+    [
+     123.4,
+     20.7
+    ]
+   ],
+   "mat": "moss"
+  },
+  {
+   "poly": [
+    [
+     121.5,
+     62.0
+    ],
+    [
+     120.9,
+     69.5
+    ],
+    [
+     113.2,
+     74.7
+    ],
+    [
+     103.5,
+     73.2
+    ],
+    [
+     94.6,
+     69.8
+    ],
+    [
+     93.3,
+     62.0
+    ],
+    [
+     95.5,
+     54.7
+    ],
+    [
+     102.9,
+     49.4
+    ],
+    [
+     112.3,
+     51.4
+    ],
+    [
+     118.8,
+     55.7
+    ]
+   ],
+   "mat": "moss"
+  },
+  {
+   "poly": [
+    [
+     166.4,
+     126.0
+    ],
+    [
+     162.9,
+     131.2
+    ],
+    [
+     157.6,
+     134.2
+    ],
+    [
+     150.9,
+     134.0
+    ],
+    [
+     147.0,
+     129.0
+    ],
+    [
+     145.7,
+     122.6
+    ],
+    [
+     150.7,
+     117.7
+    ],
+    [
+     157.9,
+     116.4
+    ],
+    [
+     163.5,
+     120.3
+    ]
+   ],
+   "mat": "moss"
+  }
+ ],
+ "obstacles": [
+  {
+   "id": "gate-dark",
+   "kind": "dark",
+   "at": [
+    110,
+    56
+   ],
+   "r": 14,
+   "hint": "Deep in the den the light goes green. Something big breathes slowly beyond."
+  },
+  {
+   "id": "scale-fall",
+   "kind": "cracked",
+   "at": [
+    90,
+    92
+   ],
+   "r": 2.2,
+   "gives": {
+    "item": "dragonScale",
+    "n": 1,
+    "once": true
+   },
+   "hint": "A cracked wall with a shed scale wedged in the fissure. A heavy blow might free it."
+  },
+  {"id": "garden-brush", "kind": "brush", "hint": "A tangle of thorns grows over the garden passage. Any good hit would wear it down.", "at": [142.5,125.5], "r": 1, "wall": {"points": [[142,117.1],[142,132.9]], "r": 0.9}}
+ ],
+ "niches": [
+  {
+   "at": [
+    118,
+    124
+   ],
+   "r": 12,
+   "groups": 4,
+   "species": [
+    {
+     "national": 116,
+     "min": 38,
+     "max": 42
+    },
+    {
+     "national": 129,
+     "min": 36,
+     "max": 40
+    },
+    {
+     "national": 147,
+     "min": 38,
+     "max": 42,
+     "rare": 0
+    },
+    {
+     "national": 148,
+     "min": 40,
+     "max": 43,
+     "rare": 1
+    }
+   ]
+  },
+  {
+   "at": [
+    74,
+    96
+   ],
+   "r": 10,
+   "groups": 2,
+   "species": [
+    {
+     "national": 117,
+     "min": 40,
+     "max": 43
+    },
+    {
+     "national": 148,
+     "min": 40,
+     "max": 43,
+     "rare": 1
+    }
+   ]
+  },
+  {
+   "at": [
+    108,
+    62
+   ],
+   "r": 10,
+   "groups": 2,
+   "species": [
+    {
+     "national": 371,
+     "min": 40,
+     "max": 43,
+     "rare": 1
+    },
+    {
+     "national": 333,
+     "min": 40,
+     "max": 43
+    },
+    {
+     "national": 148,
+     "min": 42,
+     "max": 45,
+     "rare": 1
+    }
+   ]
+  },
+  {
+   "at": [
+    114,
+    26
+   ],
+   "r": 8,
+   "groups": 1,
+   "species": [
+    {
+     "national": 230,
+     "min": 44,
+     "max": 47
+    },
+    {
+     "national": 334,
+     "min": 44,
+     "max": 47
+    },
+    {
+     "national": 149,
+     "min": 46,
+     "max": 50,
+     "rare": 2
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "gate-potion",
+   "x": 96.5,
+   "z": 176.5,
+   "item": "potion"
+  },
+  {
+   "id": "tide-everstone",
+   "x": 130.5,
+   "z": 112.5,
+   "item": "everstone",
+   "hidden": true
+  },
+  {
+   "id": "tide-ether",
+   "x": 106.5,
+   "z": 134.5,
+   "item": "ether"
+  },
+  {
+   "id": "scale-stardust",
+   "x": 62.5,
+   "z": 90.5,
+   "item": "stardust",
+   "hidden": true
+  },
+  {
+   "id": "garden-dragon-scale",
+   "x": 162.5,
+   "z": 132.5,
+   "item": "dragonScale",
+   "hidden": true
+  },
+  {
+   "id": "deep-dragon-fang",
+   "x": 114.5,
+   "z": 18.5,
+   "item": "dragonFang"
+  },
+  {
+   "id": "deep-revive",
+   "x": 124.5,
+   "z": 34.5,
+   "item": "revive",
+   "hidden": true
+  }
+ ],
+ "discoveries": [
+  {
+   "id": "den-gate",
+   "name": "The Dragon Holy Land",
+   "at": [
+    96,
+    166
+   ],
+   "r": 9,
+   "blurb": "The way in from the basin. The stone is smooth, as if a great many feet and wings have worn it."
+  },
+  {
+   "id": "tide-hall",
+   "name": "The Tide Hall",
+   "at": [
+    118,
+    124
+   ],
+   "r": 11,
+   "blurb": "A pool in a hall of pale stone. The water rises and falls with no wind, and something under it answers the song of the Dragon Clan."
+  },
+  {
+   "id": "holy-land",
+   "sacred": true,
+   "name": "The Holy Land",
+   "at": [
+    108,
+    62
+   ],
+   "r": 12,
+   "blurb": "The guardians' sanctuary: old carvings of wings and coils, and a path of stones worn by pilgrims."
+  },
+  {
+   "id": "deep-shrine",
+   "sacred": true,
+   "name": "The Deep Shrine",
+   "at": [
+    114,
+    26
+   ],
+   "r": 9,
+   "blurb": "The deepest room. A stone altar holds the clan's fang, and the air hums around it."
+  },
+  {
+   "id": "scale-garden",
+   "name": "The Scale Garden",
+   "at": [
+    156,
+    126
+   ],
+   "r": 8,
+   "blurb": "A side room where dragons have shed their scales for a thousand years. Some are still warm."
+  }
+ ],
+ "places": [
+  {
+   "name": "Dragon Holy Land",
+   "poly": [
+    [
+     0,
+     0
+    ],
+    [
+     192,
+     0
+    ],
+    [
+     192,
+     192
+    ],
+    [
+     0,
+     192
+    ]
+   ],
+   "music": "dragons-den",
+   "blurb": "Under the basin, the Dragon Clan keeps its sanctuary. The den descends room by room, each one colder and older than the last."
+  }
+ ],
+ "signs": [
+  {
+   "x": 98.5,
+   "z": 176.5,
+   "kind": "notice",
+   "text": [
+    "DRAGON HOLY LAND",
+    "Walk softly. The guardians sleep in the deep rooms."
+   ]
+  }
+ ],
+ "caves": [
+  {
+   "id": "den-out",
+   "at": [
+    90.5,
+    179.5
+   ],
+   "to": "blackthorn",
+   "toAt": [
+    792.5,
+    341.5
+   ],
+   "name": "Dragon's Den"
+  }
+ ]
+}

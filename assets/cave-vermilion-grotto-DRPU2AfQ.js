@@ -1,0 +1,1 @@
+var e=`/assets/cave-vermilion-grotto-BYrESPk1.json`;export{e as default};

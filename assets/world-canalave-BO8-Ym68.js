@@ -1,0 +1,1 @@
+var e=`/assets/world-canalave.spec-DfR2pfeL.json`;export{e as default};

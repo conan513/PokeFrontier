@@ -1,0 +1,1 @@
+var e=`/assets/cave-jojo-rumble-BMtb_s0P.json`;export{e as default};

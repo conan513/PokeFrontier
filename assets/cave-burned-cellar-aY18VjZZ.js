@@ -1,0 +1,1 @@
+var e=`/assets/cave-burned-cellar-3IuSi_Jg.json`;export{e as default};

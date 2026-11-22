@@ -1,0 +1,1 @@
+var e=`/assets/world-cave-rock-tunnel.spec-BoB_IZMw.json`;export{e as default};

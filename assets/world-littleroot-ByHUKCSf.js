@@ -1,0 +1,1 @@
+var e=`/assets/world-littleroot.spec-DTHYLahK.json`;export{e as default};

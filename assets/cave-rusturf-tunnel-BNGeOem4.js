@@ -1,0 +1,1 @@
+var e=`/assets/cave-rusturf-tunnel-B7PN_4k6.json`;export{e as default};

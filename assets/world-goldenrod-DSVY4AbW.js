@@ -1,0 +1,1 @@
+var e=`/assets/world-goldenrod-Bq8O0ej4.json`;export{e as default};

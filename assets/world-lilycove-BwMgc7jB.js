@@ -1,0 +1,1 @@
+var e=`/assets/world-lilycove-BC-qiCie.json`;export{e as default};

@@ -1,0 +1,1 @@
+var e=`/assets/kanto-AviwuMPW.json`;export{e as default};
