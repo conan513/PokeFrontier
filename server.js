@@ -390,17 +390,69 @@ const tales = loadMap("tales");
 const boards = loadMap("boards");
 const activeParties = new Map();
 const regionWeather = new Map();
+const weatherFamilies = new Map([
+  ["clear", 0],
+  ["cloud", 1],
+  ["fog", 2],
+  ["rain", 3],
+  ["sun", 4],
+  ["sand", 5],
+  ["ash", 6],
+  ["snow", 7],
+]);
+
+function weatherValue(sky) {
+  if (Array.isArray(sky) && Number.isInteger(sky[0]) && Number.isInteger(sky[1])) {
+    return [sky[0], sky[1]];
+  }
+  const family = weatherFamilies.get(String(sky ?? "clear").toLowerCase());
+  return family === undefined ? [0, 0] : [family, family === 0 ? 0 : 1];
+}
 
 function getWeather(region) {
   if (!regionWeather.has(region)) {
-    regionWeather.set(region, "clear");
+    regionWeather.set(region, [0, 0]);
   }
-  return regionWeather.get(region);
+  return [...regionWeather.get(region)];
 }
 
 function setWeather(region, sky) {
-  regionWeather.set(region, sky);
-  broadcastToRoom(region, { t: "sky", sky });
+  const value = weatherValue(sky);
+  regionWeather.set(region, value);
+  broadcastToRoom(region, { t: "sky", sky: [...value] });
+}
+
+const GAME_EPOCH = Date.UTC(2026, 0, 1);
+const GAME_DAY_MS = 30 * 60_000;
+const GAME_SEASON_MS = 28 * GAME_DAY_MS;
+const GAME_SEASONS = ["Spring", "Summer", "Autumn", "Winter"];
+
+function calendarEvents(now = Date.now()) {
+  const seasonCycle = Math.floor((now - GAME_EPOCH) / GAME_SEASON_MS);
+  const seasonIndex = ((seasonCycle % GAME_SEASONS.length) + GAME_SEASONS.length) % GAME_SEASONS.length;
+  const season = GAME_SEASONS[seasonIndex];
+  const seasonStarts = GAME_EPOCH + seasonCycle * GAME_SEASON_MS;
+  const configured = [...worldEvents.values()]
+    .filter((event) => event.title && Number.isFinite(event.starts) && Number.isFinite(event.ends) && event.ends > now && ["active", "scheduled"].includes(event.state))
+    .map(({ id, title, text, starts, ends }) => ({ id, title, text, starts, ends }));
+
+  return [
+    {
+      id: "welcome_festival",
+      title: "Trainer Welcome Festival",
+      text: "Double EXP and friendly battles across all regions!",
+      starts: now - 3600_000,
+      ends: now + 86400_000 * 365,
+    },
+    {
+      id: `season_${season.toLowerCase()}_migration`,
+      title: `${season} Pokemon Migration`,
+      text: `Wild encounter weights favor ${season.toLowerCase()} species this season; active species also shift with the shared day-night clock.`,
+      starts: seasonStarts,
+      ends: seasonStarts + GAME_SEASON_MS,
+    },
+    ...configured,
+  ];
 }
 
 function findActiveParty(playerId) {
@@ -498,9 +550,18 @@ function allowAccountCreation(req, res) {
   return true;
 }
 
-function roomFor(region, channel) {
-  const key = `${region}:${channel}`;
-  if (!rooms.has(key)) rooms.set(key, new Map());
+function roomKeyFor(region, channel, eventId = "") {
+  return eventId ? `${region}:ev:${eventId}` : `${region}:${channel}`;
+}
+
+function roomFor(region, channel, eventId = "") {
+  const key = roomKeyFor(region, channel, eventId);
+  if (!rooms.has(key)) {
+    const room = new Map();
+    room.region = region;
+    room.wilds = new Map();
+    rooms.set(key, room);
+  }
   return rooms.get(key);
 }
 
@@ -659,32 +720,17 @@ async function api(req, res, url) {
     json(res, 200, {
       economy: {},
       wares: [],
-      events: [
-        {
-          id: "welcome_festival",
-          title: "Trainer Welcome Festival",
-          text: "Double EXP and friendly battles across all regions!",
-          starts: Date.now() - 3600_000,
-          ends: Date.now() + 86400_000 * 365,
-        }
-      ]
+      events: calendarEvents(),
     });
     return;
   }
 
   if (url.pathname === "/api/plaza" && req.method === "GET") {
+    const now = Date.now();
     json(res, 200, {
       ok: true,
-      now: Date.now(),
-      events: [
-        {
-          id: "welcome_festival",
-          title: "Trainer Welcome Festival",
-          text: "Double EXP and friendly battles across all regions!",
-          starts: Date.now() - 3600_000,
-          ends: Date.now() + 86400_000 * 365,
-        }
-      ],
+      now,
+      events: calendarEvents(now),
       cards: [],
       gifts: [
         {
@@ -1377,7 +1423,24 @@ async function api(req, res, url) {
     if (req.method === "GET") { json(res, 200, { events: [...worldEvents.values()] }); return; }
     if (req.method === "PUT") {
       const id = String(body?.id ?? crypto.randomBytes(8).toString("hex"));
-      worldEvents.set(id, { id, type: body?.type ?? "event", region: body?.region ?? "", state: body?.state ?? "active", updatedAt: Date.now() });
+      const previous = worldEvents.get(id) ?? {};
+      const event = {
+        ...previous,
+        id,
+        type: body?.type ?? previous.type ?? "event",
+        region: body?.region ?? previous.region ?? "",
+        state: body?.state ?? previous.state ?? "active",
+        updatedAt: Date.now(),
+      };
+      if (typeof body?.title === "string") event.title = body.title.slice(0, 120);
+      if (typeof body?.text === "string") event.text = body.text.slice(0, 1000);
+      const starts = Number(body?.starts);
+      const ends = Number(body?.ends);
+      if (Number.isFinite(starts) && Number.isFinite(ends) && ends > starts) {
+        event.starts = starts;
+        event.ends = ends;
+      }
+      worldEvents.set(id, event);
       saveMap("world-events", worldEvents);
       json(res, 200, { ok: true, event: worldEvents.get(id) }); return;
     }
@@ -2033,6 +2096,7 @@ wss.on("connection", (ws, req, url) => {
   const charId = url.searchParams.get("c") ?? "";
   const region = url.searchParams.get("region") ?? "world-kanto";
   const channel = Number(url.searchParams.get("n") ?? 0);
+  const eventId = url.searchParams.get("ev") ?? "";
   const protocol = req.headers["sec-websocket-protocol"];
   const key = Array.isArray(protocol) ? protocol.find((x) => x.startsWith("key.")) : String(protocol ?? "").split(",").map((x) => x.trim()).find((x) => x.startsWith("key."));
   const token = key?.slice(4) ?? "";
@@ -2046,7 +2110,7 @@ wss.on("connection", (ws, req, url) => {
   }
 
   let currentRegion = region;
-  let room = roomFor(currentRegion, channel);
+  let room = roomFor(currentRegion, channel, eventId);
   const id = crypto.randomBytes(8).toString("hex");
   room.set(id, { id, ws, char, state: null });
 
@@ -2060,6 +2124,7 @@ wss.on("connection", (ws, req, url) => {
     region: currentRegion,
     in: 1,
     frames: 1,
+    wilds: 1,
     roles: getUserRoles(account.username),
     marks: getPlayerInitialMarks(charId, currentRegion),
     now: Date.now(),
@@ -2076,6 +2141,7 @@ wss.on("connection", (ws, req, url) => {
 
   ws.send(JSON.stringify({ t: "clock", now: Date.now() }));
   ws.send(JSON.stringify({ t: "sky", sky: getWeather(currentRegion) }));
+  ws.send(JSON.stringify({ t: "wilds", list: [...room.wilds.values()].map((wild) => wild.wire) }));
   ws.send(JSON.stringify({ t: "piles", place: currentRegion, list: roomPiles.get(currentRegion) ?? [] }));
 
   // Initial Housing & Quests synchronization
@@ -2901,7 +2967,7 @@ wss.on("connection", (ws, req, url) => {
             if (other.ws.readyState === WebSocket.OPEN) other.ws.send(outMsg);
           }
           currentRegion = targetRegion;
-          room = roomFor(currentRegion, channel);
+          room = roomFor(currentRegion, channel, eventId);
           const playerEntry = { id, ws, char, state: null };
           room.set(id, playerEntry);
           const roomRoster = [...room.entries()].filter(([otherId]) => otherId !== id).map(([otherId, other]) => ({
@@ -4028,40 +4094,71 @@ wss.on("connection", (ws, req, url) => {
       }
 
       if (type === "wild") {
+        const sendWild = (payload, recipients = room) => {
+          const packet = JSON.stringify(payload);
+          for (const [targetId, target] of recipients) {
+            if (target.ws.readyState === WebSocket.OPEN) target.ws.send(packet);
+          }
+        };
+
         if (message.op === "call") {
-          const wildId = "w_" + crypto.randomBytes(4).toString("hex");
-          const spawnPkt = JSON.stringify({
-            t: "wild",
-            op: "spawn",
-            id: wildId,
-            national: message.national ?? 25,
-            x: Number(message.x ?? 0),
-            z: Number(message.z ?? 0),
-            caller: id,
-          });
-          ws.send(spawnPkt);
+          const national = Number(message.national);
+          const x = Number(message.x);
+          const z = Number(message.z);
+          if (room.wilds.size >= 128 || !Number.isInteger(national) || national < 1 || national > 65535 || !Number.isFinite(x) || !Number.isFinite(z)) {
+            ws.send(JSON.stringify({ t: "wild", op: "lost", id: "", why: "invalid" }));
+            return;
+          }
+          const wildId = "w_" + crypto.randomBytes(8).toString("hex");
+          const wire = { id: wildId, national, x, z, facing: 0, anim: 0 };
+          room.wilds.set(wildId, { wire, owner: id, updatedAt: Date.now() });
+          sendWild({ t: "wd", add: [wire] });
+          return;
+        }
+
+        if (message.op === "claim") {
+          const wild = room.wilds.get(String(message.id ?? ""));
+          if (!wild || (wild.wire.by && wild.wire.by !== id)) {
+            ws.send(JSON.stringify({ t: "wild", op: "lost", id: message.id, why: "taken" }));
+            return;
+          }
+          wild.wire = { ...wild.wire, by: id };
+          wild.updatedAt = Date.now();
+          sendWild({ t: "wd", add: [wild.wire] });
+          ws.send(JSON.stringify({ t: "wild", op: "claimed", id: wild.wire.id, hp: wild.wire.hp ?? 1 }));
           for (const [otherId, other] of room) {
             if (otherId !== id && other.ws.readyState === WebSocket.OPEN) {
-              other.ws.send(spawnPkt);
+              other.ws.send(JSON.stringify({ t: "wild", op: "taken", id: wild.wire.id, why: "taken" }));
             }
           }
           return;
         }
-        if (message.op === "end") {
-          const endPkt = JSON.stringify({
-            t: "wild",
-            op: "end",
-            id: message.id,
-            why: message.why ?? "done",
-            hp: message.hp,
-            from: id,
-          });
-          ws.send(JSON.stringify({ t: "wild", ok: true, op: "end", id: message.id }));
-          for (const [otherId, other] of room) {
-            if (otherId !== id && other.ws.readyState === WebSocket.OPEN) {
-              other.ws.send(endPkt);
-            }
+
+        if (message.op === "pos") {
+          const wild = room.wilds.get(String(message.id ?? ""));
+          if (!wild || wild.wire.by !== id) return;
+          for (const key of ["x", "z"]) {
+            const value = Number(message[key]);
+            if (Number.isFinite(value)) wild.wire[key] = value;
           }
+          for (const [key, source] of [["air", "y"], ["sh", "sh"], ["lk", "lk"], ["hp", "hp"]]) {
+            const value = Number(message[source]);
+            if (Number.isFinite(value)) wild.wire[key] = value;
+          }
+          wild.updatedAt = Date.now();
+          sendWild({
+            t: "wd",
+            s: [[wild.wire.id, wild.wire.x, wild.wire.z, wild.wire.facing ?? 0, wild.wire.anim ?? 0, id, wild.wire.air ?? 0, wild.wire.sh ?? 0, wild.wire.hp, wild.wire.lk ?? 0]],
+          });
+          return;
+        }
+
+        if (message.op === "end") {
+          const wildId = String(message.id ?? "");
+          const wild = room.wilds.get(wildId);
+          if (!wild || (wild.wire.by ? wild.wire.by !== id : wild.owner !== id)) return;
+          room.wilds.delete(wildId);
+          sendWild({ t: "wilds", list: [...room.wilds.values()].map((entry) => entry.wire) });
           return;
         }
       }
@@ -4886,7 +4983,7 @@ wss.on("connection", (ws, req, url) => {
             name: char?.name || charId,
             talk: isTalk,
             at: Date.now(),
-            roomKey: `${currentRegion}:${channel}`,
+            roomKey: roomKeyFor(currentRegion, channel, eventId),
           });
 
           // Reply 'ok' to the requester so dialogue or battle commences immediately!
@@ -5173,7 +5270,23 @@ const cleanupInterval = setInterval(() => {
     if (now > attempts.resetAt) accountCreationAttempts.delete(ip);
   }
   for (const [roomKey, r] of rooms) {
-    if (r.size === 0) rooms.delete(roomKey);
+    if (r.size === 0) {
+      rooms.delete(roomKey);
+      continue;
+    }
+    let expiredWild = false;
+    for (const [wildId, wild] of r.wilds) {
+      if (now - wild.updatedAt > 600000) {
+        r.wilds.delete(wildId);
+        expiredWild = true;
+      }
+    }
+    if (expiredWild) {
+      const packet = JSON.stringify({ t: "wilds", list: [...r.wilds.values()].map((wild) => wild.wire) });
+      for (const [, player] of r) {
+        if (player.ws.readyState === WebSocket.OPEN) player.ws.send(packet);
+      }
+    }
   }
   for (const [npcKey, lock] of activeNpcLocks) {
     if (now - lock.at > 600000) activeNpcLocks.delete(npcKey);
@@ -5184,16 +5297,8 @@ const cleanupInterval = setInterval(() => {
   if (weatherTick % 10 === 0) {
     weatherCycleIdx = (weatherCycleIdx + 1) % weatherCycle.length;
     const newSky = weatherCycle[weatherCycleIdx];
-    for (const [, r] of rooms) {
-      if (r.size > 0) {
-        const skyPkt = JSON.stringify({ t: "sky", sky: newSky });
-        for (const [, p] of r) {
-          if (p.ws.readyState === WebSocket.OPEN) {
-            p.ws.send(skyPkt);
-          }
-        }
-      }
-    }
+    const activeRegions = new Set([...rooms.values()].filter((room) => room.size > 0).map((room) => room.region));
+    for (const region of activeRegions) setWeather(region, newSky);
   }
 }, 30000);
 

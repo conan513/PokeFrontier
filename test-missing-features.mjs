@@ -150,16 +150,15 @@ async function run() {
   const wildPromise = new Promise(resolve => {
     const handler = (raw) => {
       const msg = JSON.parse(raw.toString());
-      if (msg.t === "wild" && msg.op === "spawn") {
+      if (msg.t === "wd" && msg.add?.some(wild => wild.national === 25)) {
         ws1.off("message", handler);
-        resolve(msg);
+        resolve(msg.add.find(wild => wild.national === 25));
       }
     };
     ws1.on("message", handler);
   });
   ws1.send(JSON.stringify({ t: "wild", op: "call", national: 25, x: 12.5, z: 34.2 }));
   const wildSpawn = await wildPromise;
-  assert.strictEqual(wildSpawn.op, "spawn");
   assert.strictEqual(wildSpawn.national, 25);
   console.log(" -> PC, Mart, Wild Spawn OK");
 

@@ -59,6 +59,15 @@ const uiTests = [
   ["conditions.frozenSolid", "Frozen solid!", "Csonttá fagyott!"],
   ["conditions.paralyzed", "Paralyzed!", "Megbénult!"],
   ["conditions.electricTerrain", "Electric terrain!", "Elektromos terep!"],
+  ["conditions.wentBerserk", "Went berserk!", "Megvadult!"],
+  ["conditions.mustRecharge", "It must recharge!", "Újra kell töltődnie!"],
+  ["conditions.crashed", "Crashed!", "Tovább robogott és becsapódott!"],
+  ["conditions.brokeFree", "Broke free!", "Kiszabadult!"],
+
+  // Battle log & Controls
+  ["battle-log.fellHarshly", "{stat} fell harshly", "{stat} meredeken esett"],
+  ["settings.controls.everyoneBack", "Everyone come back", "Mindenki, gyere vissza"],
+  ["keymap.aim.does", "Hold: aim", "Nyomva tartva: a kurzor a legközelebbi ellenfélre céloz a kattintáshoz, támadás gombhoz és dobáshoz"],
 
   // Transit & Systems
   ["transit.ferryman", "Ferryman", "Révész"],
@@ -77,6 +86,8 @@ const uiTests = [
   ["uitext.menu", "Menu", "Menü"],
   ["uitext.party", "Party", "Csapat"],
   ["uitext.bag", "Bag", "Táska"],
+  ["hud.exp", "EXP", "XP"],
+  ["menus.exp", "EXP", "XP"],
   ["uitext.orders", "Orders", "Parancsok"],
   ["uitext.dodge", "Dodge", "Kitérés"],
   ["uitext.ride", "Ride", "Lovaglás"],
@@ -114,6 +125,8 @@ const saidTests = [
   ["A Boulder Badge! Now that's a story. Slow start, hard middle, satisfying rock. Mind if I steal it?", "Szikla-jelvény! Na, ez aztán a történet. Lassú kezdés, kemény közép, ütős befejezés. Kölcsönvehetem?"],
   ["A Cascade Badge! I'm putting that in my research under \"empirical results\". Please don't let your Pokémon read it.", "Csobogójelvény! Ezt beírom a kutatásomba a „tapasztalati eredmények” cím alá. Kérlek, ne hagyd, hogy a Pokémonod elolvassa."],
   ["A Charmander waits on a shore rock for a trainer who abandoned it. Rei wants someone to give it a real home.", "Charmander egy parti sziklán várja az edzőt, aki magára hagyta. Rei azt szeretné, ha valaki igazi otthont adna neki."],
+  ["A Bagon headbutted the cliff behind your house every day, trying to fly, and you could not help cheering it on.", "Bagon minden nap a házad mögötti sziklát öklelte a fejével, repülni próbálva, te pedig nem bírtad ki, hogy ne szurkolj neki."],
+  ["A Bulbasaur used to sleep in the sun outside your back door, and one morning it simply came in.", "Bulbasaur a hátsó ajtód előtt sütkérezett a napon, aztán egy reggel egyszerűen besétált hozzád."],
 ];
 
 for (const [en, expected] of saidTests) {
