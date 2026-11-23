@@ -121987,7 +121987,7 @@ function kHe() {
     H7++ & 3 || (k7(), Dn(Uz, l3), EHe(), ZFe(), OHe(), sX()),
     !(H7 & 7))
   ) {
-    if ((Z.hud(), MVe(), R.code)) {
+    if ((Z.hud(), updateBattleHpOverlay(), MVe(), R.code)) {
       let e = z.controlled;
       pz.loopEffect(
         R.code,
@@ -122002,6 +122002,63 @@ function kHe() {
         (z.confT[e] && !BK.busy(e) && UK(e, `dizzy`));
     (c9(), z.party.length && !(H7 & 63) ? (B7(), Dn(Uz, l3, !0)) : V7());
   }
+}
+var bHpRoot = document.createElement(`div`),
+  bHpTags = new Map();
+((bHpRoot.id = `battle-hp-tags`),
+  (bHpRoot.style.cssText = `position:fixed;inset:0;z-index:31;pointer-events:none;overflow:hidden`),
+  document.body.appendChild(bHpRoot));
+function updateBattleHpOverlay() {
+  if (!N.get(`battleHpBars`) || (z.battle < 0 && !z.nFoes)) {
+    bHpRoot.hidden = !0;
+    bHpTags.clear();
+    bHpRoot.replaceChildren();
+    return;
+  }
+  bHpRoot.hidden = !1;
+  let e = new Set(z.party.filter((e) => !z.inBall[e]));
+  for (let t of z.foes) e.add(t);
+  for (let t = 1; t < z.count; t++)
+    z.owner[t] === z.battle && z.kind[t] >= 2 && e.add(t);
+  let t = new Set();
+  for (let n of e) {
+    if (
+      n <= 0 ||
+      n >= z.count ||
+      !z.alive[n] ||
+      z.inBall[n] ||
+      z.dying[n] ||
+      z.kind[n] < 2
+    )
+      continue;
+    let r = bHpTags.get(n);
+    if (!r) {
+      let e = document.createElement(`div`),
+        t = document.createElement(`i`);
+      ((e.style.cssText = `position:absolute;left:0;top:0;width:44px;height:7px;box-sizing:border-box;border:1px solid #fff;border-radius:4px;background:#17121f;box-shadow:0 1px 3px #000;overflow:hidden;transform:translate(-50%,-100%)`),
+        (t.style.cssText = `display:block;height:100%;width:100%;background:#50c878;transition:width .12s linear`),
+        e.appendChild(t),
+        bHpRoot.appendChild(e),
+        (r = { el: e, fill: t }),
+        bHpTags.set(n, r));
+    }
+    t.add(n);
+    let i = Math.max(0, Math.min(1, z.hp[n] / Math.max(1, z.maxHp[n]))),
+      a = HK(n)();
+    (Y.set(a.x, a.y + 0.35, a.z).project(P),
+      (r.el.style.display =
+        Y.z <= 1 && Math.abs(Y.x) < 1.05 && Math.abs(Y.y) < 1.05
+          ? ``
+          : `none`),
+      (r.el.style.left = `${(((Y.x + 1) / 2) * innerWidth).toFixed(0)}px`),
+      (r.el.style.top = `${(((1 - Y.y) / 2) * innerHeight).toFixed(0)}px`),
+      (r.fill.style.width = `${(i * 100).toFixed(0)}%`),
+      (r.fill.style.background = i <= 0.25 ? `#ef5350` : i <= 0.5 ? `#f5c542` : `#50c878`),
+      (r.el.title = `${Math.ceil(z.hp[n])}/${Math.ceil(z.maxHp[n])} HP`),
+      (r.el.setAttribute(`aria-label`, r.el.title)));
+  }
+  for (let [e, n] of bHpTags)
+    if (!t.has(e)) (n.el.remove(), bHpTags.delete(e));
 }
 var X7 = 17,
   Z7 = new bwe(),
