@@ -73,7 +73,6 @@ export function setupWebSocket(server, wss) {
       region: currentRegion,
       in: 1,
       frames: 1,
-      wilds: 1,
       roles: getUserRoles(account.username),
       marks: getPlayerInitialMarks(charId, currentRegion),
       now: Date.now(),
@@ -90,7 +89,6 @@ export function setupWebSocket(server, wss) {
 
     ws.send(JSON.stringify({ t: "clock", now: Date.now() }));
     ws.send(JSON.stringify({ t: "sky", sky: getWeather(currentRegion) }));
-    ws.send(JSON.stringify({ t: "wilds", list: [...room.wilds.values()].map((wild) => wild.wire) }));
     ws.send(JSON.stringify({ t: "piles", place: currentRegion, list: roomPiles.get(currentRegion) ?? [] }));
 
     // Initial Housing & Quests synchronization

@@ -1,4 +1,3 @@
-import { WebSocket } from "ws";
 import { mutedUsers, loginAttempts, accountCreationAttempts, rooms, activeNpcLocks } from "./state.js";
 import { setWeather } from "./utils.js";
 
@@ -23,19 +22,6 @@ export function startMaintenance() {
       if (r.size === 0) {
         rooms.delete(roomKey);
         continue;
-      }
-      let expiredWild = false;
-      for (const [wildId, wild] of r.wilds) {
-        if (now - wild.updatedAt > 600000) {
-          r.wilds.delete(wildId);
-          expiredWild = true;
-        }
-      }
-      if (expiredWild) {
-        const packet = JSON.stringify({ t: "wilds", list: [...r.wilds.values()].map((wild) => wild.wire) });
-        for (const [, player] of r) {
-          if (player.ws.readyState === WebSocket.OPEN) player.ws.send(packet);
-        }
       }
     }
     for (const [npcKey, lock] of activeNpcLocks) {

@@ -16562,13 +16562,45 @@ var Ny = 16,
           this.partyTeleOk?.(e.from, e.ok);
           return;
         case `state`:
-          ((this.group = e.members.length
-            ? { leader: e.leader, members: e.members }
-            : null),
-            this.keepParty(e.members.length ? (e.tok ?? this.partyTok) : null),
-            this.inChannel() &&
-              this.host.wd().key === `world:cave-secret-bases` &&
-              this.sendSbase({ op: `list` }));
+          {
+            let t = this.group,
+              n = e.members.length ? { leader: e.leader, members: e.members } : null,
+              r = !!n && (!t || t.leader !== n.leader),
+              s = n?.members.find((e) => e.id === n.leader)?.place,
+              c = !!n && (!s || s === this.region),
+              i = r && n.leader === this.you
+                ? [...(_H?.wd.key === this.region ? _H.spawnOf.keys() : [])]
+                    .filter((e) => z.alive[e] && z.kind[e] >= 3 && z.owner[e] < 0)
+                    .map((e) => ({
+                      id: crypto.randomUUID(),
+                      national: z.kind[e] - 2,
+                      level: z.level[e],
+                      x: Math.round(z.px[e] * 100) / 100,
+                      z: Math.round(z.pz[e] * 100) / 100,
+                      facing: z.facing[e],
+                      anim: 0,
+                      hp: Math.min(1, z.hp[e] / Math.max(1, z.maxHp[e])),
+                      shiny: !!z.shiny[e],
+                      size: z.size[e] ?? 1,
+                      gender: z.gender[e],
+                      nature: z.nature[e],
+                    }))
+                : null;
+            (r && this.wilds.end(),
+              (this.group = n),
+              this.keepParty(e.members.length ? (e.tok ?? this.partyTok) : null),
+              this.group && c
+                ? (this.wilds.begin(),
+                  this.runFights(!0),
+                  this.inChannel() && this.host.wildsOn?.(this.region, !0),
+                  i && this.send({ t: `wild`, op: `sync`, list: i }))
+                : (this.wilds.end(),
+                  this.runFights(!1),
+                  this.inChannel() && this.host.wildsOn?.(this.region, !1)),
+              this.inChannel() &&
+                this.host.wd().key === `world:cave-secret-bases` &&
+                this.sendSbase({ op: `list` }));
+          }
           for (let t of this.mates.keys())
             e.members.some((e) => e.id === t) || this.mates.delete(t);
           this.notifyChanged();

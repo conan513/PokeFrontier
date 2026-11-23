@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import { roomKeyFor } from "../rooms.js";
+import { roomKeyFor, findActiveParty } from "../rooms.js";
 import { WebSocket } from "ws";
 import { saves, daycareState, battles, activeNpcLocks, charQuests, battleMoves, saveMap, characters, quests } from "../state.js";
 import { formatQuestList, formatQuestUnlocks } from "../state.js";
@@ -27,71 +27,103 @@ function processBattle(ctx, message) {
 
 
       if (type === "wild") {
-        const sendWild = (payload, recipients = room) => {
+        const party = findActiveParty(id);
+        if (!party) return;
+        if (!party.wilds) party.wilds = new Map();
+        const sendPartyWild = (payload) => {
           const packet = JSON.stringify(payload);
-          for (const [targetId, target] of recipients) {
-            if (target.ws.readyState === WebSocket.OPEN) target.ws.send(packet);
+          for (const member of party.members) {
+            if (member.place && member.place !== currentRegion) continue;
+            if (member.ws.readyState === WebSocket.OPEN) member.ws.send(packet);
           }
         };
 
+        if (message.op === "sync") {
+          if (party.leader !== id || !Array.isArray(message.list)) return;
+          const wilds = new Map();
+          for (const entry of message.list.slice(0, 256)) {
+            const national = Number(entry?.national);
+            const x = Number(entry?.x);
+            const z = Number(entry?.z);
+            const wildId = String(entry?.id ?? "");
+            if (!wildId || wildId.length > 128 || !Number.isInteger(national) || national < 1 || national > 65535 || !Number.isFinite(x) || !Number.isFinite(z)) continue;
+            wilds.set(wildId, { ...entry, id: wildId, national, x, z });
+          }
+          party.wilds = wilds;
+          party.wildsRegion = currentRegion;
+          sendPartyWild({ t: "wilds", list: [...wilds.values()] });
+          return;
+        }
+
         if (message.op === "call") {
+          if (party.leader !== id) return;
+          if (party.wildsRegion !== currentRegion) {
+            party.wilds.clear();
+            party.wildsRegion = currentRegion;
+          }
           const national = Number(message.national);
           const x = Number(message.x);
           const z = Number(message.z);
-          if (room.wilds.size >= 128 || !Number.isInteger(national) || national < 1 || national > 65535 || !Number.isFinite(x) || !Number.isFinite(z)) {
-            ws.send(JSON.stringify({ t: "wild", op: "lost", id: "", why: "invalid" }));
-            return;
-          }
+          if (!Number.isInteger(national) || national < 1 || national > 65535 || !Number.isFinite(x) || !Number.isFinite(z)) return;
           const wildId = "w_" + crypto.randomBytes(8).toString("hex");
-          const wire = { id: wildId, national, x, z, facing: 0, anim: 0 };
-          room.wilds.set(wildId, { wire, owner: id, updatedAt: Date.now() });
-          sendWild({ t: "wd", add: [wire] });
+          const wire = { id: wildId, national, x, z, facing: 0, anim: 0, hp: 1 };
+          party.wilds.set(wildId, wire);
+          sendPartyWild({ t: "wd", add: [wire] });
           return;
         }
 
         if (message.op === "claim") {
-          const wild = room.wilds.get(String(message.id ?? ""));
-          if (!wild || (wild.wire.by && wild.wire.by !== id)) {
-            ws.send(JSON.stringify({ t: "wild", op: "lost", id: message.id, why: "taken" }));
-            return;
-          }
-          wild.wire = { ...wild.wire, by: id };
-          wild.updatedAt = Date.now();
-          sendWild({ t: "wd", add: [wild.wire] });
-          ws.send(JSON.stringify({ t: "wild", op: "claimed", id: wild.wire.id, hp: wild.wire.hp ?? 1 }));
-          for (const [otherId, other] of room) {
-            if (otherId !== id && other.ws.readyState === WebSocket.OPEN) {
-              other.ws.send(JSON.stringify({ t: "wild", op: "taken", id: wild.wire.id, why: "taken" }));
-            }
-          }
+          const wire = party.wilds.get(String(message.id ?? ""));
+          if (!wire) return;
+          wire.by ??= id;
+          sendPartyWild({ t: "wd", add: [wire] });
+          ws.send(JSON.stringify({ t: "wild", op: "claimed", id: wire.id, hp: wire.hp ?? 1 }));
           return;
         }
 
         if (message.op === "pos") {
-          const wild = room.wilds.get(String(message.id ?? ""));
-          if (!wild || wild.wire.by !== id) return;
+          const wire = party.wilds.get(String(message.id ?? ""));
+          if (!wire) return;
           for (const key of ["x", "z"]) {
             const value = Number(message[key]);
-            if (Number.isFinite(value)) wild.wire[key] = value;
+            if (Number.isFinite(value)) wire[key] = value;
           }
           for (const [key, source] of [["air", "y"], ["sh", "sh"], ["lk", "lk"], ["hp", "hp"]]) {
             const value = Number(message[source]);
-            if (Number.isFinite(value)) wild.wire[key] = value;
+            if (Number.isFinite(value)) wire[key] = value;
           }
-          wild.updatedAt = Date.now();
-          sendWild({
+          sendPartyWild({
             t: "wd",
-            s: [[wild.wire.id, wild.wire.x, wild.wire.z, wild.wire.facing ?? 0, wild.wire.anim ?? 0, id, wild.wire.air ?? 0, wild.wire.sh ?? 0, wild.wire.hp, wild.wire.lk ?? 0]],
+            s: [[wire.id, wire.x, wire.z, wire.facing ?? 0, wire.anim ?? 0, wire.by ?? "", wire.air ?? 0, wire.sh ?? 0, wire.hp ?? 1, wire.lk ?? 0]],
           });
+          return;
+        }
+
+        if (message.op === "swing") {
+          if (!party.wilds.has(String(message.id ?? ""))) return;
+          sendPartyWild({
+            t: "wd",
+            sw: [[message.id, message.move, message.x ?? 0, message.z ?? 0, message.f ?? 0, message.aim ?? 0]],
+          });
+          return;
+        }
+
+        if (message.op === "ball") {
+          if (party.wilds.has(String(message.id ?? ""))) sendPartyWild({ t: "wild", op: "ball", id: message.id });
           return;
         }
 
         if (message.op === "end") {
           const wildId = String(message.id ?? "");
-          const wild = room.wilds.get(wildId);
-          if (!wild || (wild.wire.by ? wild.wire.by !== id : wild.owner !== id)) return;
-          room.wilds.delete(wildId);
-          sendWild({ t: "wilds", list: [...room.wilds.values()].map((entry) => entry.wire) });
+          const wire = party.wilds.get(wildId);
+          if (!wire) return;
+          if (message.why === "released") {
+            if (wire.by === id) delete wire.by;
+            sendPartyWild({ t: "wd", add: [wire] });
+            return;
+          }
+          party.wilds.delete(wildId);
+          sendPartyWild({ t: "wd", out: [wildId] });
           return;
         }
       }

@@ -201,6 +201,8 @@ function processSocial(ctx, message) {
               pty = {
                 id: partyId,
                 leader: invite.from,
+                wilds: new Map(),
+                wildsRegion: currentRegion,
                 members: [
                   { id: invite.from, charId: leader.char.id, name: leader.char.name, user: leader.char.user, place: currentRegion, ws: leader.ws },
                   { id, charId: char.id, name: char.name, user: account.username, place: currentRegion, ws },
@@ -208,6 +210,7 @@ function processSocial(ctx, message) {
               };
               activeParties.set(partyId, pty);
             } else {
+              if (!pty.wilds) pty.wilds = new Map();
               if (!pty.members.some(m => m.id === id)) {
                 pty.members.push({ id, charId: char.id, name: char.name, user: account.username, place: currentRegion, ws });
               }

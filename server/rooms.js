@@ -10,7 +10,6 @@ export function roomFor(region, channel, eventId = "") {
   if (!rooms.has(key)) {
     const room = new Map();
     room.region = region;
-    room.wilds = new Map();
     rooms.set(key, room);
   }
   return rooms.get(key);
@@ -79,6 +78,9 @@ export function broadcastPartyState(party) {
   for (const m of party.members) {
     if (m.ws.readyState === WebSocket.OPEN) {
       m.ws.send(payload);
+      if (party.wilds?.size && (!m.place || m.place === party.wildsRegion)) {
+        m.ws.send(JSON.stringify({ t: "wd", add: [...party.wilds.values()] }));
+      }
     }
   }
 }
