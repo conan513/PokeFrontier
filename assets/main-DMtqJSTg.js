@@ -123760,6 +123760,11 @@ function tUe(e) {
 }
 async function $9(e) {
   try {
+    let cacheKey = `pmp.local-rom-autoload-complete-v2`;
+    let alreadyCached = !1;
+    try {
+      alreadyCached = localStorage.getItem(cacheKey) === `1`;
+    } catch {}
     let t = await fetch("/api/local-roms");
     if (!t.ok) return;
     let n = await t.json();
@@ -123775,10 +123780,21 @@ async function $9(e) {
       { test: (name) => /black|white/i.test(name), games: ["black2", "white2", "black", "white"] },
       { test: (name) => /colosseum/i.test(name), games: ["colosseum"] },
     ];
+    let allAvailableSourcesCached = async () => {
+      let current = await IS();
+      return a.every((source) =>
+        !n.files.some((file) => source.test(file.name)) ||
+          source.games.some((game) => current.have.has(game)),
+      );
+    };
+    if (alreadyCached && (await allAvailableSourcesCached())) return;
     for (let s of a) {
       let current = await IS();
-      if (!current.missing.length) break;
-      let missingGames = new Set(current.missing.flatMap((m) => m.games));
+      let missingGames = new Set(
+        Xp.filter((entry) => !entry.games.some((game) => current.have.has(game)))
+          .flatMap((entry) => entry.games),
+      );
+      if (!missingGames.size) break;
       if (!s.games.some((g) => missingGames.has(g))) continue;
       let fileInfo = n.files.find((f) => s.test(f.name));
       if (!fileInfo) continue;
@@ -123792,6 +123808,11 @@ async function $9(e) {
         await new Promise((r) => setTimeout(r, 200));
       }
       await new Promise((r) => setTimeout(r, 100));
+    }
+    if (await allAvailableSourcesCached()) {
+      try {
+        localStorage.setItem(cacheKey, `1`);
+      } catch {}
     }
   } catch (err) {
     console.warn("Auto-caching ROMs:", err);
