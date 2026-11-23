@@ -9008,6 +9008,7 @@ var sge = class {
     log = A(`div`, `log`);
     input = A(`input`);
     button = A(`button`, `netbtn`);
+    fullscreenBtn = A(`button`, `fullscreen-btn`);
     tags = A(`div`, `nettags`);
     toasts = A(`div`, `nettoasts`);
     chatBtn = A(`button`, ``, k(`online-ui.chat`, `Chat`));
@@ -9174,13 +9175,30 @@ var sge = class {
         (this.button.type = `button`),
         this.button.append(A(`i`), A(`span`)),
         this.button.addEventListener(`click`, () => this.host.openSettings()),
+        (this.fullscreenBtn.type = `button`),
+        this.fullscreenBtn.addEventListener(`click`, () => {
+          try {
+            let e = document.fullscreenElement
+              ? document.exitFullscreen?.()
+              : document.documentElement.requestFullscreen?.();
+            e?.catch(() => this.refreshFullscreenButton());
+          } catch {
+            this.refreshFullscreenButton();
+          }
+        }),
+        document.addEventListener(`fullscreenchange`, () =>
+          this.refreshFullscreenButton(),
+        ),
+        this.refreshFullscreenButton(),
         this.mountButton(),
         this.refresh());
     }
     mountButton() {
       let e = document.getElementById(`menubar`);
       e
-        ? (e.prepend(this.button), this.mountChatButton())
+        ? (e.prepend(this.button),
+          this.button.after(this.fullscreenBtn),
+          this.mountChatButton())
         : requestAnimationFrame(() => this.mountButton());
     }
     mountChatButton() {
@@ -9190,6 +9208,17 @@ var sge = class {
           document.getElementById(`actions`) ??
           document.getElementById(`menubar`)
         )?.appendChild(this.chatBtn);
+    }
+    refreshFullscreenButton() {
+      let e = !!document.fullscreenElement,
+        t = k(`settings.fullscreen`, `Fullscreen`);
+      (this.fullscreenBtn.textContent = t,
+        this.fullscreenBtn.setAttribute(`aria-label`, t),
+        (this.fullscreenBtn.title = t),
+        this.fullscreenBtn.setAttribute(`aria-pressed`, String(e)),
+        (this.fullscreenBtn.disabled =
+          document.fullscreenEnabled === !1 ||
+          typeof document.documentElement.requestFullscreen !== `function`));
     }
     get chatting() {
       return this.typing;
