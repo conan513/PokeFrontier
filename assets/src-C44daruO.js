@@ -1,3 +1,4 @@
+import { damageShares } from "./damage-xp.js";
 import {
   Bt as e,
   Ot as t,
@@ -72099,10 +72100,11 @@ var U6 = Math.cos(Math.PI / 7),
         ),
         E > 0 && this.trainerFor(e).teleport.hurt(e),
         E > 0 && this.rideOf(e).hurt(e, E, t, n),
-        E > 0 && this.roster.length > 1 && this.isWild(e) && this.trained(i))
+        E > 0 && this.isWild(e) && this.trained(i))
       ) {
         let t = this.blowsOn.get(e) ?? new Map();
-        (t.set(this.trainerOf(i), i), this.blowsOn.set(e, t));
+        t.set(i, (t.get(i) ?? 0) + E);
+        this.blowsOn.set(e, t);
       }
       (E > 0 &&
         (this.trainOf(i, f ? pd.SpA : pd.Atk, dd.hit),
@@ -72226,6 +72228,8 @@ var U6 = Math.cos(Math.PI / 7),
           !l &&
             t !== e &&
             (c.lead === t || this.trained(t)) &&
+            (!this.serverDecides || this.isWild(e)) &&
+            !this.blowsOn.has(e) &&
             this.award(t, e),
           this.helpers(e, t));
         let d = this.owner[e];
@@ -72334,15 +72338,10 @@ var U6 = Math.cos(Math.PI / 7),
     helpers(e, t) {
       let n = this.blowsOn.get(e);
       if (!n || (this.blowsOn.delete(e), this.owner[e] >= 0)) return;
-      let r = (e) => e >= 0 && !!this.alive[e] && !this.dying[e],
-        i = this.trainerOf(t);
-      for (let [t, a] of n) {
-        if (t === i || this.trainers[t.actor] !== t) continue;
-        let n = r(a) ? a : t.lead;
-        r(n) && this.award(n, e, !0);
-      }
+      for (let [actor, share] of damageShares(n))
+        if (this.trained(actor)) this.award(actor, e, actor !== t, share);
     }
-    award(e, t, n = !1) {
+    award(e, t, n = !1, share = 1) {
       if ((n || this.edges.knockout(e), this.tower.holds(e))) return;
       let r = this.trainerFor(e),
         i = this.growth.get(this.kind[t] - 2)?.yield ?? 64,
@@ -72363,7 +72362,8 @@ var U6 = Math.cos(Math.PI / 7),
                   (this.kind[e] - 2 === r.title.species ? r.title.speciesXp : 1)
                 : 1) *
               this.skills.expMul(e) *
-              this.body.expMul(e),
+              this.body.expMul(e) *
+              share,
           ),
         );
       this.grant(e, this.trained(e) ? Math.round(a * this.leagueExp(e)) : a);

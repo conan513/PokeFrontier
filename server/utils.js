@@ -6,6 +6,9 @@ export function json(res, status, value) {
   res.writeHead(status, {
     "content-type": "application/json",
     "cache-control": "no-store",
+    "Cross-Origin-Opener-Policy": "same-origin",
+    "Cross-Origin-Embedder-Policy": "require-corp",
+    "Cross-Origin-Resource-Policy": "same-origin",
   });
   res.end(JSON.stringify(value));
 }

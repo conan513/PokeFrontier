@@ -46,6 +46,12 @@ export async function warmWorldChunks() {
   console.log(`World chunk warmup: ${worldWarmStatus.cached}/${missing.length} fetched, ${worldWarmStatus.failed} unavailable; ${chunks.length - missing.length} already cached`);
 }
 
+const SECURITY_HEADERS = {
+  "Cross-Origin-Opener-Policy": "same-origin",
+  "Cross-Origin-Embedder-Policy": "require-corp",
+  "Cross-Origin-Resource-Policy": "same-origin",
+};
+
 export function safeStatic(req, res) {
   const url = new URL(req.url, `http://${req.headers.host ?? "localhost"}`);
   let pathname = decodeURIComponent(url.pathname);
@@ -55,9 +61,27 @@ export function safeStatic(req, res) {
     json(res, 403, { error: "forbidden" });
     return;
   }
+  // Serve ROM source files directly (for local-rom-autoload)
+  if (pathname.startsWith("/roms-source/")) {
+    fs.stat(file, (err, stat) => {
+      if (err || !stat.isFile()) {
+        json(res, 404, { error: "not found" });
+        return;
+      }
+      res.writeHead(200, {
+        ...SECURITY_HEADERS,
+        "content-type": "application/octet-stream",
+        "content-length": stat.size,
+        "cache-control": "public, max-age=86400",
+      });
+      fs.createReadStream(file).pipe(res);
+    });
+    return;
+  }
+
   if (pathname === "/libarchive/worker-bundle.js") {
     const worker = path.join(root, "assets", "libarchive-worker-bundle.js");
-    res.writeHead(200, { "content-type": "text/javascript; charset=utf-8" });
+    res.writeHead(200, { ...SECURITY_HEADERS, "content-type": "text/javascript; charset=utf-8" });
     fs.createReadStream(worker).pipe(res);
     return;
   }
@@ -74,6 +98,7 @@ export function safeStatic(req, res) {
           const ext = path.extname(pathname);
           const types = { ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json", ".woff": "font/woff", ".svg": "image/svg+xml" };
           res.writeHead(200, {
+            ...SECURITY_HEADERS,
             "content-type": types[ext] ?? "application/octet-stream",
             "cache-control": (ext === ".html" || ext === ".js") ? "no-cache, no-store, must-revalidate" : "public, max-age=3600",
           });
@@ -111,6 +136,7 @@ export function safeStatic(req, res) {
         const end = match[2] ? Math.min(Number(match[2]), size - 1) : size - 1;
         if (Number.isFinite(start) && Number.isFinite(end) && start >= 0 && end >= start && start < size) {
           res.writeHead(206, {
+            ...SECURITY_HEADERS,
             "content-type": contentType,
             "accept-ranges": "bytes",
             "content-range": `bytes ${start}-${end}/${size}`,
@@ -122,6 +148,7 @@ export function safeStatic(req, res) {
       }
     }
     res.writeHead(200, {
+      ...SECURITY_HEADERS,
       "content-type": contentType,
       "accept-ranges": "bytes",
       "content-length": size,

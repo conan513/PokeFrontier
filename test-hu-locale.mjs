@@ -109,6 +109,14 @@ console.log(`   -> OK! All ${uiTests.length} sample UI keys translated correctly
 // 5. Test Dialogue/Said translations
 console.log("5. Testing dialogue text translations (R)...");
 const saidTests = [
+  ["[happy] Oh, hello there! You've caught me between field trips. I'm Birch! You don't happen to have seen my bag, have you?", "[happy] Szervusz! Épp két terepmunka között kaptál el. Birch vagyok! Nem láttad véletlenül a táskámat?"],
+  ["[sweat] Looking for the professor? Join the club. He's out. He's always out.", "[sweat] A professzort keresed? Állj be a sorba. Nincs itt. Soha sincs itt."],
+  ["[...] Can I tell you a secret? I'm not that into Pokémon. I just wanted to travel, and you need a license for that.", "[...] Elárulhatok egy titkot? Nem is érdekelnek annyira a Pokémonok. Csak utazni akartam, ahhoz pedig engedély kell."],
+  ["Watch out for the Poochyena on Route 101. They chase you if you run. So don't run, okay? Just walk really fast.", "Vigyázz a Poochyenákkal a 101-es úton. Ha futsz, üldözőbe vesznek. Szóval ne fuss, jó? Csak sétálj nagyon gyorsan."],
+  ["Going through Granite Cave? It runs under the hill from the beach to town. The upper floor's easy, but bring a light for the lower one. Dark as the inside of a boot.", "A Gránit-barlangon mész át? A hegy alatt vezet a parttól a városig. A felső szint könnyű, de az alsóra hozz lámpát. Olyan sötét van, mint egy csizmában."],
+  ["Have you heard this week's? \"Ride the wave.\" Brawly said it once and now the whole island says it about everything. Even soup!", "Hallottad már az e heti szólást? „Lovagold meg a hullámot.” Brawly egyszer mondta, most meg az egész sziget mindenre ezt mondja. Még a levesre is!"],
+  ["[happy] My favourite's from my mother's day: 'Don't wake a Wailmer.' Nobody knows what it meant. I still say it every morning.", "[happy] A kedvencem anyám idejéből való: „Ne ébressz fel egy Wailmert.” Senki sem tudja, mit jelentett. Én mégis minden reggel elmondom."],
+  ["Isn't this view something? Dewford's peak, the shoals, the reef! Stand still and the Wingull ride the updraft right past your nose.", "Ugye milyen csodás ez a kilátás? Dewford csúcsa, a zátonyok, a korallpad! Maradj mozdulatlan, és a Wingullök az orrod előtt lovagolják meg a felszálló légáramlatot."],
   ["+10% experience from trainer battles.", "+10% tapasztalat edzőcsatákból."],
   ["+10% experience from wild battles.", "+10% tapasztalat vad csatákból."],
   ["+10% prize money from trainers.", "+10% pénzdíj edzőktől."],
