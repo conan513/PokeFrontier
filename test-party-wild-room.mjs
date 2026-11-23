@@ -124,6 +124,20 @@ try {
   lateMember.ws.send(JSON.stringify({ t: "party", op: "answer", id: lateInvitation.id, ok: true }));
   await Promise.all([joinedParty, lateSnapshot]);
 
+  const leaderDamage = waitFor(leader.ws, leader.messages, (message) => message.t === "wd" && message.s?.[0]?.[0] === sharedWildId && message.s?.[0]?.[8] === 0.55, "leader shared wild damage");
+  const memberDamage = waitFor(member.ws, member.messages, (message) => message.t === "wd" && message.s?.[0]?.[0] === sharedWildId && message.s?.[0]?.[8] === 0.55, "member shared wild damage");
+  member.ws.send(JSON.stringify({ t: "wild", op: "pos", id: sharedWildId, x: 12.5, z: 34.2, hp: 0.55, facing: 1.75 }));
+  await Promise.all([leaderDamage, memberDamage]);
+  const facingLeader = leader.messages.find((message) => message.t === "wd" && message.s?.[0]?.[0] === sharedWildId && message.s?.[0]?.[3] === 1.75);
+  const facingMember = member.messages.find((message) => message.t === "wd" && message.s?.[0]?.[0] === sharedWildId && message.s?.[0]?.[3] === 1.75);
+  assert(facingLeader, "leader should receive the interacting party member wild facing");
+  assert(facingMember, "party member should receive the canonical wild facing");
+
+  const swingLeader = waitFor(leader.ws, leader.messages, (message) => message.t === "wd" && message.sw?.[0]?.[0] === sharedWildId, "leader shared wild swing");
+  const swingMember = waitFor(member.ws, member.messages, (message) => message.t === "wd" && message.sw?.[0]?.[0] === sharedWildId, "member shared wild swing");
+  member.ws.send(JSON.stringify({ t: "wild", op: "swing", id: sharedWildId, move: 3, x: 12.5, z: 34.2, f: 1.2 }));
+  await Promise.all([swingLeader, swingMember]);
+
   console.log("Leader-generated party wildlife, late-join snapshot, and battle relay passed.");
 } finally {
   for (const client of clients) client.ws.close();

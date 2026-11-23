@@ -131,6 +131,8 @@ function processBattle(ctx, message) {
             const value = Number(message[source]);
             if (Number.isFinite(value)) wire[key] = value;
           }
+          const facing = Number(message.facing ?? message.f);
+          if (Number.isFinite(facing)) wire.facing = facing;
           sendPartyWild({
             t: "wd",
             s: [[wire.id, wire.x, wire.z, wire.facing ?? 0, wire.anim ?? 0, wire.by ?? "", wire.air ?? 0, wire.sh ?? 0, wire.hp ?? 1, wire.lk ?? 0]],
@@ -139,10 +141,17 @@ function processBattle(ctx, message) {
         }
 
         if (message.op === "swing") {
-          if (!party.wilds.has(String(message.id ?? ""))) return;
+          const wire = party.wilds.get(String(message.id ?? ""));
+          if (!wire) return;
+          const facing = Number(message.f ?? message.facing);
+          if (Number.isFinite(facing)) wire.facing = facing;
           sendPartyWild({
             t: "wd",
-            sw: [[message.id, message.move, message.x ?? 0, message.z ?? 0, message.f ?? 0, message.aim ?? 0]],
+            sw: [[message.id, message.move, message.x ?? wire.x ?? 0, message.z ?? wire.z ?? 0, facing ?? wire.facing ?? 0, message.aim ?? 0]],
+          });
+          sendPartyWild({
+            t: "wd",
+            s: [[wire.id, wire.x, wire.z, wire.facing ?? 0, wire.anim ?? 0, wire.by ?? "", wire.air ?? 0, wire.sh ?? 0, wire.hp ?? 1, wire.lk ?? 0]],
           });
           return;
         }
