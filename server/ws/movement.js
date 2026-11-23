@@ -1,0 +1,238 @@
+import { WebSocket } from "ws";
+import { friends, activeTrades, activeDuels, activeParties, roomPiles, rooms } from "../state.js";
+import { findActiveParty, findActiveTrade, findActiveDuel, broadcastPartyState, roomFor } from "../rooms.js";
+import { getWeather } from "../utils.js";
+import { getRegionMarks } from "../dig.js";
+
+export function handleBatchedFrames(ctx, message) {
+  const { ws, room, id } = ctx;
+      const relay = JSON.stringify(message);
+      for (const [otherId, other] of room) {
+        if (otherId !== id && other.ws.readyState === WebSocket.OPEN) {
+          other.ws.send(relay);
+        }
+      }
+      let maxSeq = 0;
+      for (const frame of message) {
+        if (Array.isArray(frame) && typeof frame[0] === "number" && frame[0] > maxSeq) {
+          maxSeq = frame[0];
+        }
+      }
+      if (maxSeq > 0) {
+        ws.send(JSON.stringify({ t: "y", a: maxSeq }));
+      }
+      return;
+
+  return true;
+}
+
+export function handleMovement(ctx, message) {
+  const type = message.t;
+  if (!["join", "state", "s", "mv", "cross"].includes(type)) return false;
+
+  const { ws, char, account, id, charId, channel, eventId } = ctx;
+  let room = ctx.room;
+  let currentRegion = ctx.currentRegion;
+
+  if (message.t === "join") {
+      const player = room.get(id);
+      const myPlace = message.place || currentRegion;
+      if (player) {
+        player.state = message;
+        player.join = message;
+        player.place = myPlace;
+        player.look = message.look;
+        player.party = message.party;
+        if (message.a) player.lastA = message.a;
+        if (message.m) player.lastM = message.m;
+      }
+      for (const [otherId, other] of room) {
+        if (otherId === id) continue;
+        const otherPlace = other.place || other.state?.place || other.join?.place || currentRegion;
+        if (other.ws.readyState === WebSocket.OPEN) {
+          other.ws.send(JSON.stringify({
+            t: "roster",
+            add: [{
+              id,
+              char: charId,
+              name: char.name,
+              user: account.username,
+              place: myPlace,
+              look: message.look ?? null,
+              party: message.party ?? null,
+            }],
+          }));
+          if (message.a) {
+            const initFrame = { t: "s", id, a: message.a, m: message.m ?? null, ts: Date.now() };
+            other.ws.send(JSON.stringify(initFrame));
+            other.ws.send(JSON.stringify({ t: "f", p: [initFrame] }));
+          }
+        }
+        ws.send(JSON.stringify({
+          t: "roster",
+          add: [{
+            id: otherId,
+            char: other.char?.id,
+            name: other.char?.name,
+            user: other.char?.user,
+            place: otherPlace,
+            look: other.state?.look ?? other.look ?? null,
+            party: other.state?.party ?? other.party ?? null,
+          }],
+        }));
+        const otherA = other.lastA || other.state?.a || other.join?.a;
+        if (otherA) {
+          const otherFrame = { t: "s", id: otherId, a: otherA, m: other.lastM || other.state?.m || other.join?.m || null, ts: Date.now() };
+          ws.send(JSON.stringify(otherFrame));
+          ws.send(JSON.stringify({ t: "f", p: [otherFrame] }));
+        }
+      }
+
+    return true;
+  }
+  if (message.t === "state") {
+      const player = room.get(id);
+      if (player && message.state) player.lastA = message.state;
+      const sFlat = { t: "s", id, a: message.state, m: null, ts: Date.now() };
+      const sPayload = JSON.stringify(sFlat);
+      const fPayload = JSON.stringify({ t: "f", p: [sFlat] });
+      for (const [otherId, other] of room) {
+        if (otherId === id) continue;
+        if (other.ws.readyState === WebSocket.OPEN) {
+          other.ws.send(sPayload);
+          other.ws.send(fPayload);
+        }
+      }
+
+    return true;
+  }
+  if (message.t === "s") {
+      const player = room.get(id);
+      if (player) {
+        player.lastFrame = message;
+        if (message.a) player.lastA = message.a;
+        if (message.m) player.lastM = message.m;
+      }
+      const sFrame = {
+        t: "s",
+        id,
+        a: message.a,
+        m: message.m ?? null,
+        ts: message.ts ?? Date.now(),
+        v: message.v,
+        ...(message.b ? { b: message.b, p: [{ b: message.b }] } : {}),
+        ...(message.outs ? { outs: message.outs } : {}),
+        ...(message.fx ? { fx: message.fx } : {}),
+        ...(message.dz ? { dz: message.dz } : {}),
+        ...(message.mv ? { mv: message.mv } : {}),
+        ...(message.nb ? { nb: message.nb } : {}),
+      };
+      const sPayload = JSON.stringify(sFrame);
+      const fPayload = JSON.stringify({ t: "f", p: [sFrame] });
+      for (const [otherId, other] of room) {
+        if (otherId === id) continue;
+        if (other.ws.readyState === WebSocket.OPEN) {
+          other.ws.send(sPayload);
+          other.ws.send(fPayload);
+        }
+      }
+
+      if (Array.isArray(message.a) && message.a.length >= 2) {
+        const posX = Number(message.a[0]);
+        const posZ = Number(message.a[2] !== undefined ? message.a[2] : message.a[1]);
+        const myParty = findActiveParty(id);
+        if (myParty) {
+          const matePkt = JSON.stringify({ t: "mate", id, place: currentRegion, at: [posX, posZ] });
+          for (const m of myParty.members) {
+            if (m.id !== id) {
+              const targetWs = m.ws || room.get(m.id)?.ws;
+              if (targetWs && targetWs.readyState === WebSocket.OPEN) {
+                targetWs.send(matePkt);
+              }
+            }
+          }
+        }
+        const myFriends = friends.get(charId) || [];
+        if (myFriends.length > 0) {
+          const friendPkt = JSON.stringify({ t: "friendat", id, place: currentRegion, at: [posX, posZ] });
+          for (const [otherId, other] of room) {
+            if (otherId !== id && other.char?.user && myFriends.includes(other.char.user) && other.ws.readyState === WebSocket.OPEN) {
+              other.ws.send(friendPkt);
+            }
+          }
+        }
+      }
+
+    return true;
+  }
+  if (message.t === "mv") {
+      const player = room.get(id);
+      if (player) {
+        player.mvOp = message.op;
+      }
+
+    return true;
+  }
+      if (type === "cross" && message.to) {
+        const targetRegion = String(message.to);
+        if (targetRegion && targetRegion !== currentRegion) {
+          const active = findActiveTrade(id);
+          if (active) {
+            activeTrades.delete(active.trade.id);
+            if (active.other.ws.readyState === WebSocket.OPEN) {
+              active.other.ws.send(JSON.stringify({ t: "trade", op: "closed", why: "apart" }));
+            }
+          }
+          const duelSession = findActiveDuel(id);
+          if (duelSession) {
+            activeDuels.delete(duelSession.duel.id);
+            if (duelSession.foe.ws.readyState === WebSocket.OPEN) {
+              duelSession.foe.ws.send(JSON.stringify({ t: "duel", op: "over", id: duelSession.duel.id, result: "won" }));
+            }
+          }
+          const activePty = findActiveParty(id);
+          if (activePty) {
+            const mem = activePty.members.find(m => m.id === id);
+            if (mem) mem.place = targetRegion;
+            broadcastPartyState(activePty);
+          }
+          room.delete(id);
+          const outMsg = JSON.stringify({ t: "roster", del: [id], out: [id], o: [id] });
+          for (const [, other] of room) {
+            if (other.ws.readyState === WebSocket.OPEN) other.ws.send(outMsg);
+          }
+          currentRegion = targetRegion;
+          room = roomFor(currentRegion, channel, eventId);
+          ctx.currentRegion = currentRegion;
+          ctx.room = room;
+          const playerEntry = { id, ws, char, state: null };
+          room.set(id, playerEntry);
+          const roomRoster = [...room.entries()].filter(([otherId]) => otherId !== id).map(([otherId, other]) => ({
+            id: otherId,
+            name: other.char.name,
+            user: other.char.user,
+            place: currentRegion,
+            look: other.state?.look ?? null,
+            party: other.state?.party ?? null,
+          }));
+          ws.send(JSON.stringify({ t: "roster", add: roomRoster }));
+          ws.send(JSON.stringify({ t: "sky", sky: getWeather(currentRegion) }));
+          ws.send(JSON.stringify({ t: "piles", place: currentRegion, list: roomPiles.get(currentRegion) ?? [] }));
+          const currentRegMarks = getRegionMarks(currentRegion);
+          if (currentRegMarks.length > 0) {
+            ws.send(JSON.stringify({ t: "marks", add: currentRegMarks }));
+          }
+          const inMsg = JSON.stringify({
+            t: "roster",
+            add: [{ id, name: char.name, user: account.username, place: currentRegion, look: null, party: null }],
+          });
+          for (const [otherId, other] of room) {
+            if (otherId !== id && other.ws.readyState === WebSocket.OPEN) other.ws.send(inMsg);
+          }
+        }
+        return;
+      }
+
+
+  return true;
+}

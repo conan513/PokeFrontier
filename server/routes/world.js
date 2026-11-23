@@ -1,0 +1,525 @@
+import fs from "node:fs";
+import path from "node:path";
+import crypto from "node:crypto";
+import { root } from "../config.js";
+import { rooms, users, saves, worldEdits, safetyRules, letters, worldEvents, stalls, reports, matchmakingQueue, sbases, tales, boards, saveMap, worldWarmStatus, characters, inflightAssets, friends, guilds, economy } from "../state.js";
+import { json, auth, calendarEvents, setWeather, isStaff } from "../utils.js";
+import { notifyPlayer, broadcastToRoom } from "../rooms.js";
+
+export async function handleWorldRoutes(req, res, url, body) {
+  if (url.pathname === "/api/stats" && req.method === "GET") {
+    let playing = 0;
+    for (const room of rooms.values()) playing += room.size;
+    json(res, 200, {
+      status: "on",
+      full: false,
+      closed: false,
+      playing,
+      peak: playing,
+      accounts: users.size,
+      pokemon: saves.size,
+      version: "v2026.11.21.3",
+      client: "5c8232a2413b",
+      stream: null,
+    });
+    return;
+  }
+  if (url.pathname === "/api/events" && req.method === "GET") {
+    json(res, 200, {
+      economy: {},
+      wares: [],
+      events: calendarEvents(),
+    });
+    return;
+  }
+
+  if (url.pathname === "/api/plaza" && req.method === "GET") {
+    const now = Date.now();
+    json(res, 200, {
+      ok: true,
+      now,
+      events: calendarEvents(now),
+      cards: [],
+      gifts: [
+        {
+          id: "gift_welcome_pack",
+          title: "Adventurer's Wonder Card",
+          text: "A special Mystery Gift care package for trainers in the region!",
+          ends: Date.now() + 86400_000 * 30,
+          claimed: false,
+          color: "#3d7dca",
+          delta: {
+            money: 5000,
+            items: { ultraBall: 10, maxPotion: 5, revive: 5, rareCandy: 3 }
+          }
+        }
+      ],
+      meets: [],
+      today: { rewarded: 0, cap: 10 },
+      pieces: {},
+      friends: []
+    });
+    return;
+  }
+
+  if (url.pathname === "/api/plaza/card" && req.method === "PUT") {
+    json(res, 200, { ok: true });
+    return;
+  }
+
+  if (url.pathname === "/api/plaza/gift" && req.method === "POST") {
+    const giftId = String(body?.id || body?.code || "gift_welcome_pack");
+    json(res, 200, {
+      ok: true,
+      title: "Adventurer's Wonder Card",
+      gift: {
+        money: 5000,
+        items: { ultraBall: 10, maxPotion: 5, revive: 5, rareCandy: 3 }
+      }
+    });
+    return;
+  }
+
+  if (url.pathname === "/api/plaza/send" && req.method === "POST") {
+    json(res, 200, { ok: true, gift: { items: { oranBerry: 1 } } });
+    return;
+  }
+  if (url.pathname === "/api/status" && req.method === "GET") {
+    json(res, 200, { status: "on", full: false, closed: false });
+    return;
+  }
+  if (url.pathname === "/api/channels" && req.method === "GET") {
+    json(res, 200, { channels: [0], budget: 0, full: false });
+    return;
+  }
+
+  if (url.pathname === "/api/local-roms" && req.method === "GET") {
+    const dir = path.join(root, "roms-source");
+    const files = fs.existsSync(dir)
+      ? fs.readdirSync(dir).filter((name) => fs.statSync(path.join(dir, name)).isFile()).map((name) => ({
+        name,
+        url: `/roms-source/${encodeURIComponent(name)}`,
+        size: fs.statSync(path.join(dir, name)).size,
+      }))
+      : [];
+    json(res, 200, { files });
+    return;
+  }
+
+  if (url.pathname === "/api/local-cache-status" && req.method === "GET") {
+    const assetsDir = path.join(root, "assets");
+    json(res, 200, {
+      ...worldWarmStatus,
+      inflight: inflightAssets.size,
+      cachedWorldChunks: fs.existsSync(assetsDir)
+        ? fs.readdirSync(assetsDir).filter((name) => /^world-.*\.js$/.test(name)).length
+        : 0,
+    });
+    return;
+  }
+
+  if (url.pathname === "/api/world/edits") {
+    const region = url.searchParams.get("region") ?? "";
+    if (req.method === "GET") {
+      const rows = region ? (worldEdits.get(region)?.rows ?? []) : [];
+      const at = region ? (worldEdits.get(region)?.at ?? 0) : 0;
+      res.writeHead(200, { "content-type": "application/x-ndjson", "cache-control": "no-store" });
+      res.end(`${JSON.stringify({ at, finished: true, region, rows })}\n`);
+      return;
+    }
+    if (req.method === "PUT") {
+      const targetRegion = body?.region ?? region;
+      const rows = Array.isArray(body?.rows) ? body.rows : [];
+      if (!targetRegion) { json(res, 400, { reason: "region required" }); return; }
+      const at = Date.now();
+      worldEdits.set(targetRegion, { at, rows });
+      saveMap("world-edits", worldEdits);
+      json(res, 200, { at, regions: [{ region: targetRegion }] });
+      return;
+    }
+  }
+
+  if (url.pathname === "/api/safety") {
+    const account = auth(req);
+    if (!account) { json(res, 401, { reason: "login required" }); return; }
+    if (req.method === "GET") {
+      json(res, 200, { ok: true, rules: safetyRules.get(account.username) ?? {}, locked: false });
+      return;
+    }
+    if (req.method === "PUT") {
+      safetyRules.set(account.username, body?.rules ?? body ?? {});
+      saveMap("safety", safetyRules);
+      json(res, 200, { ok: true, locked: false });
+      return;
+    }
+  }
+
+  if (url.pathname === "/api/letters") {
+    const account = auth(req);
+    if (!account) { json(res, 401, { reason: "login required" }); return; }
+    const userLetters = letters.get(account.username) ?? [];
+    json(res, 200, { ok: true, letters: userLetters });
+    return;
+  }
+
+  if (url.pathname === "/api/letter") {
+    const account = auth(req);
+    if (!account) { json(res, 401, { reason: "login required" }); return; }
+    if (req.method === "POST") {
+      const recipient = (body?.to ?? "").replace(/^@/, "").toLowerCase();
+      const senderChar = characters.get(body?.char ?? "");
+      const newLetter = {
+        id: crypto.randomBytes(8).toString("hex"),
+        user: account.username,
+        name: senderChar?.name ?? account.username,
+        text: body?.text ?? "",
+        react: body?.react ?? null,
+        at: Date.now(),
+        grp: null,
+      };
+      const current = letters.get(recipient) ?? [];
+      letters.set(recipient, [...current, newLetter]);
+      saveMap("letters", letters);
+
+      notifyPlayer(recipient, { t: "letter" });
+      notifyPlayer(recipient, { t: "mail", n: 1, char: recipient });
+      json(res, 200, { ok: true });
+      return;
+    }
+  }
+
+  if (url.pathname === "/api/world-events") {
+    if (req.method === "GET") { json(res, 200, { events: [...worldEvents.values()] }); return; }
+    if (req.method === "PUT") {
+      const id = String(body?.id ?? crypto.randomBytes(8).toString("hex"));
+      const previous = worldEvents.get(id) ?? {};
+      const event = {
+        ...previous,
+        id,
+        type: body?.type ?? previous.type ?? "event",
+        region: body?.region ?? previous.region ?? "",
+        state: body?.state ?? previous.state ?? "active",
+        updatedAt: Date.now(),
+      };
+      if (typeof body?.title === "string") event.title = body.title.slice(0, 120);
+      if (typeof body?.text === "string") event.text = body.text.slice(0, 1000);
+      const starts = Number(body?.starts);
+      const ends = Number(body?.ends);
+      if (Number.isFinite(starts) && Number.isFinite(ends) && ends > starts) {
+        event.starts = starts;
+        event.ends = ends;
+      }
+      worldEvents.set(id, event);
+      saveMap("world-events", worldEvents);
+      json(res, 200, { ok: true, event: worldEvents.get(id) }); return;
+    }
+  }
+
+  if (url.pathname === "/api/grace") {
+    const account = auth(req);
+    if (!account) { json(res, 401, { reason: "login required" }); return; }
+    json(res, 200, { ok: true, tickets: null });
+    return;
+  }
+
+  if (url.pathname === "/api/stalls") {
+    const place = url.searchParams.get("place") ?? "";
+    json(res, 200, { ok: true, place, list: stalls.get(place) ?? [] });
+    return;
+  }
+
+  if (url.pathname === "/api/stall") {
+    const account = auth(req);
+    if (!account) { json(res, 401, { reason: "login required" }); return; }
+    const op = body?.op ?? "open";
+    const place = body?.place ?? "world-kanto";
+    const current = stalls.get(place) ?? [];
+    const rev = (body?.rev ?? 0) + 1;
+
+    if (op === "open") {
+      const stall = {
+        id: body?.id ?? crypto.randomBytes(6).toString("hex"),
+        char: body?.char ?? "",
+        title: body?.title ?? "Player Stall",
+        place,
+        x: body?.x ?? 0,
+        z: body?.z ?? 0,
+        f: body?.f ?? 0,
+        keeper: body?.keeper ?? null,
+        lots: body?.lots ?? [],
+        till: 0,
+        updatedAt: Date.now(),
+      };
+      const next = [...current.filter((x) => x.char !== stall.char), stall];
+      stalls.set(place, next);
+      saveMap("stalls", stalls);
+      broadcastToRoom(place, { t: "stalls", place, list: next });
+      json(res, 200, { ok: true, id: stall.id, why: "stall opened", delta: {}, rev, place, list: next });
+      return;
+    }
+
+    if (op === "close") {
+      const charId = body?.char ?? "";
+      const stall = current.find((x) => x.char === charId || x.id === body?.id);
+      const next = current.filter((x) => x.char !== charId && x.id !== body?.id);
+      stalls.set(place, next);
+      saveMap("stalls", stalls);
+      broadcastToRoom(place, { t: "stalls", place, list: next });
+      json(res, 200, { ok: true, id: stall?.id ?? "closed", why: "stall closed", delta: {}, rev, place, list: next });
+      return;
+    }
+
+    if (op === "till") {
+      const charId = body?.char ?? "";
+      const stall = current.find((x) => x.char === charId || x.id === body?.id);
+      const tillAmount = stall?.till ?? 0;
+      if (stall) stall.till = 0;
+      stalls.set(place, current);
+      saveMap("stalls", stalls);
+      json(res, 200, { ok: true, id: stall?.id ?? "till", why: "till emptied", delta: { money: tillAmount }, rev, place, list: current });
+      return;
+    }
+
+    if (op === "buy") {
+      const stall = current.find((x) => x.id === body?.id);
+      if (!stall) {
+        json(res, 400, { ok: false, why: "Stall no longer open.", text: "This stall is no longer open." });
+        return;
+      }
+      const lotIndex = Number(body?.lot);
+      const lot = stall.lots?.[lotIndex];
+      if (!lot) {
+        json(res, 400, { ok: false, why: "Sold out", text: "That item has already been sold." });
+        return;
+      }
+      const qty = Math.max(1, Math.min(Number(lot.n ?? 1), Number(body?.n ?? 1)));
+      const totalPrice = (lot.price ?? 0) * qty;
+
+      let delta;
+      if (lot.mon) {
+        delta = { money: -totalPrice, give: [lot.mon] };
+        stall.lots.splice(lotIndex, 1);
+      } else {
+        delta = { money: -totalPrice, items: { [lot.item]: qty } };
+        lot.n = (lot.n ?? 1) - qty;
+        if (lot.n <= 0) stall.lots.splice(lotIndex, 1);
+      }
+      stall.till = (stall.till ?? 0) + totalPrice;
+      stalls.set(place, current);
+      saveMap("stalls", stalls);
+
+      const buyerChar = characters.get(body?.char ?? "");
+      const whatName = lot.mon ? (lot.mon.nick || "Pokémon") : (lot.item || "item");
+      notifyPlayer(stall.char, {
+        t: "sold",
+        by: buyerChar?.name ?? "A customer",
+        what: whatName,
+        n: qty,
+        price: totalPrice,
+      });
+
+      broadcastToRoom(place, { t: "stalls", place, list: current });
+      json(res, 200, { ok: true, id: stall.id, why: "bought", delta, rev, place, list: current });
+      return;
+    }
+
+    json(res, 200, { ok: true, place, list: current });
+    return;
+  }
+
+  if (url.pathname === "/api/silph") {
+    const account = auth(req);
+    if (!account) { json(res, 401, { reason: "login required" }); return; }
+    const rev = (body?.rev ?? 0) + 1;
+    const id = "silph_" + Date.now();
+    const ball = body?.ball ?? "pokeBall";
+    const ref = body?.ref ?? {};
+    const delta = {
+      items: { [ball]: -1 },
+      edit: [{ ref, mon: { ball } }],
+      mons: [{ uid: ref.uid, ball }],
+    };
+    json(res, 200, { ok: true, id, why: "Silph Co.: a new ball", delta, rev });
+    return;
+  }
+
+  if (url.pathname === "/api/report") {
+    const reportId = crypto.randomBytes(6).toString("hex");
+    reports.set(reportId, { body, at: Date.now() });
+    saveMap("reports", reports);
+    json(res, 200, { ok: true, id: reportId });
+    return;
+  }
+
+  if (url.pathname === "/api/match" && req.method === "POST") {
+    const account = auth(req);
+    if (!account) { json(res, 401, { reason: "login required" }); return; }
+    const charId = String(body?.char ?? "");
+    const char = characters.get(charId);
+    if (!char) { json(res, 400, { reason: "character not found" }); return; }
+    const place = String(body?.place ?? "");
+    const format = String(body?.format ?? "open");
+    const channel = Number(body?.channel ?? 1);
+
+    let matchedEntry = null;
+    for (const [otherCharId, entry] of matchmakingQueue) {
+      if (otherCharId !== charId && entry.format === format) {
+        matchedEntry = entry;
+        break;
+      }
+    }
+
+    if (matchedEntry) {
+      matchmakingQueue.delete(matchedEntry.char.id);
+      clearTimeout(matchedEntry.timer);
+      const matchId = "m_" + crypto.randomBytes(6).toString("hex");
+
+      json(res, 200, {
+        matched: { user: matchedEntry.account.username, name: matchedEntry.char.name, char: matchedEntry.char.id },
+        challenger: account.username,
+        match: matchId,
+        channel: matchedEntry.channel,
+      });
+
+      json(matchedEntry.res, 200, {
+        matched: { user: account.username, name: char.name, char: char.id },
+        challenger: account.username,
+        match: matchId,
+        channel: matchedEntry.channel,
+      });
+      return;
+    }
+
+    const timer = setTimeout(() => {
+      matchmakingQueue.delete(charId);
+      json(res, 200, { matched: null, text: "Nobody else is looking for a battle right now. Try again in a while!" });
+    }, 10_000);
+
+    req.on("close", () => {
+      if (matchmakingQueue.has(charId)) {
+        clearTimeout(timer);
+        matchmakingQueue.delete(charId);
+      }
+    });
+
+    matchmakingQueue.set(charId, { account, char, place, format, channel, res, timer });
+    return;
+  }
+
+  if (url.pathname === "/api/tale" && req.method === "POST") {
+    const account = auth(req);
+    if (!account) { json(res, 401, { reason: "login required" }); return; }
+    const charId = String(body?.char ?? "");
+    const tid = String(body?.tid ?? "");
+    const current = tales.get(charId) ?? [];
+    current.push({ tid, mon: body?.mon, level: body?.level, won: body?.won, at: Date.now() });
+    tales.set(charId, current);
+    saveMap("tales", tales);
+    json(res, 200, { ok: true });
+    return;
+  }
+
+  if (url.pathname === "/api/tales" && req.method === "GET") {
+    const account = auth(req);
+    if (!account) { json(res, 401, { reason: "login required" }); return; }
+    const charId = url.searchParams.get("char") ?? "";
+    const tids = (url.searchParams.get("tids") ?? "").split(",").filter(Boolean);
+    const userTales = tales.get(charId) ?? [];
+    const result = {};
+    for (const tid of tids) {
+      result[tid] = userTales.filter(t => t.tid === tid);
+    }
+    json(res, 200, { ok: true, tales: result });
+    return;
+  }
+
+  if (url.pathname === "/api/board") {
+    if (req.method === "POST") {
+      const account = auth(req);
+      if (!account) { json(res, 401, { reason: "login required" }); return; }
+      const boardId = String(body?.board ?? body?.id ?? "hall");
+      boards.set(boardId, { ...body, at: Date.now() });
+      saveMap("boards", boards);
+      json(res, 200, { ok: true });
+      return;
+    }
+    if (req.method === "GET") {
+      const boardId = url.searchParams.get("id") ?? "hall";
+      json(res, 200, { ok: true, ...(boards.get(boardId) ?? {}) });
+      return;
+    }
+  }
+
+  if (url.pathname === "/api/ladder" && req.method === "GET") {
+    const charId = url.searchParams.get("char") ?? "";
+    const format = url.searchParams.get("format") ?? "";
+
+    if (charId && !format) {
+      const ratings = {
+        standard: { elo: 1200, wins: 0, losses: 0, streak: 0 },
+        tower: { elo: 1000, wins: 0, losses: 0, streak: 0 },
+        frontier: { elo: 1000, wins: 0, losses: 0, streak: 0 },
+      };
+      const char = characters.get(charId);
+      if (char?.ratings) {
+        Object.assign(ratings, char.ratings);
+      }
+      json(res, 200, { ok: true, ratings });
+      return;
+    }
+
+    if (format) {
+      const ladder = [];
+      let rank = 1;
+      for (const [cId, c] of characters.entries()) {
+        const rating = c?.ratings?.[format]?.elo ?? 1200;
+        ladder.push({
+          rank: rank++,
+          id: cId,
+          user: c.user,
+          name: c.name,
+          rating,
+          streak: c?.ratings?.[format]?.streak ?? 0,
+        });
+      }
+      ladder.sort((a, b) => b.rating - a.rating);
+      ladder.forEach((item, idx) => { item.rank = idx + 1; });
+      const you = charId ? ladder.find((x) => x.id === charId) || { rank: ladder.length + 1, rating: 1200, streak: 0 } : null;
+      json(res, 200, { ok: true, format, ladder: ladder.slice(0, 50), you });
+      return;
+    }
+
+    json(res, 200, { ok: true, ladder: [] });
+    return;
+  }
+
+  if (url.pathname === "/api/card" && req.method === "GET") {
+    const targetUser = (url.searchParams.get("user") ?? "").trim();
+    if (!targetUser) {
+      json(res, 400, { reason: "user parameter required" });
+      return;
+    }
+    const charList = [...characters.values()].filter((c) => c.user.toLowerCase() === targetUser.toLowerCase());
+    const leadChar = charList[0];
+    const badgesCount = leadChar?.badges ? (Array.isArray(leadChar.badges) ? leadChar.badges.length : Object.keys(leadChar.badges).length) : 0;
+    const dexCount = leadChar?.dex ? (Array.isArray(leadChar.dex) ? leadChar.dex.length : Object.keys(leadChar.dex).length) : 0;
+
+    const cardLines = [
+      `Badges: ${badgesCount}`,
+      `Pokédex: ${dexCount}`,
+      `PvP Rating: ${leadChar?.ratings?.standard?.elo ?? 1200}`,
+      `Guild: ${leadChar?.guild || (typeof guilds.get(leadChar?.id)?.guild === "object" ? guilds.get(leadChar?.id)?.guild?.name : guilds.get(leadChar?.id)?.guild) || "None"}`,
+    ];
+
+    json(res, 200, {
+      ok: true,
+      name: leadChar?.name || targetUser,
+      user: targetUser,
+      card: cardLines,
+    });
+    return;
+  }
+
+
+  return res.writableEnded;
+}

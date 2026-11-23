@@ -1,0 +1,121 @@
+import { users, tokens, accountCreationAttempts, regionWeather, weatherFamilies, worldEvents } from "./state.js";
+import { GAME_EPOCH, GAME_DAY_MS, GAME_SEASON_MS, GAME_SEASONS } from "./config.js";
+import { broadcastToRoom } from "./rooms.js";
+
+export function json(res, status, value) {
+  res.writeHead(status, {
+    "content-type": "application/json",
+    "cache-control": "no-store",
+  });
+  res.end(JSON.stringify(value));
+}
+
+export function readJson(req) {
+  return new Promise((resolve, reject) => {
+    let data = "";
+    req.on("data", (chunk) => {
+      data += chunk;
+      if (data.length > 5_000_000) {
+        reject(new Error("body too large"));
+        req.destroy();
+      }
+    });
+    req.on("end", () => {
+      try { resolve(data ? JSON.parse(data) : {}); }
+      catch (e) { reject(e); }
+    });
+  });
+}
+
+export function auth(req) {
+  const value = req.headers.authorization ?? "";
+  const token = value.startsWith("Bearer ") ? value.slice(7) : "";
+  return tokens.get(token) ?? null;
+}
+
+export function allowAccountCreation(req, res) {
+  const ip = req.socket.remoteAddress || "local";
+  const now = Date.now();
+  const attempts = accountCreationAttempts.get(ip) || { count: 0, resetAt: now + 60000 };
+  if (now > attempts.resetAt) {
+    attempts.count = 0;
+    attempts.resetAt = now + 60000;
+  }
+  if (attempts.count >= 5) {
+    json(res, 429, { reason: "Too many account creation attempts. Try again in a minute." });
+    return false;
+  }
+  attempts.count++;
+  accountCreationAttempts.set(ip, attempts);
+  return true;
+}
+
+export function getUserRoles(username) {
+  const lower = String(username || "").toLowerCase();
+  const user = users.get(lower);
+  return Array.isArray(user?.roles) ? user.roles : ["player"];
+}
+
+export function isStaff(usernameOrAccount) {
+  const username = typeof usernameOrAccount === "string" ? usernameOrAccount : usernameOrAccount?.username;
+  if (!username) return false;
+  const roles = getUserRoles(username);
+  return roles.some(r => ["admin", "mod", "gm", "editor", "cm"].includes(r));
+}
+
+export function getStaffBadge(roles) {
+  if (!Array.isArray(roles)) return undefined;
+  if (roles.includes("admin")) return "admin";
+  if (roles.includes("mod") || roles.includes("gm")) return "gm";
+  if (roles.includes("cm")) return "cm";
+  return undefined;
+}
+
+export function weatherValue(sky) {
+  if (Array.isArray(sky) && Number.isInteger(sky[0]) && Number.isInteger(sky[1])) {
+    return [sky[0], sky[1]];
+  }
+  const family = weatherFamilies.get(String(sky ?? "clear").toLowerCase());
+  return family === undefined ? [0, 0] : [family, family === 0 ? 0 : 1];
+}
+
+export function getWeather(region) {
+  if (!regionWeather.has(region)) {
+    regionWeather.set(region, [0, 0]);
+  }
+  return [...regionWeather.get(region)];
+}
+
+export function setWeather(region, sky) {
+  const value = weatherValue(sky);
+  regionWeather.set(region, value);
+  broadcastToRoom(region, { t: "sky", sky: [...value] });
+}
+
+export function calendarEvents(now = Date.now()) {
+  const seasonCycle = Math.floor((now - GAME_EPOCH) / GAME_SEASON_MS);
+  const seasonIndex = ((seasonCycle % GAME_SEASONS.length) + GAME_SEASONS.length) % GAME_SEASONS.length;
+  const season = GAME_SEASONS[seasonIndex];
+  const seasonStarts = GAME_EPOCH + seasonCycle * GAME_SEASON_MS;
+  const configured = [...worldEvents.values()]
+    .filter((event) => event.title && Number.isFinite(event.starts) && Number.isFinite(event.ends) && event.ends > now && ["active", "scheduled"].includes(event.state))
+    .map(({ id, title, text, starts, ends }) => ({ id, title, text, starts, ends }));
+
+  return [
+    {
+      id: "welcome_festival",
+      title: "Trainer Welcome Festival",
+      text: "Double EXP and friendly battles across all regions!",
+      starts: now - 3600_000,
+      ends: now + 86400_000 * 365,
+    },
+    {
+      id: `season_${season.toLowerCase()}_migration`,
+      title: `${season} Pokemon Migration`,
+      text: `Wild encounter weights favor ${season.toLowerCase()} species this season; active species also shift with the shared day-night clock.`,
+      starts: seasonStarts,
+      ends: seasonStarts + GAME_SEASON_MS,
+    },
+    ...configured,
+  ];
+}

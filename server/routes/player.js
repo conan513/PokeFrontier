@@ -1,0 +1,419 @@
+import crypto from "node:crypto";
+import { sqlite, saves, quests, npcState, parties, battles, trades, friends, guilds, guildInvites, mounts, gymState, economy, accountBoxes, saveMap, characters, rooms, battleMoves } from "../state.js";
+import { json, auth } from "../utils.js";
+import { notifyPlayer } from "../rooms.js";
+
+export async function handlePlayerRoutes(req, res, url, body) {
+  if (url.pathname === "/api/save" && ["GET", "PUT", "DELETE"].includes(req.method)) {
+    const account = auth(req);
+    if (!account) { json(res, 401, { reason: "login required" }); return; }
+    const char = url.searchParams.get("char");
+    const slot = url.searchParams.get("slot") ?? "MAIN";
+    if (!char || characters.get(char)?.user !== account.username) { json(res, 403, { reason: "wrong character" }); return; }
+    const key = `${char}:${slot}`;
+    if (req.method === "DELETE") {
+      saves.delete(key);
+      saveMap("saves", saves);
+      json(res, 200, { resetAt: Date.now() });
+      return;
+    }
+    if (req.method === "PUT") {
+      const current = saves.get(key);
+      const rev = (current?.rev ?? 0) + 1;
+      saves.set(key, { rev, data: body?.data, savedAt: Date.now(), slot });
+      saveMap("saves", saves);
+      json(res, 200, { rev, own: true });
+      return;
+    }
+    const save = saves.get(key);
+    if (!save) { json(res, 404, { reason: "no save" }); return; }
+    json(res, 200, { ...save, resetAt: 0 });
+    return;
+  }
+
+  if (url.pathname === "/api/quests") {
+    const account = auth(req);
+    if (!account) { json(res, 401, { reason: "login required" }); return; }
+    const char = url.searchParams.get("char") ?? "";
+    if (req.method === "GET") { json(res, 200, { quests: quests.get(char) ?? [], npc: npcState.get(char) ?? {} }); return; }
+    if (req.method === "PUT") {
+      quests.set(char, Array.isArray(body?.quests) ? body.quests : []);
+      npcState.set(char, body?.npc ?? {});
+      saveMap("quests", quests);
+      saveMap("npc-state", npcState);
+      json(res, 200, { ok: true });
+      return;
+    }
+  }
+
+  if (url.pathname === "/api/party") {
+    const account = auth(req);
+    if (!account) { json(res, 401, { reason: "login required" }); return; }
+    const char = url.searchParams.get("char") ?? "";
+    if (req.method === "GET") { json(res, 200, { party: parties.get(char) ?? [] }); return; }
+    if (req.method === "PUT") {
+      parties.set(char, Array.isArray(body?.members) ? body.members : []);
+      saveMap("parties", parties);
+      json(res, 200, { ok: true, members: parties.get(char) });
+      return;
+    }
+  }
+
+  if (url.pathname === "/api/battles") {
+    const account = auth(req);
+    if (!account) { json(res, 401, { reason: "login required" }); return; }
+    const char = url.searchParams.get("char") ?? "";
+    if (!char || characters.get(char)?.user !== account.username) { json(res, 403, { reason: "wrong character" }); return; }
+    if (req.method === "GET") { json(res, 200, { battle: battles.get(char) ?? null }); return; }
+    if (req.method === "PUT") {
+      const existing = battles.get(char);
+      if (!existing) {
+        const battle = { id: crypto.randomBytes(8).toString("hex"), char, phase: "active", players: [char], state: { enemyHp: 57, playerHp: 57, turn: 0, enemy: body?.enemy ?? { species: "Rattata", level: 5 } }, updatedAt: Date.now() };
+        battles.set(char, battle);
+        saveMap("battles", battles);
+        json(res, 200, battle);
+        return;
+      }
+      if (body?.action) {
+        if (existing.phase !== "active") { json(res, 409, { reason: "battle is not active", battle: existing }); return; }
+        const move = battleMoves.get(String(body.action.move ?? ""));
+        if (!move) { json(res, 400, { reason: "unknown move" }); return; }
+        const damage = move.category === "status" ? 0 : Math.max(1, move.power - 5);
+        const state = existing.state ?? {};
+        const hp = Math.max(0, Number(state.enemyHp ?? 57) - damage);
+        const aiDamage = hp <= 0 ? 0 : 3 + (Number(state.turn ?? 0) % 5);
+        const playerHp = Math.max(0, Number(state.playerHp ?? 57) - aiDamage);
+        const turn = Number(state.turn ?? 0) + 1;
+        const updated = { ...existing, phase: hp <= 0 ? "won" : playerHp <= 0 ? "lost" : "active", state: { ...state, enemyHp: hp, playerHp, turn, lastAction: { move: body.action.move, power: move.power }, aiAction: hp <= 0 ? null : { move: "Tackle", power: aiDamage } }, updatedAt: Date.now() };
+        battles.set(char, updated);
+        saveMap("battles", battles);
+        json(res, 200, updated);
+        return;
+      }
+    }
+  }
+
+  if (url.pathname === "/api/trades") {
+    const account = auth(req);
+    if (!account) { json(res, 401, { reason: "login required" }); return; }
+    const normalizeOffer = (offer = {}) => ({
+      pokemonUid: typeof offer.pokemonUid === "string" ? offer.pokemonUid : null,
+      money: Number.isSafeInteger(offer.money) && offer.money > 0 ? offer.money : 0,
+    });
+    if (req.method === "POST") {
+      const from = String(body?.char ?? "");
+      const to = String(body?.to ?? "");
+      if (characters.get(from)?.user !== account.username || !characters.has(to) || from === to) {
+        json(res, 403, { reason: "invalid trade participants" });
+        return;
+      }
+      const id = crypto.randomBytes(12).toString("hex");
+      const trade = { id, participants: [from, to], offers: { [from]: normalizeOffer(body?.offer) }, accepted: [], state: "open", createdAt: Date.now() };
+      trades.set(id, trade);
+      saveMap("trades", trades);
+      json(res, 201, { trade });
+      return;
+    }
+    const char = url.searchParams.get("char") ?? "";
+    if (req.method === "GET") { json(res, 200, { trade: trades.get(char) ?? null }); return; }
+    if (req.method === "PUT") {
+      trades.set(char, { char, offer: body?.offer ?? null, state: body?.state ?? "pending", updatedAt: Date.now() });
+      saveMap("trades", trades);
+      json(res, 200, { ok: true, trade: trades.get(char) });
+      return;
+    }
+  }
+
+  if (url.pathname.startsWith("/api/trades/") && url.pathname.endsWith("/accept") && req.method === "POST") {
+    const account = auth(req);
+    if (!account) { json(res, 401, { reason: "login required" }); return; }
+    const id = url.pathname.split("/").at(-2);
+    const char = String(body?.char ?? "");
+    const trade = trades.get(id);
+    if (!trade || !trade.participants.includes(char) || characters.get(char)?.user !== account.username) {
+      json(res, 404, { reason: "trade not found" });
+      return;
+    }
+    if (trade.state !== "open") { json(res, 409, { reason: "trade is not open", trade }); return; }
+    trade.offers[char] = body?.offer ? {
+      pokemonUid: typeof body.offer.pokemonUid === "string" ? body.offer.pokemonUid : null,
+      money: Number.isSafeInteger(body.offer.money) && body.offer.money > 0 ? body.offer.money : 0,
+    } : (trade.offers[char] ?? { pokemonUid: null, money: 0 });
+    trade.accepted = [...new Set([...trade.accepted, char])];
+    if (trade.accepted.length < 2) {
+      trades.set(id, trade);
+      saveMap("trades", trades);
+      json(res, 200, { ok: true, settled: false, trade });
+      return;
+    }
+
+    const [first, second] = trade.participants;
+    const firstKey = `${first}:MAIN`;
+    const secondKey = `${second}:MAIN`;
+    const firstSave = saves.get(firstKey);
+    const secondSave = saves.get(secondKey);
+    if (!firstSave?.data || !secondSave?.data) {
+      json(res, 409, { reason: "both trainers need a cloud save before trading" });
+      return;
+    }
+    const firstData = structuredClone(firstSave.data);
+    const secondData = structuredClone(secondSave.data);
+    const firstOffer = trade.offers[first] ?? { pokemonUid: null, money: 0 };
+    const secondOffer = trade.offers[second] ?? { pokemonUid: null, money: 0 };
+
+    const removePokemon = (data, uid) => {
+      if (!uid) return null;
+      for (const field of ["party", "box"]) {
+        const list = Array.isArray(data[field]) ? data[field] : [];
+        const index = list.findIndex((mon) => mon?.uid === uid);
+        if (index >= 0) return list.splice(index, 1)[0];
+      }
+      return null;
+    };
+    const addPokemon = (data, mon) => {
+      if (!mon) return;
+      data.party = Array.isArray(data.party) ? data.party : [];
+      data.box = Array.isArray(data.box) ? data.box : [];
+      (data.party.length < 6 ? data.party : data.box).push(mon);
+    };
+    const firstMon = removePokemon(firstData, firstOffer.pokemonUid);
+    const secondMon = removePokemon(secondData, secondOffer.pokemonUid);
+    if ((firstOffer.pokemonUid && !firstMon) || (secondOffer.pokemonUid && !secondMon)) {
+      json(res, 409, { reason: "offered Pokémon no longer belongs to the offering trainer" });
+      return;
+    }
+    firstData.progress = firstData.progress && typeof firstData.progress === "object" ? firstData.progress : {};
+    secondData.progress = secondData.progress && typeof secondData.progress === "object" ? secondData.progress : {};
+    const firstMoney = Number(firstData.progress.money ?? 0);
+    const secondMoney = Number(secondData.progress.money ?? 0);
+    if (firstMoney < firstOffer.money || secondMoney < secondOffer.money) {
+      json(res, 409, { reason: "not enough money for the accepted offer" });
+      return;
+    }
+    addPokemon(firstData, secondMon);
+    addPokemon(secondData, firstMon);
+    firstData.progress.money = firstMoney - firstOffer.money + secondOffer.money;
+    secondData.progress.money = secondMoney - secondOffer.money + firstOffer.money;
+
+    const now = Date.now();
+    const nextSaves = new Map(saves);
+    nextSaves.set(firstKey, { ...firstSave, data: firstData, rev: (firstSave.rev ?? 0) + 1, savedAt: now });
+    nextSaves.set(secondKey, { ...secondSave, data: secondData, rev: (secondSave.rev ?? 0) + 1, savedAt: now });
+    const completedTrade = { ...trade, state: "settled", settledAt: now };
+    const nextTrades = new Map(trades);
+    nextTrades.set(id, completedTrade);
+    sqlite.db.transaction(() => {
+      sqlite.set("saves", Object.fromEntries(nextSaves));
+      sqlite.set("trades", Object.fromEntries(nextTrades));
+    })();
+    saves.clear();
+    for (const [key, value] of nextSaves) saves.set(key, value);
+    trades.set(id, completedTrade);
+    json(res, 200, { ok: true, settled: true, trade: completedTrade });
+    return;
+  }
+
+  if (url.pathname === "/api/friends") {
+    const account = auth(req);
+    if (!account) { json(res, 401, { reason: "login required" }); return; }
+    const userKey = account.username;
+    const current = friends.get(userKey) ?? [];
+
+    if (req.method === "GET") {
+      json(res, 200, { ok: true, friends: current, code: userKey });
+      return;
+    }
+    if (req.method === "POST") {
+      const targetUser = (body?.user ?? "").replace(/^@/, "").toLowerCase();
+      if (!targetUser) {
+        json(res, 400, { ok: false, reason: "invalid user" });
+        return;
+      }
+      const existing = current.find((f) => f.user?.toLowerCase() === targetUser);
+      let next;
+      if (existing) {
+        next = current;
+      } else {
+        next = [...current, { user: targetUser, state: "friend", where: null }];
+        friends.set(userKey, next);
+        saveMap("friends", friends);
+      }
+      notifyPlayer(targetUser, { t: "friend-request", user: userKey });
+      json(res, 200, { ok: true, state: "friend", user: targetUser, friends: next });
+      return;
+    }
+    if (req.method === "DELETE") {
+      const targetUser = (url.searchParams.get("user") ?? "").replace(/^@/, "").toLowerCase();
+      const next = current.filter((f) => f.user?.toLowerCase() !== targetUser);
+      friends.set(userKey, next);
+      saveMap("friends", friends);
+      json(res, 200, { ok: true, friends: next });
+      return;
+    }
+    if (req.method === "PUT") {
+      friends.set(userKey, Array.isArray(body?.friends) ? body.friends : []);
+      saveMap("friends", friends);
+      json(res, 200, { ok: true, friends: friends.get(userKey) });
+      return;
+    }
+  }
+
+  if (url.pathname === "/api/guild") {
+    const account = auth(req);
+    if (!account) { json(res, 401, { reason: "login required" }); return; }
+    const char = url.searchParams.get("char") ?? "";
+    if (req.method === "GET") {
+      const gEntry = guilds.get(char);
+      const currentGuildName = typeof gEntry?.guild === "object" ? gEntry?.guild?.name : gEntry?.guild;
+      if (!currentGuildName) {
+        json(res, 200, {
+          guild: null,
+          role: null,
+          invites: guildInvites.get(char) ?? []
+        });
+        return;
+      }
+
+      const isLeader = gEntry.role === "Leader" || gEntry.role === "leader" || gEntry.leader === true || gEntry.guild?.leads === true;
+      const members = [];
+      for (const [cId, entry] of guilds.entries()) {
+        const entryGName = typeof entry?.guild === "object" ? entry?.guild?.name : entry?.guild;
+        if (entryGName && entryGName.toLowerCase() === currentGuildName.toLowerCase()) {
+          const charData = characters.get(cId);
+          const entryIsLead = entry.role === "Leader" || entry.role === "leader" || entry.leader === true || entry.guild?.leads === true;
+          members.push({
+            name: charData?.name || cId,
+            user: charData?.user || "",
+            leader: entryIsLead
+          });
+        }
+      }
+
+      const selfChar = characters.get(char);
+      if (!members.some(m => m.name === (selfChar?.name || char))) {
+        members.push({
+          name: selfChar?.name || char,
+          user: account.username,
+          leader: isLeader
+        });
+      }
+
+      json(res, 200, {
+        ok: true,
+        guild: {
+          name: currentGuildName,
+          leads: isLeader
+        },
+        role: isLeader ? "Leader" : (gEntry.role || "Member"),
+        members,
+        invites: []
+      });
+      return;
+    }
+    if (req.method === "PUT") {
+      const gName = typeof body?.guild === "object" ? body?.guild?.name : body?.guild;
+      const isLead = body?.role === "Leader" || body?.role === "leader" || body?.leader === true || body?.guild?.leads === true;
+      guilds.set(char, {
+        guild: gName ?? null,
+        role: body?.role ?? (isLead ? "Leader" : "Member"),
+        leader: isLead,
+        updatedAt: Date.now()
+      });
+      saveMap("guilds", guilds);
+      json(res, 200, { ok: true, guild: guilds.get(char) }); return;
+    }
+  }
+
+  if (url.pathname === "/api/mounts") {
+    const account = auth(req);
+    if (!account) { json(res, 401, { reason: "login required" }); return; }
+    const char = url.searchParams.get("char") ?? "";
+    if (req.method === "GET") { json(res, 200, mounts.get(char) ?? { riding: false, flying: false, species: null }); return; }
+    if (req.method === "PUT") {
+      mounts.set(char, { riding: body?.riding === true, flying: body?.flying === true, species: body?.species ?? null, place: body?.place ?? "", updatedAt: Date.now() });
+      saveMap("mounts", mounts);
+      json(res, 200, { ok: true, mount: mounts.get(char) }); return;
+    }
+  }
+
+  if (url.pathname === "/api/gym-state") {
+    const account = auth(req);
+    if (!account) { json(res, 401, { reason: "login required" }); return; }
+    const char = url.searchParams.get("char") ?? "";
+    if (req.method === "GET") { json(res, 200, gymState.get(char) ?? { badges: [], league: null, tower: null }); return; }
+    if (req.method === "PUT") {
+      gymState.set(char, { badges: Array.isArray(body?.badges) ? body.badges : [], league: body?.league ?? null, tower: body?.tower ?? null, updatedAt: Date.now() });
+      saveMap("gym-state", gymState);
+      json(res, 200, { ok: true, state: gymState.get(char) }); return;
+    }
+  }
+
+  if (url.pathname === "/api/economy") {
+    const account = auth(req);
+    if (!account) { json(res, 401, { reason: "login required" }); return; }
+    const char = url.searchParams.get("char") ?? "";
+    if (req.method === "GET") { json(res, 200, economy.get(char) ?? { money: 3000, stall: null, inventory: [] }); return; }
+    if (req.method === "PUT") {
+      economy.set(char, { money: Number(body?.money ?? 3000), stall: body?.stall ?? null, inventory: Array.isArray(body?.inventory) ? body.inventory : [], updatedAt: Date.now() });
+      saveMap("economy", economy);
+      json(res, 200, { ok: true, economy: economy.get(char) }); return;
+    }
+  }
+
+  if (url.pathname === "/api/account-box") {
+    const account = auth(req);
+    if (!account) { json(res, 401, { reason: "login required" }); return; }
+    if (req.method === "GET") {
+      json(res, 200, { ok: true, list: accountBoxes.get(account.username) ?? [] });
+      return;
+    }
+    if (req.method === "POST") {
+      const current = accountBoxes.get(account.username) ?? [];
+      const rev = (body?.rev ?? 0) + 1;
+      const id = "acctbox_" + Date.now();
+
+      if (body?.put) {
+        const mon = body.put.mon || body.put.rec;
+        const entry = {
+          uid: body.put.uid ?? (mon?.uid || crypto.randomBytes(6).toString("hex")),
+          mon: mon,
+          by: account.username,
+          byChar: body.char ?? "",
+          at: Date.now(),
+        };
+        const next = [...current, entry];
+        accountBoxes.set(account.username, next);
+        saveMap("account-boxes", accountBoxes);
+        const delta = {
+          take: [{ from: body.put.from ?? "box", uid: entry.uid, i: body.put.i ?? 0 }],
+        };
+        json(res, 200, { ok: true, id, why: "Account Box: put in", delta, rev });
+        return;
+      }
+
+      if (body?.take) {
+        const uid = body.take.uid;
+        const index = current.findIndex((x) => x.uid === uid || x.mon?.uid === uid);
+        if (index === -1) {
+          json(res, 400, { ok: false, why: "not found", text: "That Pokémon is no longer in the Account Box." });
+          return;
+        }
+        const mon = current[index].mon;
+        const next = current.filter((_, i) => i !== index);
+        accountBoxes.set(account.username, next);
+        saveMap("account-boxes", accountBoxes);
+        const delta = {
+          give: [mon],
+        };
+        json(res, 200, { ok: true, id, why: "Account Box: take out", delta, rev });
+        return;
+      }
+
+      json(res, 200, { ok: true, list: current });
+      return;
+    }
+  }
+
+
+  return res.writableEnded;
+}

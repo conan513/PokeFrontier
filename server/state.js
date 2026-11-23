@@ -1,0 +1,157 @@
+import fs from "node:fs";
+import path from "node:path";
+import { SqliteStore } from "../sqlite-store.mjs";
+import { dataDir } from "./config.js";
+
+export const sqlite = new SqliteStore(dataDir);
+
+export function loadMap(name) {
+  try {
+    const sqliteValue = sqlite.get(name);
+    if (sqliteValue) return new Map(Object.entries(sqliteValue));
+  } catch { }
+  const file = path.join(dataDir, `${name}.json`);
+  if (!fs.existsSync(file)) return new Map();
+  try { return new Map(Object.entries(JSON.parse(fs.readFileSync(file, "utf8")))); }
+  catch { return new Map(); }
+}
+
+export function saveMap(name, map) {
+  sqlite.set(name, Object.fromEntries(map));
+}
+
+export const users = loadMap("users");
+export const characters = loadMap("characters");
+export const saves = loadMap("saves");
+export const worldEdits = loadMap("world-edits");
+export const rooms = new Map();
+export const tokens = new Map();
+export const pendingDuels = new Map();
+export const pendingPartyInvites = new Map();
+export const pendingSocialInvites = new Map();
+export const inflightAssets = new Map();
+export const worldWarmStatus = { total: 0, cached: 0, failed: 0, done: false };
+export const quests = loadMap("quests");
+export const npcState = loadMap("npc-state");
+export const parties = loadMap("parties");
+export const battles = loadMap("battles");
+export const trades = loadMap("trades");
+export const friends = loadMap("friends");
+export const guilds = loadMap("guilds");
+export const guildInvites = loadMap("guild-invites");
+export const mounts = loadMap("mounts");
+export const gymState = loadMap("gym-state");
+export const economy = loadMap("economy");
+export const worldEvents = loadMap("world-events");
+export const accountBoxes = loadMap("account-boxes");
+export const stalls = loadMap("stalls");
+export const roomPiles = loadMap("piles");
+export const playerMarks = loadMap("marks");
+export const regionMarks = new Map(); // regionKey -> Map(flag -> { ms, expireAt })
+export const activeDigHits = new Map(); // siteId -> { hits: number, by: string }
+export const regionDigSites = new Map(); // regionKey -> Map(siteId -> { backAt: number, by: string|null })
+
+export const cosmetics = loadMap("cosmetics");
+export const cosmeticsDrafts = loadMap("cosmetics-drafts");
+export const editDrafts = loadMap("edit-drafts");
+export const rewardPoints = loadMap("rp");
+export const reports = loadMap("reports");
+export const letters = loadMap("letters");
+export const safetyRules = loadMap("safety");
+export const charWardrobes = loadMap("char-wardrobes");
+export const homeLeases = loadMap("home-leases");
+export const homeLayouts = loadMap("home-layouts");
+export const homeStations = loadMap("home-stations");
+export const charQuests = loadMap("char-quests");
+
+export function formatQuestList(list) {
+  if (!Array.isArray(list)) return [];
+  return list.map(item => {
+    if (Array.isArray(item)) return item;
+    const q = item.quest || "";
+    const stage = item.stage || "done";
+    const chose = Array.isArray(item.chose) ? item.chose : Object.entries(item.chose || {});
+    const parts = item.parts || item.done || [];
+    const lv = item.level || item.lv || 0;
+    return [q, stage, chose, parts, lv];
+  });
+}
+
+export function formatQuestUnlocks(unlocks) {
+  if (!Array.isArray(unlocks)) return [];
+  return unlocks.map(u => {
+    if (Array.isArray(u)) return u;
+    if (typeof u === "string" && u.includes(".")) {
+      const idx = u.indexOf(".");
+      return [u.slice(0, idx), u.slice(idx + 1)];
+    }
+    return [String(u), "1"];
+  });
+}
+
+// Normalize any existing quest records in database
+for (const [cId, qs] of charQuests.entries()) {
+  if (qs) {
+    if (Array.isArray(qs.list)) qs.list = formatQuestList(qs.list);
+    if (Array.isArray(qs.unlocks)) qs.unlocks = formatQuestUnlocks(qs.unlocks);
+  }
+}
+saveMap("char-quests", charQuests);
+
+export const charFactions = loadMap("char-factions");
+export const daycareState = loadMap("daycare-state");
+export const activeTrades = new Map();
+export const mutedUsers = new Map();
+export const loginAttempts = new Map();
+export const accountCreationAttempts = new Map();
+export const activeNpcLocks = new Map();
+
+export let itemSaleData = {};
+try {
+  const itemSaleFile = path.join(dataDir, "item-sale.json");
+  if (fs.existsSync(itemSaleFile)) {
+    itemSaleData = JSON.parse(fs.readFileSync(itemSaleFile, "utf8"));
+  }
+} catch { }
+
+export let gameCornerData = {};
+try {
+  const gcFile = path.join(dataDir, "gamecorner-prizes.json");
+  if (fs.existsSync(gcFile)) {
+    gameCornerData = JSON.parse(fs.readFileSync(gcFile, "utf8"));
+  }
+} catch { }
+
+export let wardrobeData = {};
+try {
+  const wFile = path.join(dataDir, "wardrobe.json");
+  if (fs.existsSync(wFile)) {
+    wardrobeData = JSON.parse(fs.readFileSync(wFile, "utf8"));
+  }
+} catch { }
+
+export const activeDuels = new Map();
+export const matchmakingQueue = new Map();
+export const sbases = loadMap("sbases");
+export const tales = loadMap("tales");
+export const boards = loadMap("boards");
+export const activeParties = new Map();
+export const regionWeather = new Map();
+export const weatherFamilies = new Map([
+  ["clear", 0],
+  ["cloud", 1],
+  ["fog", 2],
+  ["rain", 3],
+  ["sun", 4],
+  ["sand", 5],
+  ["ash", 6],
+  ["snow", 7],
+]);
+
+export const battleMoves = new Map([
+  ["Cosmic Power", { power: 0, category: "status" }],
+  ["AncientPower", { power: 60, category: "special" }],
+  ["Psybeam", { power: 65, category: "special" }],
+  ["Tackle", { power: 40, category: "physical" }],
+  ["Confusion", { power: 50, category: "special" }],
+]);

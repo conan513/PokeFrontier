@@ -1,0 +1,95 @@
+import { WebSocket } from "ws";
+import { rooms, activeTrades, activeParties, activeDuels } from "./state.js";
+
+export function roomKeyFor(region, channel, eventId = "") {
+  return eventId ? `${region}:ev:${eventId}` : `${region}:${channel}`;
+}
+
+export function roomFor(region, channel, eventId = "") {
+  const key = roomKeyFor(region, channel, eventId);
+  if (!rooms.has(key)) {
+    const room = new Map();
+    room.region = region;
+    room.wilds = new Map();
+    rooms.set(key, room);
+  }
+  return rooms.get(key);
+}
+
+export function broadcastToRoom(place, payload) {
+  const jsonStr = JSON.stringify(payload);
+  for (const [roomKey, r] of rooms) {
+    if (roomKey.startsWith(place + ":")) {
+      for (const [, p] of r) {
+        if (p.ws.readyState === WebSocket.OPEN) {
+          p.ws.send(jsonStr);
+        }
+      }
+    }
+  }
+}
+
+export function notifyPlayer(charIdOrUser, payload) {
+  const jsonStr = JSON.stringify(payload);
+  const targetLower = String(charIdOrUser || "").toLowerCase();
+  for (const [, r] of rooms) {
+    for (const [, p] of r) {
+      if (p.char?.id?.toLowerCase() === targetLower || p.char?.user?.toLowerCase() === targetLower) {
+        if (p.ws.readyState === WebSocket.OPEN) {
+          p.ws.send(jsonStr);
+        }
+      }
+    }
+  }
+}
+
+export function findActiveTrade(playerId) {
+  for (const [tradeId, trade] of activeTrades) {
+    if (trade.p1.id === playerId || trade.p2.id === playerId) {
+      const me = trade.p1.id === playerId ? trade.p1 : trade.p2;
+      const other = trade.p1.id === playerId ? trade.p2 : trade.p1;
+      return { trade, me, other };
+    }
+  }
+  return null;
+}
+
+export function findActiveParty(playerId) {
+  for (const [partyId, party] of activeParties) {
+    if (party.members.some(m => m.id === playerId)) {
+      return party;
+    }
+  }
+  return null;
+}
+
+export function broadcastPartyState(party) {
+  const publicMembers = party.members.map(m => ({
+    id: m.id,
+    name: m.name,
+    user: m.user,
+    place: m.place,
+  }));
+  const payload = JSON.stringify({
+    t: "party",
+    op: "state",
+    leader: party.leader,
+    members: publicMembers,
+  });
+  for (const m of party.members) {
+    if (m.ws.readyState === WebSocket.OPEN) {
+      m.ws.send(payload);
+    }
+  }
+}
+
+export function findActiveDuel(playerId) {
+  for (const [duelId, duel] of activeDuels) {
+    if (duel.p1.id === playerId || duel.p2.id === playerId) {
+      const me = duel.p1.id === playerId ? duel.p1 : duel.p2;
+      const foe = duel.p1.id === playerId ? duel.p2 : duel.p1;
+      return { duel, me, foe };
+    }
+  }
+  return null;
+}
