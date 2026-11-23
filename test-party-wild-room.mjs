@@ -102,9 +102,10 @@ try {
   assert.equal(member.messages.filter((message) => message.t === "wd" && message.add?.some((wild) => wild.national === 133)).length, followerSpawnCount, "non-leader clients should not originate party wild spawns");
 
   const syncedPosition = waitFor(member.ws, member.messages, (message) => message.t === "wd" && message.s?.[0]?.[0] === existingWild.id, "leader position update");
-  leader.ws.send(JSON.stringify({ t: "wild", op: "positions", list: [[existingWild.id, 15, 37, 1.4, 1, "", 0, 0, 0.8, 0]] }));
+  leader.ws.send(JSON.stringify({ t: "wild", op: "positions", list: [[existingWild.id, 15, 37, 1.4, 1, "", 0, 0, 0.8, 0, 12345]] }));
   const positionPacket = await syncedPosition;
   assert.deepEqual(positionPacket.s[0].slice(1, 3), [15, 37], "party members should receive leader wild position updates");
+  assert.equal(positionPacket.s[0][10], 12345, "party wild updates should preserve the leader frame timestamp");
 
   const sharedWildId = leaderWild.id;
   const leaderClaim = waitFor(leader.ws, leader.messages, (message) => message.t === "wild" && message.op === "claimed" && message.id === sharedWildId, "leader wild claim");

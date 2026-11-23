@@ -11492,6 +11492,7 @@ var ny = 120,
           {
             a: [e[1], e[2], 0, e[3], 0],
             m: [t.wire.national, e[1], e[2], e[3], e[4]],
+            ...(Number.isFinite(e[10]) ? { ts: e[10] } : {}),
           },
           this.host.now(),
         ));
@@ -12637,7 +12638,6 @@ var Ny = 16,
             (this.pump(performance.now()),
             setTimeout(() => this.pump(performance.now()), 80));
         };
-            syncPartyWildPositions(_H),
         (document.addEventListener(`visibilitychange`, e),
           addEventListener(`blur`, e),
           addEventListener(`focus`, e));
@@ -12846,6 +12846,7 @@ var Ny = 16,
         (this.pump(performance.now()),
         this.draw(e, t),
         this.wilds.frame(e),
+        syncPartyWildPositions(_H),
         this.fights.frame(e),
         this.bouts?.frame(e),
         this.stalls.draw(e, this.host.wd().key, t.clock),
@@ -97301,7 +97302,7 @@ function syncPartyWildPositions(e) {
   let t = G.party();
   if (!t || t.leader !== G.you || !G.inChannel() || e?.wd.key !== R.key) return;
   let a = performance.now();
-  if (a - partyWildSentAt < 400) return;
+  if (a - partyWildSentAt < 46) return;
   let n = new Set(),
     r = [],
     i = !1;
@@ -97340,7 +97341,7 @@ function syncPartyWildPositions(e) {
   G.send({
     t: `wild`,
     op: `positions`,
-    list: r.map((e) => [e.id, e.x, e.z, e.facing, e.anim, ``, 0, 0, e.hp, 0]),
+    list: r.map((e) => [e.id, e.x, e.z, e.facing, e.anim, ``, 0, 0, e.hp, 0, Math.round(a)]),
   });
 }
 function UU() {
@@ -116958,7 +116959,6 @@ function sVe() {
   (oVe(), c6.ensureFamily(z.party.length > 0), c6.step(), Z6.step());
   let e = _H;
   if (!e || R.indoor || !R.key.startsWith(`world:`) || uL.active) return;
-  syncPartyWildPositions(e);
   for (let t = 1; t < z.count; t++) {
     if (
       !z.alive[t] ||

@@ -79,7 +79,7 @@ function processBattle(ctx, message) {
             wire.anim = anim;
             if (Number.isFinite(Number(entry[8]))) wire.hp = Math.max(0, Math.min(1, Number(entry[8])));
             present.add(wildId);
-            positions.push([wildId, x, z, facing, anim, wire.by ?? "", wire.air ?? 0, wire.sh ?? 0, wire.hp ?? 1, wire.lk ?? 0]);
+            positions.push([wildId, x, z, facing, anim, wire.by ?? "", wire.air ?? 0, wire.sh ?? 0, wire.hp ?? 1, wire.lk ?? 0, Number.isFinite(Number(entry[10])) ? Number(entry[10]) : undefined]);
           }
           const removed = [];
           for (const wildId of party.nativeWildIds ?? []) {
