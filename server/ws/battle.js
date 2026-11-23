@@ -30,9 +30,10 @@ function processBattle(ctx, message) {
         const party = findActiveParty(id);
         if (!party) return;
         if (!party.wilds) party.wilds = new Map();
-        const sendPartyWild = (payload) => {
+        const sendPartyWild = (payload, excludeId = null) => {
           const packet = JSON.stringify(payload);
           for (const member of party.members) {
+            if (member.id === excludeId) continue;
             if (member.place && member.place !== currentRegion) continue;
             if (member.ws.readyState === WebSocket.OPEN) member.ws.send(packet);
           }
@@ -49,9 +50,47 @@ function processBattle(ctx, message) {
             if (!wildId || wildId.length > 128 || !Number.isInteger(national) || national < 1 || national > 65535 || !Number.isFinite(x) || !Number.isFinite(z)) continue;
             wilds.set(wildId, { ...entry, id: wildId, national, x, z });
           }
+          const previousWilds = party.wilds;
           party.wilds = wilds;
+          for (const [wildId, wire] of wilds) {
+            if (previousWilds.get(wildId)?.by) wire.by = previousWilds.get(wildId).by;
+          }
+          party.nativeWildIds = new Set(wilds.keys());
           party.wildsRegion = currentRegion;
-          sendPartyWild({ t: "wilds", list: [...wilds.values()] });
+          sendPartyWild({ t: "wilds", list: [...wilds.values()] }, id);
+          return;
+        }
+
+        if (message.op === "positions") {
+          if (party.leader !== id || !Array.isArray(message.list)) return;
+          const present = new Set();
+          const positions = [];
+          for (const entry of message.list.slice(0, 512)) {
+            if (!Array.isArray(entry) || entry.length < 4) continue;
+            const wildId = String(entry[0] ?? "");
+            if (!party.nativeWildIds?.has(wildId)) continue;
+            const wire = party.wilds.get(wildId);
+            if (!wire) continue;
+            const [x, z, facing, anim] = entry.slice(1, 5).map(Number);
+            if (![x, z, facing, anim].every(Number.isFinite)) continue;
+            wire.x = x;
+            wire.z = z;
+            wire.facing = facing;
+            wire.anim = anim;
+            if (Number.isFinite(Number(entry[8]))) wire.hp = Math.max(0, Math.min(1, Number(entry[8])));
+            present.add(wildId);
+            positions.push([wildId, x, z, facing, anim, wire.by ?? "", wire.air ?? 0, wire.sh ?? 0, wire.hp ?? 1, wire.lk ?? 0]);
+          }
+          const removed = [];
+          for (const wildId of party.nativeWildIds ?? []) {
+            if (!present.has(wildId)) {
+              party.nativeWildIds.delete(wildId);
+              party.wilds.delete(wildId);
+              removed.push(wildId);
+            }
+          }
+          if (positions.length) sendPartyWild({ t: "wd", s: positions }, id);
+          if (removed.length) sendPartyWild({ t: "wd", out: removed }, id);
           return;
         }
 

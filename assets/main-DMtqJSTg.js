@@ -12637,6 +12637,7 @@ var Ny = 16,
             (this.pump(performance.now()),
             setTimeout(() => this.pump(performance.now()), 80));
         };
+            syncPartyWildPositions(_H),
         (document.addEventListener(`visibilitychange`, e),
           addEventListener(`blur`, e),
           addEventListener(`focus`, e));
@@ -16568,10 +16569,12 @@ var Ny = 16,
               r = !!n && (!t || t.leader !== n.leader),
               s = n?.members.find((e) => e.id === n.leader)?.place,
               c = !!n && (!s || s === this.region),
+              l = !!n && n.leader === this.you,
               i = r && n.leader === this.you
                 ? [...(_H?.wd.key === this.region ? _H.spawnOf.keys() : [])]
                     .filter((e) => z.alive[e] && z.kind[e] >= 3 && z.owner[e] < 0)
                     .map((e) => ({
+                      actor: e,
                       id: crypto.randomUUID(),
                       national: z.kind[e] - 2,
                       level: z.level[e],
@@ -16586,14 +16589,22 @@ var Ny = 16,
                       nature: z.nature[e],
                     }))
                 : null;
-            (r && this.wilds.end(),
+            (r && (this.wilds.end(), (partyWildActors = new Map())),
               (this.group = n),
               this.keepParty(e.members.length ? (e.tok ?? this.partyTok) : null),
               this.group && c
                 ? (this.wilds.begin(),
-                  this.runFights(!0),
-                  this.inChannel() && this.host.wildsOn?.(this.region, !0),
-                  i && this.send({ t: `wild`, op: `sync`, list: i }))
+                  this.runFights(!l),
+                  this.inChannel() && this.host.wildsOn?.(this.region, !l),
+                  i &&
+                    (i.forEach((e) => partyWildActors.set(e.actor, e.id)),
+                    (partyWildSentAt = 0)),
+                  i &&
+                    this.send({
+                      t: `wild`,
+                      op: `sync`,
+                      list: i.map(({ actor: e, ...t }) => t),
+                    }))
                 : (this.wilds.end(),
                   this.runFights(!1),
                   this.inChannel() && this.host.wildsOn?.(this.region, !1)),
@@ -97280,9 +97291,58 @@ function BU(e, t, n, r, i, a) {
       t >= 0 && !z.safariBits[t] && BK.drop(t);
   }
 }
-var cFe = () => !gH.has(R.key) && !G.wildsDue(R.key),
+var partyWildActors = new Map(),
+  partyWildSentAt = 0,
+  cFe = () => !gH.has(R.key) && !G.wildsDue(R.key),
   VU = null,
   HU = [{ key: `me`, x: 0, z: 0 }];
+function syncPartyWildPositions(e) {
+  if (!G || typeof G.party !== `function` || typeof G.inChannel !== `function`) return;
+  let t = G.party();
+  if (!t || t.leader !== G.you || !G.inChannel() || e?.wd.key !== R.key) return;
+  let a = performance.now();
+  if (a - partyWildSentAt < 400) return;
+  let n = new Set(),
+    r = [],
+    i = !1;
+  for (let a of e.spawnOf.keys()) {
+    if (!z.alive[a] || z.kind[a] < 3 || z.owner[a] >= 0) continue;
+    n.add(a);
+    let o = partyWildActors.get(a);
+    if (!o) {
+      o = crypto.randomUUID();
+      partyWildActors.set(a, o);
+      i = !0;
+    }
+    r.push({
+      id: o,
+      national: z.kind[a] - 2,
+      level: z.level[a],
+      x: Math.round(z.px[a] * 100) / 100,
+      z: Math.round(z.pz[a] * 100) / 100,
+      facing: z.facing[a],
+      anim: 0,
+      hp: Math.min(1, z.hp[a] / Math.max(1, z.maxHp[a])),
+      shiny: !!z.shiny[a],
+      size: z.size[a] ?? 1,
+      gender: z.gender[a],
+      nature: z.nature[a],
+    });
+  }
+  for (let a of [...partyWildActors.keys()]) {
+    if (!n.has(a)) (partyWildActors.delete(a), (i = !0));
+  }
+  if (i) {
+    ((partyWildSentAt = a), G.send({ t: `wild`, op: `sync`, list: r }));
+    return;
+  }
+  partyWildSentAt = a;
+  G.send({
+    t: `wild`,
+    op: `positions`,
+    list: r.map((e) => [e.id, e.x, e.z, e.facing, e.anim, ``, 0, 0, e.hp, 0]),
+  });
+}
 function UU() {
   return !z.meekAt || !cFe()
     ? null
@@ -116898,6 +116958,7 @@ function sVe() {
   (oVe(), c6.ensureFamily(z.party.length > 0), c6.step(), Z6.step());
   let e = _H;
   if (!e || R.indoor || !R.key.startsWith(`world:`) || uL.active) return;
+  syncPartyWildPositions(e);
   for (let t = 1; t < z.count; t++) {
     if (
       !z.alive[t] ||

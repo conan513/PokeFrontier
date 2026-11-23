@@ -78,7 +78,7 @@ export function broadcastPartyState(party) {
   for (const m of party.members) {
     if (m.ws.readyState === WebSocket.OPEN) {
       m.ws.send(payload);
-      if (party.wilds?.size && (!m.place || m.place === party.wildsRegion)) {
+      if (m.id !== party.leader && party.wilds?.size && (!m.place || m.place === party.wildsRegion)) {
         m.ws.send(JSON.stringify({ t: "wd", add: [...party.wilds.values()] }));
       }
     }

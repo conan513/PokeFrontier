@@ -82,11 +82,11 @@ try {
     hp: 1,
     grades: [4, 3, 3, 2, 3, 4],
   };
-  const leaderSnapshot = waitFor(leader.ws, leader.messages, (message) => message.t === "wilds" && message.list?.some((wild) => wild.id === existingWild.id), "leader existing wild snapshot");
   const memberSnapshot = waitFor(member.ws, member.messages, (message) => message.t === "wilds" && message.list?.some((wild) => wild.id === existingWild.id), "member existing wild snapshot");
   leader.ws.send(JSON.stringify({ t: "wild", op: "sync", list: [existingWild] }));
-  const [leaderState, memberState] = await Promise.all([leaderSnapshot, memberSnapshot]);
-  assert.deepEqual(memberState.list.find((wild) => wild.id === existingWild.id), leaderState.list.find((wild) => wild.id === existingWild.id), "existing leader wilds should retain their full data for party members");
+  const memberState = await memberSnapshot;
+  assert.deepEqual(memberState.list.find((wild) => wild.id === existingWild.id), existingWild, "existing leader wilds should retain their full data for party members");
+  assert(!leader.messages.some((message) => message.t === "wilds" && message.list?.some((wild) => wild.id === existingWild.id)), "leader should keep native wildlife rather than receive frozen puppet copies");
 
   const leaderSpawn = waitFor(leader.ws, leader.messages, (message) => message.t === "wd" && message.add?.some((wild) => wild.national === 25), "leader client wild spawn");
   const memberSpawn = waitFor(member.ws, member.messages, (message) => message.t === "wd" && message.add?.some((wild) => wild.national === 25), "relayed party wild spawn");
@@ -101,8 +101,8 @@ try {
   await new Promise((resolve) => setTimeout(resolve, 100));
   assert.equal(member.messages.filter((message) => message.t === "wd" && message.add?.some((wild) => wild.national === 133)).length, followerSpawnCount, "non-leader clients should not originate party wild spawns");
 
-  const syncedPosition = waitFor(member.ws, member.messages, (message) => message.t === "wd" && message.s?.[0]?.[0] === leaderWild.id, "leader position update");
-  leader.ws.send(JSON.stringify({ t: "wild", op: "pos", id: leaderWild.id, x: 15, z: 37, hp: 0.8 }));
+  const syncedPosition = waitFor(member.ws, member.messages, (message) => message.t === "wd" && message.s?.[0]?.[0] === existingWild.id, "leader position update");
+  leader.ws.send(JSON.stringify({ t: "wild", op: "positions", list: [[existingWild.id, 15, 37, 1.4, 1, "", 0, 0, 0.8, 0]] }));
   const positionPacket = await syncedPosition;
   assert.deepEqual(positionPacket.s[0].slice(1, 3), [15, 37], "party members should receive leader wild position updates");
 
