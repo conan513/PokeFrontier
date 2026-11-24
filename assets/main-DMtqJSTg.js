@@ -121985,9 +121985,10 @@ function kHe() {
   if (
     (ALe(),
     H7++ & 3 || (k7(), Dn(Uz, l3), EHe(), ZFe(), OHe(), sX()),
+    updateBattleHpOverlay(),
     !(H7 & 7))
   ) {
-    if ((Z.hud(), updateBattleHpOverlay(), MVe(), R.code)) {
+    if ((Z.hud(), MVe(), R.code)) {
       let e = z.controlled;
       pz.loopEffect(
         R.code,
@@ -122016,10 +122017,11 @@ function updateBattleHpOverlay() {
     return;
   }
   bHpRoot.hidden = !1;
-  let e = new Set(z.party.filter((e) => !z.inBall[e]));
-  for (let t of z.foes) e.add(t);
-  for (let t = 1; t < z.count; t++)
-    z.owner[t] === z.battle && z.kind[t] >= 2 && e.add(t);
+  let e = new Set();
+  for (let t = 1; t < z.count; t++) {
+    if (z.alive[t] && !z.inBall[t] && !z.dying[t] && z.kind[t] >= 2 && (z.party.includes(t) || z.owner[t] === 0 || z.owner[t] === z.battle)) e.add(t);
+  }
+  for (let t = 0; t < z.nFoes; t++) e.add(z.foes[t]);
   let t = new Set();
   for (let n of e) {
     if (
@@ -122035,7 +122037,7 @@ function updateBattleHpOverlay() {
     if (!r) {
       let e = document.createElement(`div`),
         t = document.createElement(`i`);
-      ((e.style.cssText = `position:absolute;left:0;top:0;width:44px;height:7px;box-sizing:border-box;border:1px solid #fff;border-radius:4px;background:#17121f;box-shadow:0 1px 3px #000;overflow:hidden;transform:translate(-50%,-100%)`),
+      ((e.style.cssText = `position:absolute;left:0;top:0;width:56px;height:9px;box-sizing:border-box;border:3px solid #fff;border-radius:4px;background:#17121f;box-shadow:0 1px 3px #000;overflow:hidden;transform:translate(-50%,-100%);transition:left 55ms linear,top 55ms linear`),
         (t.style.cssText = `display:block;height:100%;width:100%;background:#50c878;transition:width .12s linear`),
         e.appendChild(t),
         bHpRoot.appendChild(e),
@@ -122053,6 +122055,7 @@ function updateBattleHpOverlay() {
       (r.el.style.left = `${(((Y.x + 1) / 2) * innerWidth).toFixed(0)}px`),
       (r.el.style.top = `${(((1 - Y.y) / 2) * innerHeight).toFixed(0)}px`),
       (r.fill.style.width = `${(i * 100).toFixed(0)}%`),
+      (r.el.style.borderColor = z.party.includes(n) || z.owner[n] === 0 ? `#50c878` : z.sideOf(n) === 0 ? `#4da3ff` : `#ef5350`),
       (r.fill.style.background = i <= 0.25 ? `#ef5350` : i <= 0.5 ? `#f5c542` : `#50c878`),
       (r.el.title = `${Math.ceil(z.hp[n])}/${Math.ceil(z.maxHp[n])} HP`),
       (r.el.setAttribute(`aria-label`, r.el.title)));
