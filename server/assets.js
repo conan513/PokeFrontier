@@ -6,6 +6,7 @@ import { root } from "./config.js";
 import { inflightAssets, worldWarmStatus } from "./state.js";
 import { json } from "./utils.js";
 import { resolveModOverride } from "./mods.js";
+import { canAccessLocalRomSource } from "./local-rom-access.js";
 
 export function upstreamAsset(pathname, file) {
   const pending = inflightAssets.get(pathname);
@@ -89,6 +90,10 @@ export function safeStatic(req, res) {
   if (modOverride) file = modOverride;
   // Serve ROM source files directly (for local-rom-autoload)
   if (pathname.startsWith("/roms-source/")) {
+    if (!canAccessLocalRomSource(req)) {
+      json(res, 403, { error: "local ROM source is only available to localhost" });
+      return;
+    }
     fs.stat(file, (err, stat) => {
       if (err || !stat.isFile()) {
         json(res, 404, { error: "not found" });
@@ -98,7 +103,7 @@ export function safeStatic(req, res) {
         ...SECURITY_HEADERS,
         "content-type": "application/octet-stream",
         "content-length": stat.size,
-        "cache-control": "public, max-age=86400",
+        "cache-control": "private, no-store",
       });
       fs.createReadStream(file).pipe(res);
     });

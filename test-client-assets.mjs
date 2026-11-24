@@ -3,6 +3,8 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { buildClientAssets } from "./build-client-assets.mjs";
+import { requireAllGameSources } from "./build-rom-autoload-mod.mjs";
+import { canAccessLocalRomSource } from "./server/local-rom-access.js";
 import { resolveModOverride } from "./server/mods.js";
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), "pokefrontier-client-assets-"));
@@ -46,7 +48,9 @@ try {
     const match = /-([A-Za-z0-9_-]{8})\.[^.]+$/.exec(name);
     return match && /[A-Z0-9_]/.test(match[1]);
   }), false);
-  assert.match(fs.readFileSync(path.join(assets, "client-entry.js"), "utf8"), /main-style\.css/);
+  assert.match(fs.readFileSync(path.join(assets, "client-entry-core.js"), "utf8"), /main-style\.css/);
+  assert.match(fs.readFileSync(path.join(assets, "client-entry.js"), "utf8"), /client-entry-core\.js/);
+  assert.equal(requireAllGameSources("missing:vp.filter(e=>!e.games.some(e=>t.has(e)))"), "missing:yp.filter(e=>!e.games.some(e=>t.has(e)))");
 
   for (const id of ["mod-a", "mod-b"]) {
     const modAssets = path.join(root, "mods", id, "assets");
@@ -61,6 +65,14 @@ try {
 
   fs.writeFileSync(enabledPath, JSON.stringify({ enabled: ["mod-b"] }));
   assert.equal(resolveModOverride("/assets/main.js", root), path.join(root, "mods", "mod-b", "assets", "main.js"));
+  const previousRemote = process.env.ROM_SOURCE_ALLOW_REMOTE;
+  delete process.env.ROM_SOURCE_ALLOW_REMOTE;
+  assert.equal(canAccessLocalRomSource({ socket: { remoteAddress: "::ffff:127.0.0.1" } }), true);
+  assert.equal(canAccessLocalRomSource({ socket: { remoteAddress: "192.168.1.25" } }), false);
+  process.env.ROM_SOURCE_ALLOW_REMOTE = "1";
+  assert.equal(canAccessLocalRomSource({ socket: { remoteAddress: "192.168.1.25" } }), true);
+  if (previousRemote === undefined) delete process.env.ROM_SOURCE_ALLOW_REMOTE;
+  else process.env.ROM_SOURCE_ALLOW_REMOTE = previousRemote;
   console.log("Stable client aliases and mod overlays passed.");
 } finally {
   fs.rmSync(root, { recursive: true, force: true });

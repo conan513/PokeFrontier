@@ -147,9 +147,10 @@ export function buildClientAssets(projectRoot = process.cwd()) {
     `import("/assets/${aliases[input.entry]}");`,
     "",
   ].join("\n");
-  fs.writeFileSync(path.join(assetsDir, "client-entry.js"), loader);
+  fs.writeFileSync(path.join(assetsDir, "client-entry-core.js"), loader);
+  fs.writeFileSync(path.join(assetsDir, "client-entry.js"), 'import("/assets/client-entry-core.js");\n');
 
-  const generated = [...replacementEntries.filter(([source, alias]) => source !== alias).map(([, alias]) => alias), "client-entry.js"];
+  const generated = [...replacementEntries.filter(([source, alias]) => source !== alias).map(([, alias]) => alias), "client-entry-core.js", "client-entry.js"];
   fs.writeFileSync(outputManifestPath, JSON.stringify({
     entry: aliases[input.entry],
     styles,

@@ -5,6 +5,7 @@ import { root } from "../config.js";
 import { rooms, users, saves, worldEdits, safetyRules, letters, worldEvents, stalls, reports, matchmakingQueue, sbases, tales, boards, saveMap, worldWarmStatus, characters, inflightAssets, friends, guilds, economy } from "../state.js";
 import { json, auth, calendarEvents, setWeather, isStaff } from "../utils.js";
 import { notifyPlayer, broadcastToRoom } from "../rooms.js";
+import { canAccessLocalRomSource } from "../local-rom-access.js";
 
 export async function handleWorldRoutes(req, res, url, body) {
   if (url.pathname === "/api/stats" && req.method === "GET") {
@@ -94,9 +95,14 @@ export async function handleWorldRoutes(req, res, url, body) {
   }
 
   if (url.pathname === "/api/local-roms" && req.method === "GET") {
+    if (!canAccessLocalRomSource(req)) {
+      json(res, 403, { error: "local ROM source is only available to localhost" });
+      return;
+    }
     const dir = path.join(root, "roms-source");
+    const supported = new Set([".nds", ".gba", ".gbc", ".gb", ".z64", ".n64", ".ciso", ".iso"]);
     const files = fs.existsSync(dir)
-      ? fs.readdirSync(dir).filter((name) => fs.statSync(path.join(dir, name)).isFile()).map((name) => ({
+      ? fs.readdirSync(dir, { withFileTypes: true }).filter((entry) => entry.isFile() && supported.has(path.extname(entry.name).toLowerCase())).map(({ name }) => ({
         name,
         url: `/roms-source/${encodeURIComponent(name)}`,
         size: fs.statSync(path.join(dir, name)).size,

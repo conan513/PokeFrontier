@@ -1829,6 +1829,7 @@
     "fr-5.js",
     "ja-5.js",
     "ko-5.js",
+    "client-entry-core.js",
     "client-entry.js"
   ]
 }
