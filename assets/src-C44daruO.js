@@ -80688,6 +80688,7 @@ var ote = `void main() { gl_Position = vec4(position.xy, 0.0, 1.0); }`,
     mats;
     size = new F();
     sortAge = 1 / 0;
+    sortTick = 0;
     constructor() {
       let e = new ce();
       e.setAttribute(`position`, new S([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3));
@@ -80752,8 +80753,14 @@ var ote = `void main() { gl_Position = vec4(position.xy, 0.0, 1.0); }`,
       );
     }
     sortScene(e, t = !1) {
+      if (
+        !t &&
+        ++this.sortAge < rte &&
+        (this.sortTick = (this.sortTick + 1) % 3)
+      )
+        return;
       let n = Q9(e);
-      (!t && !n && ++this.sortAge < rte) || ((this.sortAge = 0), ate(e));
+      (!t && !n && this.sortAge < rte) || ((this.sortAge = 0), ate(e));
     }
     render(e, t, n, r) {
       if (this.mode === `off`) {

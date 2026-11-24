@@ -1,5 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
+import { Readable } from "node:stream";
+import { createGzip } from "node:zlib";
 import { root } from "./config.js";
 import { inflightAssets, worldWarmStatus } from "./state.js";
 import { json } from "./utils.js";
@@ -51,6 +53,27 @@ const SECURITY_HEADERS = {
   "Cross-Origin-Embedder-Policy": "require-corp",
   "Cross-Origin-Resource-Policy": "same-origin",
 };
+const COMPRESSIBLE_TYPES = new Set([".html", ".js", ".css", ".json", ".svg", ".webmanifest"]);
+
+function assetCacheControl(pathname, ext) {
+  if (pathname === "/assets/main-DMtqJSTg.js") {
+    return "no-cache, no-store, must-revalidate";
+  }
+  if (/\/[^/]+-[A-Za-z0-9_-]{8,}\.[^/]+$/.test(pathname)) {
+    return "public, max-age=31536000, immutable";
+  }
+  return ext === ".html" || ext === ".js"
+    ? "no-cache, no-store, must-revalidate"
+    : "public, max-age=3600";
+}
+
+function acceptsGzip(req, ext) {
+  if (!COMPRESSIBLE_TYPES.has(ext)) return false;
+  return (req.headers["accept-encoding"] ?? "").split(",").some((value) => {
+    const [encoding, ...parameters] = value.trim().toLowerCase().split(";");
+    return encoding === "gzip" && !parameters.some((parameter) => /^q=0(?:\.0*)?$/.test(parameter.trim()));
+  });
+}
 
 export function safeStatic(req, res) {
   const url = new URL(req.url, `http://${req.headers.host ?? "localhost"}`);
@@ -97,12 +120,16 @@ export function safeStatic(req, res) {
           }
           const ext = path.extname(pathname);
           const types = { ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json", ".woff": "font/woff", ".svg": "image/svg+xml" };
+          const gzip = acceptsGzip(req, ext);
           res.writeHead(200, {
             ...SECURITY_HEADERS,
             "content-type": types[ext] ?? "application/octet-stream",
-            "cache-control": (ext === ".html" || ext === ".js") ? "no-cache, no-store, must-revalidate" : "public, max-age=3600",
+            "cache-control": assetCacheControl(pathname, ext),
+            ...(COMPRESSIBLE_TYPES.has(ext) ? { vary: "Accept-Encoding" } : {}),
+            ...(gzip ? { "content-encoding": "gzip" } : {}),
           });
-          res.end(content);
+          if (gzip) Readable.from([content]).pipe(createGzip()).pipe(res);
+          else res.end(content);
         }).catch(() => {
           console.warn(`[ASSET 502] upstream unavailable: ${pathname}`);
           json(res, 502, { error: "upstream asset unavailable" });
@@ -147,13 +174,17 @@ export function safeStatic(req, res) {
         }
       }
     }
+    const gzip = acceptsGzip(req, ext);
     res.writeHead(200, {
       ...SECURITY_HEADERS,
       "content-type": contentType,
       "accept-ranges": "bytes",
-      "content-length": size,
-      "cache-control": (ext === ".html" || ext === ".js") ? "no-cache, no-store, must-revalidate" : "public, max-age=3600",
+      "cache-control": assetCacheControl(pathname, ext),
+      ...(COMPRESSIBLE_TYPES.has(ext) ? { vary: "Accept-Encoding" } : {}),
+      ...(gzip ? { "content-encoding": "gzip" } : { "content-length": size }),
     });
-    fs.createReadStream(file).pipe(res);
+    const stream = fs.createReadStream(file);
+    if (gzip) stream.pipe(createGzip()).pipe(res);
+    else stream.pipe(res);
   });
 }

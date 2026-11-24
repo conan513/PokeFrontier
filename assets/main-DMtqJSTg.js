@@ -8410,6 +8410,22 @@ function jv(e) {
     t
   );
 }
+var speechBox = null,
+  speechBoxAt = 0;
+function speechLayout() {
+  let e = performance.now();
+  if (speechBox && e - speechBoxAt < 500) return speechBox;
+  let t = getComputedStyle(document.documentElement),
+    n = (e) => parseFloat(t.getPropertyValue(e)) || 0;
+  return (
+    (speechBoxAt = e),
+    (speechBox = {
+      l: n(`--lay-left-w`) + Math.max(8, n(`--lay-in-l`)),
+      r: innerWidth - n(`--lay-rail-w`) - Math.max(8, n(`--lay-in-r`)),
+      t: n(`--lay-in-t`) + 8,
+    })
+  );
+}
 var Xhe = class {
     project;
     layer = document.createElement(`div`);
@@ -8477,17 +8493,7 @@ var Xhe = class {
       t && (t.el.remove(), this.bySpeaker.delete(e));
     }
     update(e) {
-      let t = null,
-        n = () => {
-          if (t) return t;
-          let e = getComputedStyle(document.documentElement),
-            n = (t) => parseFloat(e.getPropertyValue(t)) || 0;
-          return (t = {
-            l: n(`--lay-left-w`) + Math.max(8, n(`--lay-in-l`)),
-            r: innerWidth - n(`--lay-rail-w`) - Math.max(8, n(`--lay-in-r`)),
-            t: n(`--lay-in-t`) + 8,
-          });
-        };
+      let n = speechLayout;
       for (let [t, r] of this.bySpeaker) {
         if (((r.t += e), r.t > r.life)) {
           (r.el.remove(), this.bySpeaker.delete(t));
@@ -28318,6 +28324,11 @@ var Pbe = class {
     y = NaN;
     vy = 0;
     to = 0;
+    rect = null;
+    rectAt = 0;
+    boxW = 290;
+    boxH = 44;
+    overRects = [];
     constructor(e) {
       this.host = e;
       let t = this.load();
@@ -28461,22 +28472,35 @@ var Pbe = class {
     frame(e) {
       this.place(Math.min(0.05, e));
     }
+    measure() {
+      let e = performance.now();
+      if (this.rect && e - this.rectAt < 120) return;
+      ((this.rectAt = e),
+        (this.rect = this.host.anchor()?.getBoundingClientRect() ?? null),
+        (this.boxW = this.box.offsetWidth || 290),
+        (this.boxH = this.box.offsetHeight || 44),
+        (this.overRects = (this.host.over?.() ?? []).map(
+          (e) => e?.getBoundingClientRect() ?? null,
+        )));
+    }
     use(e) {
       let t = this.slots[e];
       t && this.host.bag().count(t) && this.host.use(t);
     }
     place(e) {
-      let t = this.host.anchor()?.getBoundingClientRect(),
-        n = !t || t.width <= 0 || !this.host.usable();
-      if ((this.box.hidden !== n && (this.box.hidden = n), !t || n)) {
+      (this.measure(),
+        (this.box.hidden =
+          !this.rect || this.rect.width <= 0 || !this.host.usable()));
+      if (this.box.hidden) {
         ((this.y = NaN), this.foot(`0px`));
         return;
       }
-      let r = t.top,
-        i = this.box.offsetWidth || 290;
+      let t = this.rect,
+        r = t.top,
+        i = this.boxW;
       if (!this.host.bagOpen())
-        for (let e of this.host.over?.() ?? []) {
-          let n = e?.getBoundingClientRect();
+        for (let e of this.overRects) {
+          let n = e;
           n &&
             n.width > 0 &&
             n.bottom > r - 8 &&
@@ -28485,10 +28509,7 @@ var Pbe = class {
             n.right > t.left &&
             (r = n.top);
         }
-      let a = Math.min(
-        innerHeight - r + 6,
-        innerHeight - (this.box.offsetHeight || 44) - 8,
-      );
+      let a = Math.min(innerHeight - r + 6, innerHeight - this.boxH - 8);
       if (Number.isNaN(this.y) || !e) ((this.y = a), (this.vy = 0));
       else {
         for (let t = Math.ceil(e * 240), n = e / t; t > 0; t--)
@@ -28506,7 +28527,7 @@ var Pbe = class {
         s = `${this.y.toFixed(1)}px`;
       (this.box.style.left !== o && (this.box.style.left = o),
         this.box.style.bottom !== s && (this.box.style.bottom = s),
-        this.foot(`${Math.round(this.y + this.box.offsetHeight)}px`));
+        this.foot(`${Math.round(this.y + this.boxH)}px`));
     }
     foot(e) {
       let t = document.documentElement.style;
@@ -94798,8 +94819,11 @@ function Kz(e, t, n) {
 function qz(e, t) {
   e.hidden !== t && (e.hidden = t);
 }
-var Jz = (e, t) => {
-    let n = e.querySelector(`:scope > .lbl`) ?? e;
+var JzLbl = new WeakMap(),
+  Jz = (e, t) => {
+    let n = JzLbl.get(e);
+    (n === void 0 || !n.isConnected) &&
+      (JzLbl.set(e, (n = e.querySelector(`:scope > .lbl`) ?? e)));
     n.textContent !== t && (n.textContent = t);
   },
   iPe = `:is(#rail, #actions, #tc, #quick, #menubar) button > .lbl, #tc-moves b, #rail #btn-ball .bn, body.party-icons #party .mon.trainer b`;
@@ -99345,7 +99369,18 @@ function dK(e, t) {
   return r.kind === `foe` ? r.foe : -1;
 }
 var qFe = 30,
-  fK = () => document.elementFromPoint(K.x, K.y) === cL;
+  fKAt = -1e9,
+  fKKey = ``,
+  fKHit = !1,
+  fK = () => {
+    let e = `${K.x},${K.y}`,
+      t = performance.now();
+    return e === fKKey && t - fKAt < 250
+      ? fKHit
+      : ((fKKey = e),
+        (fKAt = t),
+        (fKHit = document.elementFromPoint(K.x, K.y) === cL));
+  };
 function pK(e, t) {
   if (
     !N.get(`moveAtCursor`) ||
@@ -104101,13 +104136,24 @@ function ELe(e, t) {
     ? r.top / t - 0.04
     : 1;
 }
+var YzAt = 0,
+  YzTimer = 0;
+function scheduleFontFit() {
+  let e = performance.now(),
+    t = 150 - (e - YzAt);
+  if (t <= 0) return ((YzAt = e), Yz());
+  YzTimer ||
+    (YzTimer = setTimeout(() => {
+      ((YzTimer = 0), (YzAt = performance.now()), Yz());
+    }, t));
+}
 {
   let e = !1,
     t = () => {
       e ||
         ((e = !0),
         requestAnimationFrame(() => {
-          ((e = !1), Yz());
+          ((e = !1), scheduleFontFit());
         }));
     },
     n = new MutationObserver((e) => {
@@ -105782,6 +105828,8 @@ function aRe(e, t) {
 }
 function BZ() {
   let e = N.fpsCap();
+  N.get(`performance`) === `auto` && N.tier === `low` &&
+    (e = Math.min(e || 60, 30));
   ((CQ.maxFps = e), (bL.frameMs = 1e3 / (e > 0 && e < 60 ? e : 60)));
 }
 function oRe(e) {
@@ -110743,9 +110791,33 @@ function RRe() {
       n.wd.key !== `world:${e}` &&
       (n.wd.stream.release(), n.wd.stream.drain());
 }
+var streamUpdateQueue = [],
+  streamUpdateScheduled = !1;
 function U$(e, t, n) {
   let r = t.drain();
   if (!r) return;
+  (streamUpdateQueue.push({ world: e, stream: t, target: n, changes: r }),
+    scheduleStreamUpdate());
+}
+function scheduleStreamUpdate() {
+  if (streamUpdateScheduled || !streamUpdateQueue.length) return;
+  ((streamUpdateScheduled = !0),
+    requestAnimationFrame(() => {
+      streamUpdateScheduled = !1;
+      let e = streamUpdateQueue[0];
+      if (!e) return;
+      let t = e.changes.arrived.shift(),
+        n = e.changes.gone.splice(0);
+      (applyStreamUpdate(e.world, e.stream, e.target, {
+        gone: n,
+        arrived: t === void 0 ? [] : [t],
+      }),
+        !e.changes.gone.length && !e.changes.arrived.length &&
+          streamUpdateQueue.shift(),
+        scheduleStreamUpdate());
+    }));
+}
+function applyStreamUpdate(e, t, n, r) {
   let i = e.size,
     a = n ? n.chunks : e === R ? nB : null,
     o = a?.map,
@@ -122005,25 +122077,48 @@ function kHe() {
   }
 }
 var bHpRoot = document.createElement(`div`),
-  bHpTags = new Map();
+  bHpTags = new Map(),
+  bHpKeep = new Set(),
+  bHpNear = new Set(),
+  bHpRange = 48;
 ((bHpRoot.id = `battle-hp-tags`),
   (bHpRoot.style.cssText = `position:fixed;inset:0;z-index:31;pointer-events:none;overflow:hidden`),
   document.body.appendChild(bHpRoot));
 function updateBattleHpOverlay() {
   if (!N.get(`battleHpBars`) || (z.battle < 0 && !z.nFoes)) {
-    bHpRoot.hidden = !0;
-    bHpTags.clear();
-    bHpRoot.replaceChildren();
+    if (!bHpRoot.hidden || bHpTags.size) {
+      ((bHpRoot.hidden = !0), bHpTags.clear(), bHpRoot.replaceChildren());
+    }
     return;
   }
-  bHpRoot.hidden = !1;
-  let e = new Set();
-  for (let t = 1; t < z.count; t++) {
-    if (z.alive[t] && !z.inBall[t] && !z.dying[t] && z.kind[t] >= 2 && (z.party.includes(t) || z.owner[t] === 0 || z.owner[t] === z.battle)) e.add(t);
+  if (bHpRoot.hidden) bHpRoot.hidden = !1;
+  (bHpKeep.clear(), bHpNear.clear());
+  let e = z.px[0],
+    t = z.pz[0];
+  for (let n = 1; n < z.count; n++) {
+    if (!z.alive[n] || z.inBall[n] || z.dying[n] || z.kind[n] < 2) continue;
+    if (
+      !(
+        z.party.includes(n) ||
+        z.owner[n] === 0 ||
+        z.owner[n] === z.battle
+      )
+    )
+      continue;
+    (bHpKeep.add(n),
+      Math.abs(z.px[n] - e) <= bHpRange &&
+        Math.abs(z.pz[n] - t) <= bHpRange &&
+        bHpNear.add(n));
   }
-  for (let t = 0; t < z.nFoes; t++) e.add(z.foes[t]);
-  let t = new Set();
-  for (let n of e) {
+  for (let n = 0; n < z.nFoes; n++) {
+    let r = z.foes[n];
+    (bHpKeep.add(r), bHpNear.add(r));
+  }
+  for (let [n, r] of bHpTags)
+    if (!bHpKeep.has(n)) (r.el.remove(), bHpTags.delete(n));
+    else if (!bHpNear.has(n) && r.on)
+      ((r.on = !1), (r.el.style.display = `none`));
+  for (let n of bHpNear) {
     if (
       n <= 0 ||
       n >= z.count ||
@@ -122041,27 +122136,41 @@ function updateBattleHpOverlay() {
         (t.style.cssText = `display:block;height:100%;width:100%;background:#50c878;transition:width .12s linear`),
         e.appendChild(t),
         bHpRoot.appendChild(e),
-        (r = { el: e, fill: t }),
+        (r = { el: e, fill: t, on: !0, x: -1, y: -1, pct: -1, side: ``, tone: ``, hp: -1, max: -1 }),
         bHpTags.set(n, r));
     }
-    t.add(n);
     let i = Math.max(0, Math.min(1, z.hp[n] / Math.max(1, z.maxHp[n]))),
       a = HK(n)();
-    (Y.set(a.x, a.y + 0.35, a.z).project(P),
-      (r.el.style.display =
-        Y.z <= 1 && Math.abs(Y.x) < 1.05 && Math.abs(Y.y) < 1.05
-          ? ``
-          : `none`),
-      (r.el.style.left = `${(((Y.x + 1) / 2) * innerWidth).toFixed(0)}px`),
-      (r.el.style.top = `${(((1 - Y.y) / 2) * innerHeight).toFixed(0)}px`),
-      (r.fill.style.width = `${(i * 100).toFixed(0)}%`),
-      (r.el.style.borderColor = z.party.includes(n) || z.owner[n] === 0 ? `#50c878` : z.sideOf(n) === 0 ? `#4da3ff` : `#ef5350`),
-      (r.fill.style.background = i <= 0.25 ? `#ef5350` : i <= 0.5 ? `#f5c542` : `#50c878`),
-      (r.el.title = `${Math.ceil(z.hp[n])}/${Math.ceil(z.maxHp[n])} HP`),
-      (r.el.setAttribute(`aria-label`, r.el.title)));
+    Y.set(a.x, a.y + 0.35, a.z).project(P);
+    let o = r.el;
+    if (!(Y.z <= 1 && Math.abs(Y.x) < 1.05 && Math.abs(Y.y) < 1.05)) {
+      r.on && ((r.on = !1), (o.style.display = `none`));
+      continue;
+    }
+    let s = Math.round(((Y.x + 1) / 2) * innerWidth),
+      c = Math.round(((1 - Y.y) / 2) * innerHeight);
+    (s !== r.x && ((r.x = s), (o.style.left = `${s}px`)),
+      c !== r.y && ((r.y = c), (o.style.top = `${c}px`)));
+    let l = Math.round(i * 100);
+    l !== r.pct && ((r.pct = l), (r.fill.style.width = `${l}%`));
+    let u =
+      z.party.includes(n) || z.owner[n] === 0
+        ? `#50c878`
+        : z.sideOf(n) === 0
+          ? `#4da3ff`
+          : `#ef5350`;
+    u !== r.side && ((r.side = u), (o.style.borderColor = u));
+    let d = i <= 0.25 ? `#ef5350` : i <= 0.5 ? `#f5c542` : `#50c878`;
+    d !== r.tone && ((r.tone = d), (r.fill.style.background = d));
+    let f = Math.ceil(z.hp[n]),
+      p = Math.ceil(z.maxHp[n]);
+    (f !== r.hp || p !== r.max) &&
+      ((r.hp = f),
+      (r.max = p),
+      (o.title = `${f}/${p} HP`),
+      o.setAttribute(`aria-label`, o.title));
+    r.on || ((r.on = !0), (o.style.display = ``));
   }
-  for (let [e, n] of bHpTags)
-    if (!t.has(e)) (n.el.remove(), bHpTags.delete(e));
 }
 var X7 = 17,
   Z7 = new bwe(),
@@ -124094,6 +124203,7 @@ async function iUe() {
     g9(e, k(`main.assetsReady`, `{code}: assets ready`, { code: e }), `ok`);
   (BZ(),
     N.subscribe(`frameRate`, BZ),
+    N.subscribe(`performance`, BZ),
     CQ.start(),
     (o3 = a3.open(Uve)).then((e) => {
       e || console.warn(`no Unova pictures could be read (monbook.ts open)`);
@@ -124138,6 +124248,8 @@ async function iUe() {
       console.error(`${K9 || `the journey`}: the world could not be built`, e),
     ),
       _H || (await bH((Q9 ? await In(Z9) : null) ?? R), JH(z.px[0], z.pz[0])));
+    // Yield to allow loading animation to update
+    await new Promise((r) => requestAnimationFrame(r));
   } finally {
     (await uL.finish(_L), Ube(), t());
   }
