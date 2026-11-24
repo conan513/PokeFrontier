@@ -122074,6 +122074,8 @@ function kHe() {
         Math.abs(z.pz[e] - n) > 14 ||
         (z.confT[e] && !BK.busy(e) && UK(e, `dizzy`));
     (c9(), z.party.length && !(H7 & 63) ? (B7(), Dn(Uz, l3, !0)) : V7());
+    // Periodically clear battle resources to prevent memory buildup
+    clearBattleResources();
   }
 }
 var bHpRoot = document.createElement(`div`),
@@ -122171,6 +122173,20 @@ function updateBattleHpOverlay() {
       o.setAttribute(`aria-label`, o.title));
     r.on || ((r.on = !0), (o.style.display = ``));
   }
+}
+var bHpRoot = document.createElement(`div`),
+  bHpTags = new Map(),
+  bHpKeep = new Set(),
+  bHpNear = new Set(),
+  bHpRange = 48,
+  battleDisposeAt = 0;
+function clearBattleResources() {
+  let e = performance.now();
+  if (e - battleDisposeAt < 3e3) return;
+  (battleDisposeAt = e),
+    // Dispose battle-related Three.js resources
+    GR && GR.dispose &&
+    GR.dispose();
 }
 var X7 = 17,
   Z7 = new bwe(),
@@ -124251,7 +124267,7 @@ async function iUe() {
     // Yield to allow loading animation to update
     await new Promise((r) => requestAnimationFrame(r));
   } finally {
-    (await uL.finish(_L), Ube(), t());
+    (await uL.finish(_L), Ube(), clearBattleResources(), t());
   }
 }
 Bpe.then(() => {
