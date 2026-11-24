@@ -27,6 +27,17 @@ export function resolveModOverride(pathname, projectRoot) {
   const relative = pathname.slice(1).split("/");
   if (relative.some((part) => !part || part === "." || part === "..")) return null;
   const modsRoot = path.resolve(projectRoot, "mods");
+  const generatedRoot = path.resolve(modsRoot, "_generated");
+  const generatedCandidate = path.resolve(generatedRoot, ...relative);
+  if (generatedCandidate.startsWith(generatedRoot + path.sep)) {
+    try {
+      if (fs.statSync(generatedCandidate).isFile()) {
+        const realRoot = fs.realpathSync(generatedRoot);
+        const realCandidate = fs.realpathSync(generatedCandidate);
+        if (realCandidate.startsWith(realRoot + path.sep)) return realCandidate;
+      }
+    } catch { }
+  }
   for (const id of enabledMods(projectRoot)) {
     const modRoot = path.resolve(modsRoot, id);
     const candidate = path.resolve(modRoot, ...relative);

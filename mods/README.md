@@ -2,7 +2,27 @@
 
 Upstream client files remain unchanged in `client-source/assets/` with their original hashes. The generated stable aliases are served from `assets/`, while mod replacements live separately under `mods/<mod-id>/assets/`.
 
-To override an asset, copy its stable alias to a mod folder using the same relative path. For example, `mods/my-mod/assets/main.css` overrides `/assets/main.css`. Add the mod ID to `enabled` in `mods/enabled.json`; the first enabled mod containing a requested file wins. Changes to the enabled list and mod files take effect without restarting the server; refresh the browser to reload changed files.
+For ordinary assets, copy the stable alias to `mods/<mod-id>/assets/` using the same relative path. For example, `mods/my-mod/assets/main.css` overrides `/assets/main.css`. Among ordinary overlays, the first enabled mod containing a requested file wins.
+
+For shared JavaScript such as `game.js`, do not ship a full-file override. Add exact literal transforms to `mods/<mod-id>/mod.json` instead:
+
+```json
+{
+	"clientScripts": ["my-mod.js"],
+	"patches": [
+		{
+			"asset": "game.js",
+			"find": "exact upstream text",
+			"replace": "modified text",
+			"expected": 1
+		}
+	]
+}
+```
+
+Put each client script at `mods/<mod-id>/src/<name>`. `npm run update:client` applies enabled mods' patches in `enabled.json` order to the newly generated stable client, then writes one combined `game.js` under the ignored `mods/_generated/assets/` directory. Every patch checks its expected match count; if an upstream update removes or changes the anchor, or a previous patch causes a conflict, the build fails and names the mod/patch instead of silently dropping a change. The server serves this composed file ahead of individual mod assets.
+
+Changes to the enabled list and mod files take effect without restarting the server; refresh the browser to reload changed files.
 
 ```json
 {
@@ -10,7 +30,7 @@ To override an asset, copy its stable alias to a mod folder using the same relat
 }
 ```
 
-This is a file overlay: it can replace CSS, data, or a stable JavaScript chunk, but it does not currently provide plugin hooks or a separate mod API. Run `npm run update:client` to download the current upstream asset graph and regenerate aliases. Do not edit generated aliases directly: the next build replaces them. Mod files are not changed by that command.
+This is a file overlay plus a literal patch pipeline; it does not provide general runtime plugin hooks. Run `npm run update:client` to download the current upstream asset graph, regenerate aliases, and compose enabled mods. Do not edit generated aliases or `_generated` outputs directly: the next build replaces them. Mod source files and manifests are not changed by that command.
 
 ## Private ROM auto-load
 
@@ -20,4 +40,10 @@ The `/api/local-roms` list and `/roms-source/` file route are restricted to loop
 
 Add `?manual-roms` to the page URL to pause automatic importing for that browser session while testing the Gate or selecting files manually.
 
-Run `npm run update:client` after a client update. This also rebuilds the mod's patched `game.js` overlay from the current stable bundle; the upstream source remains unchanged.
+Run `npm run update:client` after a client update. The Gate patch is reapplied to the new stable bundle during composition; the upstream source remains unchanged.
+
+## Pokemon Forever branding
+
+The enabled `pokemon-forever` mod changes the visible app name, logo, page title, PWA title, and visible non-legal text from the upstream name to `Pokemon Forever`. It hides Discord links and the creator-support link from navigation. The mod is composed with `rom-autoload`, so both overlays remain active.
+
+The upstream legal/unofficial notices and credits are intentionally preserved. Technical hostnames and service endpoints are not rewritten; changing those could break local client behavior. Run `npm run update:client` to rebuild both enabled mods after updating the client.

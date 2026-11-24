@@ -1,0 +1,53 @@
+{
+  "clientScripts": ["brand.js"],
+  "patches": [
+    {
+      "asset": "game.js",
+      "find": "<span>p</span><i class=\"pokeball\" aria-hidden=\"true\"></i><span>kem</span><span class=\"tld\">.onl</span>",
+      "replace": "<span>Pokemon</span> <span class=\"tld\">Forever</span>",
+      "expected": 3
+    },
+    {
+      "asset": "landing-2.js",
+      "find": "<h1 class=\"mark\" aria-label=\"pokem.onl\"><span>p</span><i class=\"pokeball\" aria-hidden=\"true\"></i><span>kem</span><span class=\"tld\">.onl</span></h1>",
+      "replace": "<h1 class=\"mark\" aria-label=\"Pokemon Forever\"><span>Pokemon</span> <span class=\"tld\">Forever</span></h1>",
+      "expected": 1
+    },
+    {
+      "asset": "landing-2.js",
+      "find": "<span class=\"splash\">p<i class=\"pokeball\"></i>kem<b>.onl</b></span>",
+      "replace": "<span class=\"splash pokemon-forever-splash\"><span>Pokemon</span><b>Forever</b></span>",
+      "expected": 1
+    },
+    {
+      "asset": "landing.css",
+      "find": "#landing .splash{font:800 14cqw/1 var(--dv-font);",
+      "replace": "#landing .splash{font:800 12cqw/1 var(--dv-font);white-space:normal;",
+      "expected": 1
+    },
+    {
+      "asset": "landing.css",
+      "find": "justify-content:center;align-items:baseline;display:flex;position:absolute;top:22%;left:0;right:0",
+      "replace": "justify-content:center;align-items:center;flex-direction:column;display:flex;position:absolute;top:22%;left:50%;right:auto;transform:translateX(-50%);width:100%;box-sizing:border-box;text-align:center",
+      "expected": 1
+    },
+    {
+      "asset": "game.js",
+      "find": "Use only copies of games you own. pokem.onl is an unofficial fan game, not affiliated with Nintendo, The Pokémon Company or GAME FREAK, and supplies no game files.",
+      "replace": "Use only copies of games you own. Pokemon Forever is an unofficial fan game, not affiliated with Nintendo, The Pokémon Company or GAME FREAK, and supplies no game files.",
+      "expected": 1
+    },
+    {
+      "asset": "landing-2.js",
+      "find": "pokem.onl is an unofficial, free fan game. It is not affiliated with or endorsed by Nintendo, The Pokémon Company, GAME FREAK or Creatures, and it supplies no game files: everything from the games is read from copies you provide.",
+      "replace": "Pokemon Forever is an unofficial, free fan game. It is not affiliated with or endorsed by Nintendo, The Pokémon Company, GAME FREAK or Creatures, and it supplies no game files: everything from the games is read from copies you provide.",
+      "expected": 1
+    },
+    {
+      "asset": "landing-2.js",
+      "find": "Use only copies of games you own. pokem.onl supplies no game files.",
+      "replace": "Use only copies of games you own. Pokemon Forever supplies no game files.",
+      "expected": 1
+    }
+  ]
+}

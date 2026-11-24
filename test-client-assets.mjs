@@ -3,11 +3,17 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { buildClientAssets } from "./build-client-assets.mjs";
-import { requireAllGameSources } from "./build-rom-autoload-mod.mjs";
+import { applyModPatches, composeModOverlays } from "./build-mod-overlays.mjs";
+import { buildPokemonForeverMod } from "./build-pokemon-forever-mod.mjs";
+import { buildRomAutoloadMod } from "./build-rom-autoload-mod.mjs";
 import { canAccessLocalRomSource } from "./server/local-rom-access.js";
 import { resolveModOverride } from "./server/mods.js";
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), "pokefrontier-client-assets-"));
+const brandSourceText = fs.readFileSync(new URL("./mods/pokemon-forever/src/brand.js", import.meta.url), "utf8");
+assert.match(brandSourceText, /pokemon-forever-phone-wordmark/);
+assert.match(brandSourceText, /flex-direction:column/);
+assert.match(brandSourceText, /font-size:12cqw/);
 
 try {
   const assets = path.join(root, "assets");
@@ -50,7 +56,7 @@ try {
   }), false);
   assert.match(fs.readFileSync(path.join(assets, "client-entry-core.js"), "utf8"), /main-style\.css/);
   assert.match(fs.readFileSync(path.join(assets, "client-entry.js"), "utf8"), /client-entry-core\.js/);
-  assert.equal(requireAllGameSources("missing:vp.filter(e=>!e.games.some(e=>t.has(e)))"), "missing:yp.filter(e=>!e.games.some(e=>t.has(e)))");
+  assert.throws(() => applyModPatches("base", [{ asset: "game.js", find: "missing", replace: "changed" }], "stale-mod", "game.js"), /expected 1 match/);
 
   for (const id of ["mod-a", "mod-b"]) {
     const modAssets = path.join(root, "mods", id, "assets");
@@ -65,6 +71,81 @@ try {
 
   fs.writeFileSync(enabledPath, JSON.stringify({ enabled: ["mod-b"] }));
   assert.equal(resolveModOverride("/assets/main.js", root), path.join(root, "mods", "mod-b", "assets", "main.js"));
+
+  const romModSource = path.join(root, "mods", "rom-autoload", "src");
+  const foreverModSource = path.join(root, "mods", "pokemon-forever", "src");
+  const tweakMod = path.join(root, "mods", "test-tweak");
+  fs.mkdirSync(romModSource, { recursive: true });
+  fs.mkdirSync(foreverModSource, { recursive: true });
+  fs.mkdirSync(tweakMod, { recursive: true });
+  fs.writeFileSync(path.join(romModSource, "rom-autoload.js"), "autoLoadLocalRoms();");
+  fs.writeFileSync(path.join(foreverModSource, "brand.js"), "applyPokemonForeverBrand();");
+  const oldWordmark = '<span>p</span><i class="pokeball" aria-hidden="true"></i><span>kem</span><span class="tld">.onl</span>';
+  const newWordmark = '<span>Pokemon</span> <span class="tld">Forever</span>';
+  const oldLandingWordmark = `<h1 class="mark" aria-label="pokem.onl">${oldWordmark}</h1>`;
+  const newLandingWordmark = `<h1 class="mark" aria-label="Pokemon Forever">${newWordmark}</h1>`;
+  const oldPhoneWordmark = '<span class="splash">p<i class="pokeball"></i>kem<b>.onl</b></span>';
+  const newPhoneWordmark = '<span class="splash pokemon-forever-splash"><span>Pokemon</span><b>Forever</b></span>';
+  const gateLegal = "Use only copies of games you own. pokem.onl is an unofficial fan game, not affiliated with Nintendo, The Pokémon Company or GAME FREAK, and supplies no game files.";
+  const landingLegal = "pokem.onl is an unofficial, free fan game. It is not affiliated with or endorsed by Nintendo, The Pokémon Company, GAME FREAK or Creatures, and it supplies no game files: everything from the games is read from copies you provide.";
+  const ownFiles = "Use only copies of games you own. pokem.onl supplies no game files.";
+  fs.writeFileSync(path.join(assets, "game.js"), `missing:vp.filter(e=>!e.games.some(e=>t.has(e))); ${gateLegal}; legalNotice(); firstHook();${oldWordmark.repeat(3)}`);
+  fs.writeFileSync(path.join(assets, "landing-2.js"), `${oldLandingWordmark}${oldPhoneWordmark}${landingLegal}${ownFiles}`);
+  fs.writeFileSync(path.join(assets, "landing.css"), "#landing .splash{font:800 14cqw/1 var(--dv-font); color:#fff;justify-content:center;align-items:baseline;display:flex;position:absolute;top:22%;left:0;right:0}");
+  fs.writeFileSync(path.join(assets, "client-entry-core.js"), "bootClient();");
+  fs.writeFileSync(path.join(root, "manifest.webmanifest"), JSON.stringify({ name: "Old name", short_name: "Old" }));
+  fs.writeFileSync(path.join(root, "mods", "rom-autoload", "mod.json"), JSON.stringify({
+    clientScripts: ["rom-autoload.js"],
+    patches: [{ asset: "game.js", find: "missing:vp.filter(e=>!e.games.some(e=>t.has(e)))", replace: "missing:yp.filter(e=>!e.games.some(e=>t.has(e)))", expected: 1 }],
+  }));
+  fs.writeFileSync(path.join(root, "mods", "pokemon-forever", "mod.json"), JSON.stringify({
+    clientScripts: ["brand.js"],
+      patches: [
+        { asset: "game.js", find: oldWordmark, replace: newWordmark, expected: 3 },
+        { asset: "landing-2.js", find: oldLandingWordmark, replace: newLandingWordmark, expected: 1 },
+        { asset: "landing-2.js", find: oldPhoneWordmark, replace: newPhoneWordmark, expected: 1 },
+        { asset: "landing.css", find: "#landing .splash{font:800 14cqw/1 var(--dv-font);", replace: "#landing .splash{font:800 12cqw/1 var(--dv-font);white-space:normal;", expected: 1 },
+        { asset: "landing.css", find: "justify-content:center;align-items:baseline;display:flex;position:absolute;top:22%;left:0;right:0", replace: "justify-content:center;align-items:center;flex-direction:column;display:flex;position:absolute;top:22%;left:50%;right:auto;transform:translateX(-50%);width:100%;box-sizing:border-box;text-align:center", expected: 1 },
+        { asset: "game.js", find: gateLegal, replace: gateLegal.replaceAll("pokem.onl", "Pokemon Forever"), expected: 1 },
+        { asset: "landing-2.js", find: landingLegal, replace: landingLegal.replaceAll("pokem.onl", "Pokemon Forever"), expected: 1 },
+        { asset: "landing-2.js", find: ownFiles, replace: ownFiles.replaceAll("pokem.onl", "Pokemon Forever"), expected: 1 },
+      ],
+  }));
+  fs.writeFileSync(path.join(tweakMod, "mod.json"), JSON.stringify({
+    patches: [{ asset: "game.js", find: "firstHook()", replace: "firstHook(); secondHook()", expected: 1 }],
+  }));
+  fs.writeFileSync(enabledPath, JSON.stringify({ enabled: ["pokemon-forever", "rom-autoload", "test-tweak"] }));
+  buildRomAutoloadMod(root);
+  buildPokemonForeverMod(root);
+  const composed = composeModOverlays(root);
+  const foreverAssets = path.join(root, "mods", "pokemon-forever", "assets");
+  assert.equal(JSON.parse(fs.readFileSync(path.join(foreverAssets, "pokemon-forever.webmanifest"), "utf8")).name, "Pokemon Forever");
+  const composedGame = fs.readFileSync(path.join(root, "mods", "_generated", "assets", "game.js"), "utf8");
+  const composedEntry = fs.readFileSync(path.join(root, "mods", "_generated", "assets", "client-entry.js"), "utf8");
+  assert.match(composedGame, /missing:yp\.filter/);
+  assert.match(composedGame, /firstHook\(\); secondHook\(\)/);
+  assert.match(composedGame, /legalNotice\(\)/);
+  assert.equal(composedGame.split(oldWordmark).length - 1, 0);
+  assert.equal(composedGame.split(newWordmark).length - 1, 3);
+  assert.ok(composedGame.includes(gateLegal.replaceAll("pokem.onl", "Pokemon Forever")));
+  assert.ok(!composedGame.includes(gateLegal));
+  const composedLanding = fs.readFileSync(path.join(root, "mods", "_generated", "assets", "landing-2.js"), "utf8");
+  assert.ok(composedLanding.includes(landingLegal.replaceAll("pokem.onl", "Pokemon Forever")));
+  assert.ok(composedLanding.includes(ownFiles.replaceAll("pokem.onl", "Pokemon Forever")));
+  assert.ok(composedLanding.includes(newLandingWordmark));
+  assert.ok(!composedLanding.includes(oldLandingWordmark));
+  assert.ok(composedLanding.includes(newPhoneWordmark));
+  assert.ok(!composedLanding.includes(oldPhoneWordmark));
+  const phoneCss = fs.readFileSync(path.join(root, "mods", "_generated", "assets", "landing.css"), "utf8");
+  assert.match(phoneCss, /font:800 12cqw\/1 var\(--dv-font\);white-space:normal/);
+  assert.match(phoneCss, /align-items:center;flex-direction:column/);
+  assert.ok(!composedLanding.includes("pokem.onl"));
+  assert.ok(composed.patchedAssets.includes("game.js"));
+  assert.match(composedEntry, /client-entry-core\.js/);
+  assert.ok(composedEntry.indexOf("mod-pokemon-forever-brand.js") < composedEntry.indexOf("mod-rom-autoload-rom-autoload.js"));
+  assert.equal(fs.existsSync(path.join(foreverAssets, "game.js")), false);
+  assert.equal(fs.existsSync(path.join(romModSource, "..", "assets", "game.js")), false);
+
   const previousRemote = process.env.ROM_SOURCE_ALLOW_REMOTE;
   delete process.env.ROM_SOURCE_ALLOW_REMOTE;
   assert.equal(canAccessLocalRomSource({ socket: { remoteAddress: "::ffff:127.0.0.1" } }), true);

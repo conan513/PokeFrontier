@@ -1,0 +1,16 @@
+{
+  "name": "Pokemon Forever",
+  "short_name": "Pokemon Forever",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1b2850",
+  "theme_color": "#1b2850",
+  "description": "An online Pokémon world to explore with friends: Kanto, Johto and the Sevii Islands, real-time battles, riding, gyms and the League.",
+  "icons": [
+    {
+      "src": "/favicon-32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    }
+  ]
+}

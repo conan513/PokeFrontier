@@ -1,0 +1,11 @@
+{
+  "clientScripts": ["rom-autoload.js"],
+  "patches": [
+    {
+      "asset": "game.js",
+      "find": "missing:vp.filter(e=>!e.games.some(e=>t.has(e)))",
+      "replace": "missing:yp.filter(e=>!e.games.some(e=>t.has(e)))",
+      "expected": 1
+    }
+  ]
+}
