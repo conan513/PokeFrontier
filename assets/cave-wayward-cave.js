@@ -1,0 +1,1 @@
+var e=`/assets/cave-wayward-cave.json`;export{e as default};

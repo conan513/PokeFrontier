@@ -1,1 +1,0 @@
-var e=`/assets/world-canalave-DJsc7yYt.json`;export{e as default};

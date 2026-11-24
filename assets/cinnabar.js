@@ -1,0 +1,1 @@
+var e=`/assets/cinnabar.json`;export{e as default};

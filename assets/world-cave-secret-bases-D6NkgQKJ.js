@@ -1,1 +1,0 @@
-var e=`/assets/world-cave-secret-bases-fQZQCTvF.json`;export{e as default};

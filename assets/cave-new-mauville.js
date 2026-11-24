@@ -1,0 +1,1 @@
+var e=`/assets/cave-new-mauville.json`;export{e as default};

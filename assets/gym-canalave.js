@@ -1,0 +1,1 @@
+var e=`/assets/gym-canalave.json`;export{e as default};

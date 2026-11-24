@@ -1,1 +1,0 @@
-var e=`/assets/southern-island-CHytmn5k.json`;export{e as default};

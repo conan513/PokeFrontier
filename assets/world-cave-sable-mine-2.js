@@ -1,0 +1,1 @@
+var e=`/assets/world-cave-sable-mine.spec.json`;export{e as default};

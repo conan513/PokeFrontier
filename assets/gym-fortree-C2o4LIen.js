@@ -1,1 +1,0 @@
-var e=`/assets/gym-fortree-BwEDyeCZ.json`;export{e as default};

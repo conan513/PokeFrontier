@@ -1,1 +1,0 @@
-var e=`/assets/lilycove-BxyrahbY.json`;export{e as default};

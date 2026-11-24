@@ -1,0 +1,1 @@
+var e=`/assets/cave-starfall-hollow.json`;export{e as default};

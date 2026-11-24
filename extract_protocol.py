@@ -1,7 +1,7 @@
 import re
 from pathlib import Path
 
-src = Path("assets/main-DMtqJSTg.js")
+src = Path("assets/game.js")
 text = src.read_text("utf-8", errors="replace")
 
 patterns = {

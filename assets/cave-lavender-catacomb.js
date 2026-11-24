@@ -1,0 +1,1 @@
+var e=`/assets/cave-lavender-catacomb.json`;export{e as default};

@@ -5,6 +5,7 @@ import { createGzip } from "node:zlib";
 import { root } from "./config.js";
 import { inflightAssets, worldWarmStatus } from "./state.js";
 import { json } from "./utils.js";
+import { resolveModOverride } from "./mods.js";
 
 export function upstreamAsset(pathname, file) {
   const pending = inflightAssets.get(pathname);
@@ -24,7 +25,7 @@ export function upstreamAsset(pathname, file) {
 }
 
 export async function warmWorldChunks() {
-  const mainFile = path.join(root, "assets", "main-DMtqJSTg.js");
+  const mainFile = path.join(root, "assets", "game.js");
   if (!fs.existsSync(mainFile)) return;
   const source = fs.readFileSync(mainFile, "utf8");
   const chunks = [...new Set([...source.matchAll(/import\(`\.\/(world-[A-Za-z0-9_-]+\.js)`\)/g)].map((match) => match[1]))];
@@ -56,7 +57,7 @@ const SECURITY_HEADERS = {
 const COMPRESSIBLE_TYPES = new Set([".html", ".js", ".css", ".json", ".svg", ".webmanifest"]);
 
 function assetCacheControl(pathname, ext) {
-  if (pathname === "/assets/main-DMtqJSTg.js") {
+  if (pathname === "/assets/main.js" || pathname === "/assets/game.js") {
     return "no-cache, no-store, must-revalidate";
   }
   if (/\/[^/]+-[A-Za-z0-9_-]{8,}\.[^/]+$/.test(pathname)) {
@@ -79,11 +80,13 @@ export function safeStatic(req, res) {
   const url = new URL(req.url, `http://${req.headers.host ?? "localhost"}`);
   let pathname = decodeURIComponent(url.pathname);
   if (pathname === "/") pathname = "/index.html";
-  const file = path.resolve(root, `.${pathname}`);
+  let file = path.resolve(root, `.${pathname}`);
   if (!file.startsWith(root + path.sep) && file !== path.join(root, "index.html")) {
     json(res, 403, { error: "forbidden" });
     return;
   }
+  const modOverride = resolveModOverride(pathname, root);
+  if (modOverride) file = modOverride;
   // Serve ROM source files directly (for local-rom-autoload)
   if (pathname.startsWith("/roms-source/")) {
     fs.stat(file, (err, stat) => {
@@ -112,7 +115,14 @@ export function safeStatic(req, res) {
   fs.stat(file, (err, stat) => {
     if (err || !stat.isFile()) {
       if (pathname.startsWith("/assets/") || pathname.startsWith("/fonts/") || pathname.endsWith(".json")) {
-        upstreamAsset(pathname, file).then((content) => {
+        const hashedAsset = pathname.startsWith("/assets/")
+          && !/-\d+\.[^.]+$/.test(path.basename(pathname))
+          && /-[A-Za-z0-9_-]{8}\.[^.]+$/.test(path.basename(pathname))
+          && /[A-Z0-9_]/.test(path.basename(pathname).match(/-([A-Za-z0-9_-]{8})\.[^.]+$/)?.[1] ?? "");
+        const upstreamFile = hashedAsset
+          ? path.join(root, "client-source", pathname.slice(1))
+          : file;
+        upstreamAsset(pathname, upstreamFile).then((content) => {
           if (!content) {
             console.warn(`[ASSET 404] ${pathname}`);
             json(res, 404, { error: "asset not found" });
@@ -179,7 +189,7 @@ export function safeStatic(req, res) {
       ...SECURITY_HEADERS,
       "content-type": contentType,
       "accept-ranges": "bytes",
-      "cache-control": assetCacheControl(pathname, ext),
+      "cache-control": modOverride ? "no-cache, no-store, must-revalidate" : assetCacheControl(pathname, ext),
       ...(COMPRESSIBLE_TYPES.has(ext) ? { vary: "Accept-Encoding" } : {}),
       ...(gzip ? { "content-encoding": "gzip" } : { "content-length": size }),
     });

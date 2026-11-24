@@ -1,0 +1,1 @@
+var e=`/assets/cave-quena-passage.json`;export{e as default};

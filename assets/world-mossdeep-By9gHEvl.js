@@ -1,1 +1,0 @@
-var e=`/assets/world-mossdeep-Bc_u6Xzo.json`;export{e as default};

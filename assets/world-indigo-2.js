@@ -1,0 +1,1 @@
+var e=`/assets/world-indigo.spec.json`;export{e as default};

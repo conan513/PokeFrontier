@@ -1,1 +1,0 @@
-var e=`/assets/world-pewter-BfTZ5DPb.json`;export{e as default};

@@ -1,0 +1,1 @@
+var e=`/assets/world-cave-ice-path.spec.json`;export{e as default};

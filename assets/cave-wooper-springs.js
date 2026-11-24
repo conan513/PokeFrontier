@@ -1,0 +1,1 @@
+var e=`/assets/cave-wooper-springs.json`;export{e as default};

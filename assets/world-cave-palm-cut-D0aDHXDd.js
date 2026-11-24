@@ -1,1 +1,0 @@
-var e=`/assets/world-cave-palm-cut.spec-BIB54ePC.json`;export{e as default};

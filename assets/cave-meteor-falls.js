@@ -1,0 +1,1 @@
+var e=`/assets/cave-meteor-falls.json`;export{e as default};

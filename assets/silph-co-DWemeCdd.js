@@ -1,1 +1,0 @@
-var e=`/assets/silph-co-CW2EanMY.json`;export{e as default};

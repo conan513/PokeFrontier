@@ -1,1 +1,0 @@
-var e=`/assets/cave-dragon-holy-land-Bto33tjl.json`;export{e as default};

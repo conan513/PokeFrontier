@@ -1,0 +1,1 @@
+var e=`/assets/world-cave-moonfall-cove.spec.json`;export{e as default};

@@ -1,5 +1,6 @@
 node_modules/
 roms-source/
+client-source/
 
 # Local TLS certificates and private keys
 certs/*.pem

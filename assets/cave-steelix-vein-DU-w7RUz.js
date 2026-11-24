@@ -1,1 +1,0 @@
-var e=`/assets/cave-steelix-vein-BcvvIoNT.json`;export{e as default};

@@ -1,1 +1,0 @@
-var e=`/assets/world-cave-fighters-hall.spec-Wspy89wN.json`;export{e as default};

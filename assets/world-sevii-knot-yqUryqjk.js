@@ -1,1 +1,0 @@
-var e=`/assets/world-sevii-knot.spec-Ctyxyilg.json`;export{e as default};

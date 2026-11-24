@@ -1,0 +1,1 @@
+var e=`/assets/cave-fuego-seacut.json`;export{e as default};

@@ -1,0 +1,1 @@
+var e=`/assets/gym-goldenrod.json`;export{e as default};

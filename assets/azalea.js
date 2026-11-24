@@ -1,0 +1,1 @@
+var e=`/assets/azalea.json`;export{e as default};

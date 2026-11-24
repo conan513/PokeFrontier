@@ -1,0 +1,1 @@
+var e=`/assets/gym-mauville.json`;export{e as default};

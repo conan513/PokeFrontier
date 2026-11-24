@@ -1,1 +1,0 @@
-var e=`/assets/world-sevii-knot-BSJhZ3mv.json`;export{e as default};

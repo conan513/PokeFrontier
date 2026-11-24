@@ -1,0 +1,1 @@
+var e=`/assets/cave-icefall.json`;export{e as default};

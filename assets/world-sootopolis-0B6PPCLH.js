@@ -1,1 +1,0 @@
-var e=`/assets/world-sootopolis.spec-BDi6zZue.json`;export{e as default};

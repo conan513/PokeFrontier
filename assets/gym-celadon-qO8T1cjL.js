@@ -1,1 +1,0 @@
-var e=`/assets/gym-celadon-0bWvOlvq.json`;export{e as default};

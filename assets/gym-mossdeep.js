@@ -1,0 +1,1 @@
+var e=`/assets/gym-mossdeep.json`;export{e as default};

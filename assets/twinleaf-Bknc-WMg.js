@@ -1,1 +1,0 @@
-var e=`/assets/twinleaf-AXiLie-s.json`;export{e as default};

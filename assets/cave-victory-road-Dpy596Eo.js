@@ -1,1 +1,0 @@
-var e=`/assets/cave-victory-road-Qqw-jnkt.json`;export{e as default};

@@ -1,0 +1,1 @@
+var e=`/assets/littleroot.json`;export{e as default};

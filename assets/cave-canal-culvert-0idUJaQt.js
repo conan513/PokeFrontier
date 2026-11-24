@@ -1,1 +1,0 @@
-var e=`/assets/cave-canal-culvert-Gwb_V1yG.json`;export{e as default};

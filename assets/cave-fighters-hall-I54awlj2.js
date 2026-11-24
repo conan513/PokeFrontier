@@ -1,1 +1,0 @@
-var e=`/assets/cave-fighters-hall-XlTjsw49.json`;export{e as default};

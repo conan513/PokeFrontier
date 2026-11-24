@@ -1,1 +1,0 @@
-var e=`/assets/cave-hals-lake-DgT3M5Mj.json`;export{e as default};

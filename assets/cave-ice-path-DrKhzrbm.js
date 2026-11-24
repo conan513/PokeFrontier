@@ -1,1 +1,0 @@
-var e=`/assets/cave-ice-path-BLkJm_nB.json`;export{e as default};

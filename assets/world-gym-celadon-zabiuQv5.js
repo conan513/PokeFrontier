@@ -1,1 +1,0 @@
-var e=`/assets/world-gym-celadon-DqwpAmJE.json`;export{e as default};

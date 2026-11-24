@@ -1,0 +1,1 @@
+var e=`/assets/saffron.json`;export{e as default};

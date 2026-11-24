@@ -1,1 +1,0 @@
-var e=`/assets/world-room-tower-hub.spec-Z21rVPPw.json`;export{e as default};

@@ -1,0 +1,1 @@
+var e=`/assets/cave-ridge.json`;export{e as default};

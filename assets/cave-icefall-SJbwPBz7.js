@@ -1,1 +1,0 @@
-var e=`/assets/cave-icefall-DvQcaVAm.json`;export{e as default};

@@ -1,1 +1,0 @@
-var e=`/assets/world-sevii-quest-CyL6mD8p.json`;export{e as default};

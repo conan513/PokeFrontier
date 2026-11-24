@@ -1,1 +1,0 @@
-var e=`/assets/cave-mt-ember-gtMoa6P9.json`;export{e as default};

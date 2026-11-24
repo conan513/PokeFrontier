@@ -1,1 +1,0 @@
-var e=`/assets/cherrygrove-CxRfL7CS.json`;export{e as default};

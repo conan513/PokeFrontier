@@ -2,9 +2,19 @@
 
 ## Megállapított helyzet
 
-A kliens publikus, statikusan kiszolgált JavaScriptből indul. A fő játékmotor a `assets/main-DMtqJSTg.js`. Ehhez több dinamikus import és adatmodul tartozik. A projektben nincs forráskód, source map vagy szerverimplementáció.
+A kliens publikus, statikusan kiszolgált JavaScriptből indul. Az upstream fájlok hash-elt nevekkel és több dinamikus importtal érkeznek. A projektben nincs forráskód, source map vagy szerverimplementáció.
 
 Ez nem teljes szerver-visszafejtés: csak a kliens által látható protokolltérkép és a saját MVP szerver kompatibilitási rétege készült el.
+
+## Jelenlegi kliensbuild
+
+- Frissített kliensverzió: `v2026.11.24.16` (`e1df74fcf8de` buildazonosító).
+- Az `index.html` mindig a hash nélküli `assets/client-entry.js` fájlt tölti; ez a `main.js` aliasból indítja a klienst, a stílusokat pedig a buildmanifestből tölti be.
+- Az upstream hash-elt források változatlanul a `client-source/assets/` könyvtárban maradnak. A kiszolgált `assets/` könyvtárban stabil aliasok vannak; a `build-client-assets.mjs` átírja a kódon belüli assethivatkozásokat.
+- A `download_assets.py` a live belépő HTML és függőségi gráf alapján frissíti a `client-build.json` fájlt; az `assets/client-assets.json` a forrás- és aliasnevek megfeleltetése.
+- Frissítés: `npm run update:client`. A generált aliasokat ne szerkeszd kézzel; külön mod overlay-ben lehet őket felülírni, lásd `mods/README.md`.
+- Az aktív kliens build a `main.js`/`game.js` stable aliasokat és a hozzájuk tartozó adat-, stílus- és workerfájlokat használja.
+- Ismert helyi kompatibilitási hiány: az új kliens a `GET /api/parties` végpontot használja, de a helyi szerver jelenleg nem implementálja.
 
 ## Transport
 

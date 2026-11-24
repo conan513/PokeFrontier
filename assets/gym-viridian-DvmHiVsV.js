@@ -1,1 +1,0 @@
-var e=`/assets/gym-viridian-9RsAdP9f.json`;export{e as default};

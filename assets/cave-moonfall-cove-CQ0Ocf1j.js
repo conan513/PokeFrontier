@@ -1,1 +1,0 @@
-var e=`/assets/cave-moonfall-cove-C_1k6bj-.json`;export{e as default};

@@ -1,0 +1,1 @@
+export{i as authoredSpec}from"./authoredworld.js";

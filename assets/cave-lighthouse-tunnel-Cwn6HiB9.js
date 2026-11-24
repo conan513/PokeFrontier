@@ -1,1 +1,0 @@
-var e=`/assets/cave-lighthouse-tunnel-B8BNHRw7.json`;export{e as default};

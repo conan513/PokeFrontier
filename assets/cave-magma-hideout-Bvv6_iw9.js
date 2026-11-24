@@ -1,1 +1,0 @@
-var e=`/assets/cave-magma-hideout-PKjB34-q.json`;export{e as default};

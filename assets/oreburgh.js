@@ -1,0 +1,1 @@
+var e=`/assets/oreburgh.json`;export{e as default};

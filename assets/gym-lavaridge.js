@@ -1,0 +1,1 @@
+var e=`/assets/gym-lavaridge.json`;export{e as default};

@@ -1,1 +1,0 @@
-var e=`/assets/cave-wayward-cave-Bp9Y_fdV.json`;export{e as default};

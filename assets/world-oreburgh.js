@@ -1,0 +1,1 @@
+var e=`/assets/world-oreburgh.json`;export{e as default};

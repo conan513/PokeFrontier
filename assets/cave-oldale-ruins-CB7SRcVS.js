@@ -1,1 +1,0 @@
-var e=`/assets/cave-oldale-ruins-DGwn_ReV.json`;export{e as default};

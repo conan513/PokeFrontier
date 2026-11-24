@@ -1,0 +1,1 @@
+var e=`/assets/route13.json`;export{e as default};

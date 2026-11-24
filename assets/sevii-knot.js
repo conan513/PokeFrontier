@@ -1,0 +1,1 @@
+var e=`/assets/sevii-knot.json`;export{e as default};

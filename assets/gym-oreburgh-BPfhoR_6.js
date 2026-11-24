@@ -1,1 +1,0 @@
-var e=`/assets/gym-oreburgh-Orh5PBF0.json`;export{e as default};

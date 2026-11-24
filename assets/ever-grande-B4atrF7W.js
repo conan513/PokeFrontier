@@ -1,1 +1,0 @@
-var e=`/assets/ever-grande-DCHo8uu8.json`;export{e as default};

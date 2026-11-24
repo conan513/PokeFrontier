@@ -1,1 +1,0 @@
-var e=`/assets/cave-gull-rookery-DkK8GzKT.json`;export{e as default};

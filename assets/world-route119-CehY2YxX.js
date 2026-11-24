@@ -1,1 +1,0 @@
-var e=`/assets/world-route119-CxsnGMme.json`;export{e as default};

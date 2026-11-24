@@ -1,1 +1,0 @@
-var e=`/assets/cave-seafloor-cavern-BbyCDgjU.json`;export{e as default};

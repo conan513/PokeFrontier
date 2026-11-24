@@ -1,0 +1,1 @@
+var e=`/assets/cave-artisan-cave.json`;export{e as default};

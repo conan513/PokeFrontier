@@ -1,1 +1,0 @@
-var e=`/assets/violet-Cil7Xj7r.json`;export{e as default};

@@ -1,1 +1,0 @@
-var e=`/assets/cave-cerulean-Dwae8l0b.json`;export{e as default};

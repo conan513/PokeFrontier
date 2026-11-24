@@ -1,0 +1,1 @@
+var e=`/assets/cave-celadon-grotto.json`;export{e as default};

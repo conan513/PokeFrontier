@@ -1,0 +1,1 @@
+var e=`/assets/world-twinleaf.json`;export{e as default};

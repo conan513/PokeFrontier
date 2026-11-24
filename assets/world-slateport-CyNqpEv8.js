@@ -1,1 +1,0 @@
-var e=`/assets/world-slateport-Dje85Bap.json`;export{e as default};

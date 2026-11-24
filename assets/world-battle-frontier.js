@@ -1,0 +1,1 @@
+var e=`/assets/world-battle-frontier.json`;export{e as default};

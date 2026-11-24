@@ -1,1 +1,0 @@
-var e=`/assets/cave-ice-crevasse-Czlb4bv9.json`;export{e as default};

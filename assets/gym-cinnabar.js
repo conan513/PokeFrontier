@@ -1,0 +1,1 @@
+var e=`/assets/gym-cinnabar.json`;export{e as default};

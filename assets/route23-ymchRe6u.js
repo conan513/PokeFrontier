@@ -1,1 +1,0 @@
-var e=`/assets/route23-t9HVctFn.json`;export{e as default};

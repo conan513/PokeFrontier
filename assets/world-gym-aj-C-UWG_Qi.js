@@ -1,1 +1,0 @@
-var e=`/assets/world-gym-aj.spec-rYrBRdIw.json`;export{e as default};

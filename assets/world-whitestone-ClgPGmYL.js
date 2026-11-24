@@ -1,1 +1,0 @@
-var e=`/assets/world-whitestone.spec-OnR_-QW_.json`;export{e as default};

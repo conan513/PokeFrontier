@@ -1,0 +1,1 @@
+var e=`/assets/cave-skull-gallery.json`;export{e as default};

@@ -1,0 +1,1 @@
+var e=`/assets/world-cave-digletts.spec.json`;export{e as default};

@@ -1,1 +1,0 @@
-var e=`/assets/world-ever-grande-CG0v7_vp.json`;export{e as default};

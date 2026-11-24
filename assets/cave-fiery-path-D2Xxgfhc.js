@@ -1,1 +1,0 @@
-var e=`/assets/cave-fiery-path-H2Q-KGpx.json`;export{e as default};

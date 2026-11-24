@@ -1,0 +1,1 @@
+var e=`/assets/fortree.json`;export{e as default};

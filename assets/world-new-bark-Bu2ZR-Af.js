@@ -1,1 +1,0 @@
-var e=`/assets/world-new-bark-DMPjoCEm.json`;export{e as default};

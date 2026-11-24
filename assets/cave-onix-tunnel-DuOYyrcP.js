@@ -1,1 +1,0 @@
-var e=`/assets/cave-onix-tunnel-CEqAkYnT.json`;export{e as default};

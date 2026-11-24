@@ -1,1 +1,0 @@
-var e=`/assets/world-route13.spec-CGi_jh06.json`;export{e as default};

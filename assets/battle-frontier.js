@@ -1,0 +1,1 @@
+var e=`/assets/battle-frontier.json`;export{e as default};

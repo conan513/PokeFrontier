@@ -1,0 +1,1 @@
+var e=`/assets/cave-moon-crags.json`;export{e as default};

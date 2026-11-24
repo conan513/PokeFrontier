@@ -1,1 +1,0 @@
-var e=`/assets/cave-union-bbleym6H.json`;export{e as default};

@@ -1,0 +1,1 @@
+var e=`/assets/cave-mirror-hollow.json`;export{e as default};

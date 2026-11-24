@@ -1,0 +1,1 @@
+var e=`/assets/cave-cinder-cut.json`;export{e as default};

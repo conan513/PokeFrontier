@@ -1,0 +1,1 @@
+var e=`/assets/mauville.json`;export{e as default};

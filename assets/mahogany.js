@@ -1,0 +1,1 @@
+var e=`/assets/mahogany.json`;export{e as default};

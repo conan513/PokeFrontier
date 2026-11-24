@@ -1,1 +1,0 @@
-var e=`/assets/rustboro-CXXxeC1P.json`;export{e as default};

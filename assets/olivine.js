@@ -1,0 +1,1 @@
+var e=`/assets/olivine.json`;export{e as default};

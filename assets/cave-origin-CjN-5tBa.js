@@ -1,1 +1,0 @@
-var e=`/assets/cave-origin-DYWkmBh1.json`;export{e as default};

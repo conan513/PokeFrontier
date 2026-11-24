@@ -1,1 +1,0 @@
-var e=`/assets/cave-sky-pillar-PxC_mmJQ.json`;export{e as default};

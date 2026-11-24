@@ -1,0 +1,1 @@
+var e=`/assets/cave-jojo-rumble.json`;export{e as default};

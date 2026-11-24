@@ -1,1 +1,0 @@
-var e=`/assets/world-cave-onix-delve-D5VECWy9.json`;export{e as default};

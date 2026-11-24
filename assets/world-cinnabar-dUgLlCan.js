@@ -1,1 +1,0 @@
-var e=`/assets/world-cinnabar-DDUEh7cD.json`;export{e as default};

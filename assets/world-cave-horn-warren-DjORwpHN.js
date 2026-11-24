@@ -1,1 +1,0 @@
-var e=`/assets/world-cave-horn-warren.spec-D3oGkbKn.json`;export{e as default};

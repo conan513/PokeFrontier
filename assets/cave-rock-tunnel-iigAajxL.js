@@ -1,1 +1,0 @@
-var e=`/assets/cave-rock-tunnel-PnDGK8UE.json`;export{e as default};

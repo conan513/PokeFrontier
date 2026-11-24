@@ -1,1 +1,0 @@
-var e=`/assets/vermilion-B3lMhDay.json`;export{e as default};

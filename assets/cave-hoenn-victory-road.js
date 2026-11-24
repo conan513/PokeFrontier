@@ -1,0 +1,1 @@
+var e=`/assets/cave-hoenn-victory-road.json`;export{e as default};

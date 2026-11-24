@@ -1,1 +1,0 @@
-var e=`/assets/cave-old-cut-BPqZH0Yf.json`;export{e as default};

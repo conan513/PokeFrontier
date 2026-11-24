@@ -1,0 +1,1 @@
+var e=`/assets/gym-vermilion.json`;export{e as default};

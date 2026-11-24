@@ -1,1 +1,0 @@
-var e=`/assets/canalave-BqiaUr9d.json`;export{e as default};

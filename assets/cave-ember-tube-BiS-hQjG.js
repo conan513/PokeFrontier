@@ -1,1 +1,0 @@
-var e=`/assets/cave-ember-tube-BWPC7_z_.json`;export{e as default};

@@ -1,1 +1,0 @@
-var e=`/assets/world-eterna-geSb27-l.json`;export{e as default};

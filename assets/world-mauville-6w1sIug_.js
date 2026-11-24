@@ -1,1 +1,0 @@
-var e=`/assets/world-mauville.spec-DhSaUYdv.json`;export{e as default};

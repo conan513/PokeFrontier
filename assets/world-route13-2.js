@@ -1,0 +1,1 @@
+var e=`/assets/world-route13.spec.json`;export{e as default};

@@ -1,1 +1,0 @@
-var e=`/assets/world-route23.spec-rh_Hi3bf.json`;export{e as default};

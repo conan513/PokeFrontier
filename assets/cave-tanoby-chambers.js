@@ -1,0 +1,1 @@
+var e=`/assets/cave-tanoby-chambers.json`;export{e as default};

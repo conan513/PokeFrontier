@@ -1,1 +1,0 @@
-var e=`/assets/world-cave-silvers-summit.spec-DKnp7sp8.json`;export{e as default};

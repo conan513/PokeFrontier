@@ -1,0 +1,1 @@
+var e=`/assets/world-cave-gull-rookery.spec.json`;export{e as default};

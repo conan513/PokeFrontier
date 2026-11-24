@@ -1,0 +1,1 @@
+var e=`/assets/cave-gracidea-hollow.json`;export{e as default};

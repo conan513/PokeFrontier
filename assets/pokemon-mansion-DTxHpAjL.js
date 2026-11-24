@@ -1,1 +1,0 @@
-var e=`/assets/pokemon-mansion-CzgX0-da.json`;export{e as default};

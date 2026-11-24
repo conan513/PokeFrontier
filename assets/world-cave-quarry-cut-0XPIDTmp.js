@@ -1,1 +1,0 @@
-var e=`/assets/world-cave-quarry-cut.spec-DAAciF7X.json`;export{e as default};

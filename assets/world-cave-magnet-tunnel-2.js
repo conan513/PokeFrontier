@@ -1,0 +1,1 @@
+var e=`/assets/world-gym-fortree.spec.json`;export{e as default};
