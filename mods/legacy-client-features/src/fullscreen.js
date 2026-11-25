@@ -1,14 +1,33 @@
 (() => {
   const buttonId = "legacy-fullscreen-button";
-  const styleId = "legacy-fullscreen-style";
+
+  function fullscreenElement() {
+    return document.fullscreenElement ?? document.webkitFullscreenElement ?? null;
+  }
+
+  function requestFullscreen() {
+    const element = document.documentElement;
+    const request = element.requestFullscreen ?? element.webkitRequestFullscreen;
+    return request?.call(element);
+  }
+
+  function exitFullscreen() {
+    const exit = document.exitFullscreen ?? document.webkitExitFullscreen;
+    return exit?.call(document);
+  }
 
   function refresh(button) {
-    const active = Boolean(document.fullscreenElement);
+    const active = Boolean(fullscreenElement());
+    const supported = typeof document.documentElement.requestFullscreen === "function"
+      || typeof document.documentElement.webkitRequestFullscreen === "function";
     button.textContent = active ? "Exit fullscreen" : "Fullscreen";
     button.setAttribute("aria-label", button.textContent);
     button.setAttribute("aria-pressed", String(active));
-    button.disabled = document.fullscreenEnabled === false
-      || typeof document.documentElement.requestFullscreen !== "function";
+    button.disabled = !supported
+      || (document.fullscreenEnabled === false && document.webkitFullscreenEnabled === false);
+    button.title = button.disabled && !window.isSecureContext
+      ? "Fullscreen requires HTTPS or localhost"
+      : button.textContent;
   }
 
   function mount() {
@@ -19,11 +38,11 @@
     button.id = buttonId;
     button.type = "button";
     button.title = "Fullscreen";
-    button.style.cssText = "font:inherit;cursor:pointer;";
+    button.style.cssText = "position:absolute;top:10px;right:10px;z-index:1;font:inherit;cursor:pointer;";
     button.addEventListener("click", async () => {
       try {
-        if (document.fullscreenElement) await document.exitFullscreen?.();
-        else await document.documentElement.requestFullscreen?.();
+        if (fullscreenElement()) await exitFullscreen();
+        else await requestFullscreen();
       } catch {
         refresh(button);
       }

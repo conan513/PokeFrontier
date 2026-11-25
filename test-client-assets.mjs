@@ -38,6 +38,9 @@ assert.match(brandSourceText, /font-size:12cqw/);
 assert.match(romAutoloadSourceText, /rows\.every\(\(row\) => row\.classList\.contains\("ok"\)\)/);
 assert.match(romAutoloadSourceText, /async function waitForGateState\(gate\)/);
 assert.ok(romAutoloadSourceText.indexOf("const rows = await waitForGateState(gate)") < romAutoloadSourceText.indexOf('fetch("/api/local-roms"'));
+assert.match(legacyFullscreenSource, /webkitRequestFullscreen/);
+assert.match(legacyFullscreenSource, /Fullscreen requires HTTPS or localhost/);
+assert.match(legacyFullscreenSource, /position:absolute;top:10px;right:10px/);
 assert.ok(legacyManifest.patches.some((patch) => patch.asset === "src-2.js" && patch.find.includes("this.serverDecides")));
 assert.match(legacyFullscreenSource, /requestFullscreen/);
 assert.match(legacyFullscreenSource, /fullscreenchange/);
@@ -48,6 +51,7 @@ assert.match(legacyGameAsset, /syncLegacyPartyWilds/);
 assert.match(legacyGameAsset, /op:`sync`/);
 assert.match(legacyGameAsset, /op:`positions`/);
 assert.match(legacySettingsAsset, /battleHpBars/);
+assert.match(legacySettingsAsset, /battleHpBars:\{section:`game`/);
 
 try {
   const assets = path.join(root, "assets");

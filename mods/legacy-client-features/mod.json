@@ -4,7 +4,7 @@
 		{
 			"asset": "wallstyles.js",
 			"find": "showFps:{section:`video`,label:N(`settings.showFpsPing`,`Show FPS and ping`),kind:`bool`,def:!1},cameraShake:",
-			"replace": "showFps:{section:`video`,label:N(`settings.showFpsPing`,`Show FPS and ping`),kind:`bool`,def:!1},battleHpBars:{section:`battle`,label:N(`settings.battleHpBars`,`Battle Pokémon HP bars`),kind:`bool`,def:!1},cameraShake:",
+			"replace": "showFps:{section:`video`,label:N(`settings.showFpsPing`,`Show FPS and ping`),kind:`bool`,def:!1},battleHpBars:{section:`game`,label:N(`settings.battleHpBars`,`Battle Pokémon HP bars`),kind:`bool`,def:!1},cameraShake:",
 			"expected": 1
 		},
 		{
