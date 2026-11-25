@@ -47,3 +47,9 @@ Run `npm run update:client` after a client update. The Gate patch is reapplied t
 The enabled `pokemon-forever` mod changes the visible app name, logo, page title, PWA title, and visible non-legal text from the upstream name to `Pokemon Forever`. It hides Discord links and the creator-support link from navigation. The mod is composed with `rom-autoload`, so both overlays remain active.
 
 The upstream legal/unofficial notices and credits are intentionally preserved. Technical hostnames and service endpoints are not rewritten; changing those could break local client behavior. Run `npm run update:client` to rebuild both enabled mods after updating the client.
+
+## Legacy client features
+
+The enabled `legacy-client-features` mod restores the online XP grant fix, a fullscreen control, optional battle HP bars, and leader-owned party wild synchronization. The HP bars have a `Battle Pokémon HP bars` setting. Party wild snapshots and position updates use the existing server `wild/sync` and `wild/positions` protocol. All bundle edits are checked literal patches; composition fails if an upstream anchor changes.
+
+The previous Hungarian locale bundles are not present in the current client asset graph, so their UI translations are not restored by this mod. The retained `hu-said-overrides.js` is not loaded by the current locale registry.
