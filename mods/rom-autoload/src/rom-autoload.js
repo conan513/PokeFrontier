@@ -1,6 +1,13 @@
 (() => {
   const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
   let started = false;
+  window.__pmpRomAutoloadRequired = true;
+  window.__pmpRomAutoloadDone = false;
+
+  function finishAutoload() {
+    window.__pmpRomAutoloadDone = true;
+    window.dispatchEvent(new Event("pmp-rom-autoload-done"));
+  }
 
   function showStatus(gate, text, percent = 0, error = false) {
     let panel = gate.querySelector(".local-rom-autoload");
@@ -26,6 +33,28 @@
     return [...gate.querySelectorAll(".steps li")]
       .map((item) => `${item.className}:${item.querySelector("em")?.textContent ?? ""}`)
       .join("|");
+  }
+
+  async function waitForGateState(gate) {
+    const startedAt = Date.now();
+    let previous = "";
+    let stable = 0;
+    while (Date.now() - startedAt < 15_000) {
+      const rows = [...gate.querySelectorAll(".steps li")];
+      const initialized = rows.length > 0 && rows.every((row) =>
+        ["ok", "missing", "optional", "active", "queued"].some((state) => row.classList.contains(state)),
+      );
+      const working = gate.classList.contains("working") || rows.some((row) =>
+        row.classList.contains("active") || row.classList.contains("queued"),
+      );
+      const state = gateState(gate);
+      if (initialized && !working && state === previous) stable++;
+      else stable = 0;
+      if (stable >= 3) return rows;
+      previous = state;
+      await delay(200);
+    }
+    return [...gate.querySelectorAll(".steps li")];
   }
 
   function setText(element, text) {
@@ -62,7 +91,7 @@
       if (sawActivity && !working && state === previous) stable++;
       else stable = 0;
       if (stable >= 5) return;
-      if (!sawActivity && Date.now() - startedAt > 20_000 && !working) return;
+      if (!sawActivity && Date.now() - startedAt > 2_000 && !working) return;
       previous = state;
       await delay(500);
     }
@@ -88,6 +117,12 @@
   }
 
   async function loadLocalGames(gate) {
+    const rows = await waitForGateState(gate);
+    if (rows.length && rows.every((row) => row.classList.contains("ok"))) {
+      showStatus(gate, "All required game files are already loaded.", 100);
+      return;
+    }
+
     const response = await fetch("/api/local-roms", { cache: "no-store" });
     if (!response.ok) throw new Error(`Local ROM list returned HTTP ${response.status}.`);
     const data = await response.json();
@@ -108,10 +143,10 @@
       await waitForImport(gate, before);
     }
 
-    const rows = [...gate.querySelectorAll(".steps li")];
-    const ready = rows.filter((item) => item.classList.contains("ok")).length;
-    if (ready !== rows.length) {
-      throw new Error(`Only ${ready} of ${rows.length} required game sources are ready. Check the Gate messages.`);
+    const finalRows = [...gate.querySelectorAll(".steps li")];
+    const ready = finalRows.filter((item) => item.classList.contains("ok")).length;
+    if (ready !== finalRows.length) {
+      throw new Error(`Only ${ready} of ${finalRows.length} required game sources are ready. Check the Gate messages.`);
     }
     showStatus(gate, `All ${files.length} local game files are loaded.`, 100);
     setTimeout(() => gate.querySelector(".local-rom-autoload")?.remove(), 5000);
@@ -122,6 +157,7 @@
     started = true;
     if (new URLSearchParams(location.search).has("manual-roms")) {
       showStatus(gate, "Automatic local ROM loading is paused for this session.", 0);
+      finishAutoload();
       return;
     }
     try {
@@ -129,6 +165,8 @@
     } catch (error) {
       console.error("Private ROM auto-load failed", error);
       showStatus(gate, `${error.message} Choose the files manually to continue.`, 0, true);
+    } finally {
+      finishAutoload();
     }
   }
 

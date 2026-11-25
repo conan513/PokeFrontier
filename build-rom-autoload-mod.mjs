@@ -13,7 +13,7 @@ export function buildRomAutoloadMod(projectRoot = process.cwd()) {
   for (const name of ["game.js", "client-entry.js", "rom-autoload.js"]) {
     fs.rmSync(path.join(modAssets, name), { force: true });
   }
-  return { patches: 1, clientScripts: 1 };
+  return { patches: 3, clientScripts: 1 };
 }
 
 if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url) {

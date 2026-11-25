@@ -11,6 +11,7 @@ import { resolveModOverride } from "./server/mods.js";
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), "pokefrontier-client-assets-"));
 const brandSourceText = fs.readFileSync(new URL("./mods/pokemon-forever/src/brand.js", import.meta.url), "utf8");
+const romAutoloadSourceText = fs.readFileSync(new URL("./mods/rom-autoload/src/rom-autoload.js", import.meta.url), "utf8");
 const legacyManifest = JSON.parse(fs.readFileSync(new URL("./mods/legacy-client-features/mod.json", import.meta.url), "utf8"));
 const legacyFullscreenSource = fs.readFileSync(new URL("./mods/legacy-client-features/src/fullscreen.js", import.meta.url), "utf8");
 const legacyXpAsset = applyModPatches(
@@ -34,6 +35,9 @@ const legacySettingsAsset = applyModPatches(
 assert.match(brandSourceText, /pokemon-forever-phone-wordmark/);
 assert.match(brandSourceText, /flex-direction:column/);
 assert.match(brandSourceText, /font-size:12cqw/);
+assert.match(romAutoloadSourceText, /rows\.every\(\(row\) => row\.classList\.contains\("ok"\)\)/);
+assert.match(romAutoloadSourceText, /async function waitForGateState\(gate\)/);
+assert.ok(romAutoloadSourceText.indexOf("const rows = await waitForGateState(gate)") < romAutoloadSourceText.indexOf('fetch("/api/local-roms"'));
 assert.ok(legacyManifest.patches.some((patch) => patch.asset === "src-2.js" && patch.find.includes("this.serverDecides")));
 assert.match(legacyFullscreenSource, /requestFullscreen/);
 assert.match(legacyFullscreenSource, /fullscreenchange/);
@@ -119,14 +123,20 @@ try {
   const gateLegal = "Use only copies of games you own. pokem.onl is an unofficial fan game, not affiliated with Nintendo, The Pokémon Company or GAME FREAK, and supplies no game files.";
   const landingLegal = "pokem.onl is an unofficial, free fan game. It is not affiliated with or endorsed by Nintendo, The Pokémon Company, GAME FREAK or Creatures, and it supplies no game files: everything from the games is read from copies you provide.";
   const ownFiles = "Use only copies of games you own. pokem.onl supplies no game files.";
-  fs.writeFileSync(path.join(assets, "game.js"), `missing:vp.filter(e=>!e.games.some(e=>t.has(e))); ${gateLegal}; legalNotice(); firstHook();${oldWordmark.repeat(3)}`);
+  const gateReady = "!e.missing.length&&!e.unparsed.some(i)&&![...t.keys()].some(i)&&a()";
+  const gateCallback = "};yb&&(";
+  fs.writeFileSync(path.join(assets, "game.js"), `missing:vp.filter(e=>!e.games.some(e=>t.has(e))); ${gateReady}; ${gateCallback} ${gateLegal}; legalNotice(); firstHook();${oldWordmark.repeat(3)}`);
   fs.writeFileSync(path.join(assets, "landing-2.js"), `${oldLandingWordmark}${oldPhoneWordmark}${landingLegal}${ownFiles}`);
   fs.writeFileSync(path.join(assets, "landing.css"), "#landing .splash{font:800 14cqw/1 var(--dv-font); color:#fff;justify-content:center;align-items:baseline;display:flex;position:absolute;top:22%;left:0;right:0}");
   fs.writeFileSync(path.join(assets, "client-entry-core.js"), "bootClient();");
   fs.writeFileSync(path.join(root, "manifest.webmanifest"), JSON.stringify({ name: "Old name", short_name: "Old" }));
   fs.writeFileSync(path.join(root, "mods", "rom-autoload", "mod.json"), JSON.stringify({
     clientScripts: ["rom-autoload.js"],
-    patches: [{ asset: "game.js", find: "missing:vp.filter(e=>!e.games.some(e=>t.has(e)))", replace: "missing:yp.filter(e=>!e.games.some(e=>t.has(e)))", expected: 1 }],
+    patches: [
+      { asset: "game.js", find: "missing:vp.filter(e=>!e.games.some(e=>t.has(e)))", replace: "missing:yp.filter(e=>!e.games.some(e=>t.has(e)))", expected: 1 },
+      { asset: "game.js", find: gateReady, replace: "!e.missing.length&&!e.unparsed.some(i)&&![...t.keys()].some(i)&&(!window.__pmpRomAutoloadRequired||window.__pmpRomAutoloadDone)&&a()", expected: 1 },
+      { asset: "game.js", find: gateCallback, replace: "};window.addEventListener(\"pmp-rom-autoload-done\",f);yb&&(", expected: 1 },
+    ],
   }));
   fs.writeFileSync(path.join(root, "mods", "pokemon-forever", "mod.json"), JSON.stringify({
     clientScripts: ["brand.js"],
@@ -153,6 +163,8 @@ try {
   const composedGame = fs.readFileSync(path.join(root, "mods", "_generated", "assets", "game.js"), "utf8");
   const composedEntry = fs.readFileSync(path.join(root, "mods", "_generated", "assets", "client-entry.js"), "utf8");
   assert.match(composedGame, /missing:yp\.filter/);
+  assert.match(composedGame, /__pmpRomAutoloadRequired\|\|window\.__pmpRomAutoloadDone/);
+  assert.match(composedGame, /pmp-rom-autoload-done/);
   assert.match(composedGame, /firstHook\(\); secondHook\(\)/);
   assert.match(composedGame, /legalNotice\(\)/);
   assert.equal(composedGame.split(oldWordmark).length - 1, 0);
