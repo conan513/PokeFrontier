@@ -1,5 +1,23 @@
-import assert from "node:assert";
-import { l as setLang, u as translate, c as translateText, n as supported, r as displayNames, d as initPromise } from "./assets/i18n-CZk-z1vk.js";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { applyModPatches } from "./build-mod-overlays.mjs";
+
+const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), "pokefrontier-hu-locale-"));
+const tempAssets = path.join(tempRoot, "assets");
+fs.mkdirSync(tempAssets, { recursive: true });
+const modManifest = JSON.parse(fs.readFileSync(new URL("./mods/hungarian-locale/mod.json", import.meta.url), "utf8"));
+const i18nSource = fs.readFileSync(new URL("./assets/i18n.js", import.meta.url), "utf8");
+fs.writeFileSync(path.join(tempAssets, "i18n.js"), applyModPatches(i18nSource, modManifest.patches, "hungarian-locale", "i18n.js"));
+for (const file of ["src.js", "hu.js", "hu-2.js", "hu-3.js", "hu-words.js", "hu-said-overrides.js"]) {
+  const source = ["hu.js", "hu-2.js", "hu-3.js", "hu-words.js"].includes(file)
+    ? new URL(`./mods/hungarian-locale/assets/${file}`, import.meta.url)
+    : new URL(`./assets/${file}`, import.meta.url);
+  fs.copyFileSync(source, path.join(tempAssets, file));
+}
+const { l: setLang, u: translate, c: translateText, n: supported, r: displayNames, d: initPromise } = await import(pathToFileURL(path.join(tempAssets, "i18n.js")).href);
 
 console.log("=== Hungarian Locale Verification ===");
 
@@ -179,3 +197,4 @@ for (const [key, fallback, expected] of npcUiTests) {
 console.log(`   -> OK! All ${npcUiTests.length} NPC UI keys translated correctly.`);
 
 console.log("=== ALL HUNGARIAN LOCALIZATION TESTS PASSED! ===");
+fs.rmSync(tempRoot, { recursive: true, force: true });

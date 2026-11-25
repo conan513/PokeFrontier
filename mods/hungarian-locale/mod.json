@@ -1,0 +1,16 @@
+{
+	"patches": [
+		{
+			"asset": "i18n.js",
+			"find": "\"./locales/zh-hant.json\":()=>m(()=>import(`./zh-hant-3.js`),[])})}catch{}",
+			"replace": "\"./locales/zh-hant.json\":()=>m(()=>import(`./zh-hant-3.js`),[]),\"./locales/hu.json\":()=>m(()=>import(`./hu.js`),[]),\"./locales/said/hu.json\":()=>m(()=>import(`./hu-2.js`),[]),\"./locales/words/hu.json\":()=>m(()=>import(`./hu-words.js`),[])})}catch{}",
+			"expected": 1
+		},
+		{
+			"asset": "i18n.js",
+			"find": "h=[`en`,`ja`,`zh-hans`,`zh-hant`,`ko`,`fr`,`de`,`es`,`it`,`pt-br`],g={en:`English`,ja:`日本語`,\"zh-hans\":`简体中文`,\"zh-hant\":`繁體中文`,ko:`한국어`,fr:`Français`,de:`Deutsch`,es:`Español`,it:`Italiano`,\"pt-br\":`Português (Brasil)`};",
+			"replace": "h=[`en`,`ja`,`zh-hans`,`zh-hant`,`ko`,`fr`,`de`,`es`,`it`,`pt-br`,`hu`],g={en:`English`,ja:`日本語`,\"zh-hans\":`简体中文`,\"zh-hant\":`繁體中文`,ko:`한국어`,fr:`Français`,de:`Deutsch`,es:`Español`,it:`Italiano`,\"pt-br\":`Português (Brasil)`,hu:`Magyar`};",
+			"expected": 1
+		}
+	]
+}

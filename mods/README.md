@@ -52,4 +52,6 @@ The upstream legal/unofficial notices and credits are intentionally preserved. T
 
 The enabled `legacy-client-features` mod restores the online XP grant fix, a fullscreen control, optional battle HP bars, and leader-owned party wild synchronization. The HP bars have a `Battle Pokémon HP bars` setting. Party wild snapshots and position updates use the existing server `wild/sync` and `wild/positions` protocol. All bundle edits are checked literal patches; composition fails if an upstream anchor changes.
 
-The previous Hungarian locale bundles are not present in the current client asset graph, so their UI translations are not restored by this mod. The retained `hu-said-overrides.js` is not loaded by the current locale registry.
+## Hungarian locale
+
+The enabled `hungarian-locale` mod restores the previous UI, dialogue and word dictionaries. It registers `Magyar` in the language picker and supports automatic locale selection for Hungarian browsers. Its words wrapper reapplies the retained NPC dialogue overrides after loading the base words dictionary so translated dialogue is not replaced by untranslated duplicates. Run `npm run test:hu-locale` to verify the locale dictionaries.
