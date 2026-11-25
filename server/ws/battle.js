@@ -200,17 +200,34 @@ function processBattle(ctx, message) {
         if (op === "step") {
           const q = String(message.quest || "");
           const stage = String(message.stage || "step_1");
+          if (!q || q.length > 120 || stage.length > 120) return;
           let entry = charQuestState.list.find(x => x.quest === q);
           if (!entry) {
-            entry = { quest: q, stage, done: [] };
+            entry = { quest: q, stage, done: [], credited: [] };
             charQuestState.list.push(entry);
           }
+          entry.done = Array.isArray(entry.done) ? entry.done : [];
+          entry.credited = Array.isArray(entry.credited) ? entry.credited : [];
+          const part = typeof message.part === "string" && message.part.length <= 120 ? message.part : "";
+          const creditKey = `${stage}:${part}`;
+          const newlyCredited = !entry.credited.includes(creditKey);
+          if (part && !entry.done.includes(part)) entry.done.push(part);
           entry.stage = stage;
-          if (message.part && !entry.done.includes(message.part)) entry.done.push(message.part);
-          charQuestState.qp = (charQuestState.qp || 0) + 10;
+          if (newlyCredited) {
+            entry.credited.push(creditKey);
+            charQuestState.qp = (charQuestState.qp || 0) + 10;
+          }
           charQuests.set(charId, charQuestState);
           saveMap("char-quests", charQuests);
-          ws.send(JSON.stringify({ t: "quest", op: "credit", quest: q, stage, unlocks: [] }));
+          ws.send(JSON.stringify(newlyCredited
+            ? { t: "quest", op: "credit", quest: q, stage, unlocks: [] }
+            : {
+              t: "quest",
+              op: "state",
+              list: formatQuestList(charQuestState.list),
+              qp: charQuestState.qp || 0,
+              unlocks: formatQuestUnlocks(charQuestState.unlocks || []),
+            }));
           return;
         }
         if (op === "gather") {
@@ -245,7 +262,10 @@ function processBattle(ctx, message) {
         // Milestone Story Progression: Prof. Oak (visit-oak)
         if (targetNpc === "oak" || targetNpc === "desk:oak" || questKey === "visit-oak") {
           const charQuestState = charQuests.get(charId) || { list: [], qp: 0, unlocks: [], wornTitle: null };
+          charQuestState.list = Array.isArray(charQuestState.list) ? charQuestState.list : [];
+          charQuestState.unlocks = Array.isArray(charQuestState.unlocks) ? charQuestState.unlocks : [];
           let entry = charQuestState.list.find(x => x.quest === "visit-oak");
+          const firstCompletion = entry?.stage !== "done";
           if (!entry) {
             entry = { quest: "visit-oak", stage: "done", done: ["dex", "starter-balls"] };
             charQuestState.list.push(entry);
@@ -255,7 +275,7 @@ function processBattle(ctx, message) {
           if (!charQuestState.unlocks.includes("title.pokedex_bearer")) {
             charQuestState.unlocks.push("title.pokedex_bearer");
           }
-          charQuestState.qp = (charQuestState.qp || 0) + 50;
+          if (firstCompletion) charQuestState.qp = (charQuestState.qp || 0) + 50;
           charQuests.set(charId, charQuestState);
           saveMap("char-quests", charQuests);
 
@@ -276,7 +296,7 @@ function processBattle(ctx, message) {
             id: "oak",
             quest: "visit-oak",
             done: true,
-            reward: { dex: true, balls: 5 },
+            ...(firstCompletion ? { reward: { dex: true, balls: 5 } } : {}),
             pages: oakPages,
           }));
           ws.send(JSON.stringify({
@@ -292,7 +312,10 @@ function processBattle(ctx, message) {
         // Milestone Story Progression: Prof. Elm (visit-elm)
         if (targetNpc === "elm" || targetNpc === "desk:elm" || questKey === "visit-elm") {
           const charQuestState = charQuests.get(charId) || { list: [], qp: 0, unlocks: [], wornTitle: null };
+          charQuestState.list = Array.isArray(charQuestState.list) ? charQuestState.list : [];
+          charQuestState.unlocks = Array.isArray(charQuestState.unlocks) ? charQuestState.unlocks : [];
           let entry = charQuestState.list.find(x => x.quest === "visit-elm");
+          const firstCompletion = entry?.stage !== "done";
           if (!entry) {
             entry = { quest: "visit-elm", stage: "done", done: ["dex", "starter-balls"] };
             charQuestState.list.push(entry);
@@ -302,7 +325,7 @@ function processBattle(ctx, message) {
           if (!charQuestState.unlocks.includes("title.egg_researcher")) {
             charQuestState.unlocks.push("title.egg_researcher");
           }
-          charQuestState.qp = (charQuestState.qp || 0) + 50;
+          if (firstCompletion) charQuestState.qp = (charQuestState.qp || 0) + 50;
           charQuests.set(charId, charQuestState);
           saveMap("char-quests", charQuests);
 
@@ -322,7 +345,7 @@ function processBattle(ctx, message) {
             id: "elm",
             quest: "visit-elm",
             done: true,
-            reward: { dex: true, balls: 5 },
+            ...(firstCompletion ? { reward: { dex: true, balls: 5 } } : {}),
             pages: elmPages,
           }));
           ws.send(JSON.stringify({

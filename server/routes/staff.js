@@ -1,9 +1,186 @@
 import crypto from "node:crypto";
-import { mutedUsers, cosmeticsDrafts, cosmetics, editDrafts, workshopDrafts, workshopSubmissions, rewardPoints, users, saveMap, rooms } from "../state.js";
+import { mutedUsers, cosmeticsDrafts, cosmetics, editDrafts, workshopDrafts, workshopSubmissions, mapBackups, rewardPoints, users, saves, characters, economy, reports, worldEdits, saveMap, rooms } from "../state.js";
 import { json, auth, isStaff } from "../utils.js";
 import { notifyPlayer, broadcastToRoom } from "../rooms.js";
 
 export async function handleStaffRoutes(req, res, url, body) {
+  if (url.pathname === "/api/mod/bans" && req.method === "GET") {
+    const account = auth(req);
+    if (!account) { json(res, 401, { reason: "login required" }); return; }
+    if (!isStaff(account)) { json(res, 403, { reason: "staff required" }); return; }
+    json(res, 200, { bans: [...users.values()].filter((user) => user.banned || user.bannedUntil > Date.now()).map((user) => ({ user: user.username, until: user.bannedUntil ?? null, reason: user.banReason ?? "" })) });
+    return;
+  }
+
+  if (url.pathname === "/api/mod/ban" && req.method === "DELETE") {
+    const account = auth(req);
+    if (!account) { json(res, 401, { reason: "login required" }); return; }
+    if (!isStaff(account)) { json(res, 403, { reason: "staff required" }); return; }
+    const targetUser = String(url.searchParams.get("user") ?? "").trim().toLowerCase();
+    const target = users.get(targetUser);
+    if (!target) { json(res, 404, { reason: "user not found" }); return; }
+    delete target.banned;
+    delete target.bannedUntil;
+    delete target.banReason;
+    users.set(targetUser, target);
+    saveMap("users", users);
+    json(res, 200, { ok: true });
+    return;
+  }
+
+  if (url.pathname.startsWith("/api/staff/")) {
+    const account = auth(req);
+    if (!account) { json(res, 401, { reason: "login required" }); return; }
+    if (!isStaff(account)) { json(res, 403, { reason: "staff required" }); return; }
+  }
+
+  if (url.pathname === "/api/staff/players" && req.method === "GET") {
+    const online = new Map();
+    for (const [, room] of rooms) for (const player of room.values()) {
+      online.set(player.char?.id, { place: player.region, channel: player.channel ?? 0 });
+    }
+    const players = [...characters.values()].map((char) => ({
+      id: char.id,
+      name: char.name,
+      user: char.user,
+      online: online.has(char.id),
+      ...(online.get(char.id) ?? {}),
+    }));
+    json(res, 200, { players });
+    return;
+  }
+
+  if (url.pathname === "/api/staff/roles" && req.method === "POST") {
+    const accounts = Array.isArray(body?.accounts) ? body.accounts : [];
+    const roles = Array.isArray(body?.add) ? body.add : Array.isArray(body?.remove) ? body.remove : [];
+    if (roles.some((role) => !["player", "mod", "admin", "gm", "editor", "cm"].includes(role))) {
+      json(res, 400, { error: "Unknown role." });
+      return;
+    }
+    for (const name of accounts) {
+      const key = String(name).trim().toLowerCase();
+      const user = users.get(key);
+      if (!user) continue;
+      const current = new Set(Array.isArray(user.roles) ? user.roles : ["player"]);
+      for (const role of body?.add ?? []) current.add(role);
+      for (const role of body?.remove ?? []) current.delete(role);
+      user.roles = [...current];
+      users.set(key, user);
+    }
+    saveMap("users", users);
+    json(res, 200, { ok: true });
+    return;
+  }
+
+  if (url.pathname === "/api/staff/give" && req.method === "POST") {
+    const charId = String(body?.char ?? "");
+    const char = characters.get(charId);
+    const key = `${charId}:MAIN`;
+    const save = saves.get(key);
+    if (!char || !save?.data) { json(res, 404, { error: "Character save not found." }); return; }
+    const data = structuredClone(save.data);
+    data.party = Array.isArray(data.party) ? data.party : [];
+    data.box = Array.isArray(data.box) ? data.box : [];
+    data.progress = data.progress && typeof data.progress === "object" ? data.progress : {};
+    if (Number.isFinite(Number(body?.money))) data.progress.money = Number(data.progress.money ?? 0) + Number(body.money);
+    for (const mon of Array.isArray(body?.mons) ? body.mons : []) (data.party.length < 6 ? data.party : data.box).push(mon);
+    const items = data.items && typeof data.items === "object" ? data.items : {};
+    for (const [item, quantity] of Object.entries(body?.items ?? {})) {
+      const next = Number(items[item] ?? 0) + Number(quantity);
+      if (Number.isFinite(next) && next > 0) items[item] = next;
+    }
+    data.items = items;
+    saves.set(key, { ...save, data, rev: (save.rev ?? 0) + 1, savedAt: Date.now() });
+    saveMap("saves", saves);
+    json(res, 200, { ok: true, char: charId, rev: saves.get(key).rev });
+    return;
+  }
+
+  if (url.pathname === "/api/staff/reports" && req.method === "GET") {
+    json(res, 200, { reports: [...reports.values()].sort((a, b) => b.at - a.at) });
+    return;
+  }
+
+  if (url.pathname === "/api/staff/log" && req.method === "GET") {
+    json(res, 200, { entries: [] });
+    return;
+  }
+
+  if (url.pathname === "/api/staff/profile" && req.method === "GET") {
+    const targetName = String(url.searchParams.get("account") ?? url.searchParams.get("user") ?? "").trim().toLowerCase();
+    const target = users.get(targetName);
+    if (!target) { json(res, 404, { error: "Account not found." }); return; }
+    const chars = [...characters.values()].filter((char) => char.user.toLowerCase() === targetName);
+    const rp = rewardPoints.get(targetName) ?? { rp: 100, tiers: [] };
+    json(res, 200, { user: target.username, roles: target.roles ?? ["player"], banned: !!target.banned, bannedUntil: target.bannedUntil ?? null, characters: chars.map(({ user: _user, ...char }) => char), rp: rp.rp, tiers: rp.tiers ?? [] });
+    return;
+  }
+
+  if (url.pathname === "/api/staff/economy" && req.method === "PUT") {
+    const charId = String(url.searchParams.get("char") ?? body?.char ?? "");
+    if (!characters.has(charId)) { json(res, 404, { error: "Character not found." }); return; }
+    const current = economy.get(charId) ?? {};
+    const updated = { ...current, ...body, char: charId, updatedAt: Date.now() };
+    delete updated.op;
+    economy.set(charId, updated);
+    saveMap("economy", economy);
+    json(res, 200, { ok: true, economy: updated });
+    return;
+  }
+
+  if (url.pathname === "/api/staff/rp" && req.method === "POST") {
+    const username = String(body?.account ?? body?.user ?? "").trim().toLowerCase();
+    const target = users.get(username);
+    if (!target) { json(res, 404, { error: "Account not found." }); return; }
+    const current = rewardPoints.get(username) ?? { rp: 100, tiers: [] };
+    const delta = Number(body?.delta ?? body?.amount ?? 0);
+    if (!Number.isSafeInteger(delta)) { json(res, 400, { error: "A whole-number RP adjustment is required." }); return; }
+    current.rp = Math.max(0, Number(current.rp ?? 0) + delta);
+    rewardPoints.set(username, current);
+    saveMap("rp", rewardPoints);
+    json(res, 200, { ok: true, rp: current.rp });
+    return;
+  }
+
+  if (url.pathname === "/api/staff/save" && req.method === "GET") {
+    const charId = String(url.searchParams.get("char") ?? "");
+    const char = characters.get(charId);
+    if (!char) { json(res, 404, { error: "Character not found." }); return; }
+    json(res, 200, { char: { id: char.id, name: char.name, user: char.user }, save: saves.get(`${charId}:MAIN`) ?? null });
+    return;
+  }
+
+  if (url.pathname === "/api/staff/map-backups") {
+    if (req.method === "GET") {
+      const source = url.searchParams.get("source");
+      if (source) {
+        json(res, 200, { backups: [...mapBackups.values()].filter((backup) => backup.source === source).sort((a, b) => b.at - a.at) });
+      } else {
+        json(res, 200, { sources: [...worldEdits.keys()].sort() });
+      }
+      return;
+    }
+    if (req.method === "POST") {
+      if (Number.isInteger(Number(body?.restore))) {
+        const backup = mapBackups.get(String(body.restore));
+        if (!backup) { json(res, 404, { error: "Backup not found." }); return; }
+        worldEdits.set(backup.source, { at: Date.now(), rows: structuredClone(backup.rows) });
+        saveMap("world-edits", worldEdits);
+        broadcastToRoom(backup.source, { t: "edit", op: "replace", region: backup.source, rows: backup.rows, at: Date.now() });
+        json(res, 200, { ok: true, source: backup.source });
+        return;
+      }
+      const source = String(body?.source ?? "");
+      const edits = worldEdits.get(source);
+      if (!source || !edits) { json(res, 404, { error: "World edit source not found." }); return; }
+      const id = String(Date.now());
+      mapBackups.set(id, { id: Number(id), source, rows: structuredClone(edits.rows ?? []), at: Date.now(), by: auth(req).username });
+      saveMap("map-backups", mapBackups);
+      json(res, 200, { ok: true, id: Number(id), source });
+      return;
+    }
+  }
+
   if (url.pathname === "/api/mod/ban" && req.method === "POST") {
     const account = auth(req);
     if (!account) { json(res, 401, { reason: "login required" }); return; }

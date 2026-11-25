@@ -51,10 +51,14 @@ Lásd `protocol-manifest.json`:
 - moderáció/staff: `/api/mod/ban`, `/api/staff/*`
 - jelentések: `/api/report`, `/api/safety`
 - kliensoldali kiegészítések: `/api/parties`, `/api/account-box/search`, `/api/leaders`, `/api/workshop/*`, `/api/edit/draft`
+- staff-panel: `/api/mod/bans`, `/api/staff/players`, `/api/staff/roles`, `/api/staff/give`, `/api/staff/reports`, `/api/staff/log`, `/api/staff/profile`, `/api/staff/economy`, `/api/staff/rp`, `/api/staff/save`, `/api/staff/map-backups`
+- Patreon-link: az útvonal explicit `501` választ ad, mert OAuth integráció nincs konfigurálva. A `/api/sprites/*` hívás külön, kliensben konfigurált sprite-szolgáltatáshoz megy, nem ehhez a helyi szerverhez.
 
 ## Helyi szerver lefedettség
 
 A helyi szerver azonosított hiányzó HTTP-kérései most route-ot és integrációs tesztet kaptak. A következő, már létező válaszok azonban még nem teljes értékű játékmenetek: a levél-/claim/grace műveletek, egyes plaza műveletek, a staff Pokémon-szerkesztés, valamint több eredeti harc-, NPC-, guild- és piac-szabály. A WebSocketen relézett, de külön handlerrel nem kezelt üzenettípusok továbbítása önmagában nem implementálja azok szemantikáját.
+
+A quest-kezelés megakadályozza ugyanazon stage/part, illetve az Oak/Elm egyszeri jutalmának ismételt jóváírását. A kliens által beküldött quest-azonosítókat és szakaszokat azonban még nem validálja teljes, szerveroldali quest-definíciók alapján.
 
 ## Hiányzó adatok
 

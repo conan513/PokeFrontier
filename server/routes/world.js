@@ -53,6 +53,12 @@ export async function handleWorldRoutes(req, res, url, body) {
     return;
   }
 
+  if (url.pathname === "/api/patreon/link" && req.method === "POST") {
+    if (!auth(req)) { json(res, 401, { error: "login required" }); return; }
+    json(res, 501, { error: "Patreon linking is not configured on this server." });
+    return;
+  }
+
   if (url.pathname === "/api/plaza" && req.method === "GET") {
     const now = Date.now();
     json(res, 200, {

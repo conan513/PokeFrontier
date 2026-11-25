@@ -189,6 +189,16 @@ async function run() {
   const elmNpc = await sendAndWait(wsA, { t: "npc", id: "elm", quest: "visit-elm" }, m => m.t === "npc" && m.id === "elm" && m.done);
   assert.strictEqual(elmNpc.reward.dex, true, "Prof. Elm must grant Pokédex");
   assert.ok(Array.isArray(elmNpc.pages) && elmNpc.pages.length > 0, "Prof. Elm must return dialogue pages");
+
+  const repeatOak = await sendAndWait(wsA, { t: "npc", id: "oak", quest: "visit-oak" }, m => m.t === "npc" && m.id === "oak" && m.done);
+  const repeatElm = await sendAndWait(wsA, { t: "npc", id: "elm", quest: "visit-elm" }, m => m.t === "npc" && m.id === "elm" && m.done);
+  assert.strictEqual(repeatOak.reward, undefined, "Oak should not advertise the one-time reward twice");
+  assert.strictEqual(repeatElm.reward, undefined, "Elm should not advertise the one-time reward twice");
+  await sendAndWait(wsA, { t: "quest", op: "step", quest: "repeat-test", stage: "step_1", part: "intro" }, m => m.t === "quest" && m.quest === "repeat-test");
+  const duplicateStep = await sendAndWait(wsA, { t: "quest", op: "step", quest: "repeat-test", stage: "step_1", part: "intro" }, m => m.t === "quest" && m.op === "state");
+  assert.strictEqual(duplicateStep.qp, 110, "Repeated quest progress should return the existing server state without duplicate credit");
+  const questState = await sendAndWait(wsA, { t: "quest", op: "state" }, m => m.t === "quest" && m.op === "state");
+  assert.strictEqual(questState.qp, 110, "Oak, Elm and a quest step should only award their first completion credit");
   console.log("✓ Milestone Story progression (visit-oak, visit-elm) verified");
 
   // 9. Test Party & Friends coordinate relay (mate & friendat)

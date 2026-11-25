@@ -56,6 +56,7 @@ export const cosmeticsDrafts = loadMap("cosmetics-drafts");
 export const editDrafts = loadMap("edit-drafts");
 export const workshopDrafts = loadMap("workshop-drafts");
 export const workshopSubmissions = loadMap("workshop-submissions");
+export const mapBackups = loadMap("map-backups");
 export const rewardPoints = loadMap("rp");
 export const reports = loadMap("reports");
 export const letters = loadMap("letters");

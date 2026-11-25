@@ -64,6 +64,7 @@ The server exposes:
 - `GET /api/workshop/review`, `GET /api/workshop/review/one`, `POST /api/workshop/decide` (staff)
 - `GET /api/edit/drafts`, `PUT /api/edit/draft`
 - `POST /api/rp/told`
+- staff: `/api/mod/bans`, `/api/staff/players`, `/api/staff/roles`, `/api/staff/give`, `/api/staff/reports`, `/api/staff/log`, `/api/staff/profile`, `/api/staff/economy`, `/api/staff/rp`, `/api/staff/save`, `/api/staff/map-backups`
 - `WS /ws?region=<region>&n=<channel>&c=<character-id>`
 - `WS /api/presence?c=<character-id>`
 
@@ -93,6 +94,7 @@ Still incomplete compared with the original backend:
 - exact original account/save semantics
 - some implemented HTTP handlers remain compatibility stubs (including mail/claim/grace, parts of plaza, and staff Pokémon editing)
 - relayed WebSocket message types do not necessarily have server-side game semantics
+- Patreon linking requires an OAuth integration and intentionally returns `501` until configured; sprite requests use the client-configured external sprite service
 - production TLS deployment and account abuse protection
 
 ## Browser assets
