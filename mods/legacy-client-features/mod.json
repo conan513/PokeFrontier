@@ -4,7 +4,7 @@
 		{
 			"asset": "wallstyles.js",
 			"find": "showFps:{section:`video`,label:N(`settings.showFpsPing`,`Show FPS and ping`),kind:`bool`,def:!1},cameraShake:",
-			"replace": "showFps:{section:`video`,label:N(`settings.showFpsPing`,`Show FPS and ping`),kind:`bool`,def:!1},battleHpBars:{section:`game`,label:N(`settings.battleHpBars`,`Battle Pokémon HP bars`),kind:`bool`,def:!1},cameraShake:",
+			"replace": "showFps:{section:`video`,label:N(`settings.showFpsPing`,`Show FPS and ping`),kind:`bool`,def:!1},battleHpBars:{section:`video`,label:N(`settings.battleHpBars`,`Battle Pokémon HP bars`),kind:`bool`,def:!1},cameraShake:",
 			"expected": 1
 		},
 		{
@@ -17,6 +17,12 @@
 			"asset": "game.js",
 			"find": "BGe(),MHe(),LHe(),BVe(),",
 			"replace": "BGe(),MHe(),LHe(),BVe(),updateBattleHpOverlay(),",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "r.el.style.display=X.z<=1",
+			"replace": "r.el.style.borderColor=B.foes.subarray(0,B.nFoes).includes(n)?`#ef5350`:`#4da3ff`;r.el.style.display=X.z<=1",
 			"expected": 1
 		},
 		{
