@@ -168,6 +168,14 @@ function processSocial(ctx, message) {
         }
       }
       if (type === "party") {
+        if (message.op === "sign") {
+          const pty = findActiveParty(id);
+          if (pty?.leader === id) {
+            pty.ad = message.ad ?? null;
+            broadcastPartyState(pty);
+          }
+          return;
+        }
         if (message.op === "invite") {
           const targetId = String(message.to ?? "");
           const target = room.get(targetId) || [...room.values()].find(p => p.char?.id === targetId || p.char?.name === targetId);

@@ -14,7 +14,9 @@ Ez nem teljes szerver-visszafejtés: csak a kliens által látható protokollté
 - A `download_assets.py` a live belépő HTML és függőségi gráf alapján frissíti a `client-build.json` fájlt; az `assets/client-assets.json` a forrás- és aliasnevek megfeleltetése.
 - Frissítés: `npm run update:client`. A generált aliasokat ne szerkeszd kézzel; külön mod overlay-ben lehet őket felülírni, lásd `mods/README.md`.
 - Az aktív kliens build a `main.js`/`game.js` stable aliasokat és a hozzájuk tartozó adat-, stílus- és workerfájlokat használja.
-- Ismert helyi kompatibilitási hiány: az új kliens a `GET /api/parties` végpontot használja, de a helyi szerver jelenleg nem implementálja.
+- A kliens által használt HTTP útvonaljelöltek nyilvántartása a `protocol-http_paths.txt` fájlban található; a kivonat a minifikált kliensből származik, ezért URL-sablonokat és nem feltétlenül önálló végpontokat is tartalmaz.
+- A helyi szerver implementálja a kliens party-lista, Account Box keresés, workshop draft/beküldés/review, RP-jelölés és szerkesztési draft kéréseit. Az API-kód a `server/routes/` alatt, a party WebSocket-művelet a `server/ws/social.js` fájlban található.
+- Az implementált útvonal nem jelent teljes eredeti játékszabály-kompatibilitást: több meglévő handler továbbra is részleges választ vagy leegyszerűsített állapotkezelést használ.
 
 ## Transport
 
@@ -48,6 +50,11 @@ Lásd `protocol-manifest.json`:
 - guild/plaza: `/api/guild`, `/api/plaza*`
 - moderáció/staff: `/api/mod/ban`, `/api/staff/*`
 - jelentések: `/api/report`, `/api/safety`
+- kliensoldali kiegészítések: `/api/parties`, `/api/account-box/search`, `/api/leaders`, `/api/workshop/*`, `/api/edit/draft`
+
+## Helyi szerver lefedettség
+
+A helyi szerver azonosított hiányzó HTTP-kérései most route-ot és integrációs tesztet kaptak. A következő, már létező válaszok azonban még nem teljes értékű játékmenetek: a levél-/claim/grace műveletek, egyes plaza műveletek, a staff Pokémon-szerkesztés, valamint több eredeti harc-, NPC-, guild- és piac-szabály. A WebSocketen relézett, de külön handlerrel nem kezelt üzenettípusok továbbítása önmagában nem implementálja azok szemantikáját.
 
 ## Hiányzó adatok
 

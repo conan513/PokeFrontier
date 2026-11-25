@@ -138,6 +138,12 @@
  ],
  "items": [
   {
+   "id": "mega-lopunnite",
+   "x": 26.5,
+   "z": 14.5,
+   "item": "lopunnite"
+  },
+  {
    "id": "hedgerow-f1-i0",
    "x": 29.5,
    "z": 14.5,

@@ -992,6 +992,12 @@
  ],
  "items": [
   {
+   "id": "mega-banettite",
+   "x": 170.5,
+   "z": 30.5,
+   "item": "banettite"
+  },
+  {
    "id": "lost-cave-f1-i0",
    "x": 77.5,
    "z": 35.5,

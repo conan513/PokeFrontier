@@ -414,6 +414,35 @@ export async function handlePlayerRoutes(req, res, url, body) {
     }
   }
 
+  if (url.pathname === "/api/account-box/search" && req.method === "GET") {
+    const account = auth(req);
+    if (!account) { json(res, 401, { reason: "login required" }); return; }
+    const dex = new Set((url.searchParams.get("dex") ?? "").split(",").map(Number).filter(Number.isFinite));
+    const nick = (url.searchParams.get("nick") ?? "").trim().toLowerCase();
+    const shiny = url.searchParams.get("shiny");
+    const minLevel = Number(url.searchParams.get("min") ?? 0);
+    const maxLevel = Number(url.searchParams.get("max") ?? 999);
+    const page = Math.max(0, Number.parseInt(url.searchParams.get("page") ?? "0", 10) || 0);
+    const matches = (accountBoxes.get(account.username) ?? []).filter((entry) => {
+      const mon = entry.mon ?? entry;
+      const national = Number(mon.national ?? mon.species ?? mon.dex);
+      const level = Number(mon.level ?? mon.lv ?? 0);
+      if (dex.size && !dex.has(national)) return false;
+      if (nick && !String(mon.nick ?? "").toLowerCase().includes(nick)) return false;
+      if (shiny === "1" && !mon.shiny || shiny === "0" && mon.shiny) return false;
+      return level >= minLevel && level <= maxLevel;
+    });
+    const pageSize = 24;
+    json(res, 200, {
+      ok: true,
+      list: matches.slice(page * pageSize, (page + 1) * pageSize),
+      page,
+      total: matches.length,
+      more: (page + 1) * pageSize < matches.length,
+    });
+    return;
+  }
+
 
   return res.writableEnded;
 }

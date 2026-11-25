@@ -3265,6 +3265,12 @@
  ],
  "items": [
   {
+   "id": "mega-houndoominite",
+   "x": 157.5,
+   "z": 260.5,
+   "item": "houndoominite"
+  },
+  {
    "id": "burned-cellar-f1-shelf0",
    "x": 30.5,
    "z": 64.5,

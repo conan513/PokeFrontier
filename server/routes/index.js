@@ -26,7 +26,7 @@ export async function api(req, res, url) {
 
   if (url.pathname.startsWith("/api/")) {
     console.warn(`[HTTP UNHANDLED] ${req.method} ${url.pathname}${url.search || ""}`, body ? JSON.stringify(body) : "");
-    json(res, 200, {});
+    json(res, 404, { error: "not found" });
     return;
   }
   console.warn(`[HTTP 404] ${req.method} ${url.pathname}`);

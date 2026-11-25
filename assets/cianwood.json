@@ -16646,10 +16646,10 @@
    "id": "cianwood-harbour",
    "name": "Cianwood Harbour",
    "at": [
-    436,
-    330
+    443,
+    301.5
    ],
-   "r": 12,
+   "r": 8,
    "blurb": "The quays under the cliffs. Boats from the islands tie up here, and the gulls say the best fish comes in at dusk."
   },
   {

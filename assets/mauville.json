@@ -9310,50 +9310,6 @@
   {
    "poly": [
     [
-     550,
-     234
-    ],
-    [
-     598,
-     234
-    ],
-    [
-     598,
-     292
-    ],
-    [
-     550,
-     292
-    ]
-   ],
-   "height": 5.8,
-   "edge": "cliff"
-  },
-  {
-   "poly": [
-    [
-     650,
-     234
-    ],
-    [
-     698,
-     234
-    ],
-    [
-     698,
-     292
-    ],
-    [
-     650,
-     292
-    ]
-   ],
-   "height": 5.8,
-   "edge": "cliff"
-  },
-  {
-   "poly": [
-    [
      635,
      412
     ],
@@ -11521,145 +11477,153 @@
     1.6
    ],
    "mat": "planks"
+  },
+  {
+   "points": [
+    [
+     618,
+     348
+    ],
+    [
+     630,
+     348
+    ]
+   ],
+   "width": 24,
+   "heights": [
+    14.25,
+    14.25
+   ],
+   "span": true
+  },
+  {
+   "points": [
+    [
+     618,
+     268
+    ],
+    [
+     630,
+     268
+    ]
+   ],
+   "width": 24,
+   "heights": [
+    14.25,
+    14.25
+   ],
+   "span": true
+  },
+  {
+   "points": [
+    [
+     580,
+     302
+    ],
+    [
+     580,
+     314
+    ]
+   ],
+   "width": 24,
+   "heights": [
+    14.25,
+    14.25
+   ],
+   "span": true
+  },
+  {
+   "points": [
+    [
+     668,
+     302
+    ],
+    [
+     668,
+     314
+    ]
+   ],
+   "width": 24,
+   "heights": [
+    14.25,
+    14.25
+   ],
+   "span": true
+  },
+  {
+   "points": [
+    [
+     576,
+     268
+    ],
+    [
+     672,
+     268
+    ]
+   ],
+   "width": 8,
+   "heights": [
+    14.25,
+    14.25
+   ],
+   "span": true
+  },
+  {
+   "points": [
+    [
+     576,
+     348
+    ],
+    [
+     672,
+     348
+    ]
+   ],
+   "width": 8,
+   "heights": [
+    14.25,
+    14.25
+   ],
+   "span": true
+  },
+  {
+   "points": [
+    [
+     580,
+     272
+    ],
+    [
+     580,
+     344
+    ]
+   ],
+   "width": 8,
+   "heights": [
+    14.25,
+    14.25
+   ],
+   "span": true
+  },
+  {
+   "points": [
+    [
+     668,
+     272
+    ],
+    [
+     668,
+     344
+    ]
+   ],
+   "width": 8,
+   "heights": [
+    14.25,
+    14.25
+   ],
+   "span": true
   }
  ],
  "rails": [
-  {
-   "points": [
-    [
-     548,
-     292
-    ],
-    [
-     548,
-     300
-    ]
-   ]
-  },
-  {
-   "points": [
-    [
-     548,
-     316
-    ],
-    [
-     548,
-     376
-    ],
-    [
-     616,
-     376
-    ]
-   ]
-  },
-  {
-   "points": [
-    [
-     632,
-     376
-    ],
-    [
-     700,
-     376
-    ],
-    [
-     700,
-     316
-    ]
-   ]
-  },
-  {
-   "points": [
-    [
-     700,
-     300
-    ],
-    [
-     700,
-     292
-    ]
-   ]
-  },
-  {
-   "points": [
-    [
-     598,
-     232
-    ],
-    [
-     616,
-     232
-    ]
-   ]
-  },
-  {
-   "points": [
-    [
-     632,
-     232
-    ],
-    [
-     650,
-     232
-    ]
-   ]
-  },
-  {
-   "points": [
-    [
-     598,
-     234
-    ],
-    [
-     598,
-     292
-    ],
-    [
-     594,
-     292
-    ]
-   ]
-  },
-  {
-   "points": [
-    [
-     586,
-     292
-    ],
-    [
-     550,
-     292
-    ]
-   ]
-  },
-  {
-   "points": [
-    [
-     650,
-     234
-    ],
-    [
-     650,
-     292
-    ],
-    [
-     656,
-     292
-    ]
-   ]
-  },
-  {
-   "points": [
-    [
-     664,
-     292
-    ],
-    [
-     684,
-     292
-    ]
-   ]
-  },
   {
    "points": [
     [
@@ -25196,7 +25160,7 @@
     ]
    ],
    "music": "rustboro",
-   "blurb": "Wattson's city under one roof: two wings on raised decks round a lower floor of streets and arcades, the Gym, the Game Corner and Rydel's Cycles all a short walk apart. The lights never go out.",
+   "blurb": "Wattson's city under one roof: a single great block with a hall of shops running all the way round it, an open court at its heart and a garden on the roof under four wind towers. The Gym, the Game Corner and Rydel's Cycles are all a short walk apart, and the lights never go out.",
    "town": true
   },
   {
@@ -26488,7 +26452,7 @@
     318
    ],
    "r": 16,
-   "blurb": "The lower floor's square, under a sky of girders and lamps. Somebody is always laughing in the Game Corner, and the fountain hums."
+   "blurb": "The court at the heart of the block, open to the sky, the roof garden's rails all round. Somebody is always laughing in the Game Corner, and the fountain hums."
   },
   {
    "id": "sandstone-spire",
@@ -26796,6 +26760,51 @@
    "x": 160.5,
    "z": 700.5,
    "crop": "yellow"
+  }
+ ],
+ "scenery": [
+  {
+   "model": "kit:mauville-gate",
+   "x": 618,
+   "z": 336,
+   "w": 12,
+   "d": 32,
+   "name": "Mauville South Gate"
+  },
+  {
+   "model": "kit:mauville-gate",
+   "x": 618,
+   "z": 248,
+   "w": 12,
+   "d": 32,
+   "rot": 2,
+   "name": "Mauville North Gate"
+  },
+  {
+   "model": "kit:mauville-gate",
+   "x": 656,
+   "z": 302,
+   "w": 32,
+   "d": 12,
+   "rot": 1,
+   "name": "Mauville East Gate"
+  },
+  {
+   "model": "kit:mauville-gate",
+   "x": 560,
+   "z": 302,
+   "w": 32,
+   "d": 12,
+   "rot": 3,
+   "name": "Mauville West Gate"
+  },
+  {
+   "model": "kit:mauville-inside",
+   "x": 568,
+   "z": 256,
+   "w": 112,
+   "d": 104,
+   "name": "Mauville Halls"
   }
  ]
 }

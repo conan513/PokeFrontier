@@ -1703,6 +1703,12 @@
  ],
  "items": [
   {
+   "id": "mega-drampanite",
+   "x": 338.5,
+   "z": 44.5,
+   "item": "drampanite"
+  },
+  {
    "id": "silver-tunnel-f1-shelf0",
    "x": 57.5,
    "z": 156.5,

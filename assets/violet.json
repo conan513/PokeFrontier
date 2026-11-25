@@ -15920,8 +15920,8 @@
    "id": "violet-alph-chamber",
    "name": "The Alph Chambers",
    "at": [
-    256,
-    548
+    256.5,
+    556.5
    ],
    "r": 7,
    "blurb": "A dark mouth at the back of the Ruins, breathing cool air. Something in there is repeating a sound, letter by letter."

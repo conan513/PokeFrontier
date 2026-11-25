@@ -1062,6 +1062,12 @@
  ],
  "items": [
   {
+   "id": "mega-manectite",
+   "x": 97.5,
+   "z": 157.5,
+   "item": "manectite"
+  },
+  {
    "id": "lodestone-f1-i0",
    "x": 105.5,
    "z": 22.5,

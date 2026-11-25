@@ -2007,6 +2007,12 @@
  ],
  "items": [
   {
+   "id": "mega-steelixite",
+   "x": 26.5,
+   "z": 287.5,
+   "item": "steelixite"
+  },
+  {
    "id": "steelix-vein-f1-shelf0",
    "x": 128.5,
    "z": 132.5,

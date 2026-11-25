@@ -1702,6 +1702,12 @@
  ],
  "items": [
   {
+   "id": "mega-medichamite",
+   "x": 78.5,
+   "z": 354.5,
+   "item": "medichamite"
+  },
+  {
    "id": "mt-mortar-f1-shelf0",
    "x": 98.5,
    "z": 96.5,

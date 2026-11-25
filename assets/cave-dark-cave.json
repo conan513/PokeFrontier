@@ -660,6 +660,12 @@
  ],
  "items": [
   {
+   "id": "mega-sablenite",
+   "x": 157.5,
+   "z": 30.5,
+   "item": "sablenite"
+  },
+  {
    "id": "dark-cave-f1-shelf0",
    "x": 36.5,
    "z": 92.5,

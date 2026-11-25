@@ -39517,7 +39517,7 @@
    "kind": "house",
    "name": "Viridian Trainers' School",
    "model": "to_trainer",
-   "interior": "pokemon-academy",
+   "interior": "trainers-school",
    "party": true
   },
   {

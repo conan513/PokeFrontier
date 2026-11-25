@@ -55,10 +55,19 @@ The server exposes:
 - `GET|PUT|DELETE /api/save`
 - `GET /api/status`
 - `GET /api/channels`
+- `GET /api/parties`
+- `GET /api/account-box/search`
+- `GET /api/leaders`
+- `GET|PUT /api/workshop/draft`
+- `POST /api/workshop/submit`
+- `GET /api/workshop/mine`
+- `GET /api/workshop/review`, `GET /api/workshop/review/one`, `POST /api/workshop/decide` (staff)
+- `GET /api/edit/drafts`, `PUT /api/edit/draft`
+- `POST /api/rp/told`
 - `WS /ws?region=<region>&n=<channel>&c=<character-id>`
 - `WS /api/presence?c=<character-id>`
 
-The WebSocket subprotocol is `pmp` plus `key.<token>`.
+The WebSocket subprotocol is `pmp` plus `key.<token>`. The full client-derived URL and message-type inventories are in [protocol-http_paths.txt](protocol-http_paths.txt) and [protocol-manifest.json](protocol-manifest.json); these include candidate URL templates extracted from the minified client.
 
 ## Current scope
 
@@ -71,6 +80,8 @@ Working:
 - ping/pong
 - basic room state and state updates
 - static browser asset hosting
+- client workshop drafts and submission review
+- account-box search and party-board listing
 
 Still incomplete compared with the original backend:
 
@@ -80,6 +91,8 @@ Still incomplete compared with the original backend:
 - complete world edit merge/version protocol
 - full market and event rules
 - exact original account/save semantics
+- some implemented HTTP handlers remain compatibility stubs (including mail/claim/grace, parts of plaza, and staff Pokémon editing)
+- relayed WebSocket message types do not necessarily have server-side game semantics
 - production TLS deployment and account abuse protection
 
 ## Browser assets

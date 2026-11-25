@@ -437,6 +437,12 @@
  ],
  "items": [
   {
+   "id": "mega-altarianite",
+   "x": 104.5,
+   "z": 89.5,
+   "item": "altarianite"
+  },
+  {
    "id": "dragons-grotto-f1-i0",
    "x": 33.5,
    "z": 48.5,

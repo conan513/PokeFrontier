@@ -7,6 +7,7 @@
     "dev": "node --watch server.js",
     "update:client": "python3 download_assets.py && node build-client-assets.mjs && node build-rom-autoload-mod.mjs && node build-pokemon-forever-mod.mjs && node build-mod-overlays.mjs",
     "test:client-assets": "node test-client-assets.mjs",
+    "test:client-api": "node test-client-api-contract.mjs",
     "test:hu-locale": "node test-hu-locale.mjs",
     "make:cert": "fish make-local-cert.sh",
     "start:tls": "fish start-tls.sh"

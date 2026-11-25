@@ -2600,6 +2600,12 @@
  ],
  "items": [
   {
+   "id": "mega-sharpedonite",
+   "x": 44.5,
+   "z": 238.5,
+   "item": "sharpedonite"
+  },
+  {
    "id": "rage-depths-f1-shelf0",
    "x": 150.5,
    "z": 38.5,

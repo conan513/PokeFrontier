@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { root } from "../config.js";
-import { rooms, users, saves, worldEdits, safetyRules, letters, worldEvents, stalls, reports, matchmakingQueue, sbases, tales, boards, saveMap, worldWarmStatus, characters, inflightAssets, friends, guilds, economy } from "../state.js";
+import { rooms, users, saves, worldEdits, safetyRules, letters, worldEvents, stalls, reports, matchmakingQueue, sbases, tales, boards, saveMap, worldWarmStatus, characters, inflightAssets, friends, guilds, economy, activeParties } from "../state.js";
 import { json, auth, calendarEvents, setWeather, isStaff } from "../utils.js";
 import { notifyPlayer, broadcastToRoom } from "../rooms.js";
 import { canAccessLocalRomSource } from "../local-rom-access.js";
@@ -31,6 +31,25 @@ export async function handleWorldRoutes(req, res, url, body) {
       wares: [],
       events: calendarEvents(),
     });
+    return;
+  }
+
+  if (url.pathname === "/api/leaders" && req.method === "GET") {
+    json(res, 200, { groups: [] });
+    return;
+  }
+
+  if (url.pathname === "/api/parties" && req.method === "GET") {
+    const parties = [...activeParties.values()]
+      .filter((party) => party.ad && party.members.length)
+      .map((party) => ({
+        id: party.id,
+        leader: party.leader,
+        ad: party.ad,
+        place: party.members.find((member) => member.id === party.leader)?.place ?? "",
+        members: party.members.map(({ id, name, user, place }) => ({ id, name, user, place })),
+      }));
+    json(res, 200, { ok: true, parties });
     return;
   }
 

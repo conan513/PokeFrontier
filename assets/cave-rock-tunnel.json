@@ -7678,6 +7678,12 @@
  ],
  "items": [
   {
+   "id": "mega-mawilite",
+   "x": 538.5,
+   "z": 48.5,
+   "item": "mawilite"
+  },
+  {
    "id": "rock-tunnel-f1-i0",
    "x": 86.5,
    "z": 33.5,

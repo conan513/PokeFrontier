@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import { mutedUsers, cosmeticsDrafts, cosmetics, editDrafts, rewardPoints, users, saveMap, rooms } from "../state.js";
+import { mutedUsers, cosmeticsDrafts, cosmetics, editDrafts, workshopDrafts, workshopSubmissions, rewardPoints, users, saveMap, rooms } from "../state.js";
 import { json, auth, isStaff } from "../utils.js";
 import { notifyPlayer, broadcastToRoom } from "../rooms.js";
 
@@ -174,13 +174,143 @@ export async function handleStaffRoutes(req, res, url, body) {
     return;
   }
 
-  if (url.pathname === "/api/edit/draft" && req.method === "POST") {
+  if (url.pathname === "/api/edit/draft" && ["POST", "PUT"].includes(req.method)) {
     const account = auth(req);
     if (!account) { json(res, 401, { reason: "login required" }); return; }
-    const id = body?.id || crypto.randomBytes(6).toString("hex");
-    editDrafts.set(id, { id, ...body, at: Date.now() });
+    const kind = String(body?.kind ?? "").slice(0, 40);
+    const key = String(body?.key ?? "").slice(0, 200);
+    if (!kind || !key || !body?.body || typeof body.body !== "object") {
+      json(res, 400, { error: "kind, key and object body are required" });
+      return;
+    }
+    const id = `${kind}:${key}`;
+    editDrafts.set(id, { id, kind, key, body: body.body, author: account.username, at: Date.now() });
     saveMap("edit-drafts", editDrafts);
     json(res, 200, { ok: true, id });
+    return;
+  }
+
+  if (url.pathname === "/api/workshop/draft") {
+    const account = auth(req);
+    if (!account) { json(res, 401, { error: "Sign in to save a workshop draft." }); return; }
+    const kind = url.searchParams.get("kind") ?? body?.kind;
+    if (!["map", "cosmetics"].includes(kind)) { json(res, 400, { error: "Unknown draft kind." }); return; }
+    const key = `${account.username.toLowerCase()}:${kind}`;
+    if (req.method === "GET") {
+      const draft = workshopDrafts.get(key);
+      json(res, 200, { ok: true, body: draft?.body ?? null, at: draft?.at ?? 0 });
+      return;
+    }
+    if (req.method === "PUT") {
+      if (!body?.body || typeof body.body !== "object" || Array.isArray(body.body)) {
+        json(res, 400, { error: "A draft object is required." });
+        return;
+      }
+      if (Buffer.byteLength(JSON.stringify(body.body)) > 1_500_000) {
+        json(res, 413, { error: "The workshop draft is too large." });
+        return;
+      }
+      const at = Date.now();
+      workshopDrafts.set(key, { user: account.username, kind, body: body.body, at });
+      saveMap("workshop-drafts", workshopDrafts);
+      json(res, 200, { ok: true, at });
+      return;
+    }
+  }
+
+  if (url.pathname === "/api/workshop/submit" && req.method === "POST") {
+    const account = auth(req);
+    if (!account) { json(res, 401, { error: "Sign in to send a workshop submission." }); return; }
+    const kind = String(body?.kind ?? "");
+    const title = String(body?.title ?? "").trim();
+    if (!["map", "cosmetics"].includes(kind) || !title || !body?.body || typeof body.body !== "object") {
+      json(res, 400, { error: "A valid kind, title and submission body are required." });
+      return;
+    }
+    if (title.length > 80 || Buffer.byteLength(JSON.stringify(body.body)) > 1_500_000) {
+      json(res, 413, { error: "The title or submission is too large." });
+      return;
+    }
+    const nextId = Math.max(0, ...[...workshopSubmissions.keys()].map(Number).filter(Number.isFinite)) + 1;
+    const submission = {
+      id: nextId,
+      user: account.username,
+      kind,
+      title,
+      note: String(body?.note ?? "").slice(0, 2000),
+      discord: String(body?.discord ?? "").slice(0, 32),
+      body: body.body,
+      status: "pending",
+      at: Date.now(),
+    };
+    workshopSubmissions.set(String(nextId), submission);
+    saveMap("workshop-submissions", workshopSubmissions);
+    json(res, 201, { ok: true, submission });
+    return;
+  }
+
+  if (url.pathname === "/api/workshop/mine" && req.method === "GET") {
+    const account = auth(req);
+    if (!account) { json(res, 401, { error: "Sign in to view your submissions." }); return; }
+    const submissions = [...workshopSubmissions.values()]
+      .filter((submission) => submission.user.toLowerCase() === account.username.toLowerCase())
+      .sort((a, b) => b.at - a.at);
+    json(res, 200, { ok: true, submissions });
+    return;
+  }
+
+  if (url.pathname === "/api/workshop/review" && req.method === "GET") {
+    const account = auth(req);
+    if (!account) { json(res, 401, { error: "Sign in required." }); return; }
+    if (!isStaff(account)) { json(res, 403, { error: "Staff access required." }); return; }
+    const decided = url.searchParams.get("decided") === "1";
+    const submissions = [...workshopSubmissions.values()]
+      .filter((submission) => decided ? submission.status !== "pending" : submission.status === "pending")
+      .sort((a, b) => b.at - a.at)
+      .map(({ body: _body, ...submission }) => submission);
+    json(res, 200, { ok: true, submissions });
+    return;
+  }
+
+  if (url.pathname === "/api/workshop/review/one" && req.method === "GET") {
+    const account = auth(req);
+    if (!account) { json(res, 401, { error: "Sign in required." }); return; }
+    if (!isStaff(account)) { json(res, 403, { error: "Staff access required." }); return; }
+    const submission = workshopSubmissions.get(String(url.searchParams.get("id") ?? ""));
+    if (!submission) { json(res, 404, { error: "Submission not found." }); return; }
+    json(res, 200, { ok: true, body: submission.body });
+    return;
+  }
+
+  if (url.pathname === "/api/workshop/decide" && req.method === "POST") {
+    const account = auth(req);
+    if (!account) { json(res, 401, { error: "Sign in required." }); return; }
+    if (!isStaff(account)) { json(res, 403, { error: "Staff access required." }); return; }
+    const submission = workshopSubmissions.get(String(body?.id ?? ""));
+    const verdict = String(body?.verdict ?? "");
+    if (!submission || submission.status !== "pending") { json(res, 404, { error: "Pending submission not found." }); return; }
+    if (!["accept", "credit", "reject"].includes(verdict)) { json(res, 400, { error: "Unknown decision." }); return; }
+    const status = verdict === "accept" ? "accepted" : verdict === "credit" ? "credited" : "rejected";
+    const at = Date.now();
+    const decided = { ...submission, status, reason: String(body?.reason ?? "").slice(0, 500), decidedBy: account.username, decidedAt: at };
+    workshopSubmissions.set(String(submission.id), decided);
+    saveMap("workshop-submissions", workshopSubmissions);
+    if (verdict === "accept" && submission.kind === "map") {
+      const author = users.get(submission.user.toLowerCase());
+      if (author) {
+        author.roles = [...new Set([...(Array.isArray(author.roles) ? author.roles : ["player"]), "editor"])];
+        users.set(submission.user.toLowerCase(), author);
+        saveMap("users", users);
+      }
+    }
+    if (verdict === "accept" && submission.kind === "cosmetics" && Array.isArray(submission.body.rows)) {
+      const current = cosmetics.get("rows") ?? [];
+      const merged = new Map(current);
+      for (const [key, value] of submission.body.rows) if (typeof key === "string" && value) merged.set(key, value);
+      cosmetics.set("rows", [...merged]);
+      saveMap("cosmetics", cosmetics);
+    }
+    json(res, 200, { ok: true, status, at });
     return;
   }
 
@@ -217,6 +347,15 @@ export async function handleStaffRoutes(req, res, url, body) {
     }
     if (url.pathname === "/api/rp/told" && req.method === "GET") {
       json(res, 200, { ok: true, count: 0 });
+      return;
+    }
+    if (url.pathname === "/api/rp/told" && req.method === "POST") {
+      if (!account) { json(res, 401, { reason: "login required" }); return; }
+      const current = rewardPoints.get(username) ?? { rp: 100, tiers: [] };
+      current.told = true;
+      rewardPoints.set(username, current);
+      saveMap("rp", rewardPoints);
+      json(res, 200, { ok: true });
       return;
     }
   }

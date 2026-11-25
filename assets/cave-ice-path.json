@@ -2320,6 +2320,12 @@
  ],
  "items": [
   {
+   "id": "mega-glalitite",
+   "x": 283.5,
+   "z": 163.5,
+   "item": "glalitite"
+  },
+  {
    "id": "ice-path-f1-shelf0",
    "x": 35.5,
    "z": 44.5,

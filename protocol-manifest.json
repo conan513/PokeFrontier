@@ -6,6 +6,7 @@
   ],
   "http_paths": [
     "/api/account-box`",
+    "/api/account-box/search?${t}",
     "/api/board?id=${encodeURIComponent",
     "/api/board`",
     "/api/card?user=${encodeURIComponent",
@@ -19,6 +20,7 @@
     "/api/edit/draft`",
     "/api/edit/drafts`",
     "/api/events`",
+    "/api/leaders",
     "/api/friends?user=${encodeURIComponent",
     "/api/friends`",
     "/api/grace?char=${this.char.id}`",
@@ -37,6 +39,7 @@
     "/api/plaza/gift`",
     "/api/plaza/send`",
     "/api/plaza`",
+    "/api/parties",
     "/api/presence?c=${t}`",
     "/api/register`",
     "/api/report`",
@@ -44,6 +47,7 @@
     "/api/rp/referrer`",
     "/api/rp/told`",
     "/api/rp`",
+    "/api/rp/told",
     "/api/safety`",
     "/api/save?char=${this.char?.id",
     "/api/silph`",
@@ -57,7 +61,14 @@
     "/api/tale`",
     "/api/tales?char=${encodeURIComponent",
     "/api/world/edits?region=${e}${n",
-    "/api/world/edits`"
+    "/api/world/edits`",
+    "/api/workshop/draft?kind=${e}",
+    "/api/workshop/draft",
+    "/api/workshop/submit",
+    "/api/workshop/mine",
+    "/api/workshop/review",
+    "/api/workshop/review/one?id=${e.id}",
+    "/api/workshop/decide"
   ],
   "sent_types": [
     "accept",

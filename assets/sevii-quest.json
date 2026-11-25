@@ -3653,8 +3653,8 @@
    "id": "lost-cave-mouth",
    "name": "Lost Cave",
    "at": [
-    636,
-    350
+    673.5,
+    350.5
    ],
    "r": 6,
    "blurb": "A cave mouth in the cliff at the foot of the meadow. Cold air breathes out of it, smelling of old leaves."

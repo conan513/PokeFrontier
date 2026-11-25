@@ -1364,6 +1364,12 @@
  ],
  "items": [
   {
+   "id": "mega-absolite",
+   "x": 17.5,
+   "z": 174.5,
+   "item": "absolite"
+  },
+  {
    "id": "mt-silver-f1-shelf0",
    "x": 200.5,
    "z": 143.5,

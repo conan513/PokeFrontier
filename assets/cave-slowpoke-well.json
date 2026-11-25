@@ -383,6 +383,12 @@
  ],
  "items": [
   {
+   "id": "mega-slowbronite",
+   "x": 157.5,
+   "z": 52.5,
+   "item": "slowbronite"
+  },
+  {
    "id": "slowpoke-well-f1-shelf0",
    "x": 49.5,
    "z": 77.5,

@@ -2601,6 +2601,12 @@
  ],
  "items": [
   {
+   "id": "mega-cameruptite",
+   "x": 26.5,
+   "z": 282.5,
+   "item": "cameruptite"
+  },
+  {
    "id": "mt-ember-f1-i0",
    "x": 160.5,
    "z": 151.5,

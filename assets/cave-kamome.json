@@ -2258,6 +2258,12 @@
  ],
  "items": [
   {
+   "id": "mega-tatsugirinite",
+   "x": 85.5,
+   "z": 152.5,
+   "item": "tatsugirinite"
+  },
+  {
    "id": "kamome-f1-i0",
    "x": 89.5,
    "z": 38.5,

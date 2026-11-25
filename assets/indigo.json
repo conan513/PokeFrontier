@@ -11615,7 +11615,9 @@
    "d": 5.5,
    "kind": "house",
    "name": "Stormwind Lodge",
-   "model": "kn_h01"
+   "model": "kit:mountain-lodge",
+   "interior": "indigo-lodge",
+   "door": [-1.31, 1.13]
   },
   {
    "x": 420.75,
@@ -11624,7 +11626,9 @@
    "d": 5.5,
    "kind": "house",
    "name": "Cloudline Lodge",
-   "model": "kn_h01"
+   "model": "kit:mountain-lodge",
+   "interior": "indigo-lodge",
+   "door": [-1.31, 1.13]
   },
   {
    "x": 20,
@@ -12403,11 +12407,7 @@
    "d": 28.6,
    "kind": "house",
    "name": "Indigo Stadium",
-   "model": "poke_c_dome2",
-   "door": [
-    0,
-    13
-   ],
+   "model": "kit:indigo-stadium",
    "interior": "league-stands"
   },
   {
@@ -14261,7 +14261,7 @@
    "kind": "notice",
    "text": [
     "Indigo Stadium",
-    "Spectators' Entrance. Watch the League's matches as they are fought, or cheer on a friend. All are welcome; no Badges asked."
+    "Tournaments every day, with a prize pot for the top three. Sign up at the desk inside. All are welcome; no Badges asked."
    ]
   },
   {

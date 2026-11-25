@@ -1417,6 +1417,12 @@
  ],
  "items": [
   {
+   "id": "mega-skarmorite",
+   "x": 119.5,
+   "z": 361.5,
+   "item": "skarmorite"
+  },
+  {
    "id": "gull-rookery-f1-i0",
    "x": 157.5,
    "z": 35.5,
