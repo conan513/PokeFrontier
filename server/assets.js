@@ -88,6 +88,15 @@ export function safeStatic(req, res) {
   }
   const modOverride = resolveModOverride(pathname, root);
   if (modOverride) file = modOverride;
+  if (pathname.startsWith("/maps/") && !fs.existsSync(file)) {
+    const mapMatch = pathname.match(/^\/maps\/([^/]+)\.[0-9a-f]{8,}\.png$/i);
+    if (mapMatch) {
+      const unhashed = path.resolve(root, "maps", `${mapMatch[1]}.png`);
+      if (unhashed.startsWith(path.join(root, "maps") + path.sep) && fs.existsSync(unhashed)) {
+        file = unhashed;
+      }
+    }
+  }
   // Serve ROM source files directly (for local-rom-autoload)
   if (pathname.startsWith("/roms-source/")) {
     if (!canAccessLocalRomSource(req)) {

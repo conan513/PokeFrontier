@@ -20,7 +20,25 @@
       style.id = "pokemon-forever-phone-wordmark";
       (document.head ?? document.documentElement).append(style);
     }
-    const rules = "#landing .splash.pokemon-forever-splash{font-size:12cqw;white-space:normal;width:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;line-height:1;left:50%;right:auto;transform:translateX(-50%)}";
+    const rules =
+      "#landing .splash.pokemon-forever-splash{font-size:12cqw;white-space:normal;width:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;line-height:1;left:50%;right:auto;transform:translateX(-50%)}" +
+      "#landing .files{display:none!important}" +
+      "#landing .content-overview{padding:clamp(64px,9vw,130px) var(--gutter);background:var(--deep);color:#f4f1e8;border-top:6px solid #2a4f9e}" +
+      "#landing .content-overview .co-head{max-width:780px;margin-bottom:48px}" +
+      "#landing .content-overview .co-head small{font:800 14px/1 var(--dv-font);text-transform:uppercase;letter-spacing:.1em;color:var(--gold);margin-bottom:14px;display:block}" +
+      "#landing .content-overview h2{color:#fff}" +
+      "#landing .content-overview h2 em{color:var(--gold);font-style:normal;display:block;margin-top:.12em}" +
+      "#landing .content-overview .co-head p{color:#b8c7e4;margin-top:20px;font-size:clamp(17px,1.5vw,20px);max-width:52ch}" +
+      "#landing .content-overview .co-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px 20px;text-align:center;background:var(--navy);border-radius:20px;padding:32px 24px;margin-bottom:40px;box-shadow:0 12px 32px #070d1a66}" +
+      "#landing .content-overview .co-stats>div{min-width:0;container-type:inline-size}" +
+      "#landing .content-overview .co-stats b{font:800 clamp(28px,16cqi,64px)/1 var(--dv-font);color:var(--gold);font-variant-numeric:tabular-nums;display:block}" +
+      "#landing .content-overview .co-stats span{color:#cfdcf5;margin-top:8px;font-size:15px;display:block}" +
+      "#landing .content-overview .co-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}" +
+      "#landing .content-overview .co-grid article{background:#162344;border:1px solid #2b4270;border-radius:18px;padding:24px;box-shadow:0 6px 18px #070d1a40}" +
+      "#landing .content-overview .co-grid h3{font:800 21px/1.2 var(--dv-font);color:var(--gold);margin:0 0 10px}" +
+      "#landing .content-overview .co-grid p{color:#d7e1f4;font-size:15.5px;line-height:1.55}" +
+      "@media (max-width:960px){#landing .content-overview .co-grid{grid-template-columns:repeat(2,1fr)}}" +
+      "@media (max-width:700px){#landing .content-overview .co-stats{grid-template-columns:repeat(2,1fr)}#landing .content-overview .co-grid{grid-template-columns:1fr}}";
     if (style.textContent !== rules) style.textContent = rules;
   }
 
