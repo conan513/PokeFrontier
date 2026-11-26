@@ -5,20 +5,20 @@
 	"patches": [
 		{
 			"asset": "wallstyles.js",
-			"find": "showFps:{section:`video`,label:M(`settings.showFpsPing`,`Show FPS and ping`),kind:`bool`,def:!1},cameraShake:",
-			"replace": "showFps:{section:`video`,label:M(`settings.showFpsPing`,`Show FPS and ping`),kind:`bool`,def:!1},battleHpBars:{section:`interface`,label:M(`settings.battleHpBars`,`Battle Pokémon HP bars`),kind:`bool`,def:!0},cameraShake:",
+			"find": "showFps:{section:`video`,label:N(`settings.showFpsPing`,`Show FPS and ping`),kind:`bool`,def:!1},cameraShake:",
+			"replace": "showFps:{section:`video`,label:N(`settings.showFpsPing`,`Show FPS and ping`),kind:`bool`,def:!1},battleHpBars:{section:`interface`,label:N(`settings.battleHpBars`,`Battle Pokémon HP bars`),kind:`bool`,def:!0},cameraShake:",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "function Jqe(){let e=!!B.formal?.duel;",
-			"replace": "var legacyBattleHpRoot=document.createElement(`div`),legacyBattleHpTags=new Map,legacyPartyWildIds=new Map,legacyPartyWildKey=``,legacyPartyWildAt=0,legacyPartyMemberRegion=``;legacyBattleHpRoot.id=`legacy-battle-hp-tags`;legacyBattleHpRoot.style.cssText=`position:fixed;inset:0;z-index:31;pointer-events:none;overflow:hidden`;document.body.appendChild(legacyBattleHpRoot);function updateBattleHpOverlay(){if(!P.get(`battleHpBars`)||B.battle<0&&!B.nFoes){legacyBattleHpRoot.hidden=!0;legacyBattleHpTags.clear();legacyBattleHpRoot.replaceChildren();return}legacyBattleHpRoot.hidden=!1;let e=new Set(B.party);for(let t of B.foes.subarray(0,B.nFoes))e.add(t);let t=new Set;for(let n of e){if(n<=0||n>=B.count||!B.alive[n]||B.inBall[n]||B.dying[n]||B.kind[n]<2)continue;let r=legacyBattleHpTags.get(n);if(!r){let e=document.createElement(`div`),t=document.createElement(`i`);e.style.cssText=`position:absolute;left:0;top:0;width:48px;height:8px;box-sizing:border-box;border:2px solid #fff;border-radius:4px;background:#17121f;box-shadow:0 1px 3px #000;overflow:hidden;transform:translate(-50%,-100%)`;t.style.cssText=`display:block;height:100%;width:100%;background:#50c878;transition:width .12s linear`;e.appendChild(t);legacyBattleHpRoot.appendChild(e);r={el:e,fill:t};legacyBattleHpTags.set(n,r)}t.add(n);let i=Math.max(0,Math.min(1,B.hp[n]/Math.max(1,B.maxHp[n])));Y.set(B.px[n],B.py[n]+B.air[n]+.8,B.pz[n]).project(F);r.el.style.display=Y.z<=1&&Math.abs(Y.x)<1.05&&Math.abs(Y.y)<1.05?``:`none`;r.el.style.left=`${((Y.x+1)/2*innerWidth).toFixed(0)}px`;r.el.style.top=`${((1-Y.y)/2*innerHeight).toFixed(0)}px`;r.fill.style.width=`${(i*100).toFixed(0)}%`;r.fill.style.background=i<=.25?`#ef5350`:i<=.5?`#f5c542`:`#50c878`;r.el.title=`${Math.ceil(B.hp[n])}/${Math.ceil(B.maxHp[n])} HP`;r.el.setAttribute(`aria-label`,r.el.title)}for(let[e,n]of legacyBattleHpTags)if(!t.has(e)){n.el.remove();legacyBattleHpTags.delete(e)}}function syncLegacyPartyWilds(e){if(e.group&&e.group.leader!==e.you&&e.inChannel()){legacyPartyWildIds.clear();legacyPartyWildKey=``;if(legacyPartyMemberRegion!==e.region){if(legacyPartyMemberRegion)e.host.wildsOn?.(legacyPartyMemberRegion,!1);e.wilds.begin();e.host.wildsOn?.(e.region,!0);legacyPartyMemberRegion=e.region;e.send({t:`wild`,op:`pull`})}return}if(legacyPartyMemberRegion){e.wilds.end();e.host.wildsOn?.(legacyPartyMemberRegion,!1);legacyPartyMemberRegion=``}if(!e.group||e.group.leader!==e.you){legacyPartyWildIds.clear();legacyPartyWildKey=``;return}if(!e.inChannel()||UB?.wd?.key!==e.region)return;let now=performance.now();let live=[...(UB?.spawnOf?.keys()??[])].filter(a=>B.alive[a]&&B.kind[a]>=3&&B.owner[a]<0);let changed=legacyPartyWildKey!==`${e.you}:${e.region}:${e.group.members.length}`||live.length!==legacyPartyWildIds.size||live.some(a=>!legacyPartyWildIds.has(a));if(changed){let nextIds=new Map;let list=live.map(a=>{let wid=legacyPartyWildIds.get(a)??crypto.randomUUID();nextIds.set(a,wid);return{id:wid,national:B.kind[a]-2,level:B.level[a],x:Math.round(B.px[a]*100)/100,z:Math.round(B.pz[a]*100)/100,facing:B.facing[a],anim:B.anim[a],hp:Math.min(1,B.hp[a]/Math.max(1,B.maxHp[a])),shiny:!!B.shiny[a],size:B.size[a]??1,gender:B.gender[a],nature:B.nature[a],tier:B.tier?B.tier[a]:0,grades:B.grades?[...B.grades.subarray(a*6,a*6+6)]:[0,0,0,0,0,0]}});legacyPartyWildIds=nextIds;legacyPartyWildKey=`${e.you}:${e.region}:${e.group.members.length}`;e.send({t:`wild`,op:`sync`,list})}if(now-legacyPartyWildAt<200)return;legacyPartyWildAt=now;let r=[];for(let[a,wid]of legacyPartyWildIds){if(!B.alive[a]||B.kind[a]<3||B.owner[a]>=0)continue;r.push([wid,Math.round(B.px[a]*100)/100,Math.round(B.pz[a]*100)/100,B.facing[a],B.anim[a],void 0,B.air[a],0,Math.min(1,B.hp[a]/Math.max(1,B.maxHp[a]))])}if(r.length)e.send({t:`wild`,op:`positions`,list:r})}function Jqe(){let e=!!B.formal?.duel;",
+			"find": "function Lqe(){let e=!!B.formal?.duel;",
+			"replace": "var legacyBattleHpRoot=document.createElement(`div`),legacyBattleHpTags=new Map,legacyPartyWildIds=new Map,legacyPartyWildKey=``,legacyPartyWildAt=0,legacyPartyMemberRegion=``;legacyBattleHpRoot.id=`legacy-battle-hp-tags`;legacyBattleHpRoot.style.cssText=`position:fixed;inset:0;z-index:31;pointer-events:none;overflow:hidden`;document.body.appendChild(legacyBattleHpRoot);function updateBattleHpOverlay(){if(!P.get(`battleHpBars`)||B.battle<0&&!B.nFoes){legacyBattleHpRoot.hidden=!0;legacyBattleHpTags.clear();legacyBattleHpRoot.replaceChildren();return}legacyBattleHpRoot.hidden=!1;let e=new Set(B.party);for(let t of B.foes.subarray(0,B.nFoes))e.add(t);let t=new Set;for(let n of e){if(n<=0||n>=B.count||!B.alive[n]||B.inBall[n]||B.dying[n]||B.kind[n]<2)continue;let r=legacyBattleHpTags.get(n);if(!r){let e=document.createElement(`div`),t=document.createElement(`i`);e.style.cssText=`position:absolute;left:0;top:0;width:48px;height:8px;box-sizing:border-box;border:2px solid #fff;border-radius:4px;background:#17121f;box-shadow:0 1px 3px #000;overflow:hidden;transform:translate(-50%,-100%)`;t.style.cssText=`display:block;height:100%;width:100%;background:#50c878;transition:width .12s linear`;e.appendChild(t);legacyBattleHpRoot.appendChild(e);r={el:e,fill:t};legacyBattleHpTags.set(n,r)}t.add(n);let i=Math.max(0,Math.min(1,B.hp[n]/Math.max(1,B.maxHp[n])));Y.set(B.px[n],B.py[n]+B.air[n]+.8,B.pz[n]).project(F);r.el.style.display=Y.z<=1&&Math.abs(Y.x)<1.05&&Math.abs(Y.y)<1.05?``:`none`;r.el.style.left=`${((Y.x+1)/2*innerWidth).toFixed(0)}px`;r.el.style.top=`${((1-Y.y)/2*innerHeight).toFixed(0)}px`;r.fill.style.width=`${(i*100).toFixed(0)}%`;r.fill.style.background=i<=.25?`#ef5350`:i<=.5?`#f5c542`:`#50c878`;r.el.title=`${Math.ceil(B.hp[n])}/${Math.ceil(B.maxHp[n])} HP`;r.el.setAttribute(`aria-label`,r.el.title)}for(let[e,n]of legacyBattleHpTags)if(!t.has(e)){n.el.remove();legacyBattleHpTags.delete(e)}}function syncLegacyPartyWilds(e){if(e.group&&e.group.leader!==e.you&&e.inChannel()){legacyPartyWildIds.clear();legacyPartyWildKey=``;if(legacyPartyMemberRegion!==e.region){if(legacyPartyMemberRegion)e.host.wildsOn?.(legacyPartyMemberRegion,!1);e.wilds.begin();e.host.wildsOn?.(e.region,!0);legacyPartyMemberRegion=e.region;e.send({t:`wild`,op:`pull`})}return}if(legacyPartyMemberRegion){e.wilds.end();e.host.wildsOn?.(legacyPartyMemberRegion,!1);legacyPartyMemberRegion=``}if(!e.group||e.group.leader!==e.you){legacyPartyWildIds.clear();legacyPartyWildKey=``;return}if(!e.inChannel()||MV?.wd?.key!==e.region)return;let now=performance.now();let live=[...(MV?.spawnOf?.keys()??[])].filter(a=>B.alive[a]&&B.kind[a]>=3&&B.owner[a]<0);let changed=legacyPartyWildKey!==`${e.you}:${e.region}:${e.group.members.length}`||live.length!==legacyPartyWildIds.size||live.some(a=>!legacyPartyWildIds.has(a));if(changed){let nextIds=new Map;let list=live.map(a=>{let wid=legacyPartyWildIds.get(a)??crypto.randomUUID();nextIds.set(a,wid);return{id:wid,national:B.kind[a]-2,level:B.level[a],x:Math.round(B.px[a]*100)/100,z:Math.round(B.pz[a]*100)/100,facing:B.facing[a],anim:B.anim[a],hp:Math.min(1,B.hp[a]/Math.max(1,B.maxHp[a])),shiny:!!B.shiny[a],size:B.size[a]??1,gender:B.gender[a],nature:B.nature[a],tier:B.tier?B.tier[a]:0,grades:B.grades?[...B.grades.subarray(a*6,a*6+6)]:[0,0,0,0,0,0]}});legacyPartyWildIds=nextIds;legacyPartyWildKey=`${e.you}:${e.region}:${e.group.members.length}`;e.send({t:`wild`,op:`sync`,list})}if(now-legacyPartyWildAt<200)return;legacyPartyWildAt=now;let r=[];for(let[a,wid]of legacyPartyWildIds){if(!B.alive[a]||B.kind[a]<3||B.owner[a]>=0)continue;r.push([wid,Math.round(B.px[a]*100)/100,Math.round(B.pz[a]*100)/100,B.facing[a],B.anim[a],void 0,B.air[a],0,Math.min(1,B.hp[a]/Math.max(1,B.maxHp[a]))])}if(r.length)e.send({t:`wild`,op:`positions`,list:r})}function Lqe(){let e=!!B.formal?.duel;",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "uZe(),Jqe(),$qe(),nqe(),",
-			"replace": "uZe(),Jqe(),$qe(),nqe(),updateBattleHpOverlay(),",
+			"find": "$Xe(),Lqe(),Hqe(),WKe(),",
+			"replace": "$Xe(),Lqe(),Hqe(),WKe(),updateBattleHpOverlay(),",
 			"expected": 1
 		},
 		{
@@ -35,8 +35,8 @@
 		},
 		{
 			"asset": "game.js",
-			"find": "function wG(e=Zp.Game,t=10){if(K.fights.on){if(K.fights.heal(e),e===Zp.Center)for(let e of[0,...B.party])B.inj.clear(e)}else K.meansOnline()?t>0&&setTimeout(()=>wG(e,t-1),1500):B.healParty()}",
-			"replace": "function wG(e=Zp.Game,t=10){if(K.fights.on){if(K.fights.heal(e),e===Zp.Center)for(let e of[0,...B.party])B.inj.clear(e)}else B.healParty()}",
+			"find": "function fK(e=bm.Game,t=10){if(K.fights.on){if(K.fights.heal(e),e===bm.Center)for(let e of[0,...B.party])B.inj.clear(e)}else K.meansOnline()?t>0&&setTimeout(()=>fK(e,t-1),1500):B.healParty()}",
+			"replace": "function fK(e=bm.Game,t=10){if(K.fights.on){if(K.fights.heal(e),e===bm.Center)for(let e of[0,...B.party])B.inj.clear(e)}else B.healParty()}",
 			"expected": 1
 		},
 		{
@@ -59,38 +59,38 @@
 		},
 		{
 			"asset": "wallstyles.js",
-			"find": "function Bh(e,t,n,r=!1){let i=[];if(!n)return i;for(let[a,o]of Object.entries(n.items??{}))Am(a)&&o&&(r||t.add(a,o),i.push({kind:`item`,item:a,n:o}),a===`pokedex`&&e.set(`item.pokedex`));if(n.money){let t=qe(n.money,dm);r||e.pay(t),i.push({kind:`money`,n:t})}",
-			"replace": "function Bh(e,t,n,r=!1){let i=[];if(!n)return i;for(let[a,o]of Object.entries(n.items??{}))Am(a)&&o&&(t.add(a,o),i.push({kind:`item`,item:a,n:o}),a===`pokedex`&&e.set(`item.pokedex`));if(n.money){let t=qe(n.money,dm);e.pay(t),i.push({kind:`money`,n:t})}",
+			"find": "function Bh(e,t,n,r=!1){let i=[];if(!n)return i;for(let[a,o]of Object.entries(n.items??{}))Am(a)&&o&&(r||t.add(a,o),i.push({kind:`item`,item:a,n:o}),a===`pokedex`&&e.set(`item.pokedex`));if(n.money){let t=ie(n.money,dm);r||e.pay(t),i.push({kind:`money`,n:t})}",
+			"replace": "function Bh(e,t,n,r=!1){let i=[];if(!n)return i;for(let[a,o]of Object.entries(n.items??{}))Am(a)&&o&&(t.add(a,o),i.push({kind:`item`,item:a,n:o}),a===`pokedex`&&e.set(`item.pokedex`));if(n.money){let t=ie(n.money,dm);e.pay(t),i.push({kind:`money`,n:t})}",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "function pq(e,t=0){let n=tz.items[e],r=Yo(n?.item??``)||!!n&&b7.has(Tle(z.region??``,n.id));if(BB.ask({op:r?`mine`:`take`,id:tz.items[e].id}))return;if(K.meansOnline())",
-			"replace": "function pq(e,t=0){let n=tz.items[e],r=Yo(n?.item??``)||!!n&&b7.has(Tle(z.region??``,n.id));if(BB.ask({op:r?`mine`:`take`,id:tz.items[e].id}))return;if(!1)",
+			"find": "function tJ(e,t=0){let n=Wz.items[e],r=uu(n?.item??``)||!!n&&y7.has(vce(z.region??``,n.id));if(kV.ask({op:r?`mine`:`take`,id:Wz.items[e].id}))return;if(K.meansOnline())",
+			"replace": "function tJ(e,t=0){let n=Wz.items[e],r=uu(n?.item??``)||!!n&&y7.has(vce(z.region??``,n.id));if(kV.ask({op:r?`mine`:`take`,id:Wz.items[e].id}))return;if(!1)",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "function _Ye(e,t,n,r){if(e.item){if(Bd(e.item)&&!K.meansOnline())",
-			"replace": "function _Ye(e,t,n,r){if(e.item){if(Bd(e.item))",
+			"find": "function oYe(e,t,n,r){if(e.item){if(sf(e.item)&&!K.meansOnline())",
+			"replace": "function oYe(e,t,n,r){if(e.item){if(sf(e.item))",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "else if(e.type===O.Catch&&e.item!==void 0&&Bd(e.item))!K.fights.live&&!K.meansOnline()&&U.add(e.item)",
-			"replace": "else if(e.type===O.Catch&&e.item!==void 0&&Bd(e.item))!K.fights.live&&U.add(e.item)",
+			"find": "else if(e.type===O.Catch&&e.item!==void 0&&sf(e.item))!K.fights.live&&!K.meansOnline()&&U.add(e.item)",
+			"replace": "else if(e.type===O.Catch&&e.item!==void 0&&sf(e.item))!K.fights.live&&U.add(e.item)",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "e.ball&&Bd(e.ball)){let t=B.abil.fetcher();t>=0&&(!K.fights.live&&!K.meansOnline()&&U.add(e.ball)",
-			"replace": "e.ball&&Bd(e.ball)){let t=B.abil.fetcher();t>=0&&(!K.fights.live&&U.add(e.ball)",
+			"find": "e.ball&&sf(e.ball)){let t=B.abil.fetcher();t>=0&&(!K.fights.live&&!K.meansOnline()&&U.add(e.ball)",
+			"replace": "e.ball&&sf(e.ball)){let t=B.abil.fetcher();t>=0&&(!K.fights.live&&U.add(e.ball)",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "function KK(e,t){let n=k(e);if(iK())aK();else if(!B.bagUsable()&&n.teach===void 0)",
-			"replace": "function KK(e,t){let n=k(e);if(!1)aK();else if(!B.bagUsable()&&n.teach===void 0)",
+			"find": "function Pq(e,t){let n=k(e);if(KK())qK();else if(!B.bagUsable()&&n.teach===void 0)",
+			"replace": "function Pq(e,t){let n=k(e);if(!1)qK();else if(!B.bagUsable()&&n.teach===void 0)",
 			"expected": 1
 		},
 		{
@@ -101,56 +101,56 @@
 		},
 		{
 			"asset": "game.js",
-			"find": "function uq(e){if(K.meansOnline())console.warn(`gift #",
-			"replace": "function uq(e){if(!1)console.warn(`gift #",
+			"find": "function Qq(e){if(K.meansOnline())console.warn(`gift #",
+			"replace": "function Qq(e){if(!1)console.warn(`gift #",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "!r&&!K.meansOnline()&&RK(t,e.actor===void 0?0:B.tier[e.actor])",
-			"replace": "!r&&RK(t,e.actor===void 0?0:B.tier[e.actor])",
+			"find": "!r&&!K.meansOnline()&&Eq(t,e.actor===void 0?0:B.tier[e.actor])",
+			"replace": "!r&&Eq(t,e.actor===void 0?0:B.tier[e.actor])",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "e.actor!==void 0&&!r&&!t&&!B.serverWild[e.actor]&&!K.meansOnline()&&qJe(e.actor)",
-			"replace": "e.actor!==void 0&&!r&&!t&&!B.serverWild[e.actor]&&qJe(e.actor)",
+			"find": "e.actor!==void 0&&!r&&!t&&!B.serverWild[e.actor]&&!K.meansOnline()&&IJe(e.actor)",
+			"replace": "e.actor!==void 0&&!r&&!t&&!B.serverWild[e.actor]&&IJe(e.actor)",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "e.power===Bs.Coins&&t&&!K.meansOnline()&&Z.progress.pay",
-			"replace": "e.power===Bs.Coins&&t&&Z.progress.pay",
+			"find": "e.power===Hl.Coins&&t&&!K.meansOnline()&&Z.progress.pay",
+			"replace": "e.power===Hl.Coins&&t&&Z.progress.pay",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "B.forageServed=rK(),B.partyServed=K.fights.on||K.meansOnline()",
+			"find": "B.forageServed=GK(),B.partyServed=K.fights.on||K.meansOnline()",
 			"replace": "B.forageServed=!1,B.partyServed=!1",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "warm:()=>K.fights.on?(K.fights.heal(Zp.Fire,1),!0):K.meansOnline()",
-			"replace": "warm:()=>K.fights.on?(K.fights.heal(Zp.Fire,1),!0):!1",
+			"find": "warm:()=>K.fights.on?(K.fights.heal(bm.Fire,1),!0):K.meansOnline()",
+			"replace": "warm:()=>K.fights.on?(K.fights.heal(bm.Fire,1),!0):!1",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "if(K.meansOnline()){let e=K.fights.odds(r,n.id);return e?kx(e,n.name):[M(`main.catchOddsWait`",
-			"replace": "if(!1){let e=K.fights.odds(r,n.id);return e?kx(e,n.name):[M(`main.catchOddsWait`",
+			"find": "if(K.meansOnline()){let e=K.fights.odds(r,n.id);return e?sx(e,n.name):[M(`main.catchOddsWait`",
+			"replace": "if(!1){let e=K.fights.odds(r,n.id);return e?sx(e,n.name):[M(`main.catchOddsWait`",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "else if(!(t.t>=5.5&&iK())&&t.t>=5.5)",
+			"find": "else if(!(t.t>=5.5&&KK())&&t.t>=5.5)",
 			"replace": "else if(!(t.t>=5.5&&!1)&&t.t>=5.5)",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "function MY(e=!0,t=Zp.Center){e?wG(t):K.meansOnline()||B.healParty();",
-			"replace": "function MY(e=!0,t=Zp.Center){e?wG(t):B.healParty();",
+			"find": "function bX(e=!0,t=bm.Center){e?fK(t):K.meansOnline()||B.healParty();",
+			"replace": "function bX(e=!0,t=bm.Center){e?fK(t):B.healParty();",
 			"expected": 1
 		},
 		{
@@ -167,32 +167,32 @@
 		},
 		{
 			"asset": "game.js",
-			"find": "async function _4e(e,t){let n=Object.entries(Mse(e));if(K.meansOnline()||z3())",
-			"replace": "async function _4e(e,t){let n=Object.entries(Mse(e));if(!1)",
+			"find": "async function Z4e(e,t){let n=Object.entries(Lse(e));if(K.meansOnline()||O6())",
+			"replace": "async function Z4e(e,t){let n=Object.entries(Lse(e));if(!1)",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "remind:(e,t,n,r)=>iK()?`away`:K.fights.on?(K.fights.remind(e,t,n,r),!0):!1",
+			"find": "remind:(e,t,n,r)=>KK()?`away`:K.fights.on?(K.fights.remind(e,t,n,r),!0):!1",
 			"replace": "remind:(e,t,n,r)=>!1?`away`:K.fights.on?(K.fights.remind(e,t,n,r),!0):!1",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "ask:(e,t)=>iK()?`away`:K.fights.on?(K.fights.trade(e,t),!0):!1",
+			"find": "ask:(e,t)=>KK()?`away`:K.fights.on?(K.fights.trade(e,t),!0):!1",
 			"replace": "ask:(e,t)=>!1?`away`:K.fights.on?(K.fights.trade(e,t),!0):!1",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "take:(e,t,n,r,i)=>K.meansOnline()?iK()?(aK(),!0):(K.fights.edge",
-			"replace": "take:(e,t,n,r,i)=>!1?iK()?(aK(),!0):(K.fights.edge",
+			"find": "take:(e,t,n,r,i)=>K.meansOnline()?KK()?(qK(),!0):(K.fights.edge",
+			"replace": "take:(e,t,n,r,i)=>!1?KK()?(qK(),!0):(K.fights.edge",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "B.serverDecides=K.playsOnline(),P$e(performance.now()),B.breed.remote=B.serverDecides||K.inChannel()",
-			"replace": "B.serverDecides=!1,P$e(performance.now()),B.breed.remote=B.serverDecides||K.inChannel()",
+			"find": "B.serverDecides=K.playsOnline(),S$e(performance.now()),B.breed.remote=B.serverDecides||K.inChannel()",
+			"replace": "B.serverDecides=!1,S$e(performance.now()),B.breed.remote=B.serverDecides||K.inChannel()",
 			"expected": 1
 		},
 		{
@@ -203,7 +203,7 @@
 		},
 		{
 			"asset": "game.js",
-			"find": ",P.addTab(`supporter`,()=>M(`supporter.title`,`Supporter`),e=>{w9?.(),w9=g_e(e,K,QG,()=>Ph(YI,`card`))},()=>{w9?.(),w9=null})",
+			"find": ",P.addTab(`supporter`,()=>M(`supporter.title`,`Supporter`),e=>{C9?.(),C9=o_e(e,K,BK,()=>pg(vL,`card`))},()=>{C9?.(),C9=null})",
 			"replace": "",
 			"expected": 1
 		}

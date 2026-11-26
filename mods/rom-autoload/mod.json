@@ -5,31 +5,31 @@
   "patches": [
     {
       "asset": "game.js",
-      "find": "missing:Ip.filter(e=>!e.games.some(e=>t.has(e)))",
-      "replace": "missing:Lp.filter(e=>!e.games.some(e=>t.has(e)))",
+      "find": "missing:nm.filter(e=>!e.games.some(e=>t.has(e)))",
+      "replace": "missing:rm.filter(e=>!e.games.some(e=>t.has(e)))",
       "expected": 1
     },
     {
       "asset": "game.js",
-      "find": "!e.missing.length&&!e.unparsed.some(i)&&![...t.keys()].some(i)&&a()",
-      "replace": "!e.missing.length&&!e.unparsed.some(i)&&![...t.keys()].some(i)&&(!window.__pmpRomAutoloadRequired||window.__pmpRomAutoloadDone)&&a()",
+      "find": "!e.missing.length&&!e.unparsed.some(t)&&![...r.keys()].some(t)&&s()",
+      "replace": "!e.missing.length&&!e.unparsed.some(t)&&![...r.keys()].some(t)&&(!window.__pmpRomAutoloadRequired||window.__pmpRomAutoloadDone)&&s()",
       "expected": 1
     },
     {
       "asset": "game.js",
-      "find": "};Zb&&(",
-      "replace": "};window.addEventListener(\"pmp-rom-autoload-done\",f);Zb&&(",
+      "find": "s()};t.length&&p.note",
+      "replace": "s()};window.addEventListener(\"pmp-rom-autoload-done\",m);t.length&&p.note",
       "expected": 1
     },
     {
       "asset": "game.js",
-      "find": "TS()&&s.after(QEe()),jS(s),",
+      "find": "iS()&&s.after(IDe()),uS(s),",
       "replace": "",
       "expected": 1
     },
     {
       "asset": "game.js",
-      "find": "Uwe(e=>K9(e));",
+      "find": "OTe(e=>G9(e));",
       "replace": "void 0;",
       "expected": 1
     },

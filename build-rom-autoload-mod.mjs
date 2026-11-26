@@ -14,12 +14,19 @@ export function buildRomAutoloadMod(projectRoot = process.cwd()) {
   const game = fs.readFileSync(gamePath, "utf8");
   const missingMatch = game.match(/missing:([\w$]+)\.filter\(e=>!e\.games\.some\(e=>t\.has\(e\)\)\)/);
   const fullMatch = game.match(/missing:async\(\)=>\{let e=await [\w$]+\(\);return ([\w$]+)\.filter\(t=>!t\.games\.some/);
-  const crashMatch = game.match(/!\w+\.missing\.length&&!\w+\.unparsed\.some\(i\)&&!\[\.\.\.t\.keys\(\)\]\.some\(i\)&&a\(\)\};([\w$]+)&&\(/);
+  const gateMatch = game.match(/let ([\w$]+)=async\(\)=>\{let e=await [\w$]+\(\);[\s\S]{0,260}?(!e\.missing\.length&&!e\.unparsed\.some\(([\w$]+)\)&&!\[\.\.\.([\w$]+)\.keys\(\)\]\.some\(\3\))&&([\w$]+\(\))\};(.{16})/);
+  const gatePromoMatch = game.match(/[\w$]+\(\)&&[\w$]+\.after\([\w$]+\(\)\),[\w$]+\([\w$]+\),(?=[\w$]+\)\{let e=document\.createElement\(`p`\);e\.className=`private`)/);
+  const dragDropMatch = game.match(/var [\w$]+=\(\)=>\{\};([\w$]+\(e=>[\w$]+\(e\)\);)/);
 
-  if (missingMatch && fullMatch && crashMatch) {
+  if (missingMatch && fullMatch && gateMatch && gatePromoMatch && dragDropMatch) {
     const missingVar = missingMatch[1];
     const fullVar = fullMatch[1];
-    const crashVar = crashMatch[1];
+    const refreshFn = gateMatch[1];
+    const gateCond = gateMatch[2];
+    const gateResolve = gateMatch[5];
+    const gateAfter = gateMatch[6];
+    const gatePromo = gatePromoMatch[0];
+    const dragDrop = dragDropMatch[1];
 
     const manifest = {
       clientScripts: ["rom-autoload.js"],
@@ -32,25 +39,25 @@ export function buildRomAutoloadMod(projectRoot = process.cwd()) {
         },
         {
           asset: "game.js",
-          find: "!e.missing.length&&!e.unparsed.some(i)&&![...t.keys()].some(i)&&a()",
-          replace: "!e.missing.length&&!e.unparsed.some(i)&&![...t.keys()].some(i)&&(!window.__pmpRomAutoloadRequired||window.__pmpRomAutoloadDone)&&a()",
+          find: `${gateCond}&&${gateResolve}`,
+          replace: `${gateCond}&&(!window.__pmpRomAutoloadRequired||window.__pmpRomAutoloadDone)&&${gateResolve}`,
           expected: 1,
         },
         {
           asset: "game.js",
-          find: `};${crashVar}&&(`,
-          replace: `};window.addEventListener("pmp-rom-autoload-done",f);${crashVar}&&(`,
+          find: `${gateResolve}};${gateAfter}`,
+          replace: `${gateResolve}};window.addEventListener("pmp-rom-autoload-done",${refreshFn});${gateAfter}`,
           expected: 1,
         },
         {
           asset: "game.js",
-          find: "TS()&&s.after(QEe()),jS(s),",
+          find: gatePromo,
           replace: "",
           expected: 1,
         },
         {
           asset: "game.js",
-          find: "Uwe(e=>K9(e));",
+          find: dragDrop,
           replace: "void 0;",
           expected: 1,
         },
