@@ -16,8 +16,8 @@ function getClientBuildInfo() {
     const key = `${stat.mtimeMs}:${stat.size}`;
     if (cachedBuildInfo?.key === key) return cachedBuildInfo;
     const text = fs.readFileSync(file, "utf8");
-    const verMatch = text.match(/t\s*=\s*[`'"](v[^`'"]+)[`'"]/);
-    const clientMatch = text.match(/n\s*=\s*[`'"]([a-f0-9]{8,})[`'"]/);
+    const verMatch = text.match(/\b[A-Za-z_$][\w$]*\s*=\s*[`'"](v\d+[^`'"]*)[`'"]/);
+    const clientMatch = text.match(/\b[A-Za-z_$][\w$]*\s*=\s*[`'"]([a-f0-9]{8,})[`'"]/);
     cachedBuildInfo = {
       key,
       version: verMatch?.[1] ?? "v2026.11.25.17",
@@ -32,18 +32,48 @@ function getClientBuildInfo() {
 export async function handleWorldRoutes(req, res, url, body) {
   if (url.pathname === "/api/stats" && req.method === "GET") {
     let playing = 0;
-    for (const room of rooms.values()) playing += room.size;
+    const regionCounts = new Map();
+    for (const [key, room] of rooms.entries()) {
+      playing += room.size;
+      if (room.size > 0) {
+        const reg = String(room.region || key.split(":")[0] || "elsewhere").replace(/^world:/, "");
+        regionCounts.set(reg, (regionCounts.get(reg) ?? 0) + room.size);
+      }
+    }
+    const formatName = (s) => s.split(/[-_]/).filter(Boolean).map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ") || "Elsewhere";
+    const regions = [...regionCounts.entries()].map(([region, players]) => {
+      const label = formatName(region);
+      return { region, label, land: label, players };
+    });
+    const now = Date.now();
     const build = getClientBuildInfo();
+    let stallCount = 0;
+    for (const list of stalls.values()) {
+      if (Array.isArray(list)) stallCount += list.length;
+    }
     json(res, 200, {
       status: "on",
       full: false,
       closed: false,
       playing,
       peak: playing,
+      trainers: characters.size,
       accounts: users.size,
       pokemon: saves.size,
+      stalls: stallCount,
       version: build.version,
       client: build.client,
+      protocol: 1,
+      at: now,
+      regions,
+      services: [
+        { key: "server", label: "Game server", state: "up", at: now },
+        { key: "world", label: "Live world", state: "up", at: now },
+        { key: "realtime", label: "Channels and live play", state: "up", at: now },
+        { key: "database", label: "Cloud saves", state: "up", at: now },
+        { key: "signin", label: "Sign-in and accounts", state: "up", at: now },
+        { key: "wilds", label: "Wild Pokémon", state: "up", at: now },
+      ],
       stream: null,
     });
     return;

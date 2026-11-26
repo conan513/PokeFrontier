@@ -15,10 +15,11 @@ LAN address: `http://192.168.0.173:8090/` (other devices must be on the same net
 Verified:
 
 - SQLite runtime store in `data/local-server.sqlite`; legacy JSON files are read as fallback/import sources
-- live `welcome`, `roster`, `s`, and `pong` WebSocket frames
-- two simulated clients in the same world region
+- live `welcome`, `roster`, `f`, `s`, and `pong` WebSocket frames
+- two simulated clients in the same world region (including indoor `place` visibility and `peek` inspect)
 - 10 supplied ROM files listed through `/api/local-roms`
-- persistent quests, NPC state, parties, battles, trades, friends, guilds, mounts, gyms, economy and world events
+- persistent quests, NPC state, parties, battles, trades, friends, guilds, mounts, gyms, economy, loot piles, dig sites, berry farms, and world events
+- automated checks: `npm run test:client-api`, `npm run test:client-assets`, and `npm run test:hu-locale`
 
 ## Run
 
@@ -54,8 +55,17 @@ The server exposes:
 - `DELETE /api/characters/:id`
 - `GET|PUT|DELETE /api/save`
 - `GET /api/status`
+- `GET /api/ping`
 - `GET /api/channels`
 - `GET /api/parties`
+- `GET /api/map/players`
+- `GET /api/events`
+- `GET /api/tourneys`, `GET /api/tourney`
+- `POST /api/match`
+- `GET /api/mail`, `POST /api/claim`
+- `GET /api/rp`, `POST /api/rp/buy`, `POST /api/rp/referrer`, `POST /api/rp/told`
+- `GET /api/sprites/:id` and `GET /api/sprites/:id/shiny` (cached local sprite proxy)
+- `GET /maps/*` (cached local map proxy) and `GET /changelog.json`
 - `GET /api/account-box/search`
 - `GET /api/leaders`
 - `GET|PUT /api/workshop/draft`
@@ -63,7 +73,6 @@ The server exposes:
 - `GET /api/workshop/mine`
 - `GET /api/workshop/review`, `GET /api/workshop/review/one`, `POST /api/workshop/decide` (staff)
 - `GET /api/edit/drafts`, `PUT /api/edit/draft`
-- `POST /api/rp/told`
 - staff: `/api/mod/bans`, `/api/staff/players`, `/api/staff/roles`, `/api/staff/give`, `/api/staff/reports`, `/api/staff/log`, `/api/staff/profile`, `/api/staff/economy`, `/api/staff/rp`, `/api/staff/save`, `/api/staff/map-backups`
 - `WS /ws?region=<region>&n=<channel>&c=<character-id>`
 - `WS /api/presence?c=<character-id>`
@@ -74,13 +83,17 @@ The WebSocket subprotocol is `pmp` plus `key.<token>`. The full client-derived U
 
 Working:
 
-- account/session token flow
+- account/session token flow and enriched character select payloads
 - character creation/deletion
 - save slots
-- join/welcome roster flow
-- ping/pong
-- basic room state and state updates
-- static browser asset hosting
+- join/welcome roster flow, smooth `f` movement frames, `cross` region transitions, and indoor `place` player/Pokémon visibility
+- ping/pong (`/api/ping` and WS `ping`/`pong`)
+- party creation/joining (`party` + `tok`), party wild encounter sync, and remote Pokémon inspect (`peek`)
+- knockout & player revive flow (`down`: `fell`, `help`, `heal` -> `up`, `out` -> `gone`, `list`)
+- loot drops & claims (`loot`: `drop`/`claim`, `piles` timer pruning, `fell` bag marker, `of: "loot"` refusals)
+- gathering & berry farming (`dig` sites sync + value-based rarity tiers in `server/dig.js`; `farm` `plant`/`pick`/`crops`/`got` with client-matched 6h/8h/72h timers)
+- matchmaking (`/api/match`), Harvest Drive, tourneys, mail queue (`/api/mail`, `/api/claim`), RP shop (`/api/rp/*`), and side-quest `errand` steps
+- static browser asset hosting, local sprite/map proxy caching, and auto-adapting mod builders (`build-rom-autoload-mod.mjs`, `build-legacy-client-features-mod.mjs`, `build-mod-overlays.mjs`)
 - client workshop drafts and submission review
 - account-box search and party-board listing
 - Oak/Elm quest items are settled into the inventory and cloud save; legacy completions are backfilled once after server restart and reconnect
@@ -93,9 +106,9 @@ Still incomplete compared with the original backend:
 - complete world edit merge/version protocol
 - full market and event rules
 - exact original account/save semantics
-- some implemented HTTP handlers remain compatibility stubs (including mail/claim/grace, parts of plaza, and staff Pokémon editing)
+- some implemented HTTP handlers remain compatibility stubs (parts of plaza and staff Pokémon editing)
 - relayed WebSocket message types do not necessarily have server-side game semantics
-- Patreon linking requires an OAuth integration and intentionally returns `501` until configured; sprite requests use the client-configured external sprite service
+- Patreon linking requires an OAuth integration and intentionally returns `501` until configured
 - production TLS deployment and account abuse protection
 
 ## Browser assets

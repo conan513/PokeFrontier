@@ -89,7 +89,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       {
         asset: "wallstyles.js",
         find: `showFps:{section:\`video\`,label:${labelFn}(\`settings.showFpsPing\`,\`Show FPS and ping\`),kind:\`bool\`,def:!1},cameraShake:`,
-        replace: `showFps:{section:\`video\`,label:${labelFn}(\`settings.showFpsPing\`,\`Show FPS and ping\`),kind:\`bool\`,def:!1},battleHpBars:{section:\`video\`,label:${labelFn}(\`settings.battleHpBars\`,\`Battle Pokémon HP bars\`),kind:\`bool\`,def:!1},cameraShake:`,
+        replace: `showFps:{section:\`video\`,label:${labelFn}(\`settings.showFpsPing\`,\`Show FPS and ping\`),kind:\`bool\`,def:!1},battleHpBars:{section:\`interface\`,label:${labelFn}(\`settings.battleHpBars\`,\`Battle Pokémon HP bars\`),kind:\`bool\`,def:!0},cameraShake:`,
         expected: 1,
       },
       {
@@ -126,6 +126,12 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
         asset: grantAsset,
         find: grantFind,
         replace: "grant(e,t){if(this.breed.isEgg(e))return;let n=Math.round(t*this.held.expMul(e));",
+        expected: 1,
+      },
+      {
+        asset: grantAsset,
+        find: "this.grant(e,this.trained(e)?Math.round(a*this.leagueExp(e)):a);",
+        replace: "let _s=this.trained(e)?this.trainerOf(e).party.filter(p=>this.alive[p]&&!this.inBall[p]&&!this.dying[p]&&!this.tower.holds(p)&&!this.breed.isEgg(p)):[];let _n=_s.length>1?_s:[e];for(let p of _n)this.grant(p,Math.max(1,Math.round((this.trained(p)?Math.round(a*this.leagueExp(p)):a)/_n.length)));",
         expected: 1,
       },
       {

@@ -4,24 +4,144 @@
   window.__pmpRomAutoloadRequired = true;
   window.__pmpRomAutoloadDone = false;
 
+  const GATE_CSS = `
+    #gate .actions,#gate .steps,#gate .extras,#gate .notes,#gate .help,#gate .meter,#gate .status,#gate .launcher-offer,#gate .homescreen,#gate .private{display:none!important}
+    #gate .stage{padding:max(16px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom))}
+    #gate .box{width:min(460px,100%);gap:16px}
+    #gate .card{padding:clamp(22px,4.5vw,30px);border-radius:24px;text-align:center;gap:18px}
+    #gate .card header h2{font-size:clamp(21px,5vw,26px);letter-spacing:-.01em}
+    #gate .card header p{font-size:14.5px;line-height:1.5;color:#d6e2fa;margin-top:8px}
+    #gate .pf-gate-loader{display:grid;gap:12px;text-align:left;background:#0a1328b3;border:1px solid #ffffff1f;border-radius:16px;padding:16px 18px}
+    #gate .pf-gate-loader.is-error{border-color:#e56b6f99;background:#26121db3}
+    #gate .pf-gate-top{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;font-weight:700;color:#f3f6ff}
+    #gate .pf-gate-phase{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    #gate .pf-gate-pct{font:800 14px/1 var(--dv-font);color:var(--gold,#ffcb05);font-variant-numeric:tabular-nums;flex:none}
+    #gate .pf-gate-bar{height:10px;border-radius:999px;background:#ffffff1a;overflow:hidden;position:relative}
+    #gate .pf-gate-bar i{display:block;height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#3a8de0,#5be27f 65%,var(--gold,#ffcb05));transition:width .25s ease-out}
+    #gate .pf-gate-sub{font-size:12.5px;color:#b4c5e4;line-height:1.4;margin:0}
+    #gate .pf-gate-retry{justify-self:center;margin-top:4px;min-height:42px;padding:10px 20px;border-radius:999px;background:var(--gold,#ffcb05);color:#141d38;font:800 14px/1 var(--dv-font);border:0;cursor:pointer;box-shadow:0 4px 14px #00000040}
+    #gate .legal{text-align:center;font-size:12px;color:#e8f0ffcc;text-shadow:0 1px 4px #0a163099;margin:0}
+    @media (max-width:520px){
+      #gate .mark{font-size:clamp(38px,11vw,54px)}
+      #gate .card{padding:20px 18px;border-radius:20px}
+      #gate .pf-gate-loader{padding:14px}
+    }
+  `;
+
+  function ensureGateStyles() {
+    let style = document.getElementById("pf-gate-style");
+    if (!style) {
+      style = document.createElement("style");
+      style.id = "pf-gate-style";
+      style.textContent = GATE_CSS;
+      (document.head ?? document.documentElement).append(style);
+    }
+  }
+  ensureGateStyles();
+
+  const TEXTS = {
+    hu: {
+      title: "Üdvözlünk a világban!",
+      lede: "Előkészítjük a játékot a böngésződben — az első betöltés eltarthat egy kis ideig.",
+      connecting: "Csatlakozás a szerverhez…",
+      world: "Világ és textúrák előkészítése…",
+      pokemon: "Pokémonok és hangok betöltése…",
+      finishing: "Utolsó simítások…",
+      ready: "Kész! Indul a kaland…",
+      sub: "Minden automatikusan történik, nincs teendőd.",
+      retry: "Újrapróbálás",
+      errLoad: "Nem sikerült betölteni a játékadatokat.",
+    },
+    en: {
+      title: "Preparing the world",
+      lede: "Setting up game assets in your browser — the first load may take a moment.",
+      connecting: "Connecting to server…",
+      world: "Preparing world & textures…",
+      pokemon: "Loading Pokémon & audio…",
+      finishing: "Finalizing setup…",
+      ready: "Ready! Starting your adventure…",
+      sub: "Everything loads automatically, sit tight.",
+      retry: "Try again",
+      errLoad: "Could not load game assets.",
+    },
+  };
+
+  function isHu() {
+    const lang = document.documentElement.lang || localStorage.getItem("pmp.lang") || navigator.language || "en";
+    return /^hu\b/i.test(lang);
+  }
+
+  function t(key) {
+    return (isHu() ? TEXTS.hu : TEXTS.en)[key] ?? TEXTS.en[key] ?? key;
+  }
+
   function finishAutoload() {
     window.__pmpRomAutoloadDone = true;
     window.dispatchEvent(new Event("pmp-rom-autoload-done"));
   }
 
-  function showStatus(gate, text, percent = 0, error = false) {
-    let panel = gate.querySelector(".local-rom-autoload");
-    if (!panel) {
-      panel = document.createElement("p");
-      panel.className = "local-rom-autoload";
-      panel.setAttribute("role", "status");
-      panel.setAttribute("aria-live", "polite");
-      panel.style.cssText = "margin:12px 0 0;padding:10px 12px;border-radius:8px;background:#172b3a;color:#e8f4f2;font:600 13px/1.45 system-ui,sans-serif;text-align:center";
-      gate.querySelector(".card header")?.append(panel);
+  function applyFriendlyHeader(gate) {
+    const h2 = gate.querySelector(".card header h2");
+    const p = gate.querySelector(".card header p");
+    if (h2 && h2.textContent !== t("title")) h2.textContent = t("title");
+    if (p && p.textContent !== t("lede")) p.textContent = t("lede");
+  }
+
+  function ensureLoaderUI(gate) {
+    let box = gate.querySelector(".pf-gate-loader");
+    if (!box) {
+      box = document.createElement("div");
+      box.className = "pf-gate-loader";
+      box.setAttribute("role", "status");
+      box.setAttribute("aria-live", "polite");
+      box.innerHTML =
+        `<div class="pf-gate-top"><span class="pf-gate-phase"></span><span class="pf-gate-pct">0%</span></div>` +
+        `<div class="pf-gate-bar"><i></i></div>` +
+        `<p class="pf-gate-sub"></p>`;
+      gate.querySelector(".card header")?.after(box);
     }
-    panel.textContent = text;
-    panel.style.border = error ? "1px solid #d97777" : "1px solid #47756b";
-    panel.dataset.progress = String(Math.max(0, Math.min(100, percent)));
+    return box;
+  }
+
+  function showStatus(gate, phaseText, percent = 0, errorMessage = "") {
+    applyFriendlyHeader(gate);
+    const box = ensureLoaderUI(gate);
+    const clamped = Math.max(0, Math.min(100, Math.round(percent)));
+    box.classList.toggle("is-error", Boolean(errorMessage));
+    const phaseEl = box.querySelector(".pf-gate-phase");
+    const pctEl = box.querySelector(".pf-gate-pct");
+    const barFill = box.querySelector(".pf-gate-bar i");
+    const subEl = box.querySelector(".pf-gate-sub");
+    if (phaseEl) phaseEl.textContent = phaseText;
+    if (pctEl) pctEl.textContent = `${clamped}%`;
+    if (barFill) barFill.style.width = `${clamped}%`;
+    if (subEl) subEl.textContent = errorMessage || t("sub");
+
+    let retryBtn = box.querySelector(".pf-gate-retry");
+    if (errorMessage) {
+      if (!retryBtn) {
+        retryBtn = document.createElement("button");
+        retryBtn.type = "button";
+        retryBtn.className = "pf-gate-retry";
+        retryBtn.onclick = () => {
+          retryBtn.remove();
+          started = false;
+          void start(gate);
+        };
+        box.append(retryBtn);
+      }
+      retryBtn.textContent = t("retry");
+    } else {
+      retryBtn?.remove();
+    }
+  }
+
+  function phaseForPercent(percent) {
+    if (percent >= 100) return t("ready");
+    if (percent >= 85) return t("finishing");
+    if (percent >= 50) return t("pokemon");
+    if (percent >= 12) return t("world");
+    return t("connecting");
   }
 
   function gateInput(gate) {
@@ -57,10 +177,6 @@
     return [...gate.querySelectorAll(".steps li")];
   }
 
-  function setText(element, text) {
-    if (element && element.textContent !== text) element.textContent = text;
-  }
-
   function requireOptionalRows(gate) {
     const mainRows = [...gate.querySelectorAll(".steps:not(.extra) li")];
     const extraRows = [...gate.querySelectorAll(".steps.extra li")];
@@ -70,13 +186,7 @@
         row.classList.remove("optional");
         row.classList.add("missing");
       }
-      const state = row.querySelector("em");
-      if (row.classList.contains("missing")) setText(state, "Required");
     }
-    const ready = [...mainRows, ...extraRows].filter((row) => row.classList.contains("ok")).length;
-    const working = gate.classList.contains("working") || [...mainRows, ...extraRows].some((row) => row.classList.contains("active") || row.classList.contains("queued"));
-    setText(gate.querySelector(".extras > summary"), `Required extras · ${extraRows.filter((row) => row.classList.contains("ok")).length}/${extraRows.length} ready`);
-    setText(gate.querySelector(".status"), `Required game sources · ${ready}/${mainRows.length + extraRows.length} ready${working ? " · Reading files…" : ""}`);
   }
 
   async function waitForImport(gate, before) {
@@ -93,14 +203,14 @@
       if (stable >= 5) return;
       if (!sawActivity && Date.now() - startedAt > 2_000 && !working) return;
       previous = state;
-      await delay(500);
+      await delay(350);
     }
-    throw new Error("The Gate did not finish reading a ROM in time.");
+    throw new Error(t("errLoad"));
   }
 
   function dispatchFile(gate, file) {
     const input = gateInput(gate);
-    if (!input) throw new Error("The Gate file input is not available yet.");
+    if (!input) throw new Error(t("errLoad"));
     const transfer = new DataTransfer();
     transfer.items.add(file);
     input.files = transfer.files;
@@ -116,55 +226,94 @@
     return 5;
   }
 
+  async function fetchBlobWithProgress(item, onChunk) {
+    const res = await fetch(item.url, { cache: "default" });
+    if (!res.ok) throw new Error(t("errLoad"));
+    const total = Number(res.headers.get("content-length")) || item.size || 0;
+    if (!res.body) {
+      const blob = await res.blob();
+      onChunk(total || blob.size);
+      return new File([blob], item.name, { type: "application/octet-stream" });
+    }
+    const reader = res.body.getReader();
+    const chunks = [];
+    let received = 0;
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      chunks.push(value);
+      received += value.byteLength;
+      onChunk(received);
+    }
+    return new File(chunks, item.name, { type: "application/octet-stream" });
+  }
+
   async function loadLocalGames(gate) {
+    showStatus(gate, t("connecting"), 3);
     const rows = await waitForGateState(gate);
     if (rows.length && rows.every((row) => row.classList.contains("ok"))) {
-      showStatus(gate, "All required game files are already loaded.", 100);
+      showStatus(gate, t("ready"), 100);
       return;
     }
 
     const response = await fetch("/api/local-roms", { cache: "no-store" });
-    if (!response.ok) throw new Error(`Local ROM list returned HTTP ${response.status}.`);
+    if (!response.ok) throw new Error(t("errLoad"));
     const data = await response.json();
     const files = Array.isArray(data.files)
       ? data.files.filter((item) => item && typeof item.name === "string" && typeof item.url === "string" && item.size > 0)
       : [];
     files.sort((left, right) => gamePriority(left.name) - gamePriority(right.name));
-    if (!files.length) throw new Error("No supported ROM files were found in roms-source/.");
+    if (!files.length) throw new Error(t("errLoad"));
 
+    const totalBytes = files.reduce((sum, item) => sum + (item.size || 1), 0);
+    const downloadedBytes = new Array(files.length).fill(0);
+    let parsedCount = 0;
+
+    const updateProgress = () => {
+      const dlRatio = downloadedBytes.reduce((a, b) => a + b, 0) / totalBytes;
+      const parseRatio = parsedCount / files.length;
+      const pct = Math.min(99, Math.max(5, dlRatio * 55 + parseRatio * 44));
+      showStatus(gate, phaseForPercent(pct), pct);
+    };
+
+    const startDownload = (index) =>
+      index < files.length
+        ? fetchBlobWithProgress(files[index], (bytes) => {
+            downloadedBytes[index] = Math.min(files[index].size || bytes, bytes);
+            updateProgress();
+          })
+        : null;
+
+    let nextDownload = startDownload(0);
     for (let index = 0; index < files.length; index++) {
-      const item = files[index];
-      showStatus(gate, `Loading your game files ${index + 1}/${files.length}: ${item.name}`, index / files.length * 100);
-      const fileResponse = await fetch(item.url, { cache: "no-store" });
-      if (!fileResponse.ok) throw new Error(`${item.name}: download returned HTTP ${fileResponse.status}.`);
-      const file = new File([await fileResponse.blob()], item.name, { type: "application/octet-stream" });
+      const currentPromise = nextDownload;
+      nextDownload = startDownload(index + 1);
+      const file = await currentPromise;
       const before = gateState(gate);
       dispatchFile(gate, file);
       await waitForImport(gate, before);
+      parsedCount = index + 1;
+      updateProgress();
     }
 
     const finalRows = [...gate.querySelectorAll(".steps li")];
     const ready = finalRows.filter((item) => item.classList.contains("ok")).length;
     if (ready !== finalRows.length) {
-      throw new Error(`Only ${ready} of ${finalRows.length} required game sources are ready. Check the Gate messages.`);
+      throw new Error(t("errLoad"));
     }
-    showStatus(gate, `All ${files.length} local game files are loaded.`, 100);
-    setTimeout(() => gate.querySelector(".local-rom-autoload")?.remove(), 5000);
+    showStatus(gate, t("ready"), 100);
   }
 
   async function start(gate) {
     if (started || !gate) return;
     started = true;
-    if (new URLSearchParams(location.search).has("manual-roms")) {
-      showStatus(gate, "Automatic local ROM loading is paused for this session.", 0);
-      finishAutoload();
-      return;
-    }
+    applyFriendlyHeader(gate);
+    ensureLoaderUI(gate);
     try {
       await loadLocalGames(gate);
     } catch (error) {
-      console.error("Private ROM auto-load failed", error);
-      showStatus(gate, `${error.message} Choose the files manually to continue.`, 0, true);
+      console.error("Game asset auto-load failed", error);
+      showStatus(gate, t("errLoad"), 0, t("errLoad"));
     } finally {
       finishAutoload();
     }
@@ -174,6 +323,7 @@
     const gate = document.querySelector("#gate");
     if (gate) {
       requireOptionalRows(gate);
+      applyFriendlyHeader(gate);
       void start(gate);
     }
   });
@@ -181,6 +331,7 @@
   const gate = document.querySelector("#gate");
   if (gate) {
     requireOptionalRows(gate);
+    applyFriendlyHeader(gate);
     void start(gate);
   }
 })();

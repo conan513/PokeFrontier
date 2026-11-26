@@ -55,7 +55,7 @@ assert.match(legacyGameAsset, /else B\.healParty\(\)\}/);
 assert.match(legacyGameAsset, /op:`sync`/);
 assert.match(legacyGameAsset, /op:`positions`/);
 assert.match(legacySettingsAsset, /battleHpBars/);
-assert.match(legacySettingsAsset, /battleHpBars:\{section:`video`/);
+assert.match(legacySettingsAsset, /battleHpBars:\{section:`interface`,[^}]*def:!0/);
 
 try {
   const assets = path.join(root, "assets");

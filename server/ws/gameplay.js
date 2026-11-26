@@ -886,7 +886,7 @@ function processGameplay(ctx, message) {
         };
         if (op === "fell") {
           const player = room.get(id);
-          const ms = 30_000;
+          const ms = 60_000;
           if (player) player.downUntil = now + ms;
           sendRoomDown({ t: "down", op: "fell", id, ms });
           return;
