@@ -3,6 +3,7 @@ import { roomKeyFor, findActiveParty } from "../rooms.js";
 import { WebSocket } from "ws";
 import { saves, daycareState, battles, activeNpcLocks, charQuests, battleMoves, saveMap, characters, quests } from "../state.js";
 import { formatQuestList, formatQuestUnlocks } from "../state.js";
+import { grantQuestReward } from "./quest-rewards.js";
 
 function processBattle(ctx, message) {
 
@@ -296,7 +297,7 @@ function processBattle(ctx, message) {
             id: "oak",
             quest: "visit-oak",
             done: true,
-            ...(firstCompletion ? { reward: { dex: true, balls: 5 } } : {}),
+            ...(firstCompletion ? { reward: { dex: true, balls: 10, items: { pokeBall: 10, potion: 5, antidote: 3, repel: 2 } } } : {}),
             pages: oakPages,
           }));
           ws.send(JSON.stringify({
@@ -306,6 +307,7 @@ function processBattle(ctx, message) {
             stage: "done",
             unlocks: formatQuestUnlocks(["dex", "starter-balls", "title.pokedex_bearer"]),
           }));
+          if (firstCompletion) grantQuestReward(ctx, "visit-oak");
           return;
         }
 
@@ -345,7 +347,7 @@ function processBattle(ctx, message) {
             id: "elm",
             quest: "visit-elm",
             done: true,
-            ...(firstCompletion ? { reward: { dex: true, balls: 5 } } : {}),
+            ...(firstCompletion ? { reward: { dex: true, balls: 10, items: { pokeBall: 10, potion: 5, antidote: 3, repel: 2 } } } : {}),
             pages: elmPages,
           }));
           ws.send(JSON.stringify({
@@ -355,6 +357,7 @@ function processBattle(ctx, message) {
             stage: "done",
             unlocks: formatQuestUnlocks(["dex", "starter-balls", "title.egg_researcher"]),
           }));
+          if (firstCompletion) grantQuestReward(ctx, "visit-elm");
           return;
         }
 

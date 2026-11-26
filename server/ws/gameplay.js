@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
 import { WebSocket } from "ws";
-import { roomPiles, playerMarks, regionMarks, worldEdits, worldEvents, matchmakingQueue, charFactions, saves, daycareState, reports, safetyRules, activeParties, saveMap, characters, rooms, letters } from "../state.js";
+import { roomPiles, playerMarks, regionMarks, worldEdits, worldEvents, matchmakingQueue, charFactions, saves, daycareState, reports, safetyRules, activeParties, saveMap, characters, rooms, letters, users, guilds, harvestDrives, tourneys } from "../state.js";
 import { getRegionMarks, getPlayerInitialMarks } from "../dig.js";
 import { isStaff } from "../utils.js";
 import { broadcastToRoom, findActiveParty, broadcastPartyState } from "../rooms.js";
@@ -666,6 +666,135 @@ function processGameplay(ctx, message) {
         return;
       }
 
+      if (type === "toggles") {
+        const off = Array.isArray(message.off) ? message.off : [];
+        ws.send(JSON.stringify({ t: "toggles", off, n: message.n }));
+        return;
+      }
+
+      if (type === "country") {
+        const userRecord = users.get(account.username.toLowerCase());
+        if (userRecord) {
+          if (typeof message.cc === "string" && message.cc) userRecord.country = message.cc;
+          else delete userRecord.country;
+          saveMap("users", users);
+        }
+        return;
+      }
+
+      if (type === "flair") {
+        const userRecord = users.get(account.username.toLowerCase());
+        if (userRecord) {
+          if (typeof message.fl === "string" && message.fl) userRecord.flair = message.fl;
+          else delete userRecord.flair;
+          saveMap("users", users);
+        }
+        return;
+      }
+
+      if (type === "gemblem") {
+        const gEntry = guilds.get(charId);
+        const currentGuildName = typeof gEntry?.guild === "object" ? gEntry?.guild?.name : gEntry?.guild;
+        if (!currentGuildName) {
+          ws.send(JSON.stringify({ t: "gemblem", why: "You are not in a guild." }));
+          return;
+        }
+        const isLeader = gEntry.role === "Leader" || gEntry.role === "leader" || gEntry.leader === true || gEntry.guild?.leads === true;
+        if (!isLeader) {
+          ws.send(JSON.stringify({ t: "gemblem", why: "Only the guild leader can change the emblem." }));
+          return;
+        }
+        const emblem = message.e || null;
+        for (const [cId, entry] of guilds.entries()) {
+          const entryGName = typeof entry?.guild === "object" ? entry?.guild?.name : entry?.guild;
+          if (entryGName && entryGName.toLowerCase() === currentGuildName.toLowerCase()) {
+            if (emblem) entry.emblem = emblem;
+            else delete entry.emblem;
+          }
+        }
+        saveMap("guilds", guilds);
+        ws.send(JSON.stringify({ t: "gemblem" }));
+        return;
+      }
+
+      if (type === "harvest") {
+        const op = message.op;
+        if (op === "give") {
+          const items = message.items && typeof message.items === "object" ? message.items : {};
+          let pts = 0;
+          for (const count of Object.values(items)) {
+            const n = Math.max(0, Math.floor(Number(count) || 0));
+            pts += n * 5;
+          }
+          const driveKey = currentRegion || "global";
+          const drive = harvestDrives.get(driveKey) ?? { id: driveKey, total: 0, goal: 500, scores: {} };
+          drive.total = (drive.total || 0) + pts;
+          drive.scores = drive.scores && typeof drive.scores === "object" ? drive.scores : {};
+          drive.scores[charId] = (drive.scores[charId] || 0) + pts;
+          harvestDrives.set(driveKey, drive);
+          saveMap("harvest-drives", harvestDrives);
+          ws.send(JSON.stringify({ t: "harvest", op: "given", pts }));
+          broadcastToRoom(currentRegion, { t: "harvest", op: "drive", drive });
+          return;
+        }
+        const drive = harvestDrives.get(currentRegion || "global") ?? null;
+        ws.send(JSON.stringify({ t: "harvest", op: "drive", drive }));
+        return;
+      }
+
+      if (type === "tourney") {
+        const op = message.op;
+        const tid = String(message.id ?? "");
+        const t = tourneys.get(tid);
+        if (!t || (t.state && t.state !== "open")) {
+          ws.send(JSON.stringify({ t: "tourney", op: "no", text: "Tournament is not open." }));
+          return;
+        }
+        t.entries = Array.isArray(t.entries) ? t.entries : [];
+        if (op === "enter") {
+          if (!t.entries.includes(charId)) {
+            t.entries.push(charId);
+            tourneys.set(tid, t);
+            saveMap("tourneys", tourneys);
+          }
+          ws.send(JSON.stringify({
+            t: "tourney",
+            op: "in",
+            card: {
+              id: t.id,
+              cup: t.cup || "poke",
+              format: t.format || "singles",
+              state: t.state || "open",
+              start: t.start || Date.now() + 3600000,
+              entries: t.entries.length,
+              mine: true,
+            },
+          }));
+          return;
+        }
+        if (op === "leave") {
+          t.entries = t.entries.filter((e) => e !== charId);
+          tourneys.set(tid, t);
+          saveMap("tourneys", tourneys);
+          ws.send(JSON.stringify({
+            t: "tourney",
+            op: "out",
+            card: {
+              id: t.id,
+              cup: t.cup || "poke",
+              format: t.format || "singles",
+              state: t.state || "open",
+              start: t.start || Date.now() + 3600000,
+              entries: t.entries.length,
+              mine: false,
+            },
+          }));
+          return;
+        }
+        ws.send(JSON.stringify({ t: "tourney", op: "no", text: "Unknown tournament action." }));
+        return;
+      }
+
       if (type === "staff") {
         if (!isStaff(account)) {
           ws.send(JSON.stringify({ t: "sys", text: "Staff permission required." }));
@@ -684,7 +813,7 @@ function processGameplay(ctx, message) {
 
 export function handleGameplay(ctx, message) {
   const type = message.t;
-  if (!(type === "loot" || type === "mark" || type === "marks" || type === "door" || type === "lift" || type === "seat" || type === "edit" || type === "art" || type === "turf" || type === "heed" || type === "pvp" || type === "aggr" || type === "fc" || type === "ct" || type === "gym" || type === "call" || type === "wev" || type === "roamers" || type === "herds" || type === "baits" || type === "tw" || type === "fa" || type === "info" || type === "duty" || type === "care" || type === "table" || type === "fire" || type === "snack" || type === "cook" || type === "faction" || type === "codename" || type === "mask" || type === "work" || type === "snag" || type === "bet" || type === "collector" || type === "w" || type === "hallwant" || type === "nf" || type === "peek" || type === "aboard" || type === "road" || type === "exhibit" || type === "place" || type === "active" || type === "claim" || type === "pf" || type === "safety" || type === "fr" || type === "reload" || type === "boss" || type === "raid" || type === "staff")) return false;
+  if (!(type === "loot" || type === "mark" || type === "marks" || type === "door" || type === "lift" || type === "seat" || type === "edit" || type === "art" || type === "turf" || type === "heed" || type === "pvp" || type === "aggr" || type === "fc" || type === "ct" || type === "gym" || type === "call" || type === "wev" || type === "roamers" || type === "herds" || type === "baits" || type === "tw" || type === "fa" || type === "info" || type === "duty" || type === "care" || type === "table" || type === "fire" || type === "snack" || type === "cook" || type === "faction" || type === "codename" || type === "mask" || type === "work" || type === "snag" || type === "bet" || type === "collector" || type === "w" || type === "hallwant" || type === "nf" || type === "peek" || type === "aboard" || type === "road" || type === "exhibit" || type === "place" || type === "active" || type === "claim" || type === "pf" || type === "safety" || type === "fr" || type === "reload" || type === "boss" || type === "raid" || type === "toggles" || type === "country" || type === "flair" || type === "gemblem" || type === "harvest" || type === "tourney" || type === "staff")) return false;
   processGameplay(ctx, message);
   return true;
 }

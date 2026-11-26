@@ -1,10 +1,11 @@
 import crypto from "node:crypto";
 import { WebSocket } from "ws";
-import { tokens, characters, homeLeases, charQuests, roomPiles, activeTrades, activeDuels, activeParties, activeNpcLocks, formatQuestList, formatQuestUnlocks, rooms } from "../state.js";
+import { tokens, users, characters, homeLeases, charQuests, roomPiles, activeTrades, activeDuels, activeParties, activeNpcLocks, formatQuestList, formatQuestUnlocks, rooms } from "../state.js";
 import { roomFor, broadcastPartyState, findActiveTrade, findActiveDuel, findActiveParty } from "../rooms.js";
 import { getUserRoles, getWeather } from "../utils.js";
 import { getPlayerInitialMarks } from "../dig.js";
 import { handleWebSocketMessage } from "./handlers.js";
+import { grantCompletedQuestRewards } from "./quest-rewards.js";
 
 export function setupWebSocket(server, wss) {
   server.on("upgrade", (req, socket, head) => {
@@ -63,6 +64,7 @@ export function setupWebSocket(server, wss) {
       set room(v) { room = v; },
     };
 
+    const userRecord = users.get(account.username.toLowerCase());
     ws.send(JSON.stringify({
       t: "welcome",
       you: id,
@@ -73,6 +75,16 @@ export function setupWebSocket(server, wss) {
       region: currentRegion,
       in: 1,
       frames: 1,
+      sw: 0,
+      kept: 0,
+      fights: 0,
+      wilds: 0,
+      rv: 0,
+      bouts: 0,
+      mask: 0,
+      sky: getWeather(currentRegion),
+      ...(userRecord?.flair ? { fl: userRecord.flair } : {}),
+      ...(userRecord?.country ? { cc: userRecord.country } : {}),
       roles: getUserRoles(account.username),
       marks: getPlayerInitialMarks(charId, currentRegion),
       now: Date.now(),
@@ -124,6 +136,7 @@ export function setupWebSocket(server, wss) {
         ws.send(JSON.stringify({ t: "quest", op: "worn", title: charQuestState.wornTitle }));
       }
     }
+    grantCompletedQuestRewards(ctx);
 
     ws.on("error", (err) => {
       console.error(`[WS ERROR] ${char?.name || account.username || id}:`, err.message);

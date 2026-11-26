@@ -2,15 +2,37 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { root } from "../config.js";
-import { rooms, users, saves, worldEdits, safetyRules, letters, worldEvents, stalls, reports, matchmakingQueue, sbases, tales, boards, saveMap, worldWarmStatus, characters, inflightAssets, friends, guilds, economy, activeParties } from "../state.js";
+import { rooms, users, saves, worldEdits, safetyRules, letters, worldEvents, stalls, reports, matchmakingQueue, sbases, tales, boards, saveMap, worldWarmStatus, characters, inflightAssets, friends, guilds, economy, activeParties, tourneys } from "../state.js";
 import { json, auth, calendarEvents, setWeather, isStaff } from "../utils.js";
 import { notifyPlayer, broadcastToRoom } from "../rooms.js";
 import { canAccessLocalRomSource } from "../local-rom-access.js";
+
+let cachedBuildInfo = null;
+function getClientBuildInfo() {
+  const file = path.join(root, "assets", "server-url.js");
+  try {
+    const stat = fs.statSync(file);
+    const key = `${stat.mtimeMs}:${stat.size}`;
+    if (cachedBuildInfo?.key === key) return cachedBuildInfo;
+    const text = fs.readFileSync(file, "utf8");
+    const verMatch = text.match(/t\s*=\s*[`'"](v[^`'"]+)[`'"]/);
+    const clientMatch = text.match(/n\s*=\s*[`'"]([a-f0-9]{8,})[`'"]/);
+    cachedBuildInfo = {
+      key,
+      version: verMatch?.[1] ?? "v2026.11.25.17",
+      client: clientMatch?.[1] ?? "4c62feff8e8c",
+    };
+    return cachedBuildInfo;
+  } catch {
+    return { version: "v2026.11.25.17", client: "4c62feff8e8c" };
+  }
+}
 
 export async function handleWorldRoutes(req, res, url, body) {
   if (url.pathname === "/api/stats" && req.method === "GET") {
     let playing = 0;
     for (const room of rooms.values()) playing += room.size;
+    const build = getClientBuildInfo();
     json(res, 200, {
       status: "on",
       full: false,
@@ -19,8 +41,8 @@ export async function handleWorldRoutes(req, res, url, body) {
       peak: playing,
       accounts: users.size,
       pokemon: saves.size,
-      version: "v2026.11.21.3",
-      client: "5c8232a2413b",
+      version: build.version,
+      client: build.client,
       stream: null,
     });
     return;
@@ -40,22 +62,40 @@ export async function handleWorldRoutes(req, res, url, body) {
   }
 
   if (url.pathname === "/api/parties" && req.method === "GET") {
+    const validKinds = new Set(["any", "quest", "raid", "hunt", "battle", "trade", "explore"]);
     const parties = [...activeParties.values()]
       .filter((party) => party.ad && party.members.length)
-      .map((party) => ({
-        id: party.id,
-        leader: party.leader,
-        ad: party.ad,
-        place: party.members.find((member) => member.id === party.leader)?.place ?? "",
-        members: party.members.map(({ id, name, user, place }) => ({ id, name, user, place })),
-      }));
+      .map((party) => {
+        const leaderMember = party.members.find((member) => member.id === party.leader) ?? party.members[0];
+        const ad = party.ad;
+        const kind = validKinds.has(ad?.k) ? ad.k : "any";
+        return {
+          n: String(ad?.n || `${leaderMember?.name || "Trainer"}'s party`).slice(0, 24),
+          g: String(ad?.g || "").slice(0, 60),
+          k: kind,
+          size: party.members.length,
+          lead: String(leaderMember?.name || ""),
+          user: String(leaderMember?.user || ""),
+          region: String(party.region || "kanto"),
+          ch: Number.isFinite(Number(party.ch)) ? Number(party.ch) : 1,
+          place: String(leaderMember?.place || `world:${party.region || "kanto"}`),
+          ...(ad?.pw ? { lock: 1 } : {}),
+        };
+      });
     json(res, 200, { ok: true, parties });
     return;
   }
 
-  if (url.pathname === "/api/patreon/link" && req.method === "POST") {
-    if (!auth(req)) { json(res, 401, { error: "login required" }); return; }
-    json(res, 501, { error: "Patreon linking is not configured on this server." });
+  if (url.pathname === "/api/patreon/link" && (req.method === "POST" || req.method === "DELETE")) {
+    if (!auth(req)) { json(res, 401, { reason: "login required" }); return; }
+    if (req.method === "DELETE") {
+      json(res, 200, { ok: true });
+      return;
+    }
+    json(res, 501, {
+      text: "Patreon linking is not configured on this server.",
+      error: "Patreon linking is not configured on this server.",
+    });
     return;
   }
 
@@ -115,7 +155,21 @@ export async function handleWorldRoutes(req, res, url, body) {
     return;
   }
   if (url.pathname === "/api/channels" && req.method === "GET") {
-    json(res, 200, { channels: [0], budget: 0, full: false });
+    const region = url.searchParams.get("region") ?? "";
+    const channelMap = new Map();
+    for (const [key, r] of rooms.entries()) {
+      if (region && r.region !== region && !key.startsWith(`${region}:`)) continue;
+      if (key.includes(":ev:")) continue;
+      const parts = key.split(":");
+      const chNum = Number(parts.at(-1));
+      if (!Number.isFinite(chNum) || chNum < 1) continue;
+      channelMap.set(chNum, (channelMap.get(chNum) ?? 0) + r.size);
+    }
+    if (!channelMap.has(1)) channelMap.set(1, 0);
+    const channels = [...channelMap.entries()]
+      .sort((a, b) => a[0] - b[0])
+      .map(([n, count]) => ({ n, count, fights: false }));
+    json(res, 200, { channels, share: null, budget: 0, full: false });
     return;
   }
 
@@ -423,7 +477,9 @@ export async function handleWorldRoutes(req, res, url, body) {
 
     const timer = setTimeout(() => {
       matchmakingQueue.delete(charId);
-      json(res, 200, { matched: null, text: "Nobody else is looking for a battle right now. Try again in a while!" });
+      if (!res.writableEnded) {
+        json(res, 200, { matched: null, text: "Nobody else is looking for a battle right now. Try again in a while!" });
+      }
     }, 10_000);
 
     req.on("close", () => {
@@ -434,7 +490,7 @@ export async function handleWorldRoutes(req, res, url, body) {
     });
 
     matchmakingQueue.set(charId, { account, char, place, format, channel, res, timer });
-    return;
+    return true;
   }
 
   if (url.pathname === "/api/tale" && req.method === "POST") {
@@ -532,21 +588,82 @@ export async function handleWorldRoutes(req, res, url, body) {
     }
     const charList = [...characters.values()].filter((c) => c.user.toLowerCase() === targetUser.toLowerCase());
     const leadChar = charList[0];
-    const badgesCount = leadChar?.badges ? (Array.isArray(leadChar.badges) ? leadChar.badges.length : Object.keys(leadChar.badges).length) : 0;
-    const dexCount = leadChar?.dex ? (Array.isArray(leadChar.dex) ? leadChar.dex.length : Object.keys(leadChar.dex).length) : 0;
+    const saveRecord = leadChar ? (saves.get(`${leadChar.id}:MAIN`) ?? saves.get(leadChar.id)) : null;
+    const saveData = saveRecord?.data ?? {};
+    const progress = saveData.progress ?? {};
+    const rawFlags = Array.isArray(progress.flags) ? progress.flags : [];
+    const rawBadges = Array.isArray(progress.badges) ? progress.badges : [];
+    const cardFlags = rawFlags.filter((f) => typeof f === "string" && (f.startsWith("ribbon.") || f.startsWith("medal.") || f.startsWith("trophy."))).slice(0, 160);
+    const badges = rawBadges.filter((b) => typeof b === "string" && /^[a-z0-9_.-]+$/i.test(b)).slice(0, 160);
+    const seenList = Array.isArray(progress.seen) ? progress.seen : [];
+    const caughtList = Array.isArray(progress.caught) ? progress.caught : [];
+    const towerBest = progress.tower?.best && typeof progress.tower.best === "object"
+      ? Math.max(0, ...Object.values(progress.tower.best).map((v) => Number(v) || 0))
+      : 0;
+    const questsCount = Array.isArray(saveData.quests?.done) ? saveData.quests.done.length : 0;
+    const placesCount = rawFlags.filter((f) => typeof f === "string" && f.startsWith("discover.")).length;
+    const joinedAt = Number(leadChar?.createdAt);
 
-    const cardLines = [
-      `Badges: ${badgesCount}`,
-      `Pokédex: ${dexCount}`,
-      `PvP Rating: ${leadChar?.ratings?.standard?.elo ?? 1200}`,
-      `Guild: ${leadChar?.guild || (typeof guilds.get(leadChar?.id)?.guild === "object" ? guilds.get(leadChar?.id)?.guild?.name : guilds.get(leadChar?.id)?.guild) || "None"}`,
-    ];
+    const card = {
+      money: Math.max(0, Math.min(1e9, Math.floor(Number(progress.money) || 0))),
+      seen: progress.hasDex ? Math.min(5000, seenList.length) : -1,
+      caught: Math.min(5000, caughtList.length),
+      badges,
+      flags: cardFlags,
+      quests: Math.min(100000, questsCount),
+      places: Math.min(100000, placesCount),
+      tower: Math.min(1000000, towerBest),
+      bp: Math.max(0, Math.min(1e9, Math.floor(Number(progress.tower?.points) || 0))),
+      ...(Number.isFinite(joinedAt) && joinedAt >= 17e11 && joinedAt <= 4e12 ? { joined: joinedAt } : {}),
+    };
 
     json(res, 200, {
       ok: true,
       name: leadChar?.name || targetUser,
       user: targetUser,
-      card: cardLines,
+      card,
+      ...(saveData.look ? { look: saveData.look } : {}),
+    });
+    return;
+  }
+
+  if (url.pathname === "/api/tourneys" && req.method === "GET") {
+    const charId = url.searchParams.get("char") ?? "";
+    const list = [...tourneys.values()].map((t) => {
+      const entries = Array.isArray(t.entries) ? t.entries : [];
+      return {
+        id: t.id,
+        cup: t.cup || "poke",
+        format: t.format || "singles",
+        state: t.state || "open",
+        start: t.start || Date.now() + 3600000,
+        entries: entries.length,
+        mine: Boolean(charId && entries.includes(charId)),
+      };
+    });
+    json(res, 200, { list });
+    return;
+  }
+
+  if (url.pathname === "/api/tourney" && req.method === "GET") {
+    const id = url.searchParams.get("id") ?? "";
+    const charId = url.searchParams.get("char") ?? "";
+    const t = tourneys.get(id);
+    if (!t) {
+      json(res, 404, { reason: "tourney not found" });
+      return;
+    }
+    const entries = Array.isArray(t.entries) ? t.entries : [];
+    json(res, 200, {
+      id: t.id,
+      cup: t.cup || "poke",
+      format: t.format || "singles",
+      state: t.state || "open",
+      start: t.start || Date.now() + 3600000,
+      entries: entries.length,
+      mine: Boolean(charId && entries.includes(charId)),
+      rounds: Array.isArray(t.rounds) ? t.rounds : [],
+      winner: t.winner ?? null,
     });
     return;
   }

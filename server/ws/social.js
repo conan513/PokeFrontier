@@ -169,11 +169,54 @@ function processSocial(ctx, message) {
       }
       if (type === "party") {
         if (message.op === "sign") {
-          const pty = findActiveParty(id);
-          if (pty?.leader === id) {
+          let pty = findActiveParty(id);
+          if (!pty) {
+            const partyId = "pty" + crypto.randomBytes(6).toString("hex");
+            pty = {
+              id: partyId,
+              leader: id,
+              region: currentRegion,
+              ch: ctx.channel ?? 1,
+              ad: message.ad ?? null,
+              wilds: new Map(),
+              wildsRegion: currentRegion,
+              members: [
+                { id, charId: char.id, name: char.name, user: account.username, place: currentRegion, ws },
+              ],
+            };
+            activeParties.set(partyId, pty);
+            broadcastPartyState(pty);
+          } else if (pty.leader === id) {
             pty.ad = message.ad ?? null;
             broadcastPartyState(pty);
           }
+          return;
+        }
+        if (message.op === "join") {
+          if (findActiveParty(id)) return;
+          const target = String(message.to ?? "");
+          let pty = activeParties.get(target);
+          if (!pty) {
+            for (const p of activeParties.values()) {
+              const leaderMember = p.members.find(m => m.id === p.leader);
+              if (p.leader === target || leaderMember?.user?.toLowerCase() === target.toLowerCase() || leaderMember?.name === target) {
+                pty = p;
+                break;
+              }
+            }
+          }
+          if (!pty) return;
+          if (pty.ad?.pw && pty.ad.pw !== message.pw) {
+            ws.send(JSON.stringify({ t: "sys", text: "Incorrect party password." }));
+            return;
+          }
+          const maxSize = Number(pty.ad?.size) || 6;
+          if (pty.members.length >= maxSize) {
+            ws.send(JSON.stringify({ t: "sys", text: "That party is full." }));
+            return;
+          }
+          pty.members.push({ id, charId: char.id, name: char.name, user: account.username, place: currentRegion, ws });
+          broadcastPartyState(pty);
           return;
         }
         if (message.op === "invite") {
@@ -205,10 +248,12 @@ function processSocial(ctx, message) {
           if (accepted) {
             let pty = findActiveParty(invite.from);
             if (!pty) {
-              const partyId = "pty_" + crypto.randomBytes(6).toString("hex");
+              const partyId = "pty" + crypto.randomBytes(6).toString("hex");
               pty = {
                 id: partyId,
                 leader: invite.from,
+                region: currentRegion,
+                ch: ctx.channel ?? 1,
                 wilds: new Map(),
                 wildsRegion: currentRegion,
                 members: [

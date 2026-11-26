@@ -32,6 +32,12 @@ async function run() {
   const charData = await charRes.json();
   assert.strictEqual(charRes.status, 200, "Character creation should succeed");
   const charA = charData.id;
+  const initialSave = await fetch(`${BASE_URL}/api/save?char=${charA}&slot=MAIN`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${tokenA}` },
+    body: JSON.stringify({ data: { items: { pokeBall: 2 }, progress: { money: 100 }, party: [], box: [] } }),
+  });
+  assert.strictEqual(initialSave.status, 200, "Initial cloud save should succeed");
 
   // 2. Setup second user for social relays
   const userB = `p6b_${Math.random().toString(36).slice(2, 8)}`;
@@ -182,12 +188,23 @@ async function run() {
   // Prof. Oak story script (visit-oak)
   const oakNpc = await sendAndWait(wsA, { t: "npc", id: "oak", quest: "visit-oak" }, m => m.t === "npc" && m.id === "oak" && m.done);
   assert.strictEqual(oakNpc.reward.dex, true, "Prof. Oak must grant Pokédex");
-  assert.strictEqual(oakNpc.reward.balls, 5, "Prof. Oak must grant starter Pokéballs");
+  assert.strictEqual(oakNpc.reward.balls, 10, "Prof. Oak must grant the Pokéballs from the quest definition");
+  await sendAndWait(wsA, { t: "quest", op: "state" }, m => m.t === "quest" && m.op === "state");
+  const oakSettlement = receivedA.find(m => m.t === "settled" && m.id === `quest_${charA}_visit-oak`);
+  assert.deepStrictEqual(oakSettlement?.delta.items, { pokeBall: 10, potion: 5, antidote: 3, repel: 2 }, "Oak rewards must be delivered to inventory");
   assert.ok(Array.isArray(oakNpc.pages) && oakNpc.pages.length > 0, "Prof. Oak must return dialogue pages");
 
   // Prof. Elm story script (visit-elm)
   const elmNpc = await sendAndWait(wsA, { t: "npc", id: "elm", quest: "visit-elm" }, m => m.t === "npc" && m.id === "elm" && m.done);
   assert.strictEqual(elmNpc.reward.dex, true, "Prof. Elm must grant Pokédex");
+  assert.strictEqual(elmNpc.reward.balls, 10, "Prof. Elm must grant the Pokéballs from the quest definition");
+  await sendAndWait(wsA, { t: "quest", op: "state" }, m => m.t === "quest" && m.op === "state");
+  const elmSettlement = receivedA.find(m => m.t === "settled" && m.id === `quest_${charA}_visit-elm`);
+  assert.deepStrictEqual(elmSettlement?.delta.items, { pokeBall: 10, potion: 5, antidote: 3, repel: 2 }, "Elm rewards must be delivered to inventory");
+  const cloudSave = await (await fetch(`${BASE_URL}/api/save?char=${charA}&slot=MAIN`, {
+    headers: { Authorization: `Bearer ${tokenA}` },
+  })).json();
+  assert.deepStrictEqual(cloudSave.data.items, { pokeBall: 22, potion: 10, antidote: 6, repel: 4 }, "Quest rewards must persist in the cloud inventory");
   assert.ok(Array.isArray(elmNpc.pages) && elmNpc.pages.length > 0, "Prof. Elm must return dialogue pages");
 
   const repeatOak = await sendAndWait(wsA, { t: "npc", id: "oak", quest: "visit-oak" }, m => m.t === "npc" && m.id === "oak" && m.done);

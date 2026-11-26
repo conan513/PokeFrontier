@@ -302,7 +302,8 @@ export async function handlePlayerRoutes(req, res, url, body) {
         ok: true,
         guild: {
           name: currentGuildName,
-          leads: isLeader
+          leads: isLeader,
+          ...(gEntry.emblem ? { emblem: gEntry.emblem } : {})
         },
         role: isLeader ? "Leader" : (gEntry.role || "Member"),
         members,

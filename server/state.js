@@ -60,6 +60,7 @@ export const mapBackups = loadMap("map-backups");
 export const rewardPoints = loadMap("rp");
 export const reports = loadMap("reports");
 export const letters = loadMap("letters");
+export const questRewardClaims = loadMap("quest-reward-claims");
 export const safetyRules = loadMap("safety");
 export const charWardrobes = loadMap("char-wardrobes");
 export const homeLeases = loadMap("home-leases");
@@ -92,11 +93,21 @@ export function formatQuestUnlocks(unlocks) {
   });
 }
 
-// Normalize any existing quest records in database
+// Keep quest state in server form; only convert it to client tuples when sending.
 for (const [cId, qs] of charQuests.entries()) {
   if (qs) {
-    if (Array.isArray(qs.list)) qs.list = formatQuestList(qs.list);
-    if (Array.isArray(qs.unlocks)) qs.unlocks = formatQuestUnlocks(qs.unlocks);
+    if (Array.isArray(qs.list)) {
+      qs.list = qs.list.map((entry) => Array.isArray(entry) ? ({
+        quest: String(entry[0] ?? ""),
+        stage: String(entry[1] ?? ""),
+        chose: entry[2] ?? [],
+        done: Array.isArray(entry[3]) ? entry[3] : [],
+        level: Number(entry[4] ?? 0),
+      }) : entry);
+    }
+    if (Array.isArray(qs.unlocks)) {
+      qs.unlocks = qs.unlocks.map((entry) => Array.isArray(entry) ? entry.map(String).join(".") : entry);
+    }
   }
 }
 saveMap("char-quests", charQuests);
@@ -138,6 +149,8 @@ export const matchmakingQueue = new Map();
 export const sbases = loadMap("sbases");
 export const tales = loadMap("tales");
 export const boards = loadMap("boards");
+export const harvestDrives = loadMap("harvest-drives");
+export const tourneys = loadMap("tourneys");
 export const activeParties = new Map();
 export const regionWeather = new Map();
 export const weatherFamilies = new Map([

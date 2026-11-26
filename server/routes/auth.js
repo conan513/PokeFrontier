@@ -2,6 +2,32 @@ import crypto from "node:crypto";
 import { users, characters, saves, tokens, loginAttempts, saveMap, letters } from "../state.js";
 import { json, auth, allowAccountCreation, getUserRoles } from "../utils.js";
 
+function buildPublicChar(c) {
+  const { user, ...base } = c;
+  const saveRecord = saves.get(`${c.id}:MAIN`) ?? saves.get(c.id);
+  if (!saveRecord) return base;
+  const data = saveRecord.data && typeof saveRecord.data === "object" ? saveRecord.data : {};
+  const progress = data.progress && typeof data.progress === "object" ? data.progress : {};
+  const party = Array.isArray(data.party) ? data.party : [];
+  const team = party
+    .map((m) => (typeof m === "number" ? m : Number(m?.dex ?? m?.species ?? m?.id)))
+    .filter((n) => Number.isFinite(n) && n > 0)
+    .slice(0, 6);
+  const badges = Array.isArray(progress.badges) ? progress.badges.length : 0;
+  const caught = Array.isArray(progress.caught) ? progress.caught.length : 0;
+  const level = Number(data.trainerLevel);
+  return {
+    ...base,
+    region: typeof data.region === "string" && data.region ? data.region : base.region,
+    ...(saveRecord.savedAt ? { savedAt: saveRecord.savedAt } : {}),
+    ...(data.look || base.look ? { look: data.look ?? base.look } : {}),
+    ...(team.length ? { team } : {}),
+    ...(Number.isFinite(level) && level > 0 ? { level } : {}),
+    badges,
+    caught,
+  };
+}
+
 export async function handleAuthRoutes(req, res, url, body) {
   if (url.pathname === "/api/register" && req.method === "POST") {
     if (!allowAccountCreation(req, res)) return;
@@ -66,7 +92,7 @@ export async function handleAuthRoutes(req, res, url, body) {
         if (char.user === oldUsername) {
           char.user = username;
           characters.set(cId, char);
-          userChars.push(char);
+          userChars.push(buildPublicChar(char));
         }
       }
       saveMap("characters", characters);
@@ -119,7 +145,7 @@ export async function handleAuthRoutes(req, res, url, body) {
     loginAttempts.delete(ip);
     const token = crypto.randomBytes(24).toString("hex");
     tokens.set(token, { username: user.username });
-    const chars = [...characters.values()].filter((c) => c.user === user.username).map(({ user, ...c }) => c);
+    const chars = [...characters.values()].filter((c) => c.user === user.username).map(buildPublicChar);
     json(res, 200, { token, user: user.username, characters: chars });
     return;
   }
@@ -135,12 +161,16 @@ export async function handleAuthRoutes(req, res, url, body) {
     const account = auth(req);
     if (!account) { json(res, 401, { reason: "login required" }); return; }
     const userRoles = getUserRoles(account.username);
-    const chars = [...characters.values()].filter((c) => c.user === account.username).map(({ user, ...c }) => c);
+    const userRecord = users.get(account.username.toLowerCase());
+    const chars = [...characters.values()].filter((c) => c.user === account.username).map(buildPublicChar);
     json(res, 200, {
       user: account.username,
       characters: chars,
       mod: userRoles.includes("mod") || userRoles.includes("admin"),
-      roles: userRoles
+      roles: userRoles,
+      ...(userRecord?.flair ? { flair: userRecord.flair } : {}),
+      ...(userRecord?.country ? { country: userRecord.country } : {}),
+      ...(userRecord?.patreon ? { patreon: userRecord.patreon } : {}),
     });
     return;
   }

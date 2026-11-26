@@ -12,17 +12,13 @@ export async function api(req, res, url) {
     return;
   }
 
-  await handleAuthRoutes(req, res, url, body);
-  if (res.writableEnded) return;
+  if (await handleAuthRoutes(req, res, url, body) || res.writableEnded) return;
 
-  await handlePlayerRoutes(req, res, url, body);
-  if (res.writableEnded) return;
+  if (await handlePlayerRoutes(req, res, url, body) || res.writableEnded) return;
 
-  await handleWorldRoutes(req, res, url, body);
-  if (res.writableEnded) return;
+  if (await handleWorldRoutes(req, res, url, body) || res.writableEnded) return;
 
-  await handleStaffRoutes(req, res, url, body);
-  if (res.writableEnded) return;
+  if (await handleStaffRoutes(req, res, url, body) || res.writableEnded) return;
 
   if (url.pathname.startsWith("/api/")) {
     console.warn(`[HTTP UNHANDLED] ${req.method} ${url.pathname}${url.search || ""}`, body ? JSON.stringify(body) : "");

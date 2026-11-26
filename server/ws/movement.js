@@ -43,6 +43,9 @@ export function handleMovement(ctx, message) {
         player.place = myPlace;
         player.look = message.look;
         player.party = message.party;
+        if (message.look && char) {
+          char.look = message.look;
+        }
         if (message.a) player.lastA = message.a;
         if (message.m) player.lastM = message.m;
       }

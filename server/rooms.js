@@ -63,17 +63,30 @@ export function findActiveParty(playerId) {
 }
 
 export function broadcastPartyState(party) {
+  party.v = (party.v || 0) + 1;
   const publicMembers = party.members.map(m => ({
     id: m.id,
     name: m.name,
     user: m.user,
     place: m.place,
   }));
+  const tok = {
+    id: String(party.id || "pty").replace(/[^A-Za-z0-9]/g, "").slice(0, 40) || "pty1",
+    v: party.v,
+    m: party.members.slice(0, 8).map(m => [
+      String(m.id || "1").slice(0, 48),
+      String(m.user || m.name || "user").slice(0, 48),
+      String(m.name || "Player").slice(0, 48),
+    ]),
+    ...(party.ad ? { ad: party.ad } : {}),
+  };
   const payload = JSON.stringify({
     t: "party",
     op: "state",
     leader: party.leader,
     members: publicMembers,
+    tok,
+    ad: party.ad ?? null,
   });
   for (const m of party.members) {
     if (m.ws.readyState === WebSocket.OPEN) {
