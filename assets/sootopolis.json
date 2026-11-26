@@ -38686,6 +38686,7 @@
  "caves": [
   {
    "id": "cave-of-origin",
+   "back": "out",
    "at": [
     910.5,
     418.5
@@ -38699,6 +38700,7 @@
   },
   {
    "id": "passage-inner",
+   "back": "inner",
    "at": [
     767.5,
     500.5
@@ -38712,6 +38714,7 @@
   },
   {
    "id": "passage-outer",
+   "back": "outer",
    "at": [
     740.5,
     500.5
@@ -38725,6 +38728,7 @@
   },
   {
    "id": "riyado-cut-west",
+   "back": "west",
    "at": [
     392.5,
     650.5
@@ -38738,6 +38742,7 @@
   },
   {
    "id": "riyado-cut-east",
+   "back": "east",
    "at": [
     555.5,
     680.5
@@ -38751,6 +38756,7 @@
   },
   {
    "id": "hals-lake",
+   "back": "out",
    "at": [
     507.5,
     742.5

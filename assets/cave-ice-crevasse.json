@@ -1701,37 +1701,37 @@
   {
    "name": "The Sleeping Glacier",
    "blurb": "The deepest room under the mountain: a still pool under a sheet of ice that has not moved in centuries.",
-   "music": "cerulean-cave",
+   "music": "pmd-ice-crevasse",
    "poly": [[75, 22], [72.7, 30.5], [66.5, 36.7], [58, 39], [49.5, 36.7], [43.3, 30.5], [41, 22], [43.3, 13.5], [49.5, 7.3], [58, 5], [66.5, 7.3], [72.7, 13.5]]
   },
   {
    "name": "Glacier Crossing",
-   "music": "victory-road",
+   "music": "pmd-ice-crevasse-2",
    "blurb": "A shelf of ice over a drop, with pale light coming up out of the dark below.",
    "poly": [[43, 34], [40.5, 43.5], [33.5, 50.5], [24, 53], [14.5, 50.5], [7.5, 43.5], [5, 34], [7.5, 24.5], [14.5, 17.5], [24, 15], [33.5, 17.5], [40.5, 24.5]]
   },
   {
    "name": "Frost Galleries",
-   "music": "victory-road",
+   "music": "pmd-ice-crevasse-2",
    "blurb": "Galleries of blue ice, cut into patterns no one remembers cutting.",
    "poly": [[58, 70], [55.3, 80], [48, 87.3], [38, 90], [28, 87.3], [20.7, 80], [18, 70], [20.7, 60], [28, 52.7], [38, 50], [48, 52.7], [55.3, 60]]
   },
   {
    "name": "Rime Crevasse",
    "poly": [[4, 4], [124, 4], [124, 124], [4, 124]],
-   "music": "victory-road",
+   "music": "pmd-ice-crevasse-2",
    "blurb": "The bottom of the crevasse, where the warm air gives out. Frost creeps down the walls from here."
   },
   {
    "name": "Rime Crevasse B1F",
    "poly": [[132, 4], [252, 4], [252, 124], [132, 124]],
-   "music": "cerulean-cave",
+   "music": "pmd-ice-crevasse",
    "blurb": "A frozen sea under the crevasse, where the ice is thin and the water moves below."
   },
   {
    "name": "Rime Crevasse B2F",
    "poly": [[4, 132], [124, 132], [124, 252], [4, 252]],
-   "music": "cerulean-cave",
+   "music": "pmd-ice-crevasse",
    "blurb": "The very bottom of the crevasse, where the warm air gives out and the rock is grey with old snow."
   }
  ],
@@ -2336,9 +2336,10 @@
   },
   {
    "id": "rime-exit",
+   "back": "rime-den",
    "at": [64.5, 117.5],
    "to": "indigo",
-   "toAt": [226.5, 730.5],
+   "toAt": [220.5, 717.5],
    "name": "Rime Crevasse"
   },
   {

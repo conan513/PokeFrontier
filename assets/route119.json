@@ -16705,6 +16705,7 @@
  "caves": [
   {
    "id": "jungle-cut-west",
+   "back": "west-mouth",
    "at": [
     495.5,
     99.5
@@ -16718,6 +16719,7 @@
   },
   {
    "id": "jungle-cut-east",
+   "back": "east-mouth",
    "at": [
     584.5,
     64.5
@@ -16731,6 +16733,7 @@
   },
   {
    "id": "cove-steps-top",
+   "back": "top-mouth",
    "at": [
     914.5,
     384.5
@@ -16744,6 +16747,7 @@
   },
   {
    "id": "cove-steps-cove",
+   "back": "cove-mouth",
    "at": [
     962.5,
     463.5
@@ -16757,6 +16761,7 @@
   },
   {
    "id": "compass-root",
+   "back": "mouth",
    "at": [
     716.5,
     664.5

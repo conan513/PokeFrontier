@@ -1504,7 +1504,7 @@
      128
     ]
    ],
-   "music": "sealed-chamber",
+   "music": "pmd-baltoy-ruins",
    "blurb": "A round hall under Mt. Kirikiri's summit, its floor laid out like a clock. Baltoy spin in the dark between the stones."
   }
  ],
@@ -1610,6 +1610,7 @@
  "caves": [
   {
    "id": "summit-mouth",
+   "back": "baltoy-ruins",
    "at": [
     64.5,
     117.5

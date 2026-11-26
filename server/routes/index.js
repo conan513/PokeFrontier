@@ -1,5 +1,8 @@
+import fs from "node:fs";
+import path from "node:path";
+import { root } from "../config.js";
 import { json, readJson } from "../utils.js";
-import { safeStatic } from "../assets.js";
+import { safeStatic, upstreamAsset } from "../assets.js";
 import { handleAuthRoutes } from "./auth.js";
 import { handlePlayerRoutes } from "./player.js";
 import { handleWorldRoutes } from "./world.js";
@@ -32,18 +35,36 @@ export async function api(req, res, url) {
 export const requestListener = (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host ?? "localhost"}`);
   if (url.pathname === "/changelog.json" && req.method === "GET") {
-    json(res, 200, {
-      versions: [
-        {
-          version: "1.0.0",
-          date: "2026-11-22",
-          changes: [
-            "Local pokem-compatible server online",
-            "Multiplayer presence and chat active",
-            "Full client protocol compatibility"
-          ]
-        }
-      ]
+    const changelogFile = path.join(root, "changelog.json");
+    if (fs.existsSync(changelogFile)) {
+      res.writeHead(200, {
+        "content-type": "application/json",
+        "cache-control": "no-cache",
+      });
+      fs.createReadStream(changelogFile).pipe(res);
+      return;
+    }
+    upstreamAsset("/changelog.json", changelogFile).then((content) => {
+      if (content) {
+        res.writeHead(200, { "content-type": "application/json", "cache-control": "no-cache" });
+        res.end(content);
+        return;
+      }
+      json(res, 200, {
+        versions: [
+          {
+            version: "1.0.0",
+            date: "2026-11-22",
+            changes: [
+              "Local pokem-compatible server online",
+              "Multiplayer presence and chat active",
+              "Full client protocol compatibility"
+            ]
+          }
+        ]
+      });
+    }).catch(() => {
+      json(res, 200, { versions: [] });
     });
     return;
   }

@@ -12803,6 +12803,7 @@
  "caves": [
   {
    "id": "beasts-hollow",
+   "back": "dell",
    "at": [
     700.5,
     262.5
@@ -12816,6 +12817,7 @@
   },
   {
    "id": "quena-passage-north",
+   "back": "pasture",
    "at": [
     206.5,
     372.5
@@ -12829,6 +12831,7 @@
   },
   {
    "id": "quena-passage-south",
+   "back": "lowland",
    "at": [
     300.5,
     704.5
@@ -12840,5 +12843,9 @@
    ],
    "name": "Quena Passage"
   }
+ ],
+ "trees": [
+  {"id":"whitestone-highlands-iapapa","x":527.5,"z":430.5,"crop":"iapapa"},
+  {"id":"whitestone-aguav","x":547.5,"z":776.5,"crop":"aguav"}
  ]
 }

@@ -3207,19 +3207,19 @@
  "places": [
   {
    "name": "The Deep Pool",
-   "music": "johto-cave",
+   "music": "pmd-rage-depths",
    "blurb": "Black water in a stone basin. The cold comes off it in waves.",
    "poly": [[117.5, 56.1], [113.5, 71.1], [102.5, 82.1], [87.5, 86.1], [72.5, 82.1], [61.5, 71.1], [57.5, 56.1], [61.5, 41.1], [72.5, 30.1], [87.5, 26.1], [102.5, 30.1], [113.5, 41.1]]
   },
   {
    "name": "Rage Depths",
    "poly": [[4, 4], [188, 4], [188, 188], [4, 188]],
-   "music": "johto-cave"
+   "music": "pmd-rage-depths"
   },
   {
    "name": "Rage Depths B2F",
    "poly": [[196, 4], [376, 4], [376, 184], [196, 184]],
-   "music": "johto-cave",
+   "music": "pmd-rage-depths",
    "blurb": "Water over the old cellar floor, moving all the time, with the cold coming up from below."
   },
   {
@@ -3312,6 +3312,7 @@
   },
   {
    "id": "rage-out",
+   "back": "rage-den",
    "at": [100.5, 181.5],
    "to": "mahogany",
    "toAt": [398.5, 268.5],

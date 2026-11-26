@@ -2621,6 +2621,7 @@
  "caves": [
   {
    "id": "icefall-cave",
+   "back": "icefall-out",
    "at": [
     300.5,
     416.5
@@ -2634,6 +2635,7 @@
   },
   {
    "id": "lost-cave",
+   "back": "lost-out",
    "at": [
     673.5,
     350.5
@@ -2811,7 +2813,7 @@
      742.3
     ]
    ],
-   "music": "sevii-isles",
+   "music": "pmd-manta-flats",
    "blurb": "Sand flats off the Day Care cove, shallow for a long way out. On still days something enormous and flat goes past."
   },
   {
@@ -2890,7 +2892,7 @@
      470.5
     ]
    ],
-   "music": "sevii-isles",
+   "music": "pmd-twin-cays",
    "blurb": "A low bar of sand and two palm cays between the islands, reshaped a little by every storm."
   },
   {
@@ -2969,7 +2971,7 @@
      609.6
     ]
    ],
-   "music": "sevii-shore",
+   "music": "pmd-lantern-reef",
    "blurb": "A dark reef at the far end of Five Island, said to glow on moonless nights. It does."
   },
   {
@@ -3020,7 +3022,7 @@
      640
     ]
    ],
-   "music": "sevii-isles",
+   "music": "pmd-four-island-town",
    "town": true,
    "blurb": "A harbour town stepped up the island's south side: the quay and the Day Care by the sea below, the Pokémon Center and Poké Mart on the lower terrace, houses above."
   },
@@ -3064,7 +3066,7 @@
      414
     ]
    ],
-   "music": "sevii-isles",
+   "music": "pmd-icefall-summit",
    "blurb": "The island's frozen crown, ringed by a rim of snow. On a clear morning you can see the whole sea from here."
   },
   {
@@ -3178,7 +3180,7 @@
      467.6
     ]
    ],
-   "music": "sevii-isles",
+   "music": "pmd-sea-cliff",
    "blurb": "A headland of tall grass and wind-bent pines, over the western sea. Gulls ride the updraft off the cliffs."
   },
   {
@@ -3257,7 +3259,7 @@
      344.1
     ]
    ],
-   "music": "sevii-isles",
+   "music": "pmd-five-island-meadow",
    "blurb": "A broad meadow of flowers and tall grass above the sea. The Memorial Pillar stands on the hill at its north end."
   },
   {
@@ -3371,7 +3373,7 @@
      520
     ]
    ],
-   "music": "sevii-shore",
+   "music": "pmd-resort-gorgeous",
    "town": true,
    "blurb": "A seaside resort on the cape, all palms, pools and white hotel. The guests come for the sun and stay for the pools."
   },

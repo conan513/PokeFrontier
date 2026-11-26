@@ -818,12 +818,12 @@
   {
    "name": "The Quarry Cut",
    "poly": [[4, 4], [124, 4], [124, 124], [4, 124]],
-   "music": "johto-cave"
+   "music": "pmd-quarry-cut"
   },
   {
    "name": "Quarry Workings",
    "poly": [[132, 4], [252, 4], [252, 124], [132, 124]],
-   "music": "johto-cave",
+   "music": "pmd-quarry-cut",
    "blurb": "The old workings under the cut, dug out and left. The quarry men's tools still hang on the walls."
   }
  ],
@@ -912,13 +912,15 @@
   },
   {
    "id": "to-pit",
+   "back": "quarry-cut-pit",
    "at": [10.5, 85.5],
    "to": "new-bark",
-   "toAt": [778.5, 333.5],
+   "toAt": [767.5, 362.5],
    "name": "Quarry Pit"
   },
   {
    "id": "to-road",
+   "back": "quarry-cut-road",
    "at": [118.5, 45.5],
    "to": "new-bark",
    "toAt": [790.5, 502.5],

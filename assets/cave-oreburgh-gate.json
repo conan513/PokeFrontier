@@ -1698,6 +1698,7 @@
   },
   {
    "id": "west-mouth",
+   "back": "gate-west",
    "at": [11.5, 96.5],
    "to": "oreburgh",
    "toAt": [318.5, 488.5],
@@ -1705,6 +1706,7 @@
   },
   {
    "id": "east-mouth",
+   "back": "gate-east",
    "at": [181.5, 96.5],
    "to": "oreburgh",
    "toAt": [391.5, 488.5],

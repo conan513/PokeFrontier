@@ -502,7 +502,7 @@
   {
    "name": "Cinder Cut",
    "poly": [[4, 4], [124, 4], [124, 124], [4, 124]],
-   "music": "victory-road",
+   "music": "pmd-cinder-cut",
    "blurb": "A short tunnel through the crag where Ember Ridge breaks off. The walls are warm to the touch."
   }
  ],
@@ -756,6 +756,7 @@
   },
   {
    "id": "low",
+   "back": "cinder-cut-low",
    "at": [66.5, 117.5],
    "to": "indigo",
    "toAt": [968.5, 440.5],
@@ -763,6 +764,7 @@
   },
   {
    "id": "high",
+   "back": "cinder-cut-high",
    "at": [73.5, 10.5],
    "to": "indigo",
    "toAt": [962.5, 398.5],

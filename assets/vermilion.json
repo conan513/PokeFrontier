@@ -22615,7 +22615,7 @@
      240
     ]
    ],
-   "music": "viridian-forest",
+   "music": "pmd-hollow-wood",
    "blurb": "An old wood between Route 6 and the bay. A colony of Pikachu lives round the great oak in its clearing."
   },
   {
@@ -22848,7 +22848,7 @@
      776
     ]
    ],
-   "music": "sinnoh-forest",
+   "music": "pmd-fen-hollow",
    "blurb": "A sunken fen between Fuchsia and the bay: black pools, reeds and sour air. Something lives down in the mud."
   },
   {
@@ -22894,7 +22894,7 @@
      158
     ]
    ],
-   "music": "viridian-forest",
+   "music": "pmd-the-hollow",
    "blurb": "A dell sunk into the Hollow Wood, with one great oak on its floor, scorched all over by little sparks."
   },
   {
@@ -25284,6 +25284,7 @@
  "caves": [
   {
    "id": "digletts-cave",
+   "back": "to-route11",
    "at": [
     868.5,
     177.5
@@ -25297,6 +25298,7 @@
   },
   {
    "id": "grotto-north",
+   "back": "to-quay",
    "at": [
     539.5,
     330.5
@@ -25310,6 +25312,7 @@
   },
   {
    "id": "grotto-south",
+   "back": "to-portavista",
    "at": [
     397.5,
     505.5
@@ -25323,6 +25326,7 @@
   },
   {
    "id": "ninja-warren",
+   "back": "fen-mouth",
    "at": [
     204.5,
     748.5
@@ -25336,6 +25340,7 @@
   },
   {
    "id": "secret-bases-fuchsia",
+   "back": "to-fuchsia",
    "at": [
     249.5,
     842.5
@@ -25347,5 +25352,9 @@
    ],
    "name": "The Underground"
   }
+ ],
+ "trees": [
+  {"id":"route-15-leppa","x":872.5,"z":832.5,"crop":"leppa"},
+  {"id":"ninja-school-cheri","x":865.5,"z":511.5,"crop":"cheri"}
  ]
 }

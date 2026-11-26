@@ -777,13 +777,13 @@
   {
    "name": "The Spine Tunnel",
    "poly": [[4, 4], [124, 4], [124, 124], [4, 124]],
-   "music": "rock-tunnel",
+   "music": "pmd-spine-tunnel",
    "blurb": "A miners' cut through the Spine, from the high road on top of the mountain down to Route 26. The drop halfway cannot be climbed."
   },
   {
    "name": "The Spine Tunnel B1F",
    "poly": [[132, 4], [252, 4], [252, 124], [132, 124]],
-   "music": "rock-tunnel",
+   "music": "pmd-spine-tunnel",
    "blurb": "The lower cut, dug through soft earth: long and low. You will have to stoop."
   }
  ],
@@ -1144,6 +1144,7 @@
   },
   {
    "id": "to-high-road",
+   "back": "spine-top",
    "at": [10.5, 64.5],
    "to": "route23",
    "toAt": [841.5, 71.5],
@@ -1151,9 +1152,10 @@
   },
   {
    "id": "to-shelf",
+   "back": "spine-foot",
    "at": [117.5, 64.5],
    "to": "route23",
-   "toAt": [882.5, 169.5],
+   "toAt": [803.5, 177.5],
    "name": "Route 26"
   },
   {

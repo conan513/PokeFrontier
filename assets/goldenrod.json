@@ -19397,7 +19397,9 @@
  "trees": [
   {"id": "route37-red-apricorn", "x": 611.5, "z": 207.5, "crop": "red"},
   {"id": "route37-blue-apricorn", "x": 615.5, "z": 207.5, "crop": "blue"},
-  {"id": "route37-black-apricorn", "x": 619.5, "z": 207.5, "crop": "black"}
+  {"id": "route37-black-apricorn", "x": 619.5, "z": 207.5, "crop": "black"},
+  {"id":"goldenrod-mago","x":209.5,"z":722.5,"crop":"mago"},
+  {"id":"route-36-figy","x":999.5,"z":289.5,"crop":"figy"}
  ],
  "items": [
   {
@@ -20438,6 +20440,7 @@
  "caves": [
   {
    "id": "hollow-den",
+   "back": "den-out",
    "at": [
     491.5,
     259.5
@@ -20451,6 +20454,7 @@
   },
   {
    "id": "onix-north",
+   "back": "onix-north-out",
    "at": [
     548.5,
     850.5

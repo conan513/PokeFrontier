@@ -17423,6 +17423,7 @@
  "caves": [
   {
    "id": "spine-top",
+   "back": "to-high-road",
    "at": [
     839.5,
     72.5
@@ -17449,6 +17450,7 @@
   },
   {
    "id": "falls-cave",
+   "back": "to-falls",
    "at": [
     228.5,
     884.5
@@ -17462,6 +17464,7 @@
   },
   {
    "id": "basin-cave",
+   "back": "to-basin",
    "at": [
     192.5,
     931.5
@@ -17488,6 +17491,7 @@
   },
   {
    "id": "falls-cave-east",
+   "back": "to-route26",
    "at": [
     372.5,
     897.5
@@ -17501,6 +17505,7 @@
   },
   {
    "id": "mt-silver-ledge1",
+   "back": "to-west-ledge",
    "at": [
     56.5,
     258.5
@@ -17529,6 +17534,7 @@
   },
   {
    "id": "mt-silver-ledge2",
+   "back": "to-high-shelf",
    "at": [
     6.5,
     251.5
@@ -17557,6 +17563,7 @@
   },
   {
    "id": "mt-silver-ledge3",
+   "back": "to-north-terrace",
    "at": [
     287.5,
     17.5
@@ -17571,6 +17578,7 @@
   },
   {
    "id": "mt-silver-peak",
+   "back": "to-peak",
    "at": [
     100.5,
     56.5
@@ -17653,5 +17661,9 @@
     ]
    ]
   }
+ ],
+ "trees": [
+  {"id":"sunfire-downs-lum","x":446.5,"z":710.5,"crop":"lum"},
+  {"id":"route23-leppa","x":377.5,"z":469.5,"crop":"leppa"}
  ]
 }

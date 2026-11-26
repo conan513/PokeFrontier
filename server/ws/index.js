@@ -1,9 +1,9 @@
 import crypto from "node:crypto";
 import { WebSocket } from "ws";
-import { tokens, users, characters, homeLeases, charQuests, roomPiles, activeTrades, activeDuels, activeParties, activeNpcLocks, formatQuestList, formatQuestUnlocks, rooms } from "../state.js";
+import { tokens, users, characters, homeLeases, charQuests, activeTrades, activeDuels, activeParties, activeNpcLocks, formatQuestList, formatQuestUnlocks, rooms } from "../state.js";
 import { roomFor, broadcastPartyState, findActiveTrade, findActiveDuel, findActiveParty } from "../rooms.js";
 import { getUserRoles, getWeather } from "../utils.js";
-import { getPlayerInitialMarks } from "../dig.js";
+import { getPlayerInitialMarks, getActiveDigSites, getActiveRegionPiles, getRegionFarmCrops } from "../dig.js";
 import { handleWebSocketMessage } from "./handlers.js";
 import { grantCompletedQuestRewards } from "./quest-rewards.js";
 
@@ -101,7 +101,20 @@ export function setupWebSocket(server, wss) {
 
     ws.send(JSON.stringify({ t: "clock", now: Date.now() }));
     ws.send(JSON.stringify({ t: "sky", sky: getWeather(currentRegion) }));
-    ws.send(JSON.stringify({ t: "piles", place: currentRegion, list: roomPiles.get(currentRegion) ?? [] }));
+    ws.send(JSON.stringify({ t: "piles", place: currentRegion, list: getActiveRegionPiles(currentRegion) }));
+    const initialDigSites = getActiveDigSites(currentRegion);
+    if (initialDigSites.length > 0) {
+      ws.send(JSON.stringify({ t: "dig", op: "sites", place: currentRegion, list: initialDigSites }));
+    }
+    const initialFarm = getRegionFarmCrops(currentRegion, char.id);
+    ws.send(JSON.stringify({ t: "farm", op: "crops", all: true, rows: initialFarm.rows, mine: initialFarm.mine }));
+    const nowDownMs = Date.now();
+    const activeDowns = [...room.entries()]
+      .filter(([otherId, p]) => otherId !== id && p.downUntil && p.downUntil > nowDownMs)
+      .map(([otherId, p]) => [otherId, p.downUntil - nowDownMs]);
+    if (activeDowns.length) {
+      ws.send(JSON.stringify({ t: "down", op: "list", all: activeDowns }));
+    }
 
     // Initial Housing & Quests synchronization
     const doorsList = [];

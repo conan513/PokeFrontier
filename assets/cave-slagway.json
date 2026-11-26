@@ -517,6 +517,7 @@
   },
   {
    "id": "woods-mouth",
+   "back": "slagway-west",
    "at": [6.5, 65.5],
    "to": "oreburgh",
    "toAt": [322.5, 700.5],
@@ -524,6 +525,7 @@
   },
   {
    "id": "slag-mouth",
+   "back": "slagway-east",
    "at": [121.5, 64.5],
    "to": "oreburgh",
    "toAt": [386.5, 700.5],

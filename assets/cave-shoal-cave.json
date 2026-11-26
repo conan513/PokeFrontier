@@ -2280,19 +2280,19 @@
  "places": [
   {
    "name": "The Ice Room",
-   "music": "mt-pyre",
+   "music": "pmd-shoal-cave",
    "blurb": "The deepest room, where the sea never reaches and the cold never leaves. The floor is ice, and Snorunt sit in the corners like snowmen nobody built.",
    "poly": [[206.6, 59.9], [200.7, 81.9], [184.6, 98], [162.6, 103.9], [140.6, 98], [124.5, 81.9], [118.6, 59.9], [124.5, 37.9], [140.6, 21.8], [162.6, 15.9], [184.6, 21.8], [200.7, 37.9]]
   },
   {
    "name": "Shoal Cave",
    "poly": [[0, 0], [256, 0], [256, 256], [0, 256]],
-   "music": "mt-pyre"
+   "music": "pmd-shoal-cave"
   },
   {
    "name": "Shoal Cave B1F",
    "poly": [[264, 0], [492, 0], [492, 228], [264, 228]],
-   "music": "mt-pyre"
+   "music": "pmd-shoal-cave"
   }
  ],
  "items": [
@@ -3243,6 +3243,7 @@
   },
   {
    "id": "mouth",
+   "back": "shoal-cave",
    "at": [128.5, 249.5],
    "to": "mossdeep",
    "toAt": [845.5, 352.5],

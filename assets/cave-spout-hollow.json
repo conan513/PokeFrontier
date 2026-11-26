@@ -861,13 +861,13 @@
   {
    "name": "Spout Hollow",
    "poly": [[4, 4], [124, 4], [124, 124], [4, 124]],
-   "music": "sealed-chamber",
+   "music": "pmd-spout-hollow",
    "blurb": "A sea cave inside Spout Rock. A shaft in the roof breathes spray when the swell is up, and the walls are cut with the marks of sailors who sheltered here."
   },
   {
    "name": "Spout Hollow B1F",
    "poly": [[132, 4], [252, 4], [252, 124], [132, 124]],
-   "music": "sealed-chamber",
+   "music": "pmd-spout-hollow",
    "blurb": "The sea under the stack, where the blowhole's spray comes down into a pool with ledges round it."
   }
  ],
@@ -1055,6 +1055,7 @@
   },
   {
    "id": "stack",
+   "back": "spout-hollow",
    "at": [64.5, 117.5],
    "to": "battle-frontier",
    "toAt": [530.5, 165.5],

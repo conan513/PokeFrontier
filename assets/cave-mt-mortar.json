@@ -2121,6 +2121,7 @@
   },
   {
    "id": "back-south",
+   "back": "mortar-south",
    "at": [43.5, 117.5],
    "to": "mahogany",
    "toAt": [232, 582],
@@ -2128,6 +2129,7 @@
   },
   {
    "id": "back-north",
+   "back": "mortar-north",
    "at": [98.5, 9.5],
    "to": "mahogany",
    "toAt": [370.5, 392.5],

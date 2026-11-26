@@ -668,13 +668,13 @@
   {
    "name": "Mirror Passage",
    "poly": [[4, 4], [124, 4], [124, 124], [4, 124]],
-   "music": "sealed-chamber",
+   "music": "pmd-mirror-passage",
    "blurb": "A passage of polished stone behind the palace. In the hall at its heart the walls show you yourself, and then, now and then, somewhere else."
   },
   {
    "name": "Mirror Passage B1F",
    "poly": [[132, 4], [224, 4], [224, 96], [132, 96]],
-   "music": "sealed-chamber",
+   "music": "pmd-mirror-passage",
    "blurb": "Still water under the hall. Your reflection waits down here, and it does not lag."
   }
  ],
@@ -983,6 +983,7 @@
   },
   {
    "id": "palace-mouth",
+   "back": "mirror-palace",
    "at": [64.5, 11.5],
    "to": "chimney",
    "toAt": [855.5, 136.5],
@@ -990,6 +991,7 @@
   },
   {
    "id": "paradise-mouth",
+   "back": "mirror-paradise",
    "at": [116.5, 100.5],
    "to": "chimney",
    "toAt": [790.5, 450.5],

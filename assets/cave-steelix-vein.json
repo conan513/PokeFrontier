@@ -1914,37 +1914,37 @@
  "places": [
   {
    "name": "Steelix Chamber",
-   "music": "johto-cave",
+   "music": "pmd-steelix-vein",
    "blurb": "Iron ribs arch out of the floor. The Steelix that rules here has never lost a tunnel war.",
    "poly": [[175.7, 48.6], [170.2, 69.1], [155.2, 84.1], [134.7, 89.6], [114.2, 84.1], [99.2, 69.1], [93.7, 48.6], [99.2, 28.1], [114.2, 13.1], [134.7, 7.6], [155.2, 13.1], [170.2, 28.1]]
   },
   {
    "name": "Lodestone Gallery",
-   "music": "johto-cave",
+   "music": "pmd-steelix-vein",
    "blurb": "Compass needles spin in here, then pick one direction, down.",
    "poly": [[178.3, 58], [173.3, 76.5], [159.8, 90], [141.3, 95], [122.8, 90], [109.3, 76.5], [104.3, 58], [109.3, 39.5], [122.8, 26], [141.3, 21], [159.8, 26], [173.3, 39.5]]
   },
   {
    "name": "Iron Pit Vein",
-   "music": "johto-cave",
+   "music": "pmd-steelix-vein",
    "blurb": "The quarry dug down into an iron vein. Miners hummed so the roof would not listen.",
    "poly": [[132.7, 115.1], [123.6, 149.1], [98.7, 174], [64.7, 183.1], [30.7, 174], [5.8, 149.1], [-3.3, 115.1], [5.8, 81.1], [30.7, 56.2], [64.7, 47.1], [98.7, 56.2], [123.6, 81.1]]
   },
   {
    "name": "Iron Pit Vein",
    "poly": [[4, 4], [188, 4], [188, 188], [4, 188]],
-   "music": "johto-cave"
+   "music": "pmd-steelix-vein"
   },
   {
    "name": "Iron Pit Vein B1F",
    "poly": [[196, 4], [380, 4], [380, 188], [196, 188]],
-   "music": "johto-cave",
+   "music": "pmd-steelix-vein",
    "blurb": "The vein itself, dark and close. The carts were left where they stood, and the rails bend toward the deep."
   },
   {
    "name": "Iron Pit Vein B2F",
    "poly": [[4, 196], [188, 196], [188, 380], [4, 380]],
-   "music": "johto-cave",
+   "music": "pmd-steelix-vein",
    "blurb": "Iron ribs arch out of the floor round a hall of cinders. Something big sleeps under them."
   }
  ],
@@ -3614,9 +3614,10 @@
   },
   {
    "id": "vein-exit",
+   "back": "iron-pit-mouth",
    "at": [61.5, 181.5],
    "to": "olivine",
-   "toAt": [659.5, 362.5],
+   "toAt": [630.5, 324.5],
    "name": "Iron Pit"
   },
   {

@@ -553,7 +553,7 @@
      128
     ]
    ],
-   "music": "hoenn-cave",
+   "music": "pmd-volley-tunnel",
    "blurb": "A low tunnel under the Safari Zone's west rim, from Route 121 up to Volley Town's side. Locals use it; the wardens pretend not to know."
   }
  ],
@@ -631,6 +631,7 @@
  "caves": [
   {
    "id": "route121",
+   "back": "volley-tunnel-south",
    "at": [
     14.5,
     114.5
@@ -644,6 +645,7 @@
   },
   {
    "id": "volley",
+   "back": "volley-tunnel-north",
    "at": [
     112.5,
     14.5

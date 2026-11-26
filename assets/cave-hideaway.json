@@ -120,13 +120,13 @@
   {
    "name": "Hideaway Tunnel",
    "poly": [[4, 4], [124, 4], [124, 124], [4, 124]],
-   "music": "mt-moon",
+   "music": "pmd-hideaway",
    "blurb": "A winding tunnel under Mount Hideaway, from the Terracotta side down to the cove. Potters once carried clay through it."
   },
   {
    "name": "Hideaway Tunnel B1F",
    "poly": [[132, 4], [188, 4], [188, 124], [132, 124]],
-   "music": "mt-moon",
+   "music": "pmd-hideaway",
    "blurb": "An old potters' cistern under the tunnel, where the clay was soaked before it was carried up."
   }
  ],
@@ -415,6 +415,7 @@
   },
   {
    "id": "to-terracotta",
+   "back": "hideaway-north",
    "at": [18.5, 12.5],
    "to": "kanto",
    "toAt": [178.5, 662.5],
@@ -422,6 +423,7 @@
   },
   {
    "id": "to-cove",
+   "back": "hideaway-south",
    "at": [115.5, 110.5],
    "to": "kanto",
    "toAt": [224.5, 844.5],

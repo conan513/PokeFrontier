@@ -395,6 +395,7 @@
  "caves": [
   {
    "id": "trail-mouth",
+   "back": "coronet-step",
    "at": [24.5, 121.5],
    "to": "eterna",
    "toAt": [870.5, 327.5],
@@ -402,6 +403,7 @@
   },
   {
    "id": "ledge-mouth",
+   "back": "coronet-ledge",
    "at": [100.5, 7.5],
    "to": "eterna",
    "toAt": [910.5, 382.5],

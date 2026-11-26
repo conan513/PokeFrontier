@@ -939,6 +939,7 @@
   },
   {
    "id": "to-north-terrace",
+   "back": "wmvsn3lnipa-a",
    "at": [64.5, 8.5],
    "to": "route23",
    "toAt": [301.5, 17.5],
@@ -1058,6 +1059,7 @@
   },
   {
    "id": "to-peak",
+   "back": "mt-silver-peak",
    "at": [96.5, 141.5],
    "to": "route23",
    "toAt": [100.5, 59.5],
@@ -1395,19 +1397,19 @@
   {
    "name": "Silver's Summit",
    "poly": [[0, 2], [128, 2], [128, 130], [0, 130]],
-   "music": "silver-cave",
+   "music": "pmd-silvers-summit",
    "blurb": "The last caves under the peak. The rock is cracked by frost and the wind howls through the cracks."
   },
   {
    "name": "Silver's Summit 2F",
    "poly": [[132, 2], [254, 2], [254, 124], [132, 124]],
-   "music": "silver-cave",
+   "music": "pmd-silvers-summit",
    "blurb": "The heart of the peak. Old claw marks scar every wall; something enormous has its den up here."
   },
   {
    "name": "Silver's Summit 3F",
    "poly": [[0, 134], [128, 134], [128, 254], [0, 254]],
-   "music": "silver-cave",
+   "music": "pmd-silvers-summit",
    "blurb": "The roof thins to ice, and daylight comes through it blue. Above is only the sky."
   }
  ],

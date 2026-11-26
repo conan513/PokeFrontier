@@ -43828,6 +43828,7 @@
  "caves": [
   {
    "id": "fiery-north",
+   "back": "north-mouth",
    "at": [
     316.5,
     249.5
@@ -43841,6 +43842,7 @@
   },
   {
    "id": "fiery-south",
+   "back": "south-mouth",
    "at": [
     447.5,
     634.5
@@ -43854,6 +43856,7 @@
   },
   {
    "id": "ember-west",
+   "back": "flats-mouth",
    "at": [
     297.5,
     878.5
@@ -43867,6 +43870,7 @@
   },
   {
    "id": "ember-east",
+   "back": "desert-mouth",
    "at": [
     366.5,
     900.5
@@ -43880,6 +43884,7 @@
   },
   {
    "id": "mirror-palace",
+   "back": "palace-mouth",
    "at": [
     855.5,
     128.5
@@ -43893,6 +43898,7 @@
   },
   {
    "id": "mirror-paradise",
+   "back": "paradise-mouth",
    "at": [
     785.5,
     450.5
@@ -43906,6 +43912,7 @@
   },
   {
    "id": "desert-ruins",
+   "back": "ruins-mouth",
    "at": [
     760.5,
     918.5
@@ -43919,6 +43926,7 @@
   },
   {
    "id": "magma-hideout",
+   "back": "pass-mouth",
    "at": [
     268.5,
     526.5

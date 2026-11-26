@@ -26781,6 +26781,7 @@
  "caves": [
   {
    "id": "old-cut-west",
+   "back": "west-mouth",
    "at": [
     293.5,
     601.5
@@ -26807,6 +26808,7 @@
   },
   {
    "id": "old-cut-east",
+   "back": "east-mouth",
    "at": [
     550.5,
     530.5
@@ -26820,6 +26822,7 @@
   },
   {
    "id": "tunnel-south",
+   "back": "south-mouth",
    "at": [
     330.5,
     890.5
@@ -26833,6 +26836,7 @@
   },
   {
    "id": "sparring-slot",
+   "back": "slot-mouth",
    "at": [
     717.5,
     339.5

@@ -270,6 +270,7 @@
   },
   {
    "id": "lost-out",
+   "back": "lost-cave",
    "at": [96.5, 182.5],
    "to": "sevii-quest",
    "toAt": [668.5, 350.5],
@@ -280,7 +281,7 @@
   {
    "name": "Lost Cave",
    "poly": [[4, 4], [188, 4], [188, 188], [4, 188]],
-   "music": "pokemon-mansion",
+   "music": "pmd-lost-cave",
    "blurb": "A maze of cold stone corridors that turns on itself. The lost ones are never where the walls say they should be."
   }
  ],

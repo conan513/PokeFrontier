@@ -512,13 +512,13 @@
   {
    "name": "Brink Tunnel",
    "poly": [[4, 4], [124, 4], [124, 124], [4, 124]],
-   "music": "digletts-cave",
+   "music": "pmd-brink-tunnel",
    "blurb": "A short tunnel through Two Island's hill, cut for the old lady's shortcut and long since forgotten by everyone else."
   },
   {
    "name": "Brink Tunnel B1F",
    "poly": [[4, 132], [124, 132], [124, 188], [4, 188]],
-   "music": "digletts-cave",
+   "music": "pmd-brink-tunnel",
    "blurb": "A damp side cut at the foot of the hill, where the old drainage runs out of the rock."
   }
  ],
@@ -603,6 +603,7 @@
   },
   {
    "id": "brink-west-out",
+   "back": "brink-west",
    "at": [10.5, 64.5],
    "to": "sevii-knot",
    "toAt": [739.5, 628.5],
@@ -610,6 +611,7 @@
   },
   {
    "id": "brink-east-out",
+   "back": "brink-east",
    "at": [117.5, 69.5],
    "to": "sevii-knot",
    "toAt": [877.5, 600.5],

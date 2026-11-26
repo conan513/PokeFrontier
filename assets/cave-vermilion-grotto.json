@@ -1079,13 +1079,13 @@
   {
    "name": "Seaside Grotto",
    "poly": [[4, 4], [124, 4], [124, 124], [4, 124]],
-   "music": "seafoam",
+   "music": "pmd-vermilion-grotto",
    "blurb": "A sea cave under Vermilion Heights, from the harbour quay to Porta Vista. The tide breathes in and out of it."
   },
   {
    "name": "Seaside Grotto B1F",
    "poly": [[132, 4], [252, 4], [252, 124], [132, 124]],
-   "music": "seafoam",
+   "music": "pmd-vermilion-grotto",
    "blurb": "The tide's lower terraces, stepped down to the water. The sea fills them twice a day."
   }
  ],
@@ -1415,6 +1415,7 @@
   },
   {
    "id": "to-quay",
+   "back": "grotto-north",
    "at": [11.5, 22.5],
    "to": "vermilion",
    "toAt": [536.5, 330.5],
@@ -1422,6 +1423,7 @@
   },
   {
    "id": "to-portavista",
+   "back": "grotto-south",
    "at": [117.5, 40.5],
    "to": "vermilion",
    "toAt": [397.5, 510.5],

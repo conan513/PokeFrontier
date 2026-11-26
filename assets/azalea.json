@@ -17998,7 +17998,9 @@
    "x": 866,
    "z": 786,
    "crop": "red"
-  }
+  },
+  {"id":"azalea-aguav","x":567.5,"z":769.5,"crop":"aguav"},
+  {"id":"azalea-pecha","x":531.5,"z":671.5,"crop":"pecha"}
  ],
  "signs": [
   {
@@ -19039,6 +19041,7 @@
  "caves": [
   {
    "id": "union-east",
+   "back": "to-east",
    "at": [
     758.5,
     326.5
@@ -19065,6 +19068,7 @@
   },
   {
    "id": "slowpoke-well",
+   "back": "to-well",
    "at": [
     396.5,
     524.5
@@ -19091,6 +19095,7 @@
   },
   {
    "id": "ilex-hollow",
+   "back": "to-hollow",
    "at": [
     446.5,
     268.5
@@ -19104,6 +19109,7 @@
   },
   {
    "id": "onix-south",
+   "back": "onix-south-out",
    "at": [
     538.5,
     40.5

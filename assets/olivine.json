@@ -9762,7 +9762,7 @@
      442
     ]
    ],
-   "music": "johto-route40",
+   "music": "pmd-lighthouse-cove",
    "blurb": "A sunken cove under the headland, with a pool the sea has left behind. Shellder and Horsea gather here at the turn of the tide."
   },
   {
@@ -11023,6 +11023,7 @@
   },
   {
    "id": "tunnel-port",
+   "back": "port-mouth",
    "at": [
     270,
     530
@@ -11036,6 +11037,7 @@
   },
   {
    "id": "tunnel-cove",
+   "back": "cove-mouth",
    "at": [
     191.5,
     411.5
@@ -11078,7 +11080,8 @@
    "x": 618.5,
    "z": 832.5,
    "crop": "blue"
-  }
+  },
+  {"id":"olivine-bay-road-leppa","x":977.5,"z":696.5,"crop":"leppa"}
  ],
  "props": [
   {

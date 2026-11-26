@@ -196,7 +196,7 @@
   {
    "name": "Desert Underpass",
    "poly": [[4, 4], [124, 4], [124, 124], [4, 124]],
-   "music": "hoenn-cave"
+   "music": "pmd-desert-underpass"
   }
  ],
  "caves": [
@@ -234,6 +234,7 @@
   },
   {
    "id": "mouth",
+   "back": "underpass",
    "at": [64.5, 117.5],
    "to": "fallarbor",
    "toAt": [520.5, 32.5],

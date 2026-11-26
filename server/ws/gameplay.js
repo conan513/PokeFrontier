@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
 import { WebSocket } from "ws";
-import { roomPiles, playerMarks, regionMarks, worldEdits, worldEvents, matchmakingQueue, charFactions, saves, daycareState, reports, safetyRules, activeParties, saveMap, characters, rooms, letters, users, guilds, harvestDrives, tourneys } from "../state.js";
-import { getRegionMarks, getPlayerInitialMarks } from "../dig.js";
+import { roomPiles, farmPlots, playerMarks, regionMarks, worldEdits, worldEvents, matchmakingQueue, charFactions, saves, daycareState, reports, safetyRules, activeParties, saveMap, characters, rooms, letters, users, guilds, harvestDrives, tourneys, mailQueue } from "../state.js";
+import { getRegionMarks, getPlayerInitialMarks, getActiveRegionPiles, getRegionFarmCrops, FARM_RIPE_MS, FARM_KEPT_MS } from "../dig.js";
 import { isStaff } from "../utils.js";
 import { broadcastToRoom, findActiveParty, broadcastPartyState } from "../rooms.js";
 
@@ -19,12 +19,15 @@ function processGameplay(ctx, message) {
           const rev = (message.rev ?? 0) + 1;
           const droppedMoney = Math.max(0, Number(message.money ?? 0));
           const droppedItems = message.items && typeof message.items === "object" ? message.items : {};
+          const ownerCharId = typeof message.by === "string" && message.by ? message.by : char.id;
+          const ownerName = characters.get(ownerCharId)?.name || char.name;
 
           const pile = {
             id: pileId,
             from: char.name,
-            by: char.id,
-            byName: char.name,
+            dropperCharId: char.id,
+            by: ownerCharId,
+            byName: ownerName,
             x: Number(message.x ?? 0),
             z: Number(message.z ?? 0),
             money: droppedMoney,
@@ -51,11 +54,15 @@ function processGameplay(ctx, message) {
             rev,
             why: "blacked out",
           }));
+          ws.send(JSON.stringify({
+            t: "fell",
+            at: { place: currentRegion, x: pile.x, z: pile.z, left: pile.left },
+          }));
 
           const pilesPayload = JSON.stringify({
             t: "piles",
             place: currentRegion,
-            list: regionPiles,
+            list: getActiveRegionPiles(currentRegion),
           });
           for (const [, other] of room) {
             if (other.ws.readyState === WebSocket.OPEN) other.ws.send(pilesPayload);
@@ -70,7 +77,7 @@ function processGameplay(ctx, message) {
           const index = regionPiles.findIndex(p => p.id === claimId);
 
           if (index === -1) {
-            ws.send(JSON.stringify({ t: "refused", why: "loot already taken", text: "That loot has already been taken." }));
+            ws.send(JSON.stringify({ t: "refused", of: "loot", why: "loot already taken", text: "That loot has already been taken." }));
             return;
           }
 
@@ -82,6 +89,7 @@ function processGameplay(ctx, message) {
             if (freeLeft > 0) {
               ws.send(JSON.stringify({
                 t: "refused",
+                of: "loot",
                 why: "loot not yours",
                 text: `That bag belongs to ${pile.byName} for another ${Math.ceil(freeLeft / 1000)} s.`
               }));
@@ -107,10 +115,19 @@ function processGameplay(ctx, message) {
             why: "loot from " + sourceName,
           }));
 
+          const dropperCharId = pile.dropperCharId || pile.by;
+          if (dropperCharId) {
+            for (const [, other] of room) {
+              if (other.charId === dropperCharId && other.ws.readyState === WebSocket.OPEN) {
+                other.ws.send(JSON.stringify({ t: "fell", at: null }));
+              }
+            }
+          }
+
           const pilesPayload = JSON.stringify({
             t: "piles",
             place: currentRegion,
-            list: regionPiles,
+            list: getActiveRegionPiles(currentRegion),
           });
           for (const [, other] of room) {
             if (other.ws.readyState === WebSocket.OPEN) other.ws.send(pilesPayload);
@@ -552,9 +569,34 @@ function processGameplay(ctx, message) {
       }
 
       if (type === "peek") {
-        const targetChar = String(message.id || "");
-        const target = [...characters.values()].find(c => c.id === targetChar || c.name === targetChar);
-        ws.send(JSON.stringify({ t: "peek", id: message.id, ok: true, char: target || null }));
+        const targetId = String(message.id || "");
+        const targetPlayer = room.get(targetId)
+          || [...room.values()].find(p => p.charId === targetId || p.name === targetId)
+          || null;
+        const targetChar = targetPlayer?.charId
+          ? characters.get(targetPlayer.charId)
+          : ([...characters.values()].find(c => c.id === targetId || c.name === targetId) || null);
+        const targetCharId = targetPlayer?.charId || targetChar?.id || null;
+        const ownerName = targetPlayer?.name || targetChar?.name || null;
+        const slot = Number.isInteger(Number(message.slot)) ? Number(message.slot) : 0;
+        const dex = Number(message.dex) || 0;
+        const saveRecord = targetCharId ? (saves.get(`${targetCharId}:MAIN`) ?? saves.get(targetCharId)) : null;
+        const savedParty = Array.isArray(saveRecord?.data?.party) ? saveRecord.data.party : null;
+        let rec = savedParty?.[slot] ?? null;
+        if (dex > 0 && savedParty && Number(rec?.national) !== dex) {
+          const byDex = savedParty.find(m => m && Number(m.national) === dex);
+          if (byDex) rec = byDex;
+        }
+        if (!rec && Array.isArray(targetPlayer?.party)) {
+          let tuple = targetPlayer.party[slot];
+          if (dex > 0 && (!Array.isArray(tuple) || Number(tuple[0]) !== dex)) {
+            tuple = targetPlayer.party.find(p => Array.isArray(p) && Number(p[0]) === dex) ?? tuple;
+          }
+          if (Array.isArray(tuple) && Number(tuple[0]) > 0) {
+            rec = { national: Number(tuple[0]), level: Number(tuple[1]) || 1, shiny: Boolean(tuple[2]) };
+          }
+        }
+        ws.send(JSON.stringify({ t: "peek", id: message.id, ok: Boolean(rec), rec: rec || null, owner: ownerName }));
         return;
       }
 
@@ -592,9 +634,26 @@ function processGameplay(ctx, message) {
             other.ws.send(JSON.stringify({ t: "met", user: account.username, name: char.name, again: true }));
           }
         }
+        const rosterUpdate = JSON.stringify({
+          t: "roster",
+          add: [{
+            id,
+            char: charId,
+            name: char.name,
+            user: account.username,
+            place: newPlace,
+            look: player?.look ?? player?.state?.look ?? char?.look ?? null,
+            party: player?.party ?? player?.state?.party ?? null,
+          }],
+        });
+        const poseUpdate = message.a ? JSON.stringify({
+          t: "f",
+          p: [{ id, a: message.a, m: player?.lastM ?? null, ts: Date.now() }],
+        }) : null;
         for (const [otherId, other] of room) {
           if (otherId !== id && other.ws.readyState === WebSocket.OPEN) {
-            other.ws.send(JSON.stringify({ t: "place", id, place: newPlace, a: message.a, site: message.site }));
+            other.ws.send(rosterUpdate);
+            if (poseUpdate) other.ws.send(poseUpdate);
           }
         }
         return;
@@ -617,7 +676,28 @@ function processGameplay(ctx, message) {
             ws.send(JSON.stringify({ t: "letter", ...letMsg }));
           }
         }
-        ws.send(JSON.stringify({ t: "settled", id: charId, why: "claim", delta: 0, rev: Number(message.rev) || 1, quiet: true }));
+        const userKey = account.username.toLowerCase();
+        const charMsgs = mailQueue.get(charId) ?? [];
+        const userMsgs = mailQueue.get(`user:${userKey}`) ?? [];
+        const pending = [...charMsgs, ...userMsgs];
+        const baseRev = Number(message.rev) || 1;
+        if (pending.length === 0) {
+          ws.send(JSON.stringify({ t: "settled", id: charId, why: "claim", delta: 0, rev: baseRev, quiet: true }));
+          return;
+        }
+        mailQueue.delete(charId);
+        mailQueue.delete(`user:${userKey}`);
+        saveMap("mail-queue", mailQueue);
+        pending.forEach((m, idx) => {
+          ws.send(JSON.stringify({
+            t: "settled",
+            id: m.id || `mail_${Date.now()}_${idx}`,
+            why: m.why || "mail",
+            delta: m.delta || {},
+            rev: baseRev + idx + 1,
+            mail: true,
+          }));
+        });
         return;
       }
 
@@ -795,6 +875,48 @@ function processGameplay(ctx, message) {
         return;
       }
 
+      if (type === "down") {
+        const op = String(message.op || "");
+        const now = Date.now();
+        const sendRoomDown = (payload) => {
+          const pkt = JSON.stringify(payload);
+          for (const [, other] of room) {
+            if (other.ws.readyState === WebSocket.OPEN) other.ws.send(pkt);
+          }
+        };
+        if (op === "fell") {
+          const player = room.get(id);
+          const ms = 30_000;
+          if (player) player.downUntil = now + ms;
+          sendRoomDown({ t: "down", op: "fell", id, ms });
+          return;
+        }
+        if (op === "help") {
+          const targetId = String(message.id || "");
+          const target = room.get(targetId);
+          if (target) {
+            sendRoomDown({ t: "down", op: "help", id: targetId, by: id, ms: 3000 });
+          }
+          return;
+        }
+        if (op === "heal") {
+          const targetId = String(message.id || "");
+          const target = room.get(targetId);
+          if (target) {
+            delete target.downUntil;
+            sendRoomDown({ t: "down", op: "up", id: targetId, by: id, how: message.m || "heal" });
+          }
+          return;
+        }
+        if (op === "out") {
+          const player = room.get(id);
+          if (player) delete player.downUntil;
+          sendRoomDown({ t: "down", op: "gone", id });
+          return;
+        }
+        return;
+      }
+
       if (type === "staff") {
         if (!isStaff(account)) {
           ws.send(JSON.stringify({ t: "sys", text: "Staff permission required." }));
@@ -809,11 +931,107 @@ function processGameplay(ctx, message) {
         ws.send(JSON.stringify({ t: "staff", ok: true, ...message }));
         return;
       }
+
+      if (type === "farm") {
+        const op = message.op;
+        const plotId = typeof message.plot === "string" ? message.plot : "";
+        if (!plotId) {
+          ws.send(JSON.stringify({ t: "farm", op: "no", text: "Invalid farm plot." }));
+          return;
+        }
+        const { mine } = getRegionFarmCrops(currentRegion, charId);
+        let regObj = farmPlots.get(currentRegion);
+        if (!regObj || typeof regObj !== "object") {
+          regObj = {};
+          farmPlots.set(currentRegion, regObj);
+        }
+
+        if (op === "plant") {
+          const berry = typeof message.berry === "string" ? message.berry : "";
+          if (!berry) {
+            ws.send(JSON.stringify({ t: "farm", op: "no", text: "Select a berry to plant." }));
+            return;
+          }
+          if (regObj[plotId]) {
+            ws.send(JSON.stringify({ t: "farm", op: "no", text: "That plot already has a berry." }));
+            return;
+          }
+          if (mine >= 4) {
+            ws.send(JSON.stringify({ t: "farm", op: "no", text: "You already have 4 berries growing." }));
+            return;
+          }
+          const now = Date.now();
+          const row = [plotId, berry, now, charId, char.name];
+          regObj[plotId] = row;
+          saveMap("farm", farmPlots);
+
+          ws.send(JSON.stringify({
+            t: "settled",
+            id: "st_farm_plant_" + crypto.randomBytes(6).toString("hex"),
+            delta: { items: { [berry]: -1 } },
+            rev: Date.now(),
+            why: "planted berry",
+            quiet: true,
+          }));
+          ws.send(JSON.stringify({ t: "farm", op: "got", plot: plotId, berry, n: 0, mine: mine + 1 }));
+          const plantBroadcast = JSON.stringify({ t: "farm", op: "crops", rows: [row] });
+          for (const [, other] of room) {
+            if (other.ws.readyState === WebSocket.OPEN) other.ws.send(plantBroadcast);
+          }
+          return;
+        }
+
+        if (op === "pick") {
+          const row = regObj[plotId];
+          if (!Array.isArray(row)) {
+            ws.send(JSON.stringify({ t: "farm", op: "no", text: "Nothing is growing there." }));
+            return;
+          }
+          const now = Date.now();
+          const ripeAt = Number(row[2]) + FARM_RIPE_MS;
+          if (now < ripeAt) {
+            ws.send(JSON.stringify({ t: "farm", op: "no", text: "That berry isn't ripe yet." }));
+            return;
+          }
+          if (now < ripeAt + FARM_KEPT_MS && row[3] !== charId) {
+            ws.send(JSON.stringify({ t: "farm", op: "no", text: `That berry belongs to ${row[4]} for now.` }));
+            return;
+          }
+          const berry = row[1];
+          const wasMine = row[3] === charId;
+          delete regObj[plotId];
+          saveMap("farm", farmPlots);
+
+          const yieldCount = 3 + Math.floor(Math.random() * 3);
+          ws.send(JSON.stringify({
+            t: "settled",
+            id: "st_farm_pick_" + crypto.randomBytes(6).toString("hex"),
+            delta: { items: { [berry]: yieldCount } },
+            rev: Date.now(),
+            why: "picked berry",
+            quiet: true,
+          }));
+          ws.send(JSON.stringify({
+            t: "farm",
+            op: "got",
+            plot: plotId,
+            berry,
+            n: yieldCount,
+            mine: wasMine ? Math.max(0, mine - 1) : mine,
+          }));
+          const pickBroadcast = JSON.stringify({ t: "farm", op: "crops", gone: [plotId] });
+          for (const [, other] of room) {
+            if (other.ws.readyState === WebSocket.OPEN) other.ws.send(pickBroadcast);
+          }
+          return;
+        }
+        return;
+      }
 }
 
 export function handleGameplay(ctx, message) {
   const type = message.t;
-  if (!(type === "loot" || type === "mark" || type === "marks" || type === "door" || type === "lift" || type === "seat" || type === "edit" || type === "art" || type === "turf" || type === "heed" || type === "pvp" || type === "aggr" || type === "fc" || type === "ct" || type === "gym" || type === "call" || type === "wev" || type === "roamers" || type === "herds" || type === "baits" || type === "tw" || type === "fa" || type === "info" || type === "duty" || type === "care" || type === "table" || type === "fire" || type === "snack" || type === "cook" || type === "faction" || type === "codename" || type === "mask" || type === "work" || type === "snag" || type === "bet" || type === "collector" || type === "w" || type === "hallwant" || type === "nf" || type === "peek" || type === "aboard" || type === "road" || type === "exhibit" || type === "place" || type === "active" || type === "claim" || type === "pf" || type === "safety" || type === "fr" || type === "reload" || type === "boss" || type === "raid" || type === "toggles" || type === "country" || type === "flair" || type === "gemblem" || type === "harvest" || type === "tourney" || type === "staff")) return false;
+  if (!(type === "loot" || type === "mark" || type === "marks" || type === "door" || type === "lift" || type === "seat" || type === "edit" || type === "art" || type === "turf" || type === "heed" || type === "pvp" || type === "aggr" || type === "fc" || type === "ct" || type === "gym" || type === "call" || type === "wev" || type === "roamers" || type === "herds" || type === "baits" || type === "tw" || type === "fa" || type === "info" || type === "duty" || type === "care" || type === "table" || type === "fire" || type === "snack" || type === "cook" || type === "faction" || type === "codename" || type === "mask" || type === "work" || type === "snag" || type === "bet" || type === "collector" || type === "w" || type === "hallwant" || type === "nf" || type === "peek" || type === "aboard" || type === "road" || type === "exhibit" || type === "place" || type === "active" || type === "claim" || type === "pf" || type === "safety" || type === "fr" || type === "reload" || type === "boss" || type === "raid" || type === "toggles" || type === "country" || type === "flair" || type === "gemblem" || type === "harvest" || type === "farm" || type === "tourney" || type === "down" || type === "staff")) return false;
   processGameplay(ctx, message);
   return true;
 }

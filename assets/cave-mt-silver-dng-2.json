@@ -1117,9 +1117,10 @@
   },
   {
    "id": "to-west-ledge",
+   "back": "mt-silver-dng2",
    "at": [64.5, 9.5],
    "to": "route23",
-   "toAt": [57.5, 248.5],
+   "toAt": [13.5, 254.5],
    "name": "Mt. Silver: the West Ledge"
   },
   {
@@ -1220,6 +1221,7 @@
   },
   {
    "id": "to-high-shelf",
+   "back": "mt-silver-ledge2",
    "at": [217.5, 9.5],
    "to": "route23",
    "toAt": [6.5, 254.5],
@@ -1586,13 +1588,13 @@
   {
    "name": "Silver Falls Cave",
    "poly": [[0, 2], [128, 2], [128, 130], [0, 130]],
-   "music": "silver-cave",
+   "music": "pmd-mt-silver-dng-2",
    "blurb": "Water runs everywhere in this part of the mountain: down the walls, through the floor, into a lake that has never seen the sun."
   },
   {
    "name": "Silver Falls Cave 2F",
    "poly": [[132, 2], [254, 2], [254, 124], [132, 124]],
-   "music": "silver-cave",
+   "music": "pmd-mt-silver-dng-2",
    "blurb": "Narrow shelves above the lake, each a step higher than the last. A wrong step is a long way down."
   }
  ],

@@ -26648,6 +26648,7 @@
  "caves": [
   {
    "id": "new-mauville",
+   "back": "intake",
    "at": [
     809.5,
     646.5
@@ -26661,6 +26662,7 @@
   },
   {
    "id": "service-stair",
+   "back": "service",
    "at": [
     690.5,
     292.5
@@ -26674,6 +26676,7 @@
   },
   {
    "id": "mesa-cut-south",
+   "back": "south-mouth",
    "at": [
     199.5,
     256.5
@@ -26687,6 +26690,7 @@
   },
   {
    "id": "mesa-cut-desert",
+   "back": "desert-mouth",
    "at": [
     392.5,
     160.5
@@ -26700,6 +26704,7 @@
   },
   {
    "id": "lake-grotto",
+   "back": "lake-mouth",
    "at": [
     300.5,
     525.5

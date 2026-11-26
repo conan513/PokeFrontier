@@ -19,6 +19,9 @@ function processBattle(ctx, message) {
           t: type,
           ok: true,
           op: message.op,
+          ...(type === "errand" && message.op ? { of: message.op } : {}),
+          ...(message.quest !== undefined ? { quest: message.quest } : {}),
+          ...(message.step !== undefined ? { step: message.step } : {}),
           rev: Date.now(),
           ...(message.box !== undefined ? { box: message.box } : {}),
           ...(message.slot !== undefined ? { slot: message.slot } : {}),
@@ -35,10 +38,17 @@ function processBattle(ctx, message) {
           const packet = JSON.stringify(payload);
           for (const member of party.members) {
             if (member.id === excludeId) continue;
-            if (member.place && member.place !== currentRegion) continue;
+            if (!room.has(member.id)) continue;
             if (member.ws.readyState === WebSocket.OPEN) member.ws.send(packet);
           }
         };
+
+        if (message.op === "pull") {
+          if (party.wilds?.size && (!party.wildsRegion || party.wildsRegion === currentRegion)) {
+            ws.send(JSON.stringify({ t: "wilds", list: [...party.wilds.values()] }));
+          }
+          return;
+        }
 
         if (message.op === "sync") {
           if (party.leader !== id || !Array.isArray(message.list)) return;
@@ -49,7 +59,7 @@ function processBattle(ctx, message) {
             const z = Number(entry?.z);
             const wildId = String(entry?.id ?? "");
             if (!wildId || wildId.length > 128 || !Number.isInteger(national) || national < 1 || national > 65535 || !Number.isFinite(x) || !Number.isFinite(z)) continue;
-            wilds.set(wildId, { ...entry, id: wildId, national, x, z });
+            wilds.set(wildId, { ...entry, id: wildId, national, x, z, grades: Array.isArray(entry.grades) ? entry.grades : [0, 0, 0, 0, 0, 0] });
           }
           const previousWilds = party.wilds;
           party.wilds = wilds;
@@ -307,7 +317,6 @@ function processBattle(ctx, message) {
             stage: "done",
             unlocks: formatQuestUnlocks(["dex", "starter-balls", "title.pokedex_bearer"]),
           }));
-          if (firstCompletion) grantQuestReward(ctx, "visit-oak");
           return;
         }
 
@@ -357,7 +366,6 @@ function processBattle(ctx, message) {
             stage: "done",
             unlocks: formatQuestUnlocks(["dex", "starter-balls", "title.egg_researcher"]),
           }));
-          if (firstCompletion) grantQuestReward(ctx, "visit-elm");
           return;
         }
 

@@ -1283,6 +1283,7 @@
  "caves": [
   {
    "id": "ship-out",
+   "back": "ship-hatch",
    "at": [
     14.5,
     60.5

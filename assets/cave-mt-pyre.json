@@ -798,6 +798,7 @@
  "caves": [
   {
    "id": "foot",
+   "back": "pyre-foot",
    "at": [
     14.5,
     206.5
@@ -811,6 +812,7 @@
   },
   {
    "id": "summit",
+   "back": "pyre-upper",
    "at": [
     242.5,
     30.5

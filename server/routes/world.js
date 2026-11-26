@@ -6,6 +6,7 @@ import { rooms, users, saves, worldEdits, safetyRules, letters, worldEvents, sta
 import { json, auth, calendarEvents, setWeather, isStaff } from "../utils.js";
 import { notifyPlayer, broadcastToRoom } from "../rooms.js";
 import { canAccessLocalRomSource } from "../local-rom-access.js";
+import { upstreamAsset } from "../assets.js";
 
 let cachedBuildInfo = null;
 function getClientBuildInfo() {
@@ -48,10 +49,28 @@ export async function handleWorldRoutes(req, res, url, body) {
     return;
   }
   if (url.pathname === "/api/events" && req.method === "GET") {
+    const now = Date.now();
+    const upstreamFile = path.join(root, "data", "upstream-events.json");
+    let upstream = null;
+    try {
+      if (fs.existsSync(upstreamFile)) {
+        upstream = JSON.parse(fs.readFileSync(upstreamFile, "utf8"));
+      }
+    } catch {}
+    const localEvents = calendarEvents(now);
+    const upstreamEvents = Array.isArray(upstream?.events)
+      ? upstream.events.filter((e) => e && (!Number.isFinite(e.ends) || e.ends > now))
+      : [];
+    const seenIds = new Set(upstreamEvents.map((e) => e.id));
+    const mergedEvents = [
+      ...upstreamEvents,
+      ...localEvents.filter((e) => !seenIds.has(e.id)),
+    ];
     json(res, 200, {
-      economy: {},
-      wares: [],
-      events: calendarEvents(),
+      economy: upstream?.economy && typeof upstream.economy === "object" ? upstream.economy : {},
+      wares: Array.isArray(upstream?.wares) ? upstream.wares : [],
+      drives: Array.isArray(upstream?.drives) ? upstream.drives : [],
+      events: mergedEvents,
     });
     return;
   }
@@ -666,6 +685,57 @@ export async function handleWorldRoutes(req, res, url, body) {
       winner: t.winner ?? null,
     });
     return;
+  }
+
+  if (url.pathname === "/api/ping" && req.method === "GET") {
+    json(res, 200, { ok: true, server: url.searchParams.get("server") ?? "local", now: Date.now() });
+    return;
+  }
+
+  if (url.pathname === "/api/map/players" && req.method === "GET") {
+    const account = auth(req);
+    if (!account) { json(res, 401, { reason: "login required" }); return; }
+    const spots = [];
+    for (const [, room] of rooms) {
+      for (const [, player] of room) {
+        if (player.hidden) continue;
+        const pos = player.lastA ?? player.state?.a ?? player.join?.a;
+        const place = player.place || player.state?.place || player.join?.place || room.region;
+        if (typeof place === "string" && place && Array.isArray(pos) && Number.isFinite(Number(pos[0])) && Number.isFinite(Number(pos[1]))) {
+          spots.push([place, Number(pos[0]), Number(pos[1])]);
+        }
+      }
+    }
+    json(res, 200, { spots });
+    return;
+  }
+
+  const spriteMatch = url.pathname.match(/^\/api\/sprites\/(\d+)(?:\/(shiny))?$/);
+  if (spriteMatch && req.method === "GET") {
+    const dexId = spriteMatch[1];
+    const isShiny = spriteMatch[2] === "shiny";
+    const cacheFile = path.join(root, "data", "sprites-cache", isShiny ? `${dexId}-shiny.bin` : `${dexId}.bin`);
+    try {
+      let buf = fs.existsSync(cacheFile) ? fs.readFileSync(cacheFile) : null;
+      if (!buf) {
+        buf = await upstreamAsset(url.pathname, cacheFile);
+      }
+      if (!buf) {
+        json(res, 404, { error: "sprite bundle not found" });
+        return;
+      }
+      res.writeHead(200, {
+        "Content-Type": "application/octet-stream",
+        "Content-Length": buf.length,
+        "Cache-Control": "public, max-age=86400",
+        "Cross-Origin-Resource-Policy": "same-origin",
+      });
+      res.end(buf);
+      return;
+    } catch {
+      json(res, 404, { error: "sprite bundle unavailable" });
+      return;
+    }
   }
 
 

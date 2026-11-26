@@ -21962,6 +21962,7 @@
  "caves": [
   {
    "id": "scorched-slab",
+   "back": "mere-mouth",
    "at": [
     485.5,
     455.5
@@ -21975,6 +21976,7 @@
   },
   {
    "id": "ancient-tomb",
+   "back": "tomb-door",
    "at": [
     560.5,
     615.5
@@ -21988,6 +21990,7 @@
   },
   {
    "id": "kirikiri-west",
+   "back": "west-mouth",
    "at": [
     344.5,
     692.5
@@ -22001,6 +22004,7 @@
   },
   {
    "id": "kirikiri-east",
+   "back": "east-mouth",
    "at": [
     458.5,
     690.5
@@ -22014,6 +22018,7 @@
   },
   {
    "id": "baltoy-ruins",
+   "back": "summit-mouth",
    "at": [
     382.5,
     522.5

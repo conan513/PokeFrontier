@@ -5,7 +5,10 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "update:client": "python3 download_assets.py && node build-client-assets.mjs && node build-rom-autoload-mod.mjs && node build-pokemon-forever-mod.mjs && node build-mod-overlays.mjs",
+    "update:client": "python3 download_assets.py && node build-client-assets.mjs && node build-rom-autoload-mod.mjs && node build-pokemon-forever-mod.mjs && node build-legacy-client-features-mod.mjs && node build-mod-overlays.mjs && node download-sprites.mjs && node download-maps.mjs && node download-events.mjs",
+    "download:sprites": "node download-sprites.mjs",
+    "download:maps": "node download-maps.mjs",
+    "download:events": "node download-events.mjs",
     "test:client-assets": "node test-client-assets.mjs",
     "test:client-api": "node test-client-api-contract.mjs",
     "test:quest-rewards": "node test-quest-rewards.mjs",

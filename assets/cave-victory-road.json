@@ -15497,6 +15497,7 @@
   },
   {
    "id": "foot",
+   "back": "victory-road-foot",
    "at": [256.5, 505.5],
    "to": "indigo",
    "toAt": [840.5, 612.5],
@@ -15504,6 +15505,7 @@
   },
   {
    "id": "plateau",
+   "back": "victory-road-top",
    "at": [303.5, 6.5],
    "to": "indigo",
    "toAt": [419.5, 332.5],

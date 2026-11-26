@@ -2103,6 +2103,7 @@
   },
   {
    "id": "west-door",
+   "back": "coronet-west",
    "at": [11.5, 40.5],
    "to": "oreburgh",
    "toAt": [711.5, 300.5],
@@ -2110,6 +2111,7 @@
   },
   {
    "id": "shoulder-door",
+   "back": "coronet-shoulder",
    "at": [182.5, 163.5],
    "to": "oreburgh",
    "toAt": [880.5, 478.5],

@@ -19470,7 +19470,7 @@
     ]
    ],
    "music": "slateport",
-   "blurb": "An open-air market under striped awnings. Berries, sea goods and Poké Balls you will not find in the Mart, and everybody shouting prices at once.",
+   "blurb": "An open-air market under striped awnings. Remedies, sea goods and Poké Balls you will not find in the Mart, and everybody shouting prices at once.",
    "town": true
   },
   {
@@ -20530,7 +20530,7 @@
     296
    ],
    "r": 18,
-   "blurb": "Awnings, fountains and shouting. A woman is selling Pecha Berries by the bucket."
+   "blurb": "Awnings, fountains and shouting. A woman is weighing out mushrooms by the bucket."
   },
   {
    "id": "festival-dome",
@@ -20716,6 +20716,7 @@
  "caves": [
   {
    "id": "bluff-cut-north",
+   "back": "cut-north",
    "at": [
     436.5,
     76.5
@@ -20729,6 +20730,7 @@
   },
   {
    "id": "bluff-cut-cove",
+   "back": "cut-cove",
    "at": [
     282.5,
     705.5
@@ -20742,6 +20744,7 @@
   },
   {
    "id": "tide-hollow",
+   "back": "hollow-out",
    "at": [
     415.5,
     464.5
@@ -20755,6 +20758,7 @@
   },
   {
    "id": "ship-hatch",
+   "back": "ship-out",
    "at": [
     231.5,
     909.5

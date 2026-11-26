@@ -1380,6 +1380,7 @@
  "caves": [
   {
    "id": "sealed-out",
+   "back": "sealed-chamber",
    "at": [
     96.5,
     242.5

@@ -240,13 +240,13 @@
   {
    "name": "The Sea Cut",
    "poly": [[4, 4], [60, 4], [60, 60], [4, 60]],
-   "music": "sinnoh-cave",
+   "music": "pmd-fuego-seacut",
    "blurb": "A crack through Fuego's bluff from the ironworks yard down to the coast road. The sea comes in at the bottom at high tide; the furnace's heat comes down from the top."
   },
   {
    "name": "The Sea Cut B1F",
    "poly": [[68, 4], [124, 4], [124, 60], [68, 60]],
-   "music": "sinnoh-cave",
+   "music": "pmd-fuego-seacut",
    "blurb": "The foot of the crack, where the tide comes in and the spray hangs in the air."
   }
  ],
@@ -431,6 +431,7 @@
   },
   {
    "id": "low-mouth",
+   "back": "seacut-low",
    "at": [9.5, 42.5],
    "to": "jubilife",
    "toAt": [169.5, 214.5],
@@ -438,6 +439,7 @@
   },
   {
    "id": "high-mouth",
+   "back": "seacut-high",
    "at": [44.5, 12.5],
    "to": "jubilife",
    "toAt": [229.5, 210.5],

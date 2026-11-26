@@ -14273,6 +14273,7 @@
  "caves": [
   {
    "id": "sky-pillar-foot",
+   "back": "foot",
    "at": [
     502.5,
     124.5
@@ -14286,6 +14287,7 @@
   },
   {
    "id": "sky-pillar-summit",
+   "back": "summit",
    "at": [
     505.5,
     106.5
@@ -14299,6 +14301,7 @@
   },
   {
    "id": "bearers-hollow",
+   "back": "mouth",
    "at": [
     225.5,
     446.5
@@ -14312,6 +14315,7 @@
   },
   {
    "id": "jojo-rumble-north",
+   "back": "north",
    "at": [
     527.5,
     513.5
@@ -14325,6 +14329,7 @@
   },
   {
    "id": "jojo-rumble-south",
+   "back": "south",
    "at": [
     530.5,
     582.5

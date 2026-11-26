@@ -2585,7 +2585,7 @@
      549
     ]
    ],
-   "music": "sevii-shore",
+   "music": "pmd-rain-pillars",
    "blurb": "Rock columns in the shallows that always seem to have their own small weather."
   },
   {
@@ -2892,7 +2892,7 @@
      656
     ]
    ],
-   "music": "sinnoh-forest",
+   "music": "pmd-pattern-bush",
    "blurb": "A sunken garden of clipped hedges, cut in a pattern that only makes sense from the rim."
   },
   {
@@ -3033,7 +3033,7 @@
      500
     ]
    ],
-   "music": "sevii-shore",
+   "music": "pmd-outcast-island",
    "blurb": "A small island with a hill and one hut. Whoever lives in the hut has long since stopped expecting visitors."
   },
   {
@@ -4101,6 +4101,7 @@
  "caves": [
   {
    "id": "dotted-hole",
+   "back": "dotted-out",
    "at": [
     462,
     418
@@ -4114,6 +4115,7 @@
   },
   {
    "id": "altering-north",
+   "back": "alt-north-out",
    "at": [
     266,
     414
@@ -4127,6 +4129,7 @@
   },
   {
    "id": "altering-south",
+   "back": "alt-south-out",
    "at": [
     212,
     592
@@ -4140,6 +4143,7 @@
   },
   {
    "id": "sevault-den",
+   "back": "den-out",
    "at": [
     706,
     330

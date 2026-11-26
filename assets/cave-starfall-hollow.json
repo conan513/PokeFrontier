@@ -525,13 +525,13 @@
   {
    "name": "Starfall Hollow",
    "poly": [[4, 4], [124, 4], [124, 124], [4, 124]],
-   "music": "hoenn-cave",
+   "music": "pmd-starfall-hollow",
    "blurb": "A hollow under Camerupt Point, opened from the sky by something that fell. The walls glitter faintly, and on clear nights the moon looks straight in."
   },
   {
    "name": "Starfall Hollow B1F",
    "poly": [[132, 4], [252, 4], [252, 124], [132, 124]],
-   "music": "hoenn-cave",
+   "music": "pmd-starfall-hollow",
    "blurb": "A bowl of fused sand, glassy underfoot, under the hole that lines up with the moon."
   }
  ],
@@ -653,6 +653,7 @@
   },
   {
    "id": "point",
+   "back": "starfall",
    "at": [64.5, 116.5],
    "to": "lilycove",
    "toAt": [157.5, 144.5],

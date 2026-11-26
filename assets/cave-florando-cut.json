@@ -258,7 +258,7 @@
   {
    "name": "The Florando Cut",
    "poly": [[4, 4], [60, 4], [60, 60], [4, 60]],
-   "music": "johto-cave"
+   "music": "pmd-florando-cut"
   }
  ],
  "caves": [
@@ -280,6 +280,7 @@
   },
   {
    "id": "florando-west",
+   "back": "florando-cut-a",
    "at": [10.5, 32.5],
    "to": "cherrygrove",
    "toAt": [704.5, 326.5],
@@ -287,6 +288,7 @@
   },
   {
    "id": "florando-east",
+   "back": "florando-cut-b",
    "at": [15.5, 21.5],
    "to": "cherrygrove",
    "toAt": [755.5, 339.5],

@@ -1429,7 +1429,7 @@
   {
    "name": "Fiery Path",
    "poly": [[4, 4], [252, 4], [252, 252], [4, 252]],
-   "music": "hoenn-cave"
+   "music": "pmd-fiery-path"
   }
  ],
  "items": [
@@ -2184,6 +2184,7 @@
   },
   {
    "id": "north-mouth",
+   "back": "fiery-north",
    "at": [26.5, 9.5],
    "to": "chimney",
    "toAt": [316.5, 243.5],
@@ -2191,6 +2192,7 @@
   },
   {
    "id": "south-mouth",
+   "back": "fiery-south",
    "at": [228.5, 245.5],
    "to": "chimney",
    "toAt": [447.5, 642.5],

@@ -790,13 +790,13 @@
   {
    "name": "The Undercliff",
    "poly": [[4, 4], [124, 4], [124, 124], [4, 124]],
-   "music": "sinnoh-cave",
+   "music": "pmd-sandgem-undercliff",
    "blurb": "A crack through the Heights from the meadow down to the sea. You can hear the waves long before you see them."
   },
   {
    "name": "The Undercliff B1F",
    "poly": [[132, 4], [252, 4], [252, 124], [132, 124]],
-   "music": "sinnoh-cave",
+   "music": "pmd-sandgem-undercliff",
    "blurb": "Sea-worn rock at the foot of the cliff, where the tide leaves pools behind."
   }
  ],
@@ -982,6 +982,7 @@
   },
   {
    "id": "top-mouth",
+   "back": "undercliff-top",
    "at": [12.5, 20.5],
    "to": "twinleaf",
    "toAt": [903.5, 535.5],
@@ -989,6 +990,7 @@
   },
   {
    "id": "cove-mouth",
+   "back": "undercliff-cove",
    "at": [116.5, 104.5],
    "to": "twinleaf",
    "toAt": [885.5, 661.5],

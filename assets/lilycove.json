@@ -39648,6 +39648,7 @@
  "caves": [
   {
    "id": "pyre-foot",
+   "back": "foot",
    "at": [
     204.5,
     906.5
@@ -39661,6 +39662,7 @@
   },
   {
    "id": "pyre-upper",
+   "back": "summit",
    "at": [
     275.5,
     906.5
@@ -39674,6 +39676,7 @@
   },
   {
    "id": "aqua-hideout",
+   "back": "cove",
    "at": [
     720.5,
     480.5
@@ -39687,6 +39690,7 @@
   },
   {
    "id": "cove-cut-town",
+   "back": "town",
    "at": [
     392.5,
     824.5
@@ -39700,6 +39704,7 @@
   },
   {
    "id": "cove-cut-strand",
+   "back": "strand",
    "at": [
     364.5,
     846.5
@@ -39713,6 +39718,7 @@
   },
   {
    "id": "volley-tunnel-south",
+   "back": "route121",
    "at": [
     90.5,
     672.5
@@ -39726,6 +39732,7 @@
   },
   {
    "id": "volley-tunnel-north",
+   "back": "volley",
    "at": [
     100.5,
     418.5
@@ -39739,6 +39746,7 @@
   },
   {
    "id": "starfall",
+   "back": "point",
    "at": [
     157.5,
     134.5

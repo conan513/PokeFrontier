@@ -1109,19 +1109,19 @@
   {
    "name": "Cove Steps",
    "poly": [[4, 4], [124, 4], [124, 124], [4, 124]],
-   "music": "hoenn-cave",
+   "music": "pmd-cove-steps",
    "blurb": "A crooked stair of a cave down through Lookout Bluff. You can hear the sea long before you see it, and at the bottom the light is blue."
   },
   {
    "name": "Cove Steps B1F",
    "poly": [[132, 4], [252, 4], [252, 124], [132, 124]],
-   "music": "hoenn-cave",
+   "music": "pmd-cove-steps",
    "blurb": "Stone stairs go on down, wet and worn smooth."
   },
   {
    "name": "Cove Steps B2F",
    "poly": [[4, 132], [124, 132], [124, 252], [4, 252]],
-   "music": "hoenn-cave",
+   "music": "pmd-cove-steps",
    "blurb": "A great blue hall at the bottom of the stair. The light is cold and deep."
   }
  ],
@@ -1558,6 +1558,7 @@
   },
   {
    "id": "top-mouth",
+   "back": "cove-steps-top",
    "at": [11.5, 40.5],
    "to": "route119",
    "toAt": [908.5, 384.5],
@@ -1565,6 +1566,7 @@
   },
   {
    "id": "cove-mouth",
+   "back": "cove-steps-cove",
    "at": [118.5, 96.5],
    "to": "route119",
    "toAt": [966.5, 472.5],

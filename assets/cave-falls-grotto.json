@@ -779,12 +779,12 @@
   {
    "name": "Falls Grotto",
    "poly": [[4, 4], [124, 4], [124, 124], [4, 124]],
-   "music": "hoenn-cave"
+   "music": "pmd-falls-grotto"
   },
   {
    "name": "Falls Grotto B1F",
    "poly": [[132, 4], [252, 4], [252, 124], [132, 124]],
-   "music": "hoenn-cave"
+   "music": "pmd-falls-grotto"
   }
  ],
  "signs": [
@@ -928,6 +928,7 @@
   },
   {
    "id": "grotto-out",
+   "back": "falls-grotto",
    "at": [56.5, 118.5],
    "to": "ever-grande",
    "toAt": [940.5, 656.5],

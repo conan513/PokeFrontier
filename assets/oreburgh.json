@@ -23230,6 +23230,7 @@
  "caves": [
   {
    "id": "gate-west",
+   "back": "west-mouth",
    "at": [
     326.5,
     488.5
@@ -23243,6 +23244,7 @@
   },
   {
    "id": "gate-east",
+   "back": "east-mouth",
    "at": [
     382.5,
     488.5
@@ -23256,6 +23258,7 @@
   },
   {
    "id": "mine-pit",
+   "back": "pit-mouth",
    "at": [
     540.5,
     765.5
@@ -23269,6 +23272,7 @@
   },
   {
    "id": "mine-cove",
+   "back": "cove-mouth",
    "at": [
     630.5,
     852.5
@@ -23282,6 +23286,7 @@
   },
   {
    "id": "coronet-west",
+   "back": "west-door",
    "at": [
     717.5,
     300.5
@@ -23295,6 +23300,7 @@
   },
   {
    "id": "coronet-shoulder",
+   "back": "shoulder-door",
    "at": [
     880.5,
     470.5
@@ -23308,6 +23314,7 @@
   },
   {
    "id": "slagway-west",
+   "back": "woods-mouth",
    "at": [
     327.5,
     700.5
@@ -23321,6 +23328,7 @@
   },
   {
    "id": "slagway-east",
+   "back": "slag-mouth",
    "at": [
     381.5,
     700.5
@@ -23334,6 +23342,7 @@
   },
   {
    "id": "gallery",
+   "back": "outcrop-mouth",
    "at": [
     108.5,
     176.5

@@ -259,6 +259,7 @@
  "caves": [
   {
    "id": "door-1",
+   "back": "silph-co",
    "at": [
     23,
     45

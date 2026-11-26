@@ -1513,13 +1513,13 @@
   {
    "name": "The Iron Adit",
    "poly": [[4, 4], [252, 4], [252, 252], [4, 252]],
-   "music": "sinnoh-mine",
+   "music": "pmd-ridge-adit",
    "blurb": "An iron drift the Canalave miners drove through the ridge before Iron Island's seams were found. The rails are gone; the Onix stayed."
   },
   {
    "name": "The Iron Adit B1F",
    "poly": [[4, 260], [124, 260], [124, 380], [4, 380]],
-   "music": "sinnoh-mine",
+   "music": "pmd-ridge-adit",
    "blurb": "A lower drift the miners gave up when the water came up through the seam."
   }
  ],
@@ -2006,6 +2006,7 @@
   },
   {
    "id": "moor-mouth",
+   "back": "adit-west",
    "at": [11.5, 128.5],
    "to": "canalave",
    "toAt": [748.5, 720.5],
@@ -2013,6 +2014,7 @@
   },
   {
    "id": "route205-mouth",
+   "back": "adit-east",
    "at": [246.5, 128.5],
    "to": "canalave",
    "toAt": [792.5, 759.5],

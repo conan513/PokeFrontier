@@ -441,13 +441,13 @@
   {
    "name": "Heights Pass",
    "poly": [[4, 4], [124, 4], [124, 124], [4, 124]],
-   "music": "mt-moon",
+   "music": "pmd-heights-pass",
    "blurb": "A cave through Cerulean Heights, from Abra Hollow down to Route 9."
   },
   {
    "name": "Heights Pass B1F",
    "poly": [[4, 132], [124, 132], [124, 188], [4, 188]],
-   "music": "mt-moon",
+   "music": "pmd-heights-pass",
    "blurb": "A frozen seep under the heights, where the water hangs in icicles from the rock."
   }
  ],
@@ -705,6 +705,7 @@
   },
   {
    "id": "north",
+   "back": "heights-north",
    "at": [66.5, 11.5],
    "to": "cerulean",
    "toAt": [905, 223],
@@ -712,6 +713,7 @@
   },
   {
    "id": "south",
+   "back": "heights-south",
    "at": [66.5, 117.5],
    "to": "cerulean",
    "toAt": [912.5, 374.5],

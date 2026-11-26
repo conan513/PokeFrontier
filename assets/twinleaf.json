@@ -14314,6 +14314,7 @@
  "caves": [
   {
    "id": "verity-cavern",
+   "back": "islet-mouth",
    "at": [
     170.5,
     294.5
@@ -14327,6 +14328,7 @@
   },
   {
    "id": "burrow-town",
+   "back": "town-mouth",
    "at": [
     151.5,
     637.5
@@ -14340,6 +14342,7 @@
   },
   {
    "id": "burrow-lake",
+   "back": "lake-mouth",
    "at": [
     108.5,
     379.5
@@ -14353,6 +14356,7 @@
   },
   {
    "id": "undercliff-top",
+   "back": "top-mouth",
    "at": [
     903.5,
     541.5
@@ -14366,6 +14370,7 @@
   },
   {
    "id": "undercliff-cove",
+   "back": "cove-mouth",
    "at": [
     885.5,
     650.5

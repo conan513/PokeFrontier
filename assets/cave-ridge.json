@@ -100,13 +100,13 @@
   {
    "name": "Ridge Tunnel",
    "poly": [[4, 4], [124, 4], [124, 124], [4, 124]],
-   "music": "mt-moon",
+   "music": "pmd-ridge",
    "blurb": "An old drovers’ tunnel under the long ridge, from Route 1’s meadows to the Hop Hop Hop valley. Damp, low and full of Zubat."
   },
   {
    "name": "Ridge Tunnel B1F",
    "poly": [[132, 4], [212, 4], [212, 84], [132, 84]],
-   "music": "mt-moon",
+   "music": "pmd-ridge",
    "blurb": "A drovers' cellar under the ridge: dry boards and old sacks. The ladder leads back up to the tunnel."
   }
  ],
@@ -296,6 +296,7 @@
   },
   {
    "id": "to-ridgeside",
+   "back": "ridge-west",
    "at": [10.5, 66.5],
    "to": "kanto",
    "toAt": [656.5, 549.5],
@@ -303,6 +304,7 @@
   },
   {
    "id": "to-hop",
+   "back": "ridge-east",
    "at": [117.5, 64.5],
    "to": "kanto",
    "toAt": [725.5, 560.5],

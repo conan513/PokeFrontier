@@ -23,8 +23,8 @@ export function updatePersistentState(ctx, message) {
           saveMap("npc-state", npcState);
         }
       }
-      if (["faction", "guild", "codename"].includes(type)) {
-        guilds.set(charId, { guild: message.guild ?? message.faction ?? null, role: message.role ?? null, updatedAt: Date.now() });
+      if (type === "guild") {
+        guilds.set(charId, { guild: message.guild ?? null, role: message.role ?? null, updatedAt: Date.now() });
         saveMap("guilds", guilds);
       }
       if (["lift", "ride", "fly", "mount", "seat", "aboard", "tele"].includes(type)) {

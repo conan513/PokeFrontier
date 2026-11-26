@@ -1160,7 +1160,7 @@
      256
     ]
    ],
-   "music": "mt-pyre",
+   "music": "pmd-new-mauville",
    "blurb": "Mauville's old power plant, under the bay. The turbines still turn on their own, the lights do not, and the Magnemite have moved in."
   },
   {
@@ -1183,7 +1183,7 @@
      156
     ]
    ],
-   "music": "mt-pyre",
+   "music": "pmd-new-mauville",
    "blurb": "The heart of the plant: one huge generator, crackling, with nobody at the controls."
   }
  ],
@@ -1513,6 +1513,7 @@
  "caves": [
   {
    "id": "intake",
+   "back": "new-mauville",
    "at": [
     14.5,
     128.5
@@ -1526,6 +1527,7 @@
   },
   {
    "id": "service",
+   "back": "service-stair",
    "at": [
     233.5,
     24.5

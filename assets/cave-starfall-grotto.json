@@ -724,19 +724,19 @@
   {
    "name": "Starfall Grotto",
    "poly": [[4, 4], [124, 4], [124, 124], [4, 124]],
-   "music": "sealed-chamber",
+   "music": "pmd-starfall-grotto",
    "blurb": "A crater under LaRousse's west terrace, roofed over when the city was built. The rock in the middle is not from this world, and the city's instruments still point at it."
   },
   {
    "name": "Starfall Grotto B1F",
    "poly": [[132, 4], [252, 4], [252, 124], [132, 124]],
-   "music": "sealed-chamber",
+   "music": "pmd-starfall-grotto",
    "blurb": "Under the crater, where the star's cold reaches the ice in the cracks."
   },
   {
    "name": "Starfall Grotto B2F",
    "poly": [[132, 132], [220, 132], [220, 220], [132, 220]],
-   "music": "sealed-chamber",
+   "music": "pmd-starfall-grotto",
    "blurb": "The core of the star: dark water and old stone that nothing has come down to."
   }
  ],
@@ -1086,6 +1086,7 @@
   },
   {
    "id": "mouth",
+   "back": "starfall-hollow",
    "at": [64.5, 117.5],
    "to": "mossdeep",
    "toAt": [425.5, 143.5],

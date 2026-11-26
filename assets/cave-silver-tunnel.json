@@ -1774,12 +1774,12 @@
   {
    "name": "Silver Tunnel",
    "poly": [[4, 4], [252, 4], [252, 252], [4, 252]],
-   "music": "silver-cave"
+   "music": "pmd-silver-tunnel"
   },
   {
    "name": "Silver Tunnel B1F",
    "poly": [[260, 4], [380, 4], [380, 124], [260, 124]],
-   "music": "silver-cave",
+   "music": "pmd-silver-tunnel",
    "blurb": "The lower workings, damp and dripping. Moss grows where the water finds the old timbers."
   }
  ],
@@ -1882,6 +1882,7 @@
   },
   {
    "id": "to-silver-west",
+   "back": "silver-tunnel-west",
    "at": [11.5, 224.5],
    "to": "mt-silver",
    "toAt": [361.5, 475.5],
@@ -1889,6 +1890,7 @@
   },
   {
    "id": "to-silver-east",
+   "back": "silver-tunnel-east",
    "at": [220.5, 247.5],
    "to": "mt-silver",
    "toAt": [926.5, 458.5],

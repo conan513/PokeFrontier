@@ -2829,6 +2829,7 @@
   },
   {
    "id": "ice-west-out",
+   "back": "ice-west",
    "at": [7.5, 208.5],
    "to": "blackthorn",
    "toAt": [377.5, 446.5],
@@ -2836,9 +2837,10 @@
   },
   {
    "id": "ice-east-out",
+   "back": "ice-east",
    "at": [250.5, 58.5],
    "to": "blackthorn",
-   "toAt": [543.5, 442.5],
+   "toAt": [705.5, 329.5],
    "name": "Blackthorn City"
   },
   {

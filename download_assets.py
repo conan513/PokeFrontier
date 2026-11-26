@@ -106,3 +106,12 @@ manifest = {
 }
 Path("client-build.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 print(f"Wrote client-build.json with {len(completed)} assets")
+
+try:
+    cl_req = urllib.request.Request(f"{BASE}/changelog.json", headers=HEADERS)
+    with urllib.request.urlopen(cl_req, timeout=20) as cl_resp:
+        if cl_resp.status == 200:
+            Path("changelog.json").write_bytes(cl_resp.read())
+            print("Downloaded changelog.json")
+except Exception as exc:
+    print(f"Warning: could not download changelog.json: {exc}")

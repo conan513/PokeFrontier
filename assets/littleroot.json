@@ -23718,6 +23718,7 @@
  "caves": [
   {
    "id": "granite-west",
+   "back": "west-mouth",
    "at": [
     366.5,
     792.5
@@ -23731,6 +23732,7 @@
   },
   {
    "id": "granite-east",
+   "back": "east-mouth",
    "at": [
     550.5,
     826.5
@@ -23744,6 +23746,7 @@
   },
   {
    "id": "bluff-top",
+   "back": "top-mouth",
    "at": [
     516.5,
     275.5
@@ -23757,6 +23760,7 @@
   },
   {
    "id": "bluff-cove",
+   "back": "cove-mouth",
    "at": [
     526.5,
     311.5
@@ -23770,6 +23774,7 @@
   },
   {
    "id": "tide-chamber",
+   "back": "isle-mouth",
    "at": [
     766.5,
     774.5

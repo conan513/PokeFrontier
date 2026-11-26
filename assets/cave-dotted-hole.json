@@ -2537,6 +2537,7 @@
   },
   {
    "id": "dotted-out",
+   "back": "dotted-hole",
    "at": [64.5, 118.5],
    "to": "sevii-tanoby",
    "toAt": [462, 426],

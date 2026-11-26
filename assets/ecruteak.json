@@ -9596,8 +9596,8 @@
    "sacred": true,
    "name": "The Burned Tower",
    "at": [
-    454,
-    446
+    304,
+    404
    ],
    "r": 9,
    "blurb": "Its roof fell in the fire, and its stair goes down into the dark. The city says the three beasts ran from that fire, and the Bell waited for the bird that did not come back."
@@ -10830,11 +10830,14 @@
    "x": 214.5,
    "z": 630.5,
    "crop": "oran"
-  }
+  },
+  {"id":"ecruteak-iapapa","x":201.5,"z":842.5,"crop":"iapapa"},
+  {"id":"ecruteak-persim","x":105.5,"z":468.5,"crop":"persim"}
  ],
  "caves": [
   {
    "id": "burned-cellar",
+   "back": "cellar-mouth",
    "at": [
     332.5,
     400.5
@@ -10848,6 +10851,7 @@
   },
   {
    "id": "mortar-crack-north",
+   "back": "north",
    "at": [
     900.5,
     588.5
@@ -10861,6 +10865,7 @@
   },
   {
    "id": "mortar-crack-south",
+   "back": "south",
    "at": [
     873.5,
     699.5

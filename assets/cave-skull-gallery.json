@@ -501,13 +501,13 @@
   {
    "name": "The Skull Gallery",
    "poly": [[4, 4], [124, 4], [124, 124], [4, 124]],
-   "music": "sinnoh-chateau",
+   "music": "pmd-skull-gallery",
    "blurb": "A natural hall in the outcrop on Gate Highland. The walls are a fossil bed: skulls like helmets, plates like shields, all pressed flat in the stone."
   },
   {
    "name": "The Skull Gallery B1F",
    "poly": [[132, 4], [252, 4], [252, 124], [132, 124]],
-   "music": "sinnoh-chateau",
+   "music": "pmd-skull-gallery",
    "blurb": "A lower layer of the fossil bed, where the bones lie thickest."
   }
  ],
@@ -693,6 +693,7 @@
   },
   {
    "id": "outcrop-mouth",
+   "back": "gallery",
    "at": [64.5, 116.5],
    "to": "oreburgh",
    "toAt": [110.5, 184.5],

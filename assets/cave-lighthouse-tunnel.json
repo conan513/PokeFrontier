@@ -407,7 +407,7 @@
      122
     ]
    ],
-   "music": "johto-cave",
+   "music": "pmd-lighthouse-tunnel",
    "blurb": "A wet cut through the headland. Lighthouse men carved it so the boats could be fetched without the long walk."
   },
   {
@@ -430,7 +430,7 @@
      80
     ]
    ],
-   "music": "johto-cave",
+   "music": "pmd-lighthouse-tunnel",
    "blurb": "The far end opens on cold sea air, with a light sweeping the shaft overhead."
   }
  ],
@@ -545,6 +545,7 @@
  "caves": [
   {
    "id": "port-mouth",
+   "back": "tunnel-port",
    "at": [
     20.5,
     116.5
@@ -558,6 +559,7 @@
   },
   {
    "id": "cove-mouth",
+   "back": "tunnel-cove",
    "at": [
     111.5,
     44.5

@@ -4066,18 +4066,18 @@
   {
    "name": "Cerulean Cave",
    "poly": [[4, 4], [252, 4], [252, 252], [4, 252]],
-   "music": "cerulean-cave",
+   "music": "pmd-cerulean",
    "blurb": "The cave the League keeps locked: flooded halls, crystal walls and Pokémon that answer to nobody."
   },
   {
    "name": "Cerulean Cave 2F",
    "poly": [[260, 4], [508, 4], [508, 252], [260, 252]],
-   "music": "cerulean-cave"
+   "music": "pmd-cerulean"
   },
   {
    "name": "Cerulean Cave B1F",
    "poly": [[4, 260], [252, 260], [252, 508], [4, 508]],
-   "music": "cerulean-cave"
+   "music": "pmd-cerulean"
   }
  ],
  "signs": [
@@ -5917,9 +5917,10 @@
   },
   {
    "id": "mouth",
+   "back": "unknown-dungeon",
    "at": [128.5, 246.5],
    "to": "cerulean",
-   "toAt": [380.5, 361.5],
+   "toAt": [826.5, 148.5],
    "name": "Cerulean City"
   },
   {

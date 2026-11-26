@@ -1727,19 +1727,19 @@
   {
    "name": "Kamome Sea Cave",
    "poly": [[4, 4], [124, 4], [124, 124], [4, 124]],
-   "music": "seafoam",
+   "music": "pmd-kamome",
    "blurb": "A tide-worn tunnel under the Kamome Bluffs, once the smugglers' road between the beach and the hidden cove."
   },
   {
    "name": "Kamome Sea Cave B1F",
    "poly": [[132, 4], [252, 4], [252, 124], [132, 124]],
-   "music": "seafoam",
+   "music": "pmd-kamome",
    "blurb": "The tide fills the lower hold to its roof. Its middle is deep, and a swimmer can cross it."
   },
   {
    "name": "Kamome Sea Cave B2F",
    "poly": [[4, 132], [124, 132], [124, 252], [4, 252]],
-   "music": "seafoam",
+   "music": "pmd-kamome",
    "blurb": "The smugglers' hold: a round cellar with a dry ledge round its walls. The crates are all empty."
   }
  ],
@@ -2362,6 +2362,7 @@
   },
   {
    "id": "to-beach",
+   "back": "sea-cave",
    "at": [10.5, 64.5],
    "to": "route13",
    "toAt": [705.5, 633.5],
@@ -2369,6 +2370,7 @@
   },
   {
    "id": "to-cove",
+   "back": "cove-mouth",
    "at": [117.5, 72.5],
    "to": "route13",
    "toAt": [776.5, 768.5],

@@ -386,7 +386,7 @@
   {
    "name": "Sootopolis Passage",
    "poly": [[4, 4], [124, 4], [124, 124], [4, 124]],
-   "music": "hoenn-cave",
+   "music": "pmd-sootopolis-passage",
    "blurb": "A low tunnel through Sootopolis's rim, worn smooth by the feet of everyone who ever came to the city without a boat."
   }
  ],
@@ -551,6 +551,7 @@
   },
   {
    "id": "outer",
+   "back": "passage-outer",
    "at": [10.5, 32.5],
    "to": "sootopolis",
    "toAt": [735.5, 500.5],
@@ -558,6 +559,7 @@
   },
   {
    "id": "inner",
+   "back": "passage-inner",
    "at": [117.5, 32.5],
    "to": "sootopolis",
    "toAt": [772.5, 500.5],

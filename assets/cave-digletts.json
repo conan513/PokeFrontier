@@ -1928,13 +1928,13 @@
   {
    "name": "Diglett's Cave",
    "poly": [[4, 4], [264, 4], [264, 264], [4, 264]],
-   "music": "digletts-cave",
+   "music": "pmd-digletts",
    "blurb": "A long burrow under the hills between Route 2 and Route 11, dug and dug again by Diglett. Mind your feet."
   },
   {
    "name": "Diglett's Cave B1F",
    "poly": [[272, 4], [472, 4], [472, 164], [272, 164]],
-   "music": "digletts-cave",
+   "music": "pmd-digletts",
    "blurb": "One long, low tunnel, dug nearly straight through the rock. Diglett come up behind you."
   }
  ],
@@ -2591,6 +2591,7 @@
   },
   {
    "id": "to-route11",
+   "back": "digletts-cave",
    "at": [257.5, 134.5],
    "to": "vermilion",
    "toAt": [868.5, 186.5],
@@ -2598,6 +2599,7 @@
   },
   {
    "id": "to-route2",
+   "back": "digletts-west",
    "at": [10.5, 134.5],
    "to": "pewter",
    "toAt": [622, 836],

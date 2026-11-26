@@ -10259,12 +10259,15 @@
    "x": 108.5,
    "z": 498.5,
    "crop": "oran"
-  }
+  },
+  {"id":"blackthorn-lum","x":490.5,"z":557.5,"crop":"lum"},
+  {"id":"blackthorn-wiki","x":368.5,"z":519.5,"crop":"wiki"}
  ],
  "ledges": [],
  "caves": [
   {
    "id": "ice-west",
+   "back": "ice-west-out",
    "at": [
     382.5,
     446.5
@@ -10278,6 +10281,7 @@
   },
   {
    "id": "ice-east",
+   "back": "ice-east-out",
    "at": [
     530.5,
     448.5
@@ -10291,6 +10295,7 @@
   },
   {
    "id": "den-mouth",
+   "back": "den-out",
    "at": [
     792.5,
     336.5

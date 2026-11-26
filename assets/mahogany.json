@@ -14431,7 +14431,9 @@
    "x": 438.5,
    "z": 628.5,
    "crop": "yellow"
-  }
+  },
+  {"id":"mahogany-rawst","x":382.5,"z":371.5,"crop":"rawst"},
+  {"id":"lake-of-rage-mago","x":472.5,"z":389.5,"crop":"mago"}
  ],
  "items": [
   {
@@ -15311,6 +15313,7 @@
  "caves": [
   {
    "id": "mortar-south",
+   "back": "back-south",
    "at": [
     232.5,
     572.5
@@ -15324,6 +15327,7 @@
   },
   {
    "id": "mortar-north",
+   "back": "back-north",
    "at": [
     365.5,
     392.5
@@ -15337,6 +15341,7 @@
   },
   {
    "id": "rage-den",
+   "back": "rage-out",
    "at": [
     398,
     262

@@ -15737,6 +15737,7 @@
  "caves": [
   {
    "id": "silver-mine-town",
+   "back": "to-town",
    "at": [
     140.5,
     363.5
@@ -15750,6 +15751,7 @@
   },
   {
    "id": "silver-mine-canyon",
+   "back": "to-canyon",
    "at": [
     240.5,
     75.5
@@ -15763,6 +15765,7 @@
   },
   {
    "id": "catacomb-crypt",
+   "back": "to-crypt",
    "at": [
     555.5,
     552.5
@@ -15776,6 +15779,7 @@
   },
   {
    "id": "catacomb-cove",
+   "back": "to-cove",
    "at": [
     618.5,
     669.5
@@ -15789,6 +15793,7 @@
   },
   {
    "id": "lodestone-crater",
+   "back": "crater-mouth",
    "at": [
     474.5,
     164.5
@@ -15802,6 +15807,7 @@
   },
   {
    "id": "secret-bases-lavender",
+   "back": "to-lavender",
    "at": [
     358.5,
     511.5
@@ -15816,5 +15822,9 @@
  ],
  "wild": {
   "budget": 400
- }
+ },
+ "trees": [
+  {"id":"lodestone-crater-chesto","x":485.5,"z":117.5,"crop":"chesto"},
+  {"id":"route-10-wiki","x":264.5,"z":104.5,"crop":"wiki"}
+ ]
 }

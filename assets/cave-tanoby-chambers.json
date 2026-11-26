@@ -1221,7 +1221,7 @@
      192
     ]
    ],
-   "music": "pokemon-mansion",
+   "music": "pmd-tanoby-chambers",
    "blurb": "Chambers cut under the canyon. Letters run around every wall, and the same few shapes repeat on each stone."
   }
  ],
@@ -1403,6 +1403,7 @@
  "caves": [
   {
    "id": "den-out",
+   "back": "sevault-den",
    "at": [
     96,
     186

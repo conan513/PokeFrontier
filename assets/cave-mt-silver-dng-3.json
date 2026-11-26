@@ -861,9 +861,10 @@
   },
   {
    "id": "to-high-shelf",
+   "back": "mt-silver-dng3",
    "at": [64.5, 8.5],
    "to": "route23",
-   "toAt": [10.5, 259.5],
+   "toAt": [45.5, 124.5],
    "name": "Mt. Silver: the High West Shelf"
   },
   {
@@ -996,6 +997,7 @@
   },
   {
    "id": "to-north-terrace",
+   "back": "mt-silver-ledge3",
    "at": [38.5, 141.5],
    "to": "route23",
    "toAt": [290.5, 17.5],
@@ -1411,19 +1413,19 @@
   {
    "name": "Mt. Silver Frost Cave",
    "poly": [[0, 2], [128, 2], [128, 130], [0, 130]],
-   "music": "silver-cave",
+   "music": "pmd-mt-silver-dng-3",
    "blurb": "Ice creeps down the walls here, and frost grows on every stone. Your breath hangs in the air."
   },
   {
    "name": "Mt. Silver Frost Cave 2F",
    "poly": [[132, 2], [254, 2], [254, 124], [132, 124]],
-   "music": "silver-cave",
+   "music": "pmd-mt-silver-dng-3",
    "blurb": "The deep of the mountain. No light reaches here, and something moves in the dark between the pillars."
   },
   {
    "name": "Mt. Silver Frost Cave 3F",
    "poly": [[0, 134], [128, 134], [128, 254], [0, 254]],
-   "music": "silver-cave",
+   "music": "pmd-mt-silver-dng-3",
    "blurb": "The cave climbs toward a grey light. The wind from the north face blows through it, carrying snow."
   }
  ],

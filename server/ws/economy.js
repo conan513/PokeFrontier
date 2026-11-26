@@ -425,6 +425,11 @@ function processEconomy(ctx, message) {
         }
 
         if (op === "hit") {
+          const existingSite = regSites.get(siteId);
+          if (existingSite && existingSite.backAt > Date.now()) {
+            ws.send(JSON.stringify({ t: "dig", op: "no", id: siteId, text: "That spot is depleted." }));
+            return;
+          }
           const state = activeDigHits.get(siteId) || { hits: 0, by: id };
           state.hits++;
           activeDigHits.set(siteId, state);

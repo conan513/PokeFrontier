@@ -18376,7 +18376,7 @@
   {
    "name": "Vermilion Forest",
    "canopy": "viridian",
-   "music": "viridian-forest",
+   "music": "pmd-vermilion-forest",
    "poly": [
     [
      40,
@@ -18400,7 +18400,7 @@
   {
    "name": "Vermilion Forest",
    "canopy": "viridian",
-   "music": "viridian-forest",
+   "music": "pmd-vermilion-forest",
    "poly": [
     [
      40,
@@ -18424,7 +18424,7 @@
   {
    "name": "Vermilion Forest",
    "canopy": "viridian",
-   "music": "viridian-forest",
+   "music": "pmd-vermilion-forest",
    "poly": [
     [
      230,
@@ -18669,7 +18669,7 @@
   {
    "name": "The Brookhead",
    "canopy": "viridian",
-   "music": "viridian-forest",
+   "music": "pmd-the-brookhead",
    "climate": "mist",
    "poly": [
     [
@@ -20107,6 +20107,7 @@
  "caves": [
   {
    "id": "sea-cave",
+   "back": "to-beach",
    "at": [
     705.5,
     641.5
@@ -20120,6 +20121,7 @@
   },
   {
    "id": "cove-mouth",
+   "back": "to-cove",
    "at": [
     771.5,
     768.5
@@ -20133,6 +20135,7 @@
   },
   {
    "id": "burrow-east",
+   "back": "to-lookout",
    "at": [
     469.5,
     527.5
@@ -20146,6 +20149,7 @@
   },
   {
    "id": "burrow-west",
+   "back": "to-knoll",
    "at": [
     302.5,
     633.5
@@ -20159,6 +20163,7 @@
   },
   {
    "id": "gull-rookery",
+   "back": "to-kamome-gorge",
    "at": [
     710.5,
     797.5
@@ -20170,5 +20175,9 @@
    ],
    "name": "Gull Rookery"
   }
+ ],
+ "trees": [
+  {"id":"route-13-aguav","x":558.5,"z":628.5,"crop":"aguav"},
+  {"id":"route-12-iapapa","x":631.5,"z":494.5,"crop":"iapapa"}
  ]
 }

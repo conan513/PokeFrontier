@@ -869,6 +869,7 @@
  "caves": [
   {
    "id": "ruins-mouth",
+   "back": "desert-ruins",
    "at": [
     64.5,
     121.5

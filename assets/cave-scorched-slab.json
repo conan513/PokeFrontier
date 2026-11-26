@@ -957,19 +957,19 @@
  "places": [
   {
    "name": "The Slab",
-   "music": "hoenn-cave",
+   "music": "pmd-scorched-slab",
    "blurb": "A chamber under a crack in the cliff, where the sun comes straight down onto a slab of pale rock and a pool steams beside it.",
    "poly": [[184, 46], [178.2, 67.5], [162.5, 83.2], [141, 89], [119.5, 83.2], [103.8, 67.5], [98, 46], [103.8, 24.5], [119.5, 8.8], [141, 3], [162.5, 8.8], [178.2, 24.5]]
   },
   {
    "name": "Scorched Slab",
    "poly": [[4, 4], [188, 4], [188, 188], [4, 188]],
-   "music": "hoenn-cave"
+   "music": "pmd-scorched-slab"
   },
   {
    "name": "Scorched Slab B1F",
    "poly": [[196, 4], [340, 4], [340, 148], [196, 148]],
-   "music": "hoenn-cave"
+   "music": "pmd-scorched-slab"
   }
  ],
  "obstacles": [
@@ -1402,6 +1402,7 @@
   },
   {
    "id": "mere-mouth",
+   "back": "scorched-slab",
    "at": [96.5, 182.5],
    "to": "fortree",
    "toAt": [490.5, 455.5],

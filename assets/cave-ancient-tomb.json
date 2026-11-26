@@ -1051,6 +1051,7 @@
  "caves": [
   {
    "id": "tomb-door",
+   "back": "ancient-tomb",
    "at": [
     64.5,
     117.5

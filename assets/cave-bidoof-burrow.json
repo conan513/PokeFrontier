@@ -463,13 +463,13 @@
   {
    "name": "Bidoof Burrow",
    "poly": [[4, 4], [124, 4], [124, 124], [4, 124]],
-   "music": "sinnoh-cave",
+   "music": "pmd-bidoof-burrow",
    "blurb": "A tunnel the Bidoof of Twinleaf Woods dug under the hill, from the town side to the lakeshore. Low, dry, and full of chewed sticks."
   },
   {
    "name": "Bidoof Burrow B1F",
    "poly": [[132, 4], [252, 4], [252, 124], [132, 124]],
-   "music": "sinnoh-cave",
+   "music": "pmd-bidoof-burrow",
    "blurb": "A lower burrow, dug down through old roots. It is dry, and the sticks are very old."
   }
  ],
@@ -653,6 +653,7 @@
   },
   {
    "id": "town-mouth",
+   "back": "burrow-town",
    "at": [100.5, 119.5],
    "to": "twinleaf",
    "toAt": [151.5, 645.5],
@@ -660,6 +661,7 @@
   },
   {
    "id": "lake-mouth",
+   "back": "burrow-lake",
    "at": [28.5, 9.5],
    "to": "twinleaf",
    "toAt": [108.5, 373.5],

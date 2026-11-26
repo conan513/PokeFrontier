@@ -636,6 +636,7 @@
   },
   {
    "id": "to-silver-foot",
+   "back": "wmvsb9pvjkf-a",
    "at": [64.5, 7.5],
    "to": "route23",
    "toAt": [177.5, 200.5],
@@ -675,6 +676,7 @@
   },
   {
    "id": "to-west-ledge",
+   "back": "mt-silver-ledge1",
    "at": [168.5, 9.5],
    "to": "route23",
    "toAt": [56.5, 255.5],

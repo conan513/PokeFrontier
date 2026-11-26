@@ -159,32 +159,32 @@
  "places": [
   {
    "name": "The Queen's Chamber",
-   "music": "victory-road",
+   "music": "pmd-hive-hollow",
    "blurb": "The last chamber. Everything in the Hollow comes back here to sleep.",
    "poly": [[122, 38.7], [119.9, 46.7], [114, 52.6], [106, 54.7], [98, 52.6], [92.1, 46.7], [90, 38.7], [92.1, 30.7], [98, 24.8], [106, 22.7], [114, 24.8], [119.9, 30.7]]
   },
   {
    "name": "The Comb Gallery",
-   "music": "mt-moon",
+   "music": "pmd-hive-hollow-2",
    "blurb": "Terraces of comb, one above the other, each one stepped down toward the hum.",
    "poly": [[92, 74], [89.3, 84], [82, 91.3], [72, 94], [62, 91.3], [54.7, 84], [52, 74], [54.7, 64], [62, 56.7], [72, 54], [82, 56.7], [89.3, 64]]
   },
   {
    "name": "Hive Hollow Entry",
    "poly": [[4, 4], [124, 4], [124, 124], [4, 124]],
-   "music": "digletts-cave",
+   "music": "pmd-hive-hollow-3",
    "blurb": "Where the sinkhole runs into a cave. The wax walls are warm and the light is green."
   },
   {
    "name": "Hive Hollow B1F",
    "poly": [[132, 4], [252, 4], [252, 124], [132, 124]],
-   "music": "victory-road",
+   "music": "pmd-hive-hollow",
    "blurb": "Golden wax walls, dug out by the workers and left for the guards."
   },
   {
    "name": "Hive Hollow B2F",
    "poly": [[4, 132], [124, 132], [124, 252], [4, 252]],
-   "music": "victory-road",
+   "music": "pmd-hive-hollow",
    "blurb": "The old comb below the hive, sealed off long ago. Something still hums down here."
   }
  ],
@@ -809,6 +809,7 @@
   },
   {
    "id": "to-hive-hollow",
+   "back": "hive-hollow",
    "at": [12.5, 100.5],
    "to": "kanto",
    "toAt": [250.5, 132.5],

@@ -2970,7 +2970,7 @@
      767.6
     ]
    ],
-   "music": "sevii-shore",
+   "music": "pmd-sunset-reef",
    "blurb": "Coral heads a wader can walk between at low water. Everything here is either beautiful or trying to pinch you."
   },
   {
@@ -3207,7 +3207,7 @@
      631.1
     ]
    ],
-   "music": "sevii-isles",
+   "music": "pmd-coconut-grove",
    "blurb": "Knot Island's east woods, older than the town. Mind your head when the wind gets up."
   },
   {
@@ -3420,7 +3420,7 @@
      273.5
     ]
    ],
-   "music": "sinnoh-forest",
+   "music": "pmd-lostelles-dell",
    "blurb": "A mossy dell in the Berry Forest, out of the wind. A lost girl slept here once, and was found in the morning."
   },
   {
@@ -3499,7 +3499,7 @@
      680.2
     ]
    ],
-   "music": "sevii-shore",
+   "music": "pmd-treasure-beach",
    "blurb": "The east shore of Knot Island. The tide leaves combs, bottle corks and once a whole lamp."
   },
   {
@@ -3625,7 +3625,7 @@
      657
     ]
    ],
-   "music": "sevii-isles",
+   "music": "pmd-cape-brink",
    "blurb": "A bench of rock at the end of Two Island, where the wind has opinions and the old lady has an answer to each."
   },
   {
@@ -3704,7 +3704,7 @@
      439.7
     ]
    ],
-   "music": "sevii-isles",
+   "music": "pmd-bond-bridge",
    "blurb": "A boardwalk over deep water between Two Island and Three Island. Its rail was painted once, long ago."
   },
   {
@@ -3768,7 +3768,7 @@
      259.5
     ]
    ],
-   "music": "viridian-forest",
+   "music": "pmd-berry-forest",
    "blurb": "A forest of berry trees on Three Island, planted by someone who meant to come back for them."
   },
   {
@@ -3831,7 +3831,7 @@
      254
     ]
    ],
-   "music": "sevii-isles",
+   "music": "pmd-three-island",
    "blurb": "The northern shore of Three Island, where the ferries will one day call."
   },
   {
@@ -3854,7 +3854,7 @@
      640
     ]
    ],
-   "music": "sevii-isles",
+   "music": "pmd-two-island",
    "town": true,
    "blurb": "A quiet island village on a green hill, with its houses facing the sea and their backs to the weather."
   },
@@ -5019,6 +5019,7 @@
  "caves": [
   {
    "id": "ember-root",
+   "back": "hollow-out",
    "at": [
     325.5,
     398.5
@@ -5032,6 +5033,7 @@
   },
   {
    "id": "brink-west",
+   "back": "brink-west-out",
    "at": [
     746.5,
     628.5
@@ -5045,6 +5047,7 @@
   },
   {
    "id": "brink-east",
+   "back": "brink-east-out",
    "at": [
     877.5,
     606.5

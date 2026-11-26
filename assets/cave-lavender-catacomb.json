@@ -881,7 +881,7 @@
  "places": [
   {
    "name": "Lavender Catacomb",
-   "music": "pokemon-tower",
+   "music": "pmd-lavender-catacomb",
    "blurb": "The old burial passages under the Soul House hill, older than the town. They come out by the sea under Lantern Point.",
    "poly": [
     [
@@ -1225,6 +1225,7 @@
  "caves": [
   {
    "id": "to-crypt",
+   "back": "catacomb-crypt",
    "at": [
     13.5,
     20.5
@@ -1238,6 +1239,7 @@
   },
   {
    "id": "to-cove",
+   "back": "catacomb-cove",
    "at": [
     113.5,
     109.5

@@ -355,13 +355,13 @@
   {
    "name": "Mesa Cut",
    "poly": [[4, 4], [124, 4], [124, 124], [4, 124]],
-   "music": "hoenn-cave",
+   "music": "pmd-mesa-cut",
    "blurb": "A dry crack through Sandstone Mesa, banded red and yellow. Sand trickles from the roof whenever something walks overhead."
   },
   {
    "name": "Mesa Cut B1F",
    "poly": [[132, 4], [196, 4], [196, 68], [132, 68]],
-   "music": "hoenn-cave",
+   "music": "pmd-mesa-cut",
    "blurb": "Where the sand from the roof collects, in a low gallery under the banded layers."
   }
  ],
@@ -609,6 +609,7 @@
   },
   {
    "id": "south-mouth",
+   "back": "mesa-cut-south",
    "at": [20.5, 118.5],
    "to": "mauville",
    "toAt": [199.5, 261.5],
@@ -616,6 +617,7 @@
   },
   {
    "id": "desert-mouth",
+   "back": "mesa-cut-desert",
    "at": [115.5, 20.5],
    "to": "mauville",
    "toAt": [397.5, 160.5],

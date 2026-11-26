@@ -682,7 +682,7 @@
   {
    "name": "Altering Cave",
    "poly": [[4, 4], [124, 4], [124, 124], [4, 124]],
-   "music": "rock-tunnel",
+   "music": "pmd-altering-cave",
    "blurb": "A short cut under the west ridge. The creatures inside are never quite the same from one visit to the next."
   }
  ],
@@ -997,6 +997,7 @@
   },
   {
    "id": "alt-north-out",
+   "back": "altering-north",
    "at": [67.5, 10.5],
    "to": "sevii-tanoby",
    "toAt": [266, 408],
@@ -1004,6 +1005,7 @@
   },
   {
    "id": "alt-south-out",
+   "back": "altering-south",
    "at": [67.5, 118.5],
    "to": "sevii-tanoby",
    "toAt": [212.5, 598.5],

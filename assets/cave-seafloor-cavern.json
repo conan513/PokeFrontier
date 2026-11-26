@@ -3055,12 +3055,12 @@
   {
    "name": "Seafloor Cavern",
    "poly": [[0, 0], [256, 0], [256, 256], [0, 256]],
-   "music": "cave-of-origin"
+   "music": "pmd-seafloor-cavern"
   },
   {
    "name": "Seafloor Cavern B1F",
    "poly": [[264, 0], [504, 0], [504, 240], [264, 240]],
-   "music": "cave-of-origin"
+   "music": "pmd-seafloor-cavern"
   }
  ],
  "items": [
@@ -3963,6 +3963,7 @@
   },
   {
    "id": "seafloor-out",
+   "back": "seafloor-cavern",
    "at": [128.5, 248.5],
    "to": "ever-grande",
    "toAt": [576.5, 916.5],

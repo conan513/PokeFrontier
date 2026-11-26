@@ -3113,18 +3113,18 @@
   {
    "name": "Moonfall Cove",
    "poly": [[4, 4], [188, 4], [188, 188], [4, 188]],
-   "music": "johto-cave"
+   "music": "pmd-moonfall-cove"
   },
   {
    "name": "Moonfall Cove B1F",
    "poly": [[196, 4], [380, 4], [380, 188], [196, 188]],
-   "music": "johto-cave",
+   "music": "pmd-moonfall-cove",
    "blurb": "Pale steps worn smooth by the water, with a spring on the lowest one."
   },
   {
    "name": "Moonfall Cove B2F",
    "poly": [[4, 196], [188, 196], [188, 380], [4, 380]],
-   "music": "johto-cave",
+   "music": "pmd-moonfall-cove",
    "blurb": "The cellar's old well, its bricks standing in water. A great hall at the bottom, drowned to the rim."
   }
  ],
@@ -4211,9 +4211,10 @@
   },
   {
    "id": "to-hollow",
+   "back": "moonfall-cove",
    "at": [96.5, 181.5],
    "to": "new-bark",
-   "toAt": [781.5, 672.5],
+   "toAt": [796.5, 672.5],
    "name": "Moonfall Hollow"
   },
   {

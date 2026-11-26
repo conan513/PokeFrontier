@@ -769,13 +769,13 @@
   {
    "name": "Jojo Rumble Tunnel",
    "poly": [[4, 4], [124, 4], [124, 124], [4, 124]],
-   "music": "hoenn-cave",
+   "music": "pmd-jojo-rumble",
    "blurb": "A crooked tunnel under Jojo's ridge, opened by a quake and widened by Whiscash. The walls are cracked in fresh, pale lines."
   },
   {
    "name": "Jojo Rumble B1F",
    "poly": [[132, 4], [252, 4], [252, 124], [132, 124]],
-   "music": "hoenn-cave",
+   "music": "pmd-jojo-rumble",
    "blurb": "The wallow under the quake: cold water stands deep in the floor."
   }
  ],
@@ -1122,6 +1122,7 @@
   },
   {
    "id": "north",
+   "back": "jojo-rumble-north",
    "at": [64.5, 11.5],
    "to": "pacifidlog",
    "toAt": [522.5, 513.5],
@@ -1129,6 +1130,7 @@
   },
   {
    "id": "south",
+   "back": "jojo-rumble-south",
    "at": [64.5, 118.5],
    "to": "pacifidlog",
    "toAt": [530.5, 588.5],

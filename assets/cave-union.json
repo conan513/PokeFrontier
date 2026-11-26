@@ -764,6 +764,7 @@
   },
   {
    "id": "to-east",
+   "back": "union-east",
    "at": [180.5, 96.5],
    "to": "azalea",
    "toAt": [762.5, 326.5],
@@ -771,9 +772,10 @@
   },
   {
    "id": "to-west",
+   "back": "union-west",
    "at": [11.5, 99.5],
    "to": "azalea",
-   "toAt": [620.5, 352.5],
+   "toAt": [629.5, 372.5],
    "name": "Union Cave"
   },
   {

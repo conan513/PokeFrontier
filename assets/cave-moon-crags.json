@@ -657,24 +657,28 @@
   },
   {
    "id": "crag-1-west",
+   "back": "crag-1-top",
    "at": [10.5, 22.5],
    "to": "cerulean",
    "toAt": [60, 291]
   },
   {
    "id": "crag-1-east",
+   "back": "crag-1-foot",
    "at": [118.5, 22.5],
    "to": "cerulean",
    "toAt": [141.5, 330]
   },
   {
    "id": "crag-2-west",
+   "back": "crag-2-top",
    "at": [9.5, 64.5],
    "to": "cerulean",
    "toAt": [252, 389]
   },
   {
    "id": "crag-2-east",
+   "back": "crag-2-foot",
    "at": [118.5, 64.5],
    "to": "cerulean",
    "toAt": [326.5, 408.5]

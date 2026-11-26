@@ -1565,19 +1565,19 @@
   {
    "name": "Lava Tube",
    "poly": [[4, 4], [124, 4], [124, 124], [4, 124]],
-   "music": "victory-road",
+   "music": "pmd-lava-tube",
    "blurb": "A tunnel the volcano bored for itself, still warm, running from the bluff by the Mansion up to the crater."
   },
   {
    "name": "Lava Tube B1F",
    "poly": [[132, 4], [252, 4], [252, 124], [132, 124]],
-   "music": "victory-road",
+   "music": "pmd-lava-tube",
    "blurb": "The tube's older floor, cooled to grey stone. Heat still rises through the cracks."
   },
   {
    "name": "Lava Tube B2F",
    "poly": [[4, 132], [124, 132], [124, 252], [4, 252]],
-   "music": "victory-road",
+   "music": "pmd-lava-tube",
    "blurb": "The lowest chamber of the tube, a stepped pool of old lava. Mind where you step."
   }
  ],
@@ -1947,6 +1947,7 @@
   },
   {
    "id": "grotto-mouth",
+   "back": "lava-tube-grotto",
    "at": [11.5, 64.5],
    "to": "cinnabar",
    "toAt": [178.5, 899.5],
@@ -1954,6 +1955,7 @@
   },
   {
    "id": "crater-mouth",
+   "back": "lava-tube-crater",
    "at": [118.5, 64.5],
    "to": "cinnabar",
    "toAt": [232.5, 733.5],

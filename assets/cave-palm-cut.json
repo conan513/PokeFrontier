@@ -1209,7 +1209,7 @@
   {
    "name": "The Palm Cut",
    "poly": [[4, 4], [124, 4], [124, 124], [4, 124]],
-   "music": "johto-cave"
+   "music": "pmd-palm-cut"
   }
  ],
  "caves": [
@@ -1263,6 +1263,7 @@
   },
   {
    "id": "palm-south",
+   "back": "palm-cut-a",
    "at": [10.5, 60.5],
    "to": "cherrygrove",
    "toAt": [188.5, 580.5],
@@ -1270,6 +1271,7 @@
   },
   {
    "id": "palm-north",
+   "back": "palm-cut-b",
    "at": [118.5, 60.5],
    "to": "cherrygrove",
    "toAt": [150.5, 449.5],

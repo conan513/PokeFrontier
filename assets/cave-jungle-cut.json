@@ -965,13 +965,13 @@
   {
    "name": "Jungle Cut",
    "poly": [[4, 4], [124, 4], [124, 124], [4, 124]],
-   "music": "hoenn-cave",
+   "music": "pmd-jungle-cut",
    "blurb": "A root-hung tunnel under the ridge between Route 119's jungle and Rubello's hill. Rain drips through the roof the whole way, and it climbs as it goes."
   },
   {
    "name": "Jungle Cut B1F",
    "poly": [[132, 4], [252, 4], [252, 124], [132, 124]],
-   "music": "hoenn-cave",
+   "music": "pmd-jungle-cut",
    "blurb": "Roots hang over a dripping pool, and the rain finds its way down here."
   }
  ],
@@ -1154,6 +1154,7 @@
   },
   {
    "id": "west-mouth",
+   "back": "jungle-cut-west",
    "at": [11.5, 64.5],
    "to": "route119",
    "toAt": [484.5, 103.5],
@@ -1161,6 +1162,7 @@
   },
   {
    "id": "east-mouth",
+   "back": "jungle-cut-east",
    "at": [117.5, 64.5],
    "to": "route119",
    "toAt": [584.5, 72.5],

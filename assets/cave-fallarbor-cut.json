@@ -362,13 +362,13 @@
   {
    "name": "Starfall Cut",
    "poly": [[4, 4], [124, 4], [124, 124], [4, 124]],
-   "music": "hoenn-cave",
+   "music": "pmd-fallarbor-cut",
    "blurb": "A short, steep tunnel up through the rock from the scrub to the heights. Farmers use it to bring stones down to Cozmo."
   },
   {
    "name": "Starfall Cut B1F",
    "poly": [[132, 4], [220, 4], [220, 92], [132, 92]],
-   "music": "hoenn-cave",
+   "music": "pmd-fallarbor-cut",
    "blurb": "The stone pit below the cut, where the farmers’ loads come down."
   }
  ],
@@ -391,6 +391,7 @@
   },
   {
    "id": "west",
+   "back": "cut-west",
    "at": [11.5, 66.5],
    "to": "fallarbor",
    "toAt": [549.5, 560.5],
@@ -398,6 +399,7 @@
   },
   {
    "id": "east",
+   "back": "cut-east",
    "at": [116.5, 60.5],
    "to": "fallarbor",
    "toAt": [640.5, 563.5],

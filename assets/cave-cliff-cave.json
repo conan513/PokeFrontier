@@ -338,6 +338,7 @@
   },
   {
    "id": "to-cianwood-high",
+   "back": "cliff-cave-high",
    "at": [64.5, 8.5],
    "to": "cianwood",
    "toAt": [214.5, 192.5],
@@ -345,6 +346,7 @@
   },
   {
    "id": "to-cianwood-low",
+   "back": "cliff-cave-low",
    "at": [10.5, 94.5],
    "to": "cianwood",
    "toAt": [155.5, 330.5],

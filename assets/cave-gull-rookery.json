@@ -1341,32 +1341,32 @@
  "places": [
   {
    "name": "The Roost",
-   "music": "seafoam",
+   "music": "pmd-gull-rookery",
    "blurb": "The deepest part of the rookery. The old birds sleep here, and something very large sleeps with them.",
    "poly": [[116, 26], [113.3, 36], [106, 43.3], [96, 46], [86, 43.3], [78.7, 36], [76, 26], [78.7, 16], [86, 8.7], [96, 6], [106, 8.7], [113.3, 16]]
   },
   {
    "name": "Rookery Ledges",
-   "music": "seafoam",
+   "music": "pmd-gull-rookery",
    "blurb": "Terraces of wet stone with nests wedged in every crack, and a pool at the foot where the Wingull fish.",
    "poly": [[140, 100], [137.3, 110], [130, 117.3], [120, 120], [110, 117.3], [102.7, 110], [100, 100], [102.7, 90], [110, 82.7], [120, 80], [130, 82.7], [137.3, 90]]
   },
   {
    "name": "Gull Rookery",
    "poly": [[4, 4], [188, 4], [188, 188], [4, 188]],
-   "music": "seafoam",
+   "music": "pmd-gull-rookery",
    "blurb": "The cave under the gorge: a sea-roost on the cliff face, where the birds come and go across the shelf all day."
   },
   {
    "name": "Gull Rookery B1F",
    "poly": [[196, 4], [380, 4], [380, 188], [196, 188]],
-   "music": "seafoam",
+   "music": "pmd-gull-rookery",
    "blurb": "A sea cave under the roost. The tide comes in through the rock twice a day, and the birds do not come down here."
   },
   {
    "name": "Gull Rookery B2F",
    "poly": [[4, 196], [188, 196], [188, 380], [4, 380]],
-   "music": "seafoam",
+   "music": "pmd-gull-rookery",
    "blurb": "Ledges of ice and sea-stone over black water, all the way down."
   }
  ],
@@ -2694,6 +2694,7 @@
   },
   {
    "id": "to-kamome-gorge",
+   "back": "gull-rookery",
    "at": [30.5, 181.5],
    "to": "route13",
    "toAt": [710.5, 802.5],

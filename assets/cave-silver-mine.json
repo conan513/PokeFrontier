@@ -153,19 +153,19 @@
   {
    "name": "Old Silver Mine",
    "poly": [[4, 4], [124, 4], [124, 124], [4, 124]],
-   "music": "rock-tunnel",
+   "music": "pmd-silver-mine",
    "blurb": "Silver Town's worked-out mine, a cart road under the pine ridge to the head of the Route 10 canyon."
   },
   {
    "name": "Old Silver Mine B1F",
    "poly": [[132, 4], [252, 4], [252, 124], [132, 124]],
-   "music": "silver-cave",
+   "music": "pmd-silver-mine-2",
    "blurb": "The deep stepped workings, where the silver runs thin and snow drifts in from the old shafts."
   },
   {
    "name": "Old Silver Mine B2F",
    "poly": [[4, 132], [124, 132], [124, 252], [4, 252]],
-   "music": "rock-tunnel",
+   "music": "pmd-silver-mine",
    "blurb": "A long cart road under the ridge, where something big moves through the rock."
   }
  ],
@@ -1621,6 +1621,7 @@
  "caves": [
   {
    "id": "to-town",
+   "back": "silver-mine-town",
    "at": [18.5, 117.5],
    "to": "lavender",
    "toAt": [136.5, 374.5],
@@ -1628,6 +1629,7 @@
   },
   {
    "id": "to-canyon",
+   "back": "silver-mine-canyon",
    "at": [107.5, 11.5],
    "to": "lavender",
    "toAt": [240.5, 81.5],

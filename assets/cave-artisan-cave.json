@@ -813,6 +813,7 @@
   },
   {
    "id": "bluff",
+   "back": "artisan-bluff",
    "at": [30.5, 9.5],
    "to": "battle-frontier",
    "toAt": [443.5, 527.5],
@@ -820,6 +821,7 @@
   },
   {
    "id": "landing",
+   "back": "artisan-landing",
    "at": [160.5, 181.5],
    "to": "battle-frontier",
    "toAt": [131.5, 655.5],

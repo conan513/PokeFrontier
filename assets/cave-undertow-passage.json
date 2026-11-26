@@ -814,13 +814,13 @@
   {
    "name": "Undertow Passage",
    "poly": [[4, 4], [124, 4], [124, 124], [4, 124]],
-   "music": "hoenn-cave",
+   "music": "pmd-undertow-passage",
    "blurb": "A tunnel through the reef under the Race. The current booms overhead like a train that never arrives."
   },
   {
    "name": "Undertow Passage B1F",
    "poly": [[132, 4], [232, 4], [232, 104], [132, 104]],
-   "music": "hoenn-cave",
+   "music": "pmd-undertow-passage",
    "blurb": "The current's floor: deep water over old stone, and the Race's boom coming down through the rock."
   }
  ],
@@ -912,6 +912,7 @@
   },
   {
    "id": "up-west",
+   "back": "undertow-west",
    "at": [10.5, 72.5],
    "to": "southern-island",
    "toAt": [726.5, 151.5],
@@ -919,6 +920,7 @@
   },
   {
    "id": "up-east",
+   "back": "undertow-east",
    "at": [117.5, 56.5],
    "to": "southern-island",
    "toAt": [800.5, 109.5],

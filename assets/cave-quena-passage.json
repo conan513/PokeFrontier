@@ -400,7 +400,7 @@
   {
    "name": "Quena Passage",
    "poly": [[4, 4], [124, 4], [124, 124], [4, 124]],
-   "music": "johto-cave"
+   "music": "pmd-quena-passage"
   }
  ],
  "items": [
@@ -689,6 +689,7 @@
   },
   {
    "id": "pasture",
+   "back": "quena-passage-north",
    "at": [11.5, 104.5],
    "to": "whitestone",
    "toAt": [206.5, 380.5],
@@ -696,6 +697,7 @@
   },
   {
    "id": "lowland",
+   "back": "quena-passage-south",
    "at": [108.5, 9.5],
    "to": "whitestone",
    "toAt": [300.5, 712.5],

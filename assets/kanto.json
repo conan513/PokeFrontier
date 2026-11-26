@@ -43133,7 +43133,7 @@
   },
   {
    "name": "Hive Hollow",
-   "music": "sinnoh-forest",
+   "music": "pmd-hive-hollow-woods",
    "poly": [
     [
      272,
@@ -45490,6 +45490,7 @@
  "caves": [
   {
    "id": "saffron-tunnel",
+   "back": "west",
    "at": [
     945.5,
     461
@@ -45503,6 +45504,7 @@
   },
   {
    "id": "ridge-west",
+   "back": "to-ridgeside",
    "at": [
     661.5,
     549.5
@@ -45516,6 +45518,7 @@
   },
   {
    "id": "ridge-east",
+   "back": "to-hop",
    "at": [
     723.5,
     554.5
@@ -45529,6 +45532,7 @@
   },
   {
    "id": "hideaway-north",
+   "back": "to-terracotta",
    "at": [
     176.5,
     667.5
@@ -45542,6 +45546,7 @@
   },
   {
    "id": "hideaway-south",
+   "back": "to-cove",
    "at": [
     231,
     836
@@ -45555,6 +45560,7 @@
   },
   {
    "id": "hive-hollow",
+   "back": "to-hive-hollow",
    "at": [
     250.5,
     137.5
@@ -45568,6 +45574,7 @@
   },
   {
    "id": "secret-bases-viridian",
+   "back": "to-viridian",
    "at": [
     339.5,
     252.5
@@ -45634,5 +45641,10 @@
     55.5
    ]
   }
+ ],
+ "trees": [
+  {"id":"burrow-terraces-oran","x":383.5,"z":448.5,"crop":"oran"},
+  {"id":"ridgeside-pecha","x":602.5,"z":558.5,"crop":"pecha"},
+  {"id":"route-22-cheri","x":315.5,"z":261.5,"crop":"cheri"}
  ]
 }

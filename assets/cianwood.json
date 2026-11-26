@@ -15026,7 +15026,7 @@
   },
   {
    "name": "Blue Point Isle",
-   "music": "johto-route40",
+   "music": "pmd-blue-point-isle",
    "poly": [
     [
      555,
@@ -15089,7 +15089,7 @@
   },
   {
    "name": "Grand Safari Zone",
-   "music": "johto-route40",
+   "music": "pmd-grand-safari-zone",
    "poly": [
     [
      879,
@@ -15207,7 +15207,7 @@
   },
   {
    "name": "Whirl Islands",
-   "music": "johto-route40",
+   "music": "pmd-whirl-islands",
    "poly": [
     [
      782.5,
@@ -15270,7 +15270,7 @@
   },
   {
    "name": "Red Rock Isle",
-   "music": "johto-route40",
+   "music": "pmd-red-rock-isle",
    "poly": [
     [
      272,
@@ -15333,7 +15333,7 @@
   },
   {
    "name": "Yellow Rock Isle",
-   "music": "johto-route40",
+   "music": "pmd-yellow-rock-isle",
    "poly": [
     [
      367,
@@ -15396,7 +15396,7 @@
   },
   {
    "name": "Silver Rock Isle",
-   "music": "johto-route40",
+   "music": "pmd-silver-rock-isle",
    "poly": [
     [
      467.5,
@@ -15460,7 +15460,7 @@
   {
    "name": "Bluefin Island",
    "town": true,
-   "music": "johto-route40",
+   "music": "pmd-bluefin-island",
    "poly": [
     [
      315.5,
@@ -15715,7 +15715,7 @@
   },
   {
    "name": "Ogi Island",
-   "music": "johto-route40",
+   "music": "pmd-ogi-island",
    "poly": [
     [
      995,
@@ -15778,7 +15778,7 @@
   },
   {
    "name": "Inland Isle",
-   "music": "johto-route40",
+   "music": "pmd-inland-isle",
    "poly": [
     [
      972.5,
@@ -15905,7 +15905,7 @@
   },
   {
    "name": "Blue Lagoon",
-   "music": "johto-route40",
+   "music": "pmd-blue-lagoon",
    "poly": [
     [
      929.5,
@@ -16878,6 +16878,7 @@
  "caves": [
   {
    "id": "cliff-cave-low",
+   "back": "to-cianwood-low",
    "at": [
     160.5,
     330.5
@@ -16891,6 +16892,7 @@
   },
   {
    "id": "cliff-cave-high",
+   "back": "to-cianwood-high",
    "at": [
     214,
     186
@@ -17202,5 +17204,9 @@
     "bush"
    ]
   }
+ ],
+ "trees": [
+  {"id":"cianwood-figy","x":881.5,"z":748.5,"crop":"figy"},
+  {"id":"red-rock-isle-aspear","x":232.5,"z":647.5,"crop":"aspear"}
  ]
 }

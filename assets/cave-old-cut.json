@@ -573,13 +573,13 @@
   {
    "name": "The Old Cut",
    "poly": [[4, 4], [124, 4], [124, 124], [4, 124]],
-   "music": "rock-tunnel",
+   "music": "pmd-old-cut",
    "blurb": "The lamplighters' old tunnel under the mountain, from Hearth Springs to Route 10."
   },
   {
    "name": "The Old Cut B1F",
    "poly": [[132, 4], [252, 4], [252, 124], [132, 124]],
-   "music": "rock-tunnel",
+   "music": "pmd-old-cut",
    "blurb": "The lamplighters' older workings below the cut, where the first pick marks are. Dark in places."
   }
  ],
@@ -663,6 +663,7 @@
   },
   {
    "id": "west-mouth",
+   "back": "old-cut-west",
    "at": [11.5, 65.5],
    "to": "rock-tunnel",
    "toAt": [288.5, 601.5],
@@ -670,9 +671,10 @@
   },
   {
    "id": "east-mouth",
+   "back": "old-cut-east",
    "at": [116.5, 64.5],
    "to": "rock-tunnel",
-   "toAt": [550.5, 526.5],
+   "toAt": [550.5, 539.5],
    "name": "Route 10"
   },
   {

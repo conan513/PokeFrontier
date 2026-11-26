@@ -64,7 +64,7 @@
   {
    "name": "Hedgerow Burrow",
    "poly": [[4, 4], [60, 4], [60, 60], [4, 60]],
-   "music": "digletts-cave",
+   "music": "pmd-hedgerow",
    "blurb": "A Diglett run under the hedgerows, from Burrow Knoll to the Lookout's foot. Quicker than the maze, if you don't mind the dark."
   }
  ],
@@ -186,6 +186,7 @@
   },
   {
    "id": "to-knoll",
+   "back": "burrow-west",
    "at": [10.5, 32.5],
    "to": "route13",
    "toAt": [302.5, 640.5],
@@ -193,6 +194,7 @@
   },
   {
    "id": "to-lookout",
+   "back": "burrow-east",
    "at": [54.5, 30.5],
    "to": "route13",
    "toAt": [469.5, 519.5],

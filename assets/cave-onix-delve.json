@@ -1633,32 +1633,32 @@
  "places": [
   {
    "name": "Onix Delve",
-   "music": "rock-tunnel",
+   "music": "pmd-onix-delve",
    "blurb": "The old workings under the Pewter Quarry, where a sleeping Onix is said to lie.",
    "poly": [[108.5, 90.5], [105.8, 100.5], [98.5, 107.8], [88.5, 110.5], [78.5, 107.8], [71.2, 100.5], [68.5, 90.5], [71.2, 80.5], [78.5, 73.2], [88.5, 70.5], [98.5, 73.2], [105.8, 80.5]]
   },
   {
    "name": "The Fossil Seam",
-   "music": "rock-tunnel",
+   "music": "pmd-onix-delve",
    "blurb": "The deepest floor of the quarry, stacked with the pages of a very old sea.",
    "poly": [[170.5, 146.4], [167.8, 156.4], [160.5, 163.7], [150.5, 166.4], [140.5, 163.7], [133.2, 156.4], [130.5, 146.4], [133.2, 136.4], [140.5, 129.1], [150.5, 126.4], [160.5, 129.1], [167.8, 136.4]]
   },
   {
    "name": "Bone Gallery",
-   "music": "rock-tunnel",
+   "music": "pmd-onix-delve",
    "blurb": "Old bones laid in rows by someone patient. Nothing here has moved in a long time.",
    "poly": [[130.1, 70.1], [128.2, 77.1], [123.1, 82.2], [116.1, 84.1], [109.1, 82.2], [104, 77.1], [102.1, 70.1], [104, 63.1], [109.1, 58], [116.1, 56.1], [123.1, 58], [128.2, 63.1]]
   },
   {
    "name": "Onix Delve",
    "poly": [[4, 4], [188, 4], [188, 188], [4, 188]],
-   "music": "rock-tunnel",
+   "music": "pmd-onix-delve",
    "blurb": "A mine's first cut, shored with rotten timber and left quiet on purpose."
   },
   {
    "name": "Onix Delve B1F",
    "poly": [[196, 4], [380, 4], [380, 188], [196, 188]],
-   "music": "rock-tunnel",
+   "music": "pmd-onix-delve",
    "blurb": "Great bores wind down through the rock, worn smooth by something very long."
   }
  ],
@@ -2290,6 +2290,7 @@
   },
   {
    "id": "quarry-mouth",
+   "back": "onix-delve",
    "at": [11.5, 96.5],
    "to": "pewter",
    "toAt": [196.5, 582.5],

@@ -119,7 +119,7 @@ export function safeStatic(req, res) {
 
   fs.stat(file, (err, stat) => {
     if (err || !stat.isFile()) {
-      if (pathname.startsWith("/assets/") || pathname.startsWith("/fonts/") || pathname.endsWith(".json")) {
+      if (pathname.startsWith("/assets/") || pathname.startsWith("/fonts/") || pathname.startsWith("/maps/") || pathname.endsWith(".json")) {
         const hashedAsset = pathname.startsWith("/assets/")
           && !/-\d+\.[^.]+$/.test(path.basename(pathname))
           && /-[A-Za-z0-9_-]{8}\.[^.]+$/.test(path.basename(pathname))
@@ -134,7 +134,7 @@ export function safeStatic(req, res) {
             return;
           }
           const ext = path.extname(pathname);
-          const types = { ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json", ".woff": "font/woff", ".svg": "image/svg+xml" };
+          const types = { ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json", ".png": "image/png", ".webp": "image/webp", ".woff": "font/woff", ".svg": "image/svg+xml" };
           const gzip = acceptsGzip(req, ext);
           res.writeHead(200, {
             ...SECURITY_HEADERS,

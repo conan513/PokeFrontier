@@ -2074,18 +2074,18 @@
   {
    "name": "Ursaring's Den",
    "poly": [[4, 4], [188, 4], [188, 188], [4, 188]],
-   "music": "johto-cave"
+   "music": "pmd-ursaring-hollow"
   },
   {
    "name": "Ursaring's Den B2F",
    "poly": [[196, 4], [376, 4], [376, 184], [196, 184]],
-   "music": "johto-cave",
+   "music": "pmd-ursaring-hollow",
    "blurb": "The ledges of the den, one under the other. The bears sleep in the hollows where the rock is dry."
   },
   {
    "name": "Ursaring's Den B3F",
    "poly": [[4, 196], [184, 196], [184, 376], [4, 376]],
-   "music": "johto-cave",
+   "music": "pmd-ursaring-hollow",
    "blurb": "The bears keep the bottom: a great dry hall where the Ursaring sleep through the day."
   }
  ],
@@ -2789,6 +2789,7 @@
   },
   {
    "id": "den-out",
+   "back": "hollow-den",
    "at": [96.5, 10.5],
    "to": "goldenrod",
    "toAt": [496.5, 259.5],

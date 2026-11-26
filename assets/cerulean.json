@@ -22743,7 +22743,7 @@
      713
     ]
    ],
-   "music": "viridian-forest",
+   "music": "pmd-hedgewood-dell",
    "blurb": "A sunken meadow in the middle of Hedgewood. The trail drops into it through the trees, and the Bellsprout sway there to a tune only they can hear."
   },
   {
@@ -23270,7 +23270,7 @@
   },
   {
    "name": "Hedgewood",
-   "music": "sinnoh-forest",
+   "music": "pmd-hedgewood",
    "poly": [
     [
      752,
@@ -23388,7 +23388,7 @@
   },
   {
    "name": "The Mistfold",
-   "music": "viridian-forest",
+   "music": "pmd-the-mistfold",
    "climate": "mist",
    "poly": [
     [
@@ -23453,7 +23453,7 @@
      960
     ]
    ],
-   "music": "sinnoh-forest",
+   "music": "pmd-leaf-forest",
    "blurb": "A deep green wood where Grass Pokémon grow faster than anywhere else. Some say the light under these leaves can make one evolve all at once.",
    "canopy": "viridian"
   }
@@ -24850,6 +24850,7 @@
  "caves": [
   {
    "id": "moon-east",
+   "back": "east-mouth",
    "at": [
     418.5,
     360.5
@@ -24863,6 +24864,7 @@
   },
   {
    "id": "crag-1-top",
+   "back": "crag-1-west",
    "at": [
     64,
     284
@@ -24876,6 +24878,7 @@
   },
   {
    "id": "crag-1-foot",
+   "back": "crag-1-east",
    "at": [
     143,
     327.5
@@ -24889,6 +24892,7 @@
   },
   {
    "id": "crag-2-top",
+   "back": "crag-2-west",
    "at": [
     258,
     383.5
@@ -24902,6 +24906,7 @@
   },
   {
    "id": "crag-2-foot",
+   "back": "crag-2-east",
    "at": [
     326,
     402
@@ -24915,6 +24920,7 @@
   },
   {
    "id": "unknown-dungeon",
+   "back": "mouth",
    "at": [
     380.5,
     356.5
@@ -24928,6 +24934,7 @@
   },
   {
    "id": "heights-north",
+   "back": "north",
    "at": [
     905,
     232
@@ -24941,6 +24948,7 @@
   },
   {
    "id": "heights-south",
+   "back": "south",
    "at": [
     912.5,
     369.5
@@ -24954,6 +24962,7 @@
   },
   {
    "id": "blue-cenote",
+   "back": "cenote-out",
    "at": [
     428,
     905
@@ -24965,5 +24974,9 @@
    ],
    "name": "The Blue Cenote"
   }
+ ],
+ "trees": [
+  {"id":"route-9-aspear","x":947.5,"z":383.5,"crop":"aspear"},
+  {"id":"route-9-persim","x":838.5,"z":390.5,"crop":"persim"}
  ]
 }

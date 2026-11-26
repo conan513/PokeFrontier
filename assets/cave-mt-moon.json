@@ -6986,6 +6986,7 @@
   },
   {
    "id": "west-mouth",
+   "back": "mt-moon-west",
    "at": [6.5, 278.5],
    "to": "pewter",
    "toAt": [884, 330],
@@ -6993,6 +6994,7 @@
   },
   {
    "id": "east-mouth",
+   "back": "moon-east",
    "at": [333.5, 68.5],
    "to": "cerulean",
    "toAt": [417.5, 371],

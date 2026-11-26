@@ -16623,6 +16623,7 @@
  "caves": [
   {
    "id": "ravaged-south",
+   "back": "south-mouth",
    "at": [
     624.5,
     373.5
@@ -16636,6 +16637,7 @@
   },
   {
    "id": "ravaged-north",
+   "back": "north-mouth",
    "at": [
     619.5,
     314.5
@@ -16649,6 +16651,7 @@
   },
   {
    "id": "seacut-low",
+   "back": "low-mouth",
    "at": [
     174.5,
     214.5
@@ -16662,6 +16665,7 @@
   },
   {
    "id": "seacut-high",
+   "back": "high-mouth",
    "at": [
     228.5,
     206.5
@@ -16675,6 +16679,7 @@
   },
   {
    "id": "gracidea-hollow",
+   "back": "meadow-mouth",
    "at": [
     649.5,
     26.5

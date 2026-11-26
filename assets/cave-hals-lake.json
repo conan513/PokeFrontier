@@ -1224,12 +1224,12 @@
   {
    "name": "Hal's Hollow",
    "poly": [[4, 4], [188, 4], [188, 188], [4, 188]],
-   "music": "sealed-chamber"
+   "music": "pmd-hals-lake"
   },
   {
    "name": "Hal's Hollow B1F",
    "poly": [[196, 4], [380, 4], [380, 188], [196, 188]],
-   "music": "sealed-chamber"
+   "music": "pmd-hals-lake"
   }
  ],
  "items": [
@@ -1523,6 +1523,7 @@
   },
   {
    "id": "out",
+   "back": "hals-lake",
    "at": [30.5, 180.5],
    "to": "sootopolis",
    "toAt": [513.5, 742.5],

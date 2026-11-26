@@ -466,6 +466,7 @@
   },
   {
    "id": "onix-north-out",
+   "back": "onix-north",
    "at": [64.5, 9.5],
    "to": "goldenrod",
    "toAt": [544.5, 850.5],
@@ -473,6 +474,7 @@
   },
   {
    "id": "onix-south-out",
+   "back": "onix-south",
    "at": [64.5, 181.5],
    "to": "azalea",
    "toAt": [534.5, 40.5],
@@ -622,7 +624,7 @@
   {
    "name": "Onix Tunnel",
    "poly": [[4, 4], [124, 4], [124, 188], [4, 188]],
-   "music": "mt-moon",
+   "music": "pmd-onix-tunnel",
    "blurb": "A long bore through the rock between Ilex Forest and Goldenrod, worn smooth by the Onix that dug it."
   }
  ],

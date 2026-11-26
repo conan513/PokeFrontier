@@ -505,7 +505,7 @@
  "places": [
   {
    "name": "Fighters' Gate",
-   "music": "sinnoh-victory-road",
+   "music": "pmd-fighters-hall",
    "poly": [
     [8, 44],
     [64, 44],
@@ -516,7 +516,7 @@
   },
   {
    "name": "The Sparring Floor",
-   "music": "sinnoh-victory-road",
+   "music": "pmd-fighters-hall",
    "poly": [
     [84, 72],
     [126, 72],
@@ -527,7 +527,7 @@
   },
   {
    "name": "Hitmon Walk",
-   "music": "sinnoh-victory-road",
+   "music": "pmd-fighters-hall",
    "poly": [
     [104, 110],
     [124, 110],
@@ -542,7 +542,7 @@
   },
   {
    "name": "The Deep Dojo",
-   "music": "sinnoh-victory-road",
+   "music": "pmd-fighters-hall",
    "poly": [
     [136, 148],
     [184, 148],
@@ -716,6 +716,7 @@
  "caves": [
   {
    "id": "slot-mouth",
+   "back": "sparring-slot",
    "at": [
     8.5,
     96.5

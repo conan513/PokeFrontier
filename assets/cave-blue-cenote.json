@@ -368,38 +368,38 @@
  "places": [
   {
    "name": "The Last Shore",
-   "music": "seafoam",
+   "music": "pmd-blue-cenote",
    "blurb": "The end of the den: a shelf at the edge of the deepest water, where a stone glints in the shallows.",
    "poly": [[115, 24], [113.3, 30.5], [108.5, 35.3], [102, 37], [95.5, 35.3], [90.7, 30.5], [89, 24], [90.7, 17.5], [95.5, 12.7], [102, 11], [108.5, 12.7], [113.3, 17.5]]
   },
   {
    "name": "Lapras Pool",
-   "music": "seafoam",
+   "music": "pmd-blue-cenote",
    "blurb": "A deep, still pool at the bottom of the den. Something very large moves under the surface, then does not move again.",
    "poly": [[86, 34], [83.3, 44], [76, 51.3], [66, 54], [56, 51.3], [48.7, 44], [46, 34], [48.7, 24], [56, 16.7], [66, 14], [76, 16.7], [83.3, 24]]
   },
   {
    "name": "Psyduck Ledge",
-   "music": "seafoam",
+   "music": "pmd-blue-cenote",
    "blurb": "A wet shelf where Psyduck sit with their heads in their paws, and nobody has the nerve to ask why.",
    "poly": [[44, 56], [41.9, 64], [36, 69.9], [28, 72], [20, 69.9], [14.1, 64], [12, 56], [14.1, 48], [20, 42.1], [28, 40], [36, 42.1], [41.9, 48]]
   },
   {
    "name": "The Blue Cenote",
    "poly": [[4, 4], [124, 4], [124, 124], [4, 124]],
-   "music": "seafoam",
+   "music": "pmd-blue-cenote",
    "blurb": "Cold air comes down from the sinkhole, and a passage of wet rock leads down into the water."
   },
   {
    "name": "The Blue Cenote B1F",
    "poly": [[132, 4], [252, 4], [252, 124], [132, 124]],
-   "music": "seafoam",
+   "music": "pmd-blue-cenote",
    "blurb": "Flooded galleries under the sinkhole. The cold water comes down from above and does not go back up."
   },
   {
    "name": "The Blue Cenote B2F",
    "poly": [[4, 132], [124, 132], [124, 252], [4, 252]],
-   "music": "seafoam",
+   "music": "pmd-blue-cenote",
    "blurb": "The old shore at the bottom of the cenote, where sea-worn stone holds tide pools in rings."
   }
  ],
@@ -963,6 +963,7 @@
   },
   {
    "id": "cenote-out",
+   "back": "blue-cenote",
    "at": [64.5, 118.5],
    "to": "cerulean",
    "toAt": [428.5, 902.5],

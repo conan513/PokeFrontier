@@ -715,13 +715,13 @@
   {
    "name": "The Castaway Tunnel",
    "poly": [[4, 4], [124, 4], [124, 124], [4, 124]],
-   "music": "hoenn-cave",
+   "music": "pmd-castaway-tunnel",
    "blurb": "A tunnel under the whirlpool ring, from the knoll on Wailmer Island to the cay at Wailord's Reach. The sea booms overhead. Halfway along, a drop you can only take one way: out."
   },
   {
    "name": "The Castaway Tunnel B1F",
    "poly": [[132, 4], [252, 4], [252, 124], [132, 124]],
-   "music": "hoenn-cave",
+   "music": "pmd-castaway-tunnel",
    "blurb": "The sunken channel under the reef, where the drop from the tunnel comes down into deep, cold water."
   }
  ],
@@ -869,6 +869,7 @@
   },
   {
    "id": "island",
+   "back": "castaway-island",
    "at": [64.5, 11.5],
    "to": "battle-frontier",
    "toAt": [767.5, 302.5],
@@ -876,6 +877,7 @@
   },
   {
    "id": "reef",
+   "back": "castaway-reef",
    "at": [64.5, 116.5],
    "to": "battle-frontier",
    "toAt": [853.5, 328.5],

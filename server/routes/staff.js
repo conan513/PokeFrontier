@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import { mutedUsers, cosmeticsDrafts, cosmetics, editDrafts, workshopDrafts, workshopSubmissions, mapBackups, rewardPoints, users, saves, characters, economy, reports, worldEdits, saveMap, rooms } from "../state.js";
+import { mutedUsers, cosmeticsDrafts, cosmetics, editDrafts, workshopDrafts, workshopSubmissions, mapBackups, rewardPoints, users, saves, characters, economy, reports, worldEdits, saveMap, rooms, mailQueue } from "../state.js";
 import { json, auth, isStaff } from "../utils.js";
 import { notifyPlayer, broadcastToRoom } from "../rooms.js";
 
@@ -491,48 +491,131 @@ export async function handleStaffRoutes(req, res, url, body) {
     return;
   }
 
+  const RP_WARES = [
+    { id: "rareCandy5", item: "rareCandy", n: 5, cost: 15 },
+    { id: "ultraBall10", item: "ultraBall", n: 10, cost: 10 },
+    { id: "ppMax", item: "ppMax", n: 1, cost: 25 },
+    { id: "abilityPatch", item: "abilityPatch", n: 1, cost: 40 },
+    { id: "masterBall", item: "masterBall", n: 1, cost: 100 },
+  ];
+
   if (url.pathname === "/api/mail" && req.method === "GET") {
-    json(res, 200, { ok: true, n: 0, msgs: [] });
+    const account = auth(req);
+    if (!account) { json(res, 200, { ok: true, n: 0, msgs: [] }); return; }
+    const charId = url.searchParams.get("char") ?? "";
+    const userKey = account.username.toLowerCase();
+    const charMsgs = charId ? (mailQueue.get(charId) ?? []) : [];
+    const userMsgs = mailQueue.get(`user:${userKey}`) ?? [];
+    const all = [...charMsgs, ...userMsgs];
+    json(res, 200, { ok: true, n: all.length, msgs: all });
     return;
   }
 
   if (url.pathname === "/api/claim" && req.method === "POST") {
-    json(res, 200, { ok: true, msgs: [] });
+    const account = auth(req);
+    if (!account) { json(res, 401, { reason: "login required" }); return; }
+    const charId = String(body?.char ?? "");
+    const rev = Number(body?.rev ?? Date.now()) + 1;
+    const userKey = account.username.toLowerCase();
+    const charMsgs = charId ? (mailQueue.get(charId) ?? []) : [];
+    const userMsgs = mailQueue.get(`user:${userKey}`) ?? [];
+    const claimed = [...charMsgs, ...userMsgs].map((m, idx) => ({
+      t: "settled",
+      id: m.id || `mail_${Date.now()}_${idx}`,
+      why: m.why || "mail",
+      delta: m.delta || {},
+      rev: rev + idx,
+      mail: true,
+    }));
+    if (charId && charMsgs.length) { mailQueue.delete(charId); }
+    if (userMsgs.length) { mailQueue.delete(`user:${userKey}`); }
+    if (claimed.length) saveMap("mail-queue", mailQueue);
+    json(res, 200, { ok: true, msgs: claimed });
     return;
   }
 
   if (url.pathname.startsWith("/api/rp")) {
     const account = auth(req);
     const username = account?.username?.toLowerCase() ?? "anonymous";
+    const getRpRecord = (u) => {
+      const rec = rewardPoints.get(u) ?? { rp: 100, tiers: [], referred: 0, told: false };
+      return { rp: rec.rp ?? 100, tiers: rec.tiers ?? [], referred: rec.referred ?? 0, told: !!rec.told, ...(rec.referredBy ? { referredBy: rec.referredBy } : {}) };
+    };
     if (url.pathname === "/api/rp" && req.method === "GET") {
-      const rpData = rewardPoints.get(username) ?? { rp: 100, tiers: [] };
-      json(res, 200, { ok: true, ...rpData });
+      json(res, 200, { ok: true, ...getRpRecord(username), wares: RP_WARES });
       return;
     }
     if (url.pathname === "/api/rp/buy" && req.method === "POST") {
-      const current = rewardPoints.get(username) ?? { rp: 100, tiers: [] };
-      const cost = Number(body?.cost ?? 0);
-      current.rp = Math.max(0, (current.rp ?? 100) - cost);
+      if (!account) { json(res, 401, { reason: "login required" }); return; }
+      const itemId = String(body?.id ?? "");
+      const ware = RP_WARES.find((w) => w.id === itemId);
+      const current = getRpRecord(username);
+      const cost = ware ? ware.cost : Math.max(0, Number(body?.cost ?? 0));
+      if (!ware && cost <= 0) {
+        json(res, 400, { reason: "Unknown RP item." });
+        return;
+      }
+      if (current.rp < cost) {
+        json(res, 400, { reason: "Not enough RP." });
+        return;
+      }
+      current.rp -= cost;
       rewardPoints.set(username, current);
       saveMap("rp", rewardPoints);
-      json(res, 200, { ok: true, rp: current.rp });
+      if (ware?.item) {
+        const key = `user:${username}`;
+        const pending = mailQueue.get(key) ?? [];
+        pending.push({
+          id: `rp_${Date.now()}_${crypto.randomBytes(4).toString("hex")}`,
+          why: `RP shop: ${ware.item}`,
+          delta: { items: { [ware.item]: ware.n ?? 1 } },
+        });
+        mailQueue.set(key, pending);
+        saveMap("mail-queue", mailQueue);
+      }
+      json(res, 200, { ok: true, ...current, wares: RP_WARES });
       return;
     }
     if (url.pathname === "/api/rp/referrer" && req.method === "POST") {
-      json(res, 200, { ok: true });
+      if (!account) { json(res, 401, { reason: "login required" }); return; }
+      const targetRaw = String(body?.user ?? "").trim();
+      const targetKey = targetRaw.toLowerCase();
+      if (!targetKey || targetKey === username) {
+        json(res, 400, { reason: "Invalid referrer." });
+        return;
+      }
+      const targetUser = users.get(targetKey);
+      if (!targetUser) {
+        json(res, 404, { reason: "Trainer not found." });
+        return;
+      }
+      const current = getRpRecord(username);
+      if (current.referredBy) {
+        json(res, 400, { reason: "Referrer already set." });
+        return;
+      }
+      current.referredBy = targetUser.username;
+      rewardPoints.set(username, current);
+      const refRec = getRpRecord(targetKey);
+      refRec.rp += 25;
+      refRec.referred = (refRec.referred || 0) + 1;
+      rewardPoints.set(targetKey, refRec);
+      saveMap("rp", rewardPoints);
+      json(res, 200, { ok: true, ...current, named: targetUser.username, wares: RP_WARES });
       return;
     }
     if (url.pathname === "/api/rp/told" && req.method === "GET") {
-      json(res, 200, { ok: true, count: 0 });
+      const current = getRpRecord(username);
+      json(res, 200, { ok: true, count: current.referred || 0 });
       return;
     }
     if (url.pathname === "/api/rp/told" && req.method === "POST") {
       if (!account) { json(res, 401, { reason: "login required" }); return; }
-      const current = rewardPoints.get(username) ?? { rp: 100, tiers: [] };
+      const current = getRpRecord(username);
       current.told = true;
       rewardPoints.set(username, current);
       saveMap("rp", rewardPoints);
-      json(res, 200, { ok: true });
+      json(res, 200, { ok: true, ...current, wares: RP_WARES });
       return;
     }
   }

@@ -83,6 +83,7 @@ Working:
 - static browser asset hosting
 - client workshop drafts and submission review
 - account-box search and party-board listing
+- Oak/Elm quest items are settled into the inventory and cloud save; legacy completions are backfilled once after server restart and reconnect
 
 Still incomplete compared with the original backend:
 

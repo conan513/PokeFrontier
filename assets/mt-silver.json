@@ -3860,6 +3860,7 @@
  "caves": [
   {
    "id": "silver-summit",
+   "back": "silver-summit-out",
    "at": [
     687.5,
     706.5
@@ -3873,6 +3874,7 @@
   },
   {
    "id": "silver-tunnel-west",
+   "back": "to-silver-west",
    "at": [
     366.5,
     475.5
@@ -3886,6 +3888,7 @@
   },
   {
    "id": "silver-tunnel-east",
+   "back": "to-silver-east",
    "at": [
     932.5,
     457.5
@@ -3997,5 +4000,8 @@
     ]
    ]
   }
+ ],
+ "trees": [
+  {"id":"mt-silver-lum","x":762.5,"z":751.5,"crop":"lum"}
  ]
 }

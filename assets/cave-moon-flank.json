@@ -269,24 +269,28 @@
   },
   {
    "id": "crack-1-west",
+   "back": "flank-1-in",
    "at": [9.5, 102.5],
    "to": "pewter",
    "toAt": [972, 447]
   },
   {
    "id": "crack-1-east",
+   "back": "flank-1-out",
    "at": [118.5, 72.5],
    "to": "pewter",
    "toAt": [986.5, 413.5]
   },
   {
    "id": "crack-2-west",
+   "back": "flank-2-in",
    "at": [9.5, 30.5],
    "to": "pewter",
-   "toAt": [998.5, 340.5]
+   "toAt": [1014.5, 337.5]
   },
   {
    "id": "crack-2-east",
+   "back": "flank-2-out",
    "at": [117.5, 20.5],
    "to": "pewter",
    "toAt": [1001.5, 289.5]

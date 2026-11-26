@@ -659,13 +659,13 @@
   {
    "name": "Tide Chamber",
    "poly": [[4, 4], [124, 4], [124, 124], [4, 124]],
-   "music": "sealed-chamber",
+   "music": "pmd-tide-chamber",
    "blurb": "A chamber under the spire where the sea breathes in and out through the rock. Its walls are covered in rows of raised dots."
   },
   {
    "name": "Tide Chamber B1F",
    "poly": [[132, 4], [232, 4], [232, 104], [132, 104]],
-   "music": "sealed-chamber",
+   "music": "pmd-tide-chamber",
    "blurb": "The sleepers' gallery: three shapes cut in the rock, one of stone, one of ice, one of iron."
   }
  ],
@@ -884,6 +884,7 @@
   },
   {
    "id": "isle-mouth",
+   "back": "tide-chamber",
    "at": [64.5, 117.5],
    "to": "littleroot",
    "toAt": [766.5, 783.5],

@@ -866,6 +866,7 @@
   },
   {
    "id": "rt-west",
+   "back": "rusturf-west",
    "at": [10.5, 64.5],
    "to": "rustboro",
    "toAt": [569.5, 252.5],
@@ -873,6 +874,7 @@
   },
   {
    "id": "rt-east",
+   "back": "rusturf-east",
    "at": [181.5, 82.5],
    "to": "rustboro",
    "toAt": [691.5, 307.5],

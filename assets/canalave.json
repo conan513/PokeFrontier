@@ -12878,6 +12878,7 @@
  "caves": [
   {
    "id": "culvert-west",
+   "back": "west-mouth",
    "at": [
     250.5,
     214.5
@@ -12891,6 +12892,7 @@
   },
   {
    "id": "culvert-east",
+   "back": "east-mouth",
    "at": [
     340.5,
     214.5
@@ -12904,6 +12906,7 @@
   },
   {
    "id": "adit-west",
+   "back": "moor-mouth",
    "at": [
     753.5,
     720.5
@@ -12917,6 +12920,7 @@
   },
   {
    "id": "adit-east",
+   "back": "route205-mouth",
    "at": [
     787.5,
     757.5
@@ -12930,6 +12934,7 @@
   },
   {
    "id": "crescent-grotto",
+   "back": "island-mouth",
    "at": [
     52.5,
     762.5

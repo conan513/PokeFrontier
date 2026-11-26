@@ -154,7 +154,7 @@
   {
    "name": "Camp Cut",
    "poly": [[4, 4], [60, 4], [60, 60], [4, 60]],
-   "music": "hoenn-cave",
+   "music": "pmd-camp-cut",
    "blurb": "A crack through Camp Bluff that the campers swear they found first."
   }
  ],
@@ -186,6 +186,7 @@
  "caves": [
   {
    "id": "cut-village",
+   "back": "camp-cut-village",
    "at": [20.5, 48.5],
    "to": "ever-grande",
    "toAt": [770.5, 581.5],
@@ -193,6 +194,7 @@
   },
   {
    "id": "cut-cove",
+   "back": "camp-cut-cove",
    "at": [44.5, 12.5],
    "to": "ever-grande",
    "toAt": [775.5, 539.5],

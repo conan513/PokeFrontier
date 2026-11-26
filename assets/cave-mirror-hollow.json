@@ -759,13 +759,13 @@
   {
    "name": "Mirror Hollow",
    "poly": [[4, 4], [124, 4], [124, 124], [4, 124]],
-   "music": "digletts-cave",
+   "music": "pmd-mirror-hollow",
    "blurb": "A hollow the Psychic Pokémon kept long before anyone walked down into the Mirror Sink. Its walls are polished by generations of reflections. Down in the round chamber, the floor shows you a face that is not quite yours."
   },
   {
    "name": "Mirror Hollow B1F",
    "poly": [[132, 4], [252, 4], [252, 124], [132, 124]],
-   "music": "digletts-cave",
+   "music": "pmd-mirror-hollow",
    "blurb": "A round hall of still water under the hollow. Every ripple shows you your own face a moment late."
   }
  ],
@@ -1376,6 +1376,7 @@
   },
   {
    "id": "to-saffron",
+   "back": "mirror-sink",
    "at": [84.5, 10.5],
    "to": "saffron",
    "toAt": [520.5, 623.5],

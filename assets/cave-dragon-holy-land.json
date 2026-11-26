@@ -8118,9 +8118,10 @@
   },
   {
    "id": "den-out",
+   "back": "den-mouth",
    "at": [170.5, 332.5],
    "to": "blackthorn",
-   "toAt": [792.5, 341.5],
+   "toAt": [271.5, 209.5],
    "name": "Dragon's Den"
   },
   {

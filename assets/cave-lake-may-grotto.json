@@ -802,13 +802,13 @@
   {
    "name": "Lake May Grotto",
    "poly": [[4, 4], [124, 4], [124, 124], [4, 124]],
-   "music": "hoenn-cave",
+   "music": "pmd-lake-may-grotto",
    "blurb": "A grotto under the hills where the lake seeps through the rock into a still pool. The walls are carved, and the carvings glow faintly when the Volbeat come."
   },
   {
    "name": "Lake May Grotto B1F",
    "poly": [[132, 4], [252, 4], [252, 124], [132, 124]],
-   "music": "hoenn-cave",
+   "music": "pmd-lake-may-grotto",
    "blurb": "The seep’s own pool, deep and still under the carved walls."
   }
  ],
@@ -1020,6 +1020,7 @@
   },
   {
    "id": "lake-mouth",
+   "back": "lake-grotto",
    "at": [64.5, 118.5],
    "to": "mauville",
    "toAt": [300.5, 519.5],

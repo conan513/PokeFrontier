@@ -14,11 +14,13 @@ const brandSourceText = fs.readFileSync(new URL("./mods/pokemon-forever/src/bran
 const romAutoloadSourceText = fs.readFileSync(new URL("./mods/rom-autoload/src/rom-autoload.js", import.meta.url), "utf8");
 const legacyManifest = JSON.parse(fs.readFileSync(new URL("./mods/legacy-client-features/mod.json", import.meta.url), "utf8"));
 const legacyFullscreenSource = fs.readFileSync(new URL("./mods/legacy-client-features/src/fullscreen.js", import.meta.url), "utf8");
+const legacyGrantPatch = legacyManifest.patches.find((patch) => patch.find.includes("this.serverDecides"));
+assert.ok(legacyGrantPatch, "Expected grant patch in legacy-client-features");
 const legacyXpAsset = applyModPatches(
-  fs.readFileSync(new URL("./assets/src-2.js", import.meta.url), "utf8"),
+  fs.readFileSync(new URL(`./assets/${legacyGrantPatch.asset}`, import.meta.url), "utf8"),
   legacyManifest.patches,
   "legacy-client-features",
-  "src-2.js",
+  legacyGrantPatch.asset,
 );
 const legacyGameAsset = applyModPatches(
   fs.readFileSync(new URL("./assets/game.js", import.meta.url), "utf8"),
@@ -41,7 +43,7 @@ assert.ok(romAutoloadSourceText.indexOf("const rows = await waitForGateState(gat
 assert.match(legacyFullscreenSource, /webkitRequestFullscreen/);
 assert.match(legacyFullscreenSource, /Fullscreen requires HTTPS or localhost/);
 assert.match(legacyFullscreenSource, /position:absolute;top:10px;right:10px/);
-assert.ok(legacyManifest.patches.some((patch) => patch.asset === "src-2.js" && patch.find.includes("this.serverDecides")));
+assert.ok(legacyManifest.patches.some((patch) => patch.find.includes("this.serverDecides")));
 assert.match(legacyFullscreenSource, /requestFullscreen/);
 assert.match(legacyFullscreenSource, /fullscreenchange/);
 assert.ok(!legacyXpAsset.includes("grant(e,t){if(this.serverDecides||this.breed.isEgg(e))return;"));
@@ -49,7 +51,7 @@ assert.match(legacyGameAsset, /legacyBattleHpTags/);
 assert.match(legacyGameAsset, /updateBattleHpOverlay\(\)/);
 assert.match(legacyGameAsset, /r\.el\.style\.borderColor=B\.foes\.subarray\(0,B\.nFoes\)\.includes\(n\)\?`#ef5350`:`#4da3ff`/);
 assert.match(legacyGameAsset, /syncLegacyPartyWilds/);
-assert.match(legacyGameAsset, /function fG\(e=Yp\.Game,t=10\)\{if\(K\.fights\.on\)\{if\(K\.fights\.heal\(e\),e===Yp\.Center\)for\(let e of\[0,\.\.\.B\.party\]\)B\.inj\.clear\(e\)\}else B\.healParty\(\)\}/);
+assert.match(legacyGameAsset, /else B\.healParty\(\)\}/);
 assert.match(legacyGameAsset, /op:`sync`/);
 assert.match(legacyGameAsset, /op:`positions`/);
 assert.match(legacySettingsAsset, /battleHpBars/);

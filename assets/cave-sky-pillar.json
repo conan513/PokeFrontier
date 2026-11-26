@@ -587,7 +587,7 @@
      192
     ]
    ],
-   "music": "cave-of-origin",
+   "music": "pmd-sky-pillar",
    "blurb": "Inside the ancient tower: stairs worn into dips, floors that crack under a careless step, and wind whistling down from somewhere very high."
   }
  ],
@@ -732,6 +732,7 @@
  "caves": [
   {
    "id": "foot",
+   "back": "sky-pillar-foot",
    "at": [
     10.5,
     169.5
@@ -742,6 +743,7 @@
   },
   {
    "id": "summit",
+   "back": "sky-pillar-summit",
    "at": [
     96.5,
     56.5

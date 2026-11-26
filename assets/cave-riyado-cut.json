@@ -403,13 +403,13 @@
   {
    "name": "Riyado Cut",
    "poly": [[4, 4], [124, 4], [124, 124], [4, 124]],
-   "music": "hoenn-cave",
+   "music": "pmd-riyado-cut",
    "blurb": "A miners' tunnel under Izabe's highland, from the Purika side to the Cerosi side, for anyone who would rather not cross Riyado's bridges."
   },
   {
    "name": "Riyado Cut B1F",
    "poly": [[132, 4], [220, 4], [220, 92], [132, 92]],
-   "music": "hoenn-cave",
+   "music": "pmd-riyado-cut",
    "blurb": "The highland's undercut: cold grey rock, and the miners' old drain running through it."
   }
  ],
@@ -557,6 +557,7 @@
   },
   {
    "id": "west",
+   "back": "riyado-cut-west",
    "at": [11.5, 64.5],
    "to": "sootopolis",
    "toAt": [387.5, 650.5],
@@ -564,6 +565,7 @@
   },
   {
    "id": "east",
+   "back": "riyado-cut-east",
    "at": [118.5, 64.5],
    "to": "sootopolis",
    "toAt": [560.5, 680.5],

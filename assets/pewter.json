@@ -38809,7 +38809,7 @@
      935.5
     ]
    ],
-   "music": "sinnoh-forest"
+   "music": "pmd-fern-sink"
   },
   {
    "name": "Viridian Forest",
@@ -39517,7 +39517,9 @@
    "x": 382.5,
    "z": 847.5,
    "crop": "pecha"
-  }
+  },
+  {"id":"fern-sink-chesto","x":310.5,"z":941.5,"crop":"chesto"},
+  {"id":"route-3-rawst","x":706.5,"z":705.5,"crop":"rawst"}
  ],
  "signs": [
   {
@@ -40943,6 +40945,7 @@
  "caves": [
   {
    "id": "flank-1-in",
+   "back": "crack-1-west",
    "at": [
     979.5,
     443.5
@@ -40956,6 +40959,7 @@
   },
   {
    "id": "flank-1-out",
+   "back": "crack-1-east",
    "at": [
     986.5,
     418.5
@@ -40982,6 +40986,7 @@
   },
   {
    "id": "flank-2-out",
+   "back": "crack-2-east",
    "at": [
     998.5,
     293.5
@@ -40995,6 +41000,7 @@
   },
   {
    "id": "mt-moon-west",
+   "back": "west-mouth",
    "at": [
     884.5,
     319.5
@@ -41008,6 +41014,7 @@
   },
   {
    "id": "digletts-west",
+   "back": "to-route2",
    "at": [
     622,
     828
@@ -41021,6 +41028,7 @@
   },
   {
    "id": "rota-gate-south",
+   "back": "to-pewter",
    "at": [
     607.5,
     429.5
@@ -41047,6 +41055,7 @@
   },
   {
    "id": "sable-mine-west",
+   "back": "to-rota",
    "at": [
     699.5,
     292.5
@@ -41060,6 +41069,7 @@
   },
   {
    "id": "sable-mine-east",
+   "back": "to-sable",
    "at": [
     740.5,
     290.5
@@ -41073,6 +41083,7 @@
   },
   {
    "id": "onix-delve",
+   "back": "quarry-mouth",
    "at": [
     196.5,
     578.5

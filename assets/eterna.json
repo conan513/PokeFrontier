@@ -21811,6 +21811,7 @@
  "caves": [
   {
    "id": "wayward-main",
+   "back": "main-mouth",
    "at": [
     681.5,
     632.5
@@ -21824,6 +21825,7 @@
   },
   {
    "id": "wayward-hidden",
+   "back": "hidden-mouth",
    "at": [
     298.5,
     701.5
@@ -21837,6 +21839,7 @@
   },
   {
    "id": "chateau-cellar",
+   "back": "chateau-mouth",
    "at": [
     74.5,
     451.5
@@ -21850,6 +21853,7 @@
   },
   {
    "id": "cellar-glen",
+   "back": "glen-mouth",
    "at": [
     171.5,
     826.5
@@ -21863,6 +21867,7 @@
   },
   {
    "id": "coronet-step",
+   "back": "trail-mouth",
    "at": [
     870.5,
     333.5
@@ -21876,6 +21881,7 @@
   },
   {
    "id": "coronet-ledge",
+   "back": "ledge-mouth",
    "at": [
     910.5,
     376.5

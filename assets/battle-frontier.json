@@ -34943,6 +34943,7 @@
  "caves": [
   {
    "id": "artisan-bluff",
+   "back": "bluff",
    "at": [
     443.5,
     522.5
@@ -34956,6 +34957,7 @@
   },
   {
    "id": "artisan-landing",
+   "back": "landing",
    "at": [
     131.5,
     652.5
@@ -34969,6 +34971,7 @@
   },
   {
    "id": "castaway-island",
+   "back": "island",
    "at": [
     767.5,
     299.5
@@ -34982,6 +34985,7 @@
   },
   {
    "id": "castaway-reef",
+   "back": "reef",
    "at": [
     853.5,
     322.5
@@ -34995,6 +34999,7 @@
   },
   {
    "id": "spout-hollow",
+   "back": "stack",
    "at": [
     530.5,
     156.5

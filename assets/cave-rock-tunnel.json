@@ -7587,13 +7587,15 @@
   },
   {
    "id": "north-mouth",
+   "back": "tunnel-north",
    "at": [408.5, 9.5],
    "to": "rock-tunnel",
-   "toAt": [640.5, 531.5],
+   "toAt": [618.5, 546.5],
    "name": "Route 10, by the Pokémon Center"
   },
   {
    "id": "south-mouth",
+   "back": "tunnel-south",
    "at": [96.5, 501.5],
    "to": "rock-tunnel",
    "toAt": [330.5, 896.5],

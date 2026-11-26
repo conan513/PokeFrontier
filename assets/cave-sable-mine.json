@@ -110,19 +110,19 @@
   {
    "name": "Sable Mine",
    "poly": [[4, 4], [124, 4], [124, 124], [4, 124]],
-   "music": "mt-moon",
+   "music": "pmd-sable-mine",
    "blurb": "Sable City’s old black-sand mine. A gallery runs right through the ridge to Rota, which the miners swear they found by accident."
   },
   {
    "name": "Sable Mine B1F",
    "poly": [[132, 4], [252, 4], [252, 124], [132, 124]],
-   "music": "rock-tunnel",
+   "music": "pmd-sable-mine-2",
    "blurb": "The gallery through the ridge, where the black sand gives out and the rock turns grey."
   },
   {
    "name": "Sable Mine B2F",
    "poly": [[4, 132], [124, 132], [124, 252], [4, 252]],
-   "music": "digletts-cave",
+   "music": "pmd-sable-mine-3",
    "blurb": "The lowest working: a round pit the miners dug for the last of the sand. Water stands in the bottom."
   }
  ],
@@ -1109,6 +1109,7 @@
   },
   {
    "id": "to-rota",
+   "back": "sable-mine-west",
    "at": [10.5, 66.5],
    "to": "pewter",
    "toAt": [691.5, 292.5],
@@ -1116,6 +1117,7 @@
   },
   {
    "id": "to-sable",
+   "back": "sable-mine-east",
    "at": [117.5, 64.5],
    "to": "pewter",
    "toAt": [748.5, 290.5],

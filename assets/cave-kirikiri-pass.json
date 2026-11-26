@@ -1812,19 +1812,19 @@
   {
    "name": "Kirikiri Pass",
    "poly": [[4, 4], [188, 4], [188, 188], [4, 188]],
-   "music": "hoenn-cave",
+   "music": "pmd-kirikiri-pass",
    "blurb": "A tunnel under Mt. Kirikiri's south shoulder, from Route 119's jungle to Route 120's woods. Mist seeps in at both ends."
   },
   {
    "name": "Kirikiri Pass B1F",
    "poly": [[196, 4], [316, 4], [316, 124], [196, 124]],
-   "music": "hoenn-cave",
+   "music": "pmd-kirikiri-pass",
    "blurb": "A still lake under the mountain, its mist rising to meet the pass."
   },
   {
    "name": "Kirikiri Pass B2F",
    "poly": [[196, 132], [316, 132], [316, 252], [196, 252]],
-   "music": "hoenn-cave",
+   "music": "pmd-kirikiri-pass",
    "blurb": "A great cavern in the mountain’s root, grey and very quiet."
   }
  ],
@@ -2275,6 +2275,7 @@
   },
   {
    "id": "west-mouth",
+   "back": "kirikiri-west",
    "at": [10.5, 96.5],
    "to": "fortree",
    "toAt": [339.5, 692.5],
@@ -2282,6 +2283,7 @@
   },
   {
    "id": "east-mouth",
+   "back": "kirikiri-east",
    "at": [182.5, 96.5],
    "to": "fortree",
    "toAt": [463.5, 690.5],

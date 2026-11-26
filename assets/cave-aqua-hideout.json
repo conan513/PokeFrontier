@@ -558,7 +558,7 @@
      256
     ]
    ],
-   "music": "hoenn-cave",
+   "music": "pmd-aqua-hideout",
    "blurb": "A sea cave under the Horn, fitted out by Team Aqua with catwalks, crates and a submarine pen. Everything is painted blue, including, somehow, the rats."
   }
  ],
@@ -709,6 +709,7 @@
  "caves": [
   {
    "id": "cove",
+   "back": "aqua-hideout",
    "at": [
     242.5,
     214.5

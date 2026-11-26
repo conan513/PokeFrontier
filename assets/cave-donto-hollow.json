@@ -260,13 +260,13 @@
   {
    "name": "Bearers' Hollow",
    "poly": [[4, 4], [92, 4], [92, 92], [4, 92]],
-   "music": "sealed-chamber",
+   "music": "pmd-donto-hollow",
    "blurb": "A dry hollow under Donto's rise, its walls carved long ago. The carvings tell how the island's Donphan once carried stone across the sea."
   },
   {
    "name": "Bearers' Hollow B1F",
    "poly": [[4, 100], [92, 100], [92, 188], [4, 188]],
-   "music": "sealed-chamber",
+   "music": "pmd-donto-hollow",
    "blurb": "Dry earth and carved stone: the Donphan’s old store under the hollow."
   }
  ],
@@ -364,6 +364,7 @@
   },
   {
    "id": "mouth",
+   "back": "bearers-hollow",
    "at": [48.5, 85.5],
    "to": "pacifidlog",
    "toAt": [225.5, 456.5],

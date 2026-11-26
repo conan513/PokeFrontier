@@ -541,7 +541,7 @@
      128
     ]
    ],
-   "music": "hoenn-cave",
+   "music": "pmd-launch-tunnel",
    "blurb": "An old service tunnel cut under the cape when the Space Center was built, with cable trays along the walls. It comes out at the sea, in a cove nobody else can reach."
   }
  ],
@@ -609,6 +609,7 @@
  "caves": [
   {
    "id": "town",
+   "back": "launch-tunnel-town",
    "at": [
     6.5,
     64.5
@@ -622,6 +623,7 @@
   },
   {
    "id": "cove",
+   "back": "launch-tunnel-cove",
    "at": [
     120.5,
     64.5

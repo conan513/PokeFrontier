@@ -1211,7 +1211,7 @@
   {
    "name": "Magma Hideout",
    "poly": [[4, 4], [252, 4], [252, 252], [4, 252]],
-   "music": "mt-moon"
+   "music": "pmd-magma-hideout"
   }
  ],
  "items": [
@@ -1872,6 +1872,7 @@
   },
   {
    "id": "pass-mouth",
+   "back": "magma-hideout",
    "at": [128.5, 245.5],
    "to": "chimney",
    "toAt": [268.5, 532.5],

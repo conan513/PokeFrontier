@@ -457,13 +457,13 @@
   {
    "name": "Cove Cut",
    "poly": [[4, 4], [124, 4], [124, 124], [4, 124]],
-   "music": "hoenn-cave",
+   "music": "pmd-cove-cut",
    "blurb": "An old drainage tunnel under Museum Hill, brick at the top end and raw rock at the bottom. You can hear the sea long before you see it."
   },
   {
    "name": "Cove Cut B1F",
    "poly": [[132, 4], [252, 4], [252, 124], [132, 124]],
-   "music": "hoenn-cave",
+   "music": "pmd-cove-cut",
    "blurb": "Raw rock where the sea has broken in. The tide comes up through the floor."
   }
  ],
@@ -657,6 +657,7 @@
   },
   {
    "id": "town",
+   "back": "cove-cut-town",
    "at": [11.5, 21.5],
    "to": "lilycove",
    "toAt": [392.5, 816.5],
@@ -664,6 +665,7 @@
   },
   {
    "id": "strand",
+   "back": "cove-cut-strand",
    "at": [118.5, 106.5],
    "to": "lilycove",
    "toAt": [364.5, 857.5],

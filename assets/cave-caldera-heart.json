@@ -2216,19 +2216,19 @@
   {
    "name": "Caldera Heart",
    "poly": [[4, 4], [188, 4], [188, 188], [4, 188]],
-   "music": "sealed-chamber",
+   "music": "pmd-caldera-heart",
    "blurb": "The mountain is hollow beneath its crater. The air down here is hot enough to bend the light, and something very old is still breathing."
   },
   {
    "name": "Caldera Heart B1F",
    "poly": [[196, 4], [380, 4], [380, 188], [196, 188]],
-   "music": "sealed-chamber",
+   "music": "pmd-caldera-heart",
    "blurb": "Lava-lit galleries under the crater, stepped down toward the glow."
   },
   {
    "name": "Caldera Heart B2F",
    "poly": [[4, 196], [188, 196], [188, 380], [4, 380]],
-   "music": "sealed-chamber",
+   "music": "pmd-caldera-heart",
    "blurb": "Something very old lies in the dark water at the bottom of the mountain. It is still breathing."
   }
  ],
@@ -3506,6 +3506,7 @@
   },
   {
    "id": "caldera-out",
+   "back": "caldera-heart",
    "at": [89.5, 181.5],
    "to": "cinnabar",
    "toAt": [219.5, 726.5],

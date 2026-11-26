@@ -3525,6 +3525,7 @@
   },
   {
    "id": "pit-mouth",
+   "back": "mine-pit",
    "at": [40.5, 6.5],
    "to": "oreburgh",
    "toAt": [540.5, 760.5],
@@ -3532,6 +3533,7 @@
   },
   {
    "id": "cove-mouth",
+   "back": "mine-cove",
    "at": [210.5, 249.5],
    "to": "oreburgh",
    "toAt": [630.5, 860.5],

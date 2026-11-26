@@ -486,7 +486,7 @@
      96
     ]
    ],
-   "music": "sealed-chamber",
+   "music": "pmd-oldale-ruins",
    "blurb": "A hall under the ruins' hill, cut square and carved on every wall. The people who made it knew Pokémon nobody has a name for now."
   }
  ],
@@ -601,6 +601,7 @@
  "caves": [
   {
    "id": "od-out",
+   "back": "ruins-den",
    "at": [
     48,
     88

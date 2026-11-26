@@ -1,10 +1,12 @@
 {
-  "clientScripts": ["rom-autoload.js"],
+  "clientScripts": [
+    "rom-autoload.js"
+  ],
   "patches": [
     {
       "asset": "game.js",
-      "find": "missing:kp.filter(e=>!e.games.some(e=>t.has(e)))",
-      "replace": "missing:Ap.filter(e=>!e.games.some(e=>t.has(e)))",
+      "find": "missing:Ip.filter(e=>!e.games.some(e=>t.has(e)))",
+      "replace": "missing:Lp.filter(e=>!e.games.some(e=>t.has(e)))",
       "expected": 1
     },
     {
@@ -15,8 +17,8 @@
     },
     {
       "asset": "game.js",
-      "find": "};Yb&&(",
-      "replace": "};window.addEventListener(\"pmp-rom-autoload-done\",f);Yb&&(",
+      "find": "};Zb&&(",
+      "replace": "};window.addEventListener(\"pmp-rom-autoload-done\",f);Zb&&(",
       "expected": 1
     }
   ]

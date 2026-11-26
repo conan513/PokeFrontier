@@ -140,19 +140,19 @@
   {
    "name": "The Rota Gate",
    "poly": [[4, 4], [124, 4], [124, 124], [4, 124]],
-   "music": "mt-moon",
+   "music": "pmd-rota-gate",
    "blurb": "A tunnel the old kingdom cut through the mountains to trade with Pewter. Its walls still carry the Aura Guardian’s crest."
   },
   {
    "name": "The Rota Gate B1F",
    "poly": [[132, 4], [252, 4], [252, 124], [132, 124]],
-   "music": "sealed-chamber",
+   "music": "pmd-rota-gate-2",
    "blurb": "Past the gate, the old road runs on under the mountain. Its winch still turns when someone works it."
   },
   {
    "name": "The Rota Gate B2F",
    "poly": [[4, 132], [124, 132], [124, 252], [4, 252]],
-   "music": "sealed-chamber",
+   "music": "pmd-rota-gate-2",
    "blurb": "The kingdom's road, paved and dressed, with water standing in the low places."
   }
  ],
@@ -436,6 +436,7 @@
  "caves": [
   {
    "id": "to-pewter",
+   "back": "rota-gate-south",
    "at": [67.5, 116.5],
    "to": "pewter",
    "toAt": [604.5, 424.5],
@@ -443,9 +444,10 @@
   },
   {
    "id": "to-rota",
+   "back": "rota-gate-north",
    "at": [67.5, 11.5],
    "to": "pewter",
-   "toAt": [585.5, 340.5],
+   "toAt": [575.5, 346.5],
    "name": "Rota"
   },
   {

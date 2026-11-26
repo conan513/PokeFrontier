@@ -5153,38 +5153,38 @@
  "places": [
   {
    "name": "The Glacier Throne",
-   "music": "ice-path",
+   "music": "pmd-seafoam",
    "poly": [[524, 238], [514.4, 274], [488, 300.4], [452, 310], [416, 300.4], [389.6, 274], [380, 238], [389.6, 202], [416, 175.6], [452, 166], [488, 175.6], [514.4, 202]]
   },
   {
    "name": "Seafoam B3F · The Frozen Deep",
-   "music": "ice-path",
+   "music": "pmd-seafoam",
    "poly": [[519, 142], [509.6, 177], [484, 202.6], [449, 212], [414, 202.6], [388.4, 177], [379, 142], [388.4, 107], [414, 81.4], [449, 72], [484, 81.4], [509.6, 107]]
   },
   {
    "name": "Seafoam B2F · The Ice Halls",
-   "music": "ice-path",
+   "music": "pmd-seafoam",
    "poly": [[519, 46], [509.6, 81], [484, 106.6], [449, 116], [414, 106.6], [388.4, 81], [379, 46], [388.4, 11], [414, -14.6], [449, -24], [484, -14.6], [509.6, 11]]
   },
   {
    "name": "Seafoam Islands",
    "poly": [[0, 0], [384, 0], [384, 384], [0, 384]],
-   "music": "ice-path"
+   "music": "pmd-seafoam"
   },
   {
    "name": "Seafoam B2F · The Ice Halls",
    "poly": [[392, 6], [506, 6], [506, 86], [392, 86]],
-   "music": "ice-path"
+   "music": "pmd-seafoam"
   },
   {
    "name": "Seafoam B3F · The Frozen Deep",
    "poly": [[392, 102], [506, 102], [506, 182], [392, 182]],
-   "music": "ice-path"
+   "music": "pmd-seafoam"
   },
   {
    "name": "The Glacier Throne",
    "poly": [[392, 198], [512, 198], [512, 278], [392, 278]],
-   "music": "ice-path"
+   "music": "pmd-seafoam"
   }
  ],
  "niches": [
@@ -6541,6 +6541,7 @@
   },
   {
    "id": "west-mouth",
+   "back": "seafoam-west",
    "at": [6.5, 206.5],
    "to": "cinnabar",
    "toAt": [691.5, 907.5],
@@ -6548,6 +6549,7 @@
   },
   {
    "id": "east-mouth",
+   "back": "seafoam-east",
    "at": [377.5, 190.5],
    "to": "cinnabar",
    "toAt": [856.5, 943.5],

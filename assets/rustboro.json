@@ -42631,6 +42631,7 @@
  "caves": [
   {
    "id": "rusturf-west",
+   "back": "rt-west",
    "at": [
     574.5,
     252.5
@@ -42644,6 +42645,7 @@
   },
   {
    "id": "rusturf-east",
+   "back": "rt-east",
    "at": [
     686.5,
     307.5
@@ -42657,6 +42659,7 @@
   },
   {
    "id": "stonecut-downs",
+   "back": "sc-downs",
    "at": [
     610,
     480
@@ -42670,6 +42673,7 @@
   },
   {
    "id": "stonecut-trail",
+   "back": "sc-trail",
    "at": [
     745.5,
     475.5
@@ -42683,6 +42687,7 @@
   },
   {
    "id": "ruins-den",
+   "back": "od-out",
    "at": [
     724,
     834

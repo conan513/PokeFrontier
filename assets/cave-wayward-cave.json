@@ -1525,6 +1525,7 @@
   },
   {
    "id": "main-mouth",
+   "back": "wayward-main",
    "at": [248.5, 128.5],
    "to": "eterna",
    "toAt": [675.5, 632.5],
@@ -1532,6 +1533,7 @@
   },
   {
    "id": "hidden-mouth",
+   "back": "wayward-hidden",
    "at": [6.5, 128.5],
    "to": "eterna",
    "toAt": [303.5, 701.5],

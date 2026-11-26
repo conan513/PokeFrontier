@@ -1433,32 +1433,32 @@
  "places": [
   {
    "name": "The Summit",
-   "music": "mt-silver",
+   "music": "pmd-silver-summit",
    "blurb": "The lit clearing at the top of the cave. The one who trains here keeps the day's chair warm.",
    "poly": [[220.9, 28], [218.4, 37.5], [211.4, 44.5], [201.9, 47], [192.4, 44.5], [185.4, 37.5], [182.9, 28], [185.4, 18.5], [192.4, 11.5], [201.9, 9], [211.4, 11.5], [218.4, 18.5]]
   },
   {
    "name": "Gallery of Teeth",
-   "music": "silver-cave",
+   "music": "pmd-silver-summit-2",
    "blurb": "Rock bitten into points along the walls. Tyranitar's den, the locals say, and they do not go in.",
    "poly": [[213, 68], [207.9, 87], [194, 100.9], [175, 106], [156, 100.9], [142.1, 87], [137, 68], [142.1, 49], [156, 35.1], [175, 30], [194, 35.1], [207.9, 49]]
   },
   {
    "name": "Larvitar Gallery",
-   "music": "silver-cave",
+   "music": "pmd-silver-summit-2",
    "blurb": "A climbing gallery cut by something that dug up through the rock, again and again.",
    "poly": [[163, 130], [157.6, 150], [143, 164.6], [123, 170], [103, 164.6], [88.4, 150], [83, 130], [88.4, 110], [103, 95.4], [123, 90], [143, 95.4], [157.6, 110]]
   },
   {
    "name": "Silver Summit Cave",
-   "music": "silver-cave",
+   "music": "pmd-silver-summit-2",
    "blurb": "The lowest gallery of the summit cave. Your footsteps come back a beat late.",
    "poly": [[110.7, 210.5], [104.4, 234], [87.2, 251.2], [63.7, 257.5], [40.2, 251.2], [23, 234], [16.7, 210.5], [23, 187], [40.2, 169.8], [63.7, 163.5], [87.2, 169.8], [104.4, 187]]
   },
   {
    "name": "Silver Summit Cave",
    "poly": [[0, 0], [256, 0], [256, 256], [0, 256]],
-   "music": "mt-silver"
+   "music": "pmd-silver-summit"
   }
  ],
  "caves": [
@@ -1576,6 +1576,7 @@
   },
   {
    "id": "silver-summit-out",
+   "back": "silver-summit",
    "at": [7.5, 206.5],
    "to": "mt-silver",
    "toAt": [685.5, 706.5],

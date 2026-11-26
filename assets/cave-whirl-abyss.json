@@ -1034,14 +1034,14 @@
  "places": [
   {
    "name": "The Sunken Chamber",
-   "music": "johto-cave",
+   "music": "pmd-whirl-abyss",
    "blurb": "A chamber below the basin's floor, where the water is still and the stone is slick. Something here sings at the edge of hearing.",
    "poly": [[164.5, 84.6], [156.7, 113.6], [135.5, 134.8], [106.5, 142.6], [77.5, 134.8], [56.3, 113.6], [48.5, 84.6], [56.3, 55.6], [77.5, 34.4], [106.5, 26.6], [135.5, 34.4], [156.7, 55.6]]
   },
   {
    "name": "Whirl Abyss",
    "poly": [[0, 0], [192, 0], [192, 192], [0, 192]],
-   "music": "johto-cave"
+   "music": "pmd-whirl-abyss"
   }
  ],
  "discoveries": [
@@ -1337,9 +1337,10 @@
   },
   {
    "id": "to-whirl",
+   "back": "whirl-abyss",
    "at": [96.5, 186.5],
    "to": "cianwood",
-   "toAt": [673.5, 542.5],
+   "toAt": [698.5, 502.5],
    "name": "Whirl Basin"
   },
   {"id": "whirl-islands-ladder-join0-up", "at": [117.5, 93.5], "to": "cave-whirl-abyss", "toAt": [177.5, 75.5], "name": "Ladder up", "ladder": "up"},

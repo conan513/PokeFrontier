@@ -396,13 +396,13 @@
   {
    "name": "Tide Hollow",
    "poly": [[4, 4], [92, 4], [92, 92], [4, 92]],
-   "music": "sealed-chamber",
+   "music": "pmd-tide-hollow",
    "blurb": "A sea cave under the bluffs. The tide comes in and out of its pool, and the walls are carved with something older than the city."
   },
   {
    "name": "Tide Hollow B1F",
    "poly": [[100, 4], [188, 4], [188, 92], [100, 92]],
-   "music": "sealed-chamber",
+   "music": "pmd-tide-hollow",
    "blurb": "Under the pool, where the tide turns over. The mural's whale is carved again down here, facing the sea."
   }
  ],
@@ -559,6 +559,7 @@
   },
   {
    "id": "hollow-out",
+   "back": "tide-hollow",
    "at": [55.5, 87.5],
    "to": "slateport",
    "toAt": [420.5, 464.5],

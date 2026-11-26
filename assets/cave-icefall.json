@@ -1062,6 +1062,7 @@
   },
   {
    "id": "icefall-out",
+   "back": "icefall-cave",
    "at": [96.5, 181.5],
    "to": "sevii-quest",
    "toAt": [300.5, 420.5],
@@ -1135,26 +1136,26 @@
  "places": [
   {
    "name": "Frozen Depths",
-   "music": "victory-road",
+   "music": "pmd-icefall",
    "blurb": "The chamber at the bottom of the cave. Its floor is ice over stone, and the light from the mouth does not reach it.",
    "poly": [[54, 24.1], [51.9, 32.1], [46, 38], [38, 40.1], [30, 38], [24.1, 32.1], [22, 24.1], [24.1, 16.1], [30, 10.2], [38, 8.1], [46, 10.2], [51.9, 16.1]]
   },
   {
    "name": "Lapras Lake",
-   "music": "seafoam",
+   "music": "pmd-icefall-2",
    "blurb": "A lake under the mountain that has never frozen. A Lapras has lived in it longer than anyone has kept count.",
    "poly": [[120, 52], [117.3, 62], [110, 69.3], [100, 72], [90, 69.3], [82.7, 62], [80, 52], [82.7, 42], [90, 34.7], [100, 32], [110, 34.7], [117.3, 42]]
   },
   {
    "name": "Icefall Cave",
    "poly": [[4, 4], [188, 4], [188, 188], [4, 188]],
-   "music": "seafoam",
+   "music": "pmd-icefall-2",
    "blurb": "The cave under the Icefall. Ice hangs from the roof in rows, and the cold keeps the stones dry."
   },
   {
    "name": "Icefall Cave B1F",
    "poly": [[196, 4], [316, 4], [316, 124], [196, 124]],
-   "music": "victory-road"
+   "music": "pmd-icefall"
   }
  ],
  "discoveries": [

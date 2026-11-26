@@ -60,6 +60,8 @@ A helyi szerver azonosított hiányzó HTTP-kérései most route-ot és integrá
 
 A quest-kezelés megakadályozza ugyanazon stage/part, illetve az Oak/Elm egyszeri jutalmának ismételt jóváírását. A kliens által beküldött quest-azonosítókat és szakaszokat azonban még nem validálja teljes, szerveroldali quest-definíciók alapján.
 
+Oak és Elm quest teljesítésekor a szerver most a kliens settlement protokollján keresztül is jóváírja a `pokeBall: 10`, `potion: 5`, `antidote: 3`, `repel: 2` tárgyakat, és frissíti a felhőmentést. A korábban teljesített, de még nem jutalmazott ilyen questek az új szerverre való következő csatlakozáskor egyszeri visszamenőleges jóváírást kapnak; a régi futó szerverfolyamatot újra kell indítani, mielőtt ez érvénybe lép.
+
 ## Hiányzó adatok
 
 A teljes visszafejtéshez még szükséges:

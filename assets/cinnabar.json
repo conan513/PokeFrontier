@@ -48724,7 +48724,7 @@
      360
     ]
    ],
-   "music": "viridian-forest",
+   "music": "pmd-sayda-island",
    "blurb": "A heavily forested island where Dora runs the Sayda Lab, raising Pokémon revived from fossils."
   },
   {
@@ -50051,6 +50051,7 @@
  "caves": [
   {
    "id": "gym-tunnel",
+   "back": "gym-tunnel-out",
    "at": [
     296.5,
     788.5
@@ -50064,6 +50065,7 @@
   },
   {
    "id": "lava-tube-grotto",
+   "back": "grotto-mouth",
    "at": [
     178.5,
     888.5
@@ -50077,6 +50079,7 @@
   },
   {
    "id": "lava-tube-crater",
+   "back": "crater-mouth",
    "at": [
     232.5,
     741.5
@@ -50090,6 +50093,7 @@
   },
   {
    "id": "seafoam-west",
+   "back": "west-mouth",
    "at": [
     691.5,
     918.5
@@ -50103,6 +50107,7 @@
   },
   {
    "id": "seafoam-east",
+   "back": "east-mouth",
    "at": [
     844.5,
     943.5
@@ -50116,6 +50121,7 @@
   },
   {
    "id": "caldera-heart",
+   "back": "caldera-out",
    "at": [
     214.5,
     726.5
@@ -50144,5 +50150,9 @@
  ],
  "wild": {
   "budget": 400
- }
+ },
+ "trees": [
+  {"id":"route-21-rawst","x":356.5,"z":355.5,"crop":"rawst"},
+  {"id":"route-21-figy","x":598.5,"z":218.5,"crop":"figy"}
+ ]
 }

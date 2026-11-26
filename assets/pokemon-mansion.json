@@ -155,7 +155,7 @@
    "name": "Pokémon Mansion 1F"
   },
   {
-   "id": "door-4",
+   "id": "door-4", "back": "pokemon-mansion",
    "at": [
     43.5,
     87.5
@@ -168,7 +168,7 @@
    "name": "Cinnabar Island"
   },
   {
-   "id": "door-5",
+   "id": "door-5", "back": "pokemon-mansion",
    "at": [
     44.5,
     87.5
@@ -181,7 +181,7 @@
    "name": "Cinnabar Island"
   },
   {
-   "id": "door-6",
+   "id": "door-6", "back": "pokemon-mansion",
    "at": [
     45.5,
     87.5
@@ -194,7 +194,7 @@
    "name": "Cinnabar Island"
   },
   {
-   "id": "door-7",
+   "id": "door-7", "back": "pokemon-mansion",
    "at": [
     46.5,
     87.5
@@ -207,7 +207,7 @@
    "name": "Cinnabar Island"
   },
   {
-   "id": "door-8",
+   "id": "door-8", "back": "pokemon-mansion",
    "at": [
     47.5,
     87.5
@@ -220,7 +220,7 @@
    "name": "Cinnabar Island"
   },
   {
-   "id": "door-9",
+   "id": "door-9", "back": "pokemon-mansion",
    "at": [
     48.5,
     87.5

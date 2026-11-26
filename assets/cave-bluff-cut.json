@@ -592,13 +592,13 @@
   {
    "name": "Bluff Cut",
    "poly": [[4, 4], [124, 4], [124, 124], [4, 124]],
-   "music": "hoenn-cave",
+   "music": "pmd-bluff-cut",
    "blurb": "A tunnel through the bluffs, cut by smugglers who landed their cargo in the cove and carried it up to the Route 110 road by night."
   },
   {
    "name": "Bluff Cut B1F",
    "poly": [[132, 4], [252, 4], [252, 124], [132, 124]],
-   "music": "hoenn-cave",
+   "music": "pmd-bluff-cut",
    "blurb": "The smugglers’ store: dry boards laid over black water where the cove seeps in."
   }
  ],
@@ -927,6 +927,7 @@
   },
   {
    "id": "cut-north",
+   "back": "bluff-cut-north",
    "at": [10.5, 20.5],
    "to": "slateport",
    "toAt": [441.5, 76.5],
@@ -934,6 +935,7 @@
   },
   {
    "id": "cut-cove",
+   "back": "bluff-cut-cove",
    "at": [115.5, 108.5],
    "to": "slateport",
    "toAt": [282.5, 710.5],

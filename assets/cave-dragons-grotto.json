@@ -390,13 +390,13 @@
   {
    "name": "Dragon's Grotto",
    "poly": [[4, 4], [60, 4], [60, 60], [4, 60]],
-   "music": "seafoam",
+   "music": "pmd-dragons-grotto",
    "blurb": "A narrow cleft down from the Plateau's west rim. Damp, and it smells of the lake."
   },
   {
    "name": "Dragon's Grotto B1F",
    "poly": [[4, 68], [124, 68], [124, 124], [4, 124]],
-   "music": "seafoam",
+   "music": "pmd-dragons-grotto",
    "blurb": "A small black lake under the cleft, where the water is cold enough to take your breath."
   }
  ],
@@ -550,6 +550,7 @@
   },
   {
    "id": "plateau",
+   "back": "dragons-grotto-top",
    "at": [34.5, 9.5],
    "to": "indigo",
    "toAt": [152.5, 201.5],
@@ -557,6 +558,7 @@
   },
   {
    "id": "tarn",
+   "back": "dragons-grotto-tarn",
    "at": [32.5, 53.5],
    "to": "indigo",
    "toAt": [97.5, 365.5],

@@ -4129,6 +4129,7 @@
   },
   {
    "id": "cellar-mouth",
+   "back": "burned-cellar",
    "at": [99.5, 181.5],
    "to": "ecruteak",
    "toAt": [327.5, 400.5],

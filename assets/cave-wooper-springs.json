@@ -3300,12 +3300,12 @@
   {
    "name": "Wooper Springs Cave",
    "poly": [[4, 4], [188, 4], [188, 188], [4, 188]],
-   "music": "johto-cave"
+   "music": "pmd-wooper-springs"
   },
   {
    "name": "Wooper Springs B2F",
    "poly": [[196, 4], [376, 4], [376, 184], [196, 184]],
-   "music": "johto-cave",
+   "music": "pmd-wooper-springs",
    "blurb": "The spring itself: a round hall of black water, lower than anything above it, that never runs dry."
   }
  ],
@@ -3392,9 +3392,10 @@
   },
   {
    "id": "springs-out",
+   "back": "wooper-mouth",
    "at": [96.5, 182.5],
    "to": "cherrygrove",
-   "toAt": [440.5, 222.5],
+   "toAt": [416.5, 199.5],
    "name": "Wooper Springs"
   },
   {

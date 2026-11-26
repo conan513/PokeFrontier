@@ -18501,6 +18501,7 @@
  "caves": [
   {
    "id": "sealed-chamber",
+   "back": "sealed-out",
    "at": [
     226.5,
     246.5
@@ -18514,6 +18515,7 @@
   },
   {
    "id": "undertow-west",
+   "back": "up-west",
    "at": [
     726.5,
     142.5
@@ -18527,6 +18529,7 @@
   },
   {
    "id": "undertow-east",
+   "back": "up-east",
    "at": [
     801.5,
     101.5

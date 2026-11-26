@@ -10,26 +10,26 @@
  "places": [
   {
    "name": "Dynamo Gallery",
-   "music": "power-plant",
+   "music": "pmd-lodestone",
    "blurb": "Old iron rings and bent bolts, and a cold brazier. The air crackles when the weather turns.",
    "poly": [[106, 52], [103.3, 62], [96, 69.3], [86, 72], [76, 69.3], [68.7, 62], [66, 52], [68.7, 42], [76, 34.7], [86, 32], [96, 34.7], [103.3, 42]]
   },
   {
    "name": "Lodestone Den",
    "poly": [[4, 4], [124, 4], [124, 124], [4, 124]],
-   "music": "digletts-cave",
+   "music": "pmd-lodestone-2",
    "blurb": "The mouth of the den, under the crater. Iron tools go quiet in here."
   },
   {
    "name": "Lodestone Den B1F",
    "poly": [[132, 4], [252, 4], [252, 124], [132, 124]],
-   "music": "digletts-cave",
+   "music": "pmd-lodestone-2",
    "blurb": "A round hall of warm black stone, with galleries along its rim where the iron is thickest."
   },
   {
    "name": "Lodestone Den B2F",
    "poly": [[4, 132], [124, 132], [124, 252], [4, 252]],
-   "music": "sealed-chamber",
+   "music": "pmd-lodestone-3",
    "blurb": "The deepest room of the den. The stone warms underfoot, and nothing dropped here comes back up."
   }
  ],
@@ -1680,6 +1680,7 @@
   },
   {
    "id": "crater-mouth",
+   "back": "lodestone-crater",
    "at": [64.5, 116.5],
    "to": "lavender",
    "toAt": [474.5, 156.5],

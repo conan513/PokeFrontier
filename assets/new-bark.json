@@ -8893,11 +8893,13 @@
    "x": 452.5,
    "z": 512.5,
    "crop": "oran"
-  }
+  },
+  {"id":"route-46-persim","x":317.5,"z":221.5,"crop":"persim"}
  ],
  "caves": [
   {
    "id": "moonfall-cove",
+   "back": "to-hollow",
    "at": [
     257.5,
     615.5
@@ -8924,6 +8926,7 @@
   },
   {
    "id": "quarry-cut-road",
+   "back": "to-road",
    "at": [
     790.5,
     494.5

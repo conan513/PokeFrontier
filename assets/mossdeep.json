@@ -54499,6 +54499,7 @@
  "caves": [
   {
    "id": "shoal-cave",
+   "back": "mouth",
    "at": [
     845.5,
     344.5
@@ -54512,6 +54513,7 @@
   },
   {
    "id": "muscle-cleft-foot",
+   "back": "foot",
    "at": [
     158.5,
     177.5
@@ -54525,6 +54527,7 @@
   },
   {
    "id": "muscle-cleft-saddle",
+   "back": "saddle",
    "at": [
     222.5,
     156.5
@@ -54538,6 +54541,7 @@
   },
   {
    "id": "launch-tunnel-town",
+   "back": "town",
    "at": [
     603.5,
     885.5
@@ -54551,6 +54555,7 @@
   },
   {
    "id": "launch-tunnel-cove",
+   "back": "cove",
    "at": [
     762.5,
     854.5
@@ -54564,6 +54569,7 @@
   },
   {
    "id": "starfall-hollow",
+   "back": "mouth",
    "at": [
     425.5,
     140.5

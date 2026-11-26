@@ -391,13 +391,13 @@
   {
    "name": "Stonecut Passage",
    "poly": [[4, 4], [124, 4], [124, 124], [4, 124]],
-   "music": "hoenn-cave",
+   "music": "pmd-stonecut",
    "blurb": "A crooked cut under the ridge's south end, started by Devon's stonecutters to bring granite down to Verdanturf and left half finished. It goes through, just."
   },
   {
    "name": "Stonecut Passage B1F",
    "poly": [[132, 4], [200, 4], [200, 72], [132, 72]],
-   "music": "hoenn-cave",
+   "music": "pmd-stonecut",
    "blurb": "The bore the cutters started under the works: squared walls, and a rail that was never laid."
   }
  ],
@@ -775,6 +775,7 @@
   },
   {
    "id": "sc-downs",
+   "back": "stonecut-downs",
    "at": [11.5, 64.5],
    "to": "rustboro",
    "toAt": [610, 483],
@@ -782,6 +783,7 @@
   },
   {
    "id": "sc-trail",
+   "back": "stonecut-trail",
    "at": [117.5, 64.5],
    "to": "rustboro",
    "toAt": [750.5, 475.5],

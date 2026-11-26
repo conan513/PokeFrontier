@@ -851,13 +851,13 @@
   {
    "name": "Celadon Grotto",
    "poly": [[4, 4], [124, 4], [124, 124], [4, 124]],
-   "music": "sinnoh-lake-cavern",
+   "music": "pmd-celadon-grotto",
    "blurb": "A mossy grotto under Celadon City, down the old stairs behind the Game Corner. Spring water drips through the rock, and Oddish doze in the damp."
   },
   {
    "name": "Grotto Depths",
    "poly": [[4, 132], [124, 132], [124, 188], [4, 188]],
-   "music": "sinnoh-lake-cavern",
+   "music": "pmd-celadon-grotto",
    "blurb": "The grotto's far chambers, where still pools lie under the rock and the old flowers and fish have grown huge and quiet. They are not used to visitors."
   }
  ],
@@ -1326,6 +1326,7 @@
   },
   {
    "id": "stair",
+   "back": "hideout-stair",
    "at": [20.5, 9.5],
    "to": "saffron",
    "toAt": [308.5, 595.5],

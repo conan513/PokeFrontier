@@ -47245,6 +47245,7 @@
  "caves": [
   {
    "id": "victory-road-foot",
+   "back": "vr-foot",
    "at": [
     905.5,
     644.5
@@ -47258,6 +47259,7 @@
   },
   {
    "id": "victory-road-top",
+   "back": "vr-top",
    "at": [
     836.5,
     514.5
@@ -47271,6 +47273,7 @@
   },
   {
    "id": "seafloor-cavern",
+   "back": "seafloor-out",
    "at": [
     576.5,
     904.5
@@ -47284,6 +47287,7 @@
   },
   {
    "id": "falls-grotto",
+   "back": "grotto-out",
    "at": [
     940.5,
     644.5
@@ -47297,6 +47301,7 @@
   },
   {
    "id": "camp-cut-village",
+   "back": "cut-village",
    "at": [
     770.5,
     569.5
@@ -47310,6 +47315,7 @@
   },
   {
    "id": "camp-cut-cove",
+   "back": "cut-cove",
    "at": [
     775.5,
     544.5

@@ -1,8 +1,8 @@
 import { WebSocket } from "ws";
-import { friends, activeTrades, activeDuels, activeParties, roomPiles, rooms } from "../state.js";
+import { friends, activeTrades, activeDuels, activeParties, rooms } from "../state.js";
 import { findActiveParty, findActiveTrade, findActiveDuel, broadcastPartyState, roomFor } from "../rooms.js";
 import { getWeather } from "../utils.js";
-import { getRegionMarks } from "../dig.js";
+import { getRegionMarks, getActiveDigSites, getActiveRegionPiles, getRegionFarmCrops } from "../dig.js";
 
 export function handleBatchedFrames(ctx, message) {
   const { ws, room, id } = ctx;
@@ -67,7 +67,6 @@ export function handleMovement(ctx, message) {
           }));
           if (message.a) {
             const initFrame = { t: "s", id, a: message.a, m: message.m ?? null, ts: Date.now() };
-            other.ws.send(JSON.stringify(initFrame));
             other.ws.send(JSON.stringify({ t: "f", p: [initFrame] }));
           }
         }
@@ -86,7 +85,6 @@ export function handleMovement(ctx, message) {
         const otherA = other.lastA || other.state?.a || other.join?.a;
         if (otherA) {
           const otherFrame = { t: "s", id: otherId, a: otherA, m: other.lastM || other.state?.m || other.join?.m || null, ts: Date.now() };
-          ws.send(JSON.stringify(otherFrame));
           ws.send(JSON.stringify({ t: "f", p: [otherFrame] }));
         }
       }
@@ -97,12 +95,10 @@ export function handleMovement(ctx, message) {
       const player = room.get(id);
       if (player && message.state) player.lastA = message.state;
       const sFlat = { t: "s", id, a: message.state, m: null, ts: Date.now() };
-      const sPayload = JSON.stringify(sFlat);
       const fPayload = JSON.stringify({ t: "f", p: [sFlat] });
       for (const [otherId, other] of room) {
         if (otherId === id) continue;
         if (other.ws.readyState === WebSocket.OPEN) {
-          other.ws.send(sPayload);
           other.ws.send(fPayload);
         }
       }
@@ -117,25 +113,23 @@ export function handleMovement(ctx, message) {
         if (message.m) player.lastM = message.m;
       }
       const sFrame = {
-        t: "s",
         id,
         a: message.a,
         m: message.m ?? null,
         ts: message.ts ?? Date.now(),
-        v: message.v,
-        ...(message.b ? { b: message.b, p: [{ b: message.b }] } : {}),
+        ...(message.mt !== undefined ? { mt: message.mt } : {}),
+        ...(message.v !== undefined ? { v: message.v } : {}),
+        ...(message.b ? { b: message.b } : {}),
         ...(message.outs ? { outs: message.outs } : {}),
         ...(message.fx ? { fx: message.fx } : {}),
         ...(message.dz ? { dz: message.dz } : {}),
         ...(message.mv ? { mv: message.mv } : {}),
         ...(message.nb ? { nb: message.nb } : {}),
       };
-      const sPayload = JSON.stringify(sFrame);
       const fPayload = JSON.stringify({ t: "f", p: [sFrame] });
       for (const [otherId, other] of room) {
         if (otherId === id) continue;
         if (other.ws.readyState === WebSocket.OPEN) {
-          other.ws.send(sPayload);
           other.ws.send(fPayload);
         }
       }
@@ -199,6 +193,7 @@ export function handleMovement(ctx, message) {
             if (mem) mem.place = targetRegion;
             broadcastPartyState(activePty);
           }
+          const prevPlayer = room.get(id);
           room.delete(id);
           const outMsg = JSON.stringify({ t: "roster", del: [id], out: [id], o: [id] });
           for (const [, other] of room) {
@@ -208,26 +203,49 @@ export function handleMovement(ctx, message) {
           room = roomFor(currentRegion, channel, eventId);
           ctx.currentRegion = currentRegion;
           ctx.room = room;
-          const playerEntry = { id, ws, char, state: null };
+          const preservedLook = prevPlayer?.look ?? prevPlayer?.state?.look ?? char?.look ?? null;
+          const preservedParty = prevPlayer?.party ?? prevPlayer?.state?.party ?? null;
+          const playerEntry = {
+            id,
+            ws,
+            char,
+            place: currentRegion,
+            look: preservedLook,
+            party: preservedParty,
+            state: prevPlayer?.state ?? null,
+            lastA: prevPlayer?.lastA,
+            lastM: prevPlayer?.lastM,
+          };
           room.set(id, playerEntry);
           const roomRoster = [...room.entries()].filter(([otherId]) => otherId !== id).map(([otherId, other]) => ({
             id: otherId,
-            name: other.char.name,
-            user: other.char.user,
-            place: currentRegion,
-            look: other.state?.look ?? null,
-            party: other.state?.party ?? null,
+            char: other.char?.id,
+            name: other.char?.name,
+            user: other.char?.user,
+            place: other.place || other.state?.place || currentRegion,
+            look: other.look ?? other.state?.look ?? null,
+            party: other.party ?? other.state?.party ?? null,
           }));
           ws.send(JSON.stringify({ t: "roster", add: roomRoster }));
+          for (const [otherId, other] of room) {
+            if (otherId === id) continue;
+            const otherA = other.lastA || other.state?.a || other.join?.a;
+            if (otherA) {
+              ws.send(JSON.stringify({ t: "f", p: [{ id: otherId, a: otherA, m: other.lastM || other.state?.m || other.join?.m || null, ts: Date.now() }] }));
+            }
+          }
           ws.send(JSON.stringify({ t: "sky", sky: getWeather(currentRegion) }));
-          ws.send(JSON.stringify({ t: "piles", place: currentRegion, list: roomPiles.get(currentRegion) ?? [] }));
+          ws.send(JSON.stringify({ t: "piles", place: currentRegion, list: getActiveRegionPiles(currentRegion) }));
+          ws.send(JSON.stringify({ t: "dig", op: "sites", place: currentRegion, list: getActiveDigSites(currentRegion) }));
+          const regionFarm = getRegionFarmCrops(currentRegion, charId);
+          ws.send(JSON.stringify({ t: "farm", op: "crops", all: true, rows: regionFarm.rows, mine: regionFarm.mine }));
           const currentRegMarks = getRegionMarks(currentRegion);
           if (currentRegMarks.length > 0) {
             ws.send(JSON.stringify({ t: "marks", add: currentRegMarks }));
           }
           const inMsg = JSON.stringify({
             t: "roster",
-            add: [{ id, name: char.name, user: account.username, place: currentRegion, look: null, party: null }],
+            add: [{ id, char: char.id, name: char.name, user: account.username, place: currentRegion, look: preservedLook, party: preservedParty }],
           });
           for (const [otherId, other] of room) {
             if (otherId !== id && other.ws.readyState === WebSocket.OPEN) other.ws.send(inMsg);

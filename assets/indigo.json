@@ -14621,10 +14621,10 @@
   },
   {
    "at": [
-    96,
+    124,
     424
    ],
-   "r": 20,
+   "r": 10,
    "groups": 4,
    "species": [
     {
@@ -14831,6 +14831,7 @@
  "caves": [
   {
    "id": "victory-road-foot",
+   "back": "foot",
    "at": [
     840.5,
     604.5
@@ -14844,6 +14845,7 @@
   },
   {
    "id": "victory-road-top",
+   "back": "plateau",
    "at": [
     420.5,
     338.5
@@ -14857,6 +14859,7 @@
   },
   {
    "id": "cinder-cut-low",
+   "back": "low",
    "at": [
     968.5,
     431.5
@@ -14870,6 +14873,7 @@
   },
   {
    "id": "cinder-cut-high",
+   "back": "high",
    "at": [
     962.5,
     407.5
@@ -14883,6 +14887,7 @@
   },
   {
    "id": "dragons-grotto-top",
+   "back": "plateau",
    "at": [
     149.5,
     198.5
@@ -14896,6 +14901,7 @@
   },
   {
    "id": "dragons-grotto-tarn",
+   "back": "tarn",
    "at": [
     94.5,
     362.5
@@ -14920,5 +14926,9 @@
    ],
    "name": "Rime Crevasse"
   }
+ ],
+ "trees": [
+  {"id":"rhyhorn-wallow-sitrus","x":960.5,"z":851.5,"crop":"sitrus"},
+  {"id":"ember-ridge-aspear","x":971.5,"z":401.5,"crop":"aspear"}
  ]
 }

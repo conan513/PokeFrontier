@@ -736,13 +736,13 @@
   {
    "name": "Ember Tube",
    "poly": [[4, 4], [124, 4], [124, 124], [4, 124]],
-   "music": "hoenn-cave",
+   "music": "pmd-ember-tube",
    "blurb": "A smooth round tunnel left by a lava flow, from Cinder Flats under the cliff to the desert. The walls are glassy and still warm."
   },
   {
    "name": "Ember Tube B1F",
    "poly": [[132, 4], [252, 4], [252, 124], [132, 124]],
-   "music": "hoenn-cave",
+   "music": "pmd-ember-tube",
    "blurb": "A lower bore where the lava pooled and cooled into black glass."
   }
  ],
@@ -900,6 +900,7 @@
   },
   {
    "id": "flats-mouth",
+   "back": "ember-west",
    "at": [12.5, 64.5],
    "to": "chimney",
    "toAt": [291.5, 878.5],
@@ -907,6 +908,7 @@
   },
   {
    "id": "desert-mouth",
+   "back": "ember-east",
    "at": [119.5, 64.5],
    "to": "chimney",
    "toAt": [374.5, 900.5],
