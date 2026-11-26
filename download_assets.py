@@ -7,7 +7,7 @@ from pathlib import Path
 BASE = "https://pokem.onl/"
 HEADERS = {"User-Agent": "Mozilla/5.0"}
 root = Path("client-source/assets")
-root.mkdir(exist_ok=True)
+root.mkdir(parents=True, exist_ok=True)
 legacy_root = Path("assets")
 try:
     known_sources = set(json.loads(Path("client-build.json").read_text("utf-8"))["files"])
