@@ -72,4 +72,15 @@ await Promise.all(Array.from({ length: 6 }, async () => {
   }
 }));
 
-console.log(`Maps done! Downloaded: ${ok}, failed: ${failed}.`);
+let pruned = 0;
+if (mapFiles.length > 0 && failed === 0) {
+  const active = new Set(mapFiles);
+  for (const entry of fs.readdirSync(mapsDir, { withFileTypes: true })) {
+    if (entry.isFile() && entry.name !== "index.json" && !active.has(entry.name)) {
+      fs.rmSync(path.join(mapsDir, entry.name), { force: true });
+      pruned++;
+    }
+  }
+}
+
+console.log(`Maps done! Downloaded: ${ok}, failed: ${failed}, pruned old: ${pruned}.`);
