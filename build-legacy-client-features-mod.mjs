@@ -119,6 +119,21 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const hkItemToastMatch = game.match(/function ([\w$]+)\(e,t\)\{if\(([\w$]+)\(e\)\)\{let t=([\w$]+)\(e\);([\w$]+)\(\{name:t\.name,\.\.\.t\.hg\?\{hg:t\.hg\}:\{\},rank:-1\}\),([\w$]+)\(([\w$]+)\.select\)\|\|([\w$]+)\.blip\(\);return\}/);
   const ballBackMatch = game.match(/([\w$]+)\?U\.lean\(([\w$]+),1\):([\w$]+)\|\|U\.add\(\2\)/);
   const pcSwapMatch = game.match(/o&&([\w$]+)\(o\)&&U\.add\(o,1\)/);
+  // Tree/season flicker fixes
+  const treeLitIdMatch = names.match(/float litId = seasonHash\(floor\(vLitRoot\.xz \* 0\.5\)\);/);
+  const treeVFootMatch = names.match(/seasonHash\(floor\(vFoot\.xz\)\)/);
+  const treeBatchCullMatch = names.match(/this\.mesh=new ([\w$]+)\(this\.alloc\(\),n\),this\.mesh\.visible=!1,this\.mesh\.userData\.outline=!1/);
+  // Stuck combat VFX & audio fixes
+  const clashStepMatch = names.match(/if\(!i\|\|!a\)Cm\(n\)\?this\.finish\(n,i\?n\.a:a\?n\.b:-1\):!i&&!a&&this\.finish\(n,-1\);/);
+  const setWorldLoopClearMatch = game.match(/z\.code&&qL\.loopEffect\(z\.code,L\.lowHealth,!1\)/);
+  const clashAudioLoopMatch = game.match(/for\(let e of B\.clash\.active\)i\(Gh\(B,e\)\);e&&i\(e\);for\(let e of K\.clashesShown\(\)\)i\(e\);/);
+  const clashQ4eGuardMatch = game.match(/o=r\?null:Q4e\(\),s=o\?Zc\[o\.family-1\]:void 0;/);
+  const kzSynthDistMatch = game.match(/function kZ\(e,t,n\)\{let r=n>=2\?L\.superEffective:n<1\?L\.notEffective:L\.effective;lR\(e\.move,`hit`,\{\.\.\.t,rate:\.94\+Math\.random\(\)\*\.12\}\),R\(r,t\)\|\|I\.hit\(e\.power\)\}/);
+  const puffsNanGuardMatch = game.match(/if\(n\.t\+=t,n\.t<0\)continue;if\(n\.t>=n\.life\)\{this\.puffs\.splice\(e,1\);continue\}/);
+  // NPC trainer bout fallback when bout service isn't ready or trainer isn't on channel roster
+  const boutNotReadyMatch = game.match(/if\(r&&g2\.decides\(r\)&&K\.inChannel\(\)\)\{g2\.ready\?\(h2=t,g2\.ask\(e,r,V4\.delete\(e\)\)\):b2\(e,fb\(`Not ready`,hz\[e\]\?\.name\),t\);return\}/);
+  const boutNotHereMatch = game.match(/p2\.delete\(e\),console\.warn\(`bout: \$\{M5\(e\)\?\?e\} not on the channel's roster at \$\{z\.key\}`\),b2\(e,fb\(`Not ready`,hz\[e\]\?\.name\),t\)/);
+  const boutMayStartMatch = game.match(/if\(K\.playsOnline\(\)&&!g2\.mayStart\(e,M5\(e\)\)\)\{/);
 
   const missingGame = Object.entries({
     renderCallMatch, healMatch, spawnOfMatch, vecCamMatch, pickupItemMatch,
@@ -132,6 +147,9 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
     shopOnlineMatch, cartOnlineMatch, snackOnlineMatch, outbreakMatch, partySignHideMatch,
     evoOfferMatch, evoLoadMatch, evoCaptionMatch, partyActsMatch, partyStaysClickMatch, loadNewsMatch,
     orderResetMatch, orderIdleMatch, hkItemToastMatch, ballBackMatch, pcSwapMatch,
+    treeLitIdMatch, treeVFootMatch, treeBatchCullMatch,
+    clashStepMatch, setWorldLoopClearMatch, clashAudioLoopMatch, clashQ4eGuardMatch, kzSynthDistMatch, puffsNanGuardMatch,
+    boutNotReadyMatch, boutNotHereMatch, boutMayStartMatch,
   }).filter(([, v]) => !v).map(([k]) => k);
   if (missingGame.length) {
     throw new Error(`Could not detect game.js anchors for legacy-client-features: ${missingGame.join(", ")}`);
@@ -618,6 +636,81 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
         asset: "game.js",
         find: pcSwapMatch[0],
         replace: `o&&${pcSwapMatch[1]}(o)&&(globalThis.__legacySuppressItemPop=(globalThis.__legacySuppressItemPop||0)+1,U.add(o,1),globalThis.__legacySuppressItemPop--)`,
+        expected: 1,
+      },
+      // Tree/season flicker fixes
+      {
+        asset: "names.js",
+        find: treeLitIdMatch[0],
+        replace: `float litId = seasonHash(floor(vLitRoot.xz * 0.5 + 0.05));`,
+        expected: 1,
+      },
+      {
+        asset: "names.js",
+        find: treeVFootMatch[0],
+        replace: `seasonHash(floor(vFoot.xz + 0.05))`,
+        expected: 1,
+      },
+      {
+        asset: "names.js",
+        find: treeBatchCullMatch[0],
+        replace: `this.mesh=new ${treeBatchCullMatch[1]}(this.alloc(),n),this.mesh.visible=!1,this.mesh.frustumCulled=!1,this.mesh.userData.outline=!1`,
+        expected: 1,
+      },
+      // Stuck combat VFX & audio fixes
+      {
+        asset: "names.js",
+        find: clashStepMatch[0],
+        replace: `if(!i||!a){if(Cm(n))this.finish(n,i?n.a:a?n.b:-1);else if((!i&&!a)||!e.alive[n.a]||!e.alive[n.b]||e.dying[n.a]||e.dying[n.b]||e.inBall[n.a]||e.inBall[n.b])this.finish(n,-1);}`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: setWorldLoopClearMatch[0],
+        replace: `z.code&&qL.loopEffect(z.code,L.lowHealth,!1),(()=>{for(let _k of[...qL.loops.keys()])qL.loopAt(_k,\`\`,0,null);dL.gba.puffs.length=0,dL.gba.beamWave.clear(),dL.gba.dashTrail.clear(),dL.bursts.length=0,sL.domes.length=0,sL.dolls.clear(),sL.keyDolls.clear()})()`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: clashAudioLoopMatch[0],
+        replace: `for(let e of B.clash.active)B.alive[e.a]&&!B.dying[e.a]&&!B.inBall[e.a]&&B.alive[e.b]&&!B.dying[e.b]&&!B.inBall[e.b]&&i(Gh(B,e));e&&i(e);for(let e of K.clashesShown())(e.a===void 0||B.alive[e.a]&&!B.dying[e.a]&&!B.inBall[e.a])&&i(e);`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: clashQ4eGuardMatch[0],
+        replace: `o=r?null:Q4e(),o&&o.a>=0&&(!B.alive[o.a]||B.dying[o.a]||B.inBall[o.a])&&(o=null),s=o?Zc[o.family-1]:void 0;`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: kzSynthDistMatch[0],
+        replace: `function kZ(e,t,n){let r=n>=2?L.superEffective:n<1?L.notEffective:L.effective;lR(e.move,\`hit\`,{...t,rate:.94+Math.random()*.12});let _near=t?.x===void 0||(t.x-B.px[0])**2+(t.z-B.pz[0])**2<900;R(r,t)||(_near&&I.hit(e.power))}`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: puffsNanGuardMatch[0],
+        replace: `if(n.t+=t,n.t<0)continue;if(!(n.t<n.life)){this.puffs.splice(e,1);continue}`,
+        expected: 1,
+      },
+      // NPC trainer bout fallback when bout service isn't ready or trainer isn't on channel roster
+      {
+        asset: "game.js",
+        find: boutNotReadyMatch[0],
+        replace: `if(r&&g2.decides(r)&&K.inChannel()){if(g2.ready){h2=t,g2.ask(e,r,V4.delete(e));return}(globalThis.__legacyLocalBouts??=new Set).add(e)}`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: boutNotHereMatch[0],
+        replace: `p2.delete(e),console.warn(\`bout: \${M5(e)??e} not on the channel's roster at \${z.key} (falling back to local)\`),(globalThis.__legacyLocalBouts??=new Set).add(e),t===\`line\`?(P5.take(e),x2(e,t)):(()=>{let _w=B;P5.request(e,()=>{if(B!==_w)return;let _n=y2(e);_n===null?x2(e,t):b2(e,_n,t)},_n=>{B===_w&&b2(e,_n,t)})})()`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: boutMayStartMatch[0],
+        replace: `if(K.playsOnline()&&!g2.mayStart(e,M5(e))&&!(globalThis.__legacyLocalBouts?.delete(e))){`,
         expected: 1,
       },
     ],

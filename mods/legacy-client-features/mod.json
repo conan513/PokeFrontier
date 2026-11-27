@@ -422,6 +422,78 @@
 			"find": "o&&Xd(o)&&U.add(o,1)",
 			"replace": "o&&Xd(o)&&(globalThis.__legacySuppressItemPop=(globalThis.__legacySuppressItemPop||0)+1,U.add(o,1),globalThis.__legacySuppressItemPop--)",
 			"expected": 1
+		},
+		{
+			"asset": "names.js",
+			"find": "float litId = seasonHash(floor(vLitRoot.xz * 0.5));",
+			"replace": "float litId = seasonHash(floor(vLitRoot.xz * 0.5 + 0.05));",
+			"expected": 1
+		},
+		{
+			"asset": "names.js",
+			"find": "seasonHash(floor(vFoot.xz))",
+			"replace": "seasonHash(floor(vFoot.xz + 0.05))",
+			"expected": 1
+		},
+		{
+			"asset": "names.js",
+			"find": "this.mesh=new fe(this.alloc(),n),this.mesh.visible=!1,this.mesh.userData.outline=!1",
+			"replace": "this.mesh=new fe(this.alloc(),n),this.mesh.visible=!1,this.mesh.frustumCulled=!1,this.mesh.userData.outline=!1",
+			"expected": 1
+		},
+		{
+			"asset": "names.js",
+			"find": "if(!i||!a)Cm(n)?this.finish(n,i?n.a:a?n.b:-1):!i&&!a&&this.finish(n,-1);",
+			"replace": "if(!i||!a){if(Cm(n))this.finish(n,i?n.a:a?n.b:-1);else if((!i&&!a)||!e.alive[n.a]||!e.alive[n.b]||e.dying[n.a]||e.dying[n.b]||e.inBall[n.a]||e.inBall[n.b])this.finish(n,-1);}",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "z.code&&qL.loopEffect(z.code,L.lowHealth,!1)",
+			"replace": "z.code&&qL.loopEffect(z.code,L.lowHealth,!1),(()=>{for(let _k of[...qL.loops.keys()])qL.loopAt(_k,``,0,null);dL.gba.puffs.length=0,dL.gba.beamWave.clear(),dL.gba.dashTrail.clear(),dL.bursts.length=0,sL.domes.length=0,sL.dolls.clear(),sL.keyDolls.clear()})()",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "for(let e of B.clash.active)i(Gh(B,e));e&&i(e);for(let e of K.clashesShown())i(e);",
+			"replace": "for(let e of B.clash.active)B.alive[e.a]&&!B.dying[e.a]&&!B.inBall[e.a]&&B.alive[e.b]&&!B.dying[e.b]&&!B.inBall[e.b]&&i(Gh(B,e));e&&i(e);for(let e of K.clashesShown())(e.a===void 0||B.alive[e.a]&&!B.dying[e.a]&&!B.inBall[e.a])&&i(e);",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "o=r?null:Q4e(),s=o?Zc[o.family-1]:void 0;",
+			"replace": "o=r?null:Q4e(),o&&o.a>=0&&(!B.alive[o.a]||B.dying[o.a]||B.inBall[o.a])&&(o=null),s=o?Zc[o.family-1]:void 0;",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "function kZ(e,t,n){let r=n>=2?L.superEffective:n<1?L.notEffective:L.effective;lR(e.move,`hit`,{...t,rate:.94+Math.random()*.12}),R(r,t)||I.hit(e.power)}",
+			"replace": "function kZ(e,t,n){let r=n>=2?L.superEffective:n<1?L.notEffective:L.effective;lR(e.move,`hit`,{...t,rate:.94+Math.random()*.12});let _near=t?.x===void 0||(t.x-B.px[0])**2+(t.z-B.pz[0])**2<900;R(r,t)||(_near&&I.hit(e.power))}",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "if(n.t+=t,n.t<0)continue;if(n.t>=n.life){this.puffs.splice(e,1);continue}",
+			"replace": "if(n.t+=t,n.t<0)continue;if(!(n.t<n.life)){this.puffs.splice(e,1);continue}",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "if(r&&g2.decides(r)&&K.inChannel()){g2.ready?(h2=t,g2.ask(e,r,V4.delete(e))):b2(e,fb(`Not ready`,hz[e]?.name),t);return}",
+			"replace": "if(r&&g2.decides(r)&&K.inChannel()){if(g2.ready){h2=t,g2.ask(e,r,V4.delete(e));return}(globalThis.__legacyLocalBouts??=new Set).add(e)}",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "p2.delete(e),console.warn(`bout: ${M5(e)??e} not on the channel's roster at ${z.key}`),b2(e,fb(`Not ready`,hz[e]?.name),t)",
+			"replace": "p2.delete(e),console.warn(`bout: ${M5(e)??e} not on the channel's roster at ${z.key} (falling back to local)`),(globalThis.__legacyLocalBouts??=new Set).add(e),t===`line`?(P5.take(e),x2(e,t)):(()=>{let _w=B;P5.request(e,()=>{if(B!==_w)return;let _n=y2(e);_n===null?x2(e,t):b2(e,_n,t)},_n=>{B===_w&&b2(e,_n,t)})})()",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "if(K.playsOnline()&&!g2.mayStart(e,M5(e))){",
+			"replace": "if(K.playsOnline()&&!g2.mayStart(e,M5(e))&&!(globalThis.__legacyLocalBouts?.delete(e))){",
+			"expected": 1
 		}
 	]
 }
