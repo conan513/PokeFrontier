@@ -47,7 +47,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const battleFn = battleMatch[1];
 
   const renderCallMatch = game.match(new RegExp(`([\\w$]+\\(\\),${battleFn.replace(/\$/g, "\\$")}\\(\\),[\\w$]+\\(\\),[\\w$]+\\(\\),)`));
-  const healMatch = game.match(/function ([\w$]+)\(e=([\w$]+)\.Game,t=10\)\{if\(K\.fights\.on\)\{if\(K\.fights\.heal\(e\),e===[\w$]+\.Center\)for\(let e of\[0,\.\.\.B\.party\]\)B\.inj\.clear\(e\)\}else K\.meansOnline\(\)\?t>0&&setTimeout\(\(\)=>[\w$]+\(e,t-1\),1500\):B\.healParty\(\)\}/);
+  const healMatch = game.match(/else K\.meansOnline\(\)\?[\w$]+>0&&setTimeout\(\(\)=>[\w$]+\([^)]+\),\d+\):B\.healParty\(\)/);
   const spawnOfMatch = game.match(/let n=([\w$]+),r=n\?\.spawnOf\.get/);
   const vecCamMatch = game.match(/return ([\w$]+)\.copy\(e\)\.project\(([\w$]+)\),\1\.z>1\?/);
   const pickupItemMatch = game.match(/function [\w$]+\(e,t=0\)\{let n=([\w$]+)\.items\[e\],r=[\w$]+\(n\?\.item\?\?``\)\|\|!!n&&[\w$]+\.has\([\w$]+\(z\.region\?\?``,n\.id\)\);if\([\w$]+\.ask\(\{op:r\?`mine`:`take`,id:\1\.items\[e\]\.id\}\)\)return;if\(K\.meansOnline\(\)\)/);
@@ -58,13 +58,13 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const takeHeldMatch = game.match(/:\(K\.meansOnline\(\)\|\|U\.add\(t,1\),null\)/);
   const giftMonMatch = game.match(/function [\w$]+\(e\)\{if\(K\.meansOnline\(\)\)console\.warn\(`gift #/);
   const catchDropsMatch = game.match(/!r&&!K\.meansOnline\(\)&&([\w$]+)\(t,e\.actor===void 0\?0:B\.tier\[e\.actor\]\)/);
-  const koDropsMatch = game.match(/e\.actor!==void 0&&!r&&!t&&!B\.serverWild\[e\.actor\]&&!K\.meansOnline\(\)&&([\w$]+)\(e\.actor\)/);
+  const koDropsMatch = game.match(/e\.actor!==void 0&&(?:![\w$]+&&)*!B\.serverWild\[e\.actor\]&&!K\.meansOnline\(\)&&([\w$]+)\(e\.actor\)/);
   const coinsPayMatch = game.match(/e\.power===([\w$]+)\.Coins&&t&&!K\.meansOnline\(\)&&Z\.progress\.pay/);
   const foragePartyMatch = game.match(/B\.forageServed=[\w$]+\(\),B\.partyServed=K\.fights\.on\|\|K\.meansOnline\(\)/);
   const campfireWarmMatch = game.match(/warm:\(\)=>K\.fights\.on\?\(K\.fights\.heal\(([\w$]+)\.Fire,1\),!0\):K\.meansOnline\(\)/);
   const catchOddsMatch = game.match(/if\(K\.meansOnline\(\)\)\{let e=K\.fights\.odds\(r,n\.id\);return e\?[\w$]+\(e,n\.name\):\[M\(`main\.catchOddsWait`/);
   const evolveWaitMatch = game.match(/else if\(!\(t\.t>=5\.5&&([\w$]+)\(\)\)&&t\.t>=5\.5\)/);
-  const myHealMatch = game.match(/function [\w$]+\(e=!0,t=([\w$]+)\.Center\)\{e\?([\w$]+)\(t\):K\.meansOnline\(\)\|\|B\.healParty\(\);/);
+  const myHealMatch = game.match(/:K\.meansOnline\(\)\|\|B\.healParty\(\);/);
   const questRestMatch = game.match(/K\.meansOnline\(\)\|\|\(B\.healParty\(\),B\.bond\.rest\(\)\)/);
   const wardrobeInitMatch = game.match(/if\(!\(t\.has\(`wardrobe\.v2`\)\|\|K\.meansOnline\(\)\)\)/);
   const momSuppliesMatch = game.match(/async function [\w$]+\(e,t\)\{let n=Object\.entries\(([\w$]+)\(e\)\);if\(K\.meansOnline\(\)\|\|([\w$]+)\(\)\)/);
@@ -95,7 +95,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   }
 
   const renderCall = renderCallMatch[1];
-  const [healFull, healFn, healEnum] = healMatch;
+  const healFull = healMatch[0];
   const worldStateVar = spawnOfMatch[1];
   const vecVar = vecCamMatch[1];
   const camVar = vecCamMatch[2];
@@ -167,7 +167,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       {
         asset: "game.js",
         find: healFull,
-        replace: `function ${healFn}(e=${healEnum}.Game,t=10){if(K.fights.on){if(K.fights.heal(e),e===${healEnum}.Center)for(let e of[0,...B.party])B.inj.clear(e)}else B.healParty()}`,
+        replace: "else B.healParty()",
         expected: 1,
       },
       {

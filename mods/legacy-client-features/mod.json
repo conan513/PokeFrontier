@@ -35,8 +35,8 @@
 		},
 		{
 			"asset": "game.js",
-			"find": "function fK(e=bm.Game,t=10){if(K.fights.on){if(K.fights.heal(e),e===bm.Center)for(let e of[0,...B.party])B.inj.clear(e)}else K.meansOnline()?t>0&&setTimeout(()=>fK(e,t-1),1500):B.healParty()}",
-			"replace": "function fK(e=bm.Game,t=10){if(K.fights.on){if(K.fights.heal(e),e===bm.Center)for(let e of[0,...B.party])B.inj.clear(e)}else B.healParty()}",
+			"find": "else K.meansOnline()?t>0&&setTimeout(()=>fK(e,t-1),1500):B.healParty()",
+			"replace": "else B.healParty()",
 			"expected": 1
 		},
 		{
@@ -221,8 +221,8 @@
 		},
 		{
 			"asset": "game.js",
-			"find": "function bX(e=!0,t=bm.Center){e?fK(t):K.meansOnline()||B.healParty();",
-			"replace": "function bX(e=!0,t=bm.Center){e?fK(t):B.healParty();",
+			"find": ":K.meansOnline()||B.healParty();",
+			"replace": ":B.healParty();",
 			"expected": 1
 		},
 		{
