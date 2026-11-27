@@ -569,10 +569,10 @@ function processGameplay(ctx, message) {
       }
 
       if (type === "peek") {
-        const targetId = String(message.id || "");
-        const targetPlayer = room.get(targetId)
-          || [...room.values()].find(p => p.charId === targetId || p.name === targetId)
-          || null;
+        const targetId = String(message.id ?? "");
+        const targetPlayer = room.get(message.id) ?? room.get(Number(message.id)) ?? room.get(targetId)
+          ?? [...room.values()].find(p => p.charId === targetId || p.name === targetId)
+          ?? null;
         const targetChar = targetPlayer?.charId
           ? characters.get(targetPlayer.charId)
           : ([...characters.values()].find(c => c.id === targetId || c.name === targetId) || null);
@@ -892,19 +892,17 @@ function processGameplay(ctx, message) {
           return;
         }
         if (op === "help") {
-          const targetId = String(message.id || "");
-          const target = room.get(targetId);
+          const target = room.get(message.id) ?? room.get(Number(message.id)) ?? room.get(String(message.id || ""));
           if (target) {
-            sendRoomDown({ t: "down", op: "help", id: targetId, by: id, ms: 3000 });
+            sendRoomDown({ t: "down", op: "help", id: target.id, by: id, ms: 3000 });
           }
           return;
         }
         if (op === "heal") {
-          const targetId = String(message.id || "");
-          const target = room.get(targetId);
+          const target = room.get(message.id) ?? room.get(Number(message.id)) ?? room.get(String(message.id || ""));
           if (target) {
             delete target.downUntil;
-            sendRoomDown({ t: "down", op: "up", id: targetId, by: id, how: message.m || "heal" });
+            sendRoomDown({ t: "down", op: "up", id: target.id, by: id, how: message.m || "heal" });
           }
           return;
         }

@@ -538,8 +538,17 @@ export async function handleStaffRoutes(req, res, url, body) {
     const account = auth(req);
     const username = account?.username?.toLowerCase() ?? "anonymous";
     const getRpRecord = (u) => {
-      const rec = rewardPoints.get(u) ?? { rp: 100, tiers: [], referred: 0, told: false };
-      return { rp: rec.rp ?? 100, tiers: rec.tiers ?? [], referred: rec.referred ?? 0, told: !!rec.told, ...(rec.referredBy ? { referredBy: rec.referredBy } : {}) };
+      const rec = rewardPoints.get(u) ?? { rp: 100, tiers: [], referred: 0, earned: 0, told: false };
+      const referrer = rec.referrer ?? rec.referredBy;
+      const referred = rec.referred ?? 0;
+      return {
+        rp: rec.rp ?? 100,
+        tiers: rec.tiers ?? [],
+        referred,
+        earned: rec.earned ?? referred * 25,
+        told: !!rec.told,
+        ...(referrer ? { referrer, referredBy: referrer } : {}),
+      };
     };
     if (url.pathname === "/api/rp" && req.method === "GET") {
       json(res, 200, { ok: true, ...getRpRecord(username), wares: RP_WARES });
@@ -590,15 +599,17 @@ export async function handleStaffRoutes(req, res, url, body) {
         return;
       }
       const current = getRpRecord(username);
-      if (current.referredBy) {
+      if (current.referrer || current.referredBy) {
         json(res, 400, { reason: "Referrer already set." });
         return;
       }
       current.referredBy = targetUser.username;
+      current.referrer = targetUser.username;
       rewardPoints.set(username, current);
       const refRec = getRpRecord(targetKey);
       refRec.rp += 25;
       refRec.referred = (refRec.referred || 0) + 1;
+      refRec.earned = (refRec.earned || 0) + 25;
       rewardPoints.set(targetKey, refRec);
       saveMap("rp", rewardPoints);
       json(res, 200, { ok: true, ...current, named: targetUser.username, wares: RP_WARES });

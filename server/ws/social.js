@@ -23,13 +23,13 @@ function processSocial(ctx, message) {
 
 
       if (type === "duel" && message.op === "challenge") {
-        const target = room.get(String(message.to));
+        const target = room.get(message.to) ?? room.get(Number(message.to)) ?? room.get(String(message.to));
         if (!target || target.ws.readyState !== WebSocket.OPEN) {
           ws.send(JSON.stringify({ t: "duel", op: "cancelled", why: "offline" }));
           return;
         }
         const challengeId = crypto.randomBytes(8).toString("hex");
-        pendingDuels.set(challengeId, { from: id, to: String(message.to), at: Date.now(), rules: message.rules ?? {} });
+        pendingDuels.set(challengeId, { from: id, to: target.id, at: Date.now(), rules: message.rules ?? {} });
         target.ws.send(JSON.stringify({ t: "duel", op: "challenged", id: challengeId, from: id, name: char.name, user: account.username, rules: message.rules ?? {} }));
         return;
       }
@@ -221,7 +221,7 @@ function processSocial(ctx, message) {
         }
         if (message.op === "invite") {
           const targetId = String(message.to ?? "");
-          const target = room.get(targetId) || [...room.values()].find(p => p.char?.id === targetId || p.char?.name === targetId);
+          const target = room.get(message.to) ?? room.get(Number(message.to)) ?? room.get(targetId) ?? [...room.values()].find(p => p.char?.id === targetId || p.char?.name === targetId);
           if (!target || target.ws.readyState !== WebSocket.OPEN) {
             ws.send(JSON.stringify({ t: "party", op: "answer", id: targetId, ok: false, name: "" }));
             return;
@@ -337,15 +337,14 @@ function processSocial(ctx, message) {
         }
       }
       if (type === "invite") {
-        const targetId = String(message.to ?? "");
-        const target = room.get(targetId);
+        const target = room.get(message.to) ?? room.get(Number(message.to)) ?? room.get(String(message.to ?? ""));
         const kind = message.kind === "battle" ? "battle" : "trade";
         if (!target || target.ws.readyState !== WebSocket.OPEN) {
-          ws.send(JSON.stringify({ t: "answer", id: targetId, name: "", kind, ok: false }));
+          ws.send(JSON.stringify({ t: "answer", id: message.to ?? "", name: "", kind, ok: false }));
           return;
         }
-        const inviteKey = `${id}:${targetId}:${kind}`;
-        pendingSocialInvites.set(inviteKey, { from: id, to: targetId, kind, at: Date.now() });
+        const inviteKey = `${id}:${target.id}:${kind}`;
+        pendingSocialInvites.set(inviteKey, { from: id, to: target.id, kind, at: Date.now() });
         target.ws.send(JSON.stringify({ t: "invite", id, name: char.name, kind }));
         return;
       }

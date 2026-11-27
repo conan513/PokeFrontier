@@ -91,6 +91,10 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const pcRenameBoxMatch = game.match(/K\.meansOnline\(\)\?r\.uid\?([\w$]+)\(r\.uid,a\):M\(`main\.itIsNotThere`,[^)]+\):\(a\?r\.nick=a:delete r\.nick,null\)/);
   const pcHoldBoxMatch = game.match(/if\(K\.meansOnline\(\)\)return a\.uid\?[^;]+;let o=a\.item/);
   const pcRenamePartyMatch = game.match(/return K\.meansOnline\(\)\?([\w$]+)\(([\w$]+)\.of\(e\),r\):\(r\?B\.nick\.set\(e,r\):B\.nick\.delete\(e\),([\w$]+)\(\),([\w$]+)\(\),null\)/);
+  // Shop & cart stamp/gift offline patches
+  const shopOnlineMatch = game.match(/online:\(\)=>e\.online\?\.\(\)\?\?!1,commit:\(\)=>e\.commit\?\.\(\)\?\?Promise\.resolve\(null\),sendMart:t=>e\.sendMart\?\.\(t\),saveRev:\(\)=>e\.saveRev\?\.\(\)\?\?0/);
+  const cartOnlineMatch = game.match(/perks:\(e,t,n\)=>[\w$]+\([\w$]+\([\w$]+\[e\],Z\.progress,U,t,n\),[\w$]+\[e\]\),sound:e=>\{[^}]+\},online:([\w$]+),checkout:\(e,t\)=>[\w$]+\(e,t\)/);
+  const snackOnlineMatch = game.match(/new [\w$]+\(\{place:\(\)=>z\.key,world:\(\)=>B,online:\(\)=>K\.inChannel\(\)\|\|K\.playsOnline\(\),myId:\(\)=>K\.you,send:e=>K\.sendSnack\(e\)/);
 
   const missingGame = Object.entries({
     renderCallMatch, healMatch, spawnOfMatch, vecCamMatch, pickupItemMatch,
@@ -101,6 +105,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
     serverDecidesMatch, supBtnMatch, supTabMatch, wsAgainMatch, wsMarkWhereMatch,
     qmarkPalMatch, qmarkPlaceMatch, o1eMatch, npcLookupMatch, mapObjMatch, noticeFnMatch,
     pcMoveMatch, pcRenameBoxMatch, pcHoldBoxMatch, pcRenamePartyMatch,
+    shopOnlineMatch, cartOnlineMatch, snackOnlineMatch,
   }).filter(([, v]) => !v).map(([k]) => k);
   if (missingGame.length) {
     throw new Error(`Could not detect game.js anchors for legacy-client-features: ${missingGame.join(", ")}`);
@@ -113,17 +118,23 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
 
   // Find whichever stable JS file holds `grant(e,t){if(this.serverDecides||this.breed.isEgg(e))return;`
   let grantAsset = null;
+  let grantContent = "";
   const grantFind = "grant(e,t){if(this.serverDecides||this.breed.isEgg(e))return;let n=Math.round(t*this.held.expMul(e));";
   for (const name of fs.readdirSync(assetsDir)) {
     if (!name.endsWith(".js") || name.startsWith("world-") || name.startsWith("cave-")) continue;
     const content = fs.readFileSync(path.join(assetsDir, name), "utf8");
     if (content.includes(grantFind)) {
       grantAsset = name;
+      grantContent = content;
       break;
     }
   }
   if (!grantAsset) {
     throw new Error("Could not find grant() anchor in any assets/*.js file");
+  }
+  const xpGrantMatch = grantContent.match(/this\.grant\(([\w$]+),Math\.round\(([\w$]+)\*([\w$]+)\.league\)\);/);
+  if (!xpGrantMatch) {
+    throw new Error(`Could not find XP grant anchor in ${grantAsset}`);
   }
 
   const [, dxFn, fxFn, uxFn, yiFn] = npcLookupMatch;
@@ -188,7 +199,12 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
         replace: "grant(e,t){if(this.breed.isEgg(e))return;let n=Math.round(t*this.held.expMul(e));",
         expected: 1,
       },
-      // NOTE: XP party share patch removed - upstream now grants XP to all party members in partyShare()
+      {
+        asset: grantAsset,
+        find: xpGrantMatch[0],
+        replace: `let _s=this.trained(${xpGrantMatch[1]})?this.trainerOf(${xpGrantMatch[1]}).party.filter(_p=>this.alive[_p]&&!this.inBall[_p]&&!this.dying[_p]&&!this.tower.holds(_p)&&!this.breed.isEgg(_p)):[];let _n=_s.length>1?_s:[${xpGrantMatch[1]}];for(let _p of _n)this.grant(_p,Math.max(1,Math.round((this.trained(_p)?Math.round(${xpGrantMatch[2]}*this.leagueExp(_p)):${xpGrantMatch[2]})/_n.length)));`,
+        expected: 1,
+      },
       {
         asset: grantAsset,
         find: "({grades:[...e.grades],size:e.size,nature:e.nature",
@@ -471,6 +487,26 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
         // rename party pokemon: K.meansOnline()?fn(...): -> offline path always
         find: pcRenamePartyMatch[0],
         replace: pcRenamePartyMatch[0].replace(`K.meansOnline()?${pcRenamePartyMatch[1]}(${pcRenamePartyMatch[2]}.of(e),r):`, ""),
+        expected: 1,
+      },
+      // Shop & cart: run locally so stamps, gifts, and bonus items work without server mart logic
+      {
+        asset: "game.js",
+        find: shopOnlineMatch[0],
+        replace: shopOnlineMatch[0].replace("online:()=>e.online?.()??!1", "online:()=>!1"),
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: cartOnlineMatch[0],
+        replace: cartOnlineMatch[0].replace(`,online:${cartOnlineMatch[1]},`, ",online:()=>!1,"),
+        expected: 1,
+      },
+      // Poké Snack: run locally so snacks attract wild Pokémon instead of waiting for server list/snack/gone
+      {
+        asset: "game.js",
+        find: snackOnlineMatch[0],
+        replace: snackOnlineMatch[0].replace("online:()=>K.inChannel()||K.playsOnline()", "online:()=>!1"),
         expected: 1,
       },
     ],

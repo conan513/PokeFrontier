@@ -7,6 +7,8 @@ import { getPlayerInitialMarks, getActiveDigSites, getActiveRegionPiles, getRegi
 import { handleWebSocketMessage } from "./handlers.js";
 import { grantCompletedQuestRewards } from "./quest-rewards.js";
 
+let nextPlayerId = 1;
+
 export function setupWebSocket(server, wss) {
   server.on("upgrade", (req, socket, head) => {
     const url = new URL(req.url, `http://${req.headers.host ?? "localhost"}`);
@@ -45,7 +47,7 @@ export function setupWebSocket(server, wss) {
 
     let currentRegion = region;
     let room = roomFor(currentRegion, channel, eventId);
-    const id = crypto.randomBytes(8).toString("hex");
+    const id = nextPlayerId++;
     room.set(id, { id, ws, char, state: null });
 
     const ctx = {
