@@ -107,6 +107,29 @@ manifest = {
 Path("client-build.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 print(f"Wrote client-build.json with {len(completed)} assets")
 
+def sync_index_html(upstream_html):
+    existing = Path("index.html").read_text("utf-8") if Path("index.html").exists() else ""
+    uuid_match = re.search(r"<script>\s*\(function\(\)\s*\{[\s\S]*?randomUUID[\s\S]*?</script>", existing)
+    uuid_block = f"\n  {uuid_match.group(0)}" if uuid_match else ""
+
+    out = upstream_html
+    out = re.sub(r"<title>[^<]*</title>", "<title>Pokemon Forever</title>", out, count=1)
+    out = re.sub(r'(<meta\s+name="apple-mobile-web-app-title"\s+content=")[^"]*(")', r'\1Pokemon Forever\2', out)
+    out = re.sub(r'(<meta\s+property="og:title"\s+content=")[^"]*(")', r'\1Pokemon Forever\2', out)
+    if uuid_block and "randomUUID" not in out:
+        out = re.sub(r'(<meta\s+name="viewport"[^>]*>)', r'\1' + uuid_block, out, count=1)
+    out = re.sub(r'\s*<script[^>]+src="/assets/[^"]+"[^>]*>\s*</script>', "", out)
+    out = re.sub(r'\s*<link[^>]+href="/assets/[^"]+\.(?:css|js)"[^>]*>', "", out)
+    out = re.sub(r'\s*</head>', '\n  <script type="module" crossorigin src="/assets/client-entry.js"></script>\n</head>', out, count=1)
+    Path("index.html").write_text(out, encoding="utf-8")
+    print("Synced index.html from upstream")
+
+
+try:
+    sync_index_html(html)
+except Exception as exc:
+    print(f"Warning: could not sync index.html: {exc}")
+
 try:
     cl_req = urllib.request.Request(f"{BASE}/changelog.json", headers=HEADERS)
     with urllib.request.urlopen(cl_req, timeout=20) as cl_resp:
