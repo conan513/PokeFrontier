@@ -30,6 +30,19 @@
       : button.textContent;
   }
 
+  function lockEscape() {
+    try {
+      const result = navigator.keyboard?.lock?.(["Escape"]);
+      if (result && typeof result.catch === "function") result.catch(() => {});
+    } catch {}
+  }
+
+  function unlockEscape() {
+    try {
+      navigator.keyboard?.unlock?.();
+    } catch {}
+  }
+
   function mount() {
     const menu = document.getElementById("menubar");
     if (!menu || document.getElementById(buttonId)) return;
@@ -41,13 +54,24 @@
     button.style.cssText = "position:absolute;top:10px;right:10px;z-index:1;font:inherit;cursor:pointer;";
     button.addEventListener("click", async () => {
       try {
-        if (fullscreenElement()) await exitFullscreen();
-        else await requestFullscreen();
+        if (fullscreenElement()) {
+          unlockEscape();
+          await exitFullscreen();
+        } else {
+          await requestFullscreen();
+          lockEscape();
+        }
       } catch {
         refresh(button);
       }
     });
-    document.addEventListener("fullscreenchange", () => refresh(button));
+    const onFullscreenChange = () => {
+      if (fullscreenElement()) lockEscape();
+      else unlockEscape();
+      refresh(button);
+    };
+    document.addEventListener("fullscreenchange", onFullscreenChange);
+    document.addEventListener("webkitfullscreenchange", onFullscreenChange);
     menu.append(button);
     refresh(button);
   }

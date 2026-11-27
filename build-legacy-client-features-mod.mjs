@@ -6,17 +6,27 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const assetsDir = path.join(projectRoot, "assets");
   const gamePath = path.join(assetsDir, "game.js");
   const wsPath = path.join(assetsDir, "wallstyles.js");
+  const awPath = path.join(assetsDir, "authoredworld.js");
   const modJsonPath = path.join(projectRoot, "mods", "legacy-client-features", "mod.json");
 
   const game = fs.readFileSync(gamePath, "utf8");
   const ws = fs.readFileSync(wsPath, "utf8");
+  const aw = fs.readFileSync(awPath, "utf8");
 
   const showFpsMatch = ws.match(/showFps:\{section:`video`,label:([\w$]+)\(`settings\.showFpsPing`,`Show FPS and ping`\),kind:`bool`,def:!1\},cameraShake:/);
   const ogMatch = ws.match(/function ([\w$]+)\(e,t,n,r=!1\)\{let i=\[\];if\(!n\)return i;for\(let\[a,o\]of Object\.entries\(n\.items\?\?\{\}\)\)([\w$]+)\(a\)&&o&&\(r\|\|t\.add\(a,o\),i\.push\(\{kind:`item`,item:a,n:o\}\),a===`pokedex`&&e\.set\(`item\.pokedex`\)\);if\(n\.money\)\{let t=([\w$]+)\(n\.money,([\w$]+)\);r\|\|e\.pay\(t\),i\.push\(\{kind:`money`,n:t\}\)\}/);
+  const questGiveMatch = ws.match(/n\.kind===`pokemon`&&!o&&this\.give\(\{national:n\.national,level:n\.level\}\)/);
+  const wsAgainMatch = ws.match(/again\(e,t\)\{let n=this\.byId\.get\(e\)\?\.repeat,r=Math\.floor\(Date\.now\(\)\/864e5\);return!n\|\|n===`once`\|\|t\.real===void 0\?!1:n===`daily`\?t\.real<r:Math\.floor\(\(t\.real\+3\)\/7\)<Math\.floor\(\(r\+3\)\/7\)\}/);
+  const wsMarkWhereMatch = ws.match(/for\(let\{d:t\}of this\.offersFor\(e,!0\)\)if\(!([\w$]+)\(t\)\|\|!this\.needs\(t\)\.some\(e=>!e\.ok\)\)return\{kind:`!`,epic:\1\(t\)\};return null/);
+  const awFacesMatch = aw.match(/faces=\[0,1,2,3\]\.map\(\(\)=>new ([\w$]+)\(512,512\)\)/);
+  const awBelowMatch = aw.match(/below=new ([\w$]+)\(768,768\)/);
+  const awFilterMatch = aw.match(/for\(let e of\[this\.pane\.texture,this\.below\.texture,\.\.\.this\.faces\.map\(e=>e\.texture\)\]\)e\.magFilter=([\w$]+)/);
+  const awSkyMatsMatch = aw.match(/belowMaterial=new ([\w$]+)\(\{map:this\.below\.texture,depthWrite:!1,fog:!1\}\);skyMaterials=this\.faces\.map\(e=>new \1\(\{map:e\.texture,depthWrite:!1,fog:!1\}\)\)/);
+  const awJyMatch = aw.match(/function ([\w$]+)\(e,t\)\{let n=new ([\w$]+)\(\{map:e\}\);return n\.onBeforeCompile=/);
 
   const battleMatch = game.match(/function ([\w$]+)\(\)\{let e=!!B\.formal\?\.duel;/);
-  if (!showFpsMatch || !ogMatch || !battleMatch) {
-    throw new Error("Could not detect wallstyles or battle anchors for legacy-client-features");
+  if (!showFpsMatch || !ogMatch || !questGiveMatch || !awFacesMatch || !awBelowMatch || !awFilterMatch || !awSkyMatsMatch || !awJyMatch || !battleMatch) {
+    throw new Error("Could not detect wallstyles, authoredworld, or battle anchors for legacy-client-features");
   }
 
   const labelFn = showFpsMatch[1];
@@ -51,8 +61,11 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const serverDecidesMatch = game.match(/B\.serverDecides=K\.playsOnline\(\),([\w$]+\(performance\.now\(\)\),B\.breed\.remote=B\.serverDecides\|\|K\.inChannel\(\))/);
   const supBtnMatch = game.match(/n\.hidden=e\.supporter\(\);let i=document\.getElementById\(`fpsmeter`\)/);
   const supTabMatch = game.match(/,P\.addTab\(`supporter`,\(\)=>M\(`supporter\.title`,`Supporter`\),e=>\{[\w$]+\?\.\(\),[\w$]+=[\w$]+\(e,K,[\w$]+,\(\)=>[\w$]+\([\w$]+,`card`\)\)\},\(\)=>\{[\w$]+\?\.\(\),[\w$]+=null\}\)/);
+  const qmarkPalMatch = game.match(/([\w$]+)=\{gold:\{k:`#2b2433`,h:`#fff4b8`,f:`#ffd23c`,s:`#d8901c`\},epic:\{k:`#2a1018`,h:`#ffc08a`,f:`#ff6a2a`,s:`#b02a1a`\}\},([\w$]+)=new Map;function ([\w$]+)\(e,t\)\{let n=`\$\{e\}\$\{t\?`e`:`g`\}`/);
+  const qmarkPlaceMatch = game.match(/if\(!a\|\|a\.kind!==t\.kind\|\|a\.epic!==t\.epic\)\{a\?\.el\.remove\(\);let n=document\.createElement\(`div`\);n\.className=`qmark\$\{t\.epic\?` epic`:``\}`,n\.style\.backgroundImage=`url\(\$\{([\w$]+)\(t\.kind,t\.epic\)\}\)\$\{t\.epic\?`, radial-gradient\(closest-side, rgba\(255, 96, 32, 0\.6\), rgba\(255, 96, 32, 0\)\)`:``\}`,n\.style\.width=`\$\{([\w$]+)\[t\.kind\]\[0\]\.length\*([\w$]+)\}px`,n\.style\.height=`\$\{\(\2\[t\.kind\]\.length\+1\)\*\3\}px`,this\.layer\.appendChild\(n\),this\.shown\.set\(e,a=\{el:n,kind:t\.kind,epic:t\.epic,/);
+  const o1eMatch = game.match(/function o1e\(\)\{a1e\(\),e1e\(\),/);
 
-  if (!renderCallMatch || !healMatch || !spawnOfMatch || !vecCamMatch || !pickupItemMatch || !chestItemMatch || !catchItemMatch || !fetchBallMatch || !useItemMatch || !takeHeldMatch || !giftMonMatch || !catchDropsMatch || !koDropsMatch || !coinsPayMatch || !foragePartyMatch || !campfireWarmMatch || !catchOddsMatch || !evolveWaitMatch || !myHealMatch || !questRestMatch || !wardrobeInitMatch || !momSuppliesMatch || !moveRemindMatch || !tradeEvoMatch || !edgesTakeMatch || !serverDecidesMatch || !supBtnMatch || !supTabMatch) {
+  if (!renderCallMatch || !healMatch || !spawnOfMatch || !vecCamMatch || !pickupItemMatch || !chestItemMatch || !catchItemMatch || !fetchBallMatch || !useItemMatch || !takeHeldMatch || !giftMonMatch || !catchDropsMatch || !koDropsMatch || !coinsPayMatch || !foragePartyMatch || !campfireWarmMatch || !catchOddsMatch || !evolveWaitMatch || !myHealMatch || !questRestMatch || !wardrobeInitMatch || !momSuppliesMatch || !moveRemindMatch || !tradeEvoMatch || !edgesTakeMatch || !serverDecidesMatch || !supBtnMatch || !supTabMatch || !wsAgainMatch || !wsMarkWhereMatch || !qmarkPalMatch || !qmarkPlaceMatch || !o1eMatch) {
     throw new Error("Could not detect game.js anchors for legacy-client-features");
   }
 
@@ -77,8 +90,14 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
     throw new Error("Could not find grant() anchor in any assets/*.js file");
   }
 
+  const dailyQuestHelper =
+    `var legacyDailyNpcCache=null,legacyDailyLastKey=\`\`,legacyDailyNotifiedDay=-1,legacyDailyBusy=!1;` +
+    `function legacyDailyHash(s){let h=2166136261;for(let i=0;i<s.length;i++)h=(h^s.charCodeAt(i))*16777619>>>0;return h}` +
+    `async function syncLegacyDailySideQuests(){if(legacyDailyBusy||typeof Z===\`undefined\`||!Z?.book||!Z?.progress||typeof H7===\`undefined\`)return;let b=Z.book,p=Z.progress,k=\`\${b.day}:\${p.version}\`;if(k===legacyDailyLastKey)return;legacyDailyBusy=!0;try{if(!legacyDailyNpcCache){let[d,f]=await Promise.all([dx(),fx()]);legacyDailyNpcCache={d,f}}let{d,f}=legacyDailyNpcCache,byReg=new Map;for(let q of b.defs){if(q.kind!==\`side\`||q.folded||q.board||!q.giver)continue;let st=p.quests.get(q.id);if(!st?.done||(st.at??-1)>=b.day)continue;let npc=d.get(q.giver)??f.get(q.giver),reg=npc?.region;if(!reg)continue;if(!byReg.has(reg))byReg.set(reg,[]);byReg.get(reg).push({q,npc,inHouse:!d.has(q.giver)})}let next=new Set,picks=[];for(let[reg,list]of byReg){list.sort((a,c)=>a.q.id.localeCompare(c.q.id));let idx=(legacyDailyHash(\`\${b.day}:\${reg}\`)>>>0)%list.length;let pick=list[idx];next.add(pick.q.id);picks.push({reg,...pick})}let prev=b.dailyRepeats;let changed=!prev||prev.size!==next.size||[...next].some(x=>!prev.has(x));b.dailyRepeats=next;if(changed)b.freshMarks();H7.clearMarkers(\`duty\`);let regCache=new Map;for(let it of picks){let x=it.npc.at?.[0],z0=it.npc.at?.[1];if(it.inHouse){let wd=regCache.get(it.reg)??await ux(it.reg).catch(()=>null);regCache.set(it.reg,wd);let bd=wd?.buildings?.find(e=>e.name===it.npc.house),pt=bd&&yi(bd);x=pt?pt.x:bd?.x;z0=pt?pt.z:bd?.z}if(typeof x===\`number\`&&typeof z0===\`number\`)H7.addMarker(\`duty\`,x,z0,it.q.title,{region:it.reg,always:!0,rim:!0})}if(picks.length&&legacyDailyNotifiedDay!==b.day&&typeof aI!==\`undefined\`&&!aI.active){legacyDailyNotifiedDay=b.day;let cur=z?.region,local=picks.find(x=>x.reg===cur)??picks[0],hu=M(\`journal.done\`,\`Done\`)===\`Kész\`;LH(hu?\`Napi segítségkérés: \${local.q.title} — kék ! jelzi a térképen!\`:\`Daily help request: \${local.q.title} — marked with a blue ! on the map!\`)}legacyDailyLastKey=k}catch{}finally{legacyDailyBusy=!1}}`;
+
   const helperCode =
     `var legacyBattleHpRoot=document.createElement(\`div\`),legacyBattleHpTags=new Map,legacyPartyWildIds=new Map,legacyPartyWildKey=\`\`,legacyPartyWildAt=0,legacyPartyMemberRegion=\`\`;` +
+    dailyQuestHelper +
     `legacyBattleHpRoot.id=\`legacy-battle-hp-tags\`;legacyBattleHpRoot.style.cssText=\`position:fixed;inset:0;z-index:31;pointer-events:none;overflow:hidden\`;document.body.appendChild(legacyBattleHpRoot);` +
     `function updateBattleHpOverlay(){if(!P.get(\`battleHpBars\`)||B.battle<0&&!B.nFoes){legacyBattleHpRoot.hidden=!0;legacyBattleHpTags.clear();legacyBattleHpRoot.replaceChildren();return}legacyBattleHpRoot.hidden=!1;let e=new Set(B.party);for(let t of B.foes.subarray(0,B.nFoes))e.add(t);let t=new Set;for(let n of e){if(n<=0||n>=B.count||!B.alive[n]||B.inBall[n]||B.dying[n]||B.kind[n]<2)continue;let r=legacyBattleHpTags.get(n);if(!r){let e=document.createElement(\`div\`),t=document.createElement(\`i\`);e.style.cssText=\`position:absolute;left:0;top:0;width:48px;height:8px;box-sizing:border-box;border:2px solid #fff;border-radius:4px;background:#17121f;box-shadow:0 1px 3px #000;overflow:hidden;transform:translate(-50%,-100%)\`;t.style.cssText=\`display:block;height:100%;width:100%;background:#50c878;transition:width .12s linear\`;e.appendChild(t);legacyBattleHpRoot.appendChild(e);r={el:e,fill:t};legacyBattleHpTags.set(n,r)}t.add(n);let i=Math.max(0,Math.min(1,B.hp[n]/Math.max(1,B.maxHp[n])));${vecVar}.set(B.px[n],B.py[n]+B.air[n]+.8,B.pz[n]).project(${camVar});r.el.style.display=${vecVar}.z<=1&&Math.abs(${vecVar}.x)<1.05&&Math.abs(${vecVar}.y)<1.05?\`\`:\`none\`;r.el.style.left=\`\${((${vecVar}.x+1)/2*innerWidth).toFixed(0)}px\`;r.el.style.top=\`\${((1-${vecVar}.y)/2*innerHeight).toFixed(0)}px\`;r.fill.style.width=\`\${(i*100).toFixed(0)}%\`;r.fill.style.background=i<=.25?\`#ef5350\`:i<=.5?\`#f5c542\`:\`#50c878\`;r.el.title=\`\${Math.ceil(B.hp[n])}/\${Math.ceil(B.maxHp[n])} HP\`;r.el.setAttribute(\`aria-label\`,r.el.title)}for(let[e,n]of legacyBattleHpTags)if(!t.has(e)){n.el.remove();legacyBattleHpTags.delete(e)}}` +
     `function syncLegacyPartyWilds(e){if(e.group&&e.group.leader!==e.you&&e.inChannel()){legacyPartyWildIds.clear();legacyPartyWildKey=\`\`;if(legacyPartyMemberRegion!==e.region){if(legacyPartyMemberRegion)e.host.wildsOn?.(legacyPartyMemberRegion,!1);e.wilds.begin();e.host.wildsOn?.(e.region,!0);legacyPartyMemberRegion=e.region;e.send({t:\`wild\`,op:\`pull\`})}return}if(legacyPartyMemberRegion){e.wilds.end();e.host.wildsOn?.(legacyPartyMemberRegion,!1);legacyPartyMemberRegion=\`\`}if(!e.group||e.group.leader!==e.you){legacyPartyWildIds.clear();legacyPartyWildKey=\`\`;return}if(!e.inChannel()||${worldStateVar}?.wd?.key!==e.region)return;let now=performance.now();let live=[...(${worldStateVar}?.spawnOf?.keys()??[])].filter(a=>B.alive[a]&&B.kind[a]>=3&&B.owner[a]<0);let changed=legacyPartyWildKey!==\`\${e.you}:\${e.region}:\${e.group.members.length}\`||live.length!==legacyPartyWildIds.size||live.some(a=>!legacyPartyWildIds.has(a));if(changed){let nextIds=new Map;let list=live.map(a=>{let wid=legacyPartyWildIds.get(a)??crypto.randomUUID();nextIds.set(a,wid);return{id:wid,national:B.kind[a]-2,level:B.level[a],x:Math.round(B.px[a]*100)/100,z:Math.round(B.pz[a]*100)/100,facing:B.facing[a],anim:B.anim[a],hp:Math.min(1,B.hp[a]/Math.max(1,B.maxHp[a])),shiny:!!B.shiny[a],size:B.size[a]??1,gender:B.gender[a],nature:B.nature[a],tier:B.tier?B.tier[a]:0,grades:B.grades?[...B.grades.subarray(a*6,a*6+6)]:[0,0,0,0,0,0]}});legacyPartyWildIds=nextIds;legacyPartyWildKey=\`\${e.you}:\${e.region}:\${e.group.members.length}\`;e.send({t:\`wild\`,op:\`sync\`,list})}if(now-legacyPartyWildAt<200)return;legacyPartyWildAt=now;let r=[];for(let[a,wid]of legacyPartyWildIds){if(!B.alive[a]||B.kind[a]<3||B.owner[a]>=0)continue;r.push([wid,Math.round(B.px[a]*100)/100,Math.round(B.pz[a]*100)/100,B.facing[a],B.anim[a],void 0,B.air[a],0,Math.min(1,B.hp[a]/Math.max(1,B.maxHp[a]))])}if(r.length)e.send({t:\`wild\`,op:\`positions\`,list:r})}`;
@@ -144,6 +163,78 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
         asset: "wallstyles.js",
         find: ogFull,
         replace: `function ${ogFn}(e,t,n,r=!1){let i=[];if(!n)return i;for(let[a,o]of Object.entries(n.items??{}))${itemValidFn}(a)&&o&&(t.add(a,o),i.push({kind:\`item\`,item:a,n:o}),a===\`pokedex\`&&e.set(\`item.pokedex\`));if(n.money){let t=${clampFn}(n.money,${maxMoneyVar});e.pay(t),i.push({kind:\`money\`,n:t})}`,
+        expected: 1,
+      },
+      {
+        asset: "wallstyles.js",
+        find: questGiveMatch[0],
+        replace: "n.kind===`pokemon`&&this.give({national:n.national,level:n.level})",
+        expected: 1,
+      },
+      {
+        asset: "wallstyles.js",
+        find: wsAgainMatch[0],
+        replace: `again(e,t){if(this.dailyRepeats?.has(e)&&(t.at??-1)<this.day)return!0;let n=this.byId.get(e)?.repeat,r=Math.floor(Date.now()/864e5);return!n||n===\`once\`||t.real===void 0?!1:n===\`daily\`?t.real<r:Math.floor((t.real+3)/7)<Math.floor((r+3)/7)}`,
+        expected: 1,
+      },
+      {
+        asset: "wallstyles.js",
+        find: wsMarkWhereMatch[0],
+        replace: `let _dm=null;for(let{d:t}of this.offersFor(e,!0))if(!${wsMarkWhereMatch[1]}(t)||!this.needs(t).some(e=>!e.ok)){let _m={kind:\`!\`,epic:${wsMarkWhereMatch[1]}(t),daily:!!this.dailyRepeats?.has(t.id)};if(!_m.daily)return _m;_dm??=_m}return _dm`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: qmarkPalMatch[0],
+        replace: `${qmarkPalMatch[1]}={gold:{k:\`#2b2433\`,h:\`#fff4b8\`,f:\`#ffd23c\`,s:\`#d8901c\`},epic:{k:\`#2a1018\`,h:\`#ffc08a\`,f:\`#ff6a2a\`,s:\`#b02a1a\`},daily:{k:\`#0a1c38\`,h:\`#b8ebff\`,f:\`#38a8ff\`,s:\`#1464b8\`}},${qmarkPalMatch[2]}=new Map;function ${qmarkPalMatch[3]}(e,t,d=!1){let n=\`\${e}\${t?\`e\`:d?\`d\`:\`g\`}\``,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: `a=${qmarkPalMatch[1]}[t?\`epic\`:\`gold\`]`,
+        replace: `a=${qmarkPalMatch[1]}[t?\`epic\`:d?\`daily\`:\`gold\`]`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: qmarkPlaceMatch[0],
+        replace: `if(!a||a.kind!==t.kind||a.epic!==t.epic||a.daily!==!!t.daily){a?.el.remove();let n=document.createElement(\`div\`);n.className=\`qmark\${t.epic?\` epic\`:\`\`}\${t.daily?\` daily\`:\`\`}\`,n.style.backgroundImage=\`url(\${${qmarkPlaceMatch[1]}(t.kind,t.epic,!!t.daily)})\${t.epic?\`, radial-gradient(closest-side, rgba(255, 96, 32, 0.6), rgba(255, 96, 32, 0))\`:t.daily?\`, radial-gradient(closest-side, rgba(56, 168, 255, 0.55), rgba(56, 168, 255, 0))\`:\`\`}\`,n.style.width=\`\${${qmarkPlaceMatch[2]}[t.kind][0].length*${qmarkPlaceMatch[3]}}px\`,n.style.height=\`\${(${qmarkPlaceMatch[2]}[t.kind].length+1)*${qmarkPlaceMatch[3]}}px\`,this.layer.appendChild(n),this.shown.set(e,a={el:n,kind:t.kind,epic:t.epic,daily:!!t.daily,`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: o1eMatch[0],
+        replace: `function o1e(){a1e(),e1e(),syncLegacyDailySideQuests(),`,
+        expected: 1,
+      },
+      {
+        asset: "authoredworld.js",
+        find: awFacesMatch[0],
+        replace: `faces=[0,1,2,3].map(()=>new ${awFacesMatch[1]}(1024,1024))`,
+        expected: 1,
+      },
+      {
+        asset: "authoredworld.js",
+        find: awBelowMatch[0],
+        replace: `below=new ${awBelowMatch[1]}(1024,1024)`,
+        expected: 1,
+      },
+      {
+        asset: "authoredworld.js",
+        find: awFilterMatch[0],
+        replace: `this.pane.texture.magFilter=${awFilterMatch[1]}`,
+        expected: 1,
+      },
+      {
+        asset: "authoredworld.js",
+        find: awJyMatch[0],
+        replace: `function legacyAirBlurMat(e){let t=new ${awJyMatch[2]}({map:e,depthWrite:!1,fog:!1});return t.onBeforeCompile=e=>{e.fragmentShader=e.fragmentShader.replace(\`#include <map_fragment>\`,\`#ifdef USE_MAP\\nvec2 _b=vec2(0.0045);\\nvec4 sampledDiffuseColor=texture2D(map,vMapUv)*0.227027+(texture2D(map,vMapUv+vec2(_b.x,0.0))+texture2D(map,vMapUv-vec2(_b.x,0.0))+texture2D(map,vMapUv+vec2(0.0,_b.y))+texture2D(map,vMapUv-vec2(0.0,_b.y)))*0.121622+(texture2D(map,vMapUv+vec2(_b.x,_b.y))+texture2D(map,vMapUv+vec2(-_b.x,_b.y))+texture2D(map,vMapUv+vec2(_b.x,-_b.y))+texture2D(map,vMapUv+vec2(-_b.x,-_b.y)))*0.071621;\\n#ifdef DECODE_VIDEO_TEXTURE\\nsampledDiffuseColor=sRGBTransferEOTF(sampledDiffuseColor);\\n#endif\\ndiffuseColor*=sampledDiffuseColor;\\n#endif\`)},t.customProgramCacheKey=()=>\`pidgeot-air-blur\`,t}${awJyMatch[0]}`,
+        expected: 1,
+      },
+      {
+        asset: "authoredworld.js",
+        find: awSkyMatsMatch[0],
+        replace: `belowMaterial=legacyAirBlurMat(this.below.texture);skyMaterials=this.faces.map(e=>legacyAirBlurMat(e.texture))`,
         expected: 1,
       },
       {

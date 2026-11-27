@@ -317,6 +317,7 @@ function processBattle(ctx, message) {
             stage: "done",
             unlocks: formatQuestUnlocks(["dex", "starter-balls", "title.pokedex_bearer"]),
           }));
+          if (firstCompletion) grantQuestReward(ctx, "visit-oak");
           return;
         }
 
@@ -366,6 +367,7 @@ function processBattle(ctx, message) {
             stage: "done",
             unlocks: formatQuestUnlocks(["dex", "starter-balls", "title.egg_researcher"]),
           }));
+          if (firstCompletion) grantQuestReward(ctx, "visit-elm");
           return;
         }
 
