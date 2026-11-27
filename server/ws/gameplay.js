@@ -469,7 +469,7 @@ function processGameplay(ctx, message) {
           const fireId = `f_${nextFireId++}`;
           const x = Number(message.x ?? 0);
           const z = Number(message.z ?? 0);
-          const unlitTtlMs = 180_000;
+          const unlitTtlMs = 600_000; // 10 min — unlit pile waits for a Fire move to light it
           const fire = {
             id: fireId,
             x,
@@ -515,7 +515,7 @@ function processGameplay(ctx, message) {
             }
           }
           if (!fire) return;
-          const litTtlMs = 180_000;
+          const litTtlMs = 480_000; // 8 min — matches original game bN=48e4
           fire.lit = true;
           fire.until = Date.now() + litTtlMs;
           const pkt = JSON.stringify({
@@ -563,7 +563,7 @@ function processGameplay(ctx, message) {
           const x = Number(message.x ?? 0);
           const z = Number(message.z ?? 0);
           const g = Number(message.g ?? 0);
-          const ttlMs = 120_000;
+          const ttlMs = 720_000; // 12 min — matches original game Mf.lastMs=72e4
           const snack = {
             id: snackId,
             x,

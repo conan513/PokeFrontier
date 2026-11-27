@@ -192,7 +192,7 @@
 		{
 			"asset": "game.js",
 			"find": ":(K.meansOnline()||U.add(t,1),null)",
-			"replace": ":(U.add(t,1),null)",
+			"replace": ":((globalThis.__legacySuppressItemPop=(globalThis.__legacySuppressItemPop||0)+1,U.add(t,1),globalThis.__legacySuppressItemPop--),null)",
 			"expected": 1
 		},
 		{
@@ -385,6 +385,42 @@
 			"asset": "game.js",
 			"find": "async function XVe(e,t,n){if(!t)return;let r=null;try{r=localStorage.getItem(sj),localStorage.setItem(sj,t)}catch{return}if(r&&r!==t)try{let i=await fetch(`/changelog.json`,{cache:`no-store`,signal:AbortSignal.timeout(8e3)});if(!i.ok)return;let a=YVe(JVe((await i.json()).versions??[],r,t),t);if(!a)return;e.innerHTML=a,n.classList.add(`has-news`)}catch{}}",
 			"replace": "async function XVe(e,t,n){try{t&&localStorage.setItem(sj,t)}catch{}try{let i=await fetch(`/changelog.json`,{cache:`no-store`,signal:AbortSignal.timeout(8e3)});if(!i.ok)return;let o=(await i.json()).versions??[];if(!o.length)return;let l=o[0],a=YVe((l.changes??[]).map(e=>e.title),l.version||t);if(!a)return;e.innerHTML=a,n.classList.add(`has-news`)}catch{}}",
+			"expected": 1
+		},
+		{
+			"asset": "names.js",
+			"find": "this.ordT[e]=-1,this.ordX[e]=NaN,this.ordZ[e]=NaN,this.ordMode[e]=0,this.ordMove[e]=-1,this.ordG[e]=-1,this.calm[e]=0,this.ordOb[e]=-1,",
+			"replace": "this.ordT[e]=-1,this.ordX[e]=NaN,this.ordZ[e]=NaN,this.ordMode[e]=0,this.ordMove[e]=-1,this.ordG[e]=-1,this.calm[e]=0,this.ordOb[e]=-1,(this.ordIdleT??=new Float32Array(this.ordMode.length))[e]=0,",
+			"expected": 1
+		},
+		{
+			"asset": "names.js",
+			"find": "let f=this.nearestFoe(this.px[e],this.pz[e],2.5,e);if(f>=0){this.partnerFight(e,f,t,n);return}d>.4?this.go(e,s,c,Math.min(10,3+d*3),n,t):this.steer(e,0,0,0,r,t);return}",
+			"replace": "let f=this.nearestFoe(this.px[e],this.pz[e],2.5,e);if(f>=0){this.ordIdleT&&(this.ordIdleT[e]=0),this.partnerFight(e,f,t,n);return}if(d>.4){this.ordIdleT&&(this.ordIdleT[e]=0),this.go(e,s,c,Math.min(10,3+d*3),n,t)}else{if(!this.formal&&this.battle<0&&this.arena<0){let _it=this.ordIdleT??=new Float32Array(this.ordMode.length);if((_it[e]+=t)>=3){_it[e]=0,this.orderActor(e,{follow:!0},!1);return}}this.steer(e,0,0,0,r,t)}return}",
+			"expected": 1
+		},
+		{
+			"asset": "wallstyles.js",
+			"find": "add(e,t=1){t>0&&(this.counts.set(e,this.real(e)+t),Fm.note({k:`item`,id:e,d:t,why:`game`}))}",
+			"replace": "add(e,t=1){t>0&&(this.counts.set(e,this.real(e)+t),Fm.note({k:`item`,id:e,d:t,why:`game`}),!Fm.quietDepth&&globalThis.__legacyOnItemGain?.(e,t))}",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "function HK(e,t){if(Xd(e)){let t=k(e);yb({name:t.name,...t.hg?{hg:t.hg}:{},rank:-1}),R(L.select)||I.blip();return}",
+			"replace": "var __legacyItemPopAt=new Map;globalThis.__legacyOnItemGain=(e,n=1)=>{if(globalThis.__legacySuppressItemPop>0||!Xd(e))return;let t=k(e);if(!t)return;__legacyItemPopAt.set(e,performance.now()),yb({name:n>1?`${t.name} ×${n}`:t.name,...t.hg?{hg:t.hg}:{},rank:-1}),R(L.select)||I.blip()};function HK(e,t){if(Xd(e)){if(performance.now()-(__legacyItemPopAt.get(e)??-1e9)<150)return;let t=k(e);__legacyItemPopAt.set(e,performance.now()),yb({name:t.name,...t.hg?{hg:t.hg}:{},rank:-1}),R(L.select)||I.blip();return}",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "uH?U.lean(lH,1):dH||U.add(lH)",
+			"replace": "uH?U.lean(lH,1):dH||(globalThis.__legacySuppressItemPop=(globalThis.__legacySuppressItemPop||0)+1,U.add(lH),globalThis.__legacySuppressItemPop--)",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "o&&Xd(o)&&U.add(o,1)",
+			"replace": "o&&Xd(o)&&(globalThis.__legacySuppressItemPop=(globalThis.__legacySuppressItemPop||0)+1,U.add(o,1),globalThis.__legacySuppressItemPop--)",
 			"expected": 1
 		}
 	]

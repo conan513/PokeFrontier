@@ -7,17 +7,20 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const gamePath = path.join(assetsDir, "game.js");
   const wsPath = path.join(assetsDir, "wallstyles.js");
   const awPath = path.join(assetsDir, "authoredworld.js");
+  const namesPath = path.join(assetsDir, "names.js");
   const modJsonPath = path.join(projectRoot, "mods", "legacy-client-features", "mod.json");
 
   const game = fs.readFileSync(gamePath, "utf8");
   const ws = fs.readFileSync(wsPath, "utf8");
   const aw = fs.readFileSync(awPath, "utf8");
+  const names = fs.readFileSync(namesPath, "utf8");
 
   const showFpsMatch = ws.match(/showFps:\{section:`video`,label:([\w$]+)\(`settings\.showFpsPing`,`Show FPS and ping`\),kind:`bool`,def:!1\},cameraShake:/);
   const ogMatch = ws.match(/function ([\w$]+)\(e,t,n,r=!1\)\{let i=\[\];if\(!n\)return i;for\(let\[a,o\]of Object\.entries\(n\.items\?\?\{\}\)\)([\w$]+)\(a\)&&o&&\(r\|\|t\.add\(a,o\),i\.push\(\{kind:`item`,item:a,n:o\}\),a===`pokedex`&&e\.set\(`item\.pokedex`\)\);if\(n\.money\)\{let t=([\w$]+)\(n\.money,([\w$]+)\);r\|\|e\.pay\(t\),i\.push\(\{kind:`money`,n:t\}\)\}/);
   const questGiveMatch = ws.match(/n\.kind===`pokemon`&&!o&&this\.give\(\{national:n\.national,level:n\.level\}\)/);
   const wsAgainMatch = ws.match(/again\(e,t\)\{let n=this\.byId\.get\(e\)\?\.repeat,r=Math\.floor\(Date\.now\(\)\/864e5\);return!n\|\|n===`once`\|\|t\.real===void 0\?!1:n===`daily`\?t\.real<r:Math\.floor\(\(t\.real\+3\)\/7\)<Math\.floor\(\(r\+3\)\/7\)\}/);
   const wsMarkWhereMatch = ws.match(/for\(let\{d:t\}of this\.offersFor\(e,!0\)\)if\(!([\w$]+)\(t\)\|\|!this\.needs\(t\)\.some\(e=>!e\.ok\)\)return\{kind:`!`,epic:\1\(t\)\};return null/);
+  const wsBagAddMatch = ws.match(/add\(e,t=1\)\{t>0&&\(this\.counts\.set\(e,this\.real\(e\)\+t\),([\w$]+)\.note\(\{k:`item`,id:e,d:t,why:`game`\}\)\)\}/);
   const awFacesMatch = aw.match(/faces=\[0,1,2,3\]\.map\(\(\)=>new ([\w$]+)\(512,512\)\)/);
   const awBelowMatch = aw.match(/below=new ([\w$]+)\(768,768\)/);
   const awFilterMatch = aw.match(/for\(let e of\[this\.pane\.texture,this\.below\.texture,\.\.\.this\.faces\.map\(e=>e\.texture\)\]\)e\.magFilter=([\w$]+)/);
@@ -32,6 +35,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
     questGiveMatch,
     wsAgainMatch,
     wsMarkWhereMatch,
+    wsBagAddMatch,
     awFacesMatch,
     awBelowMatch,
     awFilterMatch,
@@ -108,6 +112,13 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const partyStaysClickMatch = game.match(/else if\(a\.stays\)\{let e=Number\(a\.stays\);this\.host\.stays\?\.\(e,!this\.host\.world\(\)\.stays\[e\]\),this\.render\(\)\}/);
   // Loading screen news: always show the latest changelog entry instead of only once after version bump
   const loadNewsMatch = game.match(/async function ([\w$]+)\(e,t,n\)\{if\(!t\)return;let r=null;try\{r=localStorage\.getItem\(([\w$]+)\),localStorage\.setItem\(\2,t\)\}catch\{return\}if\(r&&r!==t\)try\{let i=await fetch\(`\/changelog\.json`,\{cache:`no-store`,signal:AbortSignal\.timeout\(8e3\)\}\);if\(!i\.ok\)return;let a=([\w$]+)\([\w$]+\(\(await i\.json\(\)\)\.versions\?\?\[\],r,t\),t\);if\(!a\)return;e\.innerHTML=a,n\.classList\.add\(`has-news`\)\}catch\{\}\}/);
+  // Auto-follow after order: return Pokémon to follow 3s after finishing spot/obstacle order and becoming idle
+  const orderResetMatch = names.match(/this\.ordT\[e\]=-1,this\.ordX\[e\]=NaN,this\.ordZ\[e\]=NaN,this\.ordMode\[e\]=0,this\.ordMove\[e\]=-1,this\.ordG\[e\]=-1,this\.calm\[e\]=0,this\.ordOb\[e\]=-1,/);
+  const orderIdleMatch = names.match(/let f=this\.nearestFoe\(this\.px\[e\],this\.pz\[e\],2\.5,e\);if\(f>=0\)\{this\.partnerFight\(e,f,t,n\);return\}d>\.4\?this\.go\(e,s,c,Math\.min\(10,3\+d\*3\),n,t\):this\.steer\(e,0,0,0,r,t\);return\}/);
+  // Unified item gain popup toast (#lootfeed)
+  const hkItemToastMatch = game.match(/function ([\w$]+)\(e,t\)\{if\(([\w$]+)\(e\)\)\{let t=([\w$]+)\(e\);([\w$]+)\(\{name:t\.name,\.\.\.t\.hg\?\{hg:t\.hg\}:\{\},rank:-1\}\),([\w$]+)\(([\w$]+)\.select\)\|\|([\w$]+)\.blip\(\);return\}/);
+  const ballBackMatch = game.match(/([\w$]+)\?U\.lean\(([\w$]+),1\):([\w$]+)\|\|U\.add\(\2\)/);
+  const pcSwapMatch = game.match(/o&&([\w$]+)\(o\)&&U\.add\(o,1\)/);
 
   const missingGame = Object.entries({
     renderCallMatch, healMatch, spawnOfMatch, vecCamMatch, pickupItemMatch,
@@ -120,6 +131,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
     pcMoveMatch, pcRenameBoxMatch, pcHoldBoxMatch, pcRenamePartyMatch,
     shopOnlineMatch, cartOnlineMatch, snackOnlineMatch, outbreakMatch, partySignHideMatch,
     evoOfferMatch, evoLoadMatch, evoCaptionMatch, partyActsMatch, partyStaysClickMatch, loadNewsMatch,
+    orderResetMatch, orderIdleMatch, hkItemToastMatch, ballBackMatch, pcSwapMatch,
   }).filter(([, v]) => !v).map(([k]) => k);
   if (missingGame.length) {
     throw new Error(`Could not detect game.js anchors for legacy-client-features: ${missingGame.join(", ")}`);
@@ -360,7 +372,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       {
         asset: "game.js",
         find: takeHeldMatch[0],
-        replace: takeHeldMatch[0].replace("K.meansOnline()||", ""),
+        replace: `:((globalThis.__legacySuppressItemPop=(globalThis.__legacySuppressItemPop||0)+1,U.add(t,1),globalThis.__legacySuppressItemPop--),null)`,
         expected: 1,
       },
       {
@@ -568,6 +580,44 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
         asset: "game.js",
         find: loadNewsMatch[0],
         replace: `async function ${loadNewsMatch[1]}(e,t,n){try{t&&localStorage.setItem(${loadNewsMatch[2]},t)}catch{}try{let i=await fetch(\`/changelog.json\`,{cache:\`no-store\`,signal:AbortSignal.timeout(8e3)});if(!i.ok)return;let o=(await i.json()).versions??[];if(!o.length)return;let l=o[0],a=${loadNewsMatch[3]}((l.changes??[]).map(e=>e.title),l.version||t);if(!a)return;e.innerHTML=a,n.classList.add(\`has-news\`)}catch{}}`,
+        expected: 1,
+      },
+      // Auto-follow after order: return Pokémon to follow 3s after finishing spot/obstacle order and becoming idle
+      {
+        asset: "names.js",
+        find: orderResetMatch[0],
+        replace: `${orderResetMatch[0]}(this.ordIdleT??=new Float32Array(this.ordMode.length))[e]=0,`,
+        expected: 1,
+      },
+      {
+        asset: "names.js",
+        find: orderIdleMatch[0],
+        replace: `let f=this.nearestFoe(this.px[e],this.pz[e],2.5,e);if(f>=0){this.ordIdleT&&(this.ordIdleT[e]=0),this.partnerFight(e,f,t,n);return}if(d>.4){this.ordIdleT&&(this.ordIdleT[e]=0),this.go(e,s,c,Math.min(10,3+d*3),n,t)}else{if(!this.formal&&this.battle<0&&this.arena<0){let _it=this.ordIdleT??=new Float32Array(this.ordMode.length);if((_it[e]+=t)>=3){_it[e]=0,this.orderActor(e,{follow:!0},!1);return}}this.steer(e,0,0,0,r,t)}return}`,
+        expected: 1,
+      },
+      // Unified item gain popup toast (#lootfeed) for all obtained/found/crafted/harvested/quest items
+      {
+        asset: "wallstyles.js",
+        find: wsBagAddMatch[0],
+        replace: `add(e,t=1){t>0&&(this.counts.set(e,this.real(e)+t),${wsBagAddMatch[1]}.note({k:\`item\`,id:e,d:t,why:\`game\`}),!${wsBagAddMatch[1]}.quietDepth&&globalThis.__legacyOnItemGain?.(e,t))}`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: hkItemToastMatch[0],
+        replace: `var __legacyItemPopAt=new Map;globalThis.__legacyOnItemGain=(e,n=1)=>{if(globalThis.__legacySuppressItemPop>0||!${hkItemToastMatch[2]}(e))return;let t=${hkItemToastMatch[3]}(e);if(!t)return;__legacyItemPopAt.set(e,performance.now()),${hkItemToastMatch[4]}({name:n>1?\`\${t.name} ×\${n}\`:t.name,...t.hg?{hg:t.hg}:{},rank:-1}),${hkItemToastMatch[5]}(${hkItemToastMatch[6]}.select)||${hkItemToastMatch[7]}.blip()};function ${hkItemToastMatch[1]}(e,t){if(${hkItemToastMatch[2]}(e)){if(performance.now()-(__legacyItemPopAt.get(e)??-1e9)<150)return;let t=${hkItemToastMatch[3]}(e);__legacyItemPopAt.set(e,performance.now()),${hkItemToastMatch[4]}({name:t.name,...t.hg?{hg:t.hg}:{},rank:-1}),${hkItemToastMatch[5]}(${hkItemToastMatch[6]}.select)||${hkItemToastMatch[7]}.blip();return}`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: ballBackMatch[0],
+        replace: `${ballBackMatch[1]}?U.lean(${ballBackMatch[2]},1):${ballBackMatch[3]}||(globalThis.__legacySuppressItemPop=(globalThis.__legacySuppressItemPop||0)+1,U.add(${ballBackMatch[2]}),globalThis.__legacySuppressItemPop--)`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: pcSwapMatch[0],
+        replace: `o&&${pcSwapMatch[1]}(o)&&(globalThis.__legacySuppressItemPop=(globalThis.__legacySuppressItemPop||0)+1,U.add(o,1),globalThis.__legacySuppressItemPop--)`,
         expected: 1,
       },
     ],
