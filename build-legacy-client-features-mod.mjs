@@ -124,16 +124,18 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const treeVFootMatch = names.match(/seasonHash\(floor\(vFoot\.xz\)\)/);
   const treeBatchCullMatch = names.match(/this\.mesh=new ([\w$]+)\(this\.alloc\(\),n\),this\.mesh\.visible=!1,this\.mesh\.userData\.outline=!1/);
   // Stuck combat VFX & audio fixes
-  const clashStepMatch = names.match(/if\(!i\|\|!a\)Cm\(n\)\?this\.finish\(n,i\?n\.a:a\?n\.b:-1\):!i&&!a&&this\.finish\(n,-1\);/);
-  const setWorldLoopClearMatch = game.match(/z\.code&&qL\.loopEffect\(z\.code,L\.lowHealth,!1\)/);
-  const clashAudioLoopMatch = game.match(/for\(let e of B\.clash\.active\)i\(Gh\(B,e\)\);e&&i\(e\);for\(let e of K\.clashesShown\(\)\)i\(e\);/);
-  const clashQ4eGuardMatch = game.match(/o=r\?null:Q4e\(\),s=o\?Zc\[o\.family-1\]:void 0;/);
-  const kzSynthDistMatch = game.match(/function kZ\(e,t,n\)\{let r=n>=2\?L\.superEffective:n<1\?L\.notEffective:L\.effective;lR\(e\.move,`hit`,\{\.\.\.t,rate:\.94\+Math\.random\(\)\*\.12\}\),R\(r,t\)\|\|I\.hit\(e\.power\)\}/);
+  const clashStepMatch = names.match(/if\(!i\|\|!a\)([\w$]+)\(n\)\?this\.finish\(n,i\?n\.a:a\?n\.b:-1\):!i&&!a&&this\.finish\(n,-1\);/);
+  const setWorldSpritesMatch = game.match(/([\w$]+)\.open\(\)\.then\(e=>\{e&&([\w$]+)\.setSprites\(\1\)\}\)/);
+  const setWorldLoopClearMatch = game.match(/z\.code&&([\w$]+)\.loopEffect\(z\.code,L\.lowHealth,!1\)/);
+  const clashAudioLoopMatch = game.match(/for\(let e of B\.clash\.active\)i\(([\w$]+)\(B,e\)\);e&&i\(e\);for\(let e of K\.clashesShown\(\)\)i\(e\);/);
+  const clashQ4eGuardMatch = game.match(/o=r\?null:([\w$]+)\(\),s=o\?([\w$]+)\[o\.family-1\]:void 0;/);
+  const kzSynthDistMatch = game.match(/function ([\w$]+)\(e,t,n\)\{let r=n>=2\?L\.superEffective:n<1\?L\.notEffective:L\.effective;([\w$]+)\(e\.move,`hit`,\{\.\.\.t,rate:\.94\+Math\.random\(\)\*\.12\}\),R\(r,t\)\|\|I\.hit\(e\.power\)\}/);
   const puffsNanGuardMatch = game.match(/if\(n\.t\+=t,n\.t<0\)continue;if\(n\.t>=n\.life\)\{this\.puffs\.splice\(e,1\);continue\}/);
   // NPC trainer bout fallback when bout service isn't ready or trainer isn't on channel roster
-  const boutNotReadyMatch = game.match(/if\(r&&g2\.decides\(r\)&&K\.inChannel\(\)\)\{g2\.ready\?\(h2=t,g2\.ask\(e,r,V4\.delete\(e\)\)\):b2\(e,fb\(`Not ready`,hz\[e\]\?\.name\),t\);return\}/);
-  const boutNotHereMatch = game.match(/p2\.delete\(e\),console\.warn\(`bout: \$\{M5\(e\)\?\?e\} not on the channel's roster at \$\{z\.key\}`\),b2\(e,fb\(`Not ready`,hz\[e\]\?\.name\),t\)/);
-  const boutMayStartMatch = game.match(/if\(K\.playsOnline\(\)&&!g2\.mayStart\(e,M5\(e\)\)\)\{/);
+  const boutNotReadyMatch = game.match(/let n=([\w$]+)\(e\);if\(n!==null\)\{([\w$]+)\(e,n,t\);return\}let r=([\w$]+)\(e\);if\(r&&([\w$]+)\.decides\(r\)&&K\.inChannel\(\)\)\{\4\.ready\?\(([\w$]+)=t,\4\.ask\(e,r,([\w$]+)\.delete\(e\)\)\):\2\(e,([\w$]+)\(`Not ready`,([\w$]+)\[e\]\?\.name\),t\);return\}/);
+  const boutLocalStartMatch = game.match(/if\(t===`line`\)\{([\w$]+)\.take\(e\),([\w$]+)\(e,t\);return\}/);
+  const boutNotHereMatch = game.match(/([\w$]+)\.delete\(e\),console\.warn\(`bout: \$\{([\w$]+)\(e\)\?\?e\} not on the channel's roster at \$\{z\.key\}`\),([\w$]+)\(e,([\w$]+)\(`Not ready`,([\w$]+)\[e\]\?\.name\),t\)/);
+  const boutMayStartMatch = game.match(/if\(K\.playsOnline\(\)&&!([\w$]+)\.mayStart\(e,([\w$]+)\(e\)\)\)\{/);
 
   const missingGame = Object.entries({
     renderCallMatch, healMatch, spawnOfMatch, vecCamMatch, pickupItemMatch,
@@ -148,8 +150,8 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
     evoOfferMatch, evoLoadMatch, evoCaptionMatch, partyActsMatch, partyStaysClickMatch, loadNewsMatch,
     orderResetMatch, orderIdleMatch, hkItemToastMatch, ballBackMatch, pcSwapMatch,
     treeLitIdMatch, treeVFootMatch, treeBatchCullMatch,
-    clashStepMatch, setWorldLoopClearMatch, clashAudioLoopMatch, clashQ4eGuardMatch, kzSynthDistMatch, puffsNanGuardMatch,
-    boutNotReadyMatch, boutNotHereMatch, boutMayStartMatch,
+    clashStepMatch, setWorldSpritesMatch, setWorldLoopClearMatch, clashAudioLoopMatch, clashQ4eGuardMatch, kzSynthDistMatch, puffsNanGuardMatch,
+    boutNotReadyMatch, boutLocalStartMatch, boutNotHereMatch, boutMayStartMatch,
   }).filter(([, v]) => !v).map(([k]) => k);
   if (missingGame.length) {
     throw new Error(`Could not detect game.js anchors for legacy-client-features: ${missingGame.join(", ")}`);
@@ -661,31 +663,31 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       {
         asset: "names.js",
         find: clashStepMatch[0],
-        replace: `if(!i||!a){if(Cm(n))this.finish(n,i?n.a:a?n.b:-1);else if((!i&&!a)||!e.alive[n.a]||!e.alive[n.b]||e.dying[n.a]||e.dying[n.b]||e.inBall[n.a]||e.inBall[n.b])this.finish(n,-1);}`,
+        replace: `if(!i||!a){if(${clashStepMatch[1]}(n))this.finish(n,i?n.a:a?n.b:-1);else if((!i&&!a)||!e.alive[n.a]||!e.alive[n.b]||e.dying[n.a]||e.dying[n.b]||e.inBall[n.a]||e.inBall[n.b])this.finish(n,-1);}`,
         expected: 1,
       },
       {
         asset: "game.js",
         find: setWorldLoopClearMatch[0],
-        replace: `z.code&&qL.loopEffect(z.code,L.lowHealth,!1),(()=>{for(let _k of[...qL.loops.keys()])qL.loopAt(_k,\`\`,0,null);dL.gba.puffs.length=0,dL.gba.beamWave.clear(),dL.gba.dashTrail.clear(),dL.bursts.length=0,sL.domes.length=0,sL.dolls.clear(),sL.keyDolls.clear()})()`,
+        replace: `z.code&&${setWorldLoopClearMatch[1]}.loopEffect(z.code,L.lowHealth,!1),(()=>{for(let _k of[...${setWorldLoopClearMatch[1]}.loops.keys()])${setWorldLoopClearMatch[1]}.loopAt(_k,\`\`,0,null);${setWorldSpritesMatch[1]}.gba.puffs.length=0,${setWorldSpritesMatch[1]}.gba.beamWave.clear(),${setWorldSpritesMatch[1]}.gba.dashTrail.clear(),${setWorldSpritesMatch[1]}.bursts.length=0,${setWorldSpritesMatch[2]}.domes.length=0,${setWorldSpritesMatch[2]}.dolls.clear(),${setWorldSpritesMatch[2]}.keyDolls.clear()})()`,
         expected: 1,
       },
       {
         asset: "game.js",
         find: clashAudioLoopMatch[0],
-        replace: `for(let e of B.clash.active)B.alive[e.a]&&!B.dying[e.a]&&!B.inBall[e.a]&&B.alive[e.b]&&!B.dying[e.b]&&!B.inBall[e.b]&&i(Gh(B,e));e&&i(e);for(let e of K.clashesShown())(e.a===void 0||B.alive[e.a]&&!B.dying[e.a]&&!B.inBall[e.a])&&i(e);`,
+        replace: `for(let e of B.clash.active)B.alive[e.a]&&!B.dying[e.a]&&!B.inBall[e.a]&&B.alive[e.b]&&!B.dying[e.b]&&!B.inBall[e.b]&&i(${clashAudioLoopMatch[1]}(B,e));e&&i(e);for(let e of K.clashesShown())(e.a===void 0||B.alive[e.a]&&!B.dying[e.a]&&!B.inBall[e.a])&&i(e);`,
         expected: 1,
       },
       {
         asset: "game.js",
         find: clashQ4eGuardMatch[0],
-        replace: `o=r?null:Q4e(),o&&o.a>=0&&(!B.alive[o.a]||B.dying[o.a]||B.inBall[o.a])&&(o=null),s=o?Zc[o.family-1]:void 0;`,
+        replace: `o=r?null:${clashQ4eGuardMatch[1]}(),o&&o.a>=0&&(!B.alive[o.a]||B.dying[o.a]||B.inBall[o.a])&&(o=null),s=o?${clashQ4eGuardMatch[2]}[o.family-1]:void 0;`,
         expected: 1,
       },
       {
         asset: "game.js",
         find: kzSynthDistMatch[0],
-        replace: `function kZ(e,t,n){let r=n>=2?L.superEffective:n<1?L.notEffective:L.effective;lR(e.move,\`hit\`,{...t,rate:.94+Math.random()*.12});let _near=t?.x===void 0||(t.x-B.px[0])**2+(t.z-B.pz[0])**2<900;R(r,t)||(_near&&I.hit(e.power))}`,
+        replace: `function ${kzSynthDistMatch[1]}(e,t,n){let r=n>=2?L.superEffective:n<1?L.notEffective:L.effective;${kzSynthDistMatch[2]}(e.move,\`hit\`,{...t,rate:.94+Math.random()*.12});let _near=t?.x===void 0||(t.x-B.px[0])**2+(t.z-B.pz[0])**2<900;R(r,t)||(_near&&I.hit(e.power))}`,
         expected: 1,
       },
       {
@@ -698,19 +700,19 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       {
         asset: "game.js",
         find: boutNotReadyMatch[0],
-        replace: `if(r&&g2.decides(r)&&K.inChannel()){if(g2.ready){h2=t,g2.ask(e,r,V4.delete(e));return}(globalThis.__legacyLocalBouts??=new Set).add(e)}`,
+        replace: `let n=${boutNotReadyMatch[1]}(e);if(n!==null){${boutNotReadyMatch[2]}(e,n,t);return}let r=${boutNotReadyMatch[3]}(e);if(r&&${boutNotReadyMatch[4]}.decides(r)&&K.inChannel()){if(${boutNotReadyMatch[4]}.ready){${boutNotReadyMatch[5]}=t,${boutNotReadyMatch[4]}.ask(e,r,${boutNotReadyMatch[6]}.delete(e));return}(globalThis.__legacyLocalBouts??=new Set).add(e)}`,
         expected: 1,
       },
       {
         asset: "game.js",
         find: boutNotHereMatch[0],
-        replace: `p2.delete(e),console.warn(\`bout: \${M5(e)??e} not on the channel's roster at \${z.key} (falling back to local)\`),(globalThis.__legacyLocalBouts??=new Set).add(e),t===\`line\`?(P5.take(e),x2(e,t)):(()=>{let _w=B;P5.request(e,()=>{if(B!==_w)return;let _n=y2(e);_n===null?x2(e,t):b2(e,_n,t)},_n=>{B===_w&&b2(e,_n,t)})})()`,
+        replace: `${boutNotHereMatch[1]}.delete(e),console.warn(\`bout: \${${boutNotHereMatch[2]}(e)??e} not on the channel's roster at \${z.key} (falling back to local)\`),(globalThis.__legacyLocalBouts??=new Set).add(e),t===\`line\`?(${boutLocalStartMatch[1]}.take(e),${boutLocalStartMatch[2]}(e,t)):(()=>{let _w=B;${boutLocalStartMatch[1]}.request(e,()=>{if(B!==_w)return;let _n=${boutNotReadyMatch[1]}(e);_n===null?${boutLocalStartMatch[2]}(e,t):${boutNotReadyMatch[2]}(e,_n,t)},_n=>{B===_w&&${boutNotReadyMatch[2]}(e,_n,t)})})()`,
         expected: 1,
       },
       {
         asset: "game.js",
         find: boutMayStartMatch[0],
-        replace: `if(K.playsOnline()&&!g2.mayStart(e,M5(e))&&!(globalThis.__legacyLocalBouts?.delete(e))){`,
+        replace: `if(K.playsOnline()&&!${boutMayStartMatch[1]}.mayStart(e,${boutMayStartMatch[2]}(e))&&!(globalThis.__legacyLocalBouts?.delete(e))){`,
         expected: 1,
       },
     ],
