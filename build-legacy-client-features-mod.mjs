@@ -49,6 +49,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const battleFn = battleMatch[1];
 
   const renderCallMatch = game.match(new RegExp(`([\\w$]+\\(\\),${battleFn.replace(/\$/g, "\\$")}\\(\\),[\\w$]+\\(\\),[\\w$]+\\(\\),)`));
+  const healMatch = game.match(/:K\.meansOnline\(\)\?[\w$]+>0\?setTimeout\(\(\)=>[\w$]+\([^)]+\),\d+\):([\w$]+)\?\.\(`Not now`\):\(B\.healParty\(\),\1\?\.\(null\)\)/);
   const spawnOfMatch = game.match(/let n=([\w$]+),r=n\?\.spawnOf\.get/);
   const vecCamMatch = game.match(/return ([\w$]+)\.copy\(e\)\.project\(([\w$]+)\),\1\.z>1\?/);
   const pickupItemMatch = game.match(/function [\w$]+\(e,t=0\)\{let n=([\w$]+)\.items\[e\],r=[\w$]+\(n\?\.item\?\?``\)\|\|!!n&&[\w$]+\.has\([\w$]+\(z\.region\?\?``,n\.id\)\);if\([\w$]+\.ask\(\{op:r\?`mine`:`take`,id:\1\.items\[e\]\.id\}\)\)return;if\(K\.meansOnline\(\)\)/);
@@ -68,6 +69,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const campfireWarmMatch = game.match(/warm:\(\)=>K\.fights\.on\?\(K\.fights\.heal\(([\w$]+)\.Fire,1\),!0\):K\.meansOnline\(\)/);
   const catchOddsMatch = game.match(/if\(K\.meansOnline\(\)\)\{let e=K\.fights\.odds\(r,n\.id\);return e\?[\w$]+\(e,n\.name\):\[M\(`main\.catchOddsWait`/);
   const evolveWaitMatch = game.match(/else if\(!\(t\.t>=5\.5&&([\w$]+)\(\)\)&&t\.t>=5\.5\)/);
+  const myHealMatch = game.match(/:\(K\.meansOnline\(\)\|\|B\.healParty\(\),([\w$]+)\(\)\)/);
   const questRestMatch = game.match(/K\.meansOnline\(\)\|\|\(B\.healParty\(\),B\.bond\.rest\(\)\)/);
   const wardrobeInitMatch = game.match(/if\(!\(t\.has\(`wardrobe\.v2`\)\|\|K\.meansOnline\(\)\)\)/);
   const momSuppliesMatch = game.match(/async function [\w$]+\(e,t\)\{let n=Object\.entries\(([\w$]+)\(e\)\);if\(K\.meansOnline\(\)\|\|([\w$]+)\(\)\)/);
@@ -85,10 +87,10 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const noticeFnMatch = game.match(/function ([\w$]+)\(e\)\{if\(([\w$]+)\.active\)\{\2\.after\(\(\)=>\1\(e\)\);return\}let t=document\.getElementById\(`notice`\)/);
 
   const missingGame = Object.entries({
-    renderCallMatch, spawnOfMatch, vecCamMatch, pickupItemMatch,
+    renderCallMatch, healMatch, spawnOfMatch, vecCamMatch, pickupItemMatch,
     chestItemMatch, catchItemMatch, fetchBallMatch, ballThrowMatch, ballWheelMatch, ballIconMatch, useItemMatch, takeHeldMatch,
     giftMonMatch, catchDropsMatch, koDropsMatch, coinsPayMatch, foragePartyMatch,
-    campfireWarmMatch, catchOddsMatch, evolveWaitMatch, questRestMatch,
+    campfireWarmMatch, catchOddsMatch, evolveWaitMatch, myHealMatch, questRestMatch,
     wardrobeInitMatch, momSuppliesMatch, moveRemindMatch, tradeEvoMatch, edgesTakeMatch,
     serverDecidesMatch, supBtnMatch, supTabMatch, wsAgainMatch, wsMarkWhereMatch,
     qmarkPalMatch, qmarkPlaceMatch, o1eMatch, npcLookupMatch, mapObjMatch, noticeFnMatch,
@@ -165,6 +167,12 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
         asset: "game.js",
         find: "this.draw(e,t),this.wilds.frame(e),this.fights.frame(e),",
         replace: "this.draw(e,t),this.wilds.frame(e),syncLegacyPartyWilds(this),this.fights.frame(e),",
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: healMatch[0],
+        replace: `:(B.healParty(),${healMatch[1]}?.(null))`,
         expected: 1,
       },
       {
@@ -369,6 +377,12 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
         asset: "game.js",
         find: evolveWaitMatch[0],
         replace: evolveWaitMatch[0].replace(`&&${evolveWaitMatch[1]}()`, "&&!1"),
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: myHealMatch[0],
+        replace: `:(B.healParty(),${myHealMatch[1]}())`,
         expected: 1,
       },
       {
