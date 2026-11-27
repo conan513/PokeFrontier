@@ -101,8 +101,8 @@
 		},
 		{
 			"asset": "game.js",
-			"find": "function o1e(){a1e(),e1e(),",
-			"replace": "function o1e(){a1e(),e1e(),syncLegacyDailySideQuests(),",
+			"find": "function o1e(){a1e(),e1e(),o8.ensureFamily(B.party.length>0)",
+			"replace": "function o1e(){a1e(),e1e(),syncLegacyDailySideQuests(),o8.ensureFamily(B.party.length>0)",
 			"expected": 1
 		},
 		{
