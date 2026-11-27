@@ -14856,8 +14856,8 @@
   },
   {
    "id": "point-pearl",
-   "x": 695.5,
-   "z": 636.5,
+   "x": 664.5,
+   "z": 625.5,
    "item": "pearl",
    "hidden": true
   },
@@ -15016,8 +15016,8 @@
    "id": "point-lantern-n",
    "kind": "brazier",
    "at": [
-    686.5,
-    621.5
+    658.5,
+    618
    ],
    "hint": "A stone lantern on the point, cold and full of old wood."
   },
@@ -15025,8 +15025,8 @@
    "id": "point-lantern-s",
    "kind": "brazier",
    "at": [
-    686.5,
-    635.5
+    658.5,
+    632
    ],
    "hint": "A stone lantern on the point, cold and full of old wood."
   },
@@ -15625,8 +15625,8 @@
    "id": "lantern-point",
    "name": "Lantern Point",
    "at": [
-    682,
-    628
+    658.5,
+    625
    ],
    "r": 8,
    "blurb": "A black rock at the tip of the headland, with two stone lanterns either side. Wax drips down it from a hundred dusks. At night the Gastly come to watch the lanterns float."

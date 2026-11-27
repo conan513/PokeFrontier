@@ -23,6 +23,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const awFilterMatch = aw.match(/for\(let e of\[this\.pane\.texture,this\.below\.texture,\.\.\.this\.faces\.map\(e=>e\.texture\)\]\)e\.magFilter=([\w$]+)/);
   const awSkyMatsMatch = aw.match(/belowMaterial=new ([\w$]+)\(\{map:this\.below\.texture,depthWrite:!1,fog:!1\}\);skyMaterials=this\.faces\.map\(e=>new \1\(\{map:e\.texture,depthWrite:!1,fog:!1\}\)\)/);
   const awJyMatch = aw.match(/function ([\w$]+)\(e,t\)\{let n=new ([\w$]+)\(\{map:e\}\);return n\.onBeforeCompile=/);
+  const awBasketRenderMatch = aw.match(/let d=t\?Math\.max\(0,this\.eyeY-r\):0,f=t\?d\*7:0,p=t\?2\*Math\.atan\(1\/[\w$]+\)\*180\/[\w$]+:90;this\.camB\.fov!==p&&\(this\.camB\.fov=p,this\.camB\.updateProjectionMatrix\(\)\),this\.camB\.position\.set\(i\.x,this\.eyeY\+f,i\.z\),this\.camB\.up\.set\(Math\.cos\(this\.eyeA\),0,Math\.sin\(this\.eyeA\)\),this\.camB\.lookAt\(i\.x,this\.eyeY-10,i\.z\),this\.h\.outside\(this\.below,this\.camB,a,i\.x,i\.z,this\.extra\)\}else this\.plan&&this\.throughPanes\(this\.plan,i\.x,l-([\w$]+),i\.z,u,d,a\);if\(this\.flip\+\+,this\.hasDeck\)/);
 
   const battleMatch = game.match(/function ([\w$]+)\(\)\{let e=!!B\.formal\?\.duel;/);
   const missingPre = Object.entries({
@@ -36,6 +37,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
     awFilterMatch,
     awSkyMatsMatch,
     awJyMatch,
+    awBasketRenderMatch,
     battleMatch,
   }).filter(([, v]) => !v).map(([k]) => k);
   if (missingPre.length) {
@@ -53,6 +55,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const chestItemMatch = game.match(/function [\w$]+\(e,t,n,r\)\{if\(e\.item\)\{if\(([\w$]+)\(e\.item\)&&!K\.meansOnline\(\)\)/);
   const catchItemMatch = game.match(/else if\(e\.type===O\.Catch&&e\.item!==void 0&&([\w$]+)\(e\.item\)\)!K\.fights\.live&&!K\.meansOnline\(\)&&U\.add\(e\.item\)/);
   const fetchBallMatch = game.match(/e\.ball&&([\w$]+)\(e\.ball\)\)\{let t=B\.abil\.fetcher\(\);t>=0&&\(!K\.fights\.live&&!K\.meansOnline\(\)&&U\.add\(e\.ball\)/);
+  const ballThrowMatch = game.match(/if\(([\w$]+)\(\)&&t\?\.id!==`snagBall`\)return ([\w$]+)\(\),null;/);
   const useItemMatch = game.match(/function [\w$]+\(e,t\)\{let n=k\(e\);if\(([\w$]+)\(\)\)([\w$]+)\(\);else if\(!B\.bagUsable\(\)&&n\.teach===void 0\)/);
   const takeHeldMatch = game.match(/:\(K\.meansOnline\(\)\|\|U\.add\(t,1\),null\)/);
   const giftMonMatch = game.match(/function [\w$]+\(e\)\{if\(K\.meansOnline\(\)\)console\.warn\(`gift #/);
@@ -81,7 +84,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
 
   const missingGame = Object.entries({
     renderCallMatch, spawnOfMatch, vecCamMatch, pickupItemMatch,
-    chestItemMatch, catchItemMatch, fetchBallMatch, useItemMatch, takeHeldMatch,
+    chestItemMatch, catchItemMatch, fetchBallMatch, ballThrowMatch, useItemMatch, takeHeldMatch,
     giftMonMatch, catchDropsMatch, koDropsMatch, coinsPayMatch, foragePartyMatch,
     campfireWarmMatch, catchOddsMatch, evolveWaitMatch, questRestMatch,
     wardrobeInitMatch, momSuppliesMatch, moveRemindMatch, tradeEvoMatch, edgesTakeMatch,
@@ -242,19 +245,25 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       {
         asset: "authoredworld.js",
         find: awFilterMatch[0],
-        replace: `this.pane.texture.magFilter=${awFilterMatch[1]}`,
+        replace: `for(let e of[this.below.texture,...this.faces.map(e=>e.texture)])e.magFilter=${awFilterMatch[1]}`,
         expected: 1,
       },
       {
         asset: "authoredworld.js",
         find: awJyMatch[0],
-        replace: `function legacyAirBlurMat(e){let t=new ${awJyMatch[2]}({map:e,depthWrite:!1,fog:!1});return t.onBeforeCompile=e=>{e.fragmentShader=e.fragmentShader.replace(\`#include <map_fragment>\`,\`#ifdef USE_MAP\\nvec2 _b=vec2(0.0045);\\nvec4 sampledDiffuseColor=texture2D(map,vMapUv)*0.227027+(texture2D(map,vMapUv+vec2(_b.x,0.0))+texture2D(map,vMapUv-vec2(_b.x,0.0))+texture2D(map,vMapUv+vec2(0.0,_b.y))+texture2D(map,vMapUv-vec2(0.0,_b.y)))*0.121622+(texture2D(map,vMapUv+vec2(_b.x,_b.y))+texture2D(map,vMapUv+vec2(-_b.x,_b.y))+texture2D(map,vMapUv+vec2(_b.x,-_b.y))+texture2D(map,vMapUv+vec2(-_b.x,-_b.y)))*0.071621;\\n#ifdef DECODE_VIDEO_TEXTURE\\nsampledDiffuseColor=sRGBTransferEOTF(sampledDiffuseColor);\\n#endif\\ndiffuseColor*=sampledDiffuseColor;\\n#endif\`)},t.customProgramCacheKey=()=>\`pidgeot-air-blur\`,t}${awJyMatch[0]}`,
+        replace: `function legacyAirBlurMat(e,s){let t=new ${awJyMatch[2]}({map:e,depthWrite:!1,fog:!1});return t.onBeforeCompile=e=>{e.uniforms.paneSize=s,e.fragmentShader=\`uniform vec2 paneSize;\\n\${e.fragmentShader.replace(\`#include <map_fragment>\`,\`#ifdef USE_MAP\\nvec2 _uv=clamp(gl_FragCoord.xy/paneSize,0.001,0.999);\\nvec2 _b=vec2(2.6)/paneSize;\\nvec4 sampledDiffuseColor=texture2D(map,_uv)*0.227027+(texture2D(map,clamp(_uv+vec2(_b.x,0.0),0.001,0.999))+texture2D(map,clamp(_uv-vec2(_b.x,0.0),0.001,0.999))+texture2D(map,clamp(_uv+vec2(0.0,_b.y),0.001,0.999))+texture2D(map,clamp(_uv-vec2(0.0,_b.y),0.001,0.999)))*0.121622+(texture2D(map,clamp(_uv+vec2(_b.x,_b.y),0.001,0.999))+texture2D(map,clamp(_uv+vec2(-_b.x,_b.y),0.001,0.999))+texture2D(map,clamp(_uv+vec2(_b.x,-_b.y),0.001,0.999))+texture2D(map,clamp(_uv+vec2(-_b.x,-_b.y),0.001,0.999)))*0.071621;\\n#ifdef DECODE_VIDEO_TEXTURE\\nsampledDiffuseColor=sRGBTransferEOTF(sampledDiffuseColor);\\n#endif\\ndiffuseColor*=sampledDiffuseColor;\\n#endif\`)}\`},t.customProgramCacheKey=()=>\`pidgeot-air-blur-v2\`,t}${awJyMatch[0]}`,
         expected: 1,
       },
       {
         asset: "authoredworld.js",
         find: awSkyMatsMatch[0],
-        replace: `belowMaterial=legacyAirBlurMat(this.below.texture);skyMaterials=this.faces.map(e=>legacyAirBlurMat(e.texture))`,
+        replace: `belowMaterial=legacyAirBlurMat(this.pane.texture,this.paneSize);skyMaterials=this.faces.map(()=>legacyAirBlurMat(this.pane.texture,this.paneSize))`,
+        expected: 1,
+      },
+      {
+        asset: "authoredworld.js",
+        find: awBasketRenderMatch[0],
+        replace: `let _buf=this.h.renderer.getDrawingBufferSize(this.buffer),_w=Math.max(1,Math.floor(_buf.x)),_h=Math.max(1,Math.floor(_buf.y)),_rw=Math.max(1,Math.floor(_w*.5)),_rh=Math.max(1,Math.floor(_h*.5));(this.pane.width!==_rw||this.pane.height!==_rh)&&this.pane.setSize(_rw,_rh),this.pane.scissorTest=!1,this.paneSize.value.set(_w,_h);let _cam=this.h.camera,_cx=(this.plan.x0+this.plan.x1)/2,_cz=(this.plan.z0+this.plan.z1)/2,_ci=Math.cos(this.eyeA),_si=Math.sin(this.eyeA);this.cabinToWorld.set(_ci,0,-_si,i.x-(_ci*_cx-_si*_cz),0,1,0,this.eyeY-1.3,_si,0,_ci,i.z-(_si*_cx+_ci*_cz),0,0,0,1),_cam.updateMatrixWorld();let _p=this.camP;this.at.multiplyMatrices(this.cabinToWorld,_cam.matrixWorld).decompose(_p.position,_p.quaternion,_p.scale),_p.near=_cam.near,_p.far=_cam.far,_p.updateMatrixWorld(),_p.projectionMatrix.copy(_cam.projectionMatrix),_p.projectionMatrixInverse.copy(_cam.projectionMatrixInverse),this.h.outside(this.pane,_p,a,i.x,i.z,this.extra)}else this.plan&&this.throughPanes(this.plan,i.x,l-${awBasketRenderMatch[1]},i.z,u,d,a);if(this.flip++,!f&&this.hasDeck)`,
         expected: 1,
       },
       {
@@ -279,6 +288,12 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
         asset: "game.js",
         find: fetchBallMatch[0],
         replace: fetchBallMatch[0].replace("&&!K.meansOnline()", ""),
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: ballThrowMatch[0],
+        replace: `if(!1)return ${ballThrowMatch[2]}(),null;`,
         expected: 1,
       },
       {

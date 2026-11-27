@@ -10779,18 +10779,28 @@
    "id": "gym-brazier-w",
    "kind": "brazier",
    "at": [
-    426.5,
-    413.5
+    435.5,
+    418.5
    ],
+   "byDoor": {
+    "building": "Ecruteak Gym",
+    "along": -3.5,
+    "out": 2.5
+   },
    "hint": "An iron brazier by the Gym door, cold since the tower burned."
   },
   {
    "id": "gym-brazier-e",
    "kind": "brazier",
    "at": [
-    434.5,
-    413.5
+    442.5,
+    418.5
    ],
+   "byDoor": {
+    "building": "Ecruteak Gym",
+    "along": 3.5,
+    "out": 2.5
+   },
    "hint": "An iron brazier by the Gym door. Old ash, and a ward-paper tied to its leg."
   },
   {

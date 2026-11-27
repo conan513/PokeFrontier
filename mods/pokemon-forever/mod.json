@@ -71,19 +71,19 @@
     },
     {
       "asset": "game.js",
-      "find": "${`<a class=\"discord\" href=\"${Hr}\" target=\"_blank\" rel=\"noopener\">${M(`title.joinDiscord`,`Join the Discord`)}</a>`}",
+      "find": "${`<a class=\"discord\" href=\"${Sie}\" target=\"_blank\" rel=\"noopener\">${M(`title.joinDiscord`,`Join the Discord`)}</a>`}",
       "replace": "",
       "expected": 1
     },
     {
       "asset": "game.js",
-      "find": "<a href=\"${Tie}\" data-panel=\"${N(M(`title.panelCredits`,`Credits`))}\">${M(`title.credits`,`Credits`)}</a>",
+      "find": "<a href=\"${Oie}\" data-panel=\"${N(M(`title.panelCredits`,`Credits`))}\">${M(`title.credits`,`Credits`)}</a>",
       "replace": "",
       "expected": 1
     },
     {
       "asset": "game.js",
-      "find": "<a href=\"${kie}\" target=\"_blank\" rel=\"noopener\" data-panel=\"${N(M(`title.supportCreator`,`Support the creator`))}\">${M(`title.supportCreator`,`Support the creator`)}</a>",
+      "find": "<a href=\"${Mie}\" target=\"_blank\" rel=\"noopener\" data-panel=\"${N(M(`title.supportCreator`,`Support the creator`))}\">${M(`title.supportCreator`,`Support the creator`)}</a>",
       "replace": "",
       "expected": 1
     },
@@ -107,8 +107,8 @@
     },
     {
       "asset": "game.js",
-      "find": "async function uS(e){",
-      "replace": "async function uS(e){return;",
+      "find": "async function US(e){",
+      "replace": "async function US(e){return;",
       "expected": 1
     },
     {
