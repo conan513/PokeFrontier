@@ -6,6 +6,42 @@ import { isStaff } from "../utils.js";
 import { broadcastToRoom, findActiveParty, broadcastPartyState } from "../rooms.js";
 import { normalizeFrameTs } from "./movement.js";
 
+let nextFireId = 1;
+let nextSnackId = 1;
+const roomFires = new Map(); // place -> Map<fireId, fire>
+const roomSnacks = new Map(); // place -> Map<snackId, snack>
+
+function getActivePlaceFires(place) {
+  const map = roomFires.get(place);
+  if (!map) return [];
+  const now = Date.now();
+  const list = [];
+  for (const [fid, f] of map) {
+    if (f.until <= now) {
+      map.delete(fid);
+      continue;
+    }
+    const rem = f.lit ? Math.max(1, f.until - now) : 0;
+    list.push([f.id, f.x, f.z, rem, f.ownerId, f.mult || 0]);
+  }
+  return list;
+}
+
+function getActivePlaceSnacks(place) {
+  const map = roomSnacks.get(place);
+  if (!map) return [];
+  const now = Date.now();
+  const list = [];
+  for (const [sid, s] of map) {
+    if (s.until <= now) {
+      map.delete(sid);
+      continue;
+    }
+    list.push([s.id, s.x, s.z, Math.max(1, s.until - now), s.ownerId, s.visitor || 0, s.g || 0]);
+  }
+  return list;
+}
+
 function processGameplay(ctx, message) {
 
   const type = message.t;
@@ -421,21 +457,150 @@ function processGameplay(ctx, message) {
 
 
       if (type === "fire") {
-        ws.send(JSON.stringify({ t: "fire", ok: true, id, ...message }));
-        for (const [otherId, other] of room) {
-          if (otherId !== id && other.ws.readyState === WebSocket.OPEN) {
-            other.ws.send(JSON.stringify({ t: "fire", id, ...message }));
+        const player = room.get(id);
+        const place = player?.place || currentRegion;
+        let placeFires = roomFires.get(place);
+        if (!placeFires) {
+          placeFires = new Map();
+          roomFires.set(place, placeFires);
+        }
+        const op = message.op;
+        if (op === "lay") {
+          const fireId = `f_${nextFireId++}`;
+          const x = Number(message.x ?? 0);
+          const z = Number(message.z ?? 0);
+          const unlitTtlMs = 180_000;
+          const fire = {
+            id: fireId,
+            x,
+            z,
+            lit: false,
+            until: Date.now() + unlitTtlMs,
+            ownerId: id,
+            ownerName: char.name,
+            mult: 0,
+          };
+          placeFires.set(fireId, fire);
+          const pkt = JSON.stringify({
+            t: "fire",
+            op: "fire",
+            f: [fire.id, fire.x, fire.z, 0, fire.ownerId, 0],
+            name: char.name,
+          });
+          if (ws.readyState === WebSocket.OPEN) ws.send(pkt);
+          for (const [otherId, other] of room) {
+            if (otherId !== id && other.ws.readyState === WebSocket.OPEN) {
+              other.ws.send(pkt);
+            }
           }
+          const timer = setTimeout(() => {
+            const cur = placeFires.get(fireId);
+            if (cur && !cur.lit && cur.until <= Date.now()) {
+              placeFires.delete(fireId);
+              const gonePkt = JSON.stringify({ t: "fire", op: "gone", id: fireId, why: "out" });
+              for (const [, p] of room) {
+                if (p.ws.readyState === WebSocket.OPEN) p.ws.send(gonePkt);
+              }
+            }
+          }, unlitTtlMs + 100);
+          timer.unref?.();
+          return;
+        }
+        if (op === "light") {
+          const fireId = String(message.id || "");
+          let fire = placeFires.get(fireId);
+          if (!fire) {
+            for (const m of roomFires.values()) {
+              if (m.has(fireId)) { fire = m.get(fireId); break; }
+            }
+          }
+          if (!fire) return;
+          const litTtlMs = 180_000;
+          fire.lit = true;
+          fire.until = Date.now() + litTtlMs;
+          const pkt = JSON.stringify({
+            t: "fire",
+            op: "fire",
+            f: [fire.id, fire.x, fire.z, litTtlMs, fire.ownerId, fire.mult || 0],
+            name: fire.ownerName || char.name,
+          });
+          if (ws.readyState === WebSocket.OPEN) ws.send(pkt);
+          for (const [otherId, other] of room) {
+            if (otherId !== id && other.ws.readyState === WebSocket.OPEN) {
+              other.ws.send(pkt);
+            }
+          }
+          const timer = setTimeout(() => {
+            if (fire.until <= Date.now()) {
+              for (const m of roomFires.values()) m.delete(fire.id);
+              const gonePkt = JSON.stringify({ t: "fire", op: "gone", id: fire.id, why: "out" });
+              for (const [, p] of room) {
+                if (p.ws.readyState === WebSocket.OPEN) p.ws.send(gonePkt);
+              }
+            }
+          }, litTtlMs + 100);
+          timer.unref?.();
+          return;
+        }
+        if (op === "list") {
+          ws.send(JSON.stringify({ t: "fire", op: "list", place, fires: getActivePlaceFires(place) }));
+          return;
         }
         return;
       }
 
       if (type === "snack") {
-        ws.send(JSON.stringify({ t: "snack", ok: true, id, ...message }));
-        for (const [otherId, other] of room) {
-          if (otherId !== id && other.ws.readyState === WebSocket.OPEN) {
-            other.ws.send(JSON.stringify({ t: "snack", id, ...message }));
+        const player = room.get(id);
+        const place = player?.place || currentRegion;
+        let placeSnacks = roomSnacks.get(place);
+        if (!placeSnacks) {
+          placeSnacks = new Map();
+          roomSnacks.set(place, placeSnacks);
+        }
+        const op = message.op;
+        if (op === "lay") {
+          const snackId = `s_${nextSnackId++}`;
+          const x = Number(message.x ?? 0);
+          const z = Number(message.z ?? 0);
+          const g = Number(message.g ?? 0);
+          const ttlMs = 120_000;
+          const snack = {
+            id: snackId,
+            x,
+            z,
+            until: Date.now() + ttlMs,
+            ownerId: id,
+            visitor: 0,
+            g,
+          };
+          placeSnacks.set(snackId, snack);
+          const pkt = JSON.stringify({
+            t: "snack",
+            op: "snack",
+            s: [snack.id, snack.x, snack.z, ttlMs, snack.ownerId, 0, snack.g],
+            name: char.name,
+          });
+          if (ws.readyState === WebSocket.OPEN) ws.send(pkt);
+          for (const [otherId, other] of room) {
+            if (otherId !== id && other.ws.readyState === WebSocket.OPEN) {
+              other.ws.send(pkt);
+            }
           }
+          const timer = setTimeout(() => {
+            if (snack.until <= Date.now()) {
+              placeSnacks.delete(snackId);
+              const gonePkt = JSON.stringify({ t: "snack", op: "gone", id: snackId, why: "out" });
+              for (const [, p] of room) {
+                if (p.ws.readyState === WebSocket.OPEN) p.ws.send(gonePkt);
+              }
+            }
+          }, ttlMs + 100);
+          timer.unref?.();
+          return;
+        }
+        if (op === "list") {
+          ws.send(JSON.stringify({ t: "snack", op: "list", place, snacks: getActivePlaceSnacks(place) }));
+          return;
         }
         return;
       }

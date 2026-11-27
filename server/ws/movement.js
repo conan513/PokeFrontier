@@ -197,11 +197,15 @@ export function handleMovement(ctx, message) {
             }
           }
         }
-        const myFriends = friends.get(charId) || [];
-        if (myFriends.length > 0) {
-          const friendPkt = JSON.stringify({ t: "friendat", id, place: currentRegion, at: [posX, posZ] });
+        const storedFriends = friends.get(account.username) ?? friends.get(account.username.toLowerCase()) ?? [];
+        const friendSet = new Set([
+          ...(player?.friendUsers ?? []),
+          ...storedFriends.filter((f) => f && f.state === "friend" && f.user).map((f) => f.user.toLowerCase()),
+        ]);
+        if (friendSet.size > 0) {
+          const friendPkt = JSON.stringify({ t: "friendat", id, place: player?.place || currentRegion, at: [posX, Number(message.a[1])] });
           for (const [otherId, other] of room) {
-            if (otherId !== id && other.char?.user && myFriends.includes(other.char.user) && other.ws.readyState === WebSocket.OPEN) {
+            if (otherId !== id && other.char?.user && friendSet.has(other.char.user.toLowerCase()) && other.ws.readyState === WebSocket.OPEN) {
               other.ws.send(friendPkt);
             }
           }

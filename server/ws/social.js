@@ -13,11 +13,11 @@ function processSocial(ctx, message) {
   const currentRegion = ctx.currentRegion;
 
       if (type === "friends") {
-        if (Array.isArray(message.users)) {
-          friends.set(charId, message.users);
-          saveMap("friends", friends);
+        const player = room.get(id);
+        if (Array.isArray(message.users) && player) {
+          player.friendUsers = message.users.map((u) => String(u).toLowerCase());
         }
-        ws.send(JSON.stringify({ t: "friends", users: friends.get(charId) ?? [] }));
+        ws.send(JSON.stringify({ t: "friends", users: player?.friendUsers ?? [] }));
         return;
       }
 

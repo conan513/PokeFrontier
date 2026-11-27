@@ -217,10 +217,67 @@ export async function handlePlayerRoutes(req, res, url, body) {
     const account = auth(req);
     if (!account) { json(res, 401, { reason: "login required" }); return; }
     const userKey = account.username;
-    const current = friends.get(userKey) ?? [];
+    const current = friends.get(userKey) ?? friends.get(userKey.toLowerCase()) ?? [];
+
+    const resolveFriends = (list) => {
+      const onlineByUser = new Map();
+      for (const [roomKey, r] of rooms) {
+        if (roomKey.includes(":ev:")) continue;
+        const lastColon = roomKey.lastIndexOf(":");
+        const region = r.region || (lastColon > 0 ? roomKey.slice(0, lastColon) : roomKey);
+        const ch = lastColon > 0 ? Number(roomKey.slice(lastColon + 1)) : 1;
+        const channel = Number.isFinite(ch) && ch > 0 ? ch : 1;
+        for (const [, p] of r) {
+          const uname = p.char?.user?.toLowerCase();
+          if (!uname || p.ws?.readyState !== 1) continue;
+          onlineByUser.set(uname, { player: p, region, channel });
+        }
+      }
+      const charByUser = new Map();
+      for (const [, c] of characters) {
+        const uname = c.user?.toLowerCase();
+        if (uname && !charByUser.has(uname)) charByUser.set(uname, c);
+      }
+      return list.map((f) => {
+        if (!f || typeof f.user !== "string") return f;
+        const uname = f.user.toLowerCase();
+        const online = f.state === "friend" ? onlineByUser.get(uname) : null;
+        const fallbackChar = charByUser.get(uname);
+        if (online) {
+          const p = online.player;
+          const place = p.place || online.region;
+          const name = p.char?.name || f.name || f.user;
+          const look = p.look ?? p.state?.look ?? p.char?.look ?? fallbackChar?.look ?? f.look;
+          const at = Array.isArray(p.lastA) && p.lastA.length >= 2
+            ? [Number(p.lastA[0]), Number(p.lastA[1])]
+            : undefined;
+          return {
+            ...f,
+            name,
+            ...(look ? { look } : {}),
+            where: {
+              name,
+              region: online.region,
+              place,
+              n: online.channel,
+              state: "online",
+              ...(at ? { at } : {}),
+            },
+          };
+        }
+        const offLook = f.look ?? fallbackChar?.look;
+        const offName = f.name ?? fallbackChar?.name;
+        return {
+          ...f,
+          ...(offName ? { name: offName } : {}),
+          ...(offLook ? { look: offLook } : {}),
+          where: null,
+        };
+      });
+    };
 
     if (req.method === "GET") {
-      json(res, 200, { ok: true, friends: current, code: userKey });
+      json(res, 200, { ok: true, friends: resolveFriends(current), code: userKey });
       return;
     }
     if (req.method === "POST") {
@@ -239,7 +296,7 @@ export async function handlePlayerRoutes(req, res, url, body) {
         saveMap("friends", friends);
       }
       notifyPlayer(targetUser, { t: "friend-request", user: userKey });
-      json(res, 200, { ok: true, state: "friend", user: targetUser, friends: next });
+      json(res, 200, { ok: true, state: "friend", user: targetUser, friends: resolveFriends(next) });
       return;
     }
     if (req.method === "DELETE") {
@@ -247,13 +304,13 @@ export async function handlePlayerRoutes(req, res, url, body) {
       const next = current.filter((f) => f.user?.toLowerCase() !== targetUser);
       friends.set(userKey, next);
       saveMap("friends", friends);
-      json(res, 200, { ok: true, friends: next });
+      json(res, 200, { ok: true, friends: resolveFriends(next) });
       return;
     }
     if (req.method === "PUT") {
       friends.set(userKey, Array.isArray(body?.friends) ? body.friends : []);
       saveMap("friends", friends);
-      json(res, 200, { ok: true, friends: friends.get(userKey) });
+      json(res, 200, { ok: true, friends: resolveFriends(friends.get(userKey)) });
       return;
     }
   }
