@@ -24075,22 +24075,6 @@
    "hint": "A cracked boulder wedged in a gap in the rocks. Something echoes in the hollow behind it. A heavy blow might split it."
   },
   {
-   "id": "cave-gate",
-   "kind": "gate",
-   "points": [
-    [
-     379.5,
-     358.5
-    ],
-    [
-     381.5,
-     358.5
-    ]
-   ],
-   "r": 1,
-   "hint": "A locked iron gate. A plate on it reads: \"By order of the Pokémon League. No entry.\""
-  },
-  {
    "id": "rifure-lantern",
    "kind": "brazier",
    "at": [

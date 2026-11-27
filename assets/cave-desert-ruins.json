@@ -796,6 +796,15 @@
     ]
    ],
    "hint": "A door of solid stone carved with rows of raised dots. There is no handle, no hinge and no keyhole."
+  },
+  {
+   "id": "sealed-door-wheel",
+   "kind": "machine",
+   "at": [68.5, 38.5],
+   "links": [
+    "sealed-door"
+   ],
+   "hint": "A bronze wheel on a stone post before the door, cold and clogged with sand. A jolt might turn it."
   }
  ],
  "signs": [

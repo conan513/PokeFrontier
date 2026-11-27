@@ -1,0 +1,1 @@
+export{K as default}from"./data.js";

@@ -54,7 +54,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const vecCamMatch = game.match(/return ([\w$]+)\.copy\(e\)\.project\(([\w$]+)\),\1\.z>1\?/);
   const pickupItemMatch = game.match(/function [\w$]+\(e,t=0\)\{let n=([\w$]+)\.items\[e\],r=[\w$]+\(n\?\.item\?\?``\)\|\|!!n&&[\w$]+\.has\([\w$]+\(z\.region\?\?``,n\.id\)\);if\([\w$]+\.ask\(\{op:r\?`mine`:`take`,id:\1\.items\[e\]\.id\}\)\)return;if\(K\.meansOnline\(\)\)/);
   const chestItemMatch = game.match(/function [\w$]+\(e,t,n,r\)\{if\(e\.item\)\{if\(([\w$]+)\(e\.item\)&&!K\.meansOnline\(\)\)/);
-  const catchItemMatch = game.match(/else if\(e\.type===O\.Catch&&e\.item!==void 0&&([\w$]+)\(e\.item\)\)!K\.fights\.live&&!K\.meansOnline\(\)&&U\.add\(e\.item\)/);
+  const catchItemMatch = game.match(/else if\(e\.type===[\w$]+\.Catch&&e\.item!==void 0&&([\w$]+)\(e\.item\)\)!K\.fights\.live&&!K\.meansOnline\(\)&&U\.add\(e\.item\)/);
   const fetchBallMatch = game.match(/e\.ball&&([\w$]+)\(e\.ball\)\)\{let t=B\.abil\.fetcher\(\);t>=0&&\(!K\.fights\.live&&!K\.meansOnline\(\)&&U\.add\(e\.ball\)/);
   const ballThrowMatch = game.match(/if\(([\w$]+)\(\)&&t\?\.id!==`snagBall`\)return ([\w$]+)\(\),null;/);
   const ballWheelMatch = game.match(/if\(([\w$]+)&&([\w$]+)<0&&!\(e\.ctrlKey\|\|e\.metaKey\)\)\{let n=performance\.now\(\),r=n-([\w$]+)>([\w$]+);if\(\3=n,r\)\{([\w$]+)=0,([\w$]+)\(Math\.sign\(t\)\);return\}for\(\5\+=e\.deltaMode\?t\*33:t;Math\.abs\(\5\)>=([\w$]+);\)\{let e=Math\.sign\(\5\);\5-=e\*\7,\6\(e\)\}return\}/);
@@ -106,6 +106,8 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const evoCaptionMatch = game.match(/([\w$]+)\(M\(`main\.evolutionStopped`,`Huh\? \{name\} stopped evolving!`,\{name:([\w$]+)\(n\)\}\),2500\)/);
   const partyActsMatch = game.match(/<div class="acts">\$\{([\w$]+)\(e,n\)\}/);
   const partyStaysClickMatch = game.match(/else if\(a\.stays\)\{let e=Number\(a\.stays\);this\.host\.stays\?\.\(e,!this\.host\.world\(\)\.stays\[e\]\),this\.render\(\)\}/);
+  // Loading screen news: always show the latest changelog entry instead of only once after version bump
+  const loadNewsMatch = game.match(/async function ([\w$]+)\(e,t,n\)\{if\(!t\)return;let r=null;try\{r=localStorage\.getItem\(([\w$]+)\),localStorage\.setItem\(\2,t\)\}catch\{return\}if\(r&&r!==t\)try\{let i=await fetch\(`\/changelog\.json`,\{cache:`no-store`,signal:AbortSignal\.timeout\(8e3\)\}\);if\(!i\.ok\)return;let a=([\w$]+)\([\w$]+\(\(await i\.json\(\)\)\.versions\?\?\[\],r,t\),t\);if\(!a\)return;e\.innerHTML=a,n\.classList\.add\(`has-news`\)\}catch\{\}\}/);
 
   const missingGame = Object.entries({
     renderCallMatch, healMatch, spawnOfMatch, vecCamMatch, pickupItemMatch,
@@ -117,7 +119,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
     qmarkPalMatch, qmarkPlaceMatch, o1eMatch, npcLookupMatch, mapObjMatch, noticeFnMatch,
     pcMoveMatch, pcRenameBoxMatch, pcHoldBoxMatch, pcRenamePartyMatch,
     shopOnlineMatch, cartOnlineMatch, snackOnlineMatch, outbreakMatch, partySignHideMatch,
-    evoOfferMatch, evoLoadMatch, evoCaptionMatch, partyActsMatch, partyStaysClickMatch,
+    evoOfferMatch, evoLoadMatch, evoCaptionMatch, partyActsMatch, partyStaysClickMatch, loadNewsMatch,
   }).filter(([, v]) => !v).map(([k]) => k);
   if (missingGame.length) {
     throw new Error(`Could not detect game.js anchors for legacy-client-features: ${missingGame.join(", ")}`);
@@ -559,6 +561,13 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
         asset: "game.js",
         find: partyStaysClickMatch[0],
         replace: `${partyStaysClickMatch[0]}else if(a.evolve){let _idx=Number(a.evolve),_w=this.host.world(),_to=_w.evolveTo[_idx]||_w.dueEvolutionOf?.(_idx)||0;if(_to){_w.evolveTo[_idx]=_to;${evoOfferMatch[3]}.includes(_idx)||${evoOfferMatch[3]}.push(_idx);this.close?.()}}`,
+        expected: 1,
+      },
+      // Loading screen news: always display the latest changelog entry
+      {
+        asset: "game.js",
+        find: loadNewsMatch[0],
+        replace: `async function ${loadNewsMatch[1]}(e,t,n){try{t&&localStorage.setItem(${loadNewsMatch[2]},t)}catch{}try{let i=await fetch(\`/changelog.json\`,{cache:\`no-store\`,signal:AbortSignal.timeout(8e3)});if(!i.ok)return;let o=(await i.json()).versions??[];if(!o.length)return;let l=o[0],a=${loadNewsMatch[3]}((l.changes??[]).map(e=>e.title),l.version||t);if(!a)return;e.innerHTML=a,n.classList.add(\`has-news\`)}catch{}}`,
         expected: 1,
       },
     ],

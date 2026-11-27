@@ -1227,6 +1227,15 @@
    "hint": "A gate of braided rope and sea-glass. Nothing in your bag will open it."
   },
   {
+   "id": "sealed-basin",
+   "kind": "basin",
+   "links": [
+    "sealed-gate"
+   ],
+   "hint": "A dry basin of coral and sea-glass, sunk in the floor. Fill it, and the gate may answer.",
+   "at": [128.5, 48.5]
+  },
+  {
    "id": "cavern-cracked",
    "kind": "cracked",
    "r": 1.4,
