@@ -34,12 +34,6 @@
 			"expected": 1
 		},
 		{
-			"asset": "game.js",
-			"find": "else K.meansOnline()?t>0&&setTimeout(()=>fK(e,t-1),1500):B.healParty()",
-			"replace": "else B.healParty()",
-			"expected": 1
-		},
-		{
 			"asset": "names.js",
 			"find": "grant(e,t){if(this.serverDecides||this.breed.isEgg(e))return;let n=Math.round(t*this.held.expMul(e));",
 			"replace": "grant(e,t){if(this.breed.isEgg(e))return;let n=Math.round(t*this.held.expMul(e));",
@@ -217,12 +211,6 @@
 			"asset": "game.js",
 			"find": "else if(!(t.t>=5.5&&KK())&&t.t>=5.5)",
 			"replace": "else if(!(t.t>=5.5&&!1)&&t.t>=5.5)",
-			"expected": 1
-		},
-		{
-			"asset": "game.js",
-			"find": ":K.meansOnline()||B.healParty();",
-			"replace": ":B.healParty();",
 			"expected": 1
 		},
 		{

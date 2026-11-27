@@ -51,7 +51,6 @@ assert.match(legacyGameAsset, /legacyBattleHpTags/);
 assert.match(legacyGameAsset, /updateBattleHpOverlay\(\)/);
 assert.match(legacyGameAsset, /r\.el\.style\.borderColor=B\.foes\.subarray\(0,B\.nFoes\)\.includes\(n\)\?`#ef5350`:`#4da3ff`/);
 assert.match(legacyGameAsset, /syncLegacyPartyWilds/);
-assert.match(legacyGameAsset, /else B\.healParty\(\)\}/);
 assert.match(legacyGameAsset, /op:`sync`/);
 assert.match(legacyGameAsset, /op:`positions`/);
 assert.match(legacySettingsAsset, /battleHpBars/);
