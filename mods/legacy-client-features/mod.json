@@ -344,6 +344,42 @@
 			"find": "new sKe({place:()=>z.key,world:()=>B,online:()=>K.inChannel()||K.playsOnline(),myId:()=>K.you,send:e=>K.sendSnack(e)",
 			"replace": "new sKe({place:()=>z.key,world:()=>B,online:()=>!1,myId:()=>K.you,send:e=>K.sendSnack(e)",
 			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "function sVe(e,t,n,r){return e?t?n.filter(e=>{let n=r(e.area);return t.ob.some(([t,r,i])=>t===e.national&&Math.hypot(r-n.x,i-n.z)<=oVe)}):[]:[...n]}",
+			"replace": "function sVe(e,t,n,r){return[...n]}",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "case`hide`:return this.draft.hide?delete this.draft.hide:this.draft.hide=1,!0;",
+			"replace": "case`hide`:return this.draft.hide?delete this.draft.hide:this.draft.hide=1,this.h.mine()&&!this.h.off()&&!this.notLead()&&this.save(),!0;",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "function NYe(e){IH?.a!==e&&!PH.includes(e)&&PH.push(e)}",
+			"replace": "function NYe(e){if(!e&&e!==0)return;let _n=Q(e),_hu=M(`journal.done`,`Done`)===`Kész`;zH(_hu?`✨ ${_n} készen áll a fejlődésre! Nyisd meg a Csapat menüt az Evolve gombhoz!`:`✨ ${_n} is ready to evolve! Open your Party menu to evolve it.`,4500)}",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "for(let e of p){let t=B.party[e];t!==void 0&&B.evolveTo[t]&&!PH.includes(t)&&PH.push(t)}",
+			"replace": "for(let e of p){}",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "<div class=\"acts\">${SOe(e,n)}",
+			"replace": "<div class=\"acts\">${(()=>{let _evo=!e.breed.isEgg(n)?(e.evolveTo[n]||e.dueEvolutionOf?.(n)||0):0;return _evo?`<button class=\"primary\" data-evolve=\"${n}\" style=\"background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;border-color:#ffd54f;font-weight:700;box-shadow:0 0 10px rgba(245,158,11,.6)\">✨ Evolve → ${N(t.species?.(_evo)??``)}</button>`:``})()}${SOe(e,n)}",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "else if(a.stays){let e=Number(a.stays);this.host.stays?.(e,!this.host.world().stays[e]),this.render()}",
+			"replace": "else if(a.stays){let e=Number(a.stays);this.host.stays?.(e,!this.host.world().stays[e]),this.render()}else if(a.evolve){let _idx=Number(a.evolve),_w=this.host.world(),_to=_w.evolveTo[_idx]||_w.dueEvolutionOf?.(_idx)||0;if(_to){_w.evolveTo[_idx]=_to;PH.includes(_idx)||PH.push(_idx);this.close?.()}}",
+			"expected": 1
 		}
 	]
 }

@@ -94,7 +94,18 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   // Shop & cart stamp/gift offline patches
   const shopOnlineMatch = game.match(/online:\(\)=>e\.online\?\.\(\)\?\?!1,commit:\(\)=>e\.commit\?\.\(\)\?\?Promise\.resolve\(null\),sendMart:t=>e\.sendMart\?\.\(t\),saveRev:\(\)=>e\.saveRev\?\.\(\)\?\?0/);
   const cartOnlineMatch = game.match(/perks:\(e,t,n\)=>[\w$]+\([\w$]+\([\w$]+\[e\],Z\.progress,U,t,n\),[\w$]+\[e\]\),sound:e=>\{[^}]+\},online:([\w$]+),checkout:\(e,t\)=>[\w$]+\(e,t\)/);
+  // Poké Snack: run locally so snacks attract wild Pokémon instead of waiting for server list/snack/gone
   const snackOnlineMatch = game.match(/new [\w$]+\(\{place:\(\)=>z\.key,world:\(\)=>B,online:\(\)=>K\.inChannel\(\)\|\|K\.playsOnline\(\),myId:\(\)=>K\.you,send:e=>K\.sendSnack\(e\)/);
+  // Outbreaks: always use locally computed outbreaks instead of filtering by server ob list
+  const outbreakMatch = game.match(/function ([\w$]+)\(([\w$]+),([\w$]+),([\w$]+),([\w$]+)\)\{return \2\?\3\?\4\.filter\(e=>\{let n=\5\(e\.area\);return \3\.ob\.some\(\(\[t,r,i\]\)=>t===e\.national&&Math\.hypot\(r-n\.x,i-n\.z\)<=[\w$]+\)\}\):\[\]:\[\.\.\.\4\]\}/);
+  // Party sign toggle: immediately save when toggling "Show the sign over my head" as party leader
+  const partySignHideMatch = game.match(/case`hide`:return this\.draft\.hide\?delete this\.draft\.hide:this\.draft\.hide=1,!0;/);
+  // Manual evolution: disable auto-evolve on level-up/load, notify player, and add Evolve button to Party UI
+  const evoOfferMatch = game.match(/function ([\w$]+)\(e\)\{([\w$]+)\?\.a!==e&&!([\w$]+)\.includes\(e\)&&\3\.push\(e\)\}/);
+  const evoLoadMatch = game.match(/for\(let e of p\)\{let t=B\.party\[e\];t!==void 0&&B\.evolveTo\[t\]&&!([\w$]+)\.includes\(t\)&&\1\.push\(t\)\}/);
+  const evoCaptionMatch = game.match(/([\w$]+)\(M\(`main\.evolutionStopped`,`Huh\? \{name\} stopped evolving!`,\{name:([\w$]+)\(n\)\}\),2500\)/);
+  const partyActsMatch = game.match(/<div class="acts">\$\{([\w$]+)\(e,n\)\}/);
+  const partyStaysClickMatch = game.match(/else if\(a\.stays\)\{let e=Number\(a\.stays\);this\.host\.stays\?\.\(e,!this\.host\.world\(\)\.stays\[e\]\),this\.render\(\)\}/);
 
   const missingGame = Object.entries({
     renderCallMatch, healMatch, spawnOfMatch, vecCamMatch, pickupItemMatch,
@@ -105,7 +116,8 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
     serverDecidesMatch, supBtnMatch, supTabMatch, wsAgainMatch, wsMarkWhereMatch,
     qmarkPalMatch, qmarkPlaceMatch, o1eMatch, npcLookupMatch, mapObjMatch, noticeFnMatch,
     pcMoveMatch, pcRenameBoxMatch, pcHoldBoxMatch, pcRenamePartyMatch,
-    shopOnlineMatch, cartOnlineMatch, snackOnlineMatch,
+    shopOnlineMatch, cartOnlineMatch, snackOnlineMatch, outbreakMatch, partySignHideMatch,
+    evoOfferMatch, evoLoadMatch, evoCaptionMatch, partyActsMatch, partyStaysClickMatch,
   }).filter(([, v]) => !v).map(([k]) => k);
   if (missingGame.length) {
     throw new Error(`Could not detect game.js anchors for legacy-client-features: ${missingGame.join(", ")}`);
@@ -507,6 +519,46 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
         asset: "game.js",
         find: snackOnlineMatch[0],
         replace: snackOnlineMatch[0].replace("online:()=>K.inChannel()||K.playsOnline()", "online:()=>!1"),
+        expected: 1,
+      },
+      // Outbreaks: always return locally computed outbreaks so phone/NPC outbreak spawns work online
+      {
+        asset: "game.js",
+        find: outbreakMatch[0],
+        replace: `function ${outbreakMatch[1]}(${outbreakMatch[2]},${outbreakMatch[3]},${outbreakMatch[4]},${outbreakMatch[5]}){return[...${outbreakMatch[4]}]}`,
+        expected: 1,
+      },
+      // Party sign: save immediately when toggling "Show the sign over my head" as party leader
+      {
+        asset: "game.js",
+        find: partySignHideMatch[0],
+        replace: "case`hide`:return this.draft.hide?delete this.draft.hide:this.draft.hide=1,this.h.mine()&&!this.h.off()&&!this.notLead()&&this.save(),!0;",
+        expected: 1,
+      },
+      // Manual evolution: notify instead of auto-evolving on level-up/load
+      {
+        asset: "game.js",
+        find: evoOfferMatch[0],
+        replace: `function ${evoOfferMatch[1]}(e){if(!e&&e!==0)return;let _n=${evoCaptionMatch[2]}(e),_hu=M(\`journal.done\`,\`Done\`)===\`Kész\`;${evoCaptionMatch[1]}(_hu?\`✨ \${_n} készen áll a fejlődésre! Nyisd meg a Csapat menüt az Evolve gombhoz!\`:\`✨ \${_n} is ready to evolve! Open your Party menu to evolve it.\`,4500)}`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: evoLoadMatch[0],
+        replace: "for(let e of p){}",
+        expected: 1,
+      },
+      // Party UI: show prominent Evolve button when a Pokémon is ready to evolve
+      {
+        asset: "game.js",
+        find: partyActsMatch[0],
+        replace: `<div class="acts">\${(()=>{let _evo=!e.breed.isEgg(n)?(e.evolveTo[n]||e.dueEvolutionOf?.(n)||0):0;return _evo?\`<button class="primary" data-evolve="\${n}" style="background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;border-color:#ffd54f;font-weight:700;box-shadow:0 0 10px rgba(245,158,11,.6)">✨ Evolve → \${N(t.species?.(_evo)??\`\`)}\</button>\`:\`\`})()}\${${partyActsMatch[1]}(e,n)}`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: partyStaysClickMatch[0],
+        replace: `${partyStaysClickMatch[0]}else if(a.evolve){let _idx=Number(a.evolve),_w=this.host.world(),_to=_w.evolveTo[_idx]||_w.dueEvolutionOf?.(_idx)||0;if(_to){_w.evolveTo[_idx]=_to;${evoOfferMatch[3]}.includes(_idx)||${evoOfferMatch[3]}.push(_idx);this.close?.()}}`,
         expected: 1,
       },
     ],

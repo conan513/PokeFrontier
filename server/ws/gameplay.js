@@ -4,6 +4,7 @@ import { roomPiles, farmPlots, playerMarks, regionMarks, worldEdits, worldEvents
 import { getRegionMarks, getPlayerInitialMarks, getActiveRegionPiles, getRegionFarmCrops, FARM_RIPE_MS, FARM_KEPT_MS } from "../dig.js";
 import { isStaff } from "../utils.js";
 import { broadcastToRoom, findActiveParty, broadcastPartyState } from "../rooms.js";
+import { normalizeFrameTs } from "./movement.js";
 
 function processGameplay(ctx, message) {
 
@@ -618,7 +619,9 @@ function processGameplay(ctx, message) {
       if (type === "place") {
         const player = room.get(id);
         const newPlace = String(message.place || "");
+        const wasJoined = !!player?.joined;
         if (player) {
+          player.joined = true;
           player.place = newPlace;
           if (message.a) player.lastA = message.a;
         }
@@ -634,7 +637,15 @@ function processGameplay(ctx, message) {
             other.ws.send(JSON.stringify({ t: "met", user: account.username, name: char.name, again: true }));
           }
         }
-        const rosterUpdate = JSON.stringify({
+        const rosterUpdate = JSON.stringify(wasJoined ? {
+          t: "roster",
+          upd: [{
+            id,
+            place: newPlace,
+            look: player?.look ?? player?.state?.look ?? char?.look ?? null,
+            party: player?.party ?? player?.state?.party ?? null,
+          }],
+        } : {
           t: "roster",
           add: [{
             id,
@@ -648,7 +659,7 @@ function processGameplay(ctx, message) {
         });
         const poseUpdate = message.a ? JSON.stringify({
           t: "f",
-          p: [{ id, a: message.a, m: player?.lastM ?? null, ts: Date.now() }],
+          p: [{ id, a: message.a, m: player?.lastM ?? null, ts: normalizeFrameTs(player) }],
         }) : null;
         for (const [otherId, other] of room) {
           if (otherId !== id && other.ws.readyState === WebSocket.OPEN) {

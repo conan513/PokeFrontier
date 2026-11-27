@@ -26,6 +26,32 @@ export function handleBatchedFrames(ctx, message) {
   return true;
 }
 
+export function normalizeFrameTs(player, clientTs) {
+  const now = Date.now();
+  if (typeof clientTs === "number" && Number.isFinite(clientTs)) {
+    if (!player) return now;
+    if (player.tsOffset === undefined) {
+      player.tsOffset = now - clientTs;
+    }
+    let ts = Math.round(clientTs + player.tsOffset);
+    if (Math.abs(ts - now) > 5000) {
+      player.tsOffset = now - clientTs;
+      ts = now;
+    }
+    if (player.lastSentTs !== undefined && ts <= player.lastSentTs) {
+      ts = player.lastSentTs + 1;
+    }
+    player.lastSentTs = ts;
+    return ts;
+  }
+  if (!player) return now;
+  const ts = player.lastSentTs !== undefined && now <= player.lastSentTs
+    ? player.lastSentTs + 1
+    : now;
+  player.lastSentTs = ts;
+  return ts;
+}
+
 export function handleMovement(ctx, message) {
   const type = message.t;
   if (!["join", "state", "s", "mv", "cross"].includes(type)) return false;
@@ -38,6 +64,7 @@ export function handleMovement(ctx, message) {
       const player = room.get(id);
       const myPlace = message.place || currentRegion;
       if (player) {
+        player.joined = true;
         player.state = message;
         player.join = message;
         player.place = myPlace;
@@ -66,7 +93,7 @@ export function handleMovement(ctx, message) {
             }],
           }));
           if (message.a) {
-            const initFrame = { t: "s", id, a: message.a, m: message.m ?? null, ts: Date.now() };
+            const initFrame = { id, a: message.a, m: message.m ?? null, ts: normalizeFrameTs(player, message.ts) };
             other.ws.send(JSON.stringify({ t: "f", p: [initFrame] }));
           }
         }
@@ -84,7 +111,7 @@ export function handleMovement(ctx, message) {
         }));
         const otherA = other.lastA || other.state?.a || other.join?.a;
         if (otherA) {
-          const otherFrame = { t: "s", id: otherId, a: otherA, m: other.lastM || other.state?.m || other.join?.m || null, ts: Date.now() };
+          const otherFrame = { id: otherId, a: otherA, m: other.lastM || other.state?.m || other.join?.m || null, ts: normalizeFrameTs(other) };
           ws.send(JSON.stringify({ t: "f", p: [otherFrame] }));
         }
       }
@@ -94,7 +121,7 @@ export function handleMovement(ctx, message) {
   if (message.t === "state") {
       const player = room.get(id);
       if (player && message.state) player.lastA = message.state;
-      const sFlat = { t: "s", id, a: message.state, m: null, ts: Date.now() };
+      const sFlat = { id, a: message.state, m: null, ts: normalizeFrameTs(player) };
       const fPayload = JSON.stringify({ t: "f", p: [sFlat] });
       for (const [otherId, other] of room) {
         if (otherId === id) continue;
@@ -111,12 +138,33 @@ export function handleMovement(ctx, message) {
         player.lastFrame = message;
         if (message.a) player.lastA = message.a;
         if (message.m) player.lastM = message.m;
+        if (!player.joined) {
+          player.joined = true;
+          if (!player.place) player.place = currentRegion;
+          const lateAdd = JSON.stringify({
+            t: "roster",
+            add: [{
+              id,
+              char: charId,
+              name: char.name,
+              user: account.username,
+              place: player.place,
+              look: player.look ?? char?.look ?? null,
+              party: player.party ?? null,
+            }],
+          });
+          for (const [otherId, other] of room) {
+            if (otherId !== id && other.ws.readyState === WebSocket.OPEN) {
+              other.ws.send(lateAdd);
+            }
+          }
+        }
       }
       const sFrame = {
         id,
         a: message.a,
         m: message.m ?? null,
-        ts: message.ts ?? Date.now(),
+        ts: normalizeFrameTs(player, message.ts),
         ...(message.mt !== undefined ? { mt: message.mt } : {}),
         ...(message.v !== undefined ? { v: message.v } : {}),
         ...(message.b ? { b: message.b } : {}),
@@ -209,12 +257,15 @@ export function handleMovement(ctx, message) {
             id,
             ws,
             char,
+            joined: prevPlayer?.joined ?? true,
             place: currentRegion,
             look: preservedLook,
             party: preservedParty,
             state: prevPlayer?.state ?? null,
             lastA: prevPlayer?.lastA,
             lastM: prevPlayer?.lastM,
+            tsOffset: prevPlayer?.tsOffset,
+            lastSentTs: prevPlayer?.lastSentTs,
           };
           room.set(id, playerEntry);
           const roomRoster = [...room.entries()].filter(([otherId]) => otherId !== id).map(([otherId, other]) => ({
@@ -231,7 +282,7 @@ export function handleMovement(ctx, message) {
             if (otherId === id) continue;
             const otherA = other.lastA || other.state?.a || other.join?.a;
             if (otherA) {
-              ws.send(JSON.stringify({ t: "f", p: [{ id: otherId, a: otherA, m: other.lastM || other.state?.m || other.join?.m || null, ts: Date.now() }] }));
+              ws.send(JSON.stringify({ t: "f", p: [{ id: otherId, a: otherA, m: other.lastM || other.state?.m || other.join?.m || null, ts: normalizeFrameTs(other) }] }));
             }
           }
           ws.send(JSON.stringify({ t: "sky", sky: getWeather(currentRegion) }));
@@ -247,11 +298,18 @@ export function handleMovement(ctx, message) {
             t: "roster",
             add: [{ id, char: char.id, name: char.name, user: account.username, place: currentRegion, look: preservedLook, party: preservedParty }],
           });
+          const inPoseMsg = playerEntry.lastA ? JSON.stringify({
+            t: "f",
+            p: [{ id, a: playerEntry.lastA, m: playerEntry.lastM ?? null, ts: normalizeFrameTs(playerEntry) }],
+          }) : null;
           for (const [otherId, other] of room) {
-            if (otherId !== id && other.ws.readyState === WebSocket.OPEN) other.ws.send(inMsg);
+            if (otherId !== id && other.ws.readyState === WebSocket.OPEN) {
+              other.ws.send(inMsg);
+              if (inPoseMsg) other.ws.send(inPoseMsg);
+            }
           }
         }
-        return;
+        return true;
       }
 
 
