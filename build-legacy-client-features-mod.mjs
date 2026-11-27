@@ -56,6 +56,8 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const catchItemMatch = game.match(/else if\(e\.type===O\.Catch&&e\.item!==void 0&&([\w$]+)\(e\.item\)\)!K\.fights\.live&&!K\.meansOnline\(\)&&U\.add\(e\.item\)/);
   const fetchBallMatch = game.match(/e\.ball&&([\w$]+)\(e\.ball\)\)\{let t=B\.abil\.fetcher\(\);t>=0&&\(!K\.fights\.live&&!K\.meansOnline\(\)&&U\.add\(e\.ball\)/);
   const ballThrowMatch = game.match(/if\(([\w$]+)\(\)&&t\?\.id!==`snagBall`\)return ([\w$]+)\(\),null;/);
+  const ballWheelMatch = game.match(/if\(([\w$]+)&&([\w$]+)<0&&!\(e\.ctrlKey\|\|e\.metaKey\)\)\{let n=performance\.now\(\),r=n-([\w$]+)>([\w$]+);if\(\3=n,r\)\{([\w$]+)=0,([\w$]+)\(Math\.sign\(t\)\);return\}for\(\5\+=e\.deltaMode\?t\*33:t;Math\.abs\(\5\)>=([\w$]+);\)\{let e=Math\.sign\(\5\);\5-=e\*\7,\6\(e\)\}return\}/);
+  const ballIconMatch = game.match(/\(e\?\.id\?\?``\)!==([\w$]+)\)\{let t=\1=e\?\.id\?\?``,n=e\?k\(e\.id\)\.hg\?\?k\(e\.id\)\.icon:void 0;n\?([\w$]+)\(([\w$]+),n\)\.then\(e=>\{\1===t&&([\w$]+)\(e\)\}\):\4\(null\)\}/);
   const useItemMatch = game.match(/function [\w$]+\(e,t\)\{let n=k\(e\);if\(([\w$]+)\(\)\)([\w$]+)\(\);else if\(!B\.bagUsable\(\)&&n\.teach===void 0\)/);
   const takeHeldMatch = game.match(/:\(K\.meansOnline\(\)\|\|U\.add\(t,1\),null\)/);
   const giftMonMatch = game.match(/function [\w$]+\(e\)\{if\(K\.meansOnline\(\)\)console\.warn\(`gift #/);
@@ -84,7 +86,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
 
   const missingGame = Object.entries({
     renderCallMatch, spawnOfMatch, vecCamMatch, pickupItemMatch,
-    chestItemMatch, catchItemMatch, fetchBallMatch, ballThrowMatch, useItemMatch, takeHeldMatch,
+    chestItemMatch, catchItemMatch, fetchBallMatch, ballThrowMatch, ballWheelMatch, ballIconMatch, useItemMatch, takeHeldMatch,
     giftMonMatch, catchDropsMatch, koDropsMatch, coinsPayMatch, foragePartyMatch,
     campfireWarmMatch, catchOddsMatch, evolveWaitMatch, questRestMatch,
     wardrobeInitMatch, momSuppliesMatch, moveRemindMatch, tradeEvoMatch, edgesTakeMatch,
@@ -126,6 +128,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
 
   const helperCode =
     `var legacyBattleHpRoot=document.createElement(\`div\`),legacyBattleHpTags=new Map,legacyPartyWildIds=new Map,legacyPartyWildKey=\`\`,legacyPartyWildAt=0,legacyPartyMemberRegion=\`\`;` +
+    `(()=>{let s=document.createElement(\`style\`);s.textContent=\`#btn-ball .pball[data-ball="greatBall"]:not(.ds){background:linear-gradient(#2b7de9 0 44%,#1c1c22 44% 56%,#f4f4f4 56%)}#btn-ball .pball[data-ball="ultraBall"]:not(.ds){background:linear-gradient(#262930 0 44%,#1c1c22 44% 56%,#f4f4f4 56%);border-color:#e8b923}#btn-ball .pball[data-ball="masterBall"]:not(.ds){background:linear-gradient(#7b3fe4 0 44%,#1c1c22 44% 56%,#f4f4f4 56%)}#btn-ball .pball[data-ball="safariBall"]:not(.ds){background:linear-gradient(#4d8f44 0 44%,#1c1c22 44% 56%,#e6dcc0 56%)}#btn-ball .pball[data-ball="premierBall"]:not(.ds){background:linear-gradient(#f4f4f4 0 44%,#d83b3b 44% 56%,#f4f4f4 56%)}#btn-ball .pball[data-ball="healBall"]:not(.ds){background:linear-gradient(#f38eb8 0 44%,#4fa7e8 44% 56%,#fce4ef 56%)}#btn-ball .pball[data-ball="quickBall"]:not(.ds){background:linear-gradient(#3da5e8 0 44%,#f2d03b 44% 56%,#3da5e8 56%)}#btn-ball .pball[data-ball="duskBall"]:not(.ds){background:linear-gradient(#276b3c 0 44%,#16181c 44% 56%,#e0522c 56%)}#btn-ball .pball[data-ball="timerBall"]:not(.ds){background:linear-gradient(#f0f0f0 0 44%,#1c1c22 44% 56%,#d83b3b 56%)}#btn-ball .pball[data-ball="netBall"]:not(.ds){background:linear-gradient(#2c9ab7 0 44%,#1c1c22 44% 56%,#f4f4f4 56%)}#btn-ball .pball[data-ball="nestBall"]:not(.ds){background:linear-gradient(#7bc950 0 44%,#d8b44c 44% 56%,#f4f4f4 56%)}#btn-ball .pball[data-ball="diveBall"]:not(.ds){background:linear-gradient(#4faee8 0 44%,#1b4f8c 44% 56%,#e8f6ff 56%)}#btn-ball .pball[data-ball="repeatBall"]:not(.ds){background:linear-gradient(#e86830 0 44%,#1c1c22 44% 56%,#f4f4f4 56%)}#btn-ball .pball[data-ball="luxuryBall"]:not(.ds){background:linear-gradient(#222228 0 44%,#d8a72c 44% 56%,#222228 56%)}#btn-ball .pball[data-ball="snagBall"]:not(.ds){background:linear-gradient(#4b2c78 0 44%,#1c1c22 44% 56%,#8a6db8 56%)}\`;document.head.appendChild(s)})();` +
     dailyQuestHelper +
     `legacyBattleHpRoot.id=\`legacy-battle-hp-tags\`;legacyBattleHpRoot.style.cssText=\`position:fixed;inset:0;z-index:31;pointer-events:none;overflow:hidden\`;document.body.appendChild(legacyBattleHpRoot);` +
     `function updateBattleHpOverlay(){if(!P.get(\`battleHpBars\`)||B.battle<0&&!B.nFoes){legacyBattleHpRoot.hidden=!0;legacyBattleHpTags.clear();legacyBattleHpRoot.replaceChildren();return}legacyBattleHpRoot.hidden=!1;let e=new Set(B.party);for(let t of B.foes.subarray(0,B.nFoes))e.add(t);let t=new Set;for(let n of e){if(n<=0||n>=B.count||!B.alive[n]||B.inBall[n]||B.dying[n]||B.kind[n]<2)continue;let r=legacyBattleHpTags.get(n);if(!r){let e=document.createElement(\`div\`),t=document.createElement(\`i\`);e.style.cssText=\`position:absolute;left:0;top:0;width:48px;height:8px;box-sizing:border-box;border:2px solid #fff;border-radius:4px;background:#17121f;box-shadow:0 1px 3px #000;overflow:hidden;transform:translate(-50%,-100%)\`;t.style.cssText=\`display:block;height:100%;width:100%;background:#50c878;transition:width .12s linear\`;e.appendChild(t);legacyBattleHpRoot.appendChild(e);r={el:e,fill:t};legacyBattleHpTags.set(n,r)}t.add(n);let i=Math.max(0,Math.min(1,B.hp[n]/Math.max(1,B.maxHp[n])));${vecVar}.set(B.px[n],B.py[n]+B.air[n]+.8,B.pz[n]).project(${camVar});r.el.style.display=${vecVar}.z<=1&&Math.abs(${vecVar}.x)<1.05&&Math.abs(${vecVar}.y)<1.05?\`\`:\`none\`;r.el.style.left=\`\${((${vecVar}.x+1)/2*innerWidth).toFixed(0)}px\`;r.el.style.top=\`\${((1-${vecVar}.y)/2*innerHeight).toFixed(0)}px\`;r.fill.style.width=\`\${(i*100).toFixed(0)}%\`;r.fill.style.background=i<=.25?\`#ef5350\`:i<=.5?\`#f5c542\`:\`#50c878\`;r.el.title=\`\${Math.ceil(B.hp[n])}/\${Math.ceil(B.maxHp[n])} HP\`;r.el.setAttribute(\`aria-label\`,r.el.title)}for(let[e,n]of legacyBattleHpTags)if(!t.has(e)){n.el.remove();legacyBattleHpTags.delete(e)}}` +
@@ -294,6 +297,18 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
         asset: "game.js",
         find: ballThrowMatch[0],
         replace: `if(!1)return ${ballThrowMatch[2]}(),null;`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: ballWheelMatch[0],
+        replace: `if(${ballWheelMatch[1]}&&${ballWheelMatch[2]}<0&&!(e.ctrlKey||e.metaKey)){let n=performance.now();if(n-${ballWheelMatch[3]}>=160){${ballWheelMatch[3]}=n,${ballWheelMatch[6]}(Math.sign(t))}return}`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: ballIconMatch[0],
+        replace: `(e?.id??\`\`)!==${ballIconMatch[1]}){let _el=document.querySelector(\`#btn-ball .pball\`);_el&&(_el.dataset.ball=e?.id??\`\`);let t=${ballIconMatch[1]}=e?.id??\`\`,n=e?k(e.id).hg??k(e.id).icon:void 0;n?${ballIconMatch[2]}(${ballIconMatch[3]},n).then(e=>{${ballIconMatch[1]}===t&&${ballIconMatch[4]}(e)}):${ballIconMatch[4]}(null)}`,
         expected: 1,
       },
       {
