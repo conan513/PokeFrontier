@@ -25,8 +25,21 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const awJyMatch = aw.match(/function ([\w$]+)\(e,t\)\{let n=new ([\w$]+)\(\{map:e\}\);return n\.onBeforeCompile=/);
 
   const battleMatch = game.match(/function ([\w$]+)\(\)\{let e=!!B\.formal\?\.duel;/);
-  if (!showFpsMatch || !ogMatch || !questGiveMatch || !awFacesMatch || !awBelowMatch || !awFilterMatch || !awSkyMatsMatch || !awJyMatch || !battleMatch) {
-    throw new Error("Could not detect wallstyles, authoredworld, or battle anchors for legacy-client-features");
+  const missingPre = Object.entries({
+    showFpsMatch,
+    ogMatch,
+    questGiveMatch,
+    wsAgainMatch,
+    wsMarkWhereMatch,
+    awFacesMatch,
+    awBelowMatch,
+    awFilterMatch,
+    awSkyMatsMatch,
+    awJyMatch,
+    battleMatch,
+  }).filter(([, v]) => !v).map(([k]) => k);
+  if (missingPre.length) {
+    throw new Error(`Could not detect wallstyles, authoredworld, or battle anchors for legacy-client-features: ${missingPre.join(", ")}`);
   }
 
   const labelFn = showFpsMatch[1];
@@ -68,8 +81,17 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const mapObjMatch = game.match(/([\w$]+)\.clearMarkers\(`quest`\)/);
   const noticeFnMatch = game.match(/function ([\w$]+)\(e\)\{if\(([\w$]+)\.active\)\{\2\.after\(\(\)=>\1\(e\)\);return\}let t=document\.getElementById\(`notice`\)/);
 
-  if (!renderCallMatch || !healMatch || !spawnOfMatch || !vecCamMatch || !pickupItemMatch || !chestItemMatch || !catchItemMatch || !fetchBallMatch || !useItemMatch || !takeHeldMatch || !giftMonMatch || !catchDropsMatch || !koDropsMatch || !coinsPayMatch || !foragePartyMatch || !campfireWarmMatch || !catchOddsMatch || !evolveWaitMatch || !myHealMatch || !questRestMatch || !wardrobeInitMatch || !momSuppliesMatch || !moveRemindMatch || !tradeEvoMatch || !edgesTakeMatch || !serverDecidesMatch || !supBtnMatch || !supTabMatch || !wsAgainMatch || !wsMarkWhereMatch || !qmarkPalMatch || !qmarkPlaceMatch || !o1eMatch || !npcLookupMatch || !mapObjMatch || !noticeFnMatch) {
-    throw new Error("Could not detect game.js anchors for legacy-client-features");
+  const missingGame = Object.entries({
+    renderCallMatch, healMatch, spawnOfMatch, vecCamMatch, pickupItemMatch,
+    chestItemMatch, catchItemMatch, fetchBallMatch, useItemMatch, takeHeldMatch,
+    giftMonMatch, catchDropsMatch, koDropsMatch, coinsPayMatch, foragePartyMatch,
+    campfireWarmMatch, catchOddsMatch, evolveWaitMatch, myHealMatch, questRestMatch,
+    wardrobeInitMatch, momSuppliesMatch, moveRemindMatch, tradeEvoMatch, edgesTakeMatch,
+    serverDecidesMatch, supBtnMatch, supTabMatch, wsAgainMatch, wsMarkWhereMatch,
+    qmarkPalMatch, qmarkPlaceMatch, o1eMatch, npcLookupMatch, mapObjMatch, noticeFnMatch,
+  }).filter(([, v]) => !v).map(([k]) => k);
+  if (missingGame.length) {
+    throw new Error(`Could not detect game.js anchors for legacy-client-features: ${missingGame.join(", ")}`);
   }
 
   const renderCall = renderCallMatch[1];
