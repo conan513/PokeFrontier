@@ -681,7 +681,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       {
         asset: "game.js",
         find: clashQ4eGuardMatch[0],
-        replace: `o=r?null:${clashQ4eGuardMatch[1]}(),o&&o.a>=0&&(!B.alive[o.a]||B.dying[o.a]||B.inBall[o.a])&&(o=null),s=o?${clashQ4eGuardMatch[2]}[o.family-1]:void 0;`,
+        replace: `o=(()=>{let _o=r?null:${clashQ4eGuardMatch[1]}();return _o&&_o.a>=0&&(!B.alive[_o.a]||B.dying[_o.a]||B.inBall[_o.a])?null:_o})(),s=o?${clashQ4eGuardMatch[2]}[o.family-1]:void 0;`,
         expected: 1,
       },
       {

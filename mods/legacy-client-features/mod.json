@@ -462,7 +462,7 @@
 		{
 			"asset": "game.js",
 			"find": "o=r?null:e3e(),s=o?_c[o.family-1]:void 0;",
-			"replace": "o=r?null:e3e(),o&&o.a>=0&&(!B.alive[o.a]||B.dying[o.a]||B.inBall[o.a])&&(o=null),s=o?_c[o.family-1]:void 0;",
+			"replace": "o=(()=>{let _o=r?null:e3e();return _o&&_o.a>=0&&(!B.alive[_o.a]||B.dying[_o.a]||B.inBall[_o.a])?null:_o})(),s=o?_c[o.family-1]:void 0;",
 			"expected": 1
 		},
 		{
