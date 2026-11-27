@@ -67,10 +67,11 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const coinsPayMatch = game.match(/e\.power===([\w$]+)\.Coins&&t&&!K\.meansOnline\(\)&&Z\.progress\.pay/);
   const foragePartyMatch = game.match(/B\.forageServed=[\w$]+\(\),B\.partyServed=K\.fights\.on\|\|K\.meansOnline\(\)/);
   const campfireWarmMatch = game.match(/warm:\(\)=>K\.fights\.on\?\(K\.fights\.heal\(([\w$]+)\.Fire,1\),!0\):K\.meansOnline\(\)/);
+  const cookMatch = game.match(/new ([\w$]+)\(\{menus:W,online:([\w$]+),away:([\w$]+),myId:\(\)=>K\.you/);
   const catchOddsMatch = game.match(/if\(K\.meansOnline\(\)\)\{let e=K\.fights\.odds\(r,n\.id\);return e\?[\w$]+\(e,n\.name\):\[M\(`main\.catchOddsWait`/);
   const evolveWaitMatch = game.match(/else if\(!\(t\.t>=5\.5&&([\w$]+)\(\)\)&&t\.t>=5\.5\)/);
-  const myHealMatch = game.match(/:\(K\.meansOnline\(\)\|\|B\.healParty\(\),([\w$]+)\(\)\)/);
-  const questRestMatch = game.match(/K\.meansOnline\(\)\|\|\(B\.healParty\(\),B\.bond\.rest\(\)\)/);
+  const myHealMatch = healMatch; // same anchor - reuse healMatch (leads with ':')
+  const questRestMatch = game.match(/K\.meansOnline\(\)\?([\w$]+)\(\):\(B\.healParty\(\),B\.bond\.rest\(\)\)/);
   const wardrobeInitMatch = game.match(/if\(!\(t\.has\(`wardrobe\.v2`\)\|\|K\.meansOnline\(\)\)\)/);
   const momSuppliesMatch = game.match(/async function [\w$]+\(e,t\)\{let n=Object\.entries\(([\w$]+)\(e\)\);if\(K\.meansOnline\(\)\|\|([\w$]+)\(\)\)/);
   const moveRemindMatch = game.match(/remind:\(e,t,n,r\)=>([\w$]+)\(\)\?`away`:K\.fights\.on\?\(K\.fights\.remind\(e,t,n,r\),!0\):!1/);
@@ -85,15 +86,21 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const npcLookupMatch = game.match(/\(await ([\w$]+)\(\)\)\.get\(n\),i=r\?void 0:\(await ([\w$]+)\(\)\)\.get\(n\),a=r\?\.region\?\?i\?\.region,o=a\?await ([\w$]+)\(a\):null,s=i&&o\?\.buildings\?\.find\(e=>e\.name===i\.house\),c=s&&([\w$]+)\(s\)/);
   const mapObjMatch = game.match(/([\w$]+)\.clearMarkers\(`quest`\)/);
   const noticeFnMatch = game.match(/function ([\w$]+)\(e\)\{if\(([\w$]+)\.active\)\{\2\.after\(\(\)=>\1\(e\)\);return\}let t=document\.getElementById\(`notice`\)/);
+  // PC operations offline patches
+  const pcMoveMatch = game.match(/ask:e=>K\.inChannel\(\)\?K\.askPc\(\{op:`move`,moves:e\}\):null/);
+  const pcRenameBoxMatch = game.match(/K\.meansOnline\(\)\?r\.uid\?([\w$]+)\(r\.uid,a\):M\(`main\.itIsNotThere`,[^)]+\):\(a\?r\.nick=a:delete r\.nick,null\)/);
+  const pcHoldBoxMatch = game.match(/if\(K\.meansOnline\(\)\)return a\.uid\?[^;]+;let o=a\.item/);
+  const pcRenamePartyMatch = game.match(/return K\.meansOnline\(\)\?([\w$]+)\(([\w$]+)\.of\(e\),r\):\(r\?B\.nick\.set\(e,r\):B\.nick\.delete\(e\),([\w$]+)\(\),([\w$]+)\(\),null\)/);
 
   const missingGame = Object.entries({
     renderCallMatch, healMatch, spawnOfMatch, vecCamMatch, pickupItemMatch,
     chestItemMatch, catchItemMatch, fetchBallMatch, ballThrowMatch, ballWheelMatch, ballIconMatch, useItemMatch, takeHeldMatch,
     giftMonMatch, catchDropsMatch, koDropsMatch, coinsPayMatch, foragePartyMatch,
-    campfireWarmMatch, catchOddsMatch, evolveWaitMatch, myHealMatch, questRestMatch,
+    campfireWarmMatch, cookMatch, catchOddsMatch, evolveWaitMatch, questRestMatch,
     wardrobeInitMatch, momSuppliesMatch, moveRemindMatch, tradeEvoMatch, edgesTakeMatch,
     serverDecidesMatch, supBtnMatch, supTabMatch, wsAgainMatch, wsMarkWhereMatch,
     qmarkPalMatch, qmarkPlaceMatch, o1eMatch, npcLookupMatch, mapObjMatch, noticeFnMatch,
+    pcMoveMatch, pcRenameBoxMatch, pcHoldBoxMatch, pcRenamePartyMatch,
   }).filter(([, v]) => !v).map(([k]) => k);
   if (missingGame.length) {
     throw new Error(`Could not detect game.js anchors for legacy-client-features: ${missingGame.join(", ")}`);
@@ -181,12 +188,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
         replace: "grant(e,t){if(this.breed.isEgg(e))return;let n=Math.round(t*this.held.expMul(e));",
         expected: 1,
       },
-      {
-        asset: grantAsset,
-        find: "this.grant(e,this.trained(e)?Math.round(a*this.leagueExp(e)):a);",
-        replace: "let _s=this.trained(e)?this.trainerOf(e).party.filter(p=>this.alive[p]&&!this.inBall[p]&&!this.dying[p]&&!this.tower.holds(p)&&!this.breed.isEgg(p)):[];let _n=_s.length>1?_s:[e];for(let p of _n)this.grant(p,Math.max(1,Math.round((this.trained(p)?Math.round(a*this.leagueExp(p)):a)/_n.length)));",
-        expected: 1,
-      },
+      // NOTE: XP party share patch removed - upstream now grants XP to all party members in partyShare()
       {
         asset: grantAsset,
         find: "({grades:[...e.grades],size:e.size,nature:e.nature",
@@ -369,6 +371,12 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       },
       {
         asset: "game.js",
+        find: cookMatch[0],
+        replace: `new ${cookMatch[1]}({menus:W,online:()=>!1,away:()=>!1,myId:()=>K.you`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
         find: catchOddsMatch[0],
         replace: catchOddsMatch[0].replace("if(K.meansOnline())", "if(!1)"),
         expected: 1,
@@ -379,16 +387,11 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
         replace: evolveWaitMatch[0].replace(`&&${evolveWaitMatch[1]}()`, "&&!1"),
         expected: 1,
       },
-      {
-        asset: "game.js",
-        find: myHealMatch[0],
-        replace: `:(B.healParty(),${myHealMatch[1]}())`,
-        expected: 1,
-      },
+      // NOTE: myHealMatch patch removed - healMatch already covers this (same anchor with leading ':')
       {
         asset: "game.js",
         find: questRestMatch[0],
-        replace: questRestMatch[0].replace("K.meansOnline()||", ""),
+        replace: questRestMatch[0].replace(`K.meansOnline()?${questRestMatch[1]}():`, ""),
         expected: 1,
       },
       {
@@ -437,6 +440,37 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
         asset: "game.js",
         find: supTabMatch[0],
         replace: "",
+        expected: 1,
+      },
+      // PC operations: allow offline use
+      {
+        asset: "game.js",
+        // ask:e=>K.inChannel()?K.askPc({op:'move',moves:e}):null
+        // -> ask:()=>null  (local move logic already applied, no server sync needed)
+        find: pcMoveMatch[0],
+        replace: "ask:()=>null",
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        // rename box pokemon: K.meansOnline() gate hides offline path
+        // -> always use offline path: (a?r.nick=a:delete r.nick,null)
+        find: pcRenameBoxMatch[0],
+        replace: pcRenameBoxMatch[0].replace(`K.meansOnline()?r.uid?${pcRenameBoxMatch[1]}(r.uid,a):M(\`main.itIsNotThere\`,\`It is not there any more.\`):`, ""),
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        // hold item on box pokemon: if(K.meansOnline())return ...; -> if(!1)return...;
+        find: pcHoldBoxMatch[0],
+        replace: pcHoldBoxMatch[0].replace("if(K.meansOnline())", "if(!1)"),
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        // rename party pokemon: K.meansOnline()?fn(...): -> offline path always
+        find: pcRenamePartyMatch[0],
+        replace: pcRenamePartyMatch[0].replace(`K.meansOnline()?${pcRenamePartyMatch[1]}(${pcRenamePartyMatch[2]}.of(e),r):`, ""),
         expected: 1,
       },
     ],

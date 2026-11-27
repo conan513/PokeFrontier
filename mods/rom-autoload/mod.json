@@ -5,8 +5,8 @@
   "patches": [
     {
       "asset": "game.js",
-      "find": "missing:Hp.filter(e=>!e.games.some(e=>t.has(e)))",
-      "replace": "missing:Up.filter(e=>!e.games.some(e=>t.has(e)))",
+      "find": "missing:Jp.filter(e=>!e.games.some(e=>t.has(e)))",
+      "replace": "missing:Yp.filter(e=>!e.games.some(e=>t.has(e)))",
       "expected": 1
     },
     {
@@ -23,13 +23,13 @@
     },
     {
       "asset": "game.js",
-      "find": "LS()&&s.after(WDe()),US(s),",
+      "find": "zS()&&s.after(XDe()),GS(s),",
       "replace": "",
       "expected": 1
     },
     {
       "asset": "game.js",
-      "find": "PTe(e=>K9(e));",
+      "find": "LTe(e=>K9(e));",
       "replace": "void 0;",
       "expected": 1
     },

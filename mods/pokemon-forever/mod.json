@@ -107,8 +107,8 @@
     },
     {
       "asset": "game.js",
-      "find": "async function US(e){",
-      "replace": "async function US(e){return;",
+      "find": "async function GS(e){",
+      "replace": "async function GS(e){return;",
       "expected": 1
     },
     {
