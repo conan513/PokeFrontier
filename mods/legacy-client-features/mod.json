@@ -494,6 +494,18 @@
 			"find": "if(K.playsOnline()&&!b4.mayStart(e,M5(e))){",
 			"replace": "if(K.playsOnline()&&!b4.mayStart(e,M5(e))&&!(globalThis.__legacyLocalBouts?.delete(e))){",
 			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "HZ=LOe(g,f,F.fov*Math.PI/180,r/i)+8,p&&(HZ=Math.min(HZ,g+_.fogFar*rL.haze+8)),",
+			"replace": "HZ=Math.min(LOe(g,f,F.fov*Math.PI/180,r/i)+8,g+_.fogFar+8),p&&(HZ=Math.min(HZ,g+_.fogFar*rL.haze+8)),",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "function jqe(e,t,n=0){let r=Math.max(P.drawDistance().floraRadius,n),i=l0.size?f0:null;Kz.place(z,e,t,Math.max(Math.min(r,Jz),n),y3e,i),",
+			"replace": "function jqe(e,t,n=0){let r=Math.max(P.drawDistance().floraRadius,n),i=l0.size?f0:null;Kz.place(z,e,t,Math.min(Math.max(Math.min(r,Jz),n),Jz+24),y3e,i),",
+			"expected": 1
 		}
 	]
 }

@@ -136,6 +136,9 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const boutLocalStartMatch = game.match(/if\(t===`line`\)\{([\w$]+)\.take\(e\),([\w$]+)\(e,t\);return\}/);
   const boutNotHereMatch = game.match(/([\w$]+)\.delete\(e\),console\.warn\(`bout: \$\{([\w$]+)\(e\)\?\?e\} not on the channel's roster at \$\{z\.key\}`\),([\w$]+)\(e,([\w$]+)\(`Not ready`,([\w$]+)\[e\]\?\.name\),t\)/);
   const boutMayStartMatch = game.match(/if\(K\.playsOnline\(\)&&!([\w$]+)\.mayStart\(e,([\w$]+)\(e\)\)\)\{/);
+  // Cap horizon-view draw distance (HZ) to fogFar and cap dense grass tuft radius in jqe
+  const hzCapMatch = game.match(/([\w$]+)=([\w$]+)\(([\w$]+),([\w$]+),([\w$]+)\.fov\*Math\.PI\/180,([\w$]+)\/([\w$]+)\)\+8,([\w$]+)&&\(\1=Math\.min\(\1,\3\+([\w$]+)\.fogFar\*([\w$]+)\.haze\+8\)\),/);
+  const jqeGrassCapMatch = game.match(/function ([\w$]+)\(e,t,n=0\)\{let r=Math\.max\(([\w$]+)\.drawDistance\(\)\.floraRadius,n\),i=([\w$]+)\.size\?([\w$]+):null;([\w$]+)\.place\(([\w$]+),e,t,Math\.max\(Math\.min\(r,([\w$]+)\),n\),([\w$]+),i\),/);
 
   const missingGame = Object.entries({
     renderCallMatch, healMatch, spawnOfMatch, vecCamMatch, pickupItemMatch,
@@ -152,6 +155,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
     treeLitIdMatch, treeVFootMatch, treeBatchCullMatch,
     clashStepMatch, setWorldSpritesMatch, setWorldLoopClearMatch, clashAudioLoopMatch, clashQ4eGuardMatch, kzSynthDistMatch, puffsNanGuardMatch,
     boutNotReadyMatch, boutLocalStartMatch, boutNotHereMatch, boutMayStartMatch,
+    hzCapMatch, jqeGrassCapMatch,
   }).filter(([, v]) => !v).map(([k]) => k);
   if (missingGame.length) {
     throw new Error(`Could not detect game.js anchors for legacy-client-features: ${missingGame.join(", ")}`);
@@ -713,6 +717,19 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
         asset: "game.js",
         find: boutMayStartMatch[0],
         replace: `if(K.playsOnline()&&!${boutMayStartMatch[1]}.mayStart(e,${boutMayStartMatch[2]}(e))&&!(globalThis.__legacyLocalBouts?.delete(e))){`,
+        expected: 1,
+      },
+      // Cap horizon-view draw distance (HZ) to fogFar and cap dense grass tuft radius in jqe
+      {
+        asset: "game.js",
+        find: hzCapMatch[0],
+        replace: `${hzCapMatch[1]}=Math.min(${hzCapMatch[2]}(${hzCapMatch[3]},${hzCapMatch[4]},${hzCapMatch[5]}.fov*Math.PI/180,${hzCapMatch[6]}/${hzCapMatch[7]})+8,${hzCapMatch[3]}+${hzCapMatch[9]}.fogFar+8),${hzCapMatch[8]}&&(${hzCapMatch[1]}=Math.min(${hzCapMatch[1]},${hzCapMatch[3]}+${hzCapMatch[9]}.fogFar*${hzCapMatch[10]}.haze+8)),`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: jqeGrassCapMatch[0],
+        replace: `function ${jqeGrassCapMatch[1]}(e,t,n=0){let r=Math.max(${jqeGrassCapMatch[2]}.drawDistance().floraRadius,n),i=${jqeGrassCapMatch[3]}.size?${jqeGrassCapMatch[4]}:null;${jqeGrassCapMatch[5]}.place(${jqeGrassCapMatch[6]},e,t,Math.min(Math.max(Math.min(r,${jqeGrassCapMatch[7]}),n),${jqeGrassCapMatch[7]}+24),${jqeGrassCapMatch[8]},i),`,
         expected: 1,
       },
     ],
