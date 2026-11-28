@@ -938,6 +938,12 @@ if (type === "road" || type === "exhibit") {
         return;
       }
 
+      if (type === "held-state" || (type === "held" && typeof message.on === "boolean")) {
+        const player = room.get(id);
+        if (player) player.held = message.on;
+        return;
+      }
+
       if (type === "claim") {
         const userLetters = letters.get(account.username) ?? letters.get(charId) ?? [];
         const unreadCount = userLetters.filter(l => !l.read).length;
@@ -1300,7 +1306,7 @@ if (type === "road" || type === "exhibit") {
 
 export function handleGameplay(ctx, message) {
   const type = message.t;
-  if (!(type === "loot" || type === "mark" || type === "marks" || type === "door" || type === "lift" || type === "seat" || type === "edit" || type === "art" || type === "turf" || type === "heed" || type === "pvp" || type === "aggr" || type === "fc" || type === "ct" || type === "gym" || type === "call" || type === "wev" || type === "roamers" || type === "herds" || type === "baits" || type === "tw" || type === "fa" || type === "info" || type === "duty" || type === "care" || type === "table" || type === "fire" || type === "snack" || type === "cook" || type === "faction" || type === "codename" || type === "mask" || type === "work" || type === "snag" || type === "bet" || type === "collector" || type === "w" || type === "hallwant" || type === "nf" || type === "peek" || type === "aboard" || type === "road" || type === "exhibit" || type === "place" || type === "active" || type === "claim" || type === "pf" || type === "safety" || type === "fr" || type === "reload" || type === "boss" || type === "raid" || type === "toggles" || type === "country" || type === "flair" || type === "gemblem" || type === "harvest" || type === "farm" || type === "tourney" || type === "down" || type === "staff")) return false;
+  if (!(type === "loot" || type === "mark" || type === "marks" || type === "door" || type === "lift" || type === "seat" || type === "edit" || type === "art" || type === "turf" || type === "heed" || type === "pvp" || type === "aggr" || type === "fc" || type === "ct" || type === "gym" || type === "call" || type === "wev" || type === "roamers" || type === "herds" || type === "baits" || type === "tw" || type === "fa" || type === "info" || type === "duty" || type === "care" || type === "table" || type === "fire" || type === "snack" || type === "cook" || type === "faction" || type === "codename" || type === "mask" || type === "work" || type === "snag" || type === "bet" || type === "collector" || type === "w" || type === "hallwant" || type === "nf" || type === "peek" || type === "aboard" || type === "road" || type === "exhibit" || type === "place" || type === "active" || type === "held-state" || type === "held" || type === "claim" || type === "pf" || type === "safety" || type === "fr" || type === "reload" || type === "boss" || type === "raid" || type === "toggles" || type === "country" || type === "flair" || type === "gemblem" || type === "harvest" || type === "farm" || type === "tourney" || type === "down" || type === "staff")) return false;
   processGameplay(ctx, message);
   return true;
 }

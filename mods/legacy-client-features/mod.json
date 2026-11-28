@@ -41,6 +41,12 @@
 		},
 		{
 			"asset": "game.js",
+			"find": "sendHeld(e){this.inChannel()&&this.send({t:`held`,on:e})}",
+			"replace": "sendHeld(e){this.inChannel()&&this.send({t:`held-state`,on:e})}",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
 			"find": "playsOnline(){return this.cloud}meansOnline(){return this.shared&&!!this.session&&this.retryAt!==1/0}wildsDue(e){return this.playsOnline()?!(this.inChannel()&&this.region===e):!1}",
 			"replace": "playsOnline(){return!1}realPlaysOnline(){return this.cloud}meansOnline(){return!1}realOnline(){return this.shared&&!!this.session&&this.retryAt!==1/0}wildsDue(e){return this.realPlaysOnline()?!(this.inChannel()&&this.region===e):!1}",
 			"expected": 1

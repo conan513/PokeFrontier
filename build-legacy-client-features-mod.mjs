@@ -216,6 +216,12 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
         replace: "mayTake:e=>e===this.you",
         expected: 1,
       },
+      {
+        asset: "game.js",
+        find: "sendHeld(e){this.inChannel()&&this.send({t:`held`,on:e})}",
+        replace: "sendHeld(e){this.inChannel()&&this.send({t:`held-state`,on:e})}",
+        expected: 1,
+      },
       // Reversed online gating: default playsOnline() & meansOnline() to !1 so gameplay runs client-side,
       // and preserve realOnline() / realPlaysOnline() only for genuine server-backed transport/UI checks.
       {

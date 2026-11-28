@@ -71,6 +71,13 @@ try {
   member.ws.send(JSON.stringify({ t: "party", op: "answer", id: invitation.id, ok: true }));
   await Promise.all([leaderPartyState, memberPartyState]);
 
+  member.ws.send(JSON.stringify({ t: "held-state", on: true }));
+  await new Promise((resolve) => setTimeout(resolve, 30));
+  assert(!leader.messages.some((message) => message.t === "held-state" || message.t === "held"), "held-state packets must not reach the held-item list receiver");
+  member.ws.send(JSON.stringify({ t: "held", on: false }));
+  await new Promise((resolve) => setTimeout(resolve, 30));
+  assert(!leader.messages.some((message) => message.t === "held"), "legacy boolean held packets must not be relayed as held-item lists");
+
   const existingWild = {
     id: "leader-existing-wild",
     national: 25,
