@@ -583,7 +583,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       {
         asset: "game.js",
         find: kzSynthDistMatch[0],
-        replace: `function ${kzSynthDistMatch[1]}(e,t,n){let r=n>=2?L.superEffective:n<1?L.notEffective:L.effective;${kzSynthDistMatch[2]}(e.move,\`hit\`,{...t,rate:.94+Math.random()*.12});let _near=t?.x===void 0||(t.x-B.px[0])**2+(t.z-B.pz[0])**2<900;R(r,t)||(_near&&I.hit(e.power))}`,
+        replace: `function ${kzSynthDistMatch[1]}(e,t,n){let r=n>=2?L.superEffective:n<1?L.notEffective:L.effective;${kzSynthDistMatch[2]}(e.move,\`hit\`,{...t,rate:.94+Math.random()*.12});let _near=t?.x===void 0||(t.x-B.px[0])**2+(t.z-B.pz[0])**2<900;R(r,t)||(_near&&I.hit(e.power))`,
         expected: 1,
       },
       {
