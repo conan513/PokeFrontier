@@ -827,7 +827,46 @@ function processGameplay(ctx, message) {
         } catch { }
       }
 
-      if (type === "road" || type === "exhibit") {
+      
+// Periodic party sync: refresh party data every 30 seconds to keep in sync
+setInterval(() => {
+  try {
+    const room = ctx.room;
+    if (room) {
+      let partySyncData = [];
+      for (const [otherId, other] of room) {
+        if (otherId === id) continue;
+        if (!other.char || other.char.user !== char?.user) continue;
+        const otherParty = other.party ?? other.state?.party ?? [];
+        const visibleMembers = otherParty.filter(m =>
+          Array.isArray(m) && m.length >= 2 && Number(m[0]) > 0
+        );
+        for (const m of visibleMembers) {
+          const [national, level] = m;
+          partySyncData.push({
+            id: otherId,
+            national: national,
+            level: Number(level) || 1,
+            shiny: other.shiny?.[national] ?? 0,
+            tier: other.tier?.[national] ?? 0,
+            size: other.size?.[national] ?? 1
+          });
+        }
+      }
+      // Deduplicate by ID
+      const seen = new Set();
+      const deduped = partySyncData.filter(o => {
+        if (seen.has(o.id)) return false;
+        seen.add(o.id);
+        return true;
+      });
+      if (deduped.length > 0 && ws.readyState === WebSocket.OPEN) {
+        ws.send(JSON.stringify({ t: "partySync", data: deduped }));
+      }
+    }
+  } catch { }
+}, 30_000);  // 30 seconds
+if (type === "road" || type === "exhibit") {
         for (const [otherId, other] of room) {
           if (otherId !== id && other.ws.readyState === WebSocket.OPEN) {
             other.ws.send(JSON.stringify({ ...message, id }));

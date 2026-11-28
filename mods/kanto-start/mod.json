@@ -2,8 +2,26 @@
 	"patches": [
 		{
 			"asset": "game.js",
-			"find": "Dze=_k(sk.map(e=>e.p))",
-			"replace": "Dze=_k((sk.splice(1),sk).map(e=>e.p))",
+			"find": "zk=ka.filter(e=>Rk.some(t=>t.set===e.id))",
+			"replace": "zk=ka.filter(e=>e.id===`kanto`&&Rk.some(t=>t.set===e.id))",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "let n=Rk.filter(e=>e.set===t)",
+			"replace": "let n=Rk.filter(e=>e.set===t&&e.town===`Pallet Town`)",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "zk.length<2?{pages:[r,j(`opening.whereHeaded`,`And where are you headed? This balloon stops all over Kanto.`)],choice:g",
+			"replace": "zk.length<1?{pages:[r,j(`opening.whereHeaded`,`And where are you headed? This balloon stops all over Kanto.`)],choice:g",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "`opening.whereHeadedRegions`,`And where are you headed? This balloon flies all over Kanto and Johto.`",
+			"replace": "`opening.whereHeadedRegions`,`Which region would you like to start in?`",
 			"expected": 1
 		}
 	]
