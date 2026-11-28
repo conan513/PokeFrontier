@@ -122,6 +122,13 @@ try {
   leader.ws.send(JSON.stringify({ t: "wild", op: "claim", id: sharedWildId }));
   await leaderBusy;
 
+  const failedCapture = waitFor(leader.ws, leader.messages, (message) => message.t === "wild" && message.op === "ballout" && message.id === sharedWildId, "party failed-capture event");
+  member.ws.send(JSON.stringify({ t: "wild", op: "ballout", id: sharedWildId }));
+  await failedCapture;
+  const wildAfterMiss = waitFor(member.ws, member.messages, (message) => message.t === "wilds" && message.list?.some((wild) => wild.id === sharedWildId), "wild state after failed capture");
+  member.ws.send(JSON.stringify({ t: "wild", op: "pull" }));
+  assert((await wildAfterMiss).list.some((wild) => wild.id === sharedWildId), "failed capture should leave the wild in shared party state");
+
   const lateMember = await connect(await register("C"));
   clients.push(lateMember);
   leader.ws.send(JSON.stringify({ t: "party", op: "invite", to: lateMember.welcome.you }));
