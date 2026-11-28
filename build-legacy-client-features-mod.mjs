@@ -54,17 +54,17 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
 
   const renderCallMatch = game.match(new RegExp(`([\\w$]+\\(\\),${battleFn.replace(/\$/g, "\\$")}\\(\\),[\\w$]+\\(\\),[\\w$]+\\(\\),)`));
   const onlineGateMatch = game.match(/playsOnline\(\)\{return this\.cloud\}meansOnline\(\)\{return this\.shared&&!!this\.session&&this\.retryAt!==1\/0\}wildsDue\(e\)\{return this\.playsOnline\(\)\?!\(this\.inChannel\(\)&&this\.region===e\):!1\}/);
-  const realCareMatch = game.match(/this\.meansOnline\(\)\?Promise\.resolve\(\{why:`away`,text:M\(`main\.reconnecting`/);
+  const realCareMatch = game.match(/this\.meansOnline\(\)\?Promise\.resolve\(\{why:`away`,text:[\w$]+\(`main\.reconnecting`/);
   const realPartiesMatch = game.match(/parties:\(\)=>K\.meansOnline\(\)\?([\w$]+)\?\?=new ([\w$]+)\(([\w$]+)\(\)\):null/);
-  const realUnreachableMatch = game.match(/([\w$]+)=\(\)=>K\.meansOnline\(\)&&!K\.inChannel\(\)\?M\(`main\.reconnecting`/);
+  const realUnreachableMatch = game.match(/([\w$]+)=\(\)=>K\.meansOnline\(\)&&!K\.inChannel\(\)\?[\w$]+\(`main\.reconnecting`/);
   const realErrandsWaitMatch = game.match(/errandsWait:\(\)=>!K\.inChannel\(\)&&K\.meansOnline\(\)/);
-  const realCounterMatch = game.match(/if\(!K\.inChannel\(\)\)return K\.meansOnline\(\)\?\(n\(!1,M\(`main\.counterOffline`/);
+  const realCounterMatch = game.match(/if\(!K\.inChannel\(\)\)return K\.meansOnline\(\)\?\(n\(!1,[\w$]+\(`main\.counterOffline`/);
   const spawnOfMatch = game.match(/let n=([\w$]+),r=n\?\.spawnOf\.get/);
   const vecCamMatch = game.match(/return ([\w$]+)\.copy\(e\)\.project\(([\w$]+)\),\1\.z>1\?/);
   const ballThrowMatch = game.match(/if\(([\w$]+)\(\)&&t\?\.id!==`snagBall`\)return ([\w$]+)\(\),null;/);
   const ballWheelMatch = game.match(/if\(([\w$]+)&&([\w$]+)<0&&!\(e\.ctrlKey\|\|e\.metaKey\)\)\{let n=performance\.now\(\),r=n-([\w$]+)>([\w$]+);if\(\3=n,r\)\{([\w$]+)=0,([\w$]+)\(Math\.sign\(t\)\);return\}for\(\5\+=e\.deltaMode\?t\*33:t;Math\.abs\(\5\)>=([\w$]+);\)\{let e=Math\.sign\(\5\);\5-=e\*\7,\6\(e\)\}return\}/);
-  const ballIconMatch = game.match(/\(e\?\.id\?\?``\)!==([\w$]+)\)\{let t=\1=e\?\.id\?\?``,n=e\?k\(e\.id\)\.hg\?\?k\(e\.id\)\.icon:void 0;n\?([\w$]+)\(([\w$]+),n\)\.then\(e=>\{\1===t&&([\w$]+)\(e\)\}\):\4\(null\)\}/);
-  const useItemMatch = game.match(/function [\w$]+\(e,t\)\{let n=k\(e\);if\(([\w$]+)\(\)\)([\w$]+)\(\);else if\(!B\.bagUsable\(\)&&n\.teach===void 0\)/);
+  const ballIconMatch = game.match(/\(e\?\.id\?\?``\)!==([\w$]+)\)\{let t=\1=e\?\.id\?\?``,n=e\?([\w$]+)\(e\.id\)\.hg\?\?\2\(e\.id\)\.icon:void 0;n\?([\w$]+)\(([\w$]+),n\)\.then\(e=>\{\1===t&&([\w$]+)\(e\)\}\):\5\(null\)\}/);
+  const useItemMatch = game.match(/function [\w$]+\(e,t\)\{let n=[\w$]+\(e\);if\(([\w$]+)\(\)\)([\w$]+)\(\);else if\(!B\.bagUsable\(\)&&n\.teach===void 0\)/);
   const takeHeldMatch = game.match(/:\(K\.meansOnline\(\)\|\|U\.add\(t,1\),null\)/);
   const foragePartyMatch = game.match(/B\.forageServed=[\w$]+\(\),B\.partyServed=K\.fights\.on\|\|K\.meansOnline\(\)/);
   const cookMatch = game.match(/new ([\w$]+)\(\{menus:W,online:([\w$]+),away:([\w$]+),myId:\(\)=>K\.you/);
@@ -73,7 +73,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const moveRemindMatch = game.match(/remind:\(e,t,n,r\)=>([\w$]+)\(\)\?`away`:K\.fights\.on\?\(K\.fights\.remind\(e,t,n,r\),!0\):!1/);
   const tradeEvoMatch = game.match(/ask:\(e,t\)=>([\w$]+)\(\)\?`away`:K\.fights\.on\?\(K\.fights\.trade\(e,t\),!0\):!1/);
   const supBtnMatch = game.match(/n\.hidden=e\.supporter\(\);let i=document\.getElementById\(`fpsmeter`\)/);
-  const supTabMatch = game.match(/,P\.addTab\(`supporter`,\(\)=>M\(`supporter\.title`,`Supporter`\),e=>\{[\w$]+\?\.\(\),[\w$]+=[\w$]+\(e,K,[\w$]+,\(\)=>[\w$]+\([\w$]+,`card`\)\)\},\(\)=>\{[\w$]+\?\.\(\),[\w$]+=null\}\)/);
+  const supTabMatch = game.match(/,P\.addTab\(`supporter`,\(\)=>[\w$]+\(`supporter\.title`,`Supporter`\),e=>\{[\w$]+\?\.\(\),[\w$]+=[\w$]+\(e,K,[\w$]+,\(\)=>[\w$]+\([\w$]+,`card`\)\)\},\(\)=>\{[\w$]+\?\.\(\),[\w$]+=null\}\)/);
   const qmarkPalMatch = game.match(/([\w$]+)=\{gold:\{k:`#2b2433`,h:`#fff4b8`,f:`#ffd23c`,s:`#d8901c`\},epic:\{k:`#2a1018`,h:`#ffc08a`,f:`#ff6a2a`,s:`#b02a1a`\}\},([\w$]+)=new Map;function ([\w$]+)\(e,t\)\{let n=`\$\{e\}\$\{t\?`e`:`g`\}`/);
   const qmarkPlaceMatch = game.match(/if\(!a\|\|a\.kind!==t\.kind\|\|a\.epic!==t\.epic\)\{a\?\.el\.remove\(\);let n=document\.createElement\(`div`\);n\.className=`qmark\$\{t\.epic\?` epic`:``\}`,n\.style\.backgroundImage=`url\(\$\{([\w$]+)\(t\.kind,t\.epic\)\}\)\$\{t\.epic\?`, radial-gradient\(closest-side, rgba\(255, 96, 32, 0\.6\), rgba\(255, 96, 32, 0\)\)`:``\}`,n\.style\.width=`\$\{([\w$]+)\[t\.kind\]\[0\]\.length\*([\w$]+)\}px`,n\.style\.height=`\$\{\(\2\[t\.kind\]\.length\+1\)\*\3\}px`,this\.layer\.appendChild\(n\),this\.shown\.set\(e,a=\{el:n,kind:t\.kind,epic:t\.epic,/);
   const o1eMatch = game.match(/function ([\w$]+)\(\)\{([\w$]+\(\),[\w$]+\(\),)([\w$]+)\.ensureFamily\(B\.party\.length>0\)/);
@@ -94,7 +94,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   // Manual evolution: disable auto-evolve on level-up/load, notify player, and add Evolve button to Party UI
   const evoOfferMatch = game.match(/function ([\w$]+)\(e\)\{([\w$]+)\?\.a!==e&&!([\w$]+)\.includes\(e\)&&\3\.push\(e\)\}/);
   const evoLoadMatch = game.match(/for\(let e of p\)\{let t=B\.party\[e\];t!==void 0&&B\.evolveTo\[t\]&&!([\w$]+)\.includes\(t\)&&\1\.push\(t\)\}/);
-  const evoCaptionMatch = game.match(/([\w$]+)\(M\(`main\.evolutionStopped`,`Huh\? \{name\} stopped evolving!`,\{name:([\w$]+)\(n\)\}\),2500\)/);
+  const evoCaptionMatch = game.match(/([\w$]+)\(([\w$]+)\(`main\.evolutionStopped`,`Huh\? \{name\} stopped evolving!`,\{name:([\w$]+)\(n\)\}\),2500\)/);
   const partyActsMatch = game.match(/<div class="acts">\$\{([\w$]+)\(e,n\)\}/);
   const partyStaysClickMatch = game.match(/else if\(a\.stays\)\{let e=Number\(a\.stays\);this\.host\.stays\?\.\(e,!this\.host\.world\(\)\.stays\[e\]\),this\.render\(\)\}/);
   // Loading screen news: always show the latest changelog entry instead of only once after version bump
@@ -170,10 +170,11 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const mapObjVar = mapObjMatch[1];
   const [, noticeFn, modalObj] = noticeFnMatch;
 
+  const i18nFn = evoCaptionMatch[2];
   const dailyQuestHelper =
     `var legacyDailyNpcCache=null,legacyDailyLastKey=\`\`,legacyDailyNotifiedDay=-1,legacyDailyBusy=!1;` +
     `function legacyDailyHash(s){let h=2166136261;for(let i=0;i<s.length;i++)h=(h^s.charCodeAt(i))*16777619>>>0;return h}` +
-    `async function syncLegacyDailySideQuests(){if(legacyDailyBusy||typeof Z===\`undefined\`||!Z?.book||!Z?.progress||typeof ${mapObjVar}===\`undefined\`)return;let b=Z.book,p=Z.progress,k=\`\${b.day}:\${p.version}\`;if(k===legacyDailyLastKey)return;legacyDailyBusy=!0;try{if(!legacyDailyNpcCache){let[d,f]=await Promise.all([${dxFn}(),${fxFn}()]);legacyDailyNpcCache={d,f}}let{d,f}=legacyDailyNpcCache,byReg=new Map;for(let q of b.defs){if(q.kind!==\`side\`||q.folded||q.board||!q.giver)continue;let st=p.quests.get(q.id);if(!st?.done||(st.at??-1)>=b.day)continue;let npc=d.get(q.giver)??f.get(q.giver),reg=npc?.region;if(!reg)continue;if(!byReg.has(reg))byReg.set(reg,[]);byReg.get(reg).push({q,npc,inHouse:!d.has(q.giver)})}let next=new Set,picks=[];for(let[reg,list]of byReg){list.sort((a,c)=>a.q.id.localeCompare(c.q.id));let idx=(legacyDailyHash(\`\${b.day}:\${reg}\`)>>>0)%list.length;let pick=list[idx];next.add(pick.q.id);picks.push({reg,...pick})}let prev=b.dailyRepeats;let changed=!prev||prev.size!==next.size||[...next].some(x=>!prev.has(x));b.dailyRepeats=next;if(changed)b.freshMarks();${mapObjVar}.clearMarkers(\`duty\`);let regCache=new Map;for(let it of picks){let x=it.npc.at?.[0],z0=it.npc.at?.[1];if(it.inHouse){let wd=regCache.get(it.reg)??await ${uxFn}(it.reg).catch(()=>null);regCache.set(it.reg,wd);let bd=wd?.buildings?.find(e=>e.name===it.npc.house),pt=bd&&${yiFn}(bd);x=pt?pt.x:bd?.x;z0=pt?pt.z:bd?.z}if(typeof x===\`number\`&&typeof z0===\`number\`)${mapObjVar}.addMarker(\`duty\`,x,z0,it.q.title,{region:it.reg,always:!0,rim:!0})}if(picks.length&&legacyDailyNotifiedDay!==b.day&&typeof ${modalObj}!==\`undefined\`&&!${modalObj}.active){legacyDailyNotifiedDay=b.day;let cur=z?.region,local=picks.find(x=>x.reg===cur)??picks[0],hu=M(\`journal.done\`,\`Done\`)===\`Kész\`;${noticeFn}(hu?\`Napi segítségkérés: \${local.q.title} — kék ! jelzi a térképen!\`:\`Daily help request: \${local.q.title} — marked with a blue ! on the map!\`)}legacyDailyLastKey=k}catch{}finally{legacyDailyBusy=!1}}`;
+    `async function syncLegacyDailySideQuests(){if(legacyDailyBusy||typeof Z===\`undefined\`||!Z?.book||!Z?.progress||typeof ${mapObjVar}===\`undefined\`)return;let b=Z.book,p=Z.progress,k=\`\${b.day}:\${p.version}\`;if(k===legacyDailyLastKey)return;legacyDailyBusy=!0;try{if(!legacyDailyNpcCache){let[d,f]=await Promise.all([${dxFn}(),${fxFn}()]);legacyDailyNpcCache={d,f}}let{d,f}=legacyDailyNpcCache,byReg=new Map;for(let q of b.defs){if(q.kind!==\`side\`||q.folded||q.board||!q.giver)continue;let st=p.quests.get(q.id);if(!st?.done||(st.at??-1)>=b.day)continue;let npc=d.get(q.giver)??f.get(q.giver),reg=npc?.region;if(!reg)continue;if(!byReg.has(reg))byReg.set(reg,[]);byReg.get(reg).push({q,npc,inHouse:!d.has(q.giver)})}let next=new Set,picks=[];for(let[reg,list]of byReg){list.sort((a,c)=>a.q.id.localeCompare(c.q.id));let idx=(legacyDailyHash(\`\${b.day}:\${reg}\`)>>>0)%list.length;let pick=list[idx];next.add(pick.q.id);picks.push({reg,...pick})}let prev=b.dailyRepeats;let changed=!prev||prev.size!==next.size||[...next].some(x=>!prev.has(x));b.dailyRepeats=next;if(changed)b.freshMarks();${mapObjVar}.clearMarkers(\`duty\`);let regCache=new Map;for(let it of picks){let x=it.npc.at?.[0],z0=it.npc.at?.[1];if(it.inHouse){let wd=regCache.get(it.reg)??await ${uxFn}(it.reg).catch(()=>null);regCache.set(it.reg,wd);let bd=wd?.buildings?.find(e=>e.name===it.npc.house),pt=bd&&${yiFn}(bd);x=pt?pt.x:bd?.x;z0=pt?pt.z:bd?.z}if(typeof x===\`number\`&&typeof z0===\`number\`)${mapObjVar}.addMarker(\`duty\`,x,z0,it.q.title,{region:it.reg,always:!0,rim:!0})}if(picks.length&&legacyDailyNotifiedDay!==b.day&&typeof ${modalObj}!==\`undefined\`&&!${modalObj}.active){legacyDailyNotifiedDay=b.day;let cur=z?.region,local=picks.find(x=>x.reg===cur)??picks[0],hu=${i18nFn}(\`journal.done\`,\`Done\`)===\`Kész\`;${noticeFn}(hu?\`Napi segítségkérés: \${local.q.title} — kék ! jelzi a térképen!\`:\`Daily help request: \${local.q.title} — marked with a blue ! on the map!\`)}legacyDailyLastKey=k}catch{}finally{legacyDailyBusy=!1}}`;
 
   const helperCode =
     `var legacyBattleHpRoot=document.createElement(\`div\`),legacyBattleHpTags=new Map,legacyPartyWildIds=new Map,legacyPartyWildKey=\`\`,legacyPartyWildAt=0,legacyPartyMemberRegion=\`\`;` +
@@ -371,7 +372,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       {
         asset: "game.js",
         find: ballIconMatch[0],
-        replace: `(e?.id??\`\`)!==${ballIconMatch[1]}){let _el=document.querySelector(\`#btn-ball .pball\`);_el&&(_el.dataset.ball=e?.id??\`\`);let t=${ballIconMatch[1]}=e?.id??\`\`,n=e?k(e.id).hg??k(e.id).icon:void 0;n?${ballIconMatch[2]}(${ballIconMatch[3]},n).then(e=>{${ballIconMatch[1]}===t&&${ballIconMatch[4]}(e)}):${ballIconMatch[4]}(null)}`,
+        replace: `(e?.id??\`\`)!==${ballIconMatch[1]}){let _el=document.querySelector(\`#btn-ball .pball\`);_el&&(_el.dataset.ball=e?.id??\`\`);let t=${ballIconMatch[1]}=e?.id??\`\`,n=e?${ballIconMatch[2]}(e.id).hg??${ballIconMatch[2]}(e.id).icon:void 0;n?${ballIconMatch[3]}(${ballIconMatch[4]},n).then(e=>{${ballIconMatch[1]}===t&&${ballIconMatch[5]}(e)}):${ballIconMatch[5]}(null)}`,
         expected: 1,
       },
       {
@@ -481,7 +482,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       {
         asset: "game.js",
         find: evoOfferMatch[0],
-        replace: `function ${evoOfferMatch[1]}(e){if(!e&&e!==0)return;let _n=${evoCaptionMatch[2]}(e),_hu=M(\`journal.done\`,\`Done\`)===\`Kész\`;${evoCaptionMatch[1]}(_hu?\`✨ \${_n} készen áll a fejlődésre! Nyisd meg a Csapat menüt az Evolve gombhoz!\`:\`✨ \${_n} is ready to evolve! Open your Party menu to evolve it.\`,4500)}`,
+        replace: `function ${evoOfferMatch[1]}(e){if(!e&&e!==0)return;let _n=${evoCaptionMatch[3]}(e),_hu=${i18nFn}(\`journal.done\`,\`Done\`)===\`Kész\`;${evoCaptionMatch[1]}(_hu?\`✨ \${_n} készen áll a fejlődésre! Nyisd meg a Csapat menüt az Evolve gombhoz!\`:\`✨ \${_n} is ready to evolve! Open your Party menu to evolve it.\`,4500)}`,
         expected: 1,
       },
       {
