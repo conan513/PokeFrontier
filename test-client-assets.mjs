@@ -53,6 +53,10 @@ assert.match(legacyGameAsset, /r\.el\.style\.borderColor=B\.foes\.subarray\(0,B\
 assert.match(legacyGameAsset, /syncLegacyPartyWilds/);
 assert.match(legacyGameAsset, /op:`sync`/);
 assert.match(legacyGameAsset, /op:`positions`/);
+assert.ok(
+  legacyGameAsset.includes("e.send({t:`wild`,op:`pull`})}e.host.wildsOn?.(e.region,!0);return"),
+  "party followers must keep local wildlife held after the one-time snapshot pull",
+);
 assert.match(legacySettingsAsset, /battleHpBars/);
 assert.match(legacySettingsAsset, /battleHpBars:\{section:`interface`,[^}]*def:!0/);
 
