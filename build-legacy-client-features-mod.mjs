@@ -53,35 +53,25 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const battleFn = battleMatch[1];
 
   const renderCallMatch = game.match(new RegExp(`([\\w$]+\\(\\),${battleFn.replace(/\$/g, "\\$")}\\(\\),[\\w$]+\\(\\),[\\w$]+\\(\\),)`));
-  const healMatch = game.match(/:K\.meansOnline\(\)\?[\w$]+>0\?setTimeout\(\(\)=>[\w$]+\([^)]+\),\d+\):([\w$]+)\?\.\(`Not now`\):\(B\.healParty\(\),\1\?\.\(null\)\)/);
+  const onlineGateMatch = game.match(/playsOnline\(\)\{return this\.cloud\}meansOnline\(\)\{return this\.shared&&!!this\.session&&this\.retryAt!==1\/0\}wildsDue\(e\)\{return this\.playsOnline\(\)\?!\(this\.inChannel\(\)&&this\.region===e\):!1\}/);
+  const realCareMatch = game.match(/this\.meansOnline\(\)\?Promise\.resolve\(\{why:`away`,text:M\(`main\.reconnecting`/);
+  const realPartiesMatch = game.match(/parties:\(\)=>K\.meansOnline\(\)\?([\w$]+)\?\?=new ([\w$]+)\(([\w$]+)\(\)\):null/);
+  const realUnreachableMatch = game.match(/([\w$]+)=\(\)=>K\.meansOnline\(\)&&!K\.inChannel\(\)\?M\(`main\.reconnecting`/);
+  const realErrandsWaitMatch = game.match(/errandsWait:\(\)=>!K\.inChannel\(\)&&K\.meansOnline\(\)/);
+  const realCounterMatch = game.match(/if\(!K\.inChannel\(\)\)return K\.meansOnline\(\)\?\(n\(!1,M\(`main\.counterOffline`/);
   const spawnOfMatch = game.match(/let n=([\w$]+),r=n\?\.spawnOf\.get/);
   const vecCamMatch = game.match(/return ([\w$]+)\.copy\(e\)\.project\(([\w$]+)\),\1\.z>1\?/);
-  const pickupItemMatch = game.match(/function [\w$]+\(e,t=0\)\{let n=([\w$]+)\.items\[e\],r=[\w$]+\(n\?\.item\?\?``\)\|\|!!n&&[\w$]+\.has\([\w$]+\(z\.region\?\?``,n\.id\)\);if\([\w$]+\.ask\(\{op:r\?`mine`:`take`,id:\1\.items\[e\]\.id\}\)\)return;if\(K\.meansOnline\(\)\)/);
-  const chestItemMatch = game.match(/function [\w$]+\(e,t,n,r\)\{if\(e\.item\)\{if\(([\w$]+)\(e\.item\)&&!K\.meansOnline\(\)\)/);
-  const catchItemMatch = game.match(/else if\(e\.type===[\w$]+\.Catch&&e\.item!==void 0&&([\w$]+)\(e\.item\)\)!K\.fights\.live&&!K\.meansOnline\(\)&&U\.add\(e\.item\)/);
-  const fetchBallMatch = game.match(/e\.ball&&([\w$]+)\(e\.ball\)\)\{let t=B\.abil\.fetcher\(\);t>=0&&\(!K\.fights\.live&&!K\.meansOnline\(\)&&U\.add\(e\.ball\)/);
   const ballThrowMatch = game.match(/if\(([\w$]+)\(\)&&t\?\.id!==`snagBall`\)return ([\w$]+)\(\),null;/);
   const ballWheelMatch = game.match(/if\(([\w$]+)&&([\w$]+)<0&&!\(e\.ctrlKey\|\|e\.metaKey\)\)\{let n=performance\.now\(\),r=n-([\w$]+)>([\w$]+);if\(\3=n,r\)\{([\w$]+)=0,([\w$]+)\(Math\.sign\(t\)\);return\}for\(\5\+=e\.deltaMode\?t\*33:t;Math\.abs\(\5\)>=([\w$]+);\)\{let e=Math\.sign\(\5\);\5-=e\*\7,\6\(e\)\}return\}/);
   const ballIconMatch = game.match(/\(e\?\.id\?\?``\)!==([\w$]+)\)\{let t=\1=e\?\.id\?\?``,n=e\?k\(e\.id\)\.hg\?\?k\(e\.id\)\.icon:void 0;n\?([\w$]+)\(([\w$]+),n\)\.then\(e=>\{\1===t&&([\w$]+)\(e\)\}\):\4\(null\)\}/);
   const useItemMatch = game.match(/function [\w$]+\(e,t\)\{let n=k\(e\);if\(([\w$]+)\(\)\)([\w$]+)\(\);else if\(!B\.bagUsable\(\)&&n\.teach===void 0\)/);
   const takeHeldMatch = game.match(/:\(K\.meansOnline\(\)\|\|U\.add\(t,1\),null\)/);
-  const giftMonMatch = game.match(/function [\w$]+\(e\)\{if\(K\.meansOnline\(\)\)console\.warn\(`gift #/);
-  const catchDropsMatch = game.match(/!r&&!K\.meansOnline\(\)&&([\w$]+)\(t,e\.actor===void 0\?0:B\.tier\[e\.actor\]\)/);
-  const koDropsMatch = game.match(/e\.actor!==void 0&&(?:![\w$]+&&)*!B\.serverWild\[e\.actor\]&&!K\.meansOnline\(\)&&([\w$]+)\(e\.actor\)/);
-  const coinsPayMatch = game.match(/e\.power===([\w$]+)\.Coins&&t&&!K\.meansOnline\(\)&&Z\.progress\.pay/);
   const foragePartyMatch = game.match(/B\.forageServed=[\w$]+\(\),B\.partyServed=K\.fights\.on\|\|K\.meansOnline\(\)/);
-  const campfireWarmMatch = game.match(/warm:\(\)=>K\.fights\.on\?\(K\.fights\.heal\(([\w$]+)\.Fire,1\),!0\):K\.meansOnline\(\)/);
   const cookMatch = game.match(/new ([\w$]+)\(\{menus:W,online:([\w$]+),away:([\w$]+),myId:\(\)=>K\.you/);
-  const catchOddsMatch = game.match(/if\(K\.meansOnline\(\)\)\{let e=K\.fights\.odds\(r,n\.id\);return e\?[\w$]+\(e,n\.name\):\[M\(`main\.catchOddsWait`/);
   const evolveWaitMatch = game.match(/else if\(!\(t\.t>=5\.5&&([\w$]+)\(\)\)&&t\.t>=5\.5\)/);
-  const myHealMatch = healMatch; // same anchor - reuse healMatch (leads with ':')
-  const questRestMatch = game.match(/K\.meansOnline\(\)\?([\w$]+)\(\):\(B\.healParty\(\),B\.bond\.rest\(\)\)/);
-  const wardrobeInitMatch = game.match(/if\(!\(t\.has\(`wardrobe\.v2`\)\|\|K\.meansOnline\(\)\)\)/);
   const momSuppliesMatch = game.match(/async function [\w$]+\(e,t\)\{let n=Object\.entries\(([\w$]+)\(e\)\);if\(K\.meansOnline\(\)\|\|([\w$]+)\(\)\)/);
   const moveRemindMatch = game.match(/remind:\(e,t,n,r\)=>([\w$]+)\(\)\?`away`:K\.fights\.on\?\(K\.fights\.remind\(e,t,n,r\),!0\):!1/);
   const tradeEvoMatch = game.match(/ask:\(e,t\)=>([\w$]+)\(\)\?`away`:K\.fights\.on\?\(K\.fights\.trade\(e,t\),!0\):!1/);
-  const edgesTakeMatch = game.match(/take:\(e,t,n,r,i\)=>K\.meansOnline\(\)\?([\w$]+)\(\)\?\(([\w$]+)\(\),!0\):\(K\.fights\.edge/);
-  const serverDecidesMatch = game.match(/B\.serverDecides=K\.playsOnline\(\),([\w$]+\(performance\.now\(\)\),B\.breed\.remote=B\.serverDecides\|\|K\.inChannel\(\))/);
   const supBtnMatch = game.match(/n\.hidden=e\.supporter\(\);let i=document\.getElementById\(`fpsmeter`\)/);
   const supTabMatch = game.match(/,P\.addTab\(`supporter`,\(\)=>M\(`supporter\.title`,`Supporter`\),e=>\{[\w$]+\?\.\(\),[\w$]+=[\w$]+\(e,K,[\w$]+,\(\)=>[\w$]+\([\w$]+,`card`\)\)\},\(\)=>\{[\w$]+\?\.\(\),[\w$]+=null\}\)/);
   const qmarkPalMatch = game.match(/([\w$]+)=\{gold:\{k:`#2b2433`,h:`#fff4b8`,f:`#ffd23c`,s:`#d8901c`\},epic:\{k:`#2a1018`,h:`#ffc08a`,f:`#ff6a2a`,s:`#b02a1a`\}\},([\w$]+)=new Map;function ([\w$]+)\(e,t\)\{let n=`\$\{e\}\$\{t\?`e`:`g`\}`/);
@@ -90,11 +80,8 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const npcLookupMatch = game.match(/\(await ([\w$]+)\(\)\)\.get\(n\),i=r\?void 0:\(await ([\w$]+)\(\)\)\.get\(n\),a=r\?\.region\?\?i\?\.region,o=a\?await ([\w$]+)\(a\):null,s=i&&o\?\.buildings\?\.find\(e=>e\.name===i\.house\),c=s&&([\w$]+)\(s\)/);
   const mapObjMatch = game.match(/([\w$]+)\.clearMarkers\(`quest`\)/);
   const noticeFnMatch = game.match(/function ([\w$]+)\(e\)\{if\(([\w$]+)\.active\)\{\2\.after\(\(\)=>\1\(e\)\);return\}let t=document\.getElementById\(`notice`\)/);
-  // PC operations offline patches
+  // PC move offline patch (uses K.inChannel(), not K.meansOnline())
   const pcMoveMatch = game.match(/ask:e=>K\.inChannel\(\)\?K\.askPc\(\{op:`move`,moves:e\}\):null/);
-  const pcRenameBoxMatch = game.match(/K\.meansOnline\(\)\?r\.uid\?([\w$]+)\(r\.uid,a\):M\(`main\.itIsNotThere`,[^)]+\):\(a\?r\.nick=a:delete r\.nick,null\)/);
-  const pcHoldBoxMatch = game.match(/if\(K\.meansOnline\(\)\)return a\.uid\?[^;]+;let o=a\.item/);
-  const pcRenamePartyMatch = game.match(/return K\.meansOnline\(\)\?([\w$]+)\(([\w$]+)\.of\(e\),r\):\(r\?B\.nick\.set\(e,r\):B\.nick\.delete\(e\),([\w$]+)\(\),([\w$]+)\(\),null\)/);
   // Shop & cart stamp/gift offline patches
   const shopOnlineMatch = game.match(/online:\(\)=>e\.online\?\.\(\)\?\?!1,commit:\(\)=>e\.commit\?\.\(\)\?\?Promise\.resolve\(null\),sendMart:t=>e\.sendMart\?\.\(t\),saveRev:\(\)=>e\.saveRev\?\.\(\)\?\?0/);
   const cartOnlineMatch = game.match(/perks:\(e,t,n\)=>[\w$]+\([\w$]+\([\w$]+\[e\],Z\.progress,U,t,n\),[\w$]+\[e\]\),sound:e=>\{[^}]+\},online:([\w$]+),checkout:\(e,t\)=>[\w$]+\(e,t\)/);
@@ -131,30 +118,22 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const clashQ4eGuardMatch = game.match(/o=r\?null:([\w$]+)\(\),s=o\?([\w$]+)\[o\.family-1\]:void 0;/);
   const kzSynthDistMatch = game.match(/function ([\w$]+)\(e,t,n\)\{let r=n>=2\?L\.superEffective:n<1\?L\.notEffective:L\.effective;([\w$]+)\(e\.move,`hit`,\{\.\.\.t,rate:\.94\+Math\.random\(\)\*\.12\}\),R\(r,t\)\|\|I\.hit\(e\.power\)\}/);
   const puffsNanGuardMatch = game.match(/if\(n\.t\+=t,n\.t<0\)continue;if\(n\.t>=n\.life\)\{this\.puffs\.splice\(e,1\);continue\}/);
-  // NPC trainer bout fallback when bout service isn't ready or trainer isn't on channel roster
-  const boutNotReadyMatch = game.match(/let n=([\w$]+)\(e\);if\(n!==null\)\{([\w$]+)\(e,n,t\);return\}let r=([\w$]+)\(e\);if\(r&&([\w$]+)\.decides\(r\)&&K\.inChannel\(\)\)\{\4\.ready\?\(([\w$]+)=t,\4\.ask\(e,r,([\w$]+)\.delete\(e\)\)\):\2\(e,([\w$]+)\(`Not ready`,([\w$]+)\[e\]\?\.name\),t\);return\}/);
-  const boutLocalStartMatch = game.match(/if\(t===`line`\)\{([\w$]+)\.take\(e\),([\w$]+)\(e,t\);return\}/);
-  const boutNotHereMatch = game.match(/([\w$]+)\.delete\(e\),console\.warn\(`bout: \$\{([\w$]+)\(e\)\?\?e\} not on the channel's roster at \$\{z\.key\}`\),([\w$]+)\(e,([\w$]+)\(`Not ready`,([\w$]+)\[e\]\?\.name\),t\)/);
-  const boutMayStartMatch = game.match(/if\(K\.playsOnline\(\)&&!([\w$]+)\.mayStart\(e,([\w$]+)\(e\)\)\)\{/);
   // Cap horizon-view draw distance (HZ) to fogFar and cap dense grass tuft radius in jqe
   const hzCapMatch = game.match(/([\w$]+)=([\w$]+)\(([\w$]+),([\w$]+),([\w$]+)\.fov\*Math\.PI\/180,([\w$]+)\/([\w$]+)\)\+8,([\w$]+)&&\(\1=Math\.min\(\1,\3\+([\w$]+)\.fogFar\*([\w$]+)\.haze\+8\)\),/);
   const jqeGrassCapMatch = game.match(/function ([\w$]+)\(e,t,n=0\)\{let r=Math\.max\(([\w$]+)\.drawDistance\(\)\.floraRadius,n\),i=([\w$]+)\.size\?([\w$]+):null;([\w$]+)\.place\(([\w$]+),e,t,Math\.max\(Math\.min\(r,([\w$]+)\),n\),([\w$]+),i\),/);
 
   const missingGame = Object.entries({
-    renderCallMatch, healMatch, spawnOfMatch, vecCamMatch, pickupItemMatch,
-    chestItemMatch, catchItemMatch, fetchBallMatch, ballThrowMatch, ballWheelMatch, ballIconMatch, useItemMatch, takeHeldMatch,
-    giftMonMatch, catchDropsMatch, koDropsMatch, coinsPayMatch, foragePartyMatch,
-    campfireWarmMatch, cookMatch, catchOddsMatch, evolveWaitMatch, questRestMatch,
-    wardrobeInitMatch, momSuppliesMatch, moveRemindMatch, tradeEvoMatch, edgesTakeMatch,
-    serverDecidesMatch, supBtnMatch, supTabMatch, wsAgainMatch, wsMarkWhereMatch,
+    renderCallMatch, onlineGateMatch, realCareMatch, realPartiesMatch, realUnreachableMatch, realErrandsWaitMatch, realCounterMatch,
+    spawnOfMatch, vecCamMatch, ballThrowMatch, ballWheelMatch, ballIconMatch, useItemMatch, takeHeldMatch,
+    foragePartyMatch, cookMatch, evolveWaitMatch, momSuppliesMatch, moveRemindMatch, tradeEvoMatch,
+    supBtnMatch, supTabMatch, wsAgainMatch, wsMarkWhereMatch,
     qmarkPalMatch, qmarkPlaceMatch, o1eMatch, npcLookupMatch, mapObjMatch, noticeFnMatch,
-    pcMoveMatch, pcRenameBoxMatch, pcHoldBoxMatch, pcRenamePartyMatch,
+    pcMoveMatch,
     shopOnlineMatch, cartOnlineMatch, snackOnlineMatch, outbreakMatch, partySignHideMatch,
     evoOfferMatch, evoLoadMatch, evoCaptionMatch, partyActsMatch, partyStaysClickMatch, loadNewsMatch,
     orderResetMatch, orderIdleMatch, hkItemToastMatch, ballBackMatch, pcSwapMatch,
     treeLitIdMatch, treeVFootMatch, treeBatchCullMatch,
     clashStepMatch, setWorldSpritesMatch, setWorldLoopClearMatch, clashAudioLoopMatch, clashQ4eGuardMatch, kzSynthDistMatch, puffsNanGuardMatch,
-    boutNotReadyMatch, boutLocalStartMatch, boutNotHereMatch, boutMayStartMatch,
     hzCapMatch, jqeGrassCapMatch,
   }).filter(([, v]) => !v).map(([k]) => k);
   if (missingGame.length) {
@@ -237,10 +216,42 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
         replace: "this.draw(e,t),this.wilds.frame(e),syncLegacyPartyWilds(this),this.fights.frame(e),",
         expected: 1,
       },
+      // Reversed online gating: default playsOnline() & meansOnline() to !1 so gameplay runs client-side,
+      // and preserve realOnline() / realPlaysOnline() only for genuine server-backed transport/UI checks.
       {
         asset: "game.js",
-        find: healMatch[0],
-        replace: `:(B.healParty(),${healMatch[1]}?.(null))`,
+        find: onlineGateMatch[0],
+        replace: "playsOnline(){return!1}realPlaysOnline(){return this.cloud}meansOnline(){return!1}realOnline(){return this.shared&&!!this.session&&this.retryAt!==1/0}wildsDue(e){return this.realPlaysOnline()?!(this.inChannel()&&this.region===e):!1}",
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: realCareMatch[0],
+        replace: realCareMatch[0].replace("this.meansOnline()", "this.realOnline()"),
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: realPartiesMatch[0],
+        replace: realPartiesMatch[0].replace("K.meansOnline()", "K.realOnline()"),
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: realUnreachableMatch[0],
+        replace: realUnreachableMatch[0].replace("K.meansOnline()", "K.realOnline()"),
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: realErrandsWaitMatch[0],
+        replace: realErrandsWaitMatch[0].replace("K.meansOnline()", "K.realOnline()"),
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: realCounterMatch[0],
+        replace: realCounterMatch[0].replace("K.meansOnline()", "K.realOnline()"),
         expected: 1,
       },
       {
@@ -347,30 +358,6 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       },
       {
         asset: "game.js",
-        find: pickupItemMatch[0],
-        replace: pickupItemMatch[0].replace("if(K.meansOnline())", "if(!1)"),
-        expected: 1,
-      },
-      {
-        asset: "game.js",
-        find: chestItemMatch[0],
-        replace: chestItemMatch[0].replace("&&!K.meansOnline()", ""),
-        expected: 1,
-      },
-      {
-        asset: "game.js",
-        find: catchItemMatch[0],
-        replace: catchItemMatch[0].replace("&&!K.meansOnline()", ""),
-        expected: 1,
-      },
-      {
-        asset: "game.js",
-        find: fetchBallMatch[0],
-        replace: fetchBallMatch[0].replace("&&!K.meansOnline()", ""),
-        expected: 1,
-      },
-      {
-        asset: "game.js",
         find: ballThrowMatch[0],
         replace: `if(!1)return ${ballThrowMatch[2]}(),null;`,
         expected: 1,
@@ -401,38 +388,8 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       },
       {
         asset: "game.js",
-        find: giftMonMatch[0],
-        replace: giftMonMatch[0].replace("if(K.meansOnline())", "if(!1)"),
-        expected: 1,
-      },
-      {
-        asset: "game.js",
-        find: catchDropsMatch[0],
-        replace: catchDropsMatch[0].replace("&&!K.meansOnline()", ""),
-        expected: 1,
-      },
-      {
-        asset: "game.js",
-        find: koDropsMatch[0],
-        replace: koDropsMatch[0].replace("&&!K.meansOnline()", ""),
-        expected: 1,
-      },
-      {
-        asset: "game.js",
-        find: coinsPayMatch[0],
-        replace: coinsPayMatch[0].replace("&&!K.meansOnline()", ""),
-        expected: 1,
-      },
-      {
-        asset: "game.js",
         find: foragePartyMatch[0],
         replace: "B.forageServed=!1,B.partyServed=!1",
-        expected: 1,
-      },
-      {
-        asset: "game.js",
-        find: campfireWarmMatch[0],
-        replace: campfireWarmMatch[0].replace(":K.meansOnline()", ":!1"),
         expected: 1,
       },
       {
@@ -443,27 +400,8 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       },
       {
         asset: "game.js",
-        find: catchOddsMatch[0],
-        replace: catchOddsMatch[0].replace("if(K.meansOnline())", "if(!1)"),
-        expected: 1,
-      },
-      {
-        asset: "game.js",
         find: evolveWaitMatch[0],
         replace: evolveWaitMatch[0].replace(`&&${evolveWaitMatch[1]}()`, "&&!1"),
-        expected: 1,
-      },
-      // NOTE: myHealMatch patch removed - healMatch already covers this (same anchor with leading ':')
-      {
-        asset: "game.js",
-        find: questRestMatch[0],
-        replace: questRestMatch[0].replace(`K.meansOnline()?${questRestMatch[1]}():`, ""),
-        expected: 1,
-      },
-      {
-        asset: "game.js",
-        find: wardrobeInitMatch[0],
-        replace: "if(!t.has(`wardrobe.v2`))",
         expected: 1,
       },
       {
@@ -486,18 +424,6 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       },
       {
         asset: "game.js",
-        find: edgesTakeMatch[0],
-        replace: edgesTakeMatch[0].replace("K.meansOnline()", "!1"),
-        expected: 1,
-      },
-      {
-        asset: "game.js",
-        find: serverDecidesMatch[0],
-        replace: serverDecidesMatch[0].replace("B.serverDecides=K.playsOnline()", "B.serverDecides=!1"),
-        expected: 1,
-      },
-      {
-        asset: "game.js",
         find: supBtnMatch[0],
         replace: supBtnMatch[0].replace("n.hidden=e.supporter()", "n.hidden=!0"),
         expected: 1,
@@ -508,35 +434,13 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
         replace: "",
         expected: 1,
       },
-      // PC operations: allow offline use
+      // PC move: allow offline use without server sync
       {
         asset: "game.js",
         // ask:e=>K.inChannel()?K.askPc({op:'move',moves:e}):null
         // -> ask:()=>null  (local move logic already applied, no server sync needed)
         find: pcMoveMatch[0],
         replace: "ask:()=>null",
-        expected: 1,
-      },
-      {
-        asset: "game.js",
-        // rename box pokemon: K.meansOnline() gate hides offline path
-        // -> always use offline path: (a?r.nick=a:delete r.nick,null)
-        find: pcRenameBoxMatch[0],
-        replace: pcRenameBoxMatch[0].replace(`K.meansOnline()?r.uid?${pcRenameBoxMatch[1]}(r.uid,a):M(\`main.itIsNotThere\`,\`It is not there any more.\`):`, ""),
-        expected: 1,
-      },
-      {
-        asset: "game.js",
-        // hold item on box pokemon: if(K.meansOnline())return ...; -> if(!1)return...;
-        find: pcHoldBoxMatch[0],
-        replace: pcHoldBoxMatch[0].replace("if(K.meansOnline())", "if(!1)"),
-        expected: 1,
-      },
-      {
-        asset: "game.js",
-        // rename party pokemon: K.meansOnline()?fn(...): -> offline path always
-        find: pcRenamePartyMatch[0],
-        replace: pcRenamePartyMatch[0].replace(`K.meansOnline()?${pcRenamePartyMatch[1]}(${pcRenamePartyMatch[2]}.of(e),r):`, ""),
         expected: 1,
       },
       // Shop & cart: run locally so stamps, gifts, and bonus items work without server mart logic
@@ -698,25 +602,6 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
         asset: "game.js",
         find: puffsNanGuardMatch[0],
         replace: `if(n.t+=t,n.t<0)continue;if(!(n.t<n.life)){this.puffs.splice(e,1);continue}`,
-        expected: 1,
-      },
-      // NPC trainer bout fallback when bout service isn't ready or trainer isn't on channel roster
-      {
-        asset: "game.js",
-        find: boutNotReadyMatch[0],
-        replace: `let n=${boutNotReadyMatch[1]}(e);if(n!==null){${boutNotReadyMatch[2]}(e,n,t);return}let r=${boutNotReadyMatch[3]}(e);if(r&&${boutNotReadyMatch[4]}.decides(r)&&K.inChannel()){if(${boutNotReadyMatch[4]}.ready){${boutNotReadyMatch[5]}=t,${boutNotReadyMatch[4]}.ask(e,r,${boutNotReadyMatch[6]}.delete(e));return}(globalThis.__legacyLocalBouts??=new Set).add(e)}`,
-        expected: 1,
-      },
-      {
-        asset: "game.js",
-        find: boutNotHereMatch[0],
-        replace: `${boutNotHereMatch[1]}.delete(e),console.warn(\`bout: \${${boutNotHereMatch[2]}(e)??e} not on the channel's roster at \${z.key} (falling back to local)\`),(globalThis.__legacyLocalBouts??=new Set).add(e),t===\`line\`?(${boutLocalStartMatch[1]}.take(e),${boutLocalStartMatch[2]}(e,t)):(()=>{let _w=B;${boutLocalStartMatch[1]}.request(e,()=>{if(B!==_w)return;let _n=${boutNotReadyMatch[1]}(e);_n===null?${boutLocalStartMatch[2]}(e,t):${boutNotReadyMatch[2]}(e,_n,t)},_n=>{B===_w&&${boutNotReadyMatch[2]}(e,_n,t)})})()`,
-        expected: 1,
-      },
-      {
-        asset: "game.js",
-        find: boutMayStartMatch[0],
-        replace: `if(K.playsOnline()&&!${boutMayStartMatch[1]}.mayStart(e,${boutMayStartMatch[2]}(e))&&!(globalThis.__legacyLocalBouts?.delete(e))){`,
         expected: 1,
       },
       // Cap horizon-view draw distance (HZ) to fogFar and cap dense grass tuft radius in jqe

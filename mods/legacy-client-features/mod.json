@@ -35,8 +35,38 @@
 		},
 		{
 			"asset": "game.js",
-			"find": ":K.meansOnline()?t>0?setTimeout(()=>AK(e,t-1,n),1500):n?.(`Not now`):(B.healParty(),n?.(null))",
-			"replace": ":(B.healParty(),n?.(null))",
+			"find": "playsOnline(){return this.cloud}meansOnline(){return this.shared&&!!this.session&&this.retryAt!==1/0}wildsDue(e){return this.playsOnline()?!(this.inChannel()&&this.region===e):!1}",
+			"replace": "playsOnline(){return!1}realPlaysOnline(){return this.cloud}meansOnline(){return!1}realOnline(){return this.shared&&!!this.session&&this.retryAt!==1/0}wildsDue(e){return this.realPlaysOnline()?!(this.inChannel()&&this.region===e):!1}",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "this.meansOnline()?Promise.resolve({why:`away`,text:M(`main.reconnecting`",
+			"replace": "this.realOnline()?Promise.resolve({why:`away`,text:M(`main.reconnecting`",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "parties:()=>K.meansOnline()?c2e??=new ube(u2e()):null",
+			"replace": "parties:()=>K.realOnline()?c2e??=new ube(u2e()):null",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "X6=()=>K.meansOnline()&&!K.inChannel()?M(`main.reconnecting`",
+			"replace": "X6=()=>K.realOnline()&&!K.inChannel()?M(`main.reconnecting`",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "errandsWait:()=>!K.inChannel()&&K.meansOnline()",
+			"replace": "errandsWait:()=>!K.inChannel()&&K.realOnline()",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "if(!K.inChannel())return K.meansOnline()?(n(!1,M(`main.counterOffline`",
+			"replace": "if(!K.inChannel())return K.realOnline()?(n(!1,M(`main.counterOffline`",
 			"expected": 1
 		},
 		{
@@ -143,30 +173,6 @@
 		},
 		{
 			"asset": "game.js",
-			"find": "function bJ(e,t=0){let n=$z.items[e],r=as(n?.item??``)||!!n&&S7.has(lle(z.region??``,n.id));if(zV.ask({op:r?`mine`:`take`,id:$z.items[e].id}))return;if(K.meansOnline())",
-			"replace": "function bJ(e,t=0){let n=$z.items[e],r=as(n?.item??``)||!!n&&S7.has(lle(z.region??``,n.id));if(zV.ask({op:r?`mine`:`take`,id:$z.items[e].id}))return;if(!1)",
-			"expected": 1
-		},
-		{
-			"asset": "game.js",
-			"find": "function zXe(e,t,n,r){if(e.item){if(wf(e.item)&&!K.meansOnline())",
-			"replace": "function zXe(e,t,n,r){if(e.item){if(wf(e.item))",
-			"expected": 1
-		},
-		{
-			"asset": "game.js",
-			"find": "else if(e.type===O.Catch&&e.item!==void 0&&wf(e.item))!K.fights.live&&!K.meansOnline()&&U.add(e.item)",
-			"replace": "else if(e.type===O.Catch&&e.item!==void 0&&wf(e.item))!K.fights.live&&U.add(e.item)",
-			"expected": 1
-		},
-		{
-			"asset": "game.js",
-			"find": "e.ball&&wf(e.ball)){let t=B.abil.fetcher();t>=0&&(!K.fights.live&&!K.meansOnline()&&U.add(e.ball)",
-			"replace": "e.ball&&wf(e.ball)){let t=B.abil.fetcher();t>=0&&(!K.fights.live&&U.add(e.ball)",
-			"expected": 1
-		},
-		{
-			"asset": "game.js",
 			"find": "if(dq()&&t?.id!==`snagBall`)return fq(),null;",
 			"replace": "if(!1)return fq(),null;",
 			"expected": 1
@@ -197,38 +203,8 @@
 		},
 		{
 			"asset": "game.js",
-			"find": "function _J(e){if(K.meansOnline())console.warn(`gift #",
-			"replace": "function _J(e){if(!1)console.warn(`gift #",
-			"expected": 1
-		},
-		{
-			"asset": "game.js",
-			"find": "!r&&!K.meansOnline()&&Gq(t,e.actor===void 0?0:B.tier[e.actor])",
-			"replace": "!r&&Gq(t,e.actor===void 0?0:B.tier[e.actor])",
-			"expected": 1
-		},
-		{
-			"asset": "game.js",
-			"find": "e.actor!==void 0&&!r&&!n&&!B.serverWild[e.actor]&&!K.meansOnline()&&hXe(e.actor)",
-			"replace": "e.actor!==void 0&&!r&&!n&&!B.serverWild[e.actor]&&hXe(e.actor)",
-			"expected": 1
-		},
-		{
-			"asset": "game.js",
-			"find": "e.power===ql.Coins&&t&&!K.meansOnline()&&Z.progress.pay",
-			"replace": "e.power===ql.Coins&&t&&Z.progress.pay",
-			"expected": 1
-		},
-		{
-			"asset": "game.js",
 			"find": "B.forageServed=uq(),B.partyServed=K.fights.on||K.meansOnline()",
 			"replace": "B.forageServed=!1,B.partyServed=!1",
-			"expected": 1
-		},
-		{
-			"asset": "game.js",
-			"find": "warm:()=>K.fights.on?(K.fights.heal(Gm.Fire,1),!0):K.meansOnline()",
-			"replace": "warm:()=>K.fights.on?(K.fights.heal(Gm.Fire,1),!0):!1",
 			"expected": 1
 		},
 		{
@@ -239,26 +215,8 @@
 		},
 		{
 			"asset": "game.js",
-			"find": "if(K.meansOnline()){let e=K.fights.odds(r,n.id);return e?ax(e,n.name):[M(`main.catchOddsWait`",
-			"replace": "if(!1){let e=K.fights.odds(r,n.id);return e?ax(e,n.name):[M(`main.catchOddsWait`",
-			"expected": 1
-		},
-		{
-			"asset": "game.js",
 			"find": "else if(!(t.t>=5.5&&dq())&&t.t>=5.5)",
 			"replace": "else if(!(t.t>=5.5&&!1)&&t.t>=5.5)",
-			"expected": 1
-		},
-		{
-			"asset": "game.js",
-			"find": "K.meansOnline()?kK():(B.healParty(),B.bond.rest())",
-			"replace": "(B.healParty(),B.bond.rest())",
-			"expected": 1
-		},
-		{
-			"asset": "game.js",
-			"find": "if(!(t.has(`wardrobe.v2`)||K.meansOnline()))",
-			"replace": "if(!t.has(`wardrobe.v2`))",
 			"expected": 1
 		},
 		{
@@ -281,18 +239,6 @@
 		},
 		{
 			"asset": "game.js",
-			"find": "take:(e,t,n,r,i)=>K.meansOnline()?dq()?(fq(),!0):(K.fights.edge",
-			"replace": "take:(e,t,n,r,i)=>!1?dq()?(fq(),!0):(K.fights.edge",
-			"expected": 1
-		},
-		{
-			"asset": "game.js",
-			"find": "B.serverDecides=K.playsOnline(),w0e(performance.now()),B.breed.remote=B.serverDecides||K.inChannel()",
-			"replace": "B.serverDecides=!1,w0e(performance.now()),B.breed.remote=B.serverDecides||K.inChannel()",
-			"expected": 1
-		},
-		{
-			"asset": "game.js",
 			"find": "n.hidden=e.supporter();let i=document.getElementById(`fpsmeter`)",
 			"replace": "n.hidden=!0;let i=document.getElementById(`fpsmeter`)",
 			"expected": 1
@@ -307,24 +253,6 @@
 			"asset": "game.js",
 			"find": "ask:e=>K.inChannel()?K.askPc({op:`move`,moves:e}):null",
 			"replace": "ask:()=>null",
-			"expected": 1
-		},
-		{
-			"asset": "game.js",
-			"find": "K.meansOnline()?r.uid?C6e(r.uid,a):M(`main.itIsNotThere`,`It is not there any more.`):(a?r.nick=a:delete r.nick,null)",
-			"replace": "(a?r.nick=a:delete r.nick,null)",
-			"expected": 1
-		},
-		{
-			"asset": "game.js",
-			"find": "if(K.meansOnline())return a.uid?!K.inChannel()||K.pcBusy()?M(`main.reconnecting`,`Reconnecting to the server… try again in a moment.`):(K.sendPc({op:`hold`,uid:a.uid,item:n}),null):M(`main.heldWait`,`One moment: that Pokémon is still being saved. Try again shortly.`);let o=a.item",
-			"replace": "if(!1)return a.uid?!K.inChannel()||K.pcBusy()?M(`main.reconnecting`,`Reconnecting to the server… try again in a moment.`):(K.sendPc({op:`hold`,uid:a.uid,item:n}),null):M(`main.heldWait`,`One moment: that Pokémon is still being saved. Try again shortly.`);let o=a.item",
-			"expected": 1
-		},
-		{
-			"asset": "game.js",
-			"find": "return K.meansOnline()?C6e(C$.of(e),r):(r?B.nick.set(e,r):B.nick.delete(e),e9(),R$(),null)",
-			"replace": "return (r?B.nick.set(e,r):B.nick.delete(e),e9(),R$(),null)",
 			"expected": 1
 		},
 		{
@@ -475,24 +403,6 @@
 			"asset": "game.js",
 			"find": "if(n.t+=t,n.t<0)continue;if(n.t>=n.life){this.puffs.splice(e,1);continue}",
 			"replace": "if(n.t+=t,n.t<0)continue;if(!(n.t<n.life)){this.puffs.splice(e,1);continue}",
-			"expected": 1
-		},
-		{
-			"asset": "game.js",
-			"find": "let n=C4(e);if(n!==null){w4(e,n,t);return}let r=M5(e);if(r&&b4.decides(r)&&K.inChannel()){b4.ready?(y4=t,b4.ask(e,r,G3.delete(e))):w4(e,Iy(`Not ready`,vB[e]?.name),t);return}",
-			"replace": "let n=C4(e);if(n!==null){w4(e,n,t);return}let r=M5(e);if(r&&b4.decides(r)&&K.inChannel()){if(b4.ready){y4=t,b4.ask(e,r,G3.delete(e));return}(globalThis.__legacyLocalBouts??=new Set).add(e)}",
-			"expected": 1
-		},
-		{
-			"asset": "game.js",
-			"find": "_4.delete(e),console.warn(`bout: ${M5(e)??e} not on the channel's roster at ${z.key}`),w4(e,Iy(`Not ready`,vB[e]?.name),t)",
-			"replace": "_4.delete(e),console.warn(`bout: ${M5(e)??e} not on the channel's roster at ${z.key} (falling back to local)`),(globalThis.__legacyLocalBouts??=new Set).add(e),t===`line`?(P5.take(e),T4(e,t)):(()=>{let _w=B;P5.request(e,()=>{if(B!==_w)return;let _n=C4(e);_n===null?T4(e,t):w4(e,_n,t)},_n=>{B===_w&&w4(e,_n,t)})})()",
-			"expected": 1
-		},
-		{
-			"asset": "game.js",
-			"find": "if(K.playsOnline()&&!b4.mayStart(e,M5(e))){",
-			"replace": "if(K.playsOnline()&&!b4.mayStart(e,M5(e))&&!(globalThis.__legacyLocalBouts?.delete(e))){",
 			"expected": 1
 		},
 		{
