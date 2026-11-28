@@ -275,7 +275,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       {
         asset: "wallstyles.js",
         find: wsAgainMatch[0],
-        replace: `again(e,t){if(this.dailyRepeats?.has(e)&&(t.at??-1)<this.day)return!0;let n=this.byId.get(e)?.repeat,r=Math.floor(Date.now()/864e5);return!n||n===\`once\`||t\.real===void 0?!1:n===\`daily\`?t\.real<r:Math\.floor\(\(t\.real\+3\)\/7\)<Math\.floor\(\(r\+3\)\/7\)\}`,
+        replace: `again(e,t){if(this.dailyRepeats?.has(e)&&(t.at??-1)<this.day)return!0;let n=this.byId.get(e)?.repeat,r=Math\.floor(Date\.now()/864e5);return!n||n===\`once\`||t\.real===void 0?!1:n===\`daily\`?t\.real<r:Math\.floor\(\(t\.real\+3\)\/7\)<Math\.floor\(\(r\+3\)\/7\)\}`,
         expected: 1,
       },
       {
@@ -608,20 +608,20 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       // Sync size and tier for remote players' Pokémon in world frames and examine/party-wild views
       {
         asset: "names.js",
-        find: "let o=e.moveFx.dome(t);o>=0&&t8(n,D.MShield,e.moveFx.field.move[o]);let s=e.moveFx.rideOf(t);s&&t8(n,D.MSurf,s)}",
-        replace: "let o=e.moveFx.dome(t);o>=0&&t8(n,D.MShield,e.moveFx.field.move[o]);let s=e.moveFx.rideOf(t);s&&t8(n,D.MSurf,s);let _sz=Math.round((e.size[t]??1)*100);_sz!==100&&t8(n,33,_sz),e.tier[t]&&t8(n,34,e.tier[t])}",
+        find: "let o=e.moveFx.dome(t);o>=0&&e8(n,D.MShield,e.moveFx.field.move[o]);let s=e.moveFx.rideOf(t);s&&e8(n,D.MSurf,s)}",
+        replace: "let o=e.moveFx.dome(t);o>=0&&e8(n,D.MShield,e.moveFx.field.move[o]);let s=e.moveFx.rideOf(t);s&&e8(n,D.MSurf,s);let _sz=Math.round((e.size[t]??1)*100);_sz!==100&&e8(n,33,_sz),e.tier[t]&&e8(n,34,e.tier[t])}",
         expected: 1,
       },
       {
         asset: "game.js",
-        find: "return r&&(e.hr.counterUntil[t]=i(T.MFlags)&bt.Counter?e.tick+1:0),!(i(T.MFlags)&bt.Burrowed)}",
-        replace: "return e.size[t]=i(33)?i(33)/100:1,e.tier[t]=i(34),r&&(e.hr.counterUntil[t]=i(T.MFlags)&bt.Counter?e.tick+1:0),!(i(T.MFlags)&bt.Burrowed)}",
+        find: "return r&&(e.hr.counterUntil[t]=i(T.MFlags)&St.Counter?e.tick+1:0),!(i(T.MFlags)&St.Burrowed)}",
+        replace: "return e.size[t]=i(33)?i(33)/100:1,e.tier[t]=i(34),r&&(e.hr.counterUntil[t]=i(T.MFlags)&St.Counter?e.tick+1:0),!(i(T.MFlags)&St.Burrowed)}",
         expected: 1,
       },
       {
         asset: "game.js",
-        find: "peeked:e=>{e.rec?Z6.show({...e.rec,national:Number(e.rec.national),level:Number(e.rec.level)},e.owner):Wq(null)}",
-        replace: "peeked:e=>{e.rec?Z6.show({...e.rec,national:Number(e.rec.national),level:Number(e.rec.level),tier:Number(e.rec.tier??0),size:Number(e.rec.size??1)},e.owner):Wq(null)}",
+        find: "peeked:e=>{e.rec?$6.show({...e.rec,national:Number(e.rec.national),level:Number(e.rec.level)},e.owner):Kq(null)}",
+        replace: "peeked:e=>{e.rec?$6.show({...e.rec,national:Number(e.rec.national),level:Number(e.rec.level),tier:Number(e.rec.tier??0),size:Number(e.rec.size??1)},e.owner):Kq(null)}",
         expected: 1,
       },
       {
@@ -633,7 +633,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       {
         asset: "game.js",
         find: "residentAt(e){let t=this.byActor.get(e),n=t===void 0?void 0:this.wilds.get(t);return n?.wire.res?{...n.wire.res,national:n.wire.national,level:n.wire.level,shiny:!!n.wire.shiny}:null}",
-        replace: "residentAt(e){let t=this.byActor.get(e),n=t===void 0?void 0:this.wilds.get(t);return n?.wire.res?{...n.wire.res,national:n.wire.national,level:n.wire.level,shiny:!!n.wire.shiny}:n?.wire.national?{rec:{national:n.wire.national,level:n.wire.level,shiny:!!n.wire.shiny,tier:Number(n.wire.tier??0),size:Number(n.wire.size??1),gender:n.wire.gender,nature:n.wire.nature,grades:Array.isArray(n.wire.grades)?n.wire.grades:[0,0,0,0,0,0]},owner:n.wire.owner??`Trainer`,uid:n.wire.id,national:n.wire.national,level:n.wire.level,shiny:!!n.wire.shiny}:null}",
+        replace: "residentAt(e){let t=this.byActor.get(e),n=t===void 0?void 0:this.wilds.get(t);return n?.wire.res?{...n.wire.res,national:n.wire.national,level:n.wire.level,shiny:!!n.wire.shiny}:n?.wire.national?{rec:{national:n.wire.national,level:n.wire.level,shiny:!!n.wire.shiny,tier:Number(n.wire.tier??0),size:Number(n.wire.size??1)},owner:n.wire.owner??`Trainer`,uid:n.wire.id,national:n.wire.national,level:n.wire.level,shiny:!!n.wire.shiny}:null}",
         expected: 1,
       },
     ],

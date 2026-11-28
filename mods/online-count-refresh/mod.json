@@ -2,8 +2,8 @@
   "patches": [
     {
       "asset": "game.js",
-      "find": "w4e=18e4",
-      "replace": "w4e=30e3",
+      "find": "T4e=18e4",
+      "replace": "T4e=30e3",
       "expected": 1
     },
     {
