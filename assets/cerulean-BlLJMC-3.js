@@ -1,0 +1,1 @@
+var e=`/assets/cerulean-CcBim_Kp.json`;export{e as default};

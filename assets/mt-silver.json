@@ -3686,15 +3686,15 @@
   },
   {
    "id": "stardust-cirque",
-   "x": 700,
-   "z": 716,
+   "x": 710.5,
+   "z": 714.5,
    "item": "stardust",
    "hidden": true
   },
   {
    "id": "nevermelt-peak",
-   "x": 660,
-   "z": 540,
+   "x": 649.5,
+   "z": 519.5,
    "item": "neverMeltIce"
   },
   {

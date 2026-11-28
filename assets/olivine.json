@@ -10395,8 +10395,8 @@
    "id": "lighthouse-dynamo",
    "kind": "machine",
    "at": [
-    116.5,
-    316.5
+    112.5,
+    325.5
    ],
    "hint": "The lighthouse's spare dynamo, gone cold. A jolt of electricity would run it and feed the lamp."
   }
@@ -10990,8 +10990,8 @@
    "id": "olivine-pier-posts",
    "name": "Old Pier Posts",
    "at": [
-    850,
-    706
+    835,
+    759
    ],
    "r": 10,
    "blurb": "A row of rotted posts leaning out of the bay, the stubs of some jetty from before anyone remembers."

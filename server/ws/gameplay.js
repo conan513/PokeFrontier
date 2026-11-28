@@ -737,30 +737,37 @@ function processGameplay(ctx, message) {
       if (type === "peek") {
         const targetId = String(message.id ?? "");
         const targetPlayer = room.get(message.id) ?? room.get(Number(message.id)) ?? room.get(targetId)
-          ?? [...room.values()].find(p => p.charId === targetId || p.name === targetId)
+          ?? [...room.values()].find(p => p.char?.id === targetId || p.char?.name === targetId || p.charId === targetId || p.name === targetId)
           ?? null;
-        const targetChar = targetPlayer?.charId
-          ? characters.get(targetPlayer.charId)
+        const targetCharId = targetPlayer?.char?.id || targetPlayer?.charId || null;
+        const targetChar = targetCharId
+          ? (characters.get(targetCharId) ?? targetPlayer?.char ?? null)
           : ([...characters.values()].find(c => c.id === targetId || c.name === targetId) || null);
-        const targetCharId = targetPlayer?.charId || targetChar?.id || null;
-        const ownerName = targetPlayer?.name || targetChar?.name || null;
+        const resolvedCharId = targetCharId || targetChar?.id || null;
+        const ownerName = targetPlayer?.char?.name || targetPlayer?.name || targetChar?.name || "Trainer";
         const slot = Number.isInteger(Number(message.slot)) ? Number(message.slot) : 0;
         const dex = Number(message.dex) || 0;
-        const saveRecord = targetCharId ? (saves.get(`${targetCharId}:MAIN`) ?? saves.get(targetCharId)) : null;
+        const saveRecord = resolvedCharId ? (saves.get(`${resolvedCharId}:MAIN`) ?? saves.get(resolvedCharId)) : null;
         const savedParty = Array.isArray(saveRecord?.data?.party) ? saveRecord.data.party : null;
         let rec = savedParty?.[slot] ?? null;
         if (dex > 0 && savedParty && Number(rec?.national) !== dex) {
           const byDex = savedParty.find(m => m && Number(m.national) === dex);
           if (byDex) rec = byDex;
         }
-        if (!rec && Array.isArray(targetPlayer?.party)) {
-          let tuple = targetPlayer.party[slot];
+        const liveParty = Array.isArray(targetPlayer?.party)
+          ? targetPlayer.party
+          : (Array.isArray(targetPlayer?.state?.party) ? targetPlayer.state.party : null);
+        if (!rec && liveParty) {
+          let tuple = liveParty[slot];
           if (dex > 0 && (!Array.isArray(tuple) || Number(tuple[0]) !== dex)) {
-            tuple = targetPlayer.party.find(p => Array.isArray(p) && Number(p[0]) === dex) ?? tuple;
+            tuple = liveParty.find(p => Array.isArray(p) && Number(p[0]) === dex) ?? tuple;
           }
           if (Array.isArray(tuple) && Number(tuple[0]) > 0) {
             rec = { national: Number(tuple[0]), level: Number(tuple[1]) || 1, shiny: Boolean(tuple[2]) };
           }
+        }
+        if (rec) {
+          rec = { ...rec, tier: Number(rec.tier ?? 0), size: Number(rec.size ?? 1) };
         }
         ws.send(JSON.stringify({ t: "peek", id: message.id, ok: Boolean(rec), rec: rec || null, owner: ownerName }));
         return;

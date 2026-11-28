@@ -15062,22 +15062,22 @@
   },
   {
    "id": "alph-stone",
-   "x": 232.5,
-   "z": 480.5,
+   "x": 390.5,
+   "z": 816.5,
    "item": "hardStone",
    "n": 2
   },
   {
    "id": "alph-hidden",
-   "x": 292.5,
-   "z": 520.5,
+   "x": 404.5,
+   "z": 848.5,
    "item": "moonStone",
    "hidden": true
   },
   {
    "id": "alph-ball",
-   "x": 228.5,
-   "z": 500.5,
+   "x": 400.5,
+   "z": 838.5,
    "item": "greatBall"
   },
   {
@@ -15123,8 +15123,8 @@
   },
   {
    "id": "lake-pearl",
-   "x": 358.5,
-   "z": 286.5,
+   "x": 388.5,
+   "z": 279.5,
    "item": "pearl",
    "hidden": true
   },
@@ -15910,8 +15910,8 @@
    "sacred": true,
    "name": "The Rim of Alph",
    "at": [
-    250,
-    432
+    408,
+    758
    ],
    "r": 14,
    "blurb": "From the rim you can see the whole basin: stone steps down to a row of ruined walls, and at the bottom, a dark opening in the cliff."
@@ -15920,8 +15920,8 @@
    "id": "violet-alph-chamber",
    "name": "The Alph Chambers",
    "at": [
-    256.5,
-    556.5
+    402.5,
+    856.5
    ],
    "r": 7,
    "blurb": "A dark mouth at the back of the Ruins, breathing cool air. Something in there is repeating a sound, letter by letter."
@@ -16060,8 +16060,8 @@
    "id": "violet-shifting-wall",
    "name": "The Shifting Wall",
    "at": [
-    244.5,
-    478.5
+    394.5,
+    830.5
    ],
    "r": 10,
    "blurb": "A low wall of carved letters. Some of them shift when you look away."
@@ -16112,8 +16112,8 @@
    "id": "alph-chambers",
    "back": "to-ruins",
    "at": [
-    256.5,
-    556.5
+    402.5,
+    856.5
    ],
    "to": "cave-alph-chambers",
    "toAt": [

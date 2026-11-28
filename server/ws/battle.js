@@ -89,6 +89,12 @@ function processBattle(ctx, message) {
             wire.facing = facing;
             wire.anim = anim;
             if (Number.isFinite(Number(entry[8]))) wire.hp = Math.max(0, Math.min(1, Number(entry[8])));
+            if (wire.hp <= 0) {
+              party.nativeWildIds.delete(wildId);
+              party.wilds.delete(wildId);
+              sendPartyWild({ t: "wd", out: [wildId] });
+              continue;
+            }
             present.add(wildId);
             positions.push([wildId, x, z, facing, anim, wire.by ?? "", wire.air ?? 0, wire.sh ?? 0, wire.hp ?? 1, wire.lk ?? 0, Number.isFinite(Number(entry[10])) ? Number(entry[10]) : undefined]);
           }
@@ -142,6 +148,12 @@ function processBattle(ctx, message) {
             const value = Number(message[source]);
             if (Number.isFinite(value)) wire[key] = value;
           }
+          if (wire.hp <= 0) {
+            party.nativeWildIds?.delete(wire.id);
+            party.wilds.delete(wire.id);
+            sendPartyWild({ t: "wd", out: [wire.id] });
+            return;
+          }
           const facing = Number(message.facing ?? message.f);
           if (Number.isFinite(facing)) wire.facing = facing;
           sendPartyWild({
@@ -164,6 +176,28 @@ function processBattle(ctx, message) {
             t: "wd",
             s: [[wire.id, wire.x, wire.z, wire.facing ?? 0, wire.anim ?? 0, wire.by ?? "", wire.air ?? 0, wire.sh ?? 0, wire.hp ?? 1, wire.lk ?? 0]],
           });
+          return;
+        }
+
+        if (message.op === "hit") {
+          const wire = party.wilds.get(String(message.id ?? ""));
+          if (!wire) return;
+          const move = Number(message.move ?? message.m);
+          const x = Number.isFinite(Number(message.x)) ? Number(message.x) : wire.x;
+          const z = Number.isFinite(Number(message.z)) ? Number(message.z) : wire.z;
+          const dx = Number.isFinite(Number(message.dx ?? message.d?.[0])) ? Number(message.dx ?? message.d?.[0]) : 0;
+          const dz = Number.isFinite(Number(message.dz ?? message.d?.[1])) ? Number(message.dz ?? message.d?.[1]) : 0;
+          const hp = Number(message.hp);
+          if (Number.isFinite(hp)) wire.hp = Math.max(0, Math.min(1, hp));
+          sendPartyWild({
+            t: "wd",
+            hit: [[wire.id, Number.isFinite(move) ? move : 0, x, z, dx, dz, wire.hp ?? 1]],
+          });
+          if (wire.hp <= 0) {
+            party.nativeWildIds?.delete(wire.id);
+            party.wilds.delete(wire.id);
+            sendPartyWild({ t: "wd", out: [wire.id] });
+          }
           return;
         }
 

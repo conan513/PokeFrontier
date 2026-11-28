@@ -23656,7 +23656,7 @@
    "kind": "route",
    "text": [
     "ROUTE 5",
-    "South: Saffron City.",
+    "South: Leaf Village and its Day Care, then Saffron City.",
     "North: Cerulean City."
    ]
   },
@@ -23666,7 +23666,8 @@
    "kind": "route",
    "text": [
     "ROUTE 5",
-    "South: Saffron City, the gate ahead."
+    "South: Saffron City, the gate ahead.",
+    "North: Leaf Village and its Day Care, then Cerulean City."
    ]
   },
   {

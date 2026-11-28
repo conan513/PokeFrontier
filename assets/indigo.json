@@ -14178,7 +14178,8 @@
    "z": 106.5,
    "text": [
     "Indigo Plateau",
-    "The Pokémon League. Where every journey in Kanto is meant to end, and most of them begin again."
+    "The Pokémon League. Where every journey in Kanto is meant to end, and most of them begin again.",
+    "The League's hall is up the steps to the north. The Elite Four and the Champion wait inside, for trainers with all sixteen Badges, Kanto's and Johto's. The Stadium on the plaza is for tournaments."
    ],
    "kind": "town"
   },
@@ -14261,7 +14262,8 @@
    "kind": "notice",
    "text": [
     "Indigo Stadium",
-    "Tournaments every day, with a prize pot for the top three. Sign up at the desk inside. All are welcome; no Badges asked."
+    "Tournaments every day, with a prize pot for the top three. Sign up at the desk inside. All are welcome; no Badges asked.",
+    "The Elite Four are not in here: they are in the League's hall, up the steps to the north."
    ]
   },
   {

@@ -8269,8 +8269,8 @@
   },
   {
    "id": "marine-pearl",
-   "x": 942.5,
-   "z": 700.5,
+   "x": 418.5,
+   "z": 720.5,
    "item": "pearl"
   },
   {
@@ -8822,8 +8822,8 @@
    "id": "moonfall-hollow",
    "name": "Moonfall Hollow",
    "at": [
-    780,
-    692
+    782,
+    702
    ],
    "r": 9,
    "blurb": "A cove sunk below the cliffs. The waves come in under the arch and the sand is cold even at noon."

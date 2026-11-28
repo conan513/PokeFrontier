@@ -62,7 +62,7 @@ try {
   const member = await connect(await register("B"));
   clients.push(member);
 
-  assert.equal(leader.welcome.wilds, undefined, "the server should not enable global server-managed wildlife");
+  assert.equal(leader.welcome.wilds, 0, "the server should keep global server-managed wildlife disabled");
 
   leader.ws.send(JSON.stringify({ t: "party", op: "invite", to: member.welcome.you }));
   const invitation = await waitFor(member.ws, member.messages, (message) => message.t === "party" && message.op === "invite", "party invitation");
@@ -137,6 +137,16 @@ try {
   const swingMember = waitFor(member.ws, member.messages, (message) => message.t === "wd" && message.sw?.[0]?.[0] === sharedWildId, "member shared wild swing");
   member.ws.send(JSON.stringify({ t: "wild", op: "swing", id: sharedWildId, move: 3, x: 12.5, z: 34.2, f: 1.2 }));
   await Promise.all([swingLeader, swingMember]);
+
+  const hitLeader = waitFor(leader.ws, leader.messages, (message) => message.t === "wd" && message.hit?.[0]?.[0] === sharedWildId, "leader shared wild hit");
+  const hitMember = waitFor(member.ws, member.messages, (message) => message.t === "wd" && message.hit?.[0]?.[0] === sharedWildId, "member shared wild hit");
+  member.ws.send(JSON.stringify({ t: "wild", op: "hit", id: sharedWildId, move: 3, x: 12.5, z: 34.2, dx: 0.6, dz: -0.8, hp: 0.25 }));
+  await Promise.all([hitLeader, hitMember]);
+
+  const faintLeader = waitFor(leader.ws, leader.messages, (message) => message.t === "wd" && message.out?.includes(sharedWildId), "leader shared wild removal");
+  const faintMember = waitFor(member.ws, member.messages, (message) => message.t === "wd" && message.out?.includes(sharedWildId), "member shared wild removal");
+  member.ws.send(JSON.stringify({ t: "wild", op: "pos", id: sharedWildId, x: 12.5, z: 34.2, hp: 0, facing: 1.75 }));
+  await Promise.all([faintLeader, faintMember]);
 
   console.log("Leader-generated party wildlife, late-join snapshot, and battle relay passed.");
 } finally {

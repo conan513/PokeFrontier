@@ -53,6 +53,9 @@
        for the keys' heavy words, both self-hosted (public/fonts, style.css): the page asks no font server for anything -->
   <link rel="preload" href="/fonts/jk-maru-gothic-m.woff" as="font" type="font/woff" crossorigin />
   <link rel="preload" href="/fonts/mplus-rounded-latin-800.woff2" as="font" type="font/woff2" crossorigin />
+  <!-- the phone's icons: a ligature font, so until it arrives every icon is its own name in letters.
+       It is asked for here, at load, rather than the first time the phone opens (phone.css declares it) -->
+  <link rel="preload" href="/fonts/material-symbols.woff2" as="font" type="font/woff2" crossorigin />
   <script type="module" crossorigin src="/assets/client-entry.js"></script>
 </head>
 <body>

@@ -48908,7 +48908,8 @@
    "z": 660.5,
    "text": [
     "Cinnabar Gym (closed)",
-    "The Leader has moved the Gym. Where? Riddle me this: it is hot, it is hollow, and you are standing on it."
+    "The Leader has moved the Gym. Where? Riddle me this: it is hot, it is hollow, and you are standing on it.",
+    "The way in is a cave at the volcano's foot, south of town by the Big Riddle Inn and the hot spring, not up on the rim."
    ],
    "kind": "notice"
   },
@@ -48917,7 +48918,7 @@
    "z": 784.5,
    "text": [
     "Cinnabar Gym",
-    "Leader: Blaine, the hotheaded quiz master! The Gym is inside the volcano, through the cave. Its door opens only to the key lost in the Pokémon Mansion's basement."
+    "Leader: Blaine, the hotheaded quiz master! The Gym is inside the volcano, and this is the way in: the cave mouth at the volcano's foot, a few steps from here, beside the Big Riddle Inn. Its door opens only to the key from the old mansion."
    ],
    "kind": "notice"
   },
@@ -49061,7 +49062,8 @@
    "z": 746.5,
    "text": [
     "The Volcano Trail",
-    "Up the ledges to the rim, then down the spiral into the crater bowl. The rocks are warm. Stay on the cut stairs."
+    "Up the ledges to the rim, then down the spiral into the crater bowl. The rocks are warm. Stay on the cut stairs.",
+    "The Gym is not up here: its cave is at the volcano's foot, by the hot spring and the Big Riddle Inn."
    ],
    "kind": "route"
   },
