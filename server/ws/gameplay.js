@@ -763,7 +763,16 @@ function processGameplay(ctx, message) {
             tuple = liveParty.find(p => Array.isArray(p) && Number(p[0]) === dex) ?? tuple;
           }
           if (Array.isArray(tuple) && Number(tuple[0]) > 0) {
-            rec = { national: Number(tuple[0]), level: Number(tuple[1]) || 1, shiny: Boolean(tuple[2]) };
+            rec = { national: Number(tuple[0]), level: Number(tuple[1]) || 1, shiny: Number(tuple[2] ?? 0) };
+          }
+          // Also try to inherit tier/size from the saved record if the live party
+          // tuple is compact (lacks tier/size) and a save record exists for this char
+          if (rec && saveRecord && (!rec.tier || !rec.size)) {
+            const savedParty = Array.isArray(saveRecord.data?.party) ? saveRecord.data.party : [];
+            const savedTuple = savedParty?.[slot];
+            if (Array.isArray(savedTuple) && Number(savedTuple[0]) === rec.national) {
+              rec = { ...rec, tier: Number(savedTuple.tier ?? 0), size: Number(savedTuple.size ?? 1) };
+            }
           }
         }
         if (rec) {
