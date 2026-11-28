@@ -1,0 +1,10 @@
+{
+	"patches": [
+		{
+			"asset": "game.js",
+			"find": "Dze=_k(sk.map(e=>e.p))",
+			"replace": "Dze=_k((sk.splice(1),sk).map(e=>e.p))",
+			"expected": 1
+		}
+	]
+}
