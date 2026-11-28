@@ -1,12 +1,12 @@
-import { mutedUsers, loginAttempts, accountCreationAttempts, rooms, activeNpcLocks } from "./state.js";
-import { setWeather } from "./utils.js";
+import { mutedUsers, loginAttempts, accountCreationAttempts, rooms, activeNpcLocks, regionWeather } from "./state.js";
+import { GAME_EPOCH } from "./config.js";
+import { getScheduledWeather, setWeather, WEATHER_CYCLE_MS } from "./utils.js";
+import { broadcastToAllRooms } from "./rooms.js";
 
-const weatherCycle = ["clear", "rain", "sun", "fog"];
-let weatherCycleIdx = 0;
-let weatherTick = 0;
+let weatherSlot = Math.floor((Date.now() - GAME_EPOCH) / WEATHER_CYCLE_MS);
 let cleanupInterval = null;
 
-export function startMaintenance() {
+export function startMaintenance(intervalMs = 30000) {
   cleanupInterval = setInterval(() => {
     const now = Date.now();
     for (const [user, until] of mutedUsers) {
@@ -28,15 +28,23 @@ export function startMaintenance() {
       if (now - lock.at > 600000) activeNpcLocks.delete(npcKey);
     }
 
-    // Dynamic Weather Engine rotation every 10 ticks (5 minutes)
-    weatherTick++;
-    if (weatherTick % 10 === 0) {
-      weatherCycleIdx = (weatherCycleIdx + 1) % weatherCycle.length;
-      const newSky = weatherCycle[weatherCycleIdx];
-      const activeRegions = new Set([...rooms.values()].filter((room) => room.size > 0).map((room) => room.region));
-      for (const region of activeRegions) setWeather(region, newSky);
+    const currentWeatherSlot = Math.floor((now - GAME_EPOCH) / WEATHER_CYCLE_MS);
+    if (currentWeatherSlot !== weatherSlot) {
+      weatherSlot = currentWeatherSlot;
+      const newSky = getScheduledWeather(now);
+      const knownRegions = new Set([
+        ...regionWeather.keys(),
+        ...[...rooms.values()].filter((room) => room.size > 0).map((room) => room.region),
+      ]);
+      for (const region of knownRegions) setWeather(region, newSky);
     }
-  }, 30000);
+
+    broadcastToAllRooms({ t: "clock", now });
+  }, intervalMs);
+  return () => {
+    if (cleanupInterval) clearInterval(cleanupInterval);
+    cleanupInterval = null;
+  };
 }
 
 export function setupGracefulShutdown(server) {

@@ -11,6 +11,8 @@
     "download:events": "node download-events.mjs",
     "test:client-assets": "node test-client-assets.mjs",
     "test:client-api": "node test-client-api-contract.mjs",
+    "test:party-sync": "node test-party-sync.mjs",
+    "test:world-sync": "node test-world-sync.mjs",
     "test:quest-rewards": "node test-quest-rewards.mjs",
     "test:hu-locale": "node test-hu-locale.mjs",
     "make:cert": "fish make-local-cert.sh",

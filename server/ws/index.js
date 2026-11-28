@@ -6,6 +6,7 @@ import { getUserRoles, getWeather } from "../utils.js";
 import { getPlayerInitialMarks, getActiveDigSites, getActiveRegionPiles, getRegionFarmCrops } from "../dig.js";
 import { handleWebSocketMessage } from "./handlers.js";
 import { grantCompletedQuestRewards } from "./quest-rewards.js";
+import { stopPartySync } from "./party-sync.js";
 
 let nextPlayerId = 1;
 
@@ -186,6 +187,7 @@ export function setupWebSocket(server, wss) {
     });
 
     ws.on("close", () => {
+      stopPartySync(ctx);
       const active = findActiveTrade(id);
       if (active) {
         activeTrades.delete(active.trade.id);

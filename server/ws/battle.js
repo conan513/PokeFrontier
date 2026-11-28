@@ -38,7 +38,7 @@ function processBattle(ctx, message) {
           const packet = JSON.stringify(payload);
           for (const member of party.members) {
             if (member.id === excludeId) continue;
-            if (!room.has(member.id)) continue;
+            if (member.place && party.wildsRegion && member.place !== party.wildsRegion) continue;
             if (member.ws.readyState === WebSocket.OPEN) member.ws.send(packet);
           }
         };
@@ -215,6 +215,12 @@ function processBattle(ctx, message) {
         if (message.op === "ball") {
           const wire = party.wilds.get(String(message.id ?? ""));
           if (wire && ownsWild(wire)) sendPartyWild({ t: "wild", op: "ball", id: message.id });
+          return;
+        }
+
+        if (message.op === "ballout") {
+          const wire = party.wilds.get(String(message.id ?? ""));
+          if (wire) sendPartyWild({ t: "wild", op: "ballout", id: wire.id }, id);
           return;
         }
 

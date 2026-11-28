@@ -2,6 +2,15 @@ import { users, tokens, accountCreationAttempts, regionWeather, weatherFamilies,
 import { GAME_EPOCH, GAME_DAY_MS, GAME_SEASON_MS, GAME_SEASONS } from "./config.js";
 import { broadcastToRoom } from "./rooms.js";
 
+const weatherCycle = ["clear", "rain", "sun", "fog"];
+export const WEATHER_CYCLE_MS = 5 * 60_000;
+
+export function getScheduledWeather(now = Date.now()) {
+  const slot = Math.floor((now - GAME_EPOCH) / WEATHER_CYCLE_MS);
+  const index = ((slot % weatherCycle.length) + weatherCycle.length) % weatherCycle.length;
+  return weatherCycle[index];
+}
+
 export function json(res, status, value) {
   res.writeHead(status, {
     "content-type": "application/json",
@@ -84,7 +93,7 @@ export function weatherValue(sky) {
 
 export function getWeather(region) {
   if (!regionWeather.has(region)) {
-    regionWeather.set(region, [0, 0]);
+    return weatherValue(getScheduledWeather());
   }
   return [...regionWeather.get(region)];
 }
