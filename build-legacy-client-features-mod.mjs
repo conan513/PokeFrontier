@@ -608,20 +608,20 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       // Sync size and tier for remote players' Pokémon in world frames and examine/party-wild views
       {
         asset: "names.js",
-        find: "let o=e.moveFx.dome(t);o>=0&&e8(n,D.MShield,e.moveFx.field.move[o]);let s=e.moveFx.rideOf(t);s&&e8(n,D.MSurf,s)}",
-        replace: "let o=e.moveFx.dome(t);o>=0&&e8(n,D.MShield,e.moveFx.field.move[o]);let s=e.moveFx.rideOf(t);s&&e8(n,D.MSurf,s);let _sz=Math.round((e.size[t]??1)*100);_sz!==100&&e8(n,33,_sz),e.tier[t]&&e8(n,34,e.tier[t])}",
+        find: "let o=e.moveFx.dome(t);o>=0&&e8(n,E.MShield,e.moveFx.field.move[o]);let s=e.moveFx.rideOf(t);s&&e8(n,E.MSurf,s)}",
+        replace: "let o=e.moveFx.dome(t);o>=0&&e8(n,E.MShield,e.moveFx.field.move[o]);let s=e.moveFx.rideOf(t);s&&e8(n,E.MSurf,s);let _sz=Math.round((e.size[t]??1)*100);_sz!==100&&e8(n,33,_sz),e.tier[t]&&e8(n,34,e.tier[t])}",
         expected: 1,
       },
       {
         asset: "game.js",
-        find: "return r&&(e.hr.counterUntil[t]=i(T.MFlags)&St.Counter?e.tick+1:0),!(i(T.MFlags)&St.Burrowed)}",
-        replace: "return e.size[t]=i(33)?i(33)/100:1,e.tier[t]=i(34),r&&(e.hr.counterUntil[t]=i(T.MFlags)&St.Counter?e.tick+1:0),!(i(T.MFlags)&St.Burrowed)}",
+        find: "return r&&(e.hr.counterUntil[t]=i(T.MFlags)&bt.Counter?e.tick+1:0),!(i(T.MFlags)&bt.Burrowed)}",
+        replace: "return e.size[t]=i(33)?i(33)/100:1,e.tier[t]=i(34),r&&(e.hr.counterUntil[t]=i(T.MFlags)&bt.Counter?e.tick+1:0),!(i(T.MFlags)&bt.Burrowed)}",
         expected: 1,
       },
       {
         asset: "game.js",
-        find: "peeked:e=>{e.rec?$6.show({...e.rec,national:Number(e.rec.national),level:Number(e.rec.level)},e.owner):Kq(null)}",
-        replace: "peeked:e=>{e.rec?$6.show({...e.rec,national:Number(e.rec.national),level:Number(e.rec.level),tier:Number(e.rec.tier??0),size:Number(e.rec.size??1)},e.owner):Kq(null)}",
+        find: "peeked:e=>{e.rec?o8.show({...e.rec,national:Number(e.rec.national),level:Number(e.rec.level)},e.owner):dY(null)}",
+        replace: "peeked:e=>{e.rec?o8.show({...e.rec,national:Number(e.rec.national),level:Number(e.rec.level),tier:Number(e.rec.tier??0),size:Number(e.rec.size??1)},e.owner):dY(null)}",
         expected: 1,
       },
       {
