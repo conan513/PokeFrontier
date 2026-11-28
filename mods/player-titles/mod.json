@@ -1,0 +1,16 @@
+{
+	"patches": [
+		{
+			"asset": "game.js",
+			"find": "this.ui.nameTag(e.id,Yd(e.name),Yd(e.user))",
+			"replace": "this.ui.nameTag(e.id,e.ti?Yd(e.ti)+` - `+Yd(e.name):Yd(e.name),Yd(e.user))",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "e.ti!==void 0&&(t.ti=e.ti||void 0)",
+			"replace": "e.ti!==void 0&&(t.ti=e.ti||void 0,t.tag?.remove(),t.tag=null)",
+			"expected": 1
+		}
+	]
+}

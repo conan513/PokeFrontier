@@ -115,6 +115,28 @@ async function run() {
     });
   }
 
+  function waitForMessage(messages, ws, predicate, timeoutMs = 2500) {
+    const existing = messages.find(predicate);
+    if (existing) return Promise.resolve(existing);
+    return new Promise((resolve, reject) => {
+      const timer = setTimeout(() => {
+        ws.removeListener("message", listener);
+        reject(new Error("Timed out waiting for broadcast message"));
+      }, timeoutMs);
+      const listener = (data) => {
+        try {
+          const parsed = JSON.parse(data.toString());
+          if (predicate(parsed)) {
+            clearTimeout(timer);
+            ws.removeListener("message", listener);
+            resolve(parsed);
+          }
+        } catch {}
+      };
+      ws.on("message", listener);
+    });
+  }
+
   // 4. Test Wardrobe: buy, dye, mix
   console.log("Testing Wardrobe functions...");
   const boughtWardrobe = await sendAndWait(wsA, { t: "wardrobe", op: "buy", item: "beret" }, m => m.t === "wardrobe" && m.op === "bought" && m.item === "beret");
@@ -184,6 +206,12 @@ async function run() {
   // Quest Title wear
   const wearTitle = await sendAndWait(wsA, { t: "quest", op: "wear", title: "Champion" }, m => m.t === "quest" && m.op === "worn");
   assert.strictEqual(wearTitle.title, "Champion", "Worn title should update");
+  const wornTitleRoster = await waitForMessage(
+    receivedB,
+    wsB,
+    message => message.t === "roster" && message.add?.some(player => player.char === charA && player.ti === "Champion"),
+  );
+  assert.ok(wornTitleRoster, "Other players should receive the worn title in the roster");
 
   // Prof. Oak story script (visit-oak)
   const oakNpc = await sendAndWait(wsA, { t: "npc", id: "oak", quest: "visit-oak" }, m => m.t === "npc" && m.id === "oak" && m.done);

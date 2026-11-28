@@ -98,6 +98,7 @@ export function setupWebSocket(server, wss) {
         place: player.place || player.state?.place || player.join?.place || currentRegion,
         look: player.state?.look ?? player.look ?? null,
         party: player.state?.party ?? player.party ?? null,
+        ti: charQuests.get(player.char?.id)?.wornTitle ?? null,
       })),
     }));
 

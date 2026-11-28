@@ -1,8 +1,12 @@
 import { WebSocket } from "ws";
-import { friends, activeTrades, activeDuels, activeParties, rooms } from "../state.js";
+import { friends, activeTrades, activeDuels, activeParties, rooms, charQuests } from "../state.js";
 import { findActiveParty, findActiveTrade, findActiveDuel, broadcastPartyState, roomFor } from "../rooms.js";
 import { getWeather } from "../utils.js";
 import { getRegionMarks, getActiveDigSites, getActiveRegionPiles, getRegionFarmCrops } from "../dig.js";
+
+function wornTitleFor(charId) {
+  return charQuests.get(charId)?.wornTitle ?? null;
+}
 
 export function handleBatchedFrames(ctx, message) {
   const { ws, room, id } = ctx;
@@ -90,6 +94,7 @@ export function handleMovement(ctx, message) {
               place: myPlace,
               look: message.look ?? null,
               party: message.party ?? null,
+              ti: wornTitleFor(charId),
             }],
           }));
           if (message.a) {
@@ -107,6 +112,7 @@ export function handleMovement(ctx, message) {
             place: otherPlace,
             look: other.state?.look ?? other.look ?? null,
             party: other.state?.party ?? other.party ?? null,
+            ti: wornTitleFor(other.char?.id),
           }],
         }));
         const otherA = other.lastA || other.state?.a || other.join?.a;
@@ -151,6 +157,7 @@ export function handleMovement(ctx, message) {
               place: player.place,
               look: player.look ?? char?.look ?? null,
               party: player.party ?? null,
+              ti: wornTitleFor(charId),
             }],
           });
           for (const [otherId, other] of room) {
@@ -280,6 +287,7 @@ export function handleMovement(ctx, message) {
             place: other.place || other.state?.place || currentRegion,
             look: other.look ?? other.state?.look ?? null,
             party: other.party ?? other.state?.party ?? null,
+            ti: wornTitleFor(other.char?.id),
           }));
           ws.send(JSON.stringify({ t: "roster", add: roomRoster }));
           for (const [otherId, other] of room) {
@@ -300,7 +308,7 @@ export function handleMovement(ctx, message) {
           }
           const inMsg = JSON.stringify({
             t: "roster",
-            add: [{ id, char: char.id, name: char.name, user: account.username, place: currentRegion, look: preservedLook, party: preservedParty }],
+            add: [{ id, char: char.id, name: char.name, user: account.username, place: currentRegion, look: preservedLook, party: preservedParty, ti: wornTitleFor(charId) }],
           });
           const inPoseMsg = playerEntry.lastA ? JSON.stringify({
             t: "f",

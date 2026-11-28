@@ -240,6 +240,23 @@ function processBattle(ctx, message) {
           charQuests.set(charId, charQuestState);
           saveMap("char-quests", charQuests);
           ws.send(JSON.stringify({ t: "quest", op: "worn", title: charQuestState.wornTitle }));
+          const player = room.get(id);
+          const rosterUpdate = JSON.stringify({
+            t: "roster",
+            add: [{
+              id,
+              char: charId,
+              name: char?.name,
+              user: account.username,
+              place: player?.place ?? currentRegion,
+              look: player?.look ?? player?.state?.look ?? char?.look ?? null,
+              party: player?.party ?? player?.state?.party ?? null,
+              ti: charQuestState.wornTitle,
+            }],
+          });
+          for (const [otherId, other] of room) {
+            if (otherId !== id && other.ws.readyState === WebSocket.OPEN) other.ws.send(rosterUpdate);
+          }
           return;
         }
         if (op === "step") {
