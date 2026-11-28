@@ -42,6 +42,7 @@ function processBattle(ctx, message) {
             if (member.ws.readyState === WebSocket.OPEN) member.ws.send(packet);
           }
         };
+        const ownsWild = (wire) => wire.by === id || (!wire.by && party.leader === id);
 
         if (message.op === "pull") {
           if (party.wilds?.size && (!party.wildsRegion || party.wildsRegion === currentRegion)) {
@@ -84,6 +85,8 @@ function processBattle(ctx, message) {
             if (!wire) continue;
             const [x, z, facing, anim] = entry.slice(1, 5).map(Number);
             if (![x, z, facing, anim].every(Number.isFinite)) continue;
+            present.add(wildId);
+            if (wire.by && wire.by !== id) continue;
             wire.x = x;
             wire.z = z;
             wire.facing = facing;
@@ -95,7 +98,6 @@ function processBattle(ctx, message) {
               sendPartyWild({ t: "wd", out: [wildId] });
               continue;
             }
-            present.add(wildId);
             positions.push([wildId, x, z, facing, anim, wire.by ?? "", wire.air ?? 0, wire.sh ?? 0, wire.hp ?? 1, wire.lk ?? 0, Number.isFinite(Number(entry[10])) ? Number(entry[10]) : undefined]);
           }
           const removed = [];
@@ -131,7 +133,12 @@ function processBattle(ctx, message) {
         if (message.op === "claim") {
           const wire = party.wilds.get(String(message.id ?? ""));
           if (!wire) return;
-          wire.by ??= id;
+          if (wire.by && wire.by !== id) {
+            ws.send(JSON.stringify({ t: "wd", add: [wire] }));
+            ws.send(JSON.stringify({ t: "wild", op: "busy", id: wire.id, by: wire.by }));
+            return;
+          }
+          wire.by = id;
           sendPartyWild({ t: "wd", add: [wire] });
           ws.send(JSON.stringify({ t: "wild", op: "claimed", id: wire.id, hp: wire.hp ?? 1 }));
           return;
@@ -140,6 +147,10 @@ function processBattle(ctx, message) {
         if (message.op === "pos") {
           const wire = party.wilds.get(String(message.id ?? ""));
           if (!wire) return;
+          if (!ownsWild(wire)) {
+            ws.send(JSON.stringify({ t: "wd", add: [wire] }));
+            return;
+          }
           for (const key of ["x", "z"]) {
             const value = Number(message[key]);
             if (Number.isFinite(value)) wire[key] = value;
@@ -165,7 +176,7 @@ function processBattle(ctx, message) {
 
         if (message.op === "swing") {
           const wire = party.wilds.get(String(message.id ?? ""));
-          if (!wire) return;
+          if (!wire || !ownsWild(wire)) return;
           const facing = Number(message.f ?? message.facing);
           if (Number.isFinite(facing)) wire.facing = facing;
           sendPartyWild({
@@ -181,7 +192,7 @@ function processBattle(ctx, message) {
 
         if (message.op === "hit") {
           const wire = party.wilds.get(String(message.id ?? ""));
-          if (!wire) return;
+          if (!wire || !ownsWild(wire)) return;
           const move = Number(message.move ?? message.m);
           const x = Number.isFinite(Number(message.x)) ? Number(message.x) : wire.x;
           const z = Number.isFinite(Number(message.z)) ? Number(message.z) : wire.z;
@@ -202,14 +213,15 @@ function processBattle(ctx, message) {
         }
 
         if (message.op === "ball") {
-          if (party.wilds.has(String(message.id ?? ""))) sendPartyWild({ t: "wild", op: "ball", id: message.id });
+          const wire = party.wilds.get(String(message.id ?? ""));
+          if (wire && ownsWild(wire)) sendPartyWild({ t: "wild", op: "ball", id: message.id });
           return;
         }
 
         if (message.op === "end") {
           const wildId = String(message.id ?? "");
           const wire = party.wilds.get(wildId);
-          if (!wire) return;
+          if (!wire || !ownsWild(wire)) return;
           if (message.why === "released") {
             if (wire.by === id) delete wire.by;
             sendPartyWild({ t: "wd", add: [wire] });

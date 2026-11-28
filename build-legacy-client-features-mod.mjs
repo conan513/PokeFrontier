@@ -204,6 +204,18 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
         replace: "this.draw(e,t),this.wilds.frame(e),syncLegacyPartyWilds(this),this.fights.frame(e),",
         expected: 1,
       },
+      {
+        asset: "game.js",
+        find: "i.wire.by&&!i.asked&&!this.host.mayTake?.(i.wire.by)",
+        replace: "i.wire.by&&!this.host.mayTake?.(i.wire.by)",
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: "mayTake:e=>{let t=this.host.world(),n=this.host.wd();return!!this.group?.members.some(t=>t.id===e)||!n.indoor&&!!n.wild?.(t.px[0],t.pz[0])}",
+        replace: "mayTake:e=>e===this.you",
+        expected: 1,
+      },
       // Reversed online gating: default playsOnline() & meansOnline() to !1 so gameplay runs client-side,
       // and preserve realOnline() / realPlaysOnline() only for genuine server-backed transport/UI checks.
       {

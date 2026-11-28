@@ -202,12 +202,25 @@ export function setupWebSocket(server, wss) {
       }
       const activePty = findActiveParty(id);
       if (activePty) {
+        const releasedWilds = [];
+        for (const wire of activePty.wilds?.values() ?? []) {
+          if (wire.by === id) {
+            delete wire.by;
+            releasedWilds.push(wire);
+          }
+        }
         activePty.members = activePty.members.filter(m => m.id !== id);
         if (activePty.members.length === 0) {
           activeParties.delete(activePty.id);
         } else {
           if (activePty.leader === id) activePty.leader = activePty.members[0].id;
           broadcastPartyState(activePty);
+          for (const wire of releasedWilds) {
+            const packet = JSON.stringify({ t: "wd", add: [wire] });
+            for (const member of activePty.members) {
+              if (member.ws.readyState === WebSocket.OPEN) member.ws.send(packet);
+            }
+          }
         }
       }
       // Release any active NPC / trainer battle locks held by this connection

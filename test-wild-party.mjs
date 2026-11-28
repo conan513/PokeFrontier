@@ -41,19 +41,36 @@ try {
   assert.equal(received.get("stranger").length, 0, "wild spawn should stay within the party");
 
   send("owner", ownerWs, { op: "claim", id: wildId });
+  assert.equal(activeParties.get(partyId).wilds.get(wildId).by, "owner", "the first claimant should become the encounter authority");
   send("party-mate", partyWs, { op: "claim", id: wildId });
-  assert(received.get("party-mate").some((message) => message.t === "wild" && message.op === "claimed" && message.id === wildId), "party mate should join the active encounter");
+  assert(received.get("party-mate").some((message) => message.t === "wild" && message.op === "busy" && message.id === wildId && message.by === "owner"), "a competing claimant should be told who owns the encounter");
+  assert.equal(received.get("party-mate").at(-2).add?.[0]?.by, "owner", "the competing client should receive the canonical owner state");
 
   send("stranger", strangerWs, { op: "claim", id: wildId });
   assert.equal(received.get("stranger").length, 0, "non-party player should not receive party encounter packets");
 
   send("party-mate", partyWs, { op: "pos", id: wildId, x: 11, z: 21, hp: 0.75 });
-  const syncedPosition = received.get("owner").findLast((message) => message.t === "wd" && message.s?.[0]?.[0] === wildId);
-  assert.deepEqual(syncedPosition.s[0].slice(1, 3), [11, 21], "party member position should synchronize to the claimer");
-  assert.equal(syncedPosition.s[0][8], 0.75, "party member HP update should synchronize");
+  assert.equal(activeParties.get(partyId).wilds.get(wildId).x, 10, "non-owner position updates must not overwrite the encounter");
+  assert.equal(activeParties.get(partyId).wilds.get(wildId).hp, 1, "non-owner HP updates must not overwrite the encounter");
 
+  send("owner", ownerWs, { op: "pos", id: wildId, x: 11, z: 21, hp: 0.75, facing: 1.5 });
+  const syncedPosition = received.get("party-mate").findLast((message) => message.t === "wd" && message.s?.[0]?.[0] === wildId);
+  assert.deepEqual(syncedPosition.s[0].slice(1, 3), [11, 21], "party mate should receive the owner's canonical position");
+  assert.equal(syncedPosition.s[0][8], 0.75, "party mate should receive the owner's canonical HP");
+
+  const swingsBeforeMember = received.get("owner").filter((message) => message.t === "wd" && message.sw?.[0]?.[0] === wildId).length;
   send("party-mate", partyWs, { op: "swing", id: wildId, move: 3, x: 11, z: 21, f: 1.5 });
-  assert(received.get("owner").some((message) => message.t === "wd" && message.sw?.[0]?.[0] === wildId), "party attack effect should synchronize");
+  assert.equal(received.get("owner").filter((message) => message.t === "wd" && message.sw?.[0]?.[0] === wildId).length, swingsBeforeMember, "non-owner attacks must not be relayed");
+  send("owner", ownerWs, { op: "swing", id: wildId, move: 3, x: 11, z: 21, f: 1.5 });
+  assert(received.get("party-mate").some((message) => message.t === "wd" && message.sw?.[0]?.[0] === wildId), "party mate should see the owner's attack effect");
+
+  const hitsBeforeMember = received.get("owner").filter((message) => message.t === "wd" && message.hit?.[0]?.[0] === wildId).length;
+  send("party-mate", partyWs, { op: "hit", id: wildId, move: 3, hp: 0.1 });
+  assert.equal(received.get("owner").filter((message) => message.t === "wd" && message.hit?.[0]?.[0] === wildId).length, hitsBeforeMember, "non-owner hit updates must not be relayed");
+  send("owner", ownerWs, { op: "hit", id: wildId, move: 3, hp: 0.5 });
+  assert.equal(activeParties.get(partyId).wilds.get(wildId).hp, 0.5, "owner hit updates should become canonical");
+  assert(received.get("party-mate").some((message) => message.t === "wd" && message.hit?.[0]?.[0] === wildId), "party mate should see the owner's hit effect");
+
   const swingsBeforeStranger = received.get("owner").filter((message) => message.t === "wd" && message.sw?.[0]?.[0] === wildId).length;
   send("stranger", strangerWs, { op: "swing", id: wildId, move: 4 });
   const swingsAfterStranger = received.get("owner").filter((message) => message.t === "wd" && message.sw?.[0]?.[0] === wildId).length;
@@ -62,6 +79,8 @@ try {
   send("party-mate", partyWs, { op: "end", id: wildId, why: "released" });
   assert(activeParties.get(partyId).wilds.has(wildId), "party member release should not remove the shared wild");
   assert.equal(activeParties.get(partyId).wilds.get(wildId).by, "owner", "party member release should keep the original claimer");
+  send("owner", ownerWs, { op: "end", id: wildId, why: "released" });
+  assert.equal(activeParties.get(partyId).wilds.get(wildId).by, undefined, "the encounter owner should be able to release the wild");
 } finally {
   activeParties.delete(partyId);
 }

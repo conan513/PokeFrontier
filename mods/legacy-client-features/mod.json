@@ -29,6 +29,18 @@
 		},
 		{
 			"asset": "game.js",
+			"find": "i.wire.by&&!i.asked&&!this.host.mayTake?.(i.wire.by)",
+			"replace": "i.wire.by&&!this.host.mayTake?.(i.wire.by)",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "mayTake:e=>{let t=this.host.world(),n=this.host.wd();return!!this.group?.members.some(t=>t.id===e)||!n.indoor&&!!n.wild?.(t.px[0],t.pz[0])}",
+			"replace": "mayTake:e=>e===this.you",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
 			"find": "playsOnline(){return this.cloud}meansOnline(){return this.shared&&!!this.session&&this.retryAt!==1/0}wildsDue(e){return this.playsOnline()?!(this.inChannel()&&this.region===e):!1}",
 			"replace": "playsOnline(){return!1}realPlaysOnline(){return this.cloud}meansOnline(){return!1}realOnline(){return this.shared&&!!this.session&&this.retryAt!==1/0}wildsDue(e){return this.realPlaysOnline()?!(this.inChannel()&&this.region===e):!1}",
 			"expected": 1

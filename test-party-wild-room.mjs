@@ -108,12 +108,12 @@ try {
   assert.equal(positionPacket.s[0][10], 12345, "party wild updates should preserve the leader frame timestamp");
 
   const sharedWildId = leaderWild.id;
-  const leaderClaim = waitFor(leader.ws, leader.messages, (message) => message.t === "wild" && message.op === "claimed" && message.id === sharedWildId, "leader wild claim");
-  leader.ws.send(JSON.stringify({ t: "wild", op: "claim", id: sharedWildId }));
-  await leaderClaim;
   const memberClaim = waitFor(member.ws, member.messages, (message) => message.t === "wild" && message.op === "claimed" && message.id === sharedWildId, "party member wild assist");
   member.ws.send(JSON.stringify({ t: "wild", op: "claim", id: sharedWildId }));
   await memberClaim;
+  const leaderBusy = waitFor(leader.ws, leader.messages, (message) => message.t === "wild" && message.op === "busy" && message.id === sharedWildId && message.by === member.welcome.you, "competing leader claim rejection");
+  leader.ws.send(JSON.stringify({ t: "wild", op: "claim", id: sharedWildId }));
+  await leaderBusy;
 
   const lateMember = await connect(await register("C"));
   clients.push(lateMember);
@@ -133,22 +133,47 @@ try {
   assert(facingLeader, "leader should receive the interacting party member wild facing");
   assert(facingMember, "party member should receive the canonical wild facing");
 
+  const memberStateCount = member.messages.filter((message) => message.t === "wd" && message.s?.[0]?.[0] === sharedWildId).length;
+  leader.ws.send(JSON.stringify({ t: "wild", op: "positions", list: [[sharedWildId, 99, 99, 0, 0, "", 0, 0, 0.9]] }));
+  await new Promise((resolve) => setTimeout(resolve, 50));
+  assert.equal(member.messages.filter((message) => message.t === "wd" && message.s?.[0]?.[0] === sharedWildId).length, memberStateCount, "leader snapshots must not overwrite a member-owned encounter");
+
   const swingLeader = waitFor(leader.ws, leader.messages, (message) => message.t === "wd" && message.sw?.[0]?.[0] === sharedWildId, "leader shared wild swing");
   const swingMember = waitFor(member.ws, member.messages, (message) => message.t === "wd" && message.sw?.[0]?.[0] === sharedWildId, "member shared wild swing");
   member.ws.send(JSON.stringify({ t: "wild", op: "swing", id: sharedWildId, move: 3, x: 12.5, z: 34.2, f: 1.2 }));
   await Promise.all([swingLeader, swingMember]);
+
+  const swingsBeforeLeader = leader.messages.filter((message) => message.t === "wd" && message.sw?.[0]?.[0] === sharedWildId).length;
+  leader.ws.send(JSON.stringify({ t: "wild", op: "swing", id: sharedWildId, move: 4, x: 99, z: 99, f: 0 }));
+  await new Promise((resolve) => setTimeout(resolve, 50));
+  assert.equal(leader.messages.filter((message) => message.t === "wd" && message.sw?.[0]?.[0] === sharedWildId).length, swingsBeforeLeader, "non-owner attack effects must not be relayed");
 
   const hitLeader = waitFor(leader.ws, leader.messages, (message) => message.t === "wd" && message.hit?.[0]?.[0] === sharedWildId, "leader shared wild hit");
   const hitMember = waitFor(member.ws, member.messages, (message) => message.t === "wd" && message.hit?.[0]?.[0] === sharedWildId, "member shared wild hit");
   member.ws.send(JSON.stringify({ t: "wild", op: "hit", id: sharedWildId, move: 3, x: 12.5, z: 34.2, dx: 0.6, dz: -0.8, hp: 0.25 }));
   await Promise.all([hitLeader, hitMember]);
 
+  const hitsBeforeLeader = leader.messages.filter((message) => message.t === "wd" && message.hit?.[0]?.[0] === sharedWildId).length;
+  leader.ws.send(JSON.stringify({ t: "wild", op: "hit", id: sharedWildId, move: 4, hp: 0.01 }));
+  await new Promise((resolve) => setTimeout(resolve, 50));
+  assert.equal(leader.messages.filter((message) => message.t === "wd" && message.hit?.[0]?.[0] === sharedWildId).length, hitsBeforeLeader, "non-owner damage must not be relayed");
+
   const faintLeader = waitFor(leader.ws, leader.messages, (message) => message.t === "wd" && message.out?.includes(sharedWildId), "leader shared wild removal");
   const faintMember = waitFor(member.ws, member.messages, (message) => message.t === "wd" && message.out?.includes(sharedWildId), "member shared wild removal");
   member.ws.send(JSON.stringify({ t: "wild", op: "pos", id: sharedWildId, x: 12.5, z: 34.2, hp: 0, facing: 1.75 }));
   await Promise.all([faintLeader, faintMember]);
 
-  console.log("Leader-generated party wildlife, late-join snapshot, and battle relay passed.");
+  const releaseSpawn = waitFor(leader.ws, leader.messages, (message) => message.t === "wd" && message.add?.some((wild) => wild.national === 133), "release test wild spawn");
+  leader.ws.send(JSON.stringify({ t: "wild", op: "call", national: 133, x: 22, z: 44 }));
+  const releaseWild = (await releaseSpawn).add.find((wild) => wild.national === 133);
+  const releaseClaim = waitFor(member.ws, member.messages, (message) => message.t === "wild" && message.op === "claimed" && message.id === releaseWild.id, "release test wild claim");
+  member.ws.send(JSON.stringify({ t: "wild", op: "claim", id: releaseWild.id }));
+  await releaseClaim;
+  const ownerReleased = waitFor(leader.ws, leader.messages, (message) => message.t === "wd" && message.add?.some((wild) => wild.id === releaseWild.id && !wild.by), "wild owner disconnect release");
+  member.ws.close();
+  await ownerReleased;
+
+  console.log("Single-owner party wildlife, spectator relay, rejected competing updates, and disconnect release passed.");
 } finally {
   for (const client of clients) client.ws.close();
 }
