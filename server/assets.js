@@ -128,7 +128,7 @@ export function safeStatic(req, res) {
 
   fs.stat(file, (err, stat) => {
     if (err || !stat.isFile()) {
-      if (pathname.startsWith("/assets/") || pathname.startsWith("/fonts/") || pathname.startsWith("/maps/") || pathname.endsWith(".json")) {
+      if (pathname.startsWith("/assets/") || pathname.startsWith("/fonts/") || pathname.startsWith("/maps/") || /^\/wallpapers\/[A-Za-z0-9_-]+\.webp$/.test(pathname) || pathname.endsWith(".json")) {
         const hashedAsset = pathname.startsWith("/assets/")
           && !/-\d+\.[^.]+$/.test(path.basename(pathname))
           && /-[A-Za-z0-9_-]{8}\.[^.]+$/.test(path.basename(pathname))
@@ -171,6 +171,7 @@ export function safeStatic(req, res) {
       ".css": "text/css; charset=utf-8",
       ".json": "application/json",
       ".png": "image/png",
+      ".webp": "image/webp",
       ".svg": "image/svg+xml",
       ".woff": "font/woff",
       ".jpg": "image/jpeg",
