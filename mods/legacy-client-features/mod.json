@@ -378,7 +378,7 @@
 		{
 			"asset": "game.js",
 			"find": "for(let e of B.clash.active)i(Gh(B,e));e&&i(e);for(let e of K.clashesShown())i(e);",
-			"replace": "for(let e of B.alash.active)B.alive[e.a]&&!B.dying[e.a]&&!B.inBall[e.a]&&B.alive[e.b]&&!B.dying[e.b]&&!B.inBall[e.b]&&i(Gh(B,e));e&&i(e);for(let e of K.clashesShown())(e.a===void  0||B.alive[e.a]&&!B.dying[e.a]&&!B.inBall[e.a])&&i(e);",
+			"replace": "for(let e of B.clash.active)B.alive[e.a]&&!B.dying[e.a]&&!B.inBall[e.a]&&B.alive[e.b]&&!B.dying[e.b]&&!B.inBall[e.b]&&i(Gh(B,e));e&&i(e);for(let e of K.clashesShown())(e.a===void 0||B.alive[e.a]&&!B.dying[e.a]&&!B.inBall[e.a])&&i(e);",
 			"expected": 1
 		},
 		{
@@ -389,7 +389,7 @@
 		},
 		{
 			"asset": "game.js",
-			"find": "function NZ(e,t,n){let r=n>=2?L.superEffective:n<1?L.notEffective:L.effective;aR(e.move,`hit`,{...t,rate:.94+Math.random()*.12}),R(r,t)||I.hit(e.power)}",
+			"find": "function NZ(e,t,n){let r=n>=2?L.superEffective:n<1?L.notEffective:L.effective;aR(e.move,`hit`,{...t,rate:.94+Math.random()*.12}),R(r,t)||I.hit(e.power)",
 			"replace": "function NZ(e,t,n){let r=n>=2?L.superEffective:n<1?L.notEffective:L.effective;aR(e.move,`hit`,{...t,rate:.94+Math.random()*.12});let _near=t?.x===void 0||(t.x-B.px[0])**2+(t.z-B.pz[0])**2<900;R(r,t)||(_near&&I.hit(e.power))}",
 			"expected": 1
 		},
