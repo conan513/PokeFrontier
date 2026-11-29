@@ -116,6 +116,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const frameWriteMatch = names.match(/let o=e\.moveFx\.dome\(t\);o>=0&&([\w$]+)\(n,([\w$]+)\.MShield,e\.moveFx\.field\.move\[o\]\);let s=e\.moveFx\.rideOf\(t\);s&&\1\(n,\2\.MSurf,s\)\}/);
   const frameReadMatch = game.match(/return r&&\(e\.hr\.counterUntil\[t\]=i\(([\w$]+)\.MFlags\)&([\w$]+)\.Counter\?e\.tick\+1:0\),!\(i\(\1\.MFlags\)&\2\.Burrowed\)\}/);
   const peekedMatch = game.match(/peeked:e=>\{e\.rec\?([\w$]+)\.show\(\{\.\.\.e\.rec,national:Number\(e\.rec\.national\),level:Number\(e\.rec\.level\)\},e\.owner\):([\w$]+)\(null\)\}/);
+  const phoneMapSpotMatch = game.match(/([\w$]+)\.clearMarkers\(`phone`\),\1\.addMarker\(`phone`,e\.x,e\.z,e\.label,\{region:e\.region,always:!0,rim:!0\}\),t&&\(\1\.setWaypoint\(e\.region,e\.x,e\.z\),([\w$]+)\.show\(`map`\)\)/);
 
   const realCareMatchFixed = realCareMatch?.[0]?.replace("this.meansOnline()", "this.realOnline()") ?? null;
   const realPartiesMatchFixed = realPartiesMatch?.[0]?.replace(`${realPartiesMatch[1]}.meansOnline()`, `${realPartiesMatch[1]}.realOnline()`) ?? null;
@@ -135,7 +136,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
     orderResetMatch, orderIdleMatch, hkItemToastMatch, ballBackMatch, pcSwapMatch,
     treeLitIdMatch, treeVFootMatch, treeBatchCullMatch,
     clashStepMatch, setWorldSpritesMatch, setWorldLoopClearMatch, clashAudioLoopMatch, clashQ4eGuardMatch, kzSynthDistMatch, puffsNanGuardMatch,
-    hzCapMatch, jqeGrassCapMatch, escFnMatch, frameWriteMatch, frameReadMatch, peekedMatch,
+    hzCapMatch, jqeGrassCapMatch, escFnMatch, frameWriteMatch, frameReadMatch, peekedMatch, phoneMapSpotMatch,
   }).filter(([, v]) => !v).map(([k]) => k);
   if (missingGame.length) {
     throw new Error(`Could not detect game.js anchors for legacy-client-features: ${missingGame.join(", ")}`);
@@ -506,6 +507,13 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
         asset: "game.js",
         find: partySignHideMatch[0],
         replace: "case`hide`:return this.draft.hide?delete this.draft.hide:this.draft.hide=1,this.h.mine()&&!this.h.off()&&!this.notLead()&&this.save(),!0;",
+        expected: 1,
+      },
+      // Phone outbreak/special spawn button: center the map on the marker instead of only setting a waypoint
+      {
+        asset: "game.js",
+        find: phoneMapSpotMatch[0],
+        replace: `${phoneMapSpotMatch[1]}.clearMarkers(\`phone\`),${phoneMapSpotMatch[1]}.addMarker(\`phone\`,e.x,e.z,e.label,{region:e.region,always:!0,rim:!0}),t&&(${phoneMapSpotMatch[2]}.show(\`map\`),${phoneMapSpotMatch[1]}.pointAt(e.region,e.x,e.z))`,
         expected: 1,
       },
       // Manual evolution: notify instead of auto-evolving on level-up/load
