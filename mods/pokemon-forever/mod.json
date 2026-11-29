@@ -71,19 +71,19 @@
     },
     {
       "asset": "game.js",
-      "find": "${`<a class=\"discord\" href=\"${Bie}\" target=\"_blank\" rel=\"noopener\">${M(`title.joinDiscord`,`Join the Discord`)}</a>`}",
+      "find": "${`<a class=\"discord\" href=\"${Uie}\" target=\"_blank\" rel=\"noopener\">${j(`title.joinDiscord`,`Join the Discord`)}</a>`}",
       "replace": "",
       "expected": 1
     },
     {
       "asset": "game.js",
-      "find": "<a href=\"${Kie}\" data-panel=\"${N(M(`title.panelCredits`,`Credits`))}\">${M(`title.credits`,`Credits`)}</a>",
+      "find": "<a href=\"${Yie}\" data-panel=\"${M(j(`title.panelCredits`,`Credits`))}\">${j(`title.credits`,`Credits`)}</a>",
       "replace": "",
       "expected": 1
     },
     {
       "asset": "game.js",
-      "find": "<a href=\"${Xie}\" target=\"_blank\" rel=\"noopener\" data-panel=\"${N(M(`title.supportCreator`,`Support the creator`))}\">${M(`title.supportCreator`,`Support the creator`)}</a>",
+      "find": "<a href=\"${$ie}\" target=\"_blank\" rel=\"noopener\" data-panel=\"${M(j(`title.supportCreator`,`Support the creator`))}\">${j(`title.supportCreator`,`Support the creator`)}</a>",
       "replace": "",
       "expected": 1
     },
@@ -113,7 +113,7 @@
     },
     {
       "asset": "game.js",
-      "find": "<label class=\"srvpick\">${M(`game-tab.server`,`Server`)}<select data-server></select></label>",
+      "find": "<label class=\"srvpick\">${j(`game-tab.server`,`Server`)}<select data-server></select></label>",
       "replace": "",
       "expected": 1
     }

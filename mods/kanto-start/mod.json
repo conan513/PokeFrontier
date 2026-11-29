@@ -2,20 +2,20 @@
 	"patches": [
 		{
 			"asset": "game.js",
-			"find": "Fk=gc.filter(e=>Pk.some(t=>t.set===e.id))",
-			"replace": "Fk=gc.filter(e=>e.id===`kanto`&&Pk.some(t=>t.set===e.id))",
+			"find": "Pk=gc.filter(e=>Nk.some(t=>t.set===e.id))",
+			"replace": "Pk=gc.filter(e=>e.id===`kanto`&&Nk.some(t=>t.set===e.id))",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "let n=Pk.filter(e=>e.set===t)",
-			"replace": "let n=Pk.filter(e=>e.set===t&&e.town===`Pallet Town`)",
+			"find": "let n=Nk.filter(e=>e.set===t);return{pages:[j(`opening.whichTown`",
+			"replace": "let n=Nk.filter(e=>e.set===t&&e.town===`Pallet Town`);return{pages:[j(`opening.whichTown`",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "Fk.length<2?{pages:[r,M(`opening.whereHeaded`,`And where are you headed? This balloon stops all over Kanto.`)],choice:g",
-			"replace": "Fk.length<1?{pages:[r,M(`opening.whereHeaded`,`And where are you headed? This balloon stops all over Kanto.`)],choice:g",
+			"find": "]:Pk.length<2?{pages:[r,j(`opening.whereHeaded`",
+			"replace": "]:Pk.length<1?{pages:[r,j(`opening.whereHeaded`",
 			"expected": 1
 		},
 		{
