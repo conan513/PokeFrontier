@@ -1173,14 +1173,37 @@ if (type === "road" || type === "exhibit") {
         if (op === "fell") {
           const player = room.get(id);
           const ms = 60_000;
-          if (player) player.downUntil = now + ms;
+          if (player) {
+            player.downUntil = now + ms;
+            player.downHelpMs = 0;
+            player.downHelpAt = 0;
+            player.downHelper = null;
+          }
           sendRoomDown({ t: "down", op: "fell", id, ms });
           return;
         }
         if (op === "help") {
           const target = room.get(message.id) ?? room.get(Number(message.id)) ?? room.get(String(message.id || ""));
-          if (target) {
-            sendRoomDown({ t: "down", op: "help", id: target.id, by: id, ms: 3000 });
+          if (target && target.downUntil) {
+            const elapsed = (target.downHelper === id && target.downHelpAt && (now - target.downHelpAt) <= 800)
+              ? (now - target.downHelpAt)
+              : 0;
+            if (!target.downHelpAt || (now - target.downHelpAt) > 800 || target.downHelper !== id) {
+              target.downHelpMs = target.downHelpMs && (now - target.downHelpAt) <= 800 ? target.downHelpMs : 0;
+            }
+            target.downHelpMs = (target.downHelpMs || 0) + elapsed;
+            target.downHelper = id;
+            target.downHelpAt = now;
+            if (elapsed > 0) target.downUntil += elapsed;
+            if (target.downHelpMs >= 5000) {
+              delete target.downUntil;
+              delete target.downHelpMs;
+              delete target.downHelpAt;
+              delete target.downHelper;
+              sendRoomDown({ t: "down", op: "up", id: target.id, by: id, how: "help" });
+            } else {
+              sendRoomDown({ t: "down", op: "help", id: target.id, by: id, ms: target.downHelpMs });
+            }
           }
           return;
         }
@@ -1188,13 +1211,21 @@ if (type === "road" || type === "exhibit") {
           const target = room.get(message.id) ?? room.get(Number(message.id)) ?? room.get(String(message.id || ""));
           if (target) {
             delete target.downUntil;
+            delete target.downHelpMs;
+            delete target.downHelpAt;
+            delete target.downHelper;
             sendRoomDown({ t: "down", op: "up", id: target.id, by: id, how: message.m || "heal" });
           }
           return;
         }
         if (op === "out") {
           const player = room.get(id);
-          if (player) delete player.downUntil;
+          if (player) {
+            delete player.downUntil;
+            delete player.downHelpMs;
+            delete player.downHelpAt;
+            delete player.downHelper;
+          }
           sendRoomDown({ t: "down", op: "gone", id });
           return;
         }

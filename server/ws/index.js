@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
 import { WebSocket } from "ws";
-import { tokens, users, characters, homeLeases, charQuests, activeTrades, activeDuels, activeParties, activeNpcLocks, formatQuestList, formatQuestUnlocks, rooms } from "../state.js";
-import { roomFor, broadcastPartyState, findActiveTrade, findActiveDuel, findActiveParty } from "../rooms.js";
+import { tokens, users, characters, homeLeases, charQuests, activeTrades, activeDuels, activeParties, activeNpcLocks, formatQuestList, formatQuestUnlocks, rooms, friends } from "../state.js";
+import { roomFor, broadcastPartyState, findActiveTrade, findActiveDuel, findActiveParty, presenceSockets, notifyPlayer } from "../rooms.js";
 import { getUserRoles, getWeather } from "../utils.js";
 import { getPlayerInitialMarks, getActiveDigSites, getActiveRegionPiles, getRegionFarmCrops } from "../dig.js";
 import { handleWebSocketMessage } from "./handlers.js";
@@ -18,12 +18,27 @@ export function setupWebSocket(server, wss) {
 
   wss.on("connection", (ws, req, url) => {
     if (url.pathname === "/api/presence") {
+      const pCharId = url.searchParams.get("c") ?? "";
+      const pProto = req.headers["sec-websocket-protocol"];
+      const pKey = Array.isArray(pProto) ? pProto.find((x) => x.startsWith("key.")) : String(pProto ?? "").split(",").map((x) => x.trim()).find((x) => x.startsWith("key."));
+      const pToken = pKey?.slice(4) ?? "";
+      const pAccount = tokens.get(pToken);
+      const pChar = characters.get(pCharId);
+      const entry = {
+        ws,
+        charId: pCharId,
+        user: pAccount?.username ?? pChar?.user ?? "",
+      };
+      presenceSockets.add(entry);
       ws.on("message", (raw) => {
         const text = raw.toString();
         try {
           const message = JSON.parse(text);
           if (message.t === "state") ws.send(JSON.stringify({ t: "presence-ok" }));
         } catch { }
+      });
+      ws.on("close", () => {
+        presenceSockets.delete(entry);
       });
       ws.send(JSON.stringify({ t: "presence" }));
       return;
@@ -72,6 +87,14 @@ export function setupWebSocket(server, wss) {
     }
 
     room.set(id, { id, ws, char, state: null });
+
+    // Notify friends that this trainer came online
+    const myFriends = friends.get(account.username) ?? friends.get(account.username.toLowerCase()) ?? [];
+    for (const f of myFriends) {
+      if (f?.state === "friend" && f.user && f.user.toLowerCase() !== account.username.toLowerCase()) {
+        notifyPlayer(f.user, { t: "online", user: account.username, name: char.name });
+      }
+    }
 
     const ctx = {
       ws,
@@ -259,6 +282,12 @@ export function setupWebSocket(server, wss) {
         if (other.ws.readyState === WebSocket.OPEN) {
           other.ws.send(JSON.stringify({ t: "roster", del: [id], out: [id], o: [id] }));
           other.ws.send(JSON.stringify({ t: "f", o: [id] }));
+        }
+      }
+      const myFriendsOff = friends.get(account.username) ?? friends.get(account.username.toLowerCase()) ?? [];
+      for (const f of myFriendsOff) {
+        if (f?.state === "friend" && f.user && f.user.toLowerCase() !== account.username.toLowerCase()) {
+          notifyPlayer(f.user, { t: "offline", user: account.username, name: char.name });
         }
       }
     });

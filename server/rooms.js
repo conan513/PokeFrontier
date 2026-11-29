@@ -1,6 +1,8 @@
 import { WebSocket } from "ws";
 import { rooms, activeTrades, activeParties, activeDuels } from "./state.js";
 
+export const presenceSockets = new Set();
+
 export function roomKeyFor(region, channel, eventId = "") {
   return eventId ? `${region}:ev:${eventId}` : `${region}:${channel}`;
 }
@@ -42,12 +44,20 @@ export function broadcastToAllRooms(payload) {
 export function notifyPlayer(charIdOrUser, payload) {
   const jsonStr = JSON.stringify(payload);
   const targetLower = String(charIdOrUser || "").toLowerCase();
+  if (!targetLower) return;
   for (const [, r] of rooms) {
     for (const [, p] of r) {
       if (p.char?.id?.toLowerCase() === targetLower || p.char?.user?.toLowerCase() === targetLower) {
         if (p.ws.readyState === WebSocket.OPEN) {
           p.ws.send(jsonStr);
         }
+      }
+    }
+  }
+  for (const entry of presenceSockets) {
+    if (entry.charId?.toLowerCase() === targetLower || entry.user?.toLowerCase() === targetLower) {
+      if (entry.ws.readyState === WebSocket.OPEN) {
+        entry.ws.send(jsonStr);
       }
     }
   }

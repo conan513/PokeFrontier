@@ -290,7 +290,10 @@ export async function handleWorldRoutes(req, res, url, body) {
   if (url.pathname === "/api/letters") {
     const account = auth(req);
     if (!account) { json(res, 401, { reason: "login required" }); return; }
-    const userLetters = letters.get(account.username) ?? [];
+    const lower = account.username.toLowerCase();
+    const userLetters = lower === account.username
+      ? (letters.get(lower) ?? [])
+      : [...(letters.get(lower) ?? []), ...(letters.get(account.username) ?? [])];
     json(res, 200, { ok: true, letters: userLetters });
     return;
   }
