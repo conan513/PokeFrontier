@@ -589,7 +589,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       {
         asset: "names.js",
         find: orderIdleMatch[0],
-        replace: `let f=this.nearestFoe(this.px\[e\],this.pz\[e\],2\.5,e\);if\(f>=0\){this.ordIdleT&&(this.ordIdleT[e]=0),this.partnerFight\(e,f,t,n\);return}if\(d>\.4\){this.ordIdleT&&(this.ordIdleT[e]=0),this.go\(e,s,c,Math\.min\(10,3+d\*3\),n,t\)}else{if(!this.formal&&this.battle<0&&this.arena<0){let _it=this.ordIdleT??=new Float32Array(this.ordMode.length);if((_it[e]+=t)>=3){_it[e]=0,this.orderActor\(e,{follow:!0},!1);return}}this.steer\(e,0,0,0,r,t\)}return}`,
+        replace: `let f=this.nearestFoe\(this\.px\[e\],this\.pz\[e\],2\.5,e\);if\(f>=0\){this.ordIdleT&&(this.ordIdleT\[e\]=0),this\.partnerFight\(e,f,t,n\);return}if\(d>\.4\){this.ordIdleT&&(this.ordIdleT\[e\]=0),this\.go\(e,s,c,Math\.min\(10,3+d\*3\),n,t\)}else{if(!this\.formal&&this\.battle<0&&this\.arena<0){let _it=this\.ordIdleT??=new Float32Array\(this\.ordMode\.length\);if((_it\[e\]+=\(t\))>=3){_it\[e\]=0,this\.orderActor\(e,\{follow:!0\},!1);return}}this\.steer\(e,0,0,0,r,t\)}return}`,
         expected: 1,
       },
       // Unified item gain popup toast (#lootfeed) for all obtained/found/crafted/harvested/quest items
