@@ -154,7 +154,7 @@
   };
   Object.setPrototypeOf(window.WebSocket, OrigWS);
   Object.defineProperty(window.WebSocket, 'prototype', { value: OrigWS.prototype, writable: false });
-  Object.assign(window.WebSocket, { CONNECTING: 0, OPEN: 1, CLOSING: 2, CLOSED: 3 });
+  // CONNECTING/OPEN/CLOSING/CLOSED are already inherited via setPrototypeOf — no Object.assign needed
 
   // ── Chat command: /hunt <national> ──────────────────────────────────────
   // Monitor the in-game chat input for /hunt command
