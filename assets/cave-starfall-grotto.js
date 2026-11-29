@@ -1,1 +1,0 @@
-var e=`/assets/cave-starfall-grotto.json`;export{e as default};

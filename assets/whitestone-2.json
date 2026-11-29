@@ -1,0 +1,3543 @@
+{
+ "about": "People of the whitestone region (content/world/whitestone.json): the Whitestone shelf and its ring, the Highland Ranch, the pasture and its herds, Clarity Lake and its lodge, Cinder Dell and the hermit’s hut, Quena Gorge, the Quena Passage, the Route 38 and Route 39 roads, Remoraid Mountain and its shore, and Clear Lake.",
+ "spots": {
+  "plaza": [
+   692,
+   438
+  ],
+  "pc-front": [
+   711.2,
+   433.6
+  ],
+  "mart-front": [
+   713.5,
+   437.5
+  ],
+  "flower-front": [
+   663,
+   494.5
+  ],
+  "studio-front": [
+   711.9,
+   493.5
+  ],
+  "lodge-front": [
+   733.8,
+   494.5
+  ],
+  "house-front": [
+   751.1,
+   438.5
+  ],
+  "shepherd-front": [
+   645.8,
+   493.5
+  ],
+  "ring-west": [
+   572,
+   448
+  ],
+  "ring-south": [
+   640,
+   586
+  ],
+  "ring-house-front": [
+   587,
+   429
+  ],
+  "tanner-front": [
+   587,
+   531
+  ],
+  "stair-east": [
+   822,
+   498
+  ],
+  "town-gate": [
+   846,
+   512
+  ],
+  "overlook": [
+   744,
+   397
+  ],
+  "ranch-front": [
+   429,
+   625.5
+  ],
+  "lake-shore": [
+   340,
+   782
+  ],
+  "lake-hut": [
+   360,
+   778
+  ],
+  "dell-rim": [
+   748,
+   210
+  ],
+  "dell-hut": [
+   747,
+   279
+  ],
+  "crater-rim": [
+   240,
+   182
+  ],
+  "crater-lodge": [
+   330,
+   225
+  ],
+  "painted-stones": [
+   574.5,
+   438.5
+  ],
+  "herd-field": [
+   219,
+   461
+  ],
+  "quena-mouth": [
+   206,
+   382
+  ],
+  "gorge-foot": [
+   140,
+   470
+  ],
+  "remoraid-shore": [
+   943,
+   466
+  ],
+  "route38-valley": [
+   940,
+   506
+  ],
+  "route39-mid": [
+   599.5,
+   699.5
+  ],
+  "shiro-door": [
+   629.5,
+   432.5
+  ],
+  "ishi-door": [
+   643.4,
+   433.1
+  ],
+  "kabe-door": [
+   655.2,
+   433.1
+  ],
+  "fude-door": [
+   667.7,
+   433.1
+  ],
+  "enogu-door": [
+   720.7,
+   433.5
+  ],
+  "oka-door": [
+   733.3,
+   432.1
+  ],
+  "shikkui-door": [
+   762.7,
+   432.6
+  ],
+  "kumo-door": [
+   775.4,
+   433.1
+  ],
+  "hoshi-door": [
+   633.2,
+   491.1
+  ],
+  "kage-door": [
+   691.1,
+   491.1
+  ],
+  "nuri-door": [
+   718.3,
+   490.9
+  ],
+  "enogu2-door": [
+   715.1,
+   412.1
+  ],
+  "oka2-door": [
+   728.3,
+   411.9
+  ],
+  "shikkui2-door": [
+   741.5,
+   411.5
+  ],
+  "lodge-door": [
+   704.8,
+   490.9
+  ],
+  "wsthouse-door": [
+   679.5,
+   433
+  ],
+  "ranch-door": [
+   432.5,
+   617
+  ],
+  "ring-door": [
+   587,
+   423
+  ],
+  "tanner-door": [
+   587.1,
+   525.1
+  ],
+  "cabin-door": [
+   943.1,
+   457.1
+  ],
+  "hut-door": [
+   363.2,
+   775.1
+  ],
+  "dell-door": [
+   747.3,
+   273.1
+  ],
+  "clarity-door": [
+   329.2,
+   219.1
+  ],
+  "ranch-road": [
+   448,
+   625
+  ],
+  "ring-lane": [
+   547,
+   450
+  ],
+  "whitestone-square": [
+   706,
+   458
+  ],
+  "whitestone-north": [
+   650,
+   438.5
+  ],
+  "whitestone-middle": [
+   740,
+   468.5
+  ],
+  "whitestone-south": [
+   700,
+   496.5
+  ],
+  "whitestone-hill-row": [
+   700,
+   417.5
+  ]
+ },
+ "people": [
+  {
+   "name": "Painter Hinako",
+   "id": "painter-hinako",
+   "look": "woman-blue-outfit",
+   "home": "studio-front",
+   "day": [
+    {
+     "at": 8,
+     "to": "plaza",
+     "roam": 3
+    },
+    {
+     "at": 11,
+     "to": "painted-stones",
+     "roam": 2
+    },
+    {
+     "at": 15,
+     "to": "overlook",
+     "roam": 2
+    },
+    {
+     "at": 19,
+     "to": "studio-front",
+     "in": true
+    }
+   ],
+   "talk": [
+    "[happy] You should have been here when the Smeargle came down off the pasture! A whole flock, tails dripping paint. They'd done the whole shelf before the shepherds got the dogs out.",
+    "See that pink on the Ranch wall? That's theirs. I've stopped scrubbing it. I think I like it.",
+    "Want to see what a Smeargle can really do with a brush? Go and look at the painted boulders on the ring road. Mind the wet paint."
+   ],
+   "say": [
+    "Ah, a visitor!",
+    "Hold still, I am mixing."
+   ],
+   "emotes": [
+    "happy",
+    "sweat"
+   ]
+  },
+  {
+   "name": "Florist Aya",
+   "id": "florist-aya",
+   "look": "woman-blue-outfit",
+   "home": "flower-front",
+   "day": [
+    {
+     "at": 9,
+     "to": "plaza",
+     "roam": 3
+    },
+    {
+     "at": 13,
+     "to": "flower-front"
+    },
+    {
+     "at": 18,
+     "to": "flower-front",
+     "in": true
+    }
+   ],
+   "talk": [
+    "Aren't they sweet? Short, tough little stems. That's the pasture wind for you, everything up there grows low.",
+    "[angry] A Smeargle ate half my lilies in one afternoon. Then it painted the rest! I still can't decide if I'm cross."
+   ],
+   "say": [
+    "Lilies today, sir?",
+    "Pretty, pretty."
+   ]
+  },
+  {
+   "name": "Shepherd Gunji",
+   "id": "shepherd-gunji",
+   "look": "old-man",
+   "home": "shepherd-front",
+   "day": [
+    {
+     "at": 6,
+     "to": "ring-west",
+     "roam": 4
+    },
+    {
+     "at": 10,
+     "to": "herd-field",
+     "roam": 6
+    },
+    {
+     "at": 16,
+     "to": "ring-west",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "shepherd-front",
+     "in": true
+    }
+   ],
+   "talk": [
+    "Watch the Stantler. When they lie down in the grass, put your coat on. They know the weather before the clouds do.",
+    "Give the Tauros room, will you? Proud and stupid, the lot of them. Leave them be and they'll leave you be.",
+    "My grandfather sheared Miltank right here on this shelf. Ranch is up the road now, but his old sheds are still standing."
+   ],
+   "say": [
+    "Quiet, quiet. You will spook the herd.",
+    "Hm."
+   ]
+  },
+  {
+   "name": "Ranch Hand Tomo",
+   "id": "ranch-tomo",
+   "look": "boy-blueshirt",
+   "home": "ranch-front",
+   "day": [
+    {
+     "at": 7,
+     "to": "ranch-front",
+     "roam": 5
+    },
+    {
+     "at": 12,
+     "to": "herd-field",
+     "roam": 3
+    },
+    {
+     "at": 17,
+     "to": "ring-south",
+     "roam": 3
+    },
+    {
+     "at": 20,
+     "to": "ranch-front",
+     "in": true
+    }
+   ],
+   "talk": [
+    "[sweat] I'm meant to count the whole herd, and I've only got one dog. Could you count the Stantler and the Tauros for me? Two of each would be a start.",
+    "If you see the Ecruteak man, tell him again: the bulls aren't for sale. The milk is. Half the valley drinks ours."
+   ],
+   "say": [
+    "Morning! Got a dog for me?",
+    "Watch the calves."
+   ]
+  },
+  {
+   "name": "Schoolkid Ren",
+   "id": "schoolkid-ren",
+   "look": "kid-explorer",
+   "home": "house-front",
+   "day": [
+    {
+     "at": 8,
+     "to": "plaza",
+     "roam": 4
+    },
+    {
+     "at": 12,
+     "to": "plaza",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "house-front",
+     "roam": 2
+    },
+    {
+     "at": 20,
+     "to": "house-front",
+     "in": true
+    }
+   ],
+   "talk": [
+    "Did you see the painted rocks? I counted nine colours on one! Teacher says a Smeargle can make any colour it wants, if it's got the paint.",
+    "Race you up the stair from the ring! Don't tell the Route 38 people, it's our secret."
+   ],
+   "say": [
+    "Battle me!",
+    "Ha!"
+   ],
+   "emotes": [
+    "happy"
+   ]
+  },
+  {
+   "name": "Traveller Mio",
+   "id": "traveller-mio",
+   "look": "woman-blue-ponytail",
+   "home": "lodge-front",
+   "day": [
+    {
+     "at": 9,
+     "to": "overlook",
+     "roam": 2
+    },
+    {
+     "at": 13,
+     "to": "stair-east",
+     "roam": 2
+    },
+    {
+     "at": 18,
+     "to": "lodge-front",
+     "in": true
+    }
+   ],
+   "talk": [
+    "My feet are killing me. I walked over the pass from Ecruteak. The Quena Passage is shorter than Route 38, if you can tell where the cold air's coming from.",
+    "[...] There's a crack in the spur behind the crater. The old shepherds say only the wind goes through it. I went in. It wasn't the wind I heard."
+   ],
+   "say": [
+    "Hello there.",
+    "Nice view, right?"
+   ]
+  },
+  {
+   "name": "Hermit Shin",
+   "id": "hermit-shin",
+   "look": "old-man-bald",
+   "home": "dell-hut",
+   "day": [
+    {
+     "at": 6,
+     "to": "dell-rim",
+     "roam": 2
+    },
+    {
+     "at": 11,
+     "to": "dell-hut"
+    },
+    {
+     "at": 17,
+     "to": "dell-rim",
+     "roam": 2
+    },
+    {
+     "at": 20,
+     "to": "dell-hut",
+     "in": true
+    }
+   ],
+   "talk": [
+    "The old tellers say the Dell was a tower once. Then fire took it, and three beasts ran off into the lakes and the mountains.",
+    "[!] Don't go down there in the dark. The ground's warm for a reason. Leave whatever's at the bottom of the hollow asleep.",
+    "They say Suicune came to drink at the clear water on the crater. I've sat there for years. I've seen the water."
+   ],
+   "say": [
+    "You have come a long way for a hermit.",
+    "Shh, the Dell listens."
+   ]
+  },
+  {
+   "name": "Fisher Ume",
+   "id": "fisher-ume",
+   "look": "woman-brown",
+   "home": "lake-hut",
+   "day": [
+    {
+     "at": 6,
+     "to": "lake-shore",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "lake-shore",
+     "roam": 2
+    },
+    {
+     "at": 18,
+     "to": "lake-hut",
+     "in": true
+    }
+   ],
+   "talk": [
+    "Lovely, isn't it? The Marill keep the mud stirred up and the Poliwag eat the bugs, so the reeds stay put.",
+    "You want to fish? Bring a rod. You want to swim? Bring a friend. And a second friend to keep the Wooper off you."
+   ],
+   "say": [
+    "Fine morning for it.",
+    "Bite?"
+   ]
+  },
+  {
+   "name": "Keeper Kenta",
+   "id": "keeper-kenta",
+   "look": "man-grey-green",
+   "home": "crater-lodge",
+   "day": [
+    {
+     "at": 7,
+     "to": "crater-rim",
+     "roam": 3
+    },
+    {
+     "at": 13,
+     "to": "crater-rim",
+     "roam": 2
+    },
+    {
+     "at": 18,
+     "to": "crater-lodge",
+     "in": true
+    }
+   ],
+   "talk": [
+    "Got a stone in your bag? Drop it in. On a still morning it looks like the bottom's coming up to meet it.",
+    "Some evenings something long and pale turns under the surface. Lapras, people tell me. I wouldn't swear to it. Come and watch with me one night."
+   ],
+   "say": [
+    "Watch your step on the rim.",
+    "Clear as day."
+   ]
+  },
+  {
+   "name": "Gate Guard Kaito",
+   "id": "gate-kaito",
+   "look": "guard",
+   "home": "town-gate",
+   "day": [
+    {
+     "at": 6,
+     "to": "town-gate"
+    },
+    {
+     "at": 20,
+     "to": "lodge-front",
+     "in": true
+    }
+   ],
+   "talk": [
+    "Mind the gate, the paint's still wet on the post. The painters keep it off the gate, mostly.",
+    "Taking the stair? It's two hundred steps the old way. The road's only a little longer, and your knees will thank you."
+   ],
+   "say": [
+    "Good day.",
+    "Keep moving, please."
+   ]
+  },
+  {
+   "name": "Mother Hanae",
+   "id": "mother-hanae",
+   "look": "woman-blonde",
+   "home": "house-front",
+   "day": [
+    {
+     "at": 7,
+     "to": "plaza",
+     "roam": 3
+    },
+    {
+     "at": 11,
+     "to": "ring-house-front",
+     "roam": 2
+    },
+    {
+     "at": 17,
+     "to": "house-front",
+     "in": true
+    }
+   ],
+   "talk": [
+    "[angry] Did you see my boys on the painted rocks? The teacher says the paint's poisonous. Then she eats the lunches they bring her.",
+    "My husband's up at the Ranch with the calves. He'll be back when they're done, and you can't hurry a calf."
+   ],
+   "say": [
+    "Good morning!",
+    "Boys!"
+   ]
+  },
+  {
+   "name": "Researcher Oda",
+   "id": "researcher-oda",
+   "look": "scientist",
+   "home": "painted-stones",
+   "day": [
+    {
+     "at": 8,
+     "to": "painted-stones",
+     "roam": 2
+    },
+    {
+     "at": 13,
+     "to": "herd-field",
+     "roam": 4
+    },
+    {
+     "at": 18,
+     "to": "ring-house-front",
+     "in": true
+    }
+   ],
+   "talk": [
+    "Forty-one colours so far! But this blue... it doesn't come from any flower I know. Have you seen a flower this blue anywhere?",
+    "I don't think Smeargle paint for fun. They're marking the spots they want left alone. The rest of us are just in the way."
+   ],
+   "say": [
+    "Excuse me, I am counting.",
+    "Hmm, purple."
+   ]
+  },
+  {
+   "name": "Grandma Fumi",
+   "id": "grandma-fumi",
+   "look": "old-woman",
+   "home": "house-front",
+   "day": [
+    {
+     "at": 9,
+     "to": "plaza",
+     "roam": 2
+    },
+    {
+     "at": 15,
+     "to": "tanner-front",
+     "roam": 2
+    },
+    {
+     "at": 19,
+     "to": "house-front",
+     "in": true
+    }
+   ],
+   "talk": [
+    "When I was a girl the ring road was all mud. Then the stones came up out of the ground, and someone said, well, there's a road.",
+    "Eat something, dear. You look like the herd ran past you and didn't stop."
+   ],
+   "say": [
+    "Hello, dear.",
+    "Sit down, sit down."
+   ]
+  },
+  {
+   "name": "Pilgrim Sora",
+   "id": "pilgrim-sora",
+   "look": "backpacker",
+   "home": "overlook",
+   "day": [
+    {
+     "at": 7,
+     "to": "overlook",
+     "roam": 2
+    },
+    {
+     "at": 12,
+     "to": "lodge-front"
+    },
+    {
+     "at": 16,
+     "to": "overlook",
+     "roam": 2
+    },
+    {
+     "at": 20,
+     "to": "lodge-front",
+     "in": true
+    }
+   ],
+   "talk": [
+    "Have you been to the overlook? You can see Mount Quena's peak over the pasture. Once you've seen it, you'll want to climb it.",
+    "[happy] I'm walking all of Johto this summer, one town at a time. Don't tell the others, but Whitestone's my favourite yet."
+   ],
+   "say": [
+    "Beautiful, isn’t it?",
+    "Hi there."
+   ]
+  },
+  {
+   "name": "Lake Warden Ito",
+   "id": "lake-warden-ito",
+   "look": "man-green-jacket",
+   "home": "remoraid-shore",
+   "day": [
+    {
+     "at": 6,
+     "to": "remoraid-shore",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "route38-valley",
+     "roam": 4
+    },
+    {
+     "at": 18,
+     "to": "remoraid-shore",
+     "in": true
+    }
+   ],
+   "talk": [
+    "Seen the Remoraid in the shallows? They come up every spring to spit at each other. Don't try grabbing one in the reeds, they're slippery and cross.",
+    "There's a ledge up on the mountain over the lake that looks out on the whole valley. Nobody goes now. The path's fallen in."
+   ],
+   "say": [
+    "Careful on the shore.",
+    "Fish are biting."
+   ]
+  },
+  {
+   "name": "Tanner Kenji",
+   "id": "tanner-kenji",
+   "look": "man-brown-suit",
+   "home": "tanner-front",
+   "day": [
+    {
+     "at": 7,
+     "to": "tanner-front"
+    },
+    {
+     "at": 13,
+     "to": "ring-south",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "tanner-front",
+     "in": true
+    }
+   ],
+   "talk": [
+    "Feel this. Miltank hide. Best leather in Johto, takes the dye and doesn't stink when it's wet. It's all in the lime.",
+    "Going down Route 39? Ask the shepherds about the Olivine hides. Not as good as mine, but they pay better."
+   ],
+   "say": [
+    "Leather and lime, lad.",
+    "Mind the vats."
+   ]
+  },
+  {
+   "name": "Mason Hanzo",
+   "id": "whitestone-hanzo",
+   "look": "man-orange-jacket",
+   "home": "ishi-door",
+   "day": [
+    {
+     "at": 7,
+     "to": "plaza",
+     "roam": 4
+    },
+    {
+     "at": 11,
+     "to": "mart-front",
+     "roam": 3
+    },
+    {
+     "at": 15,
+     "to": "ring-west",
+     "roam": 4
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "The stones here come up out of the ground by themselves, Fumi says. That's why I never run out of work. Or back pain.",
+    "The Smeargle have walked paint into every joint of the paving by the Mart. I've given up. I call it a mosaic now."
+   ],
+   "say": [
+    "Mind the paving.",
+    "Hup."
+   ],
+   "emotes": [
+    "sweat"
+   ]
+  },
+  {
+   "name": "Kozue",
+   "id": "whitestone-kozue",
+   "look": "girl-pigtails",
+   "home": "fude-door",
+   "day": [
+    {
+     "at": 8,
+     "to": "plaza",
+     "roam": 5
+    },
+    {
+     "at": 12,
+     "to": "painted-stones",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "house-front",
+     "roam": 4
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Dad makes brushes and I'm not allowed to touch any of them. So I draw on the window with my finger.",
+    "[happy] Hinako gave me a brush with three hairs on it. It's the best one I own."
+   ],
+   "say": [
+    "Look at my drawing!"
+   ],
+   "emotes": [
+    "happy",
+    "idea"
+   ]
+  },
+  {
+   "name": "Taro",
+   "id": "whitestone-taro",
+   "look": "boy-blond",
+   "home": "kage-door",
+   "day": [
+    {
+     "at": 6,
+     "to": "mart-front",
+     "roam": 3
+    },
+    {
+     "at": 9,
+     "to": "lodge-front",
+     "roam": 3
+    },
+    {
+     "at": 13,
+     "to": "plaza",
+     "roam": 5
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[sweat] Every house on the shelf wants its bread before seven, and every house is up a different step. Do you know how many steps that is?",
+    "The Lodge always gets the heaviest basket. Sayo says guests eat twice as much on a holiday."
+   ],
+   "say": [
+    "Out of the way, please!",
+    "Basket coming through."
+   ],
+   "emotes": [
+    "sweat"
+   ]
+  },
+  {
+   "name": "Auntie Natsu",
+   "id": "whitestone-natsu",
+   "look": "woman-brown",
+   "home": "enogu-door",
+   "day": [
+    {
+     "at": 8,
+     "to": "flower-front",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "plaza",
+     "roam": 4
+    },
+    {
+     "at": 16,
+     "to": "lodge-front",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[angry] I told Hinako there are Smeargle on my roof. She said how lovely. They are not lovely, they are on my roof.",
+    "If a small round tail goes over my fence, it wasn't me who fed it."
+   ],
+   "say": [
+    "Shoo!",
+    "My roof!"
+   ],
+   "emotes": [
+    "angry",
+    "sweat"
+   ]
+  },
+  {
+   "name": "Old Isamu",
+   "id": "whitestone-isamu",
+   "look": "old-man-bald",
+   "home": "oka-door",
+   "day": [
+    {
+     "at": 7,
+     "to": "mart-front",
+     "roam": 2
+    },
+    {
+     "at": 12,
+     "to": "house-front",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "plaza",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I sit by the Mart and watch who comes up the stair. You came up it slowly. That's wise.",
+    "Gunji and I used to race Tauros calves when we were boys. Neither of us won. The calves did."
+   ],
+   "say": [
+    "Sit a while.",
+    "Hm."
+   ],
+   "emotes": [
+    "silence"
+   ]
+  },
+  {
+   "name": "Plasterer Yasu",
+   "id": "whitestone-yasu",
+   "look": "man-orange-shirt",
+   "home": "shikkui-door",
+   "day": [
+    {
+     "at": 7,
+     "to": "shikkui2-door"
+    },
+    {
+     "at": 10,
+     "to": "plaza",
+     "roam": 4
+    },
+    {
+     "at": 14,
+     "to": "ring-west",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[angry] Wet plaster and a Smeargle, that's my whole year. Look at the wall. Four toes, every print.",
+    "Come by when it's dry and I'll show you which paw prints are the old ones. Some of them are from before I started."
+   ],
+   "say": [
+    "Don't touch that wall!",
+    "Wet plaster!"
+   ],
+   "emotes": [
+    "angry"
+   ]
+  },
+  {
+   "name": "Hibiki",
+   "id": "whitestone-hibiki",
+   "look": "boy-brown",
+   "home": "kumo-door",
+   "day": [
+    {
+     "at": 8,
+     "to": "plaza",
+     "roam": 5
+    },
+    {
+     "at": 12,
+     "to": "painted-stones",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "house-front",
+     "roam": 5
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Gran has wool in every drawer. I put my hand in one and a sock came out that wasn't a sock.",
+    "I'm collecting pebbles from the ring road. The painted ones count double."
+   ],
+   "say": [
+    "Pebbles!",
+    "Catch me!"
+   ],
+   "emotes": [
+    "happy",
+    "surprise"
+   ]
+  },
+  {
+   "name": "Decorator Masa",
+   "id": "whitestone-masa",
+   "look": "man-brown-suit",
+   "home": "nuri-door",
+   "day": [
+    {
+     "at": 7,
+     "to": "house-front"
+    },
+    {
+     "at": 9,
+     "to": "flower-front",
+     "roam": 3
+    },
+    {
+     "at": 13,
+     "to": "plaza",
+     "roam": 4
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[angry] I painted my own door green on Monday. It's been pink since Tuesday. Pink!",
+    "I'd ask the Smeargle to leave it alone, but they don't seem to hear anything but their own brushes."
+   ],
+   "say": [
+    "Pink again.",
+    "Green, I said."
+   ],
+   "emotes": [
+    "angry",
+    "sweat"
+   ]
+  },
+  {
+   "name": "Stargazer Sumire",
+   "id": "whitestone-sumire",
+   "look": "woman-blue-ponytail",
+   "home": "hoshi-door",
+   "day": [
+    {
+     "at": 10,
+     "to": "plaza",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "overlook",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "overlook",
+     "roam": 2
+    },
+    {
+     "at": 22,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I carry a blanket up to the overlook and wait for the sky to clear. Sora is always up there already, asleep. I've never heard anyone sleep so loudly.",
+    "My Hoothoot stays up with me. It gets all the credit for the good nights."
+   ],
+   "say": [
+    "Clear skies tonight?",
+    "Shh, listen."
+   ],
+   "emotes": [
+    "idea",
+    "music"
+   ],
+   "pet": {
+    "national": 163,
+    "level": 14
+   }
+  },
+  {
+   "name": "Maid Kaoru",
+   "id": "whitestone-kaoru",
+   "look": "woman-apron",
+   "home": "lodge-door",
+   "day": [
+    {
+     "at": 8,
+     "to": "lodge-front",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "plaza",
+     "roam": 4
+    },
+    {
+     "at": 16,
+     "to": "lodge-front",
+     "roam": 3
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "The pasture window room again? Sayo gives it to anyone who looks tired, and half the guests do.",
+    "[sweat] I changed those sheets this morning. By noon there was a Pidgey on the pillow."
+   ],
+   "say": [
+    "Fresh towels!",
+    "Shoo, Pidgey."
+   ],
+   "emotes": [
+    "sweat"
+   ],
+   "pet": {
+    "national": 16,
+    "level": 10
+   }
+  },
+  {
+   "name": "Shopper Eri",
+   "id": "whitestone-eri",
+   "look": "woman-pink-dress",
+   "home": "shiro-door",
+   "day": [
+    {
+     "at": 9,
+     "to": "mart-front",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "plaza",
+     "roam": 4
+    },
+    {
+     "at": 15,
+     "to": "flower-front",
+     "roam": 3
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I came out for one thing and I've bought seven. The Mart does that to me.",
+    "Chiyo gives my kids a biscuit whenever they pass her window. I've stopped saying no."
+   ],
+   "say": [
+    "One more thing.",
+    "Where's my list?"
+   ],
+   "emotes": [
+    "question",
+    "happy"
+   ]
+  },
+  {
+   "name": "Courier Shun",
+   "id": "whitestone-shun",
+   "look": "guard",
+   "home": "wsthouse-door",
+   "day": [
+    {
+     "at": 6,
+     "to": "mart-front",
+     "roam": 2
+    },
+    {
+     "at": 10,
+     "to": "town-gate",
+     "roam": 3
+    },
+    {
+     "at": 14,
+     "to": "ranch-road",
+     "roam": 2
+    },
+    {
+     "at": 18,
+     "to": "plaza",
+     "roam": 3
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[sweat] Letters for the Ranch, parcels for the Lodge, and one for Gen that he won't open. Every single day.",
+    "I run both roads, Route 38 and Route 39. The Olivine way is flatter and has more bugs."
+   ],
+   "say": [
+    "Parcel!",
+    "Late again."
+   ],
+   "emotes": [
+    "sweat"
+   ]
+  },
+  {
+   "name": "Tetsu",
+   "id": "whitestone-tetsu",
+   "look": "boy-redhair",
+   "home": "ishi-door",
+   "day": [
+    {
+     "at": 8,
+     "to": "plaza",
+     "roam": 5
+    },
+    {
+     "at": 12,
+     "to": "town-gate",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "stair-east",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I'm going to be a Hiker like Jun on Route 38. I've got the boots. I'm still waiting on the legs.",
+    "Race you to the stair! No, I can't. Mum says lunch."
+   ],
+   "say": [
+    "Hiker Tetsu!",
+    "Wait for me!"
+   ],
+   "emotes": [
+    "happy"
+   ]
+  },
+  {
+   "name": "Mayu",
+   "id": "whitestone-mayu",
+   "look": "girl-red",
+   "home": "enogu2-door",
+   "day": [
+    {
+     "at": 8,
+     "to": "plaza",
+     "roam": 5
+    },
+    {
+     "at": 12,
+     "to": "house-front",
+     "roam": 4
+    },
+    {
+     "at": 16,
+     "to": "painted-stones",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I counted four Smeargle on the roof! Then one of them was a cat.",
+    "I'm not scared of the Tauros. Mama says I should be a bit."
+   ],
+   "say": [
+    "Four! Or three.",
+    "Come look!"
+   ],
+   "emotes": [
+    "surprise",
+    "happy"
+   ]
+  },
+  {
+   "name": "Granny Tomi",
+   "id": "whitestone-tomi",
+   "look": "old-woman-purple",
+   "home": "oka2-door",
+   "day": [
+    {
+     "at": 9,
+     "to": "plaza",
+     "roam": 3
+    },
+    {
+     "at": 13,
+     "to": "house-front",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "lodge-front",
+     "roam": 2
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Hanae's boys keep losing their scarves on the painted rocks, so I keep knitting new ones. It's a very good arrangement.",
+    "I knit for the whole street and nobody wears it. Oh well. The boys wear it, for a day."
+   ],
+   "say": [
+    "Knit one, purl one.",
+    "Cold today."
+   ],
+   "emotes": [
+    "happy"
+   ]
+  },
+  {
+   "name": "Photographer Rinko",
+   "id": "whitestone-rinko",
+   "look": "woman-purple",
+   "home": "shikkui2-door",
+   "day": [
+    {
+     "at": 7,
+     "to": "painted-stones",
+     "roam": 2
+    },
+    {
+     "at": 12,
+     "to": "plaza",
+     "roam": 4
+    },
+    {
+     "at": 16,
+     "to": "ring-west",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[sweat] I'm trying to get a Smeargle mid-brushstroke in one picture. Every time I raise the camera it stops and poses.",
+    "Hinako said hide. I've hidden behind the bin for three mornings now. I think the bin is the one being photographed."
+   ],
+   "say": [
+    "Hold still!",
+    "One more try."
+   ],
+   "emotes": [
+    "question",
+    "idea"
+   ]
+  },
+  {
+   "name": "Drover Bunta",
+   "id": "whitestone-bunta",
+   "look": "man-red-vest",
+   "home": "enogu2-door",
+   "day": [
+    {
+     "at": 6,
+     "to": "herd-field",
+     "roam": 6
+    },
+    {
+     "at": 12,
+     "to": "ring-south",
+     "roam": 4
+    },
+    {
+     "at": 17,
+     "to": "plaza",
+     "roam": 4
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I take the herd to the ring and back. The Stantler go where they like and I follow and call it driving.",
+    "Tomo counts them, I move them, and nobody asks the Tauros anything. That's how it works."
+   ],
+   "say": [
+    "Move along!",
+    "Hup, hup."
+   ],
+   "emotes": [
+    "silence"
+   ],
+   "pet": {
+    "national": 234,
+    "level": 28
+   }
+  },
+  {
+   "name": "Milker Tora",
+   "id": "whitestone-tora",
+   "look": "man-green-jacket",
+   "home": "ranch-door",
+   "day": [
+    {
+     "at": 6,
+     "to": "ranch-front",
+     "roam": 3
+    },
+    {
+     "at": 10,
+     "to": "ranch-road",
+     "roam": 3
+    },
+    {
+     "at": 14,
+     "to": "ranch-front",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Four o'clock start, every day. The calves don't care that I'm tired, they only want it to be breakfast.",
+    "Haru feeds me soup. Tomo eats mine as well as his own, and I'm not always quick enough."
+   ],
+   "say": [
+    "Easy, girl.",
+    "Breakfast!"
+   ],
+   "emotes": [
+    "sweat"
+   ]
+  },
+  {
+   "name": "Midori",
+   "id": "whitestone-midori",
+   "look": "girl-orange",
+   "home": "ranch-door",
+   "day": [
+    {
+     "at": 8,
+     "to": "ranch-front",
+     "roam": 4
+    },
+    {
+     "at": 12,
+     "to": "ranch-road",
+     "roam": 4
+    },
+    {
+     "at": 16,
+     "to": "ranch-front",
+     "roam": 4
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I named every calf in the top pen. Tora says you can't have thirty called Biscuit. You can.",
+    "The bulls aren't for sale, but they let me pat the nose if I'm very still."
+   ],
+   "say": [
+    "Biscuit!",
+    "Come here, Biscuit."
+   ],
+   "emotes": [
+    "happy",
+    "heart"
+   ],
+   "pet": {
+    "national": 216,
+    "level": 12
+   }
+  },
+  {
+   "name": "Lodger Sanshiro",
+   "id": "whitestone-sanshiro",
+   "look": "old-man",
+   "home": "ring-door",
+   "day": [
+    {
+     "at": 8,
+     "to": "ring-house-front",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "ring-lane",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "painted-stones",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I have the room over the stairs. The researcher has the one with the paint. We meet in the doorway and apologise to each other.",
+    "Tsuru charges by the colour, I'm told. I'm very grey, so I'm cheap."
+   ],
+   "say": [
+    "Good day.",
+    "Mind the step."
+   ],
+   "emotes": [
+    "silence",
+    "happy"
+   ]
+  },
+  {
+   "name": "Apprentice Ryu",
+   "id": "whitestone-ryu",
+   "look": "young-man",
+   "home": "tanner-door",
+   "day": [
+    {
+     "at": 7,
+     "to": "tanner-front",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "ring-south",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "tanner-front",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[sweat] Soaking hides all week. My hands will smell of lime until I'm forty. Mei says to wash in lemon. Mei is not the one with the hands.",
+    "Kenji says the lime does the work and I do the lifting. Funny, that."
+   ],
+   "say": [
+    "Heavy.",
+    "Lime again."
+   ],
+   "emotes": [
+    "sweat"
+   ]
+  },
+  {
+   "name": "Netter Chuji",
+   "id": "whitestone-chuji",
+   "look": "old-man",
+   "home": "cabin-door",
+   "day": [
+    {
+     "at": 6,
+     "to": "remoraid-shore",
+     "roam": 3
+    },
+    {
+     "at": 11,
+     "to": "route38-valley",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "remoraid-shore",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "My brother Dan won't touch a net any more. Knees. So I mend, he complains. It's a fair split.",
+    "Ryo shouts at the lake every morning. It never shouts back, but I think the Remoraid enjoy it."
+   ],
+   "say": [
+    "Another tear.",
+    "Hold the line."
+   ],
+   "emotes": [
+    "sweat",
+    "silence"
+   ],
+   "pet": {
+    "national": 60,
+    "level": 13
+   }
+  },
+  {
+   "name": "Boatwright Shoko",
+   "id": "whitestone-shoko",
+   "look": "woman-blonde",
+   "home": "hut-door",
+   "day": [
+    {
+     "at": 7,
+     "to": "lake-shore",
+     "roam": 4
+    },
+    {
+     "at": 12,
+     "to": "lake-hut",
+     "roam": 3
+    },
+    {
+     "at": 15,
+     "to": "lake-shore",
+     "roam": 4
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "That boat's older than I am and it still doesn't leak. Jiro swears it does. Jiro has never once bailed it.",
+    "Ume keeps the reeds, I keep the boat. We don't agree about either."
+   ],
+   "say": [
+    "Mind the oars.",
+    "Row, Jiro!"
+   ],
+   "emotes": [
+    "idea"
+   ],
+   "pet": {
+    "national": 183,
+    "level": 12
+   }
+  },
+  {
+   "name": "Herb gatherer Kikue",
+   "id": "whitestone-kikue",
+   "look": "old-woman",
+   "home": "dell-door",
+   "day": [
+    {
+     "at": 6,
+     "to": "dell-rim",
+     "roam": 4
+    },
+    {
+     "at": 11,
+     "to": "dell-hut",
+     "roam": 3
+    },
+    {
+     "at": 15,
+     "to": "dell-rim",
+     "roam": 4
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I pick the herbs before sunrise. They grow only where the ground steams, and I won't tell you where. Not even for a battle.",
+    "Setsu puts half of them in her soup and never says thank you. I don't mind. The soup is good."
+   ],
+   "say": [
+    "Not that one.",
+    "Steam's rising."
+   ],
+   "emotes": [
+    "silence",
+    "idea"
+   ],
+   "pet": {
+    "national": 218,
+    "level": 16
+   }
+  },
+  {
+   "name": "Guest Teppei",
+   "id": "whitestone-teppei",
+   "look": "man-suit-blond",
+   "home": "clarity-door",
+   "day": [
+    {
+     "at": 8,
+     "to": "crater-lodge",
+     "roam": 2
+    },
+    {
+     "at": 11,
+     "to": "crater-rim",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "crater-lodge",
+     "roam": 3
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[sweat] I came for the quiet. The crater rings all night like a bell under water. Ichiro on the rim says that's why he's here.",
+    "Oyo gave me the room with the crater window. I haven't slept since Thursday. Lovely view, though."
+   ],
+   "say": [
+    "Do you hear it?",
+    "Ring, ring."
+   ],
+   "emotes": [
+    "sweat",
+    "music"
+   ]
+  },
+  {
+   "name": "Painter Haruo",
+   "id": "whitestone-haruo",
+   "look": "man-grey-green",
+   "home": [
+    679.5,
+    433
+   ],
+   "day": [
+    {
+     "at": 7,
+     "to": "whitestone-square",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "whitestone-north",
+     "roam": 4
+    },
+    {
+     "at": 16,
+     "to": "whitestone-square",
+     "roam": 3
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "The light on the fountain is perfect right now, and the plaster glows like milk. I've set my easel up three times and a pigeon keeps landing in the middle. Would you shoo it for me?",
+    "I can never get the white right. It turns blue in the shade and gold at noon. How do you paint a colour that won't hold still?"
+   ],
+   "say": [
+    "Don't move, please.",
+    "Lovely light."
+   ],
+   "emotes": [
+    "idea",
+    "happy"
+   ]
+  },
+  {
+   "name": "Painter Chika",
+   "id": "whitestone-chika",
+   "look": "woman-pink-dress",
+   "home": [
+    659.5,
+    463
+   ],
+   "day": [
+    {
+     "at": 8,
+     "to": "whitestone-middle",
+     "roam": 3
+    },
+    {
+     "at": 11,
+     "to": "whitestone-square",
+     "roam": 3
+    },
+    {
+     "at": 15,
+     "to": "whitestone-hill-row",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I'm painting the houses on Middle Street, one door at a time, and the doors are all slightly different greens. Which one do you like?",
+    "My teacher at the Studio says paint what you see, not what you know. I know the roofs are flat. They don't look flat to me."
+   ],
+   "say": [
+    "Just one more brush stroke.",
+    "Good morning!"
+   ],
+   "emotes": [
+    "note",
+    "happy"
+   ]
+  },
+  {
+   "name": "Shepherd boy Taiga",
+   "id": "whitestone-taiga",
+   "look": "boy-blue",
+   "home": [
+    646,
+    490.5
+   ],
+   "day": [
+    {
+     "at": 6,
+     "to": "whitestone-south",
+     "roam": 4
+    },
+    {
+     "at": 11,
+     "to": "whitestone-middle",
+     "roam": 4
+    },
+    {
+     "at": 16,
+     "to": "whitestone-south",
+     "roam": 4
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "My Mareep got into the square again, and I can't find her wool-ball. Gran says she follows the paint smell. Have you seen her?",
+    "I'm learning to herd with a whistle. Dad says when I can bring them down the hill with no stick, I can have my own flock. Can you whistle?"
+   ],
+   "say": [
+    "Here, Mareep!",
+    "Come back, Mareep!"
+   ],
+   "emotes": [
+    "question",
+    "happy"
+   ],
+   "pet": {
+    "national": 179,
+    "level": 9
+   }
+  },
+  {
+   "name": "Apprentice Mizuki",
+   "id": "whitestone-mizuki",
+   "look": "girl-ponytail",
+   "home": [
+    633,
+    490.5
+   ],
+   "day": [
+    {
+     "at": 8,
+     "to": "whitestone-south",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "whitestone-square",
+     "roam": 3
+    },
+    {
+     "at": 17,
+     "to": "whitestone-north",
+     "roam": 3
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I'm grinding the pigments for the Studio today, and my arm is falling off. They say the blue comes from a stone found in the hills. Do you know where?",
+    "Master Hinako let me paint a corner of the big wall at last. It's tiny, but it's mine. Would you come and look?"
+   ],
+   "say": [
+    "Ow, my arm.",
+    "Mind the paint!"
+   ],
+   "emotes": [
+    "sweat",
+    "happy"
+   ]
+  },
+  {
+   "name": "Plasterer Gonta",
+   "id": "whitestone-gonta",
+   "look": "man-orange-jacket",
+   "home": [
+    691,
+    490.5
+   ],
+   "day": [
+    {
+     "at": 7,
+     "to": "whitestone-hill-row",
+     "roam": 3
+    },
+    {
+     "at": 11,
+     "to": "whitestone-middle",
+     "roam": 4
+    },
+    {
+     "at": 15,
+     "to": "whitestone-north",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Plaster won't set in the rain, and the clouds on the pastures keep teasing me. Do you think it'll hold dry until the evening?",
+    "My father plastered half this town. When a wall cracks, I think of him patching it. I'd like to match his smoothness one day."
+   ],
+   "say": [
+    "Still wet, don't touch!",
+    "Nearly dry."
+   ],
+   "emotes": [
+    "sweat",
+    "idea"
+   ]
+  },
+  {
+   "name": "Grandma Setsuko",
+   "id": "whitestone-setsuko",
+   "look": "old-woman",
+   "home": [
+    629.5,
+    432.5
+   ],
+   "day": [
+    {
+     "at": 7,
+     "to": "whitestone-square",
+     "roam": 3
+    },
+    {
+     "at": 11,
+     "to": "whitestone-north",
+     "roam": 3
+    },
+    {
+     "at": 15,
+     "to": "whitestone-square",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I sit by the fountain every morning and listen to the water. It's the only sound in town that doesn't change with the wind. Do you have a moment to sit with me?",
+    "Whitestone used to be only plain white, you know. Then the painters came and now there's a flower on every wall. Have you seen the one on the Lodge yet?"
+   ],
+   "say": [
+    "Sit, sit.",
+    "What a bright day."
+   ],
+   "emotes": [
+    "heart",
+    "happy"
+   ]
+  },
+  {
+   "name": "Courier Hayato",
+   "id": "whitestone-hayato",
+   "look": "man-suit-blond",
+   "home": [
+    718.5,
+    490.5
+   ],
+   "day": [
+    {
+     "at": 8,
+     "to": "whitestone-middle",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "whitestone-south",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "whitestone-hill-row",
+     "roam": 3
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Every house here is a shade of white, and I keep getting the doors muddled. Do you know where the Kiiro House is? I've a parcel of brushes for it.",
+    "The hill row is a long climb with a bag. I do it twice a day. Would you like to carry one parcel for me?"
+   ],
+   "say": [
+    "Parcel for you!",
+    "Wrong door again."
+   ],
+   "emotes": [
+    "sweat",
+    "question"
+   ]
+  },
+  {
+   "name": "Child Emi",
+   "id": "whitestone-emi",
+   "look": "girl-pigtails",
+   "home": [
+    742,
+    462.5
+   ],
+   "day": [
+    {
+     "at": 8,
+     "to": "whitestone-square",
+     "roam": 3
+    },
+    {
+     "at": 13,
+     "to": "whitestone-hill-row",
+     "roam": 3
+    },
+    {
+     "at": 17,
+     "to": "whitestone-middle",
+     "roam": 3
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I drew a Ponyta on the pavement with chalk, and the rain's going to wash it away. Can you stand on it for a bit and keep it safe?",
+    "I want to paint the biggest picture in Whitestone one day. Mum says I need a bigger wall first."
+   ],
+   "say": [
+    "Chalk time!",
+    "Don't step on it!"
+   ],
+   "emotes": [
+    "happy",
+    "heart"
+   ],
+   "pet": {
+    "national": 77,
+    "level": 7
+   }
+  }
+ ],
+ "trainers": [
+  {
+   "class": "Camper",
+   "name": "Hideo",
+   "look": "boy-redcap",
+   "at": [
+    940,
+    506
+   ],
+   "face": "w",
+   "range": 4,
+   "music": "boy",
+   "party": [
+    {
+     "national": 19,
+     "level": 38
+    },
+    {
+     "national": 161,
+     "level": 38
+    }
+   ],
+   "intro": "Route 38 runs right past my tent! Tent, sleeping bag, something wild for lunch. Battle!",
+   "lose": "Lunch is cancelled.",
+   "after": [
+    "Walking to Ecruteak? Three days. And the river's a whole day of that on its own."
+   ],
+   "id": "whitestone.hideo"
+  },
+  {
+   "class": "Hiker",
+   "name": "Jun",
+   "look": "hiker",
+   "at": [
+    880,
+    512
+   ],
+   "face": "n",
+   "range": 4,
+   "music": "boy",
+   "party": [
+    {
+     "national": 77,
+     "level": 38
+    },
+    {
+     "national": 231,
+     "level": 39
+    }
+   ],
+   "intro": "Steep road, isn't it? Good for the legs, bad for the pride.",
+   "lose": "My legs are fine. My pride isn't.",
+   "after": [
+    "Hear those hoofbeats on the ridge? That's the herd. Always in a hurry up there."
+   ]
+  },
+  {
+   "class": "Fisherman",
+   "name": "Ryo",
+   "look": "man-green-jacket",
+   "at": [
+    938,
+    459
+   ],
+   "face": "e",
+   "range": 4,
+   "music": "boy",
+   "party": [
+    {
+     "national": 223,
+     "level": 39
+    },
+    {
+     "national": 183,
+     "level": 39
+    }
+   ],
+   "intro": "This is my lake! Every fish in it knows my name, and not kindly.",
+   "lose": "The Remoraid got my bait. Again.",
+   "after": [
+    "Put your hand in. Warm in the middle, cold at the edges. Odd lake."
+   ]
+  },
+  {
+   "class": "Bug Catcher",
+   "name": "Pip",
+   "look": "kid-greenhair",
+   "at": [
+    520,
+    900
+   ],
+   "face": "n",
+   "range": 4,
+   "music": "boy",
+   "party": [
+    {
+     "national": 10,
+     "level": 38
+    },
+    {
+     "national": 165,
+     "level": 39
+    },
+    {
+     "national": 167,
+     "level": 39
+    }
+   ],
+   "intro": "I caught a Spinarak on the road! Want to see it fight?",
+   "lose": "It bit me. Ow.",
+   "after": [
+    "Going down Route 39? The hedges are full of bugs in summer. Watch for the webs."
+   ],
+   "id": "whitestone.pip"
+  },
+  {
+   "class": "Picnicker",
+   "name": "Ayame",
+   "look": "girl-ponytail",
+   "at": [
+    600,
+    698
+   ],
+   "face": "w",
+   "range": 4,
+   "music": "girl",
+   "party": [
+    {
+     "national": 43,
+     "level": 39
+    },
+    {
+     "national": 69,
+     "level": 39
+    },
+    {
+     "national": 161,
+     "level": 39
+    }
+   ],
+   "intro": "Sandwiches first, battle second. Those are the rules.",
+   "lose": "Well, my sandwiches are safe, at least.",
+   "after": [
+    "Walking to Olivine? Bring food, or a Pokémon that'll carry it for you."
+   ]
+  },
+  {
+   "class": "Youngster",
+   "name": "Ko",
+   "look": "boy-brown",
+   "at": [
+    601,
+    639.5
+   ],
+   "face": "e",
+   "range": 4,
+   "music": "boy",
+   "party": [
+    {
+     "national": 216,
+     "level": 38
+    },
+    {
+     "national": 231,
+     "level": 39
+    }
+   ],
+   "intro": "My Teddiursa and I walked all the way up from the lake. We're ready for anything!",
+   "lose": "We weren't ready for that.",
+   "after": [
+    "If you see bears on the pasture, don't chase them. They're shy."
+   ]
+  },
+  {
+   "class": "Ruin Maniac",
+   "name": "Uzume",
+   "look": "woman-dark-dress",
+   "at": [
+    206,
+    379
+   ],
+   "face": "n",
+   "range": 4,
+   "music": "girl",
+   "party": [
+    {
+     "national": 74,
+     "level": 39
+    },
+    {
+     "national": 95,
+     "level": 40
+    }
+   ],
+   "intro": "You're standing on a lost temple! Possibly. Battle!",
+   "lose": "The temple doesn't seem to mind.",
+   "after": [
+    "Keep out of the water in the gorge. The rocks in there don't want to be rocks."
+   ]
+  },
+  {
+   "class": "Hiker",
+   "name": "Gorou",
+   "look": "man-red-vest",
+   "at": [
+    269,
+    393
+   ],
+   "face": "n",
+   "range": 5,
+   "music": "boy",
+   "party": [
+    {
+     "national": 234,
+     "level": 40
+    },
+    {
+     "national": 128,
+     "level": 40
+    }
+   ],
+   "intro": "Want to see Stantler and Tauros fight? Mine do it together. Come on!",
+   "lose": "They always beat me.",
+   "after": [
+    "[!] You're wearing red? Keep it out of sight of the Tauros. They'll charge anything red."
+   ]
+  },
+  {
+   "class": "Samurai",
+   "name": "Ichiro",
+   "look": "man-suit-blond",
+   "at": [
+    249,
+    175
+   ],
+   "face": "w",
+   "range": 4,
+   "music": "boy",
+   "party": [
+    {
+     "national": 214,
+     "level": 41
+    },
+    {
+     "national": 68,
+     "level": 41
+    }
+   ],
+   "intro": "Listen. The Clarity crater rings, like a bell under water. I came to hear it.",
+   "lose": "It was just a bell.",
+   "after": [
+    "Stick to the shore path. The bottom drops off fast."
+   ]
+  },
+  {
+   "class": "Biker",
+   "name": "Dai",
+   "look": "man-orange-shirt",
+   "at": [
+    737,
+    177
+   ],
+   "face": "s",
+   "range": 4,
+   "music": "boy",
+   "party": [
+    {
+     "national": 228,
+     "level": 40
+    },
+    {
+     "national": 58,
+     "level": 40
+    }
+   ],
+   "intro": "The Dell's hot, and my bike's hotter. Battle me and cool us both down!",
+   "lose": "Still hot.",
+   "after": [
+    "Steer clear of the Houndour dens down the hollow. Asleep all day, barking all night."
+   ]
+  },
+  {
+   "class": "Psychic",
+   "name": "Mina",
+   "look": "scientist-woman",
+   "at": [
+    920,
+    512
+   ],
+   "face": "n",
+   "range": 4,
+   "music": "boy",
+   "party": [
+    {
+     "national": 196,
+     "level": 41
+    },
+    {
+     "national": 178,
+     "level": 41
+    }
+   ],
+   "intro": "So much mental noise on this ridge. I came to find the quiet at the top.",
+   "lose": "The quiet's still up there, I think.",
+   "after": [
+    "There's an old story that Remoraid Mountain was a dragon's lair. I don't believe it. The rocks do."
+   ]
+  },
+  {
+   "class": "Fisherman",
+   "name": "Sho",
+   "look": "old-man",
+   "at": [
+    355,
+    777
+   ],
+   "face": "e",
+   "range": 4,
+   "music": "boy",
+   "party": [
+    {
+     "national": 60,
+     "level": 39
+    },
+    {
+     "national": 194,
+     "level": 39
+    }
+   ],
+   "intro": "The reeds are full of Poliwag! I've caught three, and none of them will stay mine.",
+   "lose": "Poliwag can't be owned.",
+   "after": [
+    "Clear Lake's very still. It's hiding things, I'm sure of it."
+   ]
+  },
+  {
+   "class": "Bird Keeper",
+   "name": "Hayato",
+   "look": "explorer",
+   "at": [
+    511,
+    882
+   ],
+   "face": "e",
+   "range": 4,
+   "music": "boy",
+   "party": [
+    {
+     "national": 16,
+     "level": 39
+    },
+    {
+     "national": 163,
+     "level": 39
+    },
+    {
+     "national": 17,
+     "level": 39
+    }
+   ],
+   "intro": "The Pidgey and Hoothoot love the lowland woods. So do I! Battle!",
+   "lose": "My Hoothoot didn't even look up.",
+   "after": [
+    "Stay in the lowlands after dark if you want to hear the Hoothoot."
+   ]
+  },
+  {
+   "class": "Cooltrainer",
+   "name": "Rin",
+   "look": "woman-grey-orange",
+   "at": [
+    627,
+    628
+   ],
+   "face": "w",
+   "range": 4,
+   "music": "girl",
+   "party": [
+    {
+     "national": 214,
+     "level": 41
+    },
+    {
+     "national": 217,
+     "level": 42
+    },
+    {
+     "national": 241,
+     "level": 41
+    }
+   ],
+   "intro": "You're on the road to the Ranch, and I'm going to win. Ready?",
+   "lose": "The Ranch doesn't care.",
+   "after": [
+    "Have you ridden a Miltank calf? Best ride there is. Don't tell the farmer."
+   ]
+  },
+  {
+   "class": "Hiker",
+   "name": "Daigo",
+   "look": "backpacker",
+   "at": [
+    148,
+    349
+   ],
+   "face": "e",
+   "range": 4,
+   "music": "boy",
+   "turns": [
+    "e",
+    "s"
+   ],
+   "party": [
+    {
+     "national": 75,
+     "level": 39
+    },
+    {
+     "national": 67,
+     "level": 39
+    }
+   ],
+   "intro": "That gorge wind has been in my ears all morning. Battle me, I need the noise!",
+   "lose": "Now all I can hear is my knees.",
+   "after": [
+    "The rocks at the ford are slick. Step on the dry ones."
+   ],
+   "id": "whitestone.daigo"
+  },
+  {
+   "class": "Lass",
+   "name": "Kaede",
+   "look": "girl-pinktop",
+   "at": [
+    333,
+    394
+   ],
+   "face": "e",
+   "range": 4,
+   "music": "girl",
+   "turns": [
+    "e",
+    "n"
+   ],
+   "party": [
+    {
+     "national": 180,
+     "level": 38
+    },
+    {
+     "national": 77,
+     "level": 38
+    }
+   ],
+   "intro": "My Flaaffy's wool crackles in the cold. Want to feel? Battle first!",
+   "lose": "Ouch! Static.",
+   "after": [
+    "The highland grass is lovely to sit in and terrible for ticks."
+   ],
+   "id": "whitestone.kaede"
+  },
+  {
+   "class": "Youngster",
+   "name": "Takumi",
+   "look": "boy-cap-chubby",
+   "at": [
+    396,
+    407
+   ],
+   "face": "e",
+   "range": 4,
+   "music": "boy",
+   "party": [
+    {
+     "national": 28,
+     "level": 39
+    },
+    {
+     "national": 20,
+     "level": 38
+    }
+   ],
+   "intro": "I ran all the way from the gorge! My legs are done but my Pokémon aren't!",
+   "lose": "Now my Pokémon's legs are done too.",
+   "after": [
+    "The road forks north a little way on. Take it if you like cold wind."
+   ],
+   "id": "whitestone.takumi"
+  },
+  {
+   "class": "Picnicker",
+   "name": "Chie",
+   "look": "girl-red",
+   "at": [
+    470,
+    432
+   ],
+   "face": "e",
+   "range": 4,
+   "music": "girl",
+   "turns": [
+    "e",
+    "w"
+   ],
+   "party": [
+    {
+     "national": 188,
+     "level": 38
+    },
+    {
+     "national": 192,
+     "level": 39
+    }
+   ],
+   "intro": "These flowers only open for people in a good mood. Are you in one? Battle me and find out!",
+   "lose": "Mine closed right up.",
+   "after": [
+    "Hoppip drift through here on windy days. Don't sneeze."
+   ],
+   "id": "whitestone.chie"
+  },
+  {
+   "class": "Youngster",
+   "name": "Nori",
+   "look": "boy-blond",
+   "at": [
+    518,
+    439
+   ],
+   "face": "w",
+   "range": 4,
+   "music": "boy",
+   "party": [
+    {
+     "national": 20,
+     "level": 38
+    },
+    {
+     "national": 22,
+     "level": 39
+    }
+   ],
+   "intro": "A Spearow stole my sandwich and I've been angry ever since! Battle!",
+   "lose": "The Spearow isn't sorry either.",
+   "after": [
+    "It's a long way to the ring from here. At least it's downhill."
+   ],
+   "id": "whitestone.nori"
+  },
+  {
+   "class": "Black Belt",
+   "name": "Kaiji",
+   "look": "man-orange-shirt",
+   "at": [
+    422,
+    372
+   ],
+   "face": "w",
+   "range": 4,
+   "music": "boy",
+   "turns": [
+    "w",
+    "e"
+   ],
+   "party": [
+    {
+     "national": 67,
+     "level": 40
+    },
+    {
+     "national": 57,
+     "level": 40
+    }
+   ],
+   "intro": "Strength starts in the legs. Come up this hill, then we'll talk about yours.",
+   "lose": "Good legs. Better than mine.",
+   "after": [
+    "I train on the north slope. The cold wind is a fine coach, it never lets you quit."
+   ],
+   "id": "whitestone.kaiji"
+  },
+  {
+   "class": "Bug Catcher",
+   "name": "Tsubasa",
+   "look": "kid-greenhair",
+   "at": [
+    539,
+    824
+   ],
+   "face": "n",
+   "range": 4,
+   "music": "boy",
+   "turns": [
+    "n",
+    "e"
+   ],
+   "party": [
+    {
+     "national": 123,
+     "level": 39
+    },
+    {
+     "national": 127,
+     "level": 39
+    }
+   ],
+   "intro": "I got a Pinsir out of this hedge! I'm never going home!",
+   "lose": "Okay, maybe I'm going home.",
+   "after": [
+    "Scyther hate being shouted at. Whisper and one might sit on your finger. Mostly."
+   ],
+   "id": "whitestone.tsubasa"
+  },
+  {
+   "class": "Lass",
+   "name": "Mizuki",
+   "look": "girl-orange",
+   "at": [
+    561,
+    774
+   ],
+   "face": "s",
+   "range": 4,
+   "music": "girl",
+   "party": [
+    {
+     "national": 210,
+     "level": 39
+    },
+    {
+     "national": 35,
+     "level": 38
+    }
+   ],
+   "intro": "Do you think my Granbull is scary? Everyone says it isn't. Prove them wrong!",
+   "lose": "Everyone was right.",
+   "after": [
+    "It looks fierce, but it follows me round like a pup."
+   ],
+   "id": "whitestone.mizuki"
+  },
+  {
+   "class": "Picnicker",
+   "name": "Kokoro",
+   "look": "girl-pigtails",
+   "at": [
+    513,
+    932
+   ],
+   "face": "n",
+   "range": 4,
+   "music": "girl",
+   "turns": [
+    "n",
+    "s"
+   ],
+   "party": [
+    {
+     "national": 164,
+     "level": 38
+    },
+    {
+     "national": 182,
+     "level": 39
+    }
+   ],
+   "intro": "I've been waiting for someone to walk by all morning. You'll do!",
+   "lose": "Walk by again later. I'll practise.",
+   "after": [
+    "Olivine is a long way yet, and the road only gets flatter. Pack water."
+   ],
+   "id": "whitestone.kokoro"
+  },
+  {
+   "class": "Firebreather",
+   "name": "Kazan",
+   "look": "man-red-vest",
+   "at": [
+    701,
+    386
+   ],
+   "face": "s",
+   "range": 4,
+   "music": "boy",
+   "turns": [
+    "s",
+    "w"
+   ],
+   "party": [
+    {
+     "national": 126,
+     "level": 40
+    },
+    {
+     "national": 38,
+     "level": 40
+    }
+   ],
+   "intro": "Cold? On the Dell road? Don't make me laugh. My Magmar is warming up!",
+   "lose": "Cooled right off.",
+   "after": [
+    "The ground gets warmer the nearer you get to the Dell. Put a hand down and feel."
+   ],
+   "id": "whitestone.kazan"
+  }
+ ],
+ "rooms": {
+  "The Hakuba House": {
+   "residents": [
+    {
+     "id": "whitestone-hakuba",
+     "name": "Hakuba",
+     "look": "girl-orange",
+     "talk": [
+      "[happy] I count the Tauros every evening when they come down off the highlands. Forty-one! Forty-two? I always lose one.",
+      "Grandma says the wind up here can push a Tauros sideways. I've never seen it, but I believe her."
+     ]
+    }
+   ]
+  },
+  "The Makiba House": {
+   "residents": [
+    {
+     "id": "whitestone-makiba",
+     "name": "Herder Makiba",
+     "look": "woman-brown",
+     "talk": [
+      "I take the Tauros up to the high pasture at dawn. They know the way better than I do.",
+      "[sweat] If a Stantler stares at you up there, don't stare back. Their antlers make the whole world wobble."
+     ]
+    }
+   ]
+  },
+  "The Shiroi House": {
+   "residents": [
+    {
+     "id": "whitestone-shiroi",
+     "name": "Plasterer Shiroi",
+     "look": "man-orange-shirt",
+     "talk": [
+      "I whitewash the walls every spring. The Smeargle that came through years ago painted our door green, and nobody will let me paint over it.",
+      "[?] Has the painter told you about the Smeargle yet? She will. Let her. She loves telling it."
+     ]
+    }
+   ]
+  },
+  "Painter's Studio": {
+   "residents": [
+    {
+     "name": "Painter Hinako",
+     "look": "woman-blue-outfit",
+     "id": "painter-hinako-studio",
+     "talk": [
+      "[!] Brushes on the left, paints on the right! Don't swap them. The Smeargle will know.", "[?] Has anyone told you about the Smeargle that came to paint the houses? Sit down. It's a long story, and I tell it well."
+     ],
+     "say": [
+      "Careful!"
+     ]
+    }
+   ]
+  },
+  "Whitestone House": {
+   "residents": [
+    {
+     "name": "Grandpa Gen",
+     "look": "elder-cane",
+     "id": "whitestone-house-gen",
+     "talk": [
+      "Fumi won't let me out till my tea's cold. I've been waiting since spring.",
+      "The men are up at the Ranch with the calves. When they get back, I'll hear all about the sheds whether I like it or not."
+     ],
+     "say": [
+      "Mind the step.",
+      "Tea?"
+     ]
+    }
+   ]
+  },
+  "Whitestone Lodge": {
+   "residents": [
+    {
+     "name": "Innkeeper Sayo",
+     "look": "woman-apron",
+     "id": "whitestone-lodge-sayo",
+     "talk": [
+      "You'll want the room with the pasture window. The traveller in the back has been sketching the lake for three days, I don't think she'll move.",
+      "Breakfast's at seven. Don't leave your bread on the sill, the Pidgey will have it."
+     ],
+     "say": [
+      "Welcome to the lodge!",
+      "Shoes off, please."
+     ]
+    }
+   ]
+  },
+  "Shepherd's House": {
+   "residents": [
+    {
+     "name": "Old Woman Kiyo",
+     "look": "old-woman",
+     "id": "shepherds-house-kiyo",
+     "talk": [
+      "Looking for Gunji? He's been up the pasture since before the dew. Sleeps with one ear open, even in his chair.",
+      "[!] Hear the herd bells? The wind's turned. If you're going out, bring the dogs in and shut the gate."
+     ],
+     "say": [
+      "Sit, sit.",
+      "Hush, the bells!"
+     ]
+    }
+   ]
+  },
+  "Ring House": {
+   "residents": [
+    {
+     "name": "Landlady Tsuru",
+     "look": "old-woman-purple",
+     "id": "ring-house-tsuru",
+     "talk": [
+      "[sweat] Have you met the researcher upstairs? Paint on everything. The cat, even. I'm charging her by the colour.",
+      "At night the Smeargle sit on the painted stones on the ring road and sing. Can you tell me why? Nobody else can."
+     ],
+     "say": [
+      "Mind the stairs.",
+      "Boarders pay on Fridays."
+     ]
+    }
+   ]
+  },
+  "Tanner's Hut": {
+   "residents": [
+    {
+     "name": "Mei",
+     "look": "girl-ponytail",
+     "id": "tanners-hut-mei",
+     "talk": [
+      "Dad says the smell goes after a month. It does not go after a month.",
+      "I'm not allowed in the vats. I'm allowed to watch from the step. Want to watch with me?"
+     ],
+     "say": [
+      "Phew!",
+      "Don’t come round the back."
+     ]
+    }
+   ]
+  },
+  "Highland Ranch": {
+   "residents": [
+    {
+     "name": "Ranch Cook Haru",
+     "look": "woman-grey-orange",
+     "id": "highland-ranch-haru",
+     "talk": [
+      "Tomo eats like a Tauros and counts like a Stantler. Every night he gets soup, and every night he wants more.",
+      "Going to see the calves? Top pen. Shut the gate behind you, or the Stantler will be through it before you blink."
+     ],
+     "say": [
+      "Supper’s ready!",
+      "Wipe your feet."
+     ]
+    }
+   ]
+  },
+  "Remoraid Shore Cabin": {
+   "residents": [
+    {
+     "name": "Old Fisher Dan",
+     "look": "elder-bald",
+     "id": "remoraid-cabin-dan",
+     "talk": [
+      "Ito keeps saying the lake's calm. It's never been calm once in my life. Something down there keeps stirring it.",
+      "Best rod on the shore, worst knees. Don't ask me to carry the nets."
+     ],
+     "say": [
+      "Catch anything?",
+      "Quiet, the fish are listening."
+     ]
+    }
+   ]
+  },
+  "Clear Lake Fishing Hut": {
+   "residents": [
+    {
+     "name": "Jiro",
+     "look": "boy-blueshirt",
+     "id": "clear-lake-jiro",
+     "talk": [
+      "Grandma says I can't take the boat out till I can row to the reeds and back. I can row to the reeds. Then I stop.",
+      "[...] I saw the pale one's back once, in the shallows. It went down before I could shout. Don't tell Grandma I was out in the boat!"
+     ],
+     "say": [
+      "Splash!",
+      "Shh, you will scare the fish."
+     ]
+    }
+   ]
+  },
+  "Dell Hermit's Hut": {
+   "residents": [
+    {
+     "name": "Setsu",
+     "look": "woman-dark-dress",
+     "id": "dell-hut-setsu",
+     "talk": [
+      "My son calls it a quiet life up there. It's a pot of soup and a cold hut on a hill. He'll come down when the ash stops falling.",
+      "Going down into the Dell? Take a bucket of water. Warm ground makes you thirsty."
+     ],
+     "say": [
+      "Oh, a visitor!",
+      "Careful of the ash."
+     ]
+    }
+   ]
+  },
+  "Clarity Lodge": {
+   "residents": [
+    {
+     "name": "Lodge Warden Oyo",
+     "look": "man-grey-green",
+     "id": "clarity-lodge-oyo",
+     "talk": [
+      "Kenta writes everything in that notebook of his. Except this fire. Never once. Odd, isn't it?",
+      "The lake's always clear in the morning. By noon it's made up its mind about you."
+     ],
+     "say": [
+      "The kettle’s on.",
+      "Mind the lake path."
+     ]
+    }
+   ]
+  },
+  "The Shiro House": {
+   "residents": [
+    {
+     "name": "Widow Chiyo",
+     "look": "woman-purple",
+     "id": "whitestone-chiyo",
+     "talk": [
+      "[sweat] The Smeargle sat on my washing line again. Eleven shirts, eleven colours. I only own the one colour, grey, and I liked it.",
+      "Sit, sit. The kettle takes forever on this stove, so you may as well."
+     ],
+     "say": [
+      "Biscuit?"
+     ]
+    }
+   ],
+   "look": {
+    "tv": [
+     "A garden show with the sound off. Chiyo watches for the flowers, not the talk."
+    ]
+   }
+  },
+  "The Ishi House": {
+   "residents": [
+    {
+     "name": "Mason Torao",
+     "look": "man-orange-jacket",
+     "id": "whitestone-torao",
+     "talk": [
+      "Back's gone again. Forty years of lifting stone and the stone has won.",
+      "[sweat] My Machop lifts anything that isn't nailed down. Last week it was the stove."
+     ],
+     "say": [
+      "Ow."
+     ],
+     "pet": {
+      "national": 66,
+      "level": 16
+     }
+    }
+   ]
+  },
+  "The Kabe House": {
+   "residents": [
+    {
+     "name": "Yuna",
+     "look": "girl-orange",
+     "id": "whitestone-yuna",
+     "talk": [
+      "Mum said I'm not to go on the painted rocks. I said I'd only look. That's allowed, isn't it?",
+      "I drew a Smeargle and it ate the drawing. Then it ate the crayon. Is that bad?"
+     ],
+     "say": [
+      "Hello!"
+     ]
+    }
+   ]
+  },
+  "The Fude House": {
+   "residents": [
+    {
+     "name": "Brush maker Sen",
+     "look": "young-man",
+     "id": "whitestone-sen",
+     "talk": [
+      "The Smeargle tail makes the finest brush, they say. Mine bit me when I asked. I'm still deciding whether I mind.",
+      "Hinako buys my small brushes by the dozen and says they never last. I think she paints with her fingers."
+     ],
+     "say": [
+      "Mind the bristles."
+     ]
+    }
+   ],
+   "look": {
+    "bookshelf": [
+     "Brush handles in rows, sorted by hair and not by length."
+    ]
+   }
+  },
+  "The Enogu House": {
+   "residents": [
+    {
+     "name": "Auntie Kiku",
+     "look": "woman-blonde",
+     "id": "whitestone-kiku",
+     "talk": [
+      "Two doors on this house and I only use the one. Come in by the other and the stairs creak, so I know it's you.",
+      "Natsu thinks the Smeargle are on her roof. They're on mine as well. We don't talk about it."
+     ],
+     "say": [
+      "Kettle's on."
+     ]
+    }
+   ]
+  },
+  "The Oka House": {
+   "residents": [
+    {
+     "name": "Old Sakae",
+     "look": "elder-bald",
+     "id": "whitestone-sakae",
+     "talk": [
+      "I've sat at this window since the stair was a footpath. Everyone passes. Nobody waves.",
+      "Fumi's pie is cooling on the sill next door. It isn't for me. I'm only mentioning it."
+     ],
+     "say": [
+      "Wave, then."
+     ]
+    }
+   ]
+  },
+  "The Shikkui House": {
+   "residents": [
+    {
+     "name": "Mrs. Shikkui",
+     "look": "woman-apron",
+     "id": "whitestone-mrs-shikkui",
+     "talk": [
+      "[angry] Who walked across my wet step? Four toes and a tail. I know exactly who.",
+      "Yasu comes home with plaster in his ears. I find it in the soup."
+     ],
+     "say": [
+      "Wipe your feet."
+     ]
+    }
+   ]
+  },
+  "The Kumo House": {
+   "residents": [
+    {
+     "name": "Weaver Tae",
+     "look": "old-woman",
+     "id": "whitestone-tae",
+     "talk": [
+      "Gunji's wool comes in every spring and I curse it every spring. Burrs. Always burrs.",
+      "My Mareep sits on the loom bench and watches. It thinks it's helping."
+     ],
+     "say": [
+      "Clack, clack."
+     ],
+     "pet": {
+      "national": 179,
+      "level": 15
+     }
+    }
+   ],
+   "look": {
+    "bookshelf": [
+     "Spools of wool, grey on the left and brown on the right, and one lonely pink."
+    ]
+   }
+  },
+  "The Hoshi House": {
+   "residents": [
+    {
+     "name": "Astronomer Rei",
+     "look": "young-man",
+     "id": "whitestone-rei",
+     "talk": [
+      "I count stars from the overlook some nights. I keep losing count around the part where I get cold.",
+      "My Natu stares at the ceiling for hours. I hope it sees something I don't."
+     ],
+     "say": [
+      "Stars tonight."
+     ],
+     "pet": {
+      "national": 177,
+      "level": 14
+     }
+    }
+   ],
+   "look": {
+    "bookshelf": [
+     "Sky charts pinned over the maps, the star names crossed out and written again."
+    ]
+   }
+  },
+  "The Kage House": {
+   "residents": [
+    {
+     "name": "Baker Kotaro",
+     "look": "man-orange-shirt",
+     "id": "whitestone-kotaro",
+     "talk": [
+      "I'm up at four for the bread. Taro's up at six to carry it. We both complain, and I get the better end.",
+      "Don't poke the dough under that cloth. It's sulking."
+     ],
+     "say": [
+      "Warm bread."
+     ]
+    }
+   ],
+   "look": {
+    "fridge": [
+     "A cloth over a bowl of dough, left to rise. Do not poke."
+    ]
+   }
+  },
+  "The Nuri House": {
+   "residents": [
+    {
+     "name": "Dyer Tsubame",
+     "look": "woman-brown",
+     "id": "whitestone-tsubame",
+     "talk": [
+      "My husband only paints what he can reach. The Smeargle paint what he can't.",
+      "[sweat] The Wooper follows me round the vats. It likes the colours. It does not like the smell."
+     ],
+     "say": [
+      "Mind the vats."
+     ],
+     "pet": {
+      "national": 194,
+      "level": 12
+     }
+    }
+   ]
+  },
+  "Whitestone Flower Shop": {
+   "residents": [
+    {
+     "name": "Shop helper Nao",
+     "look": "woman-blonde",
+     "id": "whitestone-nao",
+     "talk": [
+      "Aya's off to the plaza with another armful. The Smeargle will have half before she's home, and she'll let them.",
+      "Smell that? That's the whole pasture in a bucket."
+     ],
+     "say": [
+      "Water the pots!"
+     ]
+    }
+   ]
+  },
+  "The Kami House": {
+   "residents": [
+    {
+     "name": "Papermaker Kami",
+     "id": "whitestone-kami",
+     "look": "man-grey-green",
+     "talk": [
+      "I make paper for the painters' sketches, and the Smeargle keep taking the good sheets. I've started hiding them in the flour bin.",
+      "[?] Is it true the studio wants something thicker? Tell Hinako I can do it if she stops leaving it in the rain."
+     ]
+    }
+   ]
+  },
+  "The Koke House": {
+   "residents": [
+    {
+     "name": "Moss Auntie Koke",
+     "id": "whitestone-koke",
+     "look": "old-woman-purple",
+     "talk": [
+      "[sweat] The plaster on my north wall keeps greening over. Do you know anything that will make it stop?", "[happy] Mind you, Painter Hinako says the green is the nicest thing on the lane. She might be right."
+     ],
+     "say": [
+      "Mind the damp patch."
+     ],
+     "pet": {
+      "national": 46,
+      "level": 9
+     }
+    }
+   ]
+  },
+  "The Hake House": {
+   "residents": [
+    {
+     "name": "Brush-maker Hake",
+     "id": "whitestone-hake",
+     "look": "man-orange-jacket",
+     "talk": [
+      "[idea] I'm making a brush from Stantler hair for Hinako, since her last one wore out. I hope this one holds up better.",
+      "Kozue has been told to leave the finished ones alone. Could you remind her if you see her?"
+     ],
+     "say": [
+      "Hold it like a bird."
+     ]
+    }
+   ]
+  },
+  "The Ao House": {
+   "residents": [
+    {
+     "name": "Ao",
+     "id": "whitestone-ao",
+     "look": "woman-blue-outfit",
+     "talk": [
+      "I'm grinding blue for Oda's research and my arms are stained to the elbow. Is there anything that takes it off?", "[?] If you're passing Oda's, would you tell him the blue's ready? He's going to ask for more. He always does."
+     ],
+     "say": [
+      "Careful, wet blue."
+     ]
+    }
+   ]
+  },
+  "The Tsuchi House": {
+   "residents": [
+    {
+     "name": "Potter Tsuchi",
+     "id": "whitestone-tsuchi",
+     "look": "man-red-vest",
+     "talk": [
+      "[happy] The fountain square's cobbles hold the heat of the day. My bowls dry on them if I'm quick, and if the Mart's door stays shut.",
+      "Hanzo wants a basin for his tools. Could you ask him to settle up before I start?"
+     ],
+     "say": [
+      "Mind the bowls!"
+     ]
+    }
+   ]
+  },
+  "The Kuri House": {
+   "residents": [
+    {
+     "name": "Mrs. Kuri",
+     "id": "whitestone-kuri",
+     "look": "woman-pink-dress",
+     "talk": [
+      "I put my washing out and the whole line turned the same pink as Masa's door. Do you know what happened?", "[...] I've started to like it. Pink sheets. Don't tell Masa."
+     ],
+     "say": [
+      "Wind's up, finally."
+     ]
+    }
+   ]
+  },
+  "The Mugi House": {
+   "residents": [
+    {
+     "name": "Mrs. Mugi",
+     "id": "whitestone-mugi",
+     "look": "woman-apron",
+     "talk": [
+      "[sweat] Gunji's out with the herd and the stew is on, and I keep watching the pasture road for him.",
+      "If you pass him, tell him the Mareep he named after me wandered back."
+     ],
+     "say": [
+      "Is that him?"
+     ],
+     "pet": {
+      "national": 179,
+      "level": 11
+     }
+    }
+   ]
+  },
+  "The Hana House": {
+   "residents": [
+    {
+     "name": "Granny Hana",
+     "id": "whitestone-hana",
+     "look": "old-woman",
+     "talk": [
+      "Aya's flowers crowd every window on the lane. I like them, but I'd like to see the street too.", "[?] Would you like a flower for your bag? Take one off my sill. Aya won't notice, there are so many."
+     ],
+     "say": [
+      "Stems, everywhere."
+     ]
+    }
+   ]
+  },
+  "The Gofun House": {
+   "residents": [
+    {
+     "name": "Gofun",
+     "id": "whitestone-gofun",
+     "look": "woman-blonde",
+     "talk": [
+      "[happy] I grind shell for the whitest plaster in Johto. Hinako says it's too white to paint on. Do you think she means it kindly?", "[happy] Run your hand along my wall. Smooth as an egg. That's three years of shells."
+     ],
+     "say": [
+      "Shell dust, sorry!"
+     ]
+    }
+   ]
+  },
+  "The Tsuya House": {
+   "residents": [
+    {
+     "name": "Tsuya",
+     "id": "whitestone-tsuya",
+     "look": "man-suit-blond",
+     "talk": [
+      "I polish the fountain's rim every dawn before the square wakes. Then someone leans a wet canvas on it, and I start again.", "[?] Have you seen the fountain at dawn, before anyone's touched it? It shines. Come early one day."
+     ],
+     "say": [
+      "Don't lean on that."
+     ]
+    }
+   ]
+  },
+  "The Kinu House": {
+   "residents": [
+    {
+     "name": "Weaver Kinu",
+     "id": "whitestone-kinu",
+     "look": "woman-brown",
+     "talk": [
+      "[idea] I'm weaving canvas from the pasture's wool for the painters. It drinks paint like nothing else.",
+      "Is Hibiki's gran the one with all the wool? I'd trade her a scarf for a sack."
+     ]
+    }
+   ]
+  },
+  "The Nori House": {
+   "residents": [
+    {
+     "name": "Nori",
+     "id": "whitestone-nori",
+     "look": "man-grey-green",
+     "talk": [
+      "The glue for the paint comes from Tanner Kenji's old hides, and he says I owe him a favour. Do you know what he wants?", "[sweat] Tanner Kenji wants me to help him stretch hides on Sunday. I suppose that's the favour. Do I look strong?"
+     ]
+    }
+   ]
+  },
+  "The Kiiro House": {
+   "residents": [
+    {
+     "name": "Mrs. Kiiro",
+     "id": "whitestone-kiiro",
+     "look": "woman-pink-dress",
+     "talk": [
+      "[?] Have you seen a yellow Smeargle? One came through my yard in the night with a tail like butter.", "[happy] It left a little yellow mark on my gate. I've decided not to wash it off."
+     ],
+     "say": [
+      "Spare the daisies, please."
+     ],
+     "pet": {
+      "national": 235,
+      "level": 12
+     }
+    }
+   ]
+  },
+  "The Kumiko House": {
+   "residents": [
+    {
+     "name": "Kumiko",
+     "id": "whitestone-kumiko",
+     "look": "woman-blue-ponytail",
+     "talk": [
+      "I'm teaching sketching on the steps, but only three people and a Mareep come. Could you tell anyone who wants to learn?", "[happy] The Mareep sits very still, at least. It's my best student."
+     ]
+    }
+   ]
+  },
+  "The Sumi House": {
+   "residents": [
+    {
+     "name": "Inkwright Sumi",
+     "id": "whitestone-sumi",
+     "look": "old-man",
+     "talk": [
+      "The Lodge guests ask for ink and I'm out, and the ink's always out when the Smeargle are in. I'd love a quiet week.", "[?] Do you know if the Smeargle drink ink? I'd swear the pots are lower in the mornings."
+     ]
+    }
+   ]
+  },
+  "The Tome House": {
+   "residents": [
+    {
+     "name": "Tome",
+     "id": "whitestone-tome",
+     "look": "man-orange-shirt",
+     "talk": [
+      "I frame what the painters finish and what the Smeargle ruin, and I'm running low on frames. Do you know a carpenter?", "[happy] Some of the ruined ones are my favourites. A Smeargle's tail across a sunset is still a sunset."
+     ],
+     "say": [
+      "Hold the frame."
+     ]
+    }
+   ]
+  },
+  "The Hishi House": {
+   "residents": [
+    {
+     "name": "Hishi",
+     "id": "whitestone-hishi",
+     "look": "woman-purple",
+     "talk": [
+      "Nuri's drying racks block half my lane again. Could you ask him to move them when you pass? He listens to strangers.", "[happy] Mind you, the racks smell lovely when the dye's fresh. I can't stay cross for long."
+     ],
+     "say": [
+      "Sorry, in a hurry."
+     ]
+    }
+   ]
+  },
+  "The Yoake House": {
+   "residents": [
+    {
+     "name": "Dawn-riser Yoake",
+     "id": "whitestone-yoake",
+     "look": "old-woman-purple",
+     "talk": [
+      "I'm up before the herders to watch the plateau go pale. You should see it once, if you're up early.", "[happy] The Tauros come down off the highlands in the half-light. It's like the hills are walking."
+     ],
+     "say": [
+      "Good light today."
+     ]
+    }
+   ]
+  }
+ }
+}

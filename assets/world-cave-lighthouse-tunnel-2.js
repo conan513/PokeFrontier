@@ -1,1 +1,0 @@
-var e=`/assets/world-cave-lighthouse-tunnel.spec.json`;export{e as default};

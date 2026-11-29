@@ -1,1 +1,0 @@
-var e=`/assets/sevii-quest.json`;export{e as default};

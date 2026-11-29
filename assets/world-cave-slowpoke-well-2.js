@@ -1,1 +1,0 @@
-var e=`/assets/world-cave-slowpoke-well.spec.json`;export{e as default};

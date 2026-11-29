@@ -1,1 +1,0 @@
-var e=`/assets/cave-compass-root.json`;export{e as default};

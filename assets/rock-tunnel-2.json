@@ -1,0 +1,909 @@
+{
+  "about": "People of the rock-tunnel region (content/world/rock-tunnel.json): Route 25's cape and Bill's Sea Cottage, Route 9, Windbreak Valley, Hearth Springs, the Route 10 rest stop by Rock Tunnel's north mouth, Gull Point, the Sea Cliff Trail and Route 10 south. Format: docs/content/townsfolk.md.",
+  "spots": {
+    "cottage-door": [692.2, 92],
+    "cape-tip": [712, 116],
+    "bluff-edge": [730, 104],
+    "tide-pools": [330, 88],
+    "hut-front": [252, 122],
+    "east-bluff": [548, 106],
+    "cape-tree": [522, 140],
+    "pass-foot": [388, 284],
+    "valley-pond": [407.5, 316.5],
+    "center-front": [630, 490],
+    "tunnel-apron": [646, 508],
+    "rest-pond": [683.5, 490.5],
+    "center-yard": [606, 496],
+    "lookout": [868, 440],
+    "hall-front": [204, 570],
+    "plaza": [180, 590],
+    "open-springs": [226, 628],
+    "cut-mouth": [272, 604],
+    "inn-yard": [104, 566],
+    "steam-flats": [116, 524],
+    "ember-stone": [192, 600],
+    "springs-meadow": [120, 660],
+    "riverbank": [410, 928],
+    "south-road": [304, 984]
+  },
+  "people": [
+    {
+      "name": "Bill", "id": "bill", "look": "young-man", "home": "cottage-door", "speed": 2.6, "if": { "or": [{ "week": ["!day.tue", "!day.thu", "!day.sat"] }, "quest.kanto-bills-lighthouse.cottage"] }, "until": { "any": ["quest.kanto-bills-lighthouse.logs", "quest.kanto-bills-lighthouse.night", "quest.kanto-bills-lighthouse.gone"] },
+      "day": [ { "at": 8, "to": "cape-tip", "roam": 6 }, { "at": 12, "to": "home" }, { "at": 14, "to": "bluff-edge", "roam": 4 }, { "at": 19, "to": "home" } ],
+      "talk": [
+        "[happy] Oh, a visitor! Sorry about the smell of solder. I'm Bill. I build things, and sometimes they even work!",
+        "Do you use the PC storage system? That's mine! Well, mine and a lot of very patient Pokémon who helped me test it.",
+        "[idea] Isn't it great out here? The only interference is gulls. Perfect for sending Pokémon. Not so perfect for getting my mail."
+      ],
+      "when": [{ "if": "quest.rock-tunnel-bills-capsules.done", "talk": [
+        "[happy] All three capsules back, and only one of them smells of fish. You're a natural field tester!",
+        "I've recalibrated the teleporter, so now it sends things exactly where I mean. I think. Maybe don't stand on the pad."
+      ] }],
+      "say": ["Hmm, the flux is off again...", "Where did that capsule go?", "Gulls! Not on the antenna!"],
+      "emotes": ["idea", "sweat"],
+      "react": { "question": ["[sweat] How does it work? Honestly, about three quarters of the time."], "heart": ["[happy] Aw. Most people only visit when their PC box is full."] }
+    },
+    {
+      "name": "Old Nagi", "look": "old-man", "pet": {"national": 98, "level": 12}, "home": [241.8, 116.6], "speed": 1.9,
+      "day": [ { "at": 6, "to": "tide-pools", "roam": 5 }, { "at": 13, "to": "hut-front", "roam": 3 }, { "at": 18, "to": "home" } ],
+      "talk": [
+        "Come to see the tide pools? They fill twice a day, and it's a different crowd every time. Krabby, mostly. Krabby always come.",
+        "See that dark rock up on the headland? Rain Rock. The cloud sits on it before every storm. My grandfather swore something sleeps inside.",
+        "Been up to see Bill at the end there? Good lad. Fixed my radio once. Now it only plays the shipping forecast, but it plays it beautifully."
+      ],
+      "say": ["Tide's turning.", "Mind the crabs.", "Ahh, sea air."],
+      "emotes": ["sleep", "happy"]
+    },
+    {
+      "name": "Kaede the birdwatcher", "id": "kaede", "look": "woman-blue-ponytail", "pet": {"national": 276, "level": 14}, "home": [241.8, 116.6], "speed": 2.4,
+      "day": [ { "at": 7, "to": "east-bluff", "roam": 5 }, { "at": 13, "to": "cape-tree", "roam": 4 }, { "at": 17, "to": "home" } ],
+      "talk": [
+        "Shh... see the Taillow pair circling that wind-bent tree? Something shiny's stuck in the branches, and they hate it.",
+        "Have you watched the Pidgey ride the updraft off the cliffs? Not one flap. Show-offs.",
+        "I only meant to come for a weekend. That was three summers ago. The cape does that to people."
+      ],
+      "say": ["Binoculars, binoculars...", "Oh! A Pidgey!", "Shh."],
+      "emotes": ["heart", "question"]
+    },
+    {
+      "name": "Hiker Bunzo", "id": "hiker-bunzo", "look": "hiker", "home": [665.2, 470], "speed": 2.2,
+      "day": [ { "at": 7, "to": "pass-foot", "roam": 4 }, { "at": 17, "to": "home" } ],
+      "talk": [
+        "Heading for the sea? Take Cape Pass, right up there. Shortest way from Route 9. Hold on to your hat in the notch, the wind'll have it.",
+        "Ever been over the ridge? There's a cape full of flowers and a fellow who builds teleporters. I go for the flowers."
+      ],
+      "say": ["Hup, hup.", "Good rock, that.", "Up the notch, up the notch..."],
+      "emotes": ["sweat", "happy"]
+    },
+    {
+      "name": "Saya the herbalist", "look": "woman-brown", "home": [665.2, 470], "speed": 2.3,
+      "day": [ { "at": 9, "to": "valley-pond", "roam": 6 }, { "at": 16, "to": "home" } ],
+      "talk": [
+        "Mind the moss, would you? Windbreak Valley grows the best in Kanto. Not that anyone else is competing.",
+        "[angry] There's a little Eevee that naps on the warm patch by the meadow, and every single time I bring a camera, it's gone!",
+        "Stay till dusk and watch the Oddish. They pull themselves up and wander off like they've just remembered an appointment."
+      ],
+      "say": ["Hmm, chamomile.", "Moss, moss, lovely moss.", "Oh, a sprout!"],
+      "emotes": ["music", "heart"]
+    },
+    {
+      "name": "Ranger Aoi", "id": "ranger-aoi", "look": "guard", "pet": {"national": 58, "level": 18}, "home": [619.1, 468], "speed": 2.7,
+      "day": [ { "at": 7, "to": "center-front", "roam": 6 }, { "at": 12, "to": "tunnel-apron", "roam": 3 }, { "at": 18, "to": "home" } ],
+      "talk": [
+        "Going into Rock Tunnel? I patrol it. Well, its doorstep. The Zubat patrol the inside.",
+        "Here's a tip: the tunnel drops a level in the middle. Going south, keep the cold draught on your face and you'll find the way out.",
+        "[!] Don't you dare go in without a light! The lamplighters from Hearth Springs keep braziers in there, but half of them have gone out."
+      ],
+      "when": [{ "if": "quest.rock-tunnel-kangaskhan.done", "talk": [
+        "We've marked the Sunken Garden off-limits for the season, thanks to you. That mother has enough to worry about.",
+        "Hikers keep asking me where the hole in the mountain is. I tell them it's a secret. It was your secret first."
+      ] }],
+      "say": ["All clear.", "Lamps checked?", "Zubat count: too many."],
+      "emotes": ["alert", "idea"]
+    },
+    {
+      "name": "Old Genzo", "look": "elder-cane", "home": [665.2, 470], "speed": 1.8,
+      "day": [ { "at": 8, "to": "tunnel-apron", "roam": 3 }, { "at": 17, "to": "home" } ],
+      "talk": [
+        "Forty years I guided folk through that tunnel. Now my knees guide me as far as this spot, and stop.",
+        "Want the trick for the dark? Listen. The water drips toward the deep level, and the wind blows toward the way out.",
+        "You'll pass a Cubone graveyard down there. Take your hat off going by, would you? I always did."
+      ],
+      "say": ["Hrmph.", "Mind your step.", "Back in my day..."],
+      "emotes": ["sleep", "silence"]
+    },
+    {
+      "name": "Backpacker Ren", "look": "backpacker", "home": [665.2, 470], "speed": 2.6,
+      "day": [ { "at": 9, "to": "rest-pond", "roam": 4 }, { "at": 15, "to": "center-front", "roam": 4 }, { "at": 19, "to": "home" } ],
+      "talk": [
+        "I'm walking every route in Kanto, and these lodge beds are the best yet. Don't tell Pewter!",
+        "Thinking of the Sea Cliff Trail instead of the tunnel? It's beautiful. It took me all day, though, and a rockfall took my sandwich.",
+        "Have you seen the stone ring out on the heath? Nobody knows who built it. I've decided it was a very organised Graveler."
+      ],
+      "say": ["Blisters...", "Next stop: Lavender!", "*crunch* trail mix"],
+      "emotes": ["happy", "sweat"]
+    },
+    {
+      "name": "Kai", "look": "boy-redcap", "pet": {"national": 19, "level": 6}, "home": [619.1, 468], "speed": 3.1,
+      "day": [ { "at": 9, "to": "center-yard", "roam": 5 }, { "at": 17, "to": "home" } ],
+      "talk": [
+        "Have you got a Fire Pokémon? I'm waiting for someone who does. Go through Rock Tunnel without a light and you'll meet every Zubat personally.",
+        "My sister says a Charmander's tail lights up the whole tunnel. My Rattata's tail just... wiggles.",
+        "Maybe I'll go the long way round, along the cliffs. How long is it? ...All day? Oh."
+      ],
+      "say": ["Anyone got a light?", "Brr, it's cold by the mouth.", "One day..."],
+      "emotes": ["question", "sweat"]
+    },
+    {
+      "name": "Painter Shiori", "id": "painter-shiori", "look": "woman-blue-outfit", "home": [665.2, 470], "speed": 2.3,
+      "day": [ { "at": 8, "to": "lookout", "roam": 3 }, { "at": 16, "to": "home" } ],
+      "talk": [
+        "Isn't Gull Point lovely? The sea, the Needle, the light! The Wingull keep landing on my easel to see how it's going.",
+        "See that rock out in the sea? The Needle. Something glitters on top of it. A gull's treasure, maybe?",
+        "[sweat] Here's something I've learned: oil paint doesn't come off feathers."
+      ],
+      "when": [{ "if": "quest.rock-tunnel-gull-sketch.done", "talk": ["Your Wingull posed beautifully. I'm calling the painting 'Gull Point, With Opinions'."] }],
+      "say": ["The light!", "Hold still, gull...", "Mm, more blue."],
+      "emotes": ["heart", "idea"]
+    },
+    {
+      "name": "Lamplighter Hiba", "id": "lamplighter-hiba", "look": "woman-grey-orange", "home": [163.2, 560], "speed": 2.6,
+      "day": [ { "at": 7, "to": "hall-front", "roam": 4 }, { "at": 11, "to": "open-springs", "roam": 4 }, { "at": 14, "to": "hall-front", "roam": 4 }, { "at": 18, "to": "home" } ],
+      "talk": [
+        "Going through the tunnel? Thank us at Hearth Springs. Every brazier in there was carried in on somebody's back and lit by somebody's Pokémon.",
+        "Our Ponyta used to do the rounds with me. She's retired now. Her idea, not mine.",
+        "Have you tried the hot springs? Same heat that warms the Ember Stone. We drink it, bathe in it and cook eggs in it. Not all at once."
+      ],
+      "when": [{ "if": "quest.rock-tunnel-lamplighter.done", "talk": [
+        "[happy] Three braziers lit! The hikers came out the south end this morning cheering. Cheering! In Rock Tunnel!",
+        "You'd make a fine lamplighter. The pay's terrible, but the baths are free."
+      ] }],
+      "say": ["Wick, oil, flint...", "Mind the steam!", "Lovely and warm."],
+      "emotes": ["happy", "idea"]
+    },
+    {
+      "name": "Toru", "id": "toru", "look": "boy-blue", "home": [163.2, 560], "speed": 3.3,
+      "day": [ { "at": 8, "to": "plaza", "roam": 8 }, { "at": 13, "to": "cut-mouth", "roam": 3 }, { "at": 17, "to": "home" } ],
+      "talk": [
+        "[sweat] My Slugma, Ember, ran off! I was only practising my lamp-lighting. It wasn't that loud a bang!",
+        "Mum says Ember will come home when she's hungry. But Ember eats rocks. There are a LOT of rocks!"
+      ],
+      "when": [{ "if": "quest.rock-tunnel-embers-nook.done", "talk": [
+        "[heart] Ember's home! She's asleep on the Ember Stone. I think she thinks it's her mum.",
+        "When I'm a lamplighter, Ember and me will do the whole tunnel. Every brazier. In a day! ...Two days."
+      ] }],
+      "say": ["Ember! Embeeer!", "Here, Slugma Slugma!", "Bang! ...oops."],
+      "emotes": ["sweat", "question"]
+    },
+    {
+      "name": "Granny Yu", "look": "old-woman", "home": [217.2, 612], "speed": 1.8,
+      "day": [ { "at": 8, "to": "open-springs", "roam": 4 }, { "at": 19, "to": "home" } ],
+      "talk": [
+        "Come for the baths, dear? Pokémon in the outdoor pools, people indoors, and Magikarp nowhere near either.",
+        "A Numel wandered in from the flats last winter and sat in the hot pool for a week. Best guest we ever had. So quiet!",
+        "Oh, your Pokémon look tired. The springs will fix that. And you look like you need tea."
+      ],
+      "say": ["Steam's up!", "Mind the slippery rocks.", "Ahh, lovely."],
+      "emotes": ["happy", "heart"]
+    },
+    {
+      "name": "Innkeeper Kama", "look": "man-orange-shirt", "home": [87.2, 538], "speed": 2.2,
+      "day": [ { "at": 7, "to": "inn-yard", "roam": 3 }, { "at": 20, "to": "home" } ],
+      "talk": [
+        "Need a bed? Spring Inn's got the best in the mountain! The only ones in the mountain, but still the best.",
+        "On your way to the tunnel? The hikers all go out muddy and come back from Lavender very quiet. That town does that to you.",
+        "Have you tried our eggs? Boiled in the spring water! They're famous. Well, famous in this basin."
+      ],
+      "say": ["Room for one?", "Eggs, fresh boiled!", "Welcome, welcome!"],
+      "emotes": ["happy", "music"]
+    },
+    {
+      "name": "Apprentice Hoji", "look": "young-man", "home": [198.8, 556], "speed": 2.7,
+      "day": [ { "at": 9, "to": "steam-flats", "roam": 5 }, { "at": 14, "to": "plaza", "roam": 5 }, { "at": 18, "to": "home" } ],
+      "talk": [
+        "I'm training to be a lamplighter! So far I've mostly lit my own sleeve.",
+        "Going out on the steam flats? Watch your step. The Slugma and Numel warm up out there, and sometimes the rock you step on is a Slugma.",
+        "Hiba says a good lamplighter knows the tunnel in the dark. I do know it in the dark. I just don't like it."
+      ],
+      "say": ["Ow, hot!", "Flint, flint...", "I've got this."],
+      "emotes": ["sweat", "alert"]
+    },
+    {
+      "name": "Old Enji", "look": "elder-bald", "home": [152.9, 647], "speed": 1.7,
+      "day": [ { "at": 9, "to": "ember-stone", "roam": 2 }, { "at": 15, "to": "springs-meadow", "roam": 4 }, { "at": 18, "to": "home" } ],
+      "talk": [
+        "Feel that? The Ember Stone's been warm since before there was a village. We built round it, like a family round a stove.",
+        "Back in my day, the Old Cut was the only way to the tunnel that didn't take all morning. We dug it with picks and Machop.",
+        "See those old cinders by the cliff? Some still have fire in them. A good hard blow will crack one, if you've got the arm for it."
+      ],
+      "say": ["Warm stone, warm bones.", "Hm hm.", "Lovely day for a soak."],
+      "emotes": ["sleep", "happy"]
+    },
+    {
+      "name": "Pilgrim Shizu", "look": "old-woman-purple", "home": [359.2, 952], "speed": 1.8,
+      "day": [ { "at": 8, "to": "riverbank", "roam": 3 }, { "at": 16, "to": "home" } ],
+      "talk": [
+        "Every year I walk to Lavender to visit my old Persian at the tower. She'd hate that I still take the long road.",
+        "Have you seen where the river starts, through the tunnel? It comes out of the mountain ice-cold, and it's warm by the time it reaches the sea.",
+        "Going to Lavender? Bring flowers, and keep the loud Pokémon in their balls. It's a quiet town."
+      ],
+      "say": ["My knees...", "Such a lovely river.", "Not far now."],
+      "emotes": ["silence", "heart"]
+    },
+    {
+      "name": "Den the lineman", "look": "man-green-jacket", "pet": {"national": 81, "level": 14}, "home": [359.2, 952], "speed": 2.5,
+      "day": [ { "at": 7, "to": "south-road", "roam": 3 }, { "at": 17, "to": "home" } ],
+      "talk": [
+        "Can't stop, I'm checking the lines from the Power Plant down to Lavender. My Magnemite and its friends love sleeping on them, and you can't argue with a Magnemite.",
+        "Heading south? The road goes down to Lavender. The Power Plant's up the coast road, on the shore south of Rock Tunnel. Electric types everywhere. My hair hasn't lain flat in years!",
+        "Seen the Voltorb at the rest stop up north? I reckon they escaped from the plant years ago. They like the Center's lights."
+      ],
+      "say": ["Bzzt.", "Line's humming today.", "Watch for Voltorb!"],
+      "emotes": ["alert", "idea"]
+    },
+    {
+      "name": "Soaker Haruo", "id": "soaker-haruo", "look": "man-grey-green", "home": [217.2, 612], "speed": 1.9,
+      "day": [ {"at": 7, "to": "open-springs", "roam": 2}, {"at": 12, "to": "home"}, {"at": 14, "to": "open-springs", "roam": 3}, {"at": 19, "to": "home"} ],
+      "talk": [
+        "Ahhh... don't mind the towel. I'm not undressed, I'm in the springs. I'm wearing steam.",
+        "I come here every day to think. Today I've thought about eggs. Tomorrow? More eggs.",
+        "Want to know the trick? Lie still. Lie still long enough and even Granny Yu forgets you're here."
+      ],
+      "say": ["Ahh...", "Warm, warm.", "Hm, eggs."],
+      "emotes": ["sleep", "happy"]
+    },
+    {
+      "name": "Cook Natsu", "id": "cook-natsu", "look": "woman-apron", "home": [87.2, 538], "speed": 2.1,
+      "day": [ {"at": 7, "to": "inn-yard", "roam": 2}, {"at": 20, "to": "home"} ],
+      "talk": [
+        "Eggs! Hot spring eggs, boiled while you wait! How long? Don't ask, it's a recipe.",
+        "Want one? I boil them right in the spring. Creamy, a bit sulphury. The hikers say it tastes like adventure.",
+        "[happy] Kama's my brother-in-law, but I'm the one who does the real cooking. Don't tell him!"
+      ],
+      "say": ["Eggs, hot eggs!", "Mind the steam!", "Boiled to perfection!"],
+      "emotes": ["happy", "heart"],
+      "react": {"happy": ["[happy] Have an egg. On the house. It's the only thing that is."]}
+    },
+    {
+      "name": "Pomo", "id": "pomo-hearth", "look": "girl-pigtails", "home": [87.2, 538], "speed": 3.3,
+      "day": [ {"at": 8, "to": "plaza", "roam": 8}, {"at": 12.5, "to": "inn-yard", "roam": 4}, {"at": 14, "to": "springs-meadow", "roam": 6}, {"at": 17.5, "to": "home"} ],
+      "talk": [
+        "Tag! No, you're it! No, you're it! ...Ryo says I'm it, but I'm not it. Am I it?",
+        "We play on the plaza till Granny Yu shouts about the slippery rocks. Then we go play on the meadow!",
+        "Guess what I found in my shoe once? A baby Numel! It was warm. I gave it back."
+      ],
+      "say": ["Tag!", "Catch me!", "Not it!"],
+      "emotes": ["happy", "alert"]
+    },
+    {
+      "name": "Ryo", "id": "ryo-hearth", "look": "boy-chubby-blond", "home": [152.9, 647], "speed": 3.2,
+      "day": [ {"at": 8, "to": "plaza", "roam": 8}, {"at": 12, "to": "home"}, {"at": 13, "to": "hall-front", "roam": 5}, {"at": 14.5, "to": "springs-meadow", "roam": 6}, {"at": 17.5, "to": "home"} ],
+      "talk": [
+        "I'm the fastest in Hearth Springs! Pomo says so. She's on my team, so she has to.",
+        "[happy] My granny grows tomatoes in winter, and I eat them like apples. Everyone says that's wrong.",
+        "Last week I was it for four hours. My legs want a word with me."
+      ],
+      "say": ["I'm fastest!", "Tag!", "Wait for me!"],
+      "emotes": ["happy", "sweat"]
+    },
+    {
+      "name": "Courier Nene", "id": "courier-nene", "look": "guard", "home": [87.2, 538], "speed": 3.4,
+      "day": [ {"at": 7, "to": "inn-yard", "roam": 2}, {"at": 8.5, "to": "hall-front", "roam": 2}, {"at": 10, "to": "plaza", "roam": 2}, {"at": 11.5, "to": "open-springs", "roam": 2}, {"at": 13, "to": "cut-mouth", "roam": 2}, {"at": 14.5, "to": "plaza", "roam": 2}, {"at": 16, "to": "hall-front", "roam": 2}, {"at": 17.5, "to": "inn-yard", "roam": 2}, {"at": 19, "to": "home"} ],
+      "talk": [
+        "Post for the Hall, post for the Inn, and a really heavy parcel for the Bathhouse. I think it's a rock.",
+        "[sweat] Once a week I carry the mail from Lavender over the mountain. Thank goodness for this basin. It's the only hot soup on the whole route!",
+        "If a lamp-oil delivery's late, blame the Slugma. They sit on the sacks."
+      ],
+      "say": ["Post!", "Parcel!", "Make way!"],
+      "emotes": ["alert", "sweat"]
+    },
+    {
+      "name": "Flautist Mitsu", "id": "flautist-mitsu", "look": "woman-dark-dress", "pet": {"national": 293, "level": 8}, "home": [198.8, 556], "speed": 2.2,
+      "day": [ {"at": 10, "to": "ember-stone", "roam": 2}, {"at": 13, "to": "plaza", "roam": 2}, {"at": 16, "to": "ember-stone", "roam": 2}, {"at": 19, "to": "home"} ],
+      "talk": [
+        "[music] Mm, hold on, I'm in the middle of a bar. ...There. It's a tune for the steam. The steam hasn't said what it thinks.",
+        "My Whismur comes everywhere with me and sings along. She's not good, but she's loud, and the lamplighters like loud.",
+        "[idea] I'm writing a piece for Rock Tunnel. Dark, echoey, drippy. So far it's mostly dripping."
+      ],
+      "say": ["La, la, laa~", "Hm~ hm~", "Whis-mur!"],
+      "emotes": ["music", "happy"],
+      "react": {"heart": ["[music] For you, a lullaby. Whismur, quietly this time. Quietly!"]}
+    },
+    {
+      "name": "Vendor Kenji", "id": "vendor-kenji", "look": "man-orange-shirt", "home": [665.2, 470], "speed": 2.3,
+      "day": [ {"at": 8, "to": "tunnel-apron", "roam": 2}, {"at": 12, "to": "center-front", "roam": 2}, {"at": 14, "to": "tunnel-apron", "roam": 2}, {"at": 18, "to": "home"} ],
+      "talk": [
+        "Going up the mountain? Lamp oil, trail mix, tinned peaches. Everything you need in the dark!",
+        "You'd be amazed. People buy oil and forget matches, or matches and forget oil. So now I sell them as a set.",
+        "[idea] Want a tin of peaches? They're my best seller. Nobody knows why, and I don't ask."
+      ],
+      "say": ["Oil! Trail mix!", "Peaches!", "Matches, lamp oil!"],
+      "emotes": ["happy", "idea"]
+    },
+    {
+      "name": "Ume", "id": "ume-of-the-lodge", "look": "girl-ponytail", "pet": {"national": 172, "level": 8}, "home": [665.2, 470], "speed": 3.0,
+      "day": [ {"at": 8.5, "to": "center-front", "roam": 3}, {"at": 12, "to": "center-yard", "roam": 3}, {"at": 14.5, "to": "tunnel-apron", "roam": 3}, {"at": 17.5, "to": "home"} ],
+      "talk": [
+        "Want me to check your lamp? It's free! It's my job. I made it up, and nobody's complained.",
+        "This is Pi, my Pichu. He stores sparks in his cheeks and lets them go when he's startled, so I've learned to be very calm.",
+        "[idea] Will you do me a favour? There's a lamp at the Gull Point lookout, up the road east, and nobody ever checks it. Would you look at it for me? I'm not allowed past the pond."
+      ],
+      "say": ["Lamp check!", "Got a light?", "Pi-pi!"],
+      "emotes": ["alert", "happy"]
+    },
+    {
+      "name": "Old Gorou", "id": "old-gorou", "look": "old-man-bald", "pet": {"national": 21, "level": 12}, "home": [665.2, 470], "speed": 1.7,
+      "day": [ {"at": 7.5, "to": "rest-pond", "roam": 1}, {"at": 12, "to": "home"}, {"at": 14, "to": "rest-pond", "roam": 1}, {"at": 17.5, "to": "home"} ],
+      "talk": [
+        "[angry] Look at them, here for my crusts again. Spearow never say thank you. They steal the crusts and the thanks.",
+        "[sweat] This one's Chip, my Spearow. Worst of the lot. He's been mine ever since I dropped a sandwich in '09.",
+        "Same bench, same birds, since before the Lodge was built. The only thing that ever changes is the sandwiches."
+      ],
+      "say": ["Coo, coo.", "Shoo, thieves!", "Here, here."],
+      "emotes": ["happy", "alert"]
+    }
+  ],
+  "trainers": [
+    { "class": "Hiker", "name": "Tetsuo", "look": "hiker", "at": [120, 127], "face": "n", "range": 4, "music": "boy",
+      "party": [{ "national": 74, "level": 13 }, { "national": 74, "level": 14 }],
+      "intro": "Ho! The cape's bluffs are good for the legs, and battles are good for the rest!", "lose": "Ho ho... my legs are fine. The rest, less so.",
+      "after": ["Seen the flowers up on the bluffs? They grow right to the edge. Hop down the ledges and you're back on the road."] },
+    { "class": "Lass", "name": "Ayumi", "look": "girl-pinktop", "at": [262, 109], "face": "s", "range": 4, "music": "girl",
+      "party": [{ "national": 43, "level": 13 }, { "national": 16, "level": 14 }],
+      "intro": "This is my favourite spot on the whole cape, and you're standing in it! Battle!", "lose": "Fine, you can stand there. A little.",
+      "after": ["They say Bill can send a Pokémon across Kanto in a blink. I can't even get a letter there on time."] },
+    { "class": "Youngster", "name": "Daichi", "look": "boy-cap-chubby", "at": [452, 102], "face": "s", "range": 4, "music": "boy",
+      "party": [{ "national": 21, "level": 14 }, { "national": 19, "level": 13 }, { "national": 63, "level": 13 }],
+      "intro": "My Abra teleported here! I didn't! I walked! Battle me!", "lose": "Abra... teleport us home...",
+      "after": ["My Abra sleeps eighteen hours a day. Mum says I'm the same."] },
+    { "class": "Camper", "name": "Sora", "look": "boy-blueshirt", "at": [588, 126], "face": "n", "range": 5, "music": "boy",
+      "party": [{ "national": 56, "level": 15 }, { "national": 27, "level": 14 }],
+      "intro": "I pitched my tent at the end of the world! Well, the end of the cape. Battle!", "lose": "My tent's still standing. My team isn't.",
+      "after": ["Going to Bill's? His cottage is just past the ramp. If you hear an explosion, that's normal."] },
+    { "class": "Camper", "name": "Isamu", "look": "boy-brown", "at": [90, 384], "face": "s", "range": 5, "music": "boy",
+      "party": [{ "national": 23, "level": 15 }, { "national": 21, "level": 15 }],
+      "intro": "Route 9 is rough on the feet and rougher on trainers. Ready?", "lose": "Rough. Very rough.",
+      "after": ["See the thorny little tree by the road? It's hiding a gap. Something sharp would get you through."] },
+    { "class": "Picnicker", "name": "Mei", "look": "girl-ponytail", "at": [330, 389], "face": "n", "range": 4, "music": "girl",
+      "party": [{ "national": 29, "level": 16 }, { "national": 32, "level": 16 }],
+      "intro": "I'm having a picnic! Battling is part of the picnic!", "lose": "Picnic's over... I'll have the sandwich anyway.",
+      "after": ["Have you been up the valley path? There's a pond so still you can see the ridge in it."] },
+    { "class": "Hiker", "name": "Iwao", "look": "hiker", "at": [540, 377], "face": "s", "range": 4, "music": "boy",
+      "party": [{ "national": 74, "level": 16 }, { "national": 66, "level": 17 }],
+      "intro": "These crags are my gym! My open-air, rock-filled gym!", "lose": "Should've stretched first.",
+      "after": ["Going west? The high trail along the cliff is quicker. Hop off the end and you're home."] },
+    { "class": "Hiker", "name": "Bunta", "look": "hiker", "at": [400, 453], "face": "n", "range": 4, "music": "boy",
+      "party": [{ "national": 95, "level": 16 }],
+      "intro": "Nobody comes up the high trail without meeting my Onix!", "lose": "My Onix is very long, but not long enough.",
+      "after": ["See the drop at the west end? You can't climb back up it. That's the fun of it!"] },
+    { "class": "Pokémaniac", "name": "Kazu", "look": "man-suit-blond", "at": [714.5, 492.5], "face": "n", "range": 5, "music": "boy",
+      "party": [{ "national": 104, "level": 18 }, { "national": 111, "level": 17 }],
+      "intro": "I came to Rock Tunnel for the rare Pokémon! Show me yours!", "lose": "Rare... AND strong. Unfair.",
+      "after": ["Have you found the hole in the roof deep in the tunnel? There's grass under it, and something big lives there. Something with a pouch."] },
+    { "class": "Bird Keeper", "name": "Tsubasa", "look": "explorer", "at": [860, 457], "face": "n", "range": 4, "music": "boy",
+      "party": [{ "national": 21, "level": 18 }, { "national": 278, "level": 18 }, { "national": 22, "level": 20 }],
+      "intro": "Gull Point is where birds learn to ride the wind! Mine graduated top of the class!", "lose": "Grounded...",
+      "after": ["Can you climb the crag above the lookout? My birds found something shiny up there and I couldn't reach it."] },
+    { "class": "Fisherman", "name": "Umi", "look": "man-grey-green", "at": [842, 600], "face": "e", "range": 4, "music": "boy",
+      "party": [{ "national": 72, "level": 19 }, { "national": 98, "level": 19 }, { "national": 54, "level": 19 }],
+      "intro": "Cast a line off a cliff and you catch a battle! Here we go!", "lose": "The one that got away... that's me.",
+      "after": ["There are nests on every ledge along here. Don't touch the eggs, the Wingull have long memories."] },
+    { "class": "Hiker", "name": "Daigo", "look": "backpacker", "at": [834, 720], "face": "e", "range": 4, "music": "boy",
+      "party": [{ "national": 66, "level": 20 }, { "national": 74, "level": 20 }, { "national": 95, "level": 19 }],
+      "intro": "Made it past the rockfall, did you? Then you can make it past me! Maybe!", "lose": "You can make it past me.",
+      "after": ["Going to the cove? Keep south past the old slip and the trail comes down to it. Mind the wind on the bend."] },
+    { "class": "Pokémaniac", "name": "Satoru", "look": "man-dark-suit", "at": [308, 946], "face": "e", "range": 7, "music": "boy",
+      "party": [{ "national": 104, "level": 20 }, { "national": 95, "level": 20 }],
+      "intro": "Out of the tunnel at last! Now let's see what you caught in there!", "lose": "You caught good ones...",
+      "after": ["Lavender's just down the road. It's so quiet there even my Cubone stops crying."] },
+    { "class": "Picnicker", "name": "Nanami", "look": "girl-orange", "at": [450, 930], "face": "n", "range": 4, "music": "girl",
+      "party": [{ "national": 100, "level": 20 }, { "national": 309, "level": 20 }, { "national": 54, "level": 20 }],
+      "intro": "You smell like a cave! Let's air you out with a battle!", "lose": "Aired out, all right.",
+      "after": ["Follow the river east and you'll find the loveliest little cove. The locals call it Rainfall Cove."] }
+  ],
+  "rooms": {
+  "Fennel Valley Contest Hall": {"residents": [{"name": "Contest receptionist", "look": "woman-pink-dress", "talk": ["[happy] Welcome to the Fennel Valley Contest Hall! Enter here for an Exhibition, or watch from the stands.", "[?] Not sure which contest to try? Start with the one your Pok\u00e9mon's best at. It'll enjoy that, and so will you."], "id": "contest-receptionist-fennel-valley", "at": [32, 51.6], "face": "s"}, {"name": "Head judge", "id": "contest-judge-fennel-valley-1", "look": "woman-dark-dress", "talk": ["[idea] I judge the whole performance: the coordinator, the Pokémon, and how well the two of them move as one.", "[?] Watching today? Sit where you can see the coordinator's face. That's where most contests are won."], "face": "s", "at": [32, 18.3]}, {"name": "Contest judge", "id": "contest-judge-fennel-valley-2", "look": "man-brown-suit", "talk": ["[happy] Remarkable! Forgive me. I practise my verdicts out loud between contests.", "[happy] A Pokémon that loves the stage shows it in the tail. Or the ears. Or all of it, if it's a Wigglytuff."], "face": "s", "at": [28.45, 18.77]}, {"name": "Nurse Joy", "id": "contest-judge-fennel-valley-3", "look": {"body": "summer", "skin": "#f6d5c5", "hair": "#f03c78", "outfit": "#ed8099", "trim": "#ffffff", "scarf": "#ffffff", "height": 0, "hairStyle": 2095}, "tint": 0, "talk": ["[happy] When the Center can spare me, I sit on the panel here. My sister keeps the counter while I'm away.", "[?] Is your team rested for the stage? A tired Pokémon never sparkles. Pop into the Center first."], "face": "s", "at": [35.55, 18.77]}]},
+    "Bill's Sea Cottage": {
+      "residents": [
+        {
+          "name": "Aunt Chizuru",
+          "id": "aunt-chizuru",
+          "look": "woman-purple",
+          "pet": {
+            "national": 35,
+            "level": 12
+          },
+          "talk": [
+            "[sweat] Oh! A visitor. Mind the cables. And the other cables. And that one, that's not a cable, it's a Pokémon.",
+            "I came over from Cerulean to air out my nephew's cottage for a weekend. That was in the spring! Do I smell of solder now?",
+            "Have you met Clef? Bill insists she's his 'test subject', but to me she's a very patient guest who gets cookies."
+          ],
+          "when": [
+            {
+              "if": "quest.rock-tunnel-bills-capsules.done",
+              "talk": [
+                "[happy] He told me what you did, getting his capsules back! When I asked if you'd really given away a cruise ticket, he said it was for science, so I told him to give me one.",
+                "He's been sweeter since. He actually answered a question with more than one word."
+              ]
+            }
+          ],
+          "say": [
+            "Careful, careful.",
+            "Don't touch the blinking one."
+          ],
+          "emotes": [
+            "sweat",
+            "happy"
+          ],
+          "react": {
+            "question": [
+              "[sweat] How does any of it work? Don't ask me. I water the plant and I leave the machines alone."
+            ]
+          }
+        },
+        {
+          "name": "Intern Mitsu",
+          "id": "intern-mitsu",
+          "look": "young-man",
+          "talk": [
+            "[sleep] ...hm... Bill? Is it time? No... it's a visitor... can't help you... haven't slept since the third test...",
+            "Wake me if the fridge goes beep. Or the door. Or the teleporter. Or if anyone says 'tea'."
+          ],
+          "say": [
+            "Zzz..."
+          ],
+          "emotes": [
+            "sleep",
+            "dizzy"
+          ]
+        }
+      ],
+      "look": {
+        "pc": [
+          "A storage system log, mid-test. The last line reads: \"Box 4: contents arrived. Mostly. Check the cat.\"",
+          "Bill's inbox: 212 unread, all from people who want to know why their Pokémon came out of the PC smelling of seaweed."
+        ],
+        "machine": [
+          "A hand-built teleporter pad, with a pile of stickers on it reading \"DO NOT STAND HERE\" in six languages."
+        ]
+      }
+    },
+    "Fisher's Hut": {
+      "residents": [
+        {
+          "name": "Mrs. Nagi",
+          "id": "mrs-nagi",
+          "look": "old-woman",
+          "pet": {
+            "national": 54,
+            "level": 14
+          },
+          "talk": [
+            "[happy] Come in, dear! Nagi's at the pools with his Krabby and Kaede's up on the bluff counting birds, so I've got the radio all to myself.",
+            "Hear that? The shipping forecast. Tonight it says 'sea, with possible sea'. He loves it. I put up with it.",
+            "Don't mind Dabba, my Psyduck. He stands in the sink and stares. We've learned not to stare back."
+          ],
+          "when": [
+            {
+              "if": "quest.rock-tunnel-bills-capsules.done",
+              "talk": [
+                "Bill's radio works again! The shipping forecast came in beautifully. We celebrated by listening to it twice."
+              ]
+            }
+          ],
+          "say": [
+            "Tea?",
+            "Mind the cat. There isn't one. It's a rumour."
+          ],
+          "emotes": [
+            "happy",
+            "heart"
+          ],
+          "react": {
+            "heart": [
+              "[happy] Well, aren't you a dear. Take a biscuit."
+            ]
+          }
+        },
+        {
+          "name": "Uncle Baku",
+          "id": "uncle-baku",
+          "look": "man-grey-green",
+          "talk": [
+            "[sleep] Fished all night. Caught the moon, twice. Let it go both times.",
+            "Ever been out on the night boat? Quiet sea, sky full of stars, and the gulls are asleep so they can't steal your sandwich."
+          ],
+          "say": [
+            "Zzz..."
+          ],
+          "emotes": [
+            "sleep"
+          ]
+        }
+      ]
+    },
+    "Lamplighter Hiba's House": {
+      "residents": [
+        {
+          "name": "Lamplighter Haruki",
+          "id": "lamplighter-haruki",
+          "look": "man-orange-jacket",
+          "pet": {
+            "national": 77,
+            "level": 26
+          },
+          "talk": [
+            "[sleep] Mm. Hm? Oh. Sorry. Night shift in the tunnel. The braziers don't relight themselves. I'm only half here.",
+            "Have you met Toru, our boy? And Ember, his Slugma... she's family now. Don't ask how that happened.",
+            "That's Cinder... no, that's Ginger, my Ponyta. She's retired. One lap of the yard each morning, one nap each afternoon."
+          ],
+          "when": [
+            {
+              "if": "quest.rock-tunnel-embers-nook.done",
+              "talk": [
+                "[happy] Ember's home! Toru hasn't stopped smiling. The Slugma hasn't noticed.",
+                "Thank you for finding her. I mean it. A house without a Slugma is much too quiet."
+              ]
+            }
+          ],
+          "say": [
+            "Zzz...",
+            "Hm? Lamp?"
+          ],
+          "emotes": [
+            "sleep",
+            "idea"
+          ]
+        },
+        {
+          "name": "Grandpa Oto",
+          "id": "grandpa-oto",
+          "look": "elder-bald",
+          "talk": [
+            "Watch this. You cut a wick to the width of a thumbnail. Too thin and it gutters, too thick and it smokes. That's all there is to lamplighting.",
+            "Fifty-one years I've trimmed wicks, and now my granddaughter wants battery lanterns! What will they burn, I ask you?"
+          ],
+          "when": [
+            {
+              "if": "quest.rock-tunnel-lamplighter.done",
+              "talk": [
+                "Three braziers lit by a stranger. Ha! The tunnel remembers a good hand. So do I."
+              ]
+            }
+          ],
+          "say": [
+            "Snip, snip."
+          ],
+          "emotes": [
+            "idea",
+            "happy"
+          ]
+        }
+      ]
+    },
+    "Lamplighters' Hall": {
+      "residents": [
+        {
+          "name": "Warden Ichiro",
+          "id": "warden-ichiro",
+          "look": "man-grey-green",
+          "talk": [
+            "Looking for work? Every brazier in Rock Tunnel has a name on this wall, and every name has a duty roster.",
+            "The apprentices carry the oil and the lamplighters carry the flame. Me? I carry the paperwork. It's the heaviest of the three.",
+            "[idea] Never put a Fire Pokémon in a room with the oil. We learned that the first year. And again the second."
+          ],
+          "when": [
+            {
+              "if": "quest.rock-tunnel-lamplighter.done",
+              "talk": [
+                "[happy] Three braziers lit and the roster's whole again! I've put your name on the board. In pencil. We don't like to presume."
+              ]
+            }
+          ],
+          "say": [
+            "Roster, roster..."
+          ],
+          "emotes": [
+            "idea",
+            "sweat"
+          ]
+        },
+        {
+          "name": "Clerk Fumiko",
+          "id": "lamp-clerk-fumiko",
+          "look": "woman-dark-dress",
+          "talk": [
+            "[?] Forty measures of oil a week, and the ledger never says forty. Thirty-nine, forty-three... The Slugma know something I don't.",
+            "[idea] I have a theory. The braziers heat up fast but the stone round them cools slowly, so warm Pokémon resting nearby should keep the lights steady.",
+            "Will you help me test it? Catch me two warm-blooded Pokémon from the basin, the sort that live on the steam flats, to sit by the braziers. I'll make it worth your while."
+          ],
+          "say": [
+            "Forty... or forty-three..."
+          ],
+          "emotes": [
+            "question",
+            "idea"
+          ]
+        }
+      ]
+    },
+    "The Bathhouse": {
+      "residents": [
+        {
+          "name": "Attendant Tomoe",
+          "id": "attendant-tomoe",
+          "look": "woman-pink-dress",
+          "pet": {
+            "national": 322,
+            "level": 14
+          },
+          "talk": [
+            "[happy] Welcome! Towels on the left, tea on the right, Pokémon in the pools out back. And that's Dango, my Numel. He's been in the hot pool since winter and he's not leaving.",
+            "Granny Yu does the front and I do the back. She greets people with 'welcome, dear' and I warn them about the floor, and it works a treat.",
+            "Everyone comes in worn out and leaves looking like a boiled egg. A happy boiled egg."
+          ],
+          "when": [
+            {
+              "if": "badge.boulder",
+              "talk": [
+                "[happy] Is that a badge? Pewter's, I'd bet. Brock sends his Rock types here every winter. They sit in the steam like they're at a spa. Well, they are!"
+              ]
+            }
+          ],
+          "say": [
+            "Mind the floor!",
+            "Towels on the left."
+          ],
+          "emotes": [
+            "happy",
+            "heart"
+          ],
+          "react": {
+            "happy": [
+              "[happy] Thank you! Come back when you've got more aches than you can carry."
+            ]
+          }
+        },
+        {
+          "name": "Grandpa Boru",
+          "id": "grandpa-boru",
+          "look": "elder-bald",
+          "talk": [
+            "[sleep] Ahh... I've been in this bath since lunch. Someone said it's evening now. Do my fingers look like raisins?",
+            "Sixty years I've soaked in these springs. Warm bones, sleepy brain. Fair trade, wouldn't you say?"
+          ],
+          "say": [
+            "Ahh..."
+          ],
+          "emotes": [
+            "sleep",
+            "happy"
+          ]
+        }
+      ],
+      "look": {
+        "sink": [
+          "The tap runs warm, straight from the spring. A little sign reads: \"Do not boil eggs in the basin. We know who you are.\"",
+          "A row of wooden buckets with a Psyduck painted on each. One has a very small Numel's pawprint in it."
+        ]
+      }
+    },
+    "Spring Inn": {
+      "residents": [
+        {
+          "name": "Mrs. Kama",
+          "id": "mrs-kama",
+          "look": "woman-apron",
+          "talk": [
+            "[happy] Welcome to the Spring Inn! Beds upstairs, eggs downstairs, and the best view of the steam in the basin.",
+            "My husband tells the guests stories, and I tell them when dinner is. Guess which one they listen to?",
+            "Leave your Pokémon in the yard by the springs if you like. They come back warm and sleepy. So do the guests, honestly."
+          ],
+          "when": [
+            {
+              "if": "quest.rock-tunnel-lamplighter.done",
+              "talk": [
+                "The hikers are coming through the tunnel again, and every one of them wants an egg. It's a good week!"
+              ]
+            }
+          ],
+          "say": [
+            "Dinner's at six!",
+            "Wipe your boots."
+          ],
+          "emotes": [
+            "happy",
+            "heart"
+          ]
+        },
+        {
+          "name": "Guest Mr. Aoyama",
+          "id": "guest-aoyama",
+          "look": "man-dark-suit",
+          "talk": [
+            "[sleep] ...zz... I sell... lamp oil... to the... ah. Sorry. I'm on a business trip. It's been a week. It's turned into a bit of a holiday.",
+            "I came to sell the Lamplighters oil, but they've got a better supplier. So I stayed for the eggs."
+          ],
+          "say": [
+            "Zzz..."
+          ],
+          "emotes": [
+            "sleep",
+            "sweat"
+          ]
+        }
+      ],
+      "look": {
+        "fridge": [
+          "Eggs. Eggs in a basket, eggs in a bowl, eggs in a pot of warm spring water. A sign says \"Free to guests. Boiled by Tuesday.\"",
+          "A cold pot of rice, six jars of pickle, and a very smug jar labelled \"Kama's Famous Chilli\"."
+        ]
+      }
+    },
+    "Garden House": {
+      "residents": [
+        {
+          "name": "Granny Enji",
+          "id": "granny-enji",
+          "look": "old-woman-purple",
+          "talk": [
+            "[happy] Come in, dear! Enji's off by the Ember Stone warming his bones, and I'm minding the beans.",
+            "Can you believe we grow tomatoes at Christmas? The steam keeps the soil warm all winter. The tomatoes don't know it's Christmas.",
+            "My husband says the Ember Stone's family, but as far as I can see it's a stove, and he's the cat who sits on it."
+          ],
+          "when": [
+            {
+              "if": "quest.rock-tunnel-embers-nook.done",
+              "talk": [
+                "Have you heard? Toru's Slugma has been napping on the Ember Stone. My husband says it's home, though I'd say it's among relations."
+              ]
+            }
+          ],
+          "say": [
+            "Beans, beans."
+          ],
+          "emotes": [
+            "happy",
+            "heart"
+          ]
+        },
+        {
+          "name": "Cousin Haru",
+          "id": "cousin-haru",
+          "look": "girl-bandana",
+          "talk": [
+            "Is it always this hot here? I'm visiting from Lavender for the summer, and it's nothing to do with the sun.",
+            "Granny lets me water the tomatoes. I water them. Then she waters them again. We don't talk about it.",
+            "[idea] If you've got time, go look at the Ember Stone at dusk. It glows a little! Nobody believes me."
+          ],
+          "say": [
+            "Hot, hot, hot."
+          ],
+          "emotes": [
+            "sweat",
+            "idea"
+          ]
+        }
+      ],
+      "look": {
+        "plant": [
+          "Tomato vines taller than you, tied to bamboo and fruiting out of season. One is the size of a Slowpoke's head.",
+          "A pot of herbs growing sideways toward the vent. Sage, mostly. Possibly a Bellsprout."
+        ]
+      }
+    },
+    "Tunnel Lodge": {
+      "residents": [
+        {
+          "name": "Madam Sen",
+          "id": "madam-sen",
+          "look": "woman-purple",
+          "talk": [
+            "[happy] Welcome to Tunnel Lodge! Every bed has a lamp, and every lamp has a rule: don't fall asleep with it on.",
+            "Hikers, a ranger, a painter... and a man who says he was in the tunnel in 1982. Nobody's ever asked him which tunnel.",
+            "Stay for the evening! Half the room's asleep and the other half's telling stories about the dark. It's the best time in the house."
+          ],
+          "when": [
+            {
+              "if": "quest.rock-tunnel-kangaskhan.done",
+              "talk": [
+                "A garden under the mountain, with a mother Kangaskhan! Ranger Aoi told us at dinner. I baked a pie for her. Aoi ate it, I'm afraid."
+              ]
+            }
+          ],
+          "say": [
+            "Boots off!",
+            "Mind the lamp."
+          ],
+          "emotes": [
+            "happy",
+            "alert"
+          ]
+        },
+        {
+          "name": "Porter Dou",
+          "id": "porter-dou",
+          "look": "man-orange-shirt",
+          "talk": [
+            "[sleep] ...mm... bags? Which bags? I carry the bags... all night they come in... one at a time...",
+            "I'm awake! Fully awake. I'm walking while I sleep. It's a technique, like Guard Gen's, down the road."
+          ],
+          "say": [
+            "Zzz..."
+          ],
+          "emotes": [
+            "sleep",
+            "dizzy"
+          ]
+        },
+        {
+          "name": "Mr. Ishida",
+          "id": "retired-trainer-ishida",
+          "look": "man-brown-suit",
+          "talk": [
+            "You a trainer? So was I, once. Not a champion, mind. Eleven wins, nine losses, and one draw against a Magikarp.",
+            "[idea] I trained my Machop on the Sea Cliff Trail for years. He grew into a Machoke. Then into a Machoke who wouldn't listen to me.",
+            "If you ever raise a Machoke you're proud of, bring it by, would you? It'd do an old man's heart good to meet one that follows orders."
+          ],
+          "when": [
+            {
+              "if": "badge.thunder",
+              "talk": [
+                "Is that the Thunder Badge? Surge hit my old Machop with a Thunder Wave once. He's been twitchy ever since."
+              ]
+            }
+          ],
+          "say": [
+            "Back in my day..."
+          ],
+          "emotes": [
+            "idea",
+            "silence"
+          ]
+        }
+      ]
+    },
+    "Riverside Hut": {
+      "residents": [
+        {
+          "name": "Auntie Rika",
+          "id": "auntie-rika",
+          "look": "woman-brown",
+          "talk": [
+            "Like my baskets? I make one every morning and one every afternoon, and none on Sundays. That's the whole business.",
+            "Did you know the river rises in the tunnel? Cold as winter coming out, and warm as a bath by the time it gets to Lavender.",
+            "Shizu and Den lodge with me. One walks to Lavender and back, the other climbs the poles, and I keep the kettle on for both."
+          ],
+          "say": [
+            "Weave, weave."
+          ],
+          "emotes": [
+            "happy",
+            "idea"
+          ],
+          "react": {
+            "heart": [
+              "[happy] Aw. Take a basket. No, really, I've got forty."
+            ]
+          }
+        },
+        {
+          "name": "Old Haga",
+          "id": "old-haga",
+          "look": "old-man-bald",
+          "talk": [
+            "[sleep] ...a bite. A bite! ...no. A dream. It's always a dream.",
+            "I fish right out the window, you know. Caught a Poliwag and a boot. The boot fought harder."
+          ],
+          "say": [
+            "Zzz..."
+          ],
+          "emotes": [
+            "sleep",
+            "silence"
+          ]
+        }
+      ]
+    }
+  }
+}

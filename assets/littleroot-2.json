@@ -1,0 +1,2415 @@
+{
+ "about": "People of the littleroot region (content/world/littleroot.json): Littleroot Town and Professor Birch's Lab, Route 101, the woods, Seaview Bluff, the strand and the Tide Bar; Dewford Town on its island (Mr. Briney, Dewford Hall, Brawly's beach Gym), Granite Cave, Corphish Inlet and Geyser Isle; the trainers of Routes 101 and 105–107 (AG001, AG018–AG026, AG031).",
+ "spots": {
+  "lr-square": [
+   820,
+   292
+  ],
+  "lab-yard": [
+   813.5,
+   332.5
+  ],
+  "lab-door": [
+   807.7,
+   323.4
+  ],
+  "birch-door": [
+   775.2,
+   271.4
+  ],
+  "new-door": [
+   851.2,
+   271.4
+  ],
+  "hayami-door": [
+   769.2,
+   325.4
+  ],
+  "shirase-door": [
+   853.2,
+   323.4
+  ],
+  "post-door": [
+   873.2,
+   271.4
+  ],
+  "route101-camp": [
+   836,
+   128
+  ],
+  "strand": [
+   846,
+   440
+  ],
+  "bluff-lookout": [
+   451.5,
+   209.5
+  ],
+  "pond-bank": [
+   916,
+   322
+  ],
+  "woods-trail": [
+   700,
+   262
+  ],
+  "lab-garden": [
+   830,
+   344
+  ],
+  "dw-street": [
+   470,
+   896
+  ],
+  "pc-door": [
+   415.1,
+   885.4
+  ],
+  "hall-door": [
+   531,
+   885.4
+  ],
+  "mart-door": [
+   433.5,
+   940.4
+  ],
+  "oldrod-door": [
+   403,
+   939.4
+  ],
+  "nets-door": [
+   473,
+   939.4
+  ],
+  "tide-door": [
+   551,
+   939.4
+  ],
+  "briney-door": [
+   563,
+   883.4
+  ],
+  "gym-door": [
+   563.3,
+   964.4
+  ],
+  "pier": [
+   518.1,
+   987.4
+  ],
+  "waterfront": [
+   496,
+   948
+  ],
+  "inlet": [
+   598.6,
+   917.1
+  ],
+  "granite-west": [
+   352,
+   796
+  ],
+  "granite-east": [
+   580,
+   830
+  ],
+  "geyser": [
+   786,
+   786
+  ],
+  "beach-gym": [
+   540,
+   970
+  ]
+ },
+ "people": [
+  {
+   "name": "Professor Birch",
+   "id": "prof-birch",
+   "look": {
+    "body": "ben",
+    "skin": "#e8b890",
+    "hair": "#5a3a20",
+    "outfit": "#ffffff",
+    "trim": "#3a7a5a",
+    "scarf": "#3a7a5a",
+    "height": 1,
+    "hairStyle": 2127
+   },
+   "home": "lab-door",
+   "day": [
+    {
+     "at": 6,
+     "to": "lab-yard",
+     "roam": 3
+    },
+    {
+     "at": 9,
+     "to": "route101-camp",
+     "roam": 6
+    },
+    {
+     "at": 14,
+     "to": "woods-trail",
+     "roam": 5
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[happy] Oh, hello there! You've caught me between field trips. I'm Birch! You don't happen to have seen my bag, have you?",
+    "My aide keeps nagging me about desk work. And about leaving my bag on Route 101. The worst part is she's usually right.",
+    "Have you been out on the water yet? Half of what lives in Hoenn has never seen a road. The shoals, the islands, the reefs... I could spend years out there!"
+   ],
+   "say": [
+    "Fascinating!",
+    "Now where did I put my bag..."
+   ],
+   "emotes": [
+    "happy",
+    "idea"
+   ],
+   "pet": {
+    "national": 263,
+    "level": 18
+   }
+  },
+  {
+   "name": "Lab aide Mika",
+   "id": "lab-aide-mika",
+   "look": "scientist-woman",
+   "home": "lab-door",
+   "day": [
+    {
+     "at": 7,
+     "to": "lab-yard",
+     "roam": 4
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[sweat] Looking for the professor? Join the club. He's out. He's always out.",
+    "Careful near the field generator, it charges the tracking tags. Last week it sparked so hard an Electrike shot off into the woods like a rocket!",
+    "Going to Dewford? You can take the long way through Oldale and down the west coast shoals, or the short way over the Tide Bar. Just mind the tide."
+   ],
+   "say": [
+    "Notes, notes, notes.",
+    "Don't touch that."
+   ],
+   "emotes": [
+    "sweat"
+   ]
+  },
+  {
+   "name": "May",
+   "id": "may-littleroot",
+   "look": {
+    "body": "summer",
+    "skin": "#f6d5c5",
+    "hair": "#8a5a30",
+    "outfit": "#d03030",
+    "trim": "#3e3546",
+    "scarf": "#30a050",
+    "height": 0,
+    "hairStyle": 2118
+   },
+   "home": "lab-door",
+   "day": [
+    {
+     "at": 8,
+     "to": "lr-square",
+     "roam": 5
+    },
+    {
+     "at": 12,
+     "to": "lab-garden",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "strand",
+     "roam": 5
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[...] Can I tell you a secret? I'm not that into Pokémon. I just wanted to travel, and you need a license for that.",
+    "[happy] But look at my Torchic! It's so warm, and it keeps falling asleep on my shoes. Okay, maybe I'm a little bit into Pokémon.",
+    "Everyone expects me to battle because my dad runs the Gym in Petalburg. I'd rather show my Pokémon off. Is that a thing you can do?"
+   ],
+   "say": [
+    "Torchic, wait up!",
+    "Where to next?"
+   ],
+   "emotes": [
+    "happy",
+    "question"
+   ],
+   "pet": {
+    "national": 255,
+    "level": 12
+   }
+  },
+  {
+   "name": "Mrs. Kanae",
+   "id": "mrs-kanae",
+   "look": "woman-brown",
+   "home": "new-door",
+   "day": [
+    {
+     "at": 8,
+     "to": "lr-square",
+     "roam": 4
+    },
+    {
+     "at": 15,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Oh, hello! Excuse the boxes, we only just moved in. Two Vigoroth carried everything and ran off before I could even thank them.",
+    "Isn't it quiet here after the city? At night all I can hear is the sea and the Wingull bickering.",
+    "My child's already off on Route 101 with the professor. Everyone tells me that's normal here. Is it?"
+   ],
+   "say": [
+    "Still unpacking!",
+    "Hello, neighbour."
+   ],
+   "emotes": [
+    "sweat",
+    "happy"
+   ]
+  },
+  {
+   "name": "Mover Gunji",
+   "id": "mover-gunji",
+   "look": "man-orange-shirt",
+   "home": "post-door",
+   "day": [
+    {
+     "at": 7,
+     "to": "new-door",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "lr-square",
+     "roam": 6
+    },
+    {
+     "at": 17,
+     "to": "strand",
+     "roam": 4
+    },
+    {
+     "at": 21,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Need anything moved? We're the fastest movers in Hoenn, thanks to the Vigoroth! We're done before you've paid. Then they try to move you too.",
+    "Just one more house in Oldale and then it's back to Slateport. Half our customers come in on the ships from Kanto.",
+    "[sleep] My Vigoroth never sleeps. I'm not joking. That's why I'm so tired."
+   ],
+   "say": [
+    "Heave!",
+    "Careful with that!"
+   ],
+   "emotes": [
+    "sweat"
+   ],
+   "pet": {
+    "national": 288,
+    "level": 22
+   }
+  },
+  {
+   "name": "Postman Hiro",
+   "id": "postman-hiro",
+   "pet": {"national": 278, "level": 14},
+   "look": "man-green-jacket",
+   "home": "post-door",
+   "day": [
+    {
+     "at": 6,
+     "to": "lr-square",
+     "roam": 8
+    },
+    {
+     "at": 11,
+     "to": "route101-camp",
+     "roam": 4
+    },
+    {
+     "at": 16,
+     "to": "lr-square",
+     "roam": 6
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Another bag for the professor! Every morning I haul his post over the ridge from Oldale, and it's always people asking where his reports are.",
+    "You know I once found the professor up a tree on Route 101? A Poochyena was waiting underneath. He told me he was taking notes!",
+    "People keep writing to him about that sealed islet off the west coast, Island Cave. He always writes back the same word: \"fascinating.\""
+   ],
+   "say": [
+    "Post!",
+    "Morning!"
+   ],
+   "emotes": [
+    "happy"
+   ]
+  },
+  {
+   "name": "Grandma Hayami",
+   "id": "grandma-hayami",
+   "pet": {"national": 273, "level": 10},
+   "look": "old-woman",
+   "home": "hayami-door",
+   "day": [
+    {
+     "at": 8,
+     "to": "lab-garden",
+     "roam": 3
+    },
+    {
+     "at": 15,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Someone has to water the lab garden. The professor planted it and forgot it, the same way he forgets lunch.",
+    "The berry trees give an Oran and a Pecha every day. Go on, take one. Just leave one for the Zigzagoon.",
+    "[heart] There were Wurmple on every leaf in those woods when I was a girl. There still are, dear. Isn't it nice when some things don't change?"
+   ],
+   "say": [
+    "Oh my.",
+    "Mind the beds, dear."
+   ],
+   "emotes": [
+    "heart"
+   ]
+  },
+  {
+   "name": "Sora",
+   "id": "sora-littleroot",
+   "look": "boy-redcap",
+   "home": "shirase-door",
+   "day": [
+    {
+     "at": 9,
+     "to": "lr-square",
+     "roam": 9
+    },
+    {
+     "at": 13,
+     "to": "pond-bank",
+     "roam": 5
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "When I'm ten I'm getting a Treecko! Did you know they can climb walls?",
+    "Have you seen the pond past the houses? There's Lotad on it. I stood on one by mistake once and it just swam off with me!",
+    "Watch out for the Poochyena on Route 101. They chase you if you run. So don't run, okay? Just walk really fast."
+   ],
+   "say": [
+    "Race you!",
+    "Treecko!"
+   ],
+   "emotes": [
+    "happy",
+    "surprise"
+   ]
+  },
+  {
+   "name": "Old Shirase",
+   "id": "old-shirase",
+   "look": "old-man-bald",
+   "home": "shirase-door",
+   "day": [
+    {
+     "at": 5,
+     "to": "strand",
+     "roam": 5
+    },
+    {
+     "at": 13,
+     "to": "lr-square",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "strand",
+     "roam": 4
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "See that sand bar running out from the beach? That's the Tide Bar. You can walk it all the way to Geyser Isle, and on to the shoals east of Dewford.",
+    "Mind you don't fall off it, the water's deep both sides. My father lost a hat and a rod out there. Not on the same day, mind.",
+    "Hear that? That's Brawly's lot training on Geyser Isle. When the wind's right you can hear them shouting from here."
+   ],
+   "say": [
+    "Tide's out.",
+    "Hm."
+   ],
+   "emotes": [
+    "silence"
+   ]
+  },
+  {
+   "name": "Birdwatcher Ken",
+   "id": "birdwatcher-ken",
+   "pet": {"national": 276, "level": 15},
+   "look": "explorer",
+   "home": "hayami-door",
+   "day": [
+    {
+     "at": 7,
+     "to": "bluff-lookout",
+     "roam": 6
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[happy] Isn't this view something? Dewford's peak, the shoals, the reef! Stand still and the Wingull ride the updraft right past your nose.",
+    "See that rock island to the west, with the door? Raised dots all round it. I've watched it through my glasses for a year and nobody's ever come out.",
+    "Have you found the stair down through the bluff yet? It goes to a little cove, and someone pressed shells into the walls. I've counted them twice."
+   ],
+   "say": [
+    "Shh. Taillow.",
+    "Look at that!"
+   ],
+   "emotes": [
+    "idea"
+   ]
+  },
+  {
+   "name": "Mr. Briney",
+   "id": "mr-briney",
+   "look": {
+    "body": "ben",
+    "skin": "#f0c8a8",
+    "hair": "#e8e8e8",
+    "outfit": "#3a6ea5",
+    "trim": "#ffffff",
+    "scarf": "#c32454",
+    "height": 0,
+    "hairStyle": 2135
+   },
+   "home": "briney-door",
+   "day": [
+    {
+     "at": 6,
+     "to": "pier",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "waterfront",
+     "roam": 4
+    },
+    {
+     "at": 16,
+     "to": "pier",
+     "roam": 3
+    },
+    {
+     "at": 21,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[happy] Ahoy! Name's Briney, and this is Peeko. Don't let anyone tell you I picked her. She picked me!",
+    "Used to ferry trainers from Route 104 to Dewford, you know. Then the Sharpedo got bold out on the reef and rammed my hull. Twice!",
+    "Off to Dewford? The Gym's right on the beach there. Brawly says the waves teach better than he does, and he's not wrong."
+   ],
+   "say": [
+    "Ahoy!",
+    "Peeko, come back!"
+   ],
+   "emotes": [
+    "happy",
+    "sweat"
+   ],
+   "pet": {
+    "national": 278,
+    "level": 20
+   }
+  },
+  {
+   "name": "Fisher Kai",
+   "id": "fisher-kai",
+   "look": "man-orange-jacket",
+   "home": "oldrod-door",
+   "day": [
+    {
+     "at": 5,
+     "to": "inlet",
+     "roam": 4
+    },
+    {
+     "at": 12,
+     "to": "waterfront",
+     "roam": 4
+    },
+    {
+     "at": 15,
+     "to": "inlet",
+     "roam": 3
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Want to borrow a rod? My father would give one to anyone who'd sit with him for an hour. I kept the rods, but not his patience.",
+    "Steer clear of the inlet if you're swimming. Something in there nips with big claws. The kids are sure it's a sea monster, but I'd bet on a Corphish with something to prove.",
+    "Come back in spring. The Wailmer come through Route 107, and you feel them in the water before you see them."
+   ],
+   "say": [
+    "Fish on!",
+    "Ow, my ankle."
+   ],
+   "emotes": [
+    "sweat",
+    "angry"
+   ]
+  },
+  {
+   "name": "Hall keeper Mio",
+   "id": "hall-keeper-mio",
+   "look": "woman-pink-dress",
+   "home": "hall-door",
+   "day": [
+    {
+     "at": 8,
+     "to": "dw-street",
+     "roam": 6
+    },
+    {
+     "at": 13,
+     "to": "hall-door",
+     "roam": 2
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Welcome to Dewford Hall! Come to hear the newest saying? Everyone says it by next week, and the week after nobody admits they ever did.",
+    "Have you heard this week's? \"Ride the wave.\" Brawly said it once and now the whole island says it about everything. Even soup!",
+    "[?] Got a new saying for me? No? Well, keep listening. The Hall always needs one."
+   ],
+   "say": [
+    "Ride the wave!",
+    "So last week."
+   ],
+   "emotes": [
+    "happy"
+   ]
+  },
+  {
+   "name": "Hiker Dov",
+   "id": "hiker-dov",
+   "pet": {"national": 304, "level": 18},
+   "look": "hiker",
+   "home": "tide-door",
+   "day": [
+    {
+     "at": 6,
+     "to": "granite-east",
+     "roam": 4
+    },
+    {
+     "at": 13,
+     "to": "dw-street",
+     "roam": 4
+    },
+    {
+     "at": 16,
+     "to": "granite-east",
+     "roam": 3
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Going through Granite Cave? It runs under the hill from the beach to town. The upper floor's easy, but bring a light for the lower one. Dark as the inside of a boot.",
+    "Watch your step down there. Some crooks in matching uniforms dug a pit and covered it with a tarp. Fell in it themselves, I hear! Their side tunnel caved in after.",
+    "Have you met the stone collector? He camps in the high chamber and puts neat little labels on everything. I've seen the labels, never the man."
+   ],
+   "say": [
+    "Rocks!",
+    "Mind your head."
+   ],
+   "emotes": [
+    "idea",
+    "sweat"
+   ]
+  },
+  {
+   "name": "Surfer Nami",
+   "id": "surfer-nami",
+   "pet": {"national": 296, "level": 20},
+   "look": "girl-bandana",
+   "home": "nets-door",
+   "day": [
+    {
+     "at": 6,
+     "to": "geyser",
+     "roam": 4
+    },
+    {
+     "at": 14,
+     "to": "beach-gym",
+     "roam": 5
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Want to know what Brawly taught me first? Don't fight the wave, ride it. Then he taught me I'd fall off a lot.",
+    "Have you been to Geyser Isle? The spring blows every few minutes and Brawly makes us battle right in the spray. You can't see a thing, so you have to feel it.",
+    "I once watched Brawly beat a challenger stronger than him just by waiting for the right wave. Patience is a fighting move too, you know."
+   ],
+   "say": [
+    "Cowabunga!",
+    "Ride it!"
+   ],
+   "emotes": [
+    "happy"
+   ]
+  },
+  {
+   "name": "Netmender Ume",
+   "id": "netmender-ume",
+   "look": "old-woman-purple",
+   "home": "nets-door",
+   "day": [
+    {
+     "at": 7,
+     "to": "waterfront",
+     "roam": 3
+    },
+    {
+     "at": 17,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Mind the nets, dear. The Carvanha bite through them and I sew them back. We have an understanding, they and I.",
+    "My granddaughter trains with the Gym leader. She comes home salty and happy, and what more could a grandmother want?",
+    "Looking for Mr. Briney? His boat's tied up at the end of the pier. He talks to his Wingull more than to people. Sensible man."
+   ],
+   "say": [
+    "Mind the nets.",
+    "Tsk."
+   ],
+   "emotes": [
+    "silence"
+   ]
+  },
+  {
+   "name": "Tamo",
+   "id": "tamo-dewford",
+   "look": "boy-blond",
+   "home": "tide-door",
+   "day": [
+    {
+     "at": 9,
+     "to": "beach-gym",
+     "roam": 7
+    },
+    {
+     "at": 17,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Have you seen the Gym? It's right on the beach! When the tide comes in, the waves wash over the edges of the field. Brawly says that's the best part!",
+    "I was there when Brawly's Makuhita turned into a Hariyama in the middle of a battle! The whole beach cheered. Even the challenger!",
+    "Want a tip? Psychic and Flying moves beat Fighting types. I know because I lost to my sister's Wingull."
+   ],
+   "say": [
+    "Brawly rules!",
+    "Waves!"
+   ],
+   "emotes": [
+    "happy",
+    "surprise"
+   ]
+  },
+  {
+   "id": "littleroot-f-umi",
+   "name": "Mr. Umi",
+   "look": "man-orange-jacket",
+   "home": [
+    439.5,
+    891.5
+   ],
+   "day": [
+    {
+     "at": 5,
+     "to": "pier",
+     "roam": 3
+    },
+    {
+     "at": 11,
+     "to": "waterfront",
+     "roam": 3
+    },
+    {
+     "at": 15,
+     "to": "pier",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "My wife salts every fish I bring in, and she's run out of jars again. I've started bringing in fewer so she has time for tea.",
+    "[?] Have you got a spare crate? Even a small one. She'll salt anything."
+   ],
+   "say": [
+    "Good catch today. Too good."
+   ]
+  },
+  {
+   "id": "littleroot-f-nana",
+   "name": "Nana",
+   "look": "girl-pigtails",
+   "home": [
+    454.5,
+    892
+   ],
+   "day": [
+    {
+     "at": 9,
+     "to": "waterfront",
+     "roam": 3
+    },
+    {
+     "at": 13,
+     "to": "dw-street",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "waterfront",
+     "roam": 3
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[happy] The gulls all come to Grandma's porch. I count them for her. Today it's nine, but one keeps leaving and coming back.",
+    "Do you think a Wingull remembers people? That one always lands on my side of the rail."
+   ],
+   "say": [
+    "Seven, eight... nine!"
+   ]
+  },
+  {
+   "id": "littleroot-f-kumi",
+   "name": "Kumi",
+   "look": "woman-brown",
+   "home": [
+    488,
+    892
+   ],
+   "day": [
+    {
+     "at": 8,
+     "to": "granite-west",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "dw-street",
+     "roam": 3
+    },
+    {
+     "at": 15,
+     "to": "granite-east",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Dai goes up to Granite Cave every dawn looking for a man in a fine cape. I take his lunch to the cave mouth so he doesn't forget to eat.",
+    "[?] Have you met anyone like that in the cave? Silver hair, terribly polite? Dai would love to know he's real."
+   ],
+   "say": [
+    "Lunch, Dai!"
+   ]
+  },
+  {
+   "id": "littleroot-f-yasu",
+   "name": "Yasu",
+   "look": "young-man-8dir",
+   "home": [
+    503.5,
+    892
+   ],
+   "day": [
+    {
+     "at": 9,
+     "to": "dw-street",
+     "roam": 3
+    },
+    {
+     "at": 13,
+     "to": "beach-gym",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "dw-street",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "My sister catches the new phrase at the Hall every morning and then uses it on me all day. Have you heard today's? Please don't tell me.",
+    "[sweat] Last week's phrase was so popular even Mr. Briney said it. I may never recover."
+   ],
+   "say": [
+    "Don't say it. Don't say it."
+   ]
+  },
+  {
+   "id": "littleroot-f-masa",
+   "name": "Old Masa",
+   "look": "old-woman",
+   "home": [
+    518,
+    891.5
+   ],
+   "day": [
+    {
+     "at": 8,
+     "to": "pier",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "waterfront",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "dw-street",
+     "roam": 3
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "My husband kept Mr. Briney's old anchor when he swapped it for a new one. It sits in our yard, and I've planted flowers round it.",
+    "[happy] Come and see it in spring. The flowers grow right up the chain."
+   ],
+   "say": [
+    "Lovely morning for the boats."
+   ]
+  },
+  {
+   "id": "littleroot-f-tobi",
+   "name": "Tobi",
+   "look": "boy-redhair",
+   "home": [
+    423,
+    938.5
+   ],
+   "day": [
+    {
+     "at": 7,
+     "to": "inlet",
+     "roam": 4
+    },
+    {
+     "at": 12,
+     "to": "waterfront",
+     "roam": 3
+    },
+    {
+     "at": 15,
+     "to": "inlet",
+     "roam": 4
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I find the wood and Rei carves it. Today I found a plank with a name painted on it. Do you think a boat's missing one?",
+    "[happy] Rei's going to make a stool out of my last piece. I get to sit on it first."
+   ],
+   "say": [
+    "Driftwood! Good bit, too."
+   ]
+  },
+  {
+   "id": "littleroot-f-momo",
+   "name": "Momo",
+   "look": "girl-orange",
+   "home": [
+    459.5,
+    939
+   ],
+   "day": [
+    {
+     "at": 8,
+     "to": "beach-gym",
+     "roam": 4
+    },
+    {
+     "at": 12,
+     "to": "waterfront",
+     "roam": 3
+    },
+    {
+     "at": 15,
+     "to": "beach-gym",
+     "roam": 4
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[happy] I've got three shells in this pocket and two in that one. Mum keeps finding them in the wash. Do you want one?",
+    "Do shells come from the bottom of the sea? I want to go and see where."
+   ],
+   "say": [
+    "Shell! Shell!"
+   ]
+  },
+  {
+   "id": "littleroot-f-aya",
+   "name": "Aya",
+   "look": "scientist-woman",
+   "home": [
+    491,
+    938.5
+   ],
+   "day": [
+    {
+     "at": 7,
+     "to": "inlet",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "waterfront",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "inlet",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Ren counts the Tentacool in the pools at low tide, and I count the Wingull on the rocks. We compare notes at supper.",
+    "[?] Have you seen how many Tentacool are in the inlet today? Ren's sure they're increasing, and he wants to be right."
+   ],
+   "say": [
+    "Four... five Wingull."
+   ]
+  },
+  {
+   "id": "littleroot-f-joe",
+   "name": "Joe",
+   "look": "man-green-jacket",
+   "home": [
+    504,
+    939
+   ],
+   "day": [
+    {
+     "at": 9,
+     "to": "beach-gym",
+     "roam": 3
+    },
+    {
+     "at": 13,
+     "to": "dw-street",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "beach-gym",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "My wife patches up the surfers who come off their boards on Brawly's beach, and I hand out the plasters. Brawly's never once needed one.",
+    "[?] Are you going to try the waves? Fall towards the sea, not the rocks. She'll thank you."
+   ],
+   "say": [
+    "Plasters, anyone?"
+   ]
+  },
+  {
+   "id": "littleroot-f-asa",
+   "name": "Mrs. Asa",
+   "look": "woman-grey-orange",
+   "home": [
+    535,
+    938.5
+   ],
+   "day": [
+    {
+     "at": 8,
+     "to": "waterfront",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "beach-gym",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "waterfront",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[?] Have you seen the waves at dusk? My son talks of nothing else, and I'd like to know what's so special about them.",
+    "I come down to the beach to watch him. From up here he looks very small and very happy."
+   ],
+   "say": [
+    "Careful out there, Kou!"
+   ]
+  },
+  {
+   "id": "littleroot-f-kaya",
+   "name": "Kaya",
+   "look": "girl-bandana",
+   "home": [
+    583,
+    938.5
+   ],
+   "day": [
+    {
+     "at": 9,
+     "to": "pier",
+     "roam": 3
+    },
+    {
+     "at": 13,
+     "to": "inlet",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "pier",
+     "roam": 3
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Mum dives past the reef for pearls, and I wait on the pier and count how long she's under. Her best is a hundred and two.",
+    "[happy] One day I'll dive with her. I can already hold my breath for forty."
+   ],
+   "say": [
+    "Ninety-eight, ninety-nine..."
+   ]
+  },
+  {
+   "id": "littleroot-f-tsukishiro",
+   "name": "Mr. Tsukishiro",
+   "look": "man-brown-suit",
+   "home": [
+    793,
+    291
+   ],
+   "day": [
+    {
+     "at": 7,
+     "to": "route101-camp",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "lr-square",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "lab-yard",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "My wife sends me after Professor Birch with his bag most mornings, so now I leave it at the camp on Route 101. He finds it there sooner or later.",
+    "[?] Did you see the professor out on the route? Was he carrying anything?"
+   ],
+   "say": [
+    "Professor! Your bag!"
+   ]
+  },
+  {
+   "id": "littleroot-f-haruto",
+   "name": "Haruto",
+   "look": "boy-cap-chubby",
+   "home": [
+    842.5,
+    291
+   ],
+   "day": [
+    {
+     "at": 8,
+     "to": "pond-bank",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "lr-square",
+     "roam": 3
+    },
+    {
+     "at": 15,
+     "to": "pond-bank",
+     "roam": 3
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Grandpa's at war with the Zigzagoon that dig under his fence. I feed them berries when he isn't looking. Please don't tell him.",
+    "[happy] One of them let me pat it yesterday! It was very bristly."
+   ],
+   "say": [
+    "Here, Zigzagoon..."
+   ]
+  },
+  {
+   "name": "Field assistant Rina",
+   "id": "littleroot-rina",
+   "look": "scientist-woman",
+   "home": "lab-door",
+   "day": [
+    {
+     "at": 7,
+     "to": "woods-trail",
+     "roam": 3
+    },
+    {
+     "at": 11,
+     "to": "route101-camp",
+     "roam": 3
+    },
+    {
+     "at": 15,
+     "to": "lab-garden",
+     "roam": 2
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Professor Birch says fieldwork means getting muddy. I've been muddy since Tuesday.",
+    "[?] Have you ever seen a Zigzagoon walk in a straight line? Neither have I. That's my whole research paper."
+   ],
+   "say": [
+    "Mud again.",
+    "Straight line, please..."
+   ],
+   "emotes": [
+    "sweat",
+    "?"
+   ]
+  },
+  {
+   "name": "Daisuke",
+   "id": "littleroot-daisuke",
+   "look": "boy-blue",
+   "home": "shirase-door",
+   "day": [
+    {
+     "at": 9,
+     "to": "lr-square",
+     "roam": 3
+    },
+    {
+     "at": 13,
+     "to": "pond-bank",
+     "roam": 2
+    },
+    {
+     "at": 16,
+     "to": "lab-yard",
+     "roam": 3
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "When I'm ten I'm picking Mudkip. Sora's picking Treecko. We've already had the battle in our heads. I won.",
+    "[!] A Wingull landed on the lab roof this morning, and Professor Birch ran out with a notebook. Still in his slippers!"
+   ],
+   "say": [
+    "Mudkip!",
+    "Wingull!"
+   ],
+   "emotes": [
+    "happy",
+    "!"
+   ]
+  },
+  {
+   "name": "Mover Taku",
+   "id": "littleroot-taku-mover",
+   "look": "man-red-vest",
+   "home": "post-door",
+   "day": [
+    {
+     "at": 7,
+     "to": "new-door",
+     "roam": 2
+    },
+    {
+     "at": 12,
+     "to": "lr-square",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "woods-trail",
+     "roam": 3
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "We moved a whole house in one morning. The Vigoroth did most of it. I did the pointing.",
+    "[sweat] Have you seen two Vigoroth? They finished early and went off into the woods. They always do that."
+   ],
+   "say": [
+    "Lift with the legs!",
+    "Vigoroth?"
+   ],
+   "emotes": [
+    "sweat",
+    "?"
+   ]
+  },
+  {
+   "name": "Cave lamp-keeper Saki",
+   "id": "dewford-saki-lamps",
+   "look": "woman-brown",
+   "home": "tide-door",
+   "day": [
+    {
+     "at": 7,
+     "to": "granite-east",
+     "roam": 2
+    },
+    {
+     "at": 12,
+     "to": "dw-street",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "granite-west",
+     "roam": 2
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I keep the lamps lit on Granite Cave's lower floor. The Zubat blow them out. Not on purpose, I think.",
+    "[?] Have you seen the old wall deep in the cave? Nobody knows who carved it. It looks like something huge, asleep under the sea."
+   ],
+   "say": [
+    "Lamps are lit.",
+    "Mind the Zubat."
+   ],
+   "emotes": [
+    "...",
+    "?"
+   ]
+  },
+  {
+   "name": "Gym trainee Hoku",
+   "id": "dewford-trainee-hoku",
+   "look": "young-man",
+   "home": "nets-door",
+   "day": [
+    {
+     "at": 5,
+     "to": "beach-gym",
+     "roam": 3
+    },
+    {
+     "at": 10,
+     "to": "geyser",
+     "roam": 2
+    },
+    {
+     "at": 14,
+     "to": "beach-gym",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Brawly makes us run the beach at dawn, then swim, then run again. Then breakfast. Then it all starts again.",
+    "Want a tip for his Gym? Psychic or Flying moves. Or just be faster than a Makuhita. Nobody is."
+   ],
+   "say": [
+    "Ride the wave!",
+    "One more lap!"
+   ],
+   "emotes": [
+    "!",
+    "sweat"
+   ]
+  },
+  {
+   "name": "Old Momo",
+   "id": "dewford-old-momo",
+   "look": "old-woman",
+   "home": "hall-door",
+   "day": [
+    {
+     "at": 8,
+     "to": "dw-street",
+     "roam": 2
+    },
+    {
+     "at": 12,
+     "to": "waterfront",
+     "roam": 2
+    },
+    {
+     "at": 16,
+     "to": "dw-street",
+     "roam": 2
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I write down every saying the Hall has ever had. 'Ride the wave' is the four hundredth. Somebody has to keep count.",
+    "[happy] My favourite's from my mother's day: 'Don't wake a Wailmer.' Nobody knows what it meant. I still say it every morning."
+   ],
+   "say": [
+    "Don't wake a Wailmer.",
+    "Four hundred and one..."
+   ],
+   "emotes": [
+    "happy",
+    "idea"
+   ]
+  }
+ ],
+ "trainers": [
+  {
+   "class": "Youngster",
+   "name": "Kenji",
+   "look": "boy-blueshirt",
+   "at": [
+    812.5,
+    96.5
+   ],
+   "face": "e",
+   "range": 4,
+   "party": [
+    {
+     "national": 263,
+     "level": 19
+    },
+    {
+     "national": 261,
+     "level": 19
+    }
+   ],
+   "intro": "This is my grass! Well, the professor's grass. Well, nobody's grass. Battle!",
+   "lose": "Zigzagoon zigged when it should have zagged.",
+   "after": [
+    "Know what I saw last week? The Poochyena round the bend chased the professor up a tree. I didn't help."
+   ]
+  },
+  {
+   "class": "Bug Catcher",
+   "name": "Rio",
+   "look": "kid-explorer",
+   "at": [
+    716.5,
+    98.5
+   ],
+   "face": "s",
+   "range": 3,
+   "party": [
+    {
+     "national": 265,
+     "level": 18
+    },
+    {
+     "national": 266,
+     "level": 20
+    },
+    {
+     "national": 267,
+     "level": 22
+    }
+   ],
+   "intro": "Wurmple, Silcoon, Beautifly! I raised the whole family!",
+   "lose": "They grow up so fast. And lose so fast.",
+   "after": [
+    "Have you found the hollow full of cocoons up north-west? Some hatch into Dustox, some into Beautifly. You never know which!"
+   ]
+  },
+  {
+   "class": "Lass",
+   "name": "Aiko",
+   "look": "girl-ponytail",
+   "at": [
+    916.5,
+    350.5
+   ],
+   "face": "e",
+   "range": 3,
+   "party": [
+    {
+     "national": 270,
+     "level": 21
+    },
+    {
+     "national": 298,
+     "level": 20
+    }
+   ],
+   "intro": "You walked right past my Lotad. It was offended.",
+   "lose": "Lotad, we float back home.",
+   "after": [
+    "See that dry trough by the pond? My Lotad used to sit in it when it was full. It misses it."
+   ]
+  },
+  {
+   "class": "Bird Keeper",
+   "name": "Toru",
+   "look": "young-man",
+   "at": [
+    472.5,
+    214.5
+   ],
+   "face": "e",
+   "range": 4,
+   "party": [
+    {
+     "national": 276,
+     "level": 22
+    },
+    {
+     "national": 278,
+     "level": 22
+    }
+   ],
+   "intro": "Feel that wind off the bluff? Perfect. My birds have been waiting for you.",
+   "lose": "Blown right off the edge.",
+   "after": [
+    "My Taillow never gave up, did you see? Neither did you."
+   ]
+  },
+  {
+   "class": "Tuber",
+   "name": "Mimi",
+   "look": "girl-pigtails",
+   "at": [
+    880.5,
+    452.5
+   ],
+   "face": "s",
+   "range": 3,
+   "party": [
+    {
+     "national": 183,
+     "level": 21
+    },
+    {
+     "national": 298,
+     "level": 21
+    }
+   ],
+   "intro": "I'm not allowed past the sand bar. So battle me here!",
+   "lose": "Waaah. My float popped.",
+   "after": [
+    "Grandpa says the Tide Bar goes all the way to the steaming island. Can you take me? ...I'm not allowed."
+   ]
+  },
+  {
+   "class": "Fisherman",
+   "name": "Toshi",
+   "look": "man-grey-green",
+   "at": [
+    798.5,
+    560.5
+   ],
+   "face": "n",
+   "range": 3,
+   "party": [
+    {
+     "national": 72,
+     "level": 21
+    },
+    {
+     "national": 318,
+     "level": 22
+    }
+   ],
+   "intro": "Middle of the bar, best spot in Hoenn. You're scaring the fish!",
+   "lose": "The one that got away was me.",
+   "after": [
+    "Drop a lure over the side here. It just keeps going down. Deep water both sides."
+   ]
+  },
+  {
+   "class": "Swimmer",
+   "name": "Daichi",
+   "look": "man-orange-shirt",
+   "at": [
+    118.5,
+    240.5
+   ],
+   "face": "n",
+   "range": 4,
+   "party": [
+    {
+     "national": 72,
+     "level": 22
+    },
+    {
+     "national": 278,
+     "level": 22
+    }
+   ],
+   "intro": "I swim Route 105 every morning. Pale water only. You?",
+   "lose": "Out of breath. Out of Pokémon.",
+   "after": [
+    "See the islet with the door? I tried swimming the deep channel round it once. Never again."
+   ]
+  },
+  {
+   "class": "Swimmer",
+   "name": "Haru",
+   "look": "woman-pink-dress",
+   "at": [
+    108.5,
+    520.5
+   ],
+   "face": "s",
+   "range": 4,
+   "party": [
+    {
+     "national": 183,
+     "level": 22
+    },
+    {
+     "national": 320,
+     "level": 23
+    }
+   ],
+   "intro": "My Wailmer pulled me all the way here from Route 104! Battle before it pulls me back!",
+   "lose": "Wailmer, let's go home.",
+   "after": [
+    "Going south? The shoals bend east toward Dewford. Keep clear of the reef!"
+   ]
+  },
+  {
+   "class": "Fisherman",
+   "name": "Goro",
+   "id": "littleroot.fisherman-goro",
+   "look": "old-man",
+   "at": [
+    236.5,
+    716.5
+   ],
+   "face": "e",
+   "range": 4,
+   "party": [
+    {
+     "national": 129,
+     "level": 20
+    },
+    {
+     "national": 318,
+     "level": 23
+    },
+    {
+     "national": 318,
+     "level": 23
+    }
+   ],
+   "intro": "This reef's my fishing ground. Chum in the water, Carvanha in the net. Clear off!",
+   "lose": "All right, all right. No more chum.",
+   "after": [
+    "Fine, I'll stop baiting the reef. Maybe the Sharpedo will calm down and leave the boats alone."
+   ]
+  },
+  {
+   "class": "Black Belt",
+   "name": "Takao",
+   "look": "man-red-vest",
+   "at": [
+    442.5,
+    866.5
+   ],
+   "face": "s",
+   "range": 4,
+   "party": [
+    {
+     "national": 296,
+     "level": 24
+    },
+    {
+     "national": 66,
+     "level": 24
+    }
+   ],
+   "intro": "I climb Granite Peak every morning before the Gym opens. You're my warm-up!",
+   "lose": "My legs are warm. My pride is cold.",
+   "after": [
+    "Going to fight Brawly? He fights like the sea. He gives way, gives way, and then hits you all at once."
+   ]
+  },
+  {
+   "class": "Sailor",
+   "name": "Edmund",
+   "look": "man-orange-jacket",
+   "at": [
+    520.5,
+    984.5
+   ],
+   "face": "n",
+   "range": 3,
+   "party": [
+    {
+     "national": 66,
+     "level": 23
+    },
+    {
+     "national": 278,
+     "level": 23
+    }
+   ],
+   "intro": "No passing on my pier without a battle! Captain's orders! I'm the captain!",
+   "lose": "Man overboard.",
+   "after": [
+    "Looking for Mr. Briney's boat? It ties up here. He won't sail near the reef any more, though."
+   ]
+  },
+  {
+   "class": "Swimmer",
+   "name": "Rina",
+   "look": "woman-blue-ponytail",
+   "at": [
+    760.5,
+    930.5
+   ],
+   "face": "w",
+   "range": 4,
+   "party": [
+    {
+     "national": 72,
+     "level": 24
+    },
+    {
+     "national": 279,
+     "level": 26
+    }
+   ],
+   "intro": "Route 107's a long swim. Want to make it longer?",
+   "lose": "I'll float a while.",
+   "after": [
+    "Careful, there are deep holes in these shoals. The Wailmer sleep in them."
+   ]
+  },
+  {
+   "class": "Swimmer",
+   "name": "Kaito",
+   "look": "man-suit-blond",
+   "at": [
+    950.5,
+    934.5
+   ],
+   "face": "w",
+   "range": 4,
+   "party": [
+    {
+     "national": 320,
+     "level": 25
+    },
+    {
+     "national": 278,
+     "level": 24
+    }
+   ],
+   "intro": "Slateport's that way. You'll have to get past me and my Wailmer.",
+   "lose": "Wailmer, spout something.",
+   "after": [
+    "Keep east along the shoals to Route 108. Have you seen the old ship stuck out there?"
+   ]
+  },
+  {
+   "class": "Battle Girl",
+   "name": "Hana",
+   "look": "woman-grey-orange",
+   "at": [
+    786.5,
+    756.5
+   ],
+   "face": "s",
+   "range": 4,
+   "party": [
+    {
+     "national": 307,
+     "level": 25
+    },
+    {
+     "national": 296,
+     "level": 25
+    }
+   ],
+   "intro": "Brawly's students train in the spray. Show me how you move when you can't see!",
+   "lose": "I fell off the wave.",
+   "after": [
+    "See the cracked rock by the spring? We punch it every morning. It's got to give sometime!"
+   ]
+  },
+  {
+   "class": "Youngster",
+   "name": "Calvin",
+   "look": "boy-blueshirt",
+   "at": [
+    815.5,
+    67.5
+   ],
+   "face": "e",
+   "range": 4,
+   "party": [
+    {
+     "national": 261,
+     "level": 19
+    },
+    {
+     "national": 263,
+     "level": 20
+    }
+   ],
+   "intro": "Professor Birch got chased up a tree on this route once! I'm here so it doesn't happen again!",
+   "lose": "I'll protect him next time. Definitely.",
+   "after": [
+    "If you see a field bag lying open on the grass, that's the Professor's. Just put it back."
+   ]
+  },
+  {
+   "class": "Bird Keeper",
+   "name": "Alana",
+   "look": "woman-brown",
+   "at": [
+    530.5,
+    311.5
+   ],
+   "face": "w",
+   "range": 4,
+   "party": [
+    {
+     "national": 276,
+     "level": 21
+    },
+    {
+     "national": 278,
+     "level": 22
+    }
+   ],
+   "intro": "The wind off Seaview Bluff is perfect for flying. Let's see if yours can keep up!",
+   "lose": "Blown right off the bluff.",
+   "after": [
+    "My Wingull lands on the same rock every evening and watches the sun go into the sea."
+   ]
+  },
+  {
+   "class": "Bug Catcher",
+   "name": "Sammy",
+   "look": "boy-redcap",
+   "at": [
+    575.5,
+    138.5
+   ],
+   "face": "n",
+   "range": 4,
+   "party": [
+    {
+     "national": 265,
+     "level": 20
+    },
+    {
+     "national": 285,
+     "level": 21
+    }
+   ],
+   "intro": "The woods are full of Wurmple! I caught the best one. Want to see?",
+   "lose": "My best one lost. It's still the best one.",
+   "after": [
+    "The Shroomish in the woods puff spores when you step near. My hat's full of them."
+   ]
+  },
+  {
+   "class": "Tuber",
+   "name": "Lola",
+   "look": "girl-red",
+   "at": [
+    747.5,
+    416.5
+   ],
+   "face": "s",
+   "range": 4,
+   "party": [
+    {
+     "national": 278,
+     "level": 21
+    },
+    {
+     "national": 72,
+     "level": 21
+    }
+   ],
+   "intro": "I swam all the way out to the sand bar and back! Now battle me!",
+   "lose": "Too much swimming. Not enough battling.",
+   "after": [
+    "Mum says the tide comes in fast on the Strand. I'm faster."
+   ]
+  },
+  {
+   "class": "Black Belt",
+   "name": "Hideki",
+   "look": "young-man",
+   "at": [
+    448.5,
+    807.5
+   ],
+   "face": "n",
+   "range": 4,
+   "party": [
+    {
+     "national": 296,
+     "level": 23
+    },
+    {
+     "national": 66,
+     "level": 23
+    }
+   ],
+   "intro": "I train on Granite Heights because the wind tries to knock me down. Try it yourself!",
+   "lose": "Knocked down. By you, not the wind.",
+   "after": [
+    "Brawly runs the beach at dawn. I run the Heights. We've never raced. We should."
+   ]
+  },
+  {
+   "class": "Fisherman",
+   "name": "Ivan",
+   "look": "old-man",
+   "at": [
+    339.5,
+    758.5
+   ],
+   "face": "n",
+   "range": 4,
+   "party": [
+    {
+     "national": 129,
+     "level": 22
+    },
+    {
+     "national": 318,
+     "level": 23
+    }
+   ],
+   "intro": "Route 106's Carvanha bite through anything. Let's see if they bite through you!",
+   "lose": "Bitten. Well, beaten.",
+   "after": [
+    "Mr. Briney's boat goes past here twice a day. Peeko waves. I'm sure of it."
+   ]
+  }
+ ],
+ "rooms": {
+  "Professor Birch's Lab": {
+   "residents": [
+    {
+     "name": "Lab aide Joji",
+     "look": "scientist",
+     "talk": [
+      "Need the professor's desk? It's the one under the papers. He says he knows where everything is. He doesn't.",
+      "See these three? Treecko, Torchic and Mudkip. Every new trainer in Littleroot starts with one of them, and we raise them right here."
+     ]
+    }
+   ],
+   "look": {
+    "pc": [
+     "A habitat map of Hoenn, half of it sea. Pins mark where the professor last saw each species."
+    ],
+    "bookshelf": [
+     "Field notes, wet at the edges. \"Route 101: Poochyena, Zigzagoon, Wurmple. Bag lost again.\""
+    ]
+   }
+  },
+  "The Birch House": {
+   "residents": [
+    {
+     "name": "Mrs. Birch",
+     "look": "woman-apron",
+     "talk": [
+      "My husband said he'd be back for lunch. He said that yesterday too.",
+      "Our kid's off with the professor today. Field work runs in the family, and so does forgetting lunch."
+     ]
+    }
+   ]
+  },
+  "The New House": {
+   "residents": [
+    {
+     "name": "Kanae's sister",
+     "look": "woman-blue-outfit",
+     "talk": [
+      "Notice the clock? The Vigoroth hung it upside down. It still works, so we're leaving it.",
+      "Have you met the professor? Tall, beard, usually up a tree."
+     ]
+    }
+   ]
+  },
+  "The Hayami House": {
+   "residents": [
+    {
+     "name": "Mr. Hayami",
+     "look": "elder-cane",
+     "talk": [
+      "Cup of tea? My mother's off at the lab garden and my lodger's out watching birds, so the kettle's always on for somebody.",
+      "Want a view? The bluff path starts in the woods west of town. It's a long climb, but it's worth it."
+     ]
+    }
+   ]
+  },
+  "The Shirase House": {
+   "residents": [
+    {
+     "name": "Mrs. Shirase",
+     "look": "woman-grey-orange",
+     "talk": [
+      "Looking for my father-in-law? He's out on the strand. He only comes home for dinner and to tell us about the tide.",
+      "Now Sora wants a Treecko. Last week it was a Wailmer. In the bathtub!"
+     ]
+    }
+   ]
+  },
+  "Littleroot Post": {
+   "residents": [
+    {
+     "name": "Clerk Nobu",
+     "look": "young-man",
+     "talk": [
+      "Sending something? Letters go over the ridge to Oldale every morning, and parcels go on the movers' truck.",
+      "Half the professor's mail is from Oak in Kanto. The other half's from people who found his bag."
+     ]
+    }
+   ]
+  },
+  "Dewford Hall": {
+   "residents": [
+    {
+     "name": "Old man Sabu",
+     "look": "old-man",
+     "talk": [
+      "I come to the Hall to hear what's new. Then I go home and say it to the cat.",
+      "Back when I was young, the saying was \"mind the reef.\" Never went out of fashion, that one."
+     ]
+    }
+   ]
+  },
+  "The Old Rod House": {
+   "residents": [
+    {
+     "name": "Kai's wife",
+     "look": "woman-dark-dress",
+     "talk": [
+      "Those rods on the wall were his father's. Kai lends them out and then forgets who's got them.",
+      "Kai says one of the Corphish in the inlet past town has a grudge against him personally. Can you believe that?"
+     ]
+    }
+   ]
+  },
+  "The Netmender's House": {
+   "residents": [
+    {
+     "name": "Nami's brother",
+     "look": "boy-brown",
+     "talk": [
+      "My sister trains with Brawly, I train with the nets. Guess which one of us comes home tired?",
+      "Want to know the tide? Watch Brawly. He surfs every morning before the Gym opens, and he always goes in on the turn."
+     ]
+    }
+   ]
+  },
+  "The Tidewater House": {
+   "residents": [
+    {
+     "name": "Mrs. Dov",
+     "look": "woman-apron",
+     "talk": [
+      "Have you seen Dov up by the cave? He's convinced the granite sings when the wind blows through, but right now I'd just like him home for dinner.",
+      "Tamo's down at the Gym again. He'll come back with sand in everything."
+     ]
+    }
+   ]
+  },
+  "Briney's Bunkhouse": {
+   "residents": [
+    {
+     "name": "Deckhand Pip",
+     "look": "boy-cap-chubby",
+     "talk": [
+      "I'm mending the hull for Mr. Briney. Have you ever seen Sharpedo teeth marks in wood? I hadn't!",
+      "If the captain's hat starts moving, don't panic. Peeko sleeps in it."
+     ]
+    }
+   ]
+  },
+  "The Tsukishiro House": {
+   "residents": [
+    {
+     "name": "Mrs. Tsukishiro",
+     "id": "littleroot-tsukishiro",
+     "look": "woman-blue-ponytail",
+     "talk": [
+      "Professor Birch went out to Route 101 again this morning without his bag. If you see him, would you tell him it's on his porch?", "[happy] My husband's started leaving it at the camp on the route instead. It's the only way the professor ever eats lunch."
+     ]
+    }
+   ]
+  },
+  "The Hayase House": {
+   "residents": [
+    {
+     "name": "Old Mr. Hayase",
+     "id": "littleroot-hayase",
+     "look": "old-man",
+     "talk": [
+      "The Zigzagoon from Route 101 keep digging under my fence. Have you noticed how many there are this year?", "[...] My grandson thinks I don't know he feeds them. I know. I've stopped minding."
+     ],
+     "pet": {
+      "national": 263,
+      "level": 9
+     }
+    }
+   ]
+  },
+  "The Saltbox House": {
+   "residents": [
+    {
+     "name": "Mrs. Umi",
+     "id": "dewford-umi",
+     "look": "woman-brown",
+     "talk": [
+      "I'm salting fish for the whole street and I've run out of jars. Do you have a spare crate anywhere?",
+      "The Wingull keep landing on my drying racks. I wish they'd learn that's not for them."
+     ],
+     "say": [
+      "Shoo, shoo!"
+     ],
+     "pet": {
+      "national": 278,
+      "level": 9
+     }
+    }
+   ]
+  },
+  "The Gull's Rest": {
+   "residents": [
+    {
+     "name": "Grandma Hana",
+     "id": "dewford-hana",
+     "look": "old-woman",
+     "talk": [
+      "[happy] Come and sit on the porch a while, dear. The gulls love it here and so do my knees.",
+      "I feed the Pelipper bits from the morning catch. Would you like to toss them one?"
+     ],
+     "say": [
+      "Mind the step."
+     ],
+     "pet": {
+      "national": 279,
+      "level": 14
+     }
+    }
+   ]
+  },
+  "The Cliffside House": {
+   "residents": [
+    {
+     "name": "Climber Dai",
+     "id": "dewford-dai",
+     "look": "hiker",
+     "talk": [
+      "I'm going up to Granite Cave again at dawn. If you meet a man in a fine cape in there, will you tell me what he's collecting?",
+      "[?] Do you know how deep the cave goes? I keep hearing Zubat well below where I've been."
+     ],
+     "say": [
+      "Boots laced, rope coiled."
+     ]
+    }
+   ]
+  },
+  "The Trendwatcher's House": {
+   "residents": [
+    {
+     "name": "Trendy Saki",
+     "id": "dewford-saki",
+     "look": "woman-blue-ponytail",
+     "talk": [
+      "[idea] I walk to the Hall every morning to catch the new phrase before anyone else has. Have you heard this week's yet?",
+      "I try to say it just once before the whole town does. Will you tell me if you hear it first?"
+     ],
+     "say": [
+      "Have you heard the new phrase?"
+     ]
+    }
+   ]
+  },
+  "The Anchor House": {
+   "residents": [
+    {
+     "name": "Retired Skipper Gen",
+     "id": "dewford-gen",
+     "look": "man-grey-green",
+     "talk": [
+      "I kept Briney's old anchor when he swapped it out. It's in the yard and I can't bring myself to sell it.",
+      "Say, are you taking the boat to Slateport? Tell the lad at the wheel to keep clear of the shallows."
+     ],
+     "say": [
+      "Fair winds."
+     ]
+    }
+   ]
+  },
+  "The Driftwood House": {
+   "residents": [
+    {
+     "name": "Carver Rei",
+     "id": "dewford-rei",
+     "look": "man-orange-shirt",
+     "talk": [
+      "Everything in this house came in on the tide. The chair, the table, even the front door.",
+      "[?] If you find a good plank on the beach, would you bring it by? I'm after a mast for a model boat."
+     ],
+     "say": [
+      "Keep your eyes on the sand."
+     ]
+    }
+   ]
+  },
+  "The Shell House": {
+   "residents": [
+    {
+     "name": "Mrs. Nori",
+     "id": "dewford-nori",
+     "look": "woman-pink-dress",
+     "talk": [
+      "My little ones fill their pockets with shells and I find them in the wash. Do you collect anything yourself?",
+      "[happy] There's a spiral one on the sandbar I want so badly. I'm too slow to beat the tide to it."
+     ],
+     "say": [
+      "Pockets full again."
+     ]
+    }
+   ]
+  },
+  "The Tidepool House": {
+   "residents": [
+    {
+     "name": "Biologist Ren",
+     "id": "dewford-ren",
+     "look": "scientist",
+     "talk": [
+      "I count the Tentacool in the pools at low tide. Yesterday there were twelve, and I don't know why.",
+      "[?] Will you tell me if you see any Magikarp trapped in the rocks? I'd like to carry them back to the sea."
+     ],
+     "say": [
+      "Low tide at noon."
+     ],
+     "pet": {
+      "national": 72,
+      "level": 10
+     }
+    }
+   ]
+  },
+  "The Sandpiper House": {
+   "residents": [
+    {
+     "name": "Nurse Ayu",
+     "id": "dewford-ayu",
+     "look": "woman-apron",
+     "talk": [
+      "I patch up the surfers who come off their boards. Do you know Brawly never once waits for a cut to heal?",
+      "[sweat] If you fight at the Gym, mind your footing on the wet sand. I've bandaged enough ankles this month."
+     ],
+     "say": [
+      "Salt water stings, I know."
+     ]
+    }
+   ]
+  },
+  "The Breakers House": {
+   "residents": [
+    {
+     "name": "Surfer Kou",
+     "id": "dewford-kou",
+     "look": "young-man",
+     "talk": [
+      "[happy] The big set rolls in at dusk and I can't wait. Are you any good on a board?",
+      "Brawly says to read the wave before you stand on it. I'm still learning how."
+     ],
+     "say": [
+      "Waves are up!"
+     ],
+     "pet": {
+      "national": 320,
+      "level": 16
+     }
+    }
+   ]
+  },
+  "The Surfer's House": {
+   "residents": [
+    {
+     "name": "Mr. Gora",
+     "id": "dewford-gora",
+     "look": "man-red-vest",
+     "talk": [
+      "My son talks of nothing but surfing and Brawly. I wish he'd carry a few crates to the dock for me first.",
+      "Is it true Makuhita train on the Gym's sand? I hear them grunting before sunrise."
+     ],
+     "say": [
+      "Back to the crates."
+     ],
+     "pet": {
+      "national": 296,
+      "level": 12
+     }
+    },
+    {
+     "name": "Sho",
+     "id": "dewford-sho",
+     "look": "boy-redcap",
+     "talk": [
+      "I'm going to beat Brawly's record on the big wave someday. Do you think I can?",
+      "Dad says chores first. Can you watch my board while I fetch the crates?"
+     ],
+     "say": [
+      "Almost time to paddle out."
+     ]
+    }
+   ]
+  },
+  "The Coral House": {
+   "residents": [
+    {
+     "name": "Diver Mina",
+     "id": "dewford-mina",
+     "look": "woman-blue-outfit",
+     "talk": [
+      "I dive past the reef for pearls and sometimes find coral in my hair afterward. Do you swim much?",
+      "[?] Have you heard a Sableye cackle down in the dark cave? I swear one followed me to the shore."
+     ],
+     "say": [
+      "Salt in my ears again."
+     ],
+     "pet": {
+      "national": 302,
+      "level": 13
+     }
+    }
+   ]
+  }
+ }
+}

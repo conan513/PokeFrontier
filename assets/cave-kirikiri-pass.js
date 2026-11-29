@@ -1,1 +1,0 @@
-var e=`/assets/cave-kirikiri-pass.json`;export{e as default};

@@ -1,1 +1,0 @@
-var e=`/assets/pewter.json`;export{e as default};

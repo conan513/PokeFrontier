@@ -1,1 +1,0 @@
-var e=`/assets/world-cave-lavender-catacomb.spec.json`;export{e as default};

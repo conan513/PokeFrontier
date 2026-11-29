@@ -1,1 +1,0 @@
-var e=`/assets/cave-whirl-abyss.json`;export{e as default};

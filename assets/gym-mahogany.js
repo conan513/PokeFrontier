@@ -1,1 +1,0 @@
-var e=`/assets/gym-mahogany.json`;export{e as default};

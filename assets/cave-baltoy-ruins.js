@@ -1,1 +1,0 @@
-var e=`/assets/cave-baltoy-ruins.json`;export{e as default};

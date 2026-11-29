@@ -1,1 +1,0 @@
-var e=`/assets/world-pewter.spec.json`;export{e as default};

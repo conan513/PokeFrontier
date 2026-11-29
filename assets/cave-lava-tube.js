@@ -1,1 +1,0 @@
-var e=`/assets/cave-lava-tube.json`;export{e as default};

@@ -1,1 +1,0 @@
-var e=`/assets/slateport.json`;export{e as default};

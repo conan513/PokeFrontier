@@ -1,1 +1,0 @@
-var e=`/assets/world-cave-cinnabar-gym.json`;export{e as default};

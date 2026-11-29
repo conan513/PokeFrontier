@@ -1,1 +1,0 @@
-var e=`/assets/jubilife.json`;export{e as default};

@@ -1,1 +1,0 @@
-var e=`/assets/world-cave-cliff-cave.spec.json`;export{e as default};

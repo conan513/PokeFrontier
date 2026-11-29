@@ -1,0 +1,2662 @@
+{
+  "about": "People of the route23 region (content/world/route23.json): the Pokémon League Reception, Route 23 over the mountain top, the League Camps in the valley, the Old Battlefield, Kettle Hollow, Sunfire Downs and the First Stadium, the League Reception Gate where Johto and Kanto meet, Route 26 and the border post at Tohjo Falls. Format: docs/content/townsfolk.md.",
+  "spots": {
+    "gate-door": [
+      922.5,
+      234.7
+    ],
+    "gate-front": [
+      917,
+      239
+    ],
+    "pc-door": [
+      955.1,
+      142
+    ],
+    "pc-front": [
+      955,
+      148
+    ],
+    "outpost-door": [
+      919.2,
+      142
+    ],
+    "outpost-front": [
+      919,
+      148
+    ],
+    "mart-door": [
+      969.5,
+      142
+    ],
+    "barracks-door": [
+      905.2,
+      142
+    ],
+    "plaza-w": [
+      884,
+      148
+    ],
+    "plaza-e": [
+      978,
+      150
+    ],
+    "plaza-s": [
+      944,
+      165
+    ],
+    "r26-top": [
+      823,
+      300
+    ],
+    "approach": [
+      884,
+      66
+    ],
+    "camp-lodge-door": [
+      564.5,
+      262.5
+    ],
+    "mess-door": [
+      523.2,
+      293
+    ],
+    "pinewood-door": [
+      454.5,
+      239.5
+    ],
+    "ring-a": [
+      546,
+      296
+    ],
+    "mess-yard": [
+      534,
+      298
+    ],
+    "ring-b": [
+      470,
+      248
+    ],
+    "falls-camp": [
+      528,
+      146
+    ],
+    "falls-shore": [
+      520,
+      128
+    ],
+    "ford-east": [
+      560,
+      322
+    ],
+    "battle-hut-door": [
+      294.5,
+      190.5
+    ],
+    "battle-cairn": [
+      254.5,
+      199.5
+    ],
+    "battle-gate": [
+      340.5,
+      172.5
+    ],
+    "bath-door": [
+      229.5,
+      335
+    ],
+    "kettle-bath": [
+      236,
+      350
+    ],
+    "kettle-pools": [
+      198,
+      386
+    ],
+    "lodge-door": [
+      468.2,
+      572.1
+    ],
+    "stables-door": [
+      564.5,
+      582.5
+    ],
+    "hall-door": [
+      486.7,
+      571.1
+    ],
+    "downs-yard": [
+      560.5,
+      560.5
+    ],
+    "stadium-gate": [
+      562,
+      662
+    ],
+    "track-north": [
+      545.5,
+      586.5
+    ],
+    "torch-stone": [
+      450,
+      700
+    ],
+    "orchard": [
+      687.5,
+      623.5
+    ],
+    "cabin-door": [
+      703.5,
+      480.5
+    ],
+    "mere-shore": [
+      690,
+      458
+    ],
+    "mere-dock": [
+      639.5,
+      481.5
+    ],
+    "border-door": [
+      347.5,
+      875
+    ],
+    "border-front": [
+      342,
+      872
+    ],
+    "border-lodge-door": [
+      387.2,
+      869
+    ],
+    "lodge-front": [
+      392,
+      878
+    ],
+    "tohjo-shore": [
+      244,
+      874
+    ],
+    "reception-front": [
+      937.5,
+      148
+    ],
+    "lookout": [
+      960.5,
+      193.5
+    ],
+    "r23-foot": [
+      864,
+      128
+    ]
+  },
+  "people": [
+    {
+      "id": "captain-hagane",
+      "name": "Captain Hagane",
+      "look": "guard",
+      "home": "outpost-door",
+      "day": [
+        {
+          "at": 7,
+          "to": "outpost-front",
+          "roam": 4
+        },
+        {
+          "at": 11,
+          "to": "plaza-s",
+          "roam": 6
+        },
+        {
+          "at": 15,
+          "to": "r23-foot",
+          "roam": 3
+        },
+        {
+          "at": 19,
+          "to": "home"
+        }
+      ],
+      "talk": [
+        "Heading for Victory Road? I'm Captain Hagane. My rangers keep the roads open over the mountain, which mostly means digging trainers out of snowdrifts. Please don't be one.",
+        "Lost? Ride the gate's elevator up from either side and you're here. Route 23 goes north over the top to Victory Road. That's all there is to it.",
+        "[idea] Our runners take the Spine Tunnel down to Route 26. Just don't try going back up it. It only goes one way, down, and the one trainer who tried is still a story round here."
+      ],
+      "when": [
+        {
+          "if": {
+            "badges": 8
+          },
+          "talk": [
+            "[!] All eight? Then only Victory Road stands between you and the League. Go on. Make the mountain proud."
+          ]
+        }
+      ],
+      "say": [
+        "Roads clear!",
+        "Mind the snow.",
+        "Hm. Weather turning."
+      ],
+      "emotes": [
+        "alert",
+        "idea"
+      ],
+      "pet": {
+        "national": 17,
+        "level": 24
+      }
+    },
+    {
+      "id": "gatekeeper-omura",
+      "name": "Gatekeeper Ōmura",
+      "look": "guard",
+      "home": "gate-door",
+      "day": [
+        {
+          "at": 6,
+          "to": "gate-front",
+          "face": "w"
+        },
+        {
+          "at": 12,
+          "to": "gate-front",
+          "roam": 3
+        },
+        {
+          "at": 13,
+          "to": "gate-front",
+          "face": "w"
+        },
+        {
+          "at": 20,
+          "to": "home"
+        }
+      ],
+      "talk": [
+        "Up to the Reception? Through the door and up the elevator, and you're on top of the mountain. Open to anyone. The League's own door at the far end, though, that's another matter.",
+        "Bring the Badges and the League lets you in. Bring none and you still get the view from the top. Both are worth the climb, if you ask me."
+      ],
+      "when": [
+        {
+          "if": {
+            "badges": 8
+          },
+          "talk": [
+            "[!] Eight Badges. Eleven years I've stood at this gate, and it still gives me goosebumps. Go and win it."
+          ]
+        },
+        {
+          "if": {
+            "badges": 4
+          },
+          "talk": [
+            "Four Badges or more, eh? Halfway's where most trainers turn back. The ones who don't usually come through here twice."
+          ]
+        },
+        {
+          "if": {
+            "badges": 1
+          },
+          "talk": [
+            "A Badge already! It's a long road to the League, but the top of the mountain is a fine place to start."
+          ]
+        }
+      ],
+      "say": [
+        "Welcome, trainer.",
+        "Gate's open.",
+        "Mind the doors."
+      ],
+      "emotes": [
+        "happy"
+      ]
+    },
+    {
+      "id": "ace-trainer-sayaka",
+      "name": "Ace trainer Sayaka",
+      "look": "woman-blue-ponytail",
+      "home": "pc-door",
+      "day": [
+        {
+          "at": 8,
+          "to": "pc-front",
+          "roam": 4
+        },
+        {
+          "at": 13,
+          "to": "plaza-e",
+          "roam": 4
+        },
+        {
+          "at": 17,
+          "to": "pc-front",
+          "roam": 3
+        },
+        {
+          "at": 20,
+          "to": "home"
+        }
+      ],
+      "talk": [
+        "I got to the Plateau last year and lost in the second round. So here I am again. My Golduck says it's fine. My Golduck is lying.",
+        "Take a rest here before you go on, okay? Everyone thinks they can do Victory Road in one go. Nobody can. The air gets thin at the top.",
+        "[heart] Isn't Nurse Joy lovely here? She's heard every sob story there is and she still makes you tea."
+      ],
+      "say": [
+        "One more round...",
+        "Stretch, Golduck!",
+        "Hmm, the weather up top..."
+      ],
+      "emotes": [
+        "sweat",
+        "heart"
+      ],
+      "pet": {
+        "national": 55,
+        "level": 31
+      }
+    },
+    {
+      "id": "veteran-kurogane",
+      "name": "Veteran Kurogane",
+      "look": "man-grey-green",
+      "home": "barracks-door",
+      "day": [
+        {
+          "at": 8,
+          "to": "plaza-w",
+          "roam": 5
+        },
+        {
+          "at": 12,
+          "to": "r23-foot",
+          "roam": 3
+        },
+        {
+          "at": 16,
+          "to": "plaza-w",
+          "roam": 4
+        },
+        {
+          "at": 19,
+          "to": "home"
+        }
+      ],
+      "talk": [
+        "Three times I walked to Victory Road, and three times I walked back down. Now I just go as far as the top of Route 23 and wave at you youngsters.",
+        "Want an old man's advice? Don't train for the League. Train for the one trainer you'll meet there who's already beaten everyone else.",
+        "Have you been to the Old Battlefield, down in the valley past the camps? Lost my first qualifier there. Never went back. They say the boulders remember."
+      ],
+      "when": [
+        {
+          "if": "quest.route23-old-cairn.done",
+          "talk": [
+            "[!] You broke the cairn on the Old Battlefield? Ha! Bet Tetsuzan cried. Good. Some things ought to be finished."
+          ]
+        }
+      ],
+      "say": [
+        "Back in my day...",
+        "Hrmph.",
+        "Good legs on that one."
+      ],
+      "emotes": [
+        "sleep",
+        "happy"
+      ]
+    },
+    {
+      "id": "sage-enju",
+      "name": "Sage Enju",
+      "look": "elder-cane",
+      "home": "outpost-door",
+      "day": [
+        {
+          "at": 6,
+          "to": "plaza-s",
+          "roam": 2
+        },
+        {
+          "at": 10,
+          "to": "lookout",
+          "roam": 3
+        },
+        {
+          "at": 14,
+          "to": "reception-front",
+          "roam": 2
+        },
+        {
+          "at": 18,
+          "to": "home"
+        }
+      ],
+      "talk": [
+        "Do you hear the wind? It shaped this mountain long before trainers came. Everything here is older than the League, child. Even the League is older than it looks.",
+        "Have you seen the First Stadium, south past the downs? They held the finals there before the Plateau. When it closed, they let its torches go out. Such a shame. Fire likes to be used.",
+        "[...] Tohjo Falls pours out of Johto, and the water doesn't stop at the border post. Neither do the Pokémon in it."
+      ],
+      "when": [
+        {
+          "if": "quest.route23-stadium-flame.done",
+          "talk": [
+            "[happy] There was a glow over the downs last night. You lit the old torches? Then the First Stadium remembers what it was for."
+          ]
+        }
+      ],
+      "say": [
+        "Mm.",
+        "Listen to the wind.",
+        "The wind is from Johto today."
+      ],
+      "emotes": [
+        "silence",
+        "idea"
+      ]
+    },
+    {
+      "id": "porter-benkei",
+      "name": "Porter Benkei",
+      "look": "backpacker",
+      "home": "mart-door",
+      "day": [
+        {
+          "at": 7,
+          "to": "lookout",
+          "roam": 4
+        },
+        {
+          "at": 11,
+          "to": "plaza-e",
+          "roam": 3
+        },
+        {
+          "at": 15,
+          "to": "r23-foot",
+          "roam": 4
+        },
+        {
+          "at": 19,
+          "to": "home"
+        }
+      ],
+      "talk": [
+        "[sweat] Oof. Need anything from Reception Supply? It all came up the gate's elevator on my back. Well, the elevator helped. Ultra Balls, Full Heals, the captain's instant noodles. Mostly the noodles.",
+        "Funny, isn't it? Viridian's just down the elevator and through the gate, but up here it feels like the top of the world."
+      ],
+      "say": [
+        "Heave!",
+        "Delivery!",
+        "My back..."
+      ],
+      "emotes": [
+        "sweat"
+      ]
+    },
+    {
+      "id": "coach-isobe",
+      "name": "Coach Isobe",
+      "look": "man-red-vest",
+      "home": "camp-lodge-door",
+      "day": [
+        {
+          "at": 6,
+          "to": "ring-a",
+          "roam": 5
+        },
+        {
+          "at": 11,
+          "to": "ford-east",
+          "roam": 3
+        },
+        {
+          "at": 14,
+          "to": "ring-a",
+          "roam": 6
+        },
+        {
+          "at": 19,
+          "to": "home"
+        }
+      ],
+      "talk": [
+        "Coach Isobe, League Camps. Want to know a secret? I don't train Pokémon. I train trainers. The Pokémon are usually fine. It's the people who panic.",
+        "Want to know if you're ready for the League? Beat the sparring partners at all three camps: Riverside, Pinewood and Falls. Then you're ready. Probably.",
+        "[angry] And no battling after lights out! Last week a Primeape threw a tent into the river!"
+      ],
+      "say": [
+        "Again!",
+        "Footwork!",
+        "Watch the switch!"
+      ],
+      "emotes": [
+        "anger",
+        "alert"
+      ]
+    },
+    {
+      "id": "quartermaster-fuyumi",
+      "name": "Quartermaster Fuyumi",
+      "look": "woman-blue-outfit",
+      "home": "mess-door",
+      "shop": "league-camp-stores",
+      "day": [
+        {
+          "at": 7,
+          "to": "ford-east",
+          "roam": 4
+        },
+        {
+          "at": 12,
+          "to": "ring-a",
+          "roam": 4
+        },
+        {
+          "at": 16,
+          "to": "mess-yard",
+          "roam": 2
+        },
+        {
+          "at": 21,
+          "to": "home"
+        }
+      ],
+      "talk": [
+        "Hungry? Feed your Pokémon first. Nobody here eats till their Pokémon have eaten, and nobody argues about it either.",
+        "[angry] Last month a girl came through from Hoenn and called Kanto's mountains cute. Cute! Can you believe that?",
+        "[idea] Going up to Stair Falls? Bring a rod, and keep away from the deep water. The current takes things and never gives them back."
+      ],
+      "say": [
+        "Soup's on!",
+        "Who left this here?",
+        "Hmm hmm hmm."
+      ],
+      "emotes": [
+        "happy",
+        "music"
+      ]
+    },
+    {
+      "id": "camper-hikari",
+      "name": "Hikari",
+      "look": "girl-pinktop",
+      "home": "pinewood-door",
+      "speed": 3,
+      "day": [
+        {
+          "at": 8,
+          "to": "ring-b",
+          "roam": 6
+        },
+        {
+          "at": 16,
+          "to": "ring-b",
+          "roam": 5
+        },
+        {
+          "at": 19.5,
+          "to": "home"
+        }
+      ],
+      "talk": [
+        "I'm not training for the League yet. I'm training for training for the League. It's a whole thing.",
+        "The big kids say the Old Battlefield's haunted, but I think the boulders are just Ditto, and nobody ever listens to me!",
+        "Coach Isobe can't whistle. Don't tell him I told you, okay? He thinks he can."
+      ],
+      "say": [
+        "Hi-yah!",
+        "Go, go, go!",
+        "One more lap!"
+      ],
+      "emotes": [
+        "happy",
+        "question"
+      ],
+      "pet": {
+        "national": 132,
+        "level": 10
+      }
+    },
+    {
+      "id": "old-soldier-tetsuzan",
+      "name": "Old soldier Tetsuzan",
+      "look": "old-man-bald",
+      "home": "battle-hut-door",
+      "day": [
+        {
+          "at": 7,
+          "to": "battle-cairn",
+          "roam": 5
+        },
+        {
+          "at": 12,
+          "to": "battle-gate",
+          "roam": 3
+        },
+        {
+          "at": 16,
+          "to": "battle-cairn",
+          "roam": 5
+        },
+        {
+          "at": 19,
+          "to": "home"
+        }
+      ],
+      "talk": [
+        "Walk softly, youngster. Before Victory Road, this was the qualifying ground. Two trainers, one table of rock, and no referee but the weather.",
+        "See the cairn? Fifty years I've kept it. Every trainer who fell short here put a stone on it for luck. Never brought them any.",
+        "[...] Some of these boulders move at night. I've stopped asking which."
+      ],
+      "when": [
+        {
+          "if": "quest.route23-old-cairn.done",
+          "talk": [
+            "The cairn is open, and the field's quieter for it. Thank you. Go and make better memories than ours."
+          ]
+        }
+      ],
+      "say": [
+        "Hmph.",
+        "Mind the stones.",
+        "Long ago..."
+      ],
+      "emotes": [
+        "silence",
+        "sleep"
+      ]
+    },
+    {
+      "id": "grandma-yuzuha",
+      "name": "Grandma Yuzuha",
+      "look": "old-woman-purple",
+      "home": "bath-door",
+      "day": [
+        {
+          "at": 6,
+          "to": "kettle-bath",
+          "roam": 3
+        },
+        {
+          "at": 10,
+          "to": "kettle-pools",
+          "roam": 6
+        },
+        {
+          "at": 16,
+          "to": "kettle-bath",
+          "roam": 3
+        },
+        {
+          "at": 20,
+          "to": "home"
+        }
+      ],
+      "talk": [
+        "Come and wade in, dear, it's warm! The Slowpoke won't mind. They never mind anything.",
+        "My grandmother kept this bathhouse, and hers before her. Back before the League, trainers came here just to rest. Can you imagine?",
+        "Mind the ash beds, now. The ground's warm here because something underneath is warmer."
+      ],
+      "when": [
+        {
+          "if": "quest.route23-dragons-basin.done",
+          "talk": [
+            "[heart] A dragon's pool behind the falls! My grandmother was right all along. I must tell her. ...Well. I'll tell her stone."
+          ]
+        }
+      ],
+      "say": [
+        "Ahh, lovely.",
+        "Mind the steam.",
+        "Tea, dear?"
+      ],
+      "emotes": [
+        "heart",
+        "happy"
+      ]
+    },
+    {
+      "id": "bather-shuhei",
+      "name": "Bather Shūhei",
+      "look": "man-orange-shirt",
+      "home": "bath-door",
+      "day": [
+        {
+          "at": 9,
+          "to": "kettle-pools",
+          "roam": 4
+        },
+        {
+          "at": 14,
+          "to": "kettle-bath",
+          "roam": 2
+        },
+        {
+          "at": 19,
+          "to": "home"
+        }
+      ],
+      "talk": [
+        "Know what? I came up the valley to challenge the League. Then I found the hot springs. That was two weeks ago.",
+        "My Rapidash won't go in the pools. It just stands at the edge and judges me."
+      ],
+      "say": [
+        "Ahhh...",
+        "Five more minutes.",
+        "Bliss."
+      ],
+      "emotes": [
+        "sleep",
+        "happy"
+      ],
+      "pet": {
+        "national": 78,
+        "level": 40
+      }
+    },
+    {
+      "id": "groundskeeper-hinoka",
+      "name": "Groundskeeper Hinoka",
+      "look": "old-woman",
+      "home": "lodge-door",
+      "day": [
+        {
+          "at": 6,
+          "to": "downs-yard",
+          "roam": 4
+        },
+        {
+          "at": 9,
+          "to": "stadium-gate",
+          "roam": 5
+        },
+        {
+          "at": 13,
+          "to": "track-north",
+          "roam": 6
+        },
+        {
+          "at": 17,
+          "to": "stadium-gate",
+          "roam": 3
+        },
+        {
+          "at": 20,
+          "to": "home"
+        }
+      ],
+      "talk": [
+        "Want a quiet job? Try groundskeeping a stadium nobody uses. My Ponyta do the mowing.",
+        "Thirty years of finals on that sand ring, and every one started the same way: a runner carrying the flame from the Torchbearer's Stone to the three torches.",
+        "[...] The wild Ponyta sleep in the ring now. I think they miss the fire."
+      ],
+      "say": [
+        "Shoo, shoo!",
+        "Mind the track.",
+        "Lovely weather for a final."
+      ],
+      "emotes": [
+        "happy",
+        "idea"
+      ],
+      "pet": {
+        "national": 77,
+        "level": 14
+      }
+    },
+    {
+      "id": "stablehand-joji",
+      "name": "Stablehand Jōji",
+      "look": "man-orange-jacket",
+      "home": "stables-door",
+      "day": [
+        {
+          "at": 6,
+          "to": "stadium-gate",
+          "roam": 6
+        },
+        {
+          "at": 11,
+          "to": "downs-yard",
+          "roam": 4
+        },
+        {
+          "at": 15,
+          "to": "torch-stone",
+          "roam": 3
+        },
+        {
+          "at": 19,
+          "to": "home"
+        }
+      ],
+      "talk": [
+        "Careful! You don't tame a wild Ponyta, you befriend it. Try to tame one and you'll be chasing a burning mane over three hills.",
+        "Hooves harder than diamond and tempers hotter than their manes. I love them. They put up with me.",
+        "Come back on a windy day. The young ones race the cloud shadows over the downs. You'll never forget it."
+      ],
+      "say": [
+        "Easy, easy!",
+        "Who's a fast one?",
+        "Hyah!"
+      ],
+      "emotes": [
+        "heart",
+        "sweat"
+      ]
+    },
+    {
+      "id": "nobu",
+      "name": "Nobu",
+      "look": "boy-brown",
+      "home": "lodge-door",
+      "speed": 3.2,
+      "day": [
+        {
+          "at": 8,
+          "to": "downs-yard",
+          "roam": 6
+        },
+        {
+          "at": 12,
+          "to": "track-north",
+          "roam": 6
+        },
+        {
+          "at": 16,
+          "to": "orchard",
+          "roam": 4
+        },
+        {
+          "at": 18.5,
+          "to": "home"
+        }
+      ],
+      "talk": [
+        "Grandma says the First Stadium held forty thousand people! I tried counting the seats. I got to twelve and a Ponyta ate my notebook.",
+        "When I grow up I'm going to win the League AND reopen the stadium. Or be a Ponyta. Whichever comes first."
+      ],
+      "say": [
+        "Race you!",
+        "Neigh!",
+        "I'm fast!"
+      ],
+      "emotes": [
+        "happy",
+        "alert"
+      ]
+    },
+    {
+      "id": "angler-sumio",
+      "name": "Angler Sumio",
+      "look": "man-green-jacket",
+      "home": "cabin-door",
+      "day": [
+        {
+          "at": 6,
+          "to": "mere-shore",
+          "face": "w"
+        },
+        {
+          "at": 11,
+          "to": "mere-dock",
+          "roam": 3
+        },
+        {
+          "at": 16,
+          "to": "mere-shore",
+          "face": "w"
+        },
+        {
+          "at": 19,
+          "to": "home"
+        }
+      ],
+      "talk": [
+        "[sweat] Brr! Gatewater Mere's cold enough to wake a Slowpoke. Nearly.",
+        "Every spring the river brings Poliwag down from the falls camp. The trainers up there never notice. The Poliwag do.",
+        "Heading east? That's the Reedwater marsh. Shallow pools, deep mud. Lost a boot in it once, and now a Psyduck's wearing it."
+      ],
+      "say": [
+        "Bite? ...No.",
+        "Shh, fish.",
+        "Nice and still."
+      ],
+      "emotes": [
+        "silence",
+        "happy"
+      ],
+      "pet": {
+        "national": 54,
+        "level": 14
+      }
+    },
+    {
+      "id": "border-guard-okabe",
+      "name": "Border guard Okabe",
+      "look": "guard",
+      "home": "border-lodge-door",
+      "day": [
+        {
+          "at": 7,
+          "to": "border-front",
+          "face": "n"
+        },
+        {
+          "at": 19,
+          "to": "home"
+        }
+      ],
+      "talk": [
+        "[happy] The road to Johto's open, both ways, for everyone. Route 27 runs on west past the falls to New Bark Town. No Badges, no papers.",
+        "Coming from Johto? Route 26 takes you north to the League Reception Gate. From there it's Route 22 east for Viridian, or Route 23 north for Victory Road.",
+        "[idea] Have a look at the falls while you're here. Folks say there's a way in behind the water. Not that I said anything. I'm on duty."
+      ],
+      "say": [
+        "Road's open!",
+        "Mind the spray.",
+        "Safe travels."
+      ],
+      "emotes": [
+        "happy",
+        "idea"
+      ]
+    },
+    {
+      "id": "hiker-genji",
+      "name": "Hiker Genji",
+      "look": "hiker",
+      "home": "border-lodge-door",
+      "day": [
+        {
+          "at": 8,
+          "to": "lodge-front",
+          "roam": 4
+        },
+        {
+          "at": 12,
+          "to": "tohjo-shore",
+          "roam": 4
+        },
+        {
+          "at": 17,
+          "to": "lodge-front",
+          "roam": 3
+        },
+        {
+          "at": 20,
+          "to": "home"
+        }
+      ],
+      "talk": [
+        "I walked over from Johto years ago and never walked back. The road's open, the tea's hot. Why would I? I'm on holiday. Forever, apparently.",
+        "Ever been over the falls? There's a town with a tower that sways in the wind, and a lake that goes red in autumn. You'll see someday.",
+        "[...] Can I tell you something? I hear Dratini in the falls at night. Little splashes, where nothing should be swimming. Don't tell the guard."
+      ],
+      "say": [
+        "Ho!",
+        "Big mountains!",
+        "Miss my mum."
+      ],
+      "emotes": [
+        "happy",
+        "silence"
+      ]
+    },
+    {
+      "id": "rin",
+      "name": "Rin",
+      "look": "girl-pigtails",
+      "home": "barracks-door",
+      "day": [
+        {
+          "at": 8.5,
+          "to": "plaza-w",
+          "roam": 8
+        },
+        {
+          "at": 12,
+          "to": "plaza-s",
+          "roam": 6
+        },
+        {
+          "at": 15,
+          "to": "plaza-e",
+          "roam": 8
+        },
+        {
+          "at": 18,
+          "to": "home"
+        }
+      ],
+      "talk": [
+        "[happy] Tag! You're it! ...You're not playing? You're still standing in the game. So you're still it.",
+        "Mum cooks for the rangers, and I get to taste everything first. It's called quality control. I'm really good at it."
+      ],
+      "say": [
+        "Tag!",
+        "Can't catch me!",
+        "Come on, Eevee!"
+      ],
+      "emotes": [
+        "happy"
+      ],
+      "pet": {
+        "national": 133,
+        "level": 6
+      }
+    },
+    {
+      "id": "haruto",
+      "name": "Haruto",
+      "look": "boy-blond",
+      "home": "barracks-door",
+      "day": [
+        {
+          "at": 8.5,
+          "to": "plaza-s",
+          "roam": 8
+        },
+        {
+          "at": 12,
+          "to": "plaza-e",
+          "roam": 7
+        },
+        {
+          "at": 15,
+          "to": "plaza-w",
+          "roam": 8
+        },
+        {
+          "at": 18.5,
+          "to": "home"
+        }
+      ],
+      "talk": [
+        "I'm going to be a ranger! I'll pull a trainer out of the river and everyone will clap. I practise on Rin. She doesn't clap. She just gets wet.",
+        "The big rangers say don't run on the pier. I run on the pier anyway. Only on Tuesdays."
+      ],
+      "say": [
+        "I'm not it!",
+        "Wait up!"
+      ],
+      "emotes": [
+        "sweat",
+        "happy"
+      ]
+    },
+    {
+      "id": "jogger-riku",
+      "name": "Jogger Riku",
+      "look": "man-orange-jacket",
+      "home": "barracks-door",
+      "day": [
+        {
+          "at": 5.5,
+          "to": "plaza-s",
+          "roam": 8
+        },
+        {
+          "at": 7.5,
+          "to": "r23-foot",
+          "roam": 6
+        },
+        {
+          "at": 8.5,
+          "to": "home"
+        },
+        {
+          "at": 17,
+          "to": "plaza-w",
+          "roam": 6
+        },
+        {
+          "at": 19,
+          "to": "plaza-e",
+          "roam": 5
+        },
+        {
+          "at": 20.5,
+          "to": "home"
+        }
+      ],
+      "talk": [
+        "[happy] Morning! Or evening? Whichever. My Growlithe and I are on our third lap! Flat, then a hill, then a rest, then a hill.",
+        "Want to know a secret? The walk to the League is seven days, and nobody trains for the walk. I do."
+      ],
+      "say": [
+        "Left, right!",
+        "Keep it up, boy!"
+      ],
+      "emotes": [
+        "happy",
+        "alert"
+      ],
+      "pet": {
+        "national": 58,
+        "level": 14
+      }
+    },
+    {
+      "id": "minstrel-ayano",
+      "name": "Minstrel Ayano",
+      "look": "woman-purple",
+      "home": "pc-door",
+      "day": [
+        {
+          "at": 10,
+          "to": "plaza-e",
+          "roam": 3
+        },
+        {
+          "at": 13,
+          "to": "pc-front",
+          "roam": 3
+        },
+        {
+          "at": 16,
+          "to": "plaza-w",
+          "roam": 3
+        },
+        {
+          "at": 19,
+          "to": "plaza-e",
+          "roam": 3
+        },
+        {
+          "at": 21,
+          "to": "home"
+        }
+      ],
+      "talk": [
+        "[music] Do you want to hear a song? It's called 'The Long Walk Up'. Eight verses, one for every Badge, and a chorus about blisters.",
+        "My Clefairy sings along. Not well! But she's got the best rhythm on the mountain, and she never complains about the tips."
+      ],
+      "say": [
+        "[music] La la laa...",
+        "Tap, tap, tap...",
+        "Thank you!"
+      ],
+      "emotes": [
+        "music",
+        "happy"
+      ],
+      "react": {
+        "happy": [
+          "[music] An appreciative audience! Next verse, then."
+        ]
+      },
+      "pet": {
+        "national": 35,
+        "level": 12
+      }
+    },
+    {
+      "id": "courier-hiroto",
+      "name": "Courier Hiroto",
+      "look": "guard",
+      "home": "outpost-door",
+      "speed": 3,
+      "day": [
+        {
+          "at": 7,
+          "to": "mart-door",
+          "in": true
+        },
+        {
+          "at": 8,
+          "to": "pc-front",
+          "roam": 2
+        },
+        {
+          "at": 9.5,
+          "to": "outpost-front",
+          "roam": 2
+        },
+        {
+          "at": 11,
+          "to": "plaza-s",
+          "roam": 2
+        },
+        {
+          "at": 13,
+          "to": "plaza-e",
+          "roam": 3
+        },
+        {
+          "at": 15,
+          "to": "reception-front",
+          "roam": 2
+        },
+        {
+          "at": 18,
+          "to": "home"
+        }
+      ],
+      "talk": [
+        "[!] Delivery! ...Oh, you're not on the list. Sorry! I'm doing the Reception today: the Supply, the Center, the Outpost, the Gate. Up at six, home by six.",
+        "It's mostly junk mail for the rangers, cheap ball offers. One of them wrote back 'we are on a mountain'."
+      ],
+      "say": [
+        "Post coming through!",
+        "Mind your back!"
+      ],
+      "emotes": [
+        "alert"
+      ]
+    },
+    {
+      "id": "camper-haru",
+      "name": "Camper Haru",
+      "look": "boy-redcap",
+      "home": "camp-lodge-door",
+      "day": [
+        {
+          "at": 7.5,
+          "to": "ring-a",
+          "roam": 5
+        },
+        {
+          "at": 11,
+          "to": "ford-east",
+          "roam": 4
+        },
+        {
+          "at": 14,
+          "to": "mess-yard",
+          "roam": 4
+        },
+        {
+          "at": 18.5,
+          "to": "ring-a",
+          "roam": 5
+        },
+        {
+          "at": 20,
+          "to": "home"
+        }
+      ],
+      "talk": [
+        "Coach says I've got the footwork of a Slowbro. That's a compliment, right? He walked off before I could ask.",
+        "First I beat the camp, then the valley, then the League. Then I'm going home for a nap that lasts a week."
+      ],
+      "say": [
+        "One more round!",
+        "Again!"
+      ],
+      "emotes": [
+        "alert",
+        "sweat"
+      ]
+    },
+    {
+      "id": "painter-yoshiko",
+      "name": "Painter Yoshiko",
+      "look": "woman-dark-dress",
+      "home": "pinewood-door",
+      "day": [
+        {
+          "at": 8,
+          "to": "falls-shore",
+          "roam": 2
+        },
+        {
+          "at": 13,
+          "to": "ring-b",
+          "roam": 2
+        },
+        {
+          "at": 16,
+          "to": "falls-shore",
+          "roam": 2
+        },
+        {
+          "at": 19.5,
+          "to": "home"
+        }
+      ],
+      "talk": [
+        "Shh. The light on the falls only holds like this for ten minutes, and I've waited three hours. Talking to you, I'm going to miss it. That's fine. You look kind.",
+        "Do you think it's silly, painting the same falls every day? It's never the same twice. It's the only thing that's never bored me."
+      ],
+      "say": [
+        "A little more blue.",
+        "Hmm..."
+      ],
+      "emotes": [
+        "idea"
+      ],
+      "react": {
+        "happy": [
+          "[happy] Oh, thank you. Would you mind standing just there? You complete the composition."
+        ]
+      }
+    },
+    {
+      "id": "tourist-aoyama",
+      "name": "Tourist Mr. Aoyama",
+      "look": "man-brown-suit",
+      "home": "bath-door",
+      "day": [
+        {
+          "at": 9,
+          "to": "kettle-pools",
+          "roam": 3
+        },
+        {
+          "at": 14,
+          "to": "kettle-bath",
+          "roam": 2
+        },
+        {
+          "at": 17,
+          "to": "kettle-pools",
+          "roam": 3
+        },
+        {
+          "at": 19.5,
+          "to": "home"
+        }
+      ],
+      "talk": [
+        "I'm on a tour! A tour of everything. The Falls, the Camps, the Stadium, and the Slowpoke. The Slowpoke was the best. It did nothing, magnificently.",
+        "The brochure said 'a quiet corner of Kanto'. It didn't mention all the trainers stomping about yelling at their Pokémon! Still, five stars."
+      ],
+      "say": [
+        "Marvellous.",
+        "Where's my camera?"
+      ],
+      "emotes": [
+        "happy",
+        "sweat"
+      ]
+    },
+    {
+      "id": "rancher-mika",
+      "name": "Rancher Mika",
+      "look": "girl-ponytail",
+      "home": "stables-door",
+      "day": [
+        {
+          "at": 7,
+          "to": "downs-yard",
+          "roam": 5
+        },
+        {
+          "at": 11,
+          "to": "track-north",
+          "roam": 6
+        },
+        {
+          "at": 15,
+          "to": "orchard",
+          "roam": 5
+        },
+        {
+          "at": 18.5,
+          "to": "home"
+        }
+      ],
+      "talk": [
+        "[happy] Meet Fluff, my Mareep! The Ponyta want to leave the downs and the Doduo want to leave the downs, but Fluff just wants a nap.",
+        "I'm learning the Ponyta's moods for Gonzo. A calm one flicks its tail. An angry one flicks its tail faster. It's mostly the tail."
+      ],
+      "say": [
+        "Come on, Fluff!",
+        "Easy there..."
+      ],
+      "emotes": [
+        "happy"
+      ],
+      "pet": {
+        "national": 179,
+        "level": 8
+      }
+    },
+    {
+      "id": "old-man-gensai",
+      "name": "Old Man Gensai",
+      "look": "old-man",
+      "home": "cabin-door",
+      "day": [
+        {
+          "at": 8,
+          "to": "mere-dock",
+          "roam": 2
+        },
+        {
+          "at": 12,
+          "to": "mere-shore",
+          "roam": 2
+        },
+        {
+          "at": 15,
+          "to": "mere-dock",
+          "roam": 2
+        },
+        {
+          "at": 18,
+          "to": "home"
+        }
+      ],
+      "talk": [
+        "Hold out your hand, flat. ...No, flatter. They're shy of strangers. Pidgey, come say hello to the nice trainer.",
+        "My son's out fishing and he's never caught a thing. I'm out feeding the birds and I've never fed anything but birds. We're a very consistent family."
+      ],
+      "say": [
+        "Pidge, pidge.",
+        "Peaceful out here."
+      ],
+      "emotes": [
+        "happy",
+        "heart"
+      ],
+      "react": {
+        "heart": [
+          "[heart] A friend of the birds. They approve."
+        ]
+      },
+      "pet": {
+        "national": 16,
+        "level": 9
+      }
+    },
+    {
+      "id": "trader-shiro",
+      "name": "Trader Shiro",
+      "look": "man-dark-suit",
+      "home": "border-lodge-door",
+      "day": [
+        {
+          "at": 8,
+          "to": "border-front",
+          "roam": 2
+        },
+        {
+          "at": 13,
+          "to": "lodge-front",
+          "roam": 2
+        },
+        {
+          "at": 17,
+          "to": "border-front",
+          "roam": 2
+        },
+        {
+          "at": 19.5,
+          "to": "home"
+        }
+      ],
+      "talk": [
+        "[sweat] A hundred crates of the finest rice crackers in Kanto, bound for Johto, and my cart's lost a wheel! They aren't getting any fresher.",
+        "Here, have a sample. It's the least I can do. It's also the most I can do. Everything else is in a crate."
+      ],
+      "say": [
+        "Fresh crackers!",
+        "Any customs?"
+      ],
+      "emotes": [
+        "sweat",
+        "happy"
+      ]
+    }
+  ],
+  "trainers": [
+    {
+      "class": "Cooltrainer",
+      "name": "Kazuto",
+      "look": "young-man",
+      "at": [
+        893.5,
+        240.5
+      ],
+      "face": "n",
+      "range": 3,
+      "music": "boy",
+      "party": [
+        {
+          "national": 57,
+          "level": 36
+        },
+        {
+          "national": 24,
+          "level": 37
+        }
+      ],
+      "intro": "Through that door is the League Reception, up on top of the mountain. Show me you've earned the climb!",
+      "lose": "Okay, okay, up you go!",
+      "after": [
+        "Kanto's through the far door, and the elevator goes up to the Reception. From there it's Route 23 to Victory Road."
+      ]
+    },
+    {
+      "class": "Black Belt",
+      "name": "Ryūhei",
+      "look": "man-suit-blond",
+      "at": [
+        671,
+        186
+      ],
+      "face": "n",
+      "range": 3,
+      "music": "boy",
+      "party": [
+        {
+          "national": 67,
+          "level": 38
+        },
+        {
+          "national": 57,
+          "level": 37
+        }
+      ],
+      "intro": "Hup! A hundred push-ups every terrace! I'm on terrace two! Battle me while I rest!",
+      "lose": "My arms... are jelly...",
+      "after": [
+        "Climbing is training. Breathing is training. Losing to you was training too. Hup!"
+      ]
+    },
+    {
+      "class": "Bird Keeper",
+      "name": "Sorata",
+      "look": "man-green-jacket",
+      "at": [620.5, 142.5],
+      "face": "e",
+      "range": 3,
+      "music": "boy",
+      "party": [
+        {
+          "national": 22,
+          "level": 38
+        },
+        {
+          "national": 22,
+          "level": 39
+        }
+      ],
+      "intro": "The updraft off these terraces is perfect for flying. And for battling! Fearow, dive!",
+      "lose": "Grounded...",
+      "after": [
+        "Going west to Windcut Gorge? The wild Fearow nest there, and they don't share their perch."
+      ]
+    },
+    {
+      "class": "Cooltrainer",
+      "name": "Nanami",
+      "look": "woman-blue-outfit",
+      "at": [
+        876.5,
+        92.5
+      ],
+      "face": "w",
+      "range": 3,
+      "music": "girl",
+      "party": [
+        {
+          "national": 55,
+          "level": 39
+        },
+        {
+          "national": 78,
+          "level": 40
+        }
+      ],
+      "intro": "You made it up to the snow line. Now let's see if you can stay up here!",
+      "lose": "Hmph. The cold must have slowed me down.",
+      "after": [
+        "Victory Road's straight ahead. Lose up there and it's a very long slide back down."
+      ]
+    },
+    {
+      "class": "Cooltrainer",
+      "name": "Shion",
+      "look": "man-dark-suit",
+      "at": [
+        905.5,
+        50.5
+      ],
+      "face": "w",
+      "range": 3,
+      "music": "boy",
+      "party": [
+        {
+          "national": 24,
+          "level": 40
+        },
+        {
+          "national": 28,
+          "level": 40
+        },
+        {
+          "national": 22,
+          "level": 41
+        }
+      ],
+      "intro": "Victory Road's just past me. I'm not a guard. I'm a test.",
+      "lose": "Passed. With honours.",
+      "after": [
+        "I've failed Victory Road twice. Third time I'm coming with you. ...Kidding. Mostly."
+      ]
+    },
+    {
+      "class": "Bird Keeper",
+      "name": "Hayate",
+      "look": "man-orange-jacket",
+      "at": [
+        238,
+        224
+      ],
+      "face": "w",
+      "range": 3,
+      "music": "boy",
+      "party": [
+        {
+          "national": 22,
+          "level": 37
+        },
+        {
+          "national": 21,
+          "level": 36
+        }
+      ],
+      "intro": "Windcut Gorge belongs to the Fearow. And I belong to the Fearow! Sort of! Battle!",
+      "lose": "Blown away...",
+      "after": [
+        "See the web strung across the gorge? The Fearow love this wind. You'll need something sharp to clear it."
+      ]
+    },
+    {
+      "class": "Black Belt",
+      "name": "Masaru",
+      "look": "hiker",
+      "at": [191.5, 178.5],
+      "face": "w",
+      "range": 3,
+      "music": "boy",
+      "party": [
+        {
+          "national": 66,
+          "level": 36
+        },
+        {
+          "national": 67,
+          "level": 38
+        },
+        {
+          "national": 57,
+          "level": 38
+        }
+      ],
+      "intro": "The Old Battlefield remembers every fighter! It'll remember me beating you! Oss!",
+      "lose": "Oss... the field will remember this too...",
+      "after": [
+        "Don't touch the cairn in the middle. Old Tetsuzan's guarded it fifty years like it's his own heart."
+      ]
+    },
+    {
+      "class": "Black Belt",
+      "name": "Gentarō",
+      "look": "man-brown-suit",
+      "at": [
+        370,
+        368
+      ],
+      "face": "n",
+      "range": 3,
+      "music": "boy",
+      "party": [
+        {
+          "national": 66,
+          "level": 34
+        },
+        {
+          "national": 57,
+          "level": 35
+        }
+      ],
+      "intro": "I train between the hot springs and the river. Hot, cold, hot, cold! Builds character!",
+      "lose": "Too much character...",
+      "after": [
+        "Going to Kettle Hollow? It's west of here. Ask the old lady for tea, and never refuse the tea."
+      ]
+    },
+    {
+      "class": "Cooltrainer",
+      "name": "Reika",
+      "look": "woman-purple",
+      "at": [
+        548,
+        302
+      ],
+      "face": "n",
+      "range": 3,
+      "music": "girl",
+      "party": [
+        {
+          "national": 55,
+          "level": 36
+        },
+        {
+          "national": 61,
+          "level": 36
+        }
+      ],
+      "intro": "Riverside Camp sparring ring! Coach says I'm the first test. Ready?",
+      "lose": "Good. You passed my ring.",
+      "after": [
+        "Now try Pinewood Camp across the ford, and Falls Camp up at the falls. Coach Isobe wants you to beat all three of us."
+      ]
+    },
+    {
+      "class": "Black Belt",
+      "name": "Tora",
+      "look": "man-orange-jacket",
+      "at": [
+        452,
+        282
+      ],
+      "face": "w",
+      "range": 3,
+      "music": "boy",
+      "party": [
+        {
+          "national": 67,
+          "level": 37
+        },
+        {
+          "national": 66,
+          "level": 35
+        }
+      ],
+      "intro": "Pinewood Camp! We train with the pines! The pines always win! You won't! Oss!",
+      "lose": "The pines... would be ashamed...",
+      "after": [
+        "Tell Coach I lost with honour. And tell him his whistle's broken."
+      ]
+    },
+    {
+      "class": "Bird Keeper",
+      "name": "Mio",
+      "look": "woman-brown",
+      "at": [539.5, 144.5],
+      "face": "w",
+      "range": 3,
+      "music": "girl",
+      "party": [
+        {
+          "national": 22,
+          "level": 37
+        },
+        {
+          "national": 85,
+          "level": 37
+        }
+      ],
+      "intro": "Falls Camp trains in the spray! My birds don't mind wet feathers. Do yours?",
+      "lose": "Soaked AND beaten!",
+      "after": [
+        "Go tell Coach Isobe you beat all three camps. He'll pretend he isn't impressed."
+      ]
+    },
+    {
+      "class": "Cooltrainer",
+      "name": "Ayame",
+      "look": "woman-grey-orange",
+      "at": [
+        830,
+        498
+      ],
+      "face": "e",
+      "range": 3,
+      "music": "girl",
+      "party": [
+        {
+          "national": 78,
+          "level": 39
+        },
+        {
+          "national": 24,
+          "level": 38
+        }
+      ],
+      "intro": "Heading south? There's nothing down there but ponies, ruins and the road to Johto. And me!",
+      "lose": "Fine, fine. Enjoy the ponies.",
+      "after": [
+        "Have you been to the First Stadium, west over the downs? Ask the groundskeeper about the torches."
+      ]
+    },
+    {
+      "class": "Bird Keeper",
+      "name": "Tobio",
+      "look": "man-suit-blond",
+      "at": [
+        912,
+        452
+      ],
+      "face": "n",
+      "range": 3,
+      "music": "boy",
+      "party": [
+        {
+          "national": 22,
+          "level": 40
+        },
+        {
+          "national": 85,
+          "level": 39
+        }
+      ],
+      "intro": "You climbed the Lookout Bluff! My birds have been watching you the whole way!",
+      "lose": "They saw that coming. I didn't.",
+      "after": [
+        "Come up on a clear morning and look for the steam over the Johto highlands. Something big lives up there."
+      ]
+    },
+    {
+      "class": "Cooltrainer",
+      "name": "Kenzō",
+      "look": "man-suit-blond",
+      "at": [687.5, 694.5],
+      "face": "n",
+      "range": 3,
+      "music": "boy",
+      "party": [
+        {
+          "national": 78,
+          "level": 41
+        },
+        {
+          "national": 85,
+          "level": 40
+        }
+      ],
+      "intro": "The First Stadium's track is mine! I run it every morning with my Rapidash. You're in our lane!",
+      "lose": "Out-run... on my own track...",
+      "after": [
+        "The groundskeeper wants the old torches lit. I tried with matches. My Rapidash laughed at me."
+      ]
+    }
+  ],
+  "rooms": {
+    "Pokémon League Reception Gate": {
+      "residents": [
+        {
+          "name": "Receptionist Midori",
+          "look": "woman-blue-outfit",
+          "id": "receptionist-midori",
+          "talk": [
+            "[happy] Welcome to the Pokémon League Reception Gate, where Kanto's roads and Johto's meet!",
+            "The east door is Route 22, back to Viridian City, and the west door is Route 26 and Johto. The elevator goes up to the top of the mountain, to the Reception, where Route 23 goes north to Victory Road and the Indigo Plateau.",
+            "No Badges are needed to pass through here. The League checks its challengers at its own doors, up on the Plateau."
+          ],
+          "say": [
+            "Welcome!",
+            "Safe travels."
+          ],
+          "emotes": [
+            "happy"
+          ]
+        },
+        {
+          "name": "League Secretary Aya",
+          "look": "woman-blue-outfit",
+          "id": "desk@league-office",
+          "talk": [
+            "League Office. We keep the Gyms' papers and the people who look after them. Win a badge and you may sign the charter here.",
+            "No badge, no signature. Win one and you may sign the charter here. Or don't. Plenty of Trainers never bother with the paperwork."
+          ],
+          "say": [
+            "Sign here, please.",
+            "Mind the paperwork."
+          ]
+        },
+        {
+          "name": "Gate Officer Daigo",
+          "look": "guard",
+          "id": "gate-officer-daigo",
+          "talk": [
+            "Victory Road's at the top of Route 23, and only trainers with all sixteen Badges go up it. The League's doors ask for the same.",
+            "Can't challenge yet? The Plateau itself is open to everyone: the Battle Bus and Pidgeot Air both go there, and the Indigo Stadium holds tournaments every day."
+          ],
+          "when": [
+            {
+              "if": {
+                "badges": 16
+              },
+              "talk": [
+                "[!] Sixteen Badges! The League will want to see those. Up the elevator, then north over the top. Good luck."
+              ]
+            }
+          ],
+          "say": [
+            "Elevator up for the League.",
+            "Mind the climb."
+          ],
+          "emotes": [
+            "alert"
+          ]
+        }
+      ]
+    },
+    "Ranger Outpost": {
+      "residents": [
+        {
+          "name": "Dispatcher Noriko",
+          "look": "woman-dark-dress",
+          "id": "dispatcher-noriko",
+          "talk": [
+            "[!] Outpost to the gate, say again... Gate, you've got a Fearow on the roof. No, the roof. No, your roof. ...Oh. Hello! Sorry. Mind the cables.",
+            "I listen to the whole mountain all day: the gate, the camps, the border post, one very long river. And it's mostly rangers complaining about each other's soup!",
+            "[idea] Want to know my favourite bit? Around dusk the radio goes quiet, like the whole mountain's holding its breath. Then Okabe at the border post asks if anyone's seen his scarf."
+          ],
+          "when": [
+            {
+              "if": {
+                "standing": {
+                  "rangers": 5
+                }
+              },
+              "talk": [
+                "[happy] All posts, all posts: Top Ranger in the Outpost. ...Sorry. I've wanted to say that on the radio since I was nine.",
+                "There are twelve Top Rangers in the whole world, and one of them keeps borrowing my pencil. I'm going to frame it when you give it back."
+              ]
+            },
+            {
+              "if": {
+                "standing": {
+                  "rangers": 4
+                }
+              },
+              "talk": [
+                "[!] Ranger Leader on the floor! Sumi says that means you're allowed to argue with her in front of people now. She's thrilled. Truly.",
+                "Three Signs, and the buyer behind every bird hunt still walks free. Sumi won't say it, but whoever ends that gets the Top Ranger's coat."
+              ]
+            },
+            {
+              "if": {
+                "standing": {
+                  "rangers": 3
+                }
+              },
+              "talk": [
+                "[idea] Field jacket! You're on the bird channel now. Get near Articuno, Zapdos or Moltres often enough and it'll start to know you. Then Sumi wants a word about a Sign.",
+                "Area Rangers hear the hunts before anyone. If the radio says Rocket's set up under one of the birds, it's you I'm calling."
+              ]
+            },
+            {
+              "if": {
+                "standing": {
+                  "rangers": 2
+                }
+              },
+              "talk": [
+                "[happy] Full uniform, wide-brim hat and all! The Ranger Cabin at the Lake of Rage asked for your name already. They post a board of their own over in Johto, every day.",
+                "The beasts roam Johto, not here. Raikou, Entei, Suicune: strike one, ball one, and every post hears your name by supper."
+              ]
+            },
+            {
+              "if": {
+                "standing": {
+                  "rangers": 1
+                }
+              },
+              "talk": [
+                "[happy] Field Ranger! You're on the board now: tracking, herd counts, rounds and resupply. One job at a time, back before your time's up, or I have to cross your name out. I hate crossing names out.",
+                "Tracking's the easy one. Get close to the Pokémon on the slip and your Styler tells me. No catching, no chasing. Then you're done, no walk back."
+              ]
+            },
+            {
+              "if": {
+                "following": {
+                  "rangers": 1
+                }
+              },
+              "talk": [
+                "Volunteer! Your name's on my sheet. Come by for the Round once a day and it fills up fast.",
+                "[idea] Get to eighty on my sheet and Sumi reads it. She doesn't read anything unless she has to, so that's a good sign."
+              ]
+            },
+            {
+              "if": {
+                "badges": 8
+              },
+              "talk": [
+                "[happy] I'm telling the whole mountain a trainer with eight Badges just walked into my outpost! They'll be unbearable at supper tonight."
+              ]
+            }
+          ],
+          "say": [
+            "Outpost to all posts."
+          ],
+          "emotes": [
+            "alert",
+            "idea"
+          ],
+          "react": {
+            "alert": [
+              "[!] Say again? ...Oh, that was you. Sorry. Reflex."
+            ],
+            "happy": [
+              "[happy] A friendly face! The radio never smiles back."
+            ]
+          }
+        },
+        {
+          "name": "Ranger Leader Sumi",
+          "look": "woman-dark-dress",
+          "id": "desk@ranger-outpost",
+          "talk": [
+            "[...] I run the Rangers' Kanto outpost. Noriko runs me. Ask anyone.",
+            "We don't catch what we look after, and we don't own it. If that sounds odd to a Trainer, it's meant to. Noriko keeps a sheet for volunteers."
+          ],
+          "say": [
+            "Keep the count."
+          ],
+          "when": [
+            {
+              "if": {
+                "standing": {
+                  "rangers": 5
+                }
+              },
+              "talk": [
+                "[...] Top Ranger. I don't give you work any more. You choose it, and the Outpost backs you. What do you need?"
+              ]
+            },
+            {
+              "if": {
+                "standing": {
+                  "rangers": 4
+                }
+              },
+              "talk": [
+                "Ranger Leader. You could run a post of your own now, and you'll be asked to. What do you need from mine?"
+              ]
+            },
+            {
+              "if": {
+                "standing": {
+                  "rangers": 3
+                }
+              },
+              "talk": [
+                "Area Ranger. The birds come to the ones who keep turning up where they are. When one lets you near it, come to me for its Sign. What do you need?"
+              ]
+            },
+            {
+              "if": {
+                "standing": {
+                  "rangers": 2
+                }
+              },
+              "talk": [
+                "Ranger. In Johto you report to the Ranger Cabin at the Lake of Rage; its board is its own. Here, you report to me. What do you need?"
+              ]
+            },
+            {
+              "if": {
+                "standing": {
+                  "rangers": 1
+                }
+              },
+              "talk": [
+                "Field Ranger. Board first, questions after. And we don't catch what we look after. What do you need?"
+              ]
+            },
+            {
+              "if": {
+                "following": {
+                  "rangers": 1
+                }
+              },
+              "talk": [
+                "[...] Noriko says you keep turning up. Keep turning up. What can I do for you?"
+              ]
+            }
+          ]
+        }
+      ],
+      "look": {
+        "pc": [
+          "The radio log. The last entry reads: 'Border post asks if soup counts as a signal.'"
+        ],
+        "map": [
+          "A big hand-drawn map of the mountain and the valley, with pins in the gate, the camps and the border post. The border post's pin has a tiny scarf on it."
+        ]
+      }
+    },
+    "Outpost Barracks": {
+      "residents": [
+        {
+          "name": "Cook Hanae",
+          "look": "woman-apron",
+          "id": "cook-hanae",
+          "talk": [
+            "[happy] Mind your head on the pots! I'm the only thing standing between a barracks full of hungry rangers and instant noodles.",
+            "The captain calls the noodles 'emergency rations'. It's been an emergency for eleven years.",
+            "Seen my two? They're out in the plaza with the neighbours' kids. If a child goes flying past, that's Rin. Don't catch her. She likes it."
+          ],
+          "say": [
+            "Who ate the leeks?"
+          ],
+          "emotes": [
+            "happy",
+            "anger"
+          ],
+          "react": {
+            "anger": [
+              "[angry] Who left the pot on... ah. No. That was me. Carry on."
+            ],
+            "heart": [
+              "[heart] Oh, you're sweet. Take a rice ball."
+            ]
+          }
+        },
+        {
+          "name": "Cadet Kiyo",
+          "look": "boy-blueshirt",
+          "id": "cadet-kiyo",
+          "face": "e",
+          "talk": [
+            "[sleep] Zzz... Route 23... all clear... all... hm? Oh. Hi. I'm on the night rota. Not tonight. Last night. Tonight too. It's hard to tell.",
+            "If you're awake, can you keep an eye out for Veteran Kurogane? I keep sitting in his chair by mistake, and he stares at me until I leave."
+          ],
+          "say": [
+            "Zzz..."
+          ],
+          "emotes": [
+            "sleep"
+          ]
+        },
+        {
+          "name": "Old Fusa",
+          "look": "old-man",
+          "id": "old-fusa",
+          "talk": [
+            "[happy] Visitors! Mind my Swinub, he bites the cold off your boots. Sit by the stove! The rangers are back at six, and the cook's soup comes at half past.",
+            "Want my secret to a long life? Forty winters on this mountain, and the stove's never gone out and the soup's never finished.",
+            "Take this flask. It's hot, and it'll stay hot for at least a dozen paces. After that you're on your own."
+          ],
+          "when": [
+            {
+              "if": {
+                "badges": 7
+              },
+              "talk": [
+                "[!] Seven Badges and still smiling! In my day the seventh took the smile right off you. Come and sit."
+              ]
+            }
+          ],
+          "say": [
+            "Brrr..."
+          ],
+          "emotes": [
+            "happy",
+            "sweat"
+          ],
+          "react": {
+            "sweat": [
+              "[sweat] Cold? It's meant to be. Have some soup."
+            ]
+          },
+          "pet": {
+            "national": 220,
+            "level": 9
+          }
+        }
+      ],
+      "look": {
+        "fridge": [
+          "A towering stack of instant noodle cups, labelled in capital letters: 'EMERGENCY'. Behind them, one lonely carrot."
+        ]
+      }
+    },
+    "Battlefield Memorial Hut": {
+      "residents": [
+        {
+          "name": "Miyo",
+          "look": "old-woman-purple",
+          "id": "miyo",
+          "talk": [
+            "My brother keeps the cairn and I keep the hut. Fifty years we've kept that battlefield tidy, and not one boulder has said thank you.",
+            "Every stone on that cairn is for someone, and I know every name. Some I remember by their tune, because they hummed when they lost.",
+            "[...] Hear the lanterns clinking? Tetsuzan swears it's the old trainers, though I'd put it down to the wind."
+          ],
+          "when": [
+            {
+              "if": "quest.route23-old-cairn.done",
+              "talk": [
+                "[heart] He told me what you did. He cried, that old stone. He thinks I didn't see. I did. Thank you."
+              ]
+            }
+          ],
+          "emotes": [
+            "silence",
+            "heart"
+          ],
+          "react": {
+            "heart": [
+              "[heart] Thank you, dear. That's very kind."
+            ]
+          }
+        }
+      ],
+      "look": {
+        "shelf": [
+          "Rows of small clay lanterns, each with a name written on the base in careful brush strokes. Some of the names are faded."
+        ]
+      }
+    },
+    "Kettle Hollow Bathhouse": {
+      "residents": [
+        {
+          "name": "Attendant Kinu",
+          "look": "woman-brown",
+          "id": "attendant-kinu",
+          "talk": [
+            "[happy] Welcome! Towels on the left, tea on the right, Slowpoke in the middle. Please step around the Slowpoke. Please don't wake the Slowpoke. Please don't ask why.",
+            "Feel the water? It comes up from under the hill, so it's never the same temperature twice. Grandma Yuzuha says that's what makes it honest.",
+            "[idea] Please, no battling in the water! Last summer a Starmie turned the pool into a fountain. It was beautiful. It was also the end of the towels."
+          ],
+          "when": [
+            {
+              "if": "quest.route23-dragons-basin.done",
+              "talk": [
+                "[!] A pool behind the falls where a dragon sleeps? And you found it? Don't tell the guests. They'll all want a private bath."
+              ]
+            }
+          ],
+          "say": [
+            "Towels here!"
+          ],
+          "emotes": [
+            "happy",
+            "idea"
+          ],
+          "react": {
+            "happy": [
+              "[happy] That's what the bath does. It's practically a medical treatment."
+            ]
+          },
+          "pet": {
+            "national": 79,
+            "level": 14
+          }
+        }
+      ],
+      "look": {
+        "sink": [
+          "A stone basin that is always full. Steam curls off it in the shape of a sleeping Pokémon, probably."
+        ],
+        "plant": [
+          "A potted fern, steaming gently. It looks happier than anyone in the building."
+        ]
+      }
+    },
+    "Groundskeeper's Lodge": {
+      "residents": [
+        {
+          "name": "Reiko",
+          "look": "woman-apron",
+          "id": "reiko",
+          "talk": [
+            "Looking for Hinoka? She's out at that stadium nobody uses. And Nobu's off with that notebook nobody can read. Somebody has to keep the peace in here.",
+            "In spring the Ponyta come right up to the door and nose at the garden. We used to chase them off. Now we just leave carrots out.",
+            "[heart] If you see Nobu, tell him dinner's at seven. He'll say he's not hungry. He's lying. He's always hungry."
+          ],
+          "when": [
+            {
+              "if": "quest.route23-stadium-flame.done",
+              "talk": [
+                "[happy] Hinoka came home glowing. Literally, there was ash on her nose! She won't admit she cried. I won't tell her I know."
+              ]
+            }
+          ],
+          "say": [
+            "Dinner at seven!"
+          ],
+          "emotes": [
+            "heart",
+            "happy"
+          ],
+          "react": {
+            "heart": [
+              "[heart] Oh, thank you. It's been a long week of carrots."
+            ]
+          }
+        }
+      ],
+      "look": {
+        "shelf": [
+          "Old programmes from the finals, framed. In one, a younger Hinoka is holding a torch higher than her head."
+        ]
+      }
+    },
+    "Downs Stables": {
+      "residents": [
+        {
+          "name": "Stable Master Gonzo",
+          "look": "old-man",
+          "id": "stable-master-gonzo",
+          "talk": [
+            "Don't pet the tall one, she's mine. The short one's Jōji's. The medium one belongs to nobody, which means everybody, which means she's in charge.",
+            "Fifty years with horses and I've learned one thing: they're all smarter than you. Even the Ponyta. And I once saw a Ponyta try to eat a stone.",
+            "[happy] See my Miltank? Best milk in Kanto. I won't sell it, and I won't give it away. But if you ask nicely, I'll pour you a glass."
+          ],
+          "say": [
+            "Whoa, girl."
+          ],
+          "emotes": [
+            "happy"
+          ],
+          "react": {
+            "happy": [
+              "[happy] Ha! You'll do. Come round at feeding time."
+            ]
+          },
+          "pet": {
+            "national": 241,
+            "level": 20
+          }
+        }
+      ],
+      "look": {
+        "plant": [
+          "A trough of herbs by the door. Someone has written 'FOR PONYTA ONLY' on it. Another hand has added 'AND GONZO'."
+        ]
+      }
+    },
+    "Old Ticket Hall": {
+      "residents": [
+        {
+          "name": "Curator Hisoka",
+          "look": "elder-scientist",
+          "id": "curator-hisoka",
+          "talk": [
+            "Come in, come in! It's the smallest museum in Kanto. Four hundred and eleven ticket stubs, one torch handle, and a signed programme from the year the Ponyta got loose.",
+            "I was here as a boy for the last finals, you know. I held a torch. It was heavier than it looked, and I've never quite let go.",
+            "[idea] Oh, would you show me a Ponyta or a Rapidash? Your own, I mean, not a wild one. Wild ones won't sit still for the lecture."
+          ],
+          "when": [
+            {
+              "if": "quest.route23-stadium-flame.done",
+              "talk": [
+                "[!] The torches are lit! I saw them from my window! I put on my best coat and sat outside all evening. I'd have brought a ticket if I'd had one."
+              ]
+            }
+          ],
+          "say": [
+            "Mind the stubs."
+          ],
+          "emotes": [
+            "idea",
+            "heart"
+          ],
+          "react": {
+            "question": [
+              "[?] Tickets? Four hundred and eleven. Unless you count the one I swallowed."
+            ]
+          }
+        }
+      ],
+      "look": {
+        "bookshelf": [
+          "Ledgers of every final, thirty years of them. The spines are cracked at the same page: the year of the Ponyta."
+        ],
+        "shelf": [
+          "Ticket stubs, mounted like butterflies. One has a hoofprint on it."
+        ]
+      }
+    },
+    "Riverside Camp Lodge": {
+      "residents": [
+        {
+          "name": "Mrs. Isobe",
+          "look": "woman-pink-dress",
+          "id": "mrs-isobe",
+          "talk": [
+            "Isobe's coached half the League's contenders, and he can't whistle a note. So I whistle for him and he pretends it's him. That's marriage.",
+            "Did he tell you about the Magikarp? He gave one a pep talk and it stood on its tail. He's never forgotten it.",
+            "[heart] Be kind to the youngsters, won't you? They're all a little afraid. Even the ones who say they aren't."
+          ],
+          "when": [
+            {
+              "if": "quest.route23-camp-drills.done",
+              "talk": [
+                "[happy] He came home saying you'd beaten all three sparring partners! He was so proud he forgot to complain about supper, so I served him broccoli."
+              ]
+            }
+          ],
+          "say": [
+            "(whistles)"
+          ],
+          "emotes": [
+            "heart",
+            "happy"
+          ],
+          "react": {
+            "happy": [
+              "[happy] There you go. Positive thinking. It's the only free thing in the camps."
+            ]
+          },
+          "pet": {
+            "national": 56,
+            "level": 12
+          }
+        }
+      ],
+      "look": {
+        "tv": [
+          "A match replay. The commentator keeps saying 'a trainer of rare spirit', which is what they say about everyone."
+        ]
+      }
+    },
+    "Camp Mess Hall": {
+      "residents": [
+        {
+          "name": "Cook Taro",
+          "look": "man-orange-shirt",
+          "id": "cook-taro",
+          "talk": [
+            "[happy] Pull up a bench! There's rice, there's soup, and there's Camp Surprise. It's always the same. The surprise is that it's good.",
+            "Fuyumi runs the food and I run the stove. We're equals. Apart from the bit where she's the boss.",
+            "Take some rice balls. I make forty a day, Mugi eats thirty, and I pretend not to see."
+          ],
+          "say": [
+            "Soup's on!"
+          ],
+          "emotes": [
+            "happy"
+          ],
+          "react": {
+            "heart": [
+              "[heart] A compliment! I'll put it in the soup."
+            ]
+          }
+        },
+        {
+          "name": "Mugi",
+          "look": "boy-chubby-blond",
+          "id": "mugi",
+          "talk": [
+            "[happy] I'm not eating all the rice balls. I'm checking them. For quality. Somebody has to.",
+            "[angry] A Spearow stole my whole sandwich yesterday! I'm going to get one back. Not the sandwich. A Spearow.",
+            "Tell Taro I said hello. Don't tell him I said it with my mouth full."
+          ],
+          "say": [
+            "Chomp."
+          ],
+          "emotes": [
+            "happy",
+            "sweat"
+          ],
+          "react": {
+            "sweat": [
+              "[sweat] Do I look full? I don't feel full."
+            ]
+          }
+        }
+      ],
+      "look": {
+        "fridge": [
+          "A great cold room with a hundred rice balls on a tray. A few are missing. A small, rice-grained trail leads out the door."
+        ],
+        "sink": [
+          "A big stone sink piled with bowls. The bowls are very clean. Mugi licked them."
+        ]
+      }
+    },
+    "Pinewood Camp Lodge": {
+      "residents": [
+        {
+          "name": "Aunt Sakura",
+          "look": "woman-purple",
+          "id": "aunt-sakura",
+          "talk": [
+            "[happy] Have you met Hikari? She's staying with me for the summer, training her Ditto to look like me. It's very good. Even the glasses!",
+            "Come here when you need to think. It's the quietest camp. Nobody's ever thought their way out of a bad day, mind, but a nice pine never hurts.",
+            "That's Cone on the porch, my Pineco. He hasn't moved since Tuesday. I think he's practising."
+          ],
+          "say": [
+            "Shh, Cone is thinking."
+          ],
+          "emotes": [
+            "happy",
+            "idea"
+          ],
+          "react": {
+            "question": [
+              "[?] Cone? He's a Pineco. He's just very committed to being a pinecone."
+            ]
+          },
+          "pet": {
+            "national": 204,
+            "level": 10
+          }
+        }
+      ],
+      "look": {
+        "plant": [
+          "A pot with a seedling and a note: 'I'm WORKING on it. Don't look.'"
+        ]
+      }
+    },
+    "Mere Cabin": {
+      "residents": [
+        {
+          "name": "Shizue",
+          "look": "woman-blonde",
+          "id": "shizue",
+          "talk": [
+            "Sumio's out at the water till dark, as usual, and hardly catches a thing. He says catching isn't the point, so I still buy our fish at the market.",
+            "I mend the nets, he wrecks them. It's a balanced household.",
+            "[idea] Going down to the dock? Say hello to my father-in-law. He's the one feeding the Pidgey and pretending he isn't."
+          ],
+          "when": [
+            {
+              "if": "badge.cascade",
+              "talk": [
+                "[happy] The Cascade Badge? That's Sumio's favourite! He talks about water the way some people talk about their grandchildren."
+              ]
+            }
+          ],
+          "say": [
+            "Needle, needle."
+          ],
+          "emotes": [
+            "happy"
+          ],
+          "react": {
+            "heart": [
+              "[heart] You're sweet. Have a cup of tea."
+            ]
+          }
+        }
+      ],
+      "look": {
+        "shelf": [
+          "Fishing floats, painted and signed, one for every year. The last three are blank. 'He keeps forgetting,' says a note."
+        ]
+      }
+    },
+    "Tohjo Border Post": {
+      "residents": [
+        {
+          "name": "Customs Clerk Eiji",
+          "look": "man-suit-blond",
+          "id": "clerk-eiji",
+          "talk": [
+            "[sweat] Customs? On an open border? Everyone just walks through! Last week I stamped a Pidgey with a feather in its beak. I counted the feather as a document.",
+            "Six hundred pages of regulations, and the Leagues say nobody needs any of them. I'm keeping them. Just in case.",
+            "[idea] Need a stamp? Then you'll have to negotiate with my Meowth. She sits on them."
+          ],
+          "say": [
+            "Stamp, stamp."
+          ],
+          "emotes": [
+            "sweat",
+            "idea"
+          ],
+          "react": {
+            "sweat": [
+              "[sweat] You understand! Nobody understands the paperwork."
+            ],
+            "question": [
+              "[?] Which form? Any form. I have forms for forms."
+            ]
+          },
+          "pet": {
+            "national": 52,
+            "level": 14
+          }
+        }
+      ],
+      "look": {
+        "pc": [
+          "A rulebook on screen. Page 411 reads: 'In the event that no one is crossing, do not panic.'"
+        ],
+        "plant": [
+          "A potted fern with a tiny sign: 'Approved for entry.'"
+        ]
+      }
+    },
+    "Border Lodge": {
+      "residents": [
+        {
+          "name": "Innkeeper Toshiko",
+          "look": "old-woman",
+          "id": "innkeeper-toshiko",
+          "talk": [
+            "[happy] Welcome to the Border Lodge! There are only two buildings left on this side of the falls, and mine has the better kettle.",
+            "Okabe's upstairs and Genji's in the back room, and between them they eat more rice than a whole camp. They pay me in stories.",
+            "With the road open I get twenty guests a night in the season. Out of it, two, and a lot of tea. Want some?"
+          ],
+          "when": [
+            {
+              "if": "quest.route23-dragons-basin.done",
+              "talk": [
+                "[!] You went behind the falls? Genji will want to talk to you for hours. Bring something to sit on."
+              ]
+            }
+          ],
+          "say": [
+            "Tea's ready."
+          ],
+          "emotes": [
+            "happy"
+          ],
+          "react": {
+            "happy": [
+              "[happy] That's the way. Sit by the kettle."
+            ]
+          }
+        }
+      ],
+      "look": {
+        "fridge": [
+          "Rows of pickles in jars, each with a guest's name on it. The biggest jar says 'GENJI'."
+        ]
+      }
+    }
+  }
+}

@@ -1,1 +1,0 @@
-var e=`/assets/world-cerulean.spec.json`;export{e as default};

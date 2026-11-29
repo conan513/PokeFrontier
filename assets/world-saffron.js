@@ -1,1 +1,0 @@
-var e=`/assets/world-saffron.json`;export{e as default};

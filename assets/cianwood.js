@@ -1,1 +1,0 @@
-var e=`/assets/cianwood.json`;export{e as default};

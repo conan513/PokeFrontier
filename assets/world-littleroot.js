@@ -1,1 +1,0 @@
-var e=`/assets/world-littleroot.json`;export{e as default};

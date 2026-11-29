@@ -1,1 +1,0 @@
-var e=`/assets/world-cave-union.spec.json`;export{e as default};

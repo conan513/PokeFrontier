@@ -1,1 +1,0 @@
-var e=`/assets/world-violet.json`;export{e as default};

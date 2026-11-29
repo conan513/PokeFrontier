@@ -1,1 +1,0 @@
-var e=`/assets/fallarbor.json`;export{e as default};

@@ -1,1 +1,0 @@
-var e=`/assets/cave-slagway.json`;export{e as default};

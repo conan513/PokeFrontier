@@ -1,1 +1,0 @@
-var e=`/assets/chimney.json`;export{e as default};

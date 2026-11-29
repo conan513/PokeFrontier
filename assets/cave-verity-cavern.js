@@ -1,1 +1,0 @@
-var e=`/assets/cave-verity-cavern.json`;export{e as default};

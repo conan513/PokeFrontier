@@ -1,1 +1,0 @@
-var e=`/assets/mossdeep.json`;export{e as default};

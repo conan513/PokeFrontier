@@ -1,1 +1,0 @@
-var e=`/assets/world-olivine.spec.json`;export{e as default};

@@ -1,1 +1,0 @@
-var e=`/assets/world-twinleaf.spec.json`;export{e as default};

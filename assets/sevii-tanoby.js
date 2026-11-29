@@ -1,1 +1,0 @@
-var e=`/assets/sevii-tanoby.json`;export{e as default};

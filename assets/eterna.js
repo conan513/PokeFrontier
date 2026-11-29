@@ -1,1 +1,0 @@
-var e=`/assets/eterna.json`;export{e as default};

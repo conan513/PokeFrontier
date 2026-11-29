@@ -1,0 +1,3319 @@
+{
+ "about": "People of the olivine region (content/world/olivine.json): Olivine City on its three terraces (the Gym above, the Center and Mart in the middle, the port and the S.S. Aqua pier below), the Glitter Lighthouse and its keeper, MooMoo Farm on Route 39, Marion Town over the bay, Arborville in the woods, and the trainers of Route 39, the Route 40 coast and shoals, the headland, the Battle Tower hill, the bay road and the Iron Pit.",
+ "spots": {
+  "plaza": [
+   426.5,
+   529.5
+  ],
+  "gym-front": [
+   375.3,
+   496.6
+  ],
+  "upper-street": [
+   473.5,
+   433.5
+  ],
+  "smithy": [
+   458,
+   414
+  ],
+  "cafe-front": [
+   333.3,
+   484.1
+  ],
+  "quay": [
+   292,
+   588
+  ],
+  "pier-root": [
+   254,
+   600
+  ],
+  "lighthouse-road": [
+   329,
+   446
+  ],
+  "lighthouse-yard": [
+   111.5,
+   324.5
+  ],
+  "farm-pen": [
+   470,
+   186
+  ],
+  "farm-gate": [
+   500,
+   214
+  ],
+  "farm-field": [
+   540,
+   182
+  ],
+  "marion-market": [
+   760,
+   580
+  ],
+  "marion-overlook": [
+   800,
+   566
+  ],
+  "arbor-square": [
+   544,
+   772
+  ],
+  "tea-front": [
+   603.8,
+   743.1
+  ],
+  "north-door": [
+   363,
+   401.8
+  ],
+  "terrace-door": [
+   402.6,
+   399.8
+  ],
+  "plaza-door": [
+   452,
+   429.8
+  ],
+  "upper-door": [
+   441.6,
+   415.4
+  ],
+  "upper-east-door": [
+   453.5,
+   415.4
+  ],
+  "middle-door": [
+   403.6,
+   513.4000000000001
+  ],
+  "lower-door": [
+   263.6,
+   628.3
+  ],
+  "cafe-door": [
+   333.3,
+   480.1
+  ],
+  "farm-door": [
+   442.4,
+   161.4
+  ],
+  "marion-rise-door": [
+   803.2,
+   601.4
+  ],
+  "marion-harbour-door": [
+   843.2,
+   567.4
+  ],
+  "marion-market-door": [
+   715.2,
+   601.4
+  ],
+  "arbor-green-door": [
+   473.2,
+   769.4
+  ],
+  "arbor-oak-door": [
+   563.3,
+   766.1
+  ],
+  "tea-door": [
+   603.8,
+   742.4
+  ],
+  "cottage-door": [
+   136.1,
+   254.5
+  ],
+  "monica-rt40": [
+   380,
+   744
+  ],
+  "ab-kashi": [
+   473.2,
+   742.4
+  ],
+  "ab-kusu": [
+   503.2,
+   742.4
+  ],
+  "ab-momi": [
+   543.2,
+   742.4
+  ],
+  "ab-kaede": [
+   493.2,
+   770.4
+  ],
+  "ab-hinoki": [
+   593.2,
+   770.4
+  ],
+  "ab-sugi": [
+   473.2,
+   810.4
+  ],
+  "ab-nara": [
+   583.2,
+   810.4
+  ],
+  "ab-bend": [
+   503.2,
+   809.4
+  ],
+  "ab-mill": [
+   625.2,
+   810.4
+  ],
+  "mr-nami": [
+   721.7,
+   567.9
+  ],
+  "mr-kai": [
+   779.7,
+   567.9
+  ],
+  "mr-sora": [
+   819.7,
+   567.9
+  ],
+  "mr-iso": [
+   733.7,
+   601.9
+  ],
+  "tower-front": [
+   760.5,
+   450.5
+  ],
+  "ol-rena-door": [
+   514.5,
+   411
+  ],
+  "ol-porto-door": [
+   526.5,
+   411
+  ],
+  "ol-salina-door": [
+   540.9,
+   412.7
+  ],
+  "ol-baia-door": [
+   440.1,
+   429.8
+  ],
+  "ol-faro-door": [
+   467.5,
+   509
+  ],
+  "ol-molo-door": [
+   353.5,
+   526
+  ],
+  "ol-scoglio-door": [
+   365.5,
+   526
+  ],
+  "ol-onda-door": [
+   378.5,
+   526
+  ],
+  "ol-riva-door": [
+   392.9,
+   527.7
+  ],
+  "ol-golfo-door": [
+   405.5,
+   526
+  ],
+  "ol-corvo-door": [
+   500.5,
+   411
+  ],
+  "ol-vela-door": [
+   453.9,
+   510.7
+  ],
+  "ol-marino-door": [
+   441.5,
+   509
+  ],
+  "ol-rena-st": [
+   514.5,
+   414
+  ],
+  "ol-porto-st": [
+   526.5,
+   414
+  ],
+  "ol-salina-st": [
+   540.5,
+   414
+  ],
+  "ol-baia-st": [
+   437.5,
+   433
+  ],
+  "ol-faro-st": [
+   467.5,
+   512
+  ],
+  "ol-molo-st": [
+   353.5,
+   529
+  ],
+  "ol-scoglio-st": [
+   365.5,
+   529
+  ],
+  "ol-onda-st": [
+   378.5,
+   529
+  ],
+  "ol-riva-st": [
+   392.5,
+   529
+  ],
+  "ol-golfo-st": [
+   405.5,
+   529
+  ],
+  "ol-corvo-st": [
+   500.5,
+   414
+  ],
+  "ol-marino-st": [
+   441.5,
+   512
+  ]
+ },
+ "people": [
+  {
+   "name": "Sailor Hale",
+   "look": "man-orange-jacket",
+   "home": "lower-door",
+   "id": "sailor-hale",
+   "day": [
+    {
+     "at": 6,
+     "to": "quay",
+     "roam": 4
+    },
+    {
+     "at": 12,
+     "to": "cafe-front",
+     "roam": 2
+    },
+    {
+     "at": 15,
+     "to": "pier-root",
+     "roam": 3
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Taking the S.S. Tidal to Vermilion? Lovely ship. Don't tell anyone, but I've been seasick on her twice.",
+    "Watch her come in to the landing at the end of the pier. Right up close, like she's parking. It's deep out there.",
+    "[sweat] You've seen the lighthouse lamp going dim? Every captain on this coast slows right down. Amphy's tired, poor girl."
+   ],
+   "say": [
+    "Ahoy!",
+    "Mind the ropes.",
+    "Tide's turning."
+   ],
+   "emotes": [
+    "happy",
+    "sweat"
+   ]
+  },
+  {
+   "name": "Lamplighter Ines",
+   "look": "woman-grey-orange",
+   "home": "upper-door",
+   "id": "lamplighter-ines",
+   "day": [
+    {
+     "at": 7,
+     "to": "plaza",
+     "roam": 6
+    },
+    {
+     "at": 17,
+     "to": "upper-street",
+     "roam": 5
+    },
+    {
+     "at": 22,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Mind your step! I'm only halfway through lighting the stair lamps, and folk trip on these in the dark.",
+    "Looking for something? Gym's at the very top, Center and Mart in the middle, port at the bottom. Hope your legs are good.",
+    "[heart] My lamps just get people home. The lighthouse, now. That's a real light."
+   ],
+   "say": [
+    "Evening!",
+    "Watch the steps."
+   ],
+   "emotes": [
+    "happy"
+   ]
+  },
+  {
+   "name": "Smith Doran",
+   "look": "man-red-vest",
+   "home": "upper-east-door",
+   "id": "smith-doran",
+   "day": [
+    {
+     "at": 7,
+     "to": "smithy",
+     "roam": 2
+    },
+    {
+     "at": 13,
+     "to": "gym-front",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "smithy",
+     "roam": 2
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[angry] Look at this hinge. The sea's chewed right through it. Third one this week.",
+    "Jasmine's Steelix came by the forge once, just to have a look. Filled the whole street! Not a scratch on it, either.",
+    "Ever been to the Iron Pit, north-east of town? There's an old seam under it the miners called the Steelix Vein. Nobody goes down there now."
+   ],
+   "say": [
+    "Clang!",
+    "Hot work."
+   ],
+   "emotes": [
+    "sweat",
+    "happy"
+   ]
+  },
+  {
+   "name": "Cook Paola",
+   "look": "woman-apron",
+   "home": "cafe-door",
+   "id": "cook-paola",
+   "day": [
+    {
+     "at": 6,
+     "to": "cafe-front",
+     "roam": 2
+    },
+    {
+     "at": 21,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Hungry? Grab a seat! The sailors eat here, so you'll get a sailor's portion.",
+    "The lighthouse keeper comes down for soup on Sundays. Always takes a second bowl up the hill for Amphy.",
+    "Off to the Gym? Eat first, love. Jasmine's gentle, but her Pokémon are solid steel."
+   ],
+   "say": [
+    "Soup's on!",
+    "Come in, come in!"
+   ],
+   "emotes": [
+    "happy",
+    "heart"
+   ]
+  },
+  {
+   "name": "Old Taro",
+   "look": "old-man",
+   "home": "north-door",
+   "id": "old-taro",
+   "day": [
+    {
+     "at": 8,
+     "to": "plaza",
+     "roam": 4
+    },
+    {
+     "at": 13,
+     "to": "lighthouse-road",
+     "roam": 3
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "See the lighthouse? When I was a boy that lamp was a fire in an iron basket. Amphy's light is better. Doesn't smoke.",
+    "Climb the headland if you can. You'll see the whole coast out to the shoals, and Cianwood too, if it's clear.",
+    "Going up to the lighthouse? The road starts behind the cafe. It's steep, so take it slow, like me."
+   ],
+   "say": [
+    "Eh?",
+    "Lovely day."
+   ],
+   "emotes": [
+    "silence"
+   ]
+  },
+  {
+   "name": "Mina",
+   "look": "girl-pigtails",
+   "home": "terrace-door",
+   "id": "mina-gym",
+   "day": [
+    {
+     "at": 9,
+     "to": "plaza",
+     "roam": 8
+    },
+    {
+     "at": 17,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[heart] Have you met Jasmine? She talks to her Pokémon like they're her friends. I'm going to be just like her!",
+    "My big brother says Steel types are slow. Then Jasmine beat him in about a minute. Ha!",
+    "[?] Have you been to the farm on Route 39? The Miltank there make the best milk in Johto!"
+   ],
+   "say": [
+    "Hee hee!",
+    "Jasmine is the best!"
+   ],
+   "emotes": [
+    "happy",
+    "heart"
+   ]
+  },
+  {
+   "name": "Dockhand Bram",
+   "look": "man-grey-green",
+   "home": "middle-door",
+   "id": "dockhand-bram",
+   "day": [
+    {
+     "at": 6,
+     "to": "quay",
+     "roam": 6
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[sweat] Out of the way, this crate's heavy! Half of Johto's iron goes through this wharf, and I swear I've lifted all of it.",
+    "Walk to the end of the pier, go on. You'll be standing over water deeper than a house.",
+    "See the tunnel in the cliff north of the wharf? Goes right under the headland to the cove. They say smugglers dug it. I reckon Diglett did."
+   ],
+   "say": [
+    "Heave!",
+    "Out of the way!"
+   ],
+   "emotes": [
+    "sweat"
+   ]
+  },
+  {
+   "name": "Rika",
+   "look": "girl-ponytail",
+   "home": "plaza-door",
+   "id": "rika-gym",
+   "day": [
+    {
+     "at": 10,
+     "to": "gym-front",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "plaza",
+     "roam": 5
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Are you challenging Jasmine? I come and watch every day! The floor's all steel plates, so you hear every step.",
+    "[!] Watch the pillars! Her Steelix hides behind them, then comes out all at once. Don't be standing still.",
+    "Got any Fire or Fighting moves? They'll dent steel. Ground shakes it. Anything else, honestly, just bounces off."
+   ],
+   "say": [
+    "Go, go!",
+    "Steel is so cool!"
+   ],
+   "emotes": [
+    "happy",
+    "surprise"
+   ]
+  },
+  {
+   "name": "Keeper Ottilie",
+   "look": "woman-blue-outfit",
+   "home": "cottage-door",
+   "id": "keeper-ottilie",
+   "day": [
+    {
+     "at": 6,
+     "to": "lighthouse-yard",
+     "roam": 4
+    },
+    {
+     "at": 12,
+     "to": "lighthouse-road",
+     "roam": 2
+    },
+    {
+     "at": 15,
+     "to": "lighthouse-yard",
+     "roam": 3
+    },
+    {
+     "at": 21,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Oh, a visitor! Don't mind me. Amphy keeps the lighthouse. I just keep Amphy.",
+    "[sweat] She's been coughing for weeks. Her tail lights the lamp, and now the light flickers. The ships have noticed.",
+    "A Sitrus Berry would help her, I'm sure of it. There's a tree down in the cove under the cliffs, but my knees can't do that stair. Could you?"
+   ],
+   "say": [
+    "Easy, Amphy.",
+    "Mind the cliff edge."
+   ],
+   "emotes": [
+    "sweat",
+    "heart"
+   ],
+   "when": [
+    { "if": "quest.johto-lighthouse-light.done", "talk": ["[happy] Not one cough all night, and the beam steady till dawn. Jasmine's back at her Gym where she belongs."] },
+    { "if": "quest.johto-lighthouse-light.active", "talk": ["[sweat] The Sitrus Berry eased her for a few days, but the cough came back worse. Doctor Tsuya's remedy is what she needs, and Tsuya is all the way over in Cianwood."] }
+   ]
+  },
+  {
+   "name": "Farmer Holt",
+   "look": "man-green-jacket",
+   "home": "farm-door",
+   "id": "farmer-holt",
+   "day": [
+    {
+     "at": 5,
+     "to": "farm-pen",
+     "roam": 8
+    },
+    {
+     "at": 12,
+     "to": "farm-gate",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[happy] Come to see the Miltank? Best milk on Route 39, and don't they know it.",
+    "[!] Hey, no Poké Balls at my girls! They're tame. It just bounces off and they laugh at you.",
+    "Do me a favour? Give the berry tree by the east fence a good shake. The Oran Berries come down and the herd goes mad for them."
+   ],
+   "say": [
+    "Moo-ve along!",
+    "Fine weather for grass."
+   ],
+   "emotes": [
+    "happy"
+   ]
+  },
+  {
+   "name": "Herd hand Juno",
+   "look": "girl-bandana",
+   "home": "farm-door",
+   "id": "herd-hand-juno",
+   "day": [
+    {
+     "at": 6,
+     "to": "farm-field",
+     "roam": 10
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[sweat] A calf got away from us last week, down in Moo Hollow, east of the barn where the ground drops. Found her asleep by the pool.",
+    "Got any berries? A Miltank that's had one gives sweeter milk. Holt swears by Orans.",
+    "Heading north? The ridge has only one gap. You'll be sharing it with the cows."
+   ],
+   "say": [
+    "Hup, hup!",
+    "Good girl!"
+   ],
+   "emotes": [
+    "happy"
+   ]
+  },
+  {
+   "name": "Fisher Calder",
+   "look": "old-man-bald",
+   "home": "marion-harbour-door",
+   "id": "fisher-calder",
+   "day": [
+    {
+     "at": 5,
+     "to": "marion-overlook",
+     "roam": 4
+    },
+    {
+     "at": 11,
+     "to": "marion-market",
+     "roam": 5
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Did you hear the bell? Boats are in! Everybody runs down to the beach when it rings.",
+    "Going on? The bay road takes you east to Bonitaville. South of the city, the coast road goes down to the Route 40 shoals.",
+    "Down there a sand bar runs right out to sea. Wade it at low tide and you're halfway to Cianwood."
+   ],
+   "say": [
+    "Fish are biting!",
+    "Hm."
+   ],
+   "emotes": [
+    "silence",
+    "happy"
+   ]
+  },
+  {
+   "name": "Bell-ringer Sela",
+   "look": "woman-purple",
+   "home": "marion-rise-door",
+   "id": "bell-ringer-sela",
+   "day": [
+    {
+     "at": 7,
+     "to": "marion-market",
+     "roam": 6
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Listen for my bell when the boats come in. Three rings is a good catch. One means a storm.",
+    "[heart] Stay till dusk. The lighthouse comes on, then the Battle Tower, and from up here they look like two stars.",
+    "Heading out on the bay road? Rest at our Center first and stock up at the Mart. The trainers out there don't mess about."
+   ],
+   "say": [
+    "Ding!",
+    "Boats are in!"
+   ],
+   "emotes": [
+    "happy"
+   ]
+  },
+  {
+   "name": "Pip",
+   "look": "boy-redcap",
+   "home": "marion-market-door",
+   "id": "pip-marion",
+   "day": [
+    {
+     "at": 9,
+     "to": "marion-market",
+     "roam": 10
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I'm going to catch a Marill in the grass south of town! Then a Togepi. Then everything!",
+    "Have you seen the trainers on the Battle Tower hill? Way too strong. I just watch from the bottom of the stairs.",
+    "[angry] Watch out for the Wingull on the bay beach. One stole my whole sandwich!"
+   ],
+   "say": [
+    "Race you!",
+    "Whoa!"
+   ],
+   "emotes": [
+    "happy",
+    "surprise"
+   ]
+  },
+  {
+   "name": "Arborist Wen",
+   "look": "explorer",
+   "home": "arbor-oak-door",
+   "id": "arborist-wen",
+   "day": [
+    {
+     "at": 7,
+     "to": "arbor-square",
+     "roam": 8
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Careful where you step, those roots are older than all of us. We'll move a house before we cut a tree here.",
+    "Want an apricorn? The trees on the south edge of the village have red and blue ones. Take one of each and leave the rest.",
+    "[sweat] Don't go shaking trees at random. There are Pineco in the branches, and they pop."
+   ],
+   "say": [
+    "Mind the roots.",
+    "Lovely bark."
+   ],
+   "emotes": [
+    "happy"
+   ]
+  },
+  {
+   "name": "Grandma Fern",
+   "look": "old-woman",
+   "home": "arbor-green-door",
+   "id": "grandma-fern",
+   "day": [
+    {
+     "at": 8,
+     "to": "arbor-square",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Eighty years I've lived under these trees, and they were old when I was a girl.",
+    "My grandson's gone to the city to train under Jasmine. All his letters do is complain about the steps.",
+    "[heart] Sit a while, dear. It's always cool in the square, even in summer."
+   ],
+   "say": [
+    "Oh my.",
+    "Hello, dear."
+   ],
+   "emotes": [
+    "heart"
+   ]
+  },
+  {
+   "name": "Tea-maker Ivo",
+   "look": "young-man",
+   "home": "tea-door",
+   "id": "tea-maker-ivo",
+   "day": [
+    {
+     "at": 7,
+     "to": "tea-front",
+     "roam": 2
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Cup of tea? Leaf, berry, or the sailors' one. I'd go easy on the sailors' one.",
+    "Where are you headed? West, the coast road goes up to Olivine's port. East, the bay road takes you to Marion.",
+    "[sweat] Have you seen the lighthouse flickering? Travellers keep telling me. If it goes out, the whole coast will feel it."
+   ],
+   "say": [
+    "Tea?",
+    "Fresh pot!"
+   ],
+   "emotes": [
+    "happy"
+   ]
+  },
+  {
+   "id": "monica-of-monday",
+   "name": "Monica",
+   "look": "girl-pinktop",
+   "home": "monica-rt40",
+   "day": [
+    {
+     "at": 0,
+     "to": "monica-rt40",
+     "in": true
+    },
+    {
+     "at": 8,
+     "to": "monica-rt40",
+     "roam": 3,
+     "days": [
+      1
+     ]
+    },
+    {
+     "at": 19,
+     "to": "monica-rt40",
+     "in": true
+    }
+   ],
+   "talk": [
+    "Monday! I'm Monica, the eldest of us seven. One of us is out on the roads every day of the week. Come find the others!", "[happy] Tuscany's on the coast road out of New Bark on Tuesdays. Tell her Monica said hello, and she'll talk for an hour."
+   ],
+   "say": [
+    "Monday again. My favourite."
+   ],
+   "gift": {
+    "item": "sharpBeak",
+    "ask": "A Sharp Beak for you. My little sisters and brothers each have something too, if you catch them on their day.",
+    "done": "There. Tell the others I said hello."
+   }
+  },
+  {
+   "name": "Boatwright Daichi",
+   "id": "olivine-daichi",
+   "look": "man-orange-shirt",
+   "home": "mr-nami",
+   "day": [
+    {
+     "at": 7,
+     "to": "mr-nami",
+     "roam": 3
+    },
+    {
+     "at": 10,
+     "to": "marion-market",
+     "roam": 3
+    },
+    {
+     "at": 14,
+     "to": "marion-harbour-door",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[sweat] Hold this plank a second? No? Fair enough. I steamed it for a day and it still won't bend.",
+    "Anything bigger than a bay boat goes to Olivine. I tell Emi I don't mind. I mind a bit.",
+    "Sela's bell is the only thing that makes me stop sanding. Without it I'd be out here till midnight."
+   ],
+   "say": [
+    "Mind the shavings.",
+    "Plank!"
+   ],
+   "emotes": [
+    "sweat",
+    "happy"
+   ],
+   "pet": {
+    "national": 183,
+    "level": 12
+   }
+  },
+  {
+   "name": "Fishwife Chiyo",
+   "id": "olivine-chiyo",
+   "look": "woman-brown",
+   "home": "mr-kai",
+   "day": [
+    {
+     "at": 6,
+     "to": "marion-market",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "marion-harbour-door",
+     "roam": 3
+    },
+    {
+     "at": 17,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Don't stand upwind of my baskets, love. I stopped smelling them years ago. Everyone else hasn't.",
+    "Calder swears the fish aren't biting. They bite for me. I'm not telling him how.",
+    "[happy] Pip brought me a Magikarp in a bucket yesterday. Said it was for my collection."
+   ],
+   "say": [
+    "Fresh from the bay!",
+    "Shoo, gulls!"
+   ],
+   "emotes": [
+    "happy",
+    "anger"
+   ]
+  },
+  {
+   "name": "Hana",
+   "id": "olivine-hana",
+   "look": "girl-red",
+   "home": "mr-sora",
+   "day": [
+    {
+     "at": 9,
+     "to": "marion-overlook",
+     "roam": 5
+    },
+    {
+     "at": 13,
+     "to": "marion-market",
+     "roam": 5
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Do you know whose feather this is? Neither do I! I'm keeping it anyway.",
+    "Gran says I'm not allowed past the rail at the overlook. I lean. I don't go past.",
+    "[happy] My Wingull steals Pip's lunch. Don't tell him!"
+   ],
+   "say": [
+    "Look, a feather!",
+    "Wheee!"
+   ],
+   "emotes": [
+    "happy",
+    "heart"
+   ],
+   "pet": {
+    "national": 278,
+    "level": 8
+   }
+  },
+  {
+   "name": "Granny Tomi",
+   "id": "olivine-tomi",
+   "look": "old-woman",
+   "home": "mr-iso",
+   "day": [
+    {
+     "at": 8,
+     "to": "marion-overlook",
+     "roam": 2
+    },
+    {
+     "at": 12,
+     "to": "marion-market",
+     "roam": 2
+    },
+    {
+     "at": 17,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Is that the bell already? I only just sat down.",
+    "My son thinks I should stay in. I tell him the bay doesn't come and look at itself."
+   ],
+   "say": [
+    "Lovely morning.",
+    "Hm, hm."
+   ],
+   "emotes": [
+    "happy",
+    "silence"
+   ]
+  },
+  {
+   "name": "Carpenter Gen",
+   "id": "olivine-gen",
+   "look": "man-grey-green",
+   "home": "ab-kashi",
+   "day": [
+    {
+     "at": 7,
+     "to": "arbor-square",
+     "roam": 4
+    },
+    {
+     "at": 12,
+     "to": "ab-hinoki",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "arbor-square",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Windfall wood only, that's the rule here. Building anything takes ten times as long. Nobody minds.",
+    "[angry] Somebody nailed a notice to a living trunk last week. A nail! I pulled it out myself.",
+    "Wen counts rings for fun. I'd rather count planks."
+   ],
+   "say": [
+    "Sawdust everywhere.",
+    "Measure twice."
+   ],
+   "emotes": [
+    "angry",
+    "sweat"
+   ],
+   "pet": {
+    "national": 74,
+    "level": 14
+   }
+  },
+  {
+   "name": "Berry-picker Ume",
+   "id": "olivine-ume",
+   "look": "woman-blonde",
+   "home": "ab-kusu",
+   "day": [
+    {
+     "at": 7,
+     "to": "ab-nara",
+     "roam": 5
+    },
+    {
+     "at": 11,
+     "to": "tea-front",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "arbor-square",
+     "roam": 4
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Only the fallen ones go in my basket. Ivo says I'm slow. Ivo hasn't waited for a berry to fall.",
+    "[?] Ever seen a Ledyba asleep on a leaf? They tuck their arms right in.",
+    "The tea house takes whatever I find. Some weeks that's not much, and I hear about it."
+   ],
+   "say": [
+    "Plink, plink.",
+    "Here's one!"
+   ],
+   "emotes": [
+    "happy",
+    "idea"
+   ],
+   "pet": {
+    "national": 165,
+    "level": 10
+   }
+  },
+  {
+   "name": "Forager Rin",
+   "id": "olivine-rin",
+   "look": "woman-blue-ponytail",
+   "home": "ab-momi",
+   "day": [
+    {
+     "at": 7,
+     "to": "ab-nara",
+     "roam": 6
+    },
+    {
+     "at": 13,
+     "to": "arbor-square",
+     "roam": 4
+    },
+    {
+     "at": 17,
+     "to": "ab-momi",
+     "roam": 3
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Don't pick that one, it's the wrong sort. Yes, the wrong sort. Trust me.",
+    "I drop a mushroom in the grass when my basket's full and forget where. Try the south end if you're desperate.",
+    "[sweat] My brother-in-law ate the wrong one once. We don't talk about it. He does, constantly."
+   ],
+   "say": [
+    "Careful where you step.",
+    "Mushrooms!"
+   ],
+   "emotes": [
+    "sweat",
+    "question"
+   ]
+  },
+  {
+   "name": "Kodai",
+   "id": "olivine-kodai",
+   "look": "kid-greenhair",
+   "home": "ab-kaede",
+   "day": [
+    {
+     "at": 9,
+     "to": "arbor-square",
+     "roam": 6
+    },
+    {
+     "at": 12,
+     "to": "ab-bend",
+     "roam": 4
+    },
+    {
+     "at": 17,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I can name every tree on this lane. Nobody else wants to play that.",
+    "[heart] A Hoothoot let me stroke it once. Only once, and it looked at me the whole time.",
+    "Race you to the square! No, wait, I'm not allowed to run on the roots."
+   ],
+   "say": [
+    "Look up!",
+    "This one's my favourite."
+   ],
+   "emotes": [
+    "happy",
+    "idea"
+   ],
+   "pet": {
+    "national": 163,
+    "level": 7
+   }
+  },
+  {
+   "name": "Woodcarver Soma",
+   "id": "olivine-soma",
+   "look": "old-man",
+   "home": "ab-hinoki",
+   "day": [
+    {
+     "at": 8,
+     "to": "ab-hinoki",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "arbor-square",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "tea-front",
+     "roam": 2
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "A bird, a bird and another bird. That's what people ask me for. I'd love to carve a boat.",
+    "My eyes go at dusk, so I'm in early. My wife says that's the good part."
+   ],
+   "say": [
+    "Shavings.",
+    "Chip, chip."
+   ],
+   "emotes": [
+    "sweat",
+    "silence"
+   ]
+  },
+  {
+   "name": "Basket-boy Yuta",
+   "id": "olivine-yuta",
+   "look": "boy-redhair",
+   "home": "ab-bend",
+   "day": [
+    {
+     "at": 9,
+     "to": "ab-bend",
+     "roam": 4
+    },
+    {
+     "at": 13,
+     "to": "arbor-square",
+     "roam": 5
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Amaya's baskets are fancy. Mine are lopsided, but they hold more.",
+    "[sweat] The mill road is flat the whole way, and I still get tired. Is that normal?"
+   ],
+   "say": [
+    "Heavy!",
+    "Nearly there."
+   ],
+   "emotes": [
+    "sweat",
+    "happy"
+   ]
+  },
+  {
+   "name": "Courier Takumi",
+   "id": "olivine-takumi",
+   "look": "guard",
+   "home": "ab-mill",
+   "day": [
+    {
+     "at": 8,
+     "to": "arbor-square",
+     "roam": 8
+    },
+    {
+     "at": 13,
+     "to": "ab-sugi",
+     "roam": 4
+    },
+    {
+     "at": 17,
+     "to": "ab-mill",
+     "roam": 4
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Letters come in along the bay road. I walk them round the trees, because the trees won't move.",
+    "[sweat] Every house here has a different door. Eighty paces of mud between each. I've counted."
+   ],
+   "say": [
+    "Post!",
+    "Got a letter for you. Not you, sorry."
+   ],
+   "emotes": [
+    "sweat",
+    "question"
+   ]
+  },
+  {
+   "name": "Milker Odette",
+   "id": "olivine-odette",
+   "look": "woman-brown",
+   "home": "farm-door",
+   "day": [
+    {
+     "at": 5,
+     "to": "farm-pen",
+     "roam": 6
+    },
+    {
+     "at": 11,
+     "to": "farm-gate",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "farm-field",
+     "roam": 6
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Juno talks to the Miltank like they're sisters. They listen, too, which is more than my husband does.",
+    "[heart] The pails don't carry themselves, and neither does Holt. Be kind to Grandpa Moo, he tastes everything twice."
+   ],
+   "say": [
+    "Moo!",
+    "Easy, girl."
+   ],
+   "emotes": [
+    "heart",
+    "sweat"
+   ],
+   "pet": {
+    "national": 241,
+    "level": 16
+   }
+  },
+  {
+   "name": "Lamp-hand Hiro",
+   "id": "olivine-hiro",
+   "look": "man-suit-blond",
+   "home": "cottage-door",
+   "day": [
+    {
+     "at": 7,
+     "to": "lighthouse-yard",
+     "roam": 3
+    },
+    {
+     "at": 11,
+     "to": "lighthouse-road",
+     "roam": 2
+    },
+    {
+     "at": 15,
+     "to": "lighthouse-yard",
+     "roam": 3
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Ottilie has me carry things up the stair. I carry, she fusses, Amphy sighs.",
+    "[sweat] A hundred steps up and a hundred down. The lamp doesn't care how many it took me."
+   ],
+   "say": [
+    "Up we go.",
+    "Careful, rail's wet."
+   ],
+   "emotes": [
+    "sweat",
+    "happy"
+   ]
+  },
+  {
+   "name": "Usher Mei",
+   "id": "olivine-mei",
+   "look": "woman-purple",
+   "home": "tower-front",
+   "day": [
+    {
+     "at": 8,
+     "to": "tower-front",
+     "roam": 3
+    },
+    {
+     "at": 13,
+     "to": "tower-front",
+     "roam": 4
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I stand here and say welcome to the wind. Nobody warned me the hill was this blustery.",
+    "[happy] Trainers go up the stair full of beans and come down quiet. I wave at both."
+   ],
+   "say": [
+    "Welcome!",
+    "Mind your hat."
+   ],
+   "emotes": [
+    "happy",
+    "sweat"
+   ]
+  },
+  {
+   "name": "Net-mender Orsa",
+   "look": "woman-brown",
+   "home": "ol-rena-door",
+   "id": "ol-net-mender-orsa",
+   "day": [
+    {
+     "at": 7,
+     "to": "ol-rena-st",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "upper-street",
+     "roam": 4
+    },
+    {
+     "at": 17,
+     "to": "ol-porto-st",
+     "roam": 3
+    },
+    {
+     "at": 21,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "My mother mends nets the old way. I do it faster and she tells everyone I cut corners.",
+    "[sweat] Have you seen a Tentacool near the pier? Something's been chewing the floats."
+   ],
+   "say": [
+    "Knots, knots, knots.",
+    "Hold this end?"
+   ],
+   "emotes": [
+    "sweat"
+   ]
+  },
+  {
+   "name": "Teo",
+   "look": "boy-brown",
+   "home": "ol-baia-door",
+   "id": "ol-pilot-dario's-son-teo",
+   "day": [
+    {
+     "at": 8,
+     "to": "ol-baia-st",
+     "roam": 3
+    },
+    {
+     "at": 13,
+     "to": "gym-front",
+     "roam": 3
+    },
+    {
+     "at": 18,
+     "to": "ol-baia-st",
+     "roam": 2
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I'm going to be a Trainer. Dad says ships. I'm doing both.",
+    "[happy] I'm saving up for a Poké Ball. Do you have a spare Poké Ball? Just kidding!"
+   ],
+   "say": [
+    "Gym next!",
+    "Watch me battle."
+   ],
+   "emotes": [
+    "happy"
+   ]
+  },
+  {
+   "name": "Ropewalker Matteo",
+   "look": "man-green-jacket",
+   "home": "ol-porto-door",
+   "id": "ol-ropewalker-matteo",
+   "day": [
+    {
+     "at": 6,
+     "to": "ol-porto-st",
+     "roam": 2
+    },
+    {
+     "at": 11,
+     "to": "cafe-front",
+     "roam": 3
+    },
+    {
+     "at": 15,
+     "to": "ol-salina-st",
+     "roam": 3
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Every rope on the pier passes through my hands first. Nobody thanks the rope man until one snaps.",
+    "[angry] Somebody keeps borrowing my coil and returning it wet."
+   ],
+   "say": [
+    "Heave!",
+    "Stand clear."
+   ]
+  },
+  {
+   "name": "Gull-feeder Nonna Pia",
+   "look": "old-woman-purple",
+   "home": "ol-salina-door",
+   "id": "ol-gull-feeder-nonna-pia",
+   "day": [
+    {
+     "at": 8,
+     "to": "ol-salina-st",
+     "roam": 2
+    },
+    {
+     "at": 14,
+     "to": "upper-street",
+     "roam": 3
+    },
+    {
+     "at": 18,
+     "to": "ol-salina-st",
+     "roam": 2
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "The Wingull know me by my hat. I feed them crusts and they leave me the best view.",
+    "[heart] They are rude, greedy things, and I adore them."
+   ],
+   "say": [
+    "Shoo, shoo.",
+    "Coo coo."
+   ],
+   "emotes": [
+    "heart"
+   ],
+   "pet": {
+    "national": 278,
+    "level": 14
+   }
+  },
+  {
+   "name": "Fruit-seller Livia",
+   "look": "woman-pink-dress",
+   "home": "ol-corvo-door",
+   "id": "ol-fruit-seller-livia",
+   "day": [
+    {
+     "at": 7,
+     "to": "ol-corvo-st",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "ol-baia-st",
+     "roam": 3
+    },
+    {
+     "at": 17,
+     "to": "upper-street",
+     "roam": 3
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Oran Berries by the bagful, sweet enough for the whole dock. I picked every one myself.",
+    "The sailors always want something salty. I tell them to see the cook at the cafe."
+   ],
+   "say": [
+    "Berries!",
+    "Fresh today!"
+   ],
+   "emotes": [
+    "happy"
+   ]
+  },
+  {
+   "name": "Rigger Fabio",
+   "look": "man-orange-jacket",
+   "home": "ol-faro-door",
+   "id": "ol-rigger-fabio",
+   "day": [
+    {
+     "at": 6,
+     "to": "ol-faro-st",
+     "roam": 3
+    },
+    {
+     "at": 11,
+     "to": "plaza",
+     "roam": 5
+    },
+    {
+     "at": 16,
+     "to": "quay",
+     "roam": 4
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "The big ship in the bay needs her rigging redone before the next sailing. I'm up the mast in the morning and back on dry land before my breakfast stops digesting.",
+    "[sweat] Don't tell my wife how high it is."
+   ],
+   "say": [
+    "Hup!",
+    "Mind your head."
+   ]
+  },
+  {
+   "name": "Shell-gatherer Benno",
+   "look": "boy-blond",
+   "home": "ol-molo-door",
+   "id": "ol-shell-gatherer-benno",
+   "day": [
+    {
+     "at": 8,
+     "to": "ol-molo-st",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "plaza",
+     "roam": 4
+    },
+    {
+     "at": 16,
+     "to": "ol-scoglio-st",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I'm looking for a shell shaped like a spiral. Cesco next door says Krabby hide them. I say tide.",
+    "[happy] Found one with a pearl bit yesterday. Mum says it's only a stone."
+   ],
+   "say": [
+    "Whoa!",
+    "Look at this one!"
+   ],
+   "emotes": [
+    "happy"
+   ]
+  },
+  {
+   "name": "Dockwife Anita",
+   "look": "woman-blue-outfit",
+   "home": "ol-scoglio-door",
+   "id": "ol-dockwife-anita",
+   "day": [
+    {
+     "at": 7,
+     "to": "ol-scoglio-st",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "cafe-front",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "quay",
+     "roam": 4
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "My husband eats at the cafe every noon, then claims he's never been fed. Men.",
+    "The Pidgeot Air Station hums at night when the wind turns. Doesn't bother me at all."
+   ],
+   "say": [
+    "Lunch!",
+    "Home soon."
+   ]
+  },
+  {
+   "name": "Old Fisher Lupo",
+   "look": "old-man",
+   "home": "ol-onda-door",
+   "id": "ol-old-fisher-lupo",
+   "day": [
+    {
+     "at": 5,
+     "to": "quay",
+     "roam": 4
+    },
+    {
+     "at": 11,
+     "to": "ol-onda-st",
+     "roam": 3
+    },
+    {
+     "at": 15,
+     "to": "pier-root",
+     "roam": 4
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I fish where the water goes dark. Whatever bites, I give back if it's too small. My knees said that rule up.",
+    "[sweat] The big ship's horn scared a Magikarp straight out of the water, right into my hat."
+   ],
+   "say": [
+    "Hmm.",
+    "Nothing yet."
+   ],
+   "pet": {
+    "national": 129,
+    "level": 6
+   }
+  },
+  {
+   "name": "Painter Elisa",
+   "look": "woman-grey-orange",
+   "home": "ol-riva-door",
+   "id": "ol-painter-elisa",
+   "day": [
+    {
+     "at": 9,
+     "to": "ol-riva-st",
+     "roam": 2
+    },
+    {
+     "at": 13,
+     "to": "plaza",
+     "roam": 4
+    },
+    {
+     "at": 17,
+     "to": "ol-golfo-st",
+     "roam": 3
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I paint the bay from three angles and the sailors say none of them is right. Fine. They can paint their own.",
+    "[idea] The lighthouse takes the afternoon light so nicely. It's almost unfair."
+   ],
+   "say": [
+    "Hold still.",
+    "Blue again."
+   ],
+   "emotes": [
+    "idea"
+   ]
+  },
+  {
+   "name": "Baker's boy Marco",
+   "look": "boy-redhair",
+   "home": "ol-golfo-door",
+   "id": "ol-baker's-boy-marco",
+   "day": [
+    {
+     "at": 6,
+     "to": "ol-golfo-st",
+     "roam": 3
+    },
+    {
+     "at": 10,
+     "to": "upper-street",
+     "roam": 5
+    },
+    {
+     "at": 15,
+     "to": "plaza",
+     "roam": 4
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I deliver loaves before the sun's up. The seagulls steal one in five. I'm counting.",
+    "[angry] That Wingull took the crust I was eating. The actual crust, out of my hand!"
+   ],
+   "say": [
+    "Bread!",
+    "Out of the way, please!"
+   ]
+  },
+  {
+   "name": "Lighthouse-watcher Ada",
+   "look": "explorer",
+   "home": "ol-marino-door",
+   "id": "ol-lighthouse-watcher-ada",
+   "day": [
+    {
+     "at": 10,
+     "to": "lighthouse-road",
+     "roam": 3
+    },
+    {
+     "at": 15,
+     "to": "ol-marino-st",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I count how many times the beam skips each night. Seven, last night. Sixteen the night before.",
+    "If you climb the hill road, stay on the path. The lamp's on a short rest."
+   ],
+   "say": [
+    "One, two...",
+    "Dim again."
+   ]
+  },
+  {"name": "Jasmine", "id": "jasmine-lighthouse", "look": "jasmine", "home": [104.5, 324.5], "face": "s", "if": "quest.johto-lighthouse-light.medicine",
+   "talk": ["[sweat] I can't stay down long. Every time she coughs, I'm halfway up the stairs before I know it."], "say": ["Hold on, Amphy."], "day": [{"at": 0, "to": [104.5, 324.5], "face": "s"}]},
+  {"name": "Jasmine", "id": "jasmine", "look": "jasmine", "home": [370.3, 497.5], "face": "s", "if": "quest.johto-lighthouse-light.return",
+   "talk": ["[happy] The Gym opens again today. Amphy's light is steady, and so am I."], "say": ["Good morning."], "day": [{"at": 0, "to": [370.3, 497.5], "face": "s"}]},
+  {"name": "Ranger Mio", "id": "olivine-ranger-mio", "look": {"body": "summer", "skin": "#f1d2bd", "hair": "#3a2c24", "outfit": "#c8462e", "trim": "#2f2f2f", "scarf": "#f2f2f2", "height": 0}, "home": [175.5, 424.5], "face": "n", "if": "quest.johto-lighthouse-light.ranger",
+   "talk": ["This cove is a nesting ground. Walk on the sand, not the rocks, and nothing leaves with you that you didn't bring."], "say": ["Easy on the rocks."], "day": [{"at": 0, "to": [175.5, 424.5], "face": "n"}]},
+  {
+   "name": "Kogure",
+   "id": "arbor-kogure",
+   "look": "girl-red",
+   "home": "ab-sugi",
+   "day": [
+    {
+     "at": 9,
+     "to": "arbor-square",
+     "roam": 3
+    },
+    {
+     "at": 13,
+     "to": "tea-front",
+     "roam": 2
+    },
+    {
+     "at": 16,
+     "to": "arbor-square",
+     "roam": 3
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Seamstress Haru lets me sort the buttons. Wooden ones from windfall branches, never cut. Those are the Arborville rules.",
+    "[?] Have you ever seen a Hoothoot asleep? It stands on one leg. I tried it. I fell over."
+   ],
+   "say": [
+    "Buttons!",
+    "One leg, one leg..."
+   ],
+   "emotes": [
+    "happy",
+    "?"
+   ]
+  },
+  {
+   "name": "Berry-drier Kumi",
+   "id": "arbor-kumi",
+   "look": "woman-brown",
+   "home": "ab-nara",
+   "day": [
+    {
+     "at": 7,
+     "to": "arbor-square",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "tea-front",
+     "roam": 2
+    },
+    {
+     "at": 16,
+     "to": "arbor-square",
+     "roam": 3
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Fallen berries, dried on the mill roof, sold at the Tea House. That's the whole business, and it suits me.",
+    "[sweat] The Hoothoot come for the dried ones at night. I've started leaving them a share on purpose."
+   ],
+   "say": [
+    "Drying nicely.",
+    "Only the fallen ones."
+   ],
+   "emotes": [
+    "happy",
+    "sweat"
+   ]
+  },
+  {
+   "name": "Pia",
+   "id": "olivine-pia",
+   "look": "girl-pigtails",
+   "home": "ol-vela-door",
+   "day": [
+    {
+     "at": 9,
+     "to": "quay",
+     "roam": 3
+    },
+    {
+     "at": 13,
+     "to": "plaza",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "pier-root",
+     "roam": 2
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Tutor Vela teaches me sums and the names of every ship in the bay. The ships are more interesting.",
+    "[happy] That big one's the S.S. Aqua! I'm going to sail on her when I'm grown. Tutor Vela says long division first."
+   ],
+   "say": [
+    "S.S. Aqua!",
+    "Seven times eight..."
+   ],
+   "emotes": [
+    "happy",
+    "!"
+   ]
+  },
+  {
+   "name": "Ironworker Tonio",
+   "id": "olivine-tonio",
+   "look": "young-man",
+   "home": [
+    467,
+    412
+   ],
+   "day": [
+    {
+     "at": 7,
+     "to": "smithy",
+     "roam": 2
+    },
+    {
+     "at": 12,
+     "to": "upper-street",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "smithy",
+     "roam": 2
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Gaku and I rivet the iron that comes off the wharf. Smith Doran says the sea eats hinges, so we make new ones faster than it can.",
+    "[sweat] If you hear clanging at dawn, sorry. Iron doesn't care what time it is."
+   ],
+   "say": [
+    "Clang!",
+    "Hot iron!"
+   ],
+   "emotes": [
+    "sweat",
+    "angry"
+   ]
+  },
+  {
+   "name": "Harbour lookout Bruna",
+   "id": "olivine-bruna",
+   "look": "woman-blue-outfit",
+   "home": [
+    479.5,
+    411
+   ],
+   "day": [
+    {
+     "at": 6,
+     "to": "pier-root",
+     "roam": 2
+    },
+    {
+     "at": 11,
+     "to": "quay",
+     "roam": 3
+    },
+    {
+     "at": 15,
+     "to": "pier-root",
+     "roam": 2
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Pilot Sho brings the big ships in, and I spot them first from the end of the quay. Three blasts on the whistle means a big one.",
+    "[?] See that smudge on the horizon? That's Cianwood. On a clear day it looks close enough to swim, but the currents out there would disagree."
+   ],
+   "say": [
+    "Ship ahoy!",
+    "Three blasts!"
+   ],
+   "emotes": [
+    "!",
+    "idea"
+   ]
+  }
+ ],
+ "trainers": [
+  {
+   "class": "Hiker",
+   "name": "Gord",
+   "look": "hiker",
+   "at": [
+    512.5,
+    70.5
+   ],
+   "face": "w",
+   "range": 3,
+   "party": [
+    {
+     "national": 95,
+     "level": 31
+    },
+    {
+     "national": 185,
+     "level": 32
+    }
+   ],
+   "intro": "Everyone has to come through this gap. That means everyone has to battle me!",
+   "lose": "Ah. You climb better than I do.",
+   "after": [
+    "Just the one way over this ridge. Suits me. Everybody has to come past."
+   ]
+  },
+  {
+   "class": "Picnicker",
+   "name": "Tess",
+   "look": "girl-pinktop",
+   "at": [
+    491,
+    270
+   ],
+   "face": "e",
+   "range": 4,
+   "party": [
+    {
+     "national": 179,
+     "level": 31
+    },
+    {
+     "national": 187,
+     "level": 30
+    },
+    {
+     "national": 165,
+     "level": 31
+    }
+   ],
+   "intro": "Lunch can wait. Battle first!",
+   "lose": "Now I'm hungry AND I lost.",
+   "after": [
+    "Eat quick out here after dark. The Hoothoot come out and watch you chew."
+   ]
+  },
+  {
+   "class": "Youngster",
+   "name": "Abe",
+   "look": "boy-blueshirt",
+   "at": [
+    506.5,
+    196.5
+   ],
+   "face": "w",
+   "range": 4,
+   "party": [
+    {
+     "national": 161,
+     "level": 30
+    },
+    {
+     "national": 162,
+     "level": 33
+    }
+   ],
+   "intro": "I help on the farm. My Furret herds the Miltank!",
+   "lose": "Furret, we have to practise more.",
+   "after": [
+    "Don't bother throwing a ball at the Miltank. They're tame. They'll just laugh at you."
+   ]
+  },
+  {
+   "class": "Swimmer",
+   "name": "Coral",
+   "look": "woman-pink-dress",
+   "at": [
+    320.5,
+    720.5
+   ],
+   "face": "e",
+   "range": 3,
+   "party": [
+    {
+     "national": 223,
+     "level": 32
+    },
+    {
+     "national": 222,
+     "level": 33
+    }
+   ],
+   "intro": "The current here is gentle. My Pokémon aren't!",
+   "lose": "Washed out...",
+   "after": [
+    "Want a Corsola like mine? Look for pink in the warm shallows off this coast."
+   ]
+  },
+  {
+   "class": "Bird Keeper",
+   "name": "Wade",
+   "look": "young-man",
+   "at": [
+    339.5,
+    820.5
+   ],
+   "face": "w",
+   "range": 4,
+   "party": [
+    {
+     "national": 17,
+     "level": 33
+    },
+    {
+     "national": 163,
+     "level": 32
+    },
+    {
+     "national": 164,
+     "level": 34
+    }
+   ],
+   "intro": "My birds have flown this coast a thousand times. Have yours?",
+   "lose": "Grounded!",
+   "after": [
+    "My Noctowl saw you coming a mile off. It sees fine in the dark."
+   ]
+  },
+  {
+   "class": "Swimmer",
+   "name": "Marlo",
+   "look": "man-suit-blond",
+   "at": [
+    326,
+    894
+   ],
+   "face": "n",
+   "range": 4,
+   "party": [
+    {
+     "national": 226,
+     "level": 34
+    },
+    {
+     "national": 211,
+     "level": 33
+    }
+   ],
+   "intro": "The shoals go all the way to Cianwood. You'll have to get past me first!",
+   "lose": "Sunk by a landlubber.",
+   "after": [
+    "Going out along the bar? Stay on the sand. It's deep water both sides."
+   ]
+  },
+  {
+   "class": "Beauty",
+   "name": "Celeste",
+   "look": "woman-blonde",
+   "at": [
+    258,
+    332
+   ],
+   "face": "n",
+   "range": 3,
+   "party": [
+    {
+     "national": 180,
+     "level": 34
+    },
+    {
+     "national": 183,
+     "level": 33
+    }
+   ],
+   "intro": "I come up here for the view. And to battle anyone who blocks it!",
+   "lose": "Well. The view is still nice.",
+   "after": [
+    "[sweat] Have you seen the lighthouse? Amphy's been so tired lately. Poor thing."
+   ]
+  },
+  {
+   "class": "Bird Keeper",
+   "name": "Toby",
+   "look": "man-orange-shirt",
+   "at": [
+    230,
+    306
+   ],
+   "face": "w",
+   "range": 3,
+   "party": [
+    {
+     "national": 21,
+     "level": 33
+    },
+    {
+     "national": 22,
+     "level": 36
+    }
+   ],
+   "intro": "The wind off the headland is perfect for flying. Let's go!",
+   "lose": "Blown away...",
+   "after": [
+    "Watch the cliffs! The Wingull ride the updraft and hang over the lighthouse for hours."
+   ]
+  },
+  {
+   "class": "Cue Ball",
+   "name": "Rocco",
+   "look": "man-dark-suit",
+   "at": [
+    770,
+    486
+   ],
+   "face": "w",
+   "range": 4,
+   "party": [
+    {
+     "national": 67,
+     "level": 36
+    },
+    {
+     "national": 237,
+     "level": 37
+    }
+   ],
+   "intro": "Training for the Battle Tower. Climbing these stairs every day. You're my warm-up!",
+   "lose": "Back to the stairs for me.",
+   "after": [
+    "The tower's lights stay on all night. So do I."
+   ]
+  },
+  {
+   "class": "Camper",
+   "name": "Ellis",
+   "look": "boy-redhair",
+   "at": [
+    755,
+    492
+   ],
+   "face": "e",
+   "range": 3,
+   "party": [
+    {
+     "national": 216,
+     "level": 34
+    },
+    {
+     "national": 217,
+     "level": 37
+    }
+   ],
+   "intro": "My Ursaring and I camp at the foot of the tower. Want to see why?",
+   "lose": "Back in the tent, Ursaring.",
+   "after": [
+    "Got any honey? Teddiursa love the honey from the hill. Ursaring love it more."
+   ]
+  },
+  {
+   "class": "Bug Catcher",
+   "name": "Nell",
+   "look": "kid-explorer",
+   "at": [
+    446.5,
+    752.5
+   ],
+   "face": "n",
+   "range": 3,
+   "party": [
+    {
+     "national": 204,
+     "level": 32
+    },
+    {
+     "national": 165,
+     "level": 31
+    },
+    {
+     "national": 167,
+     "level": 32
+    }
+   ],
+   "intro": "The trees in Arborville are full of Bug Pokémon. I caught them all!",
+   "lose": "Not all of them, I guess.",
+   "after": [
+    "[sweat] Don't shake the wrong tree. Pineco hang in the branches, and they go off."
+   ]
+  },
+  {
+   "class": "Engineer",
+   "name": "Lars",
+   "look": "man-grey-green",
+   "at": [
+    900,
+    713
+   ],
+   "face": "n",
+   "range": 3,
+   "party": [
+    {
+     "national": 81,
+     "level": 34
+    },
+    {
+     "national": 100,
+     "level": 34
+    }
+   ],
+   "intro": "I'm surveying the bay road. You're in my measurements!",
+   "lose": "Error in my calculations.",
+   "after": [
+    "Going to the Iron Pit? You'll see Magnemite following the trucks. They love the iron."
+   ]
+  },
+  {
+   "class": "Hiker",
+   "name": "Basalt",
+   "look": "backpacker",
+   "at": [
+    590,
+    344
+   ],
+   "face": "s",
+   "range": 3,
+   "party": [
+    {
+     "national": 95,
+     "level": 35
+    },
+    {
+     "national": 75,
+     "level": 35
+    }
+   ],
+   "intro": "The Iron Pit is my mountain. You'll have to go through me to reach the bottom!",
+   "lose": "I'll stick to rocks.",
+   "after": [
+    "See the mouth in the rock at the bottom of the ramp? The miners called it the Steelix Vein. I heard something huge moving in there."
+   ]
+  },
+  {
+   "class": "Lass",
+   "name": "Hitomi",
+   "look": "girl-pinktop",
+   "at": [
+    614,
+    195
+   ],
+   "face": "s",
+   "range": 4,
+   "turns": [
+    "s",
+    "e"
+   ],
+   "party": [
+    {
+     "national": 241,
+     "level": 32
+    },
+    {
+     "national": 183,
+     "level": 31
+    }
+   ],
+   "intro": "Fresh milk makes a Pokémon strong! That's what I think, anyway. Let's see!",
+   "lose": "Oh! You beat the milk.",
+   "after": [
+    "I walk down here after the chores. The hollow is cooler than the farm."
+   ]
+  },
+  {
+   "class": "Black Belt",
+   "name": "Daigo",
+   "look": "man-red-vest",
+   "at": [
+    660,
+    452
+   ],
+   "face": "e",
+   "range": 5,
+   "turns": [
+    "e",
+    "w"
+   ],
+   "party": [
+    {
+     "national": 57,
+     "level": 35
+    },
+    {
+     "national": 107,
+     "level": 36
+    }
+   ],
+   "intro": "Hands, feet and a Pokémon at my side. Come on, trainer!",
+   "lose": "Good. My feet hurt in all the right places.",
+   "after": [
+    "I climb the hill and come down and climb again. The tower is a fine excuse."
+   ]
+  },
+  {
+   "class": "Fisherman",
+   "name": "Ishi",
+   "look": "old-man-bald",
+   "at": [
+    770,
+    703
+   ],
+   "face": "s",
+   "range": 4,
+   "turns": [
+    "s",
+    "e"
+   ],
+   "party": [
+    {
+     "national": 72,
+     "level": 33
+    },
+    {
+     "national": 211,
+     "level": 34
+    }
+   ],
+   "intro": "The bay gives what it gives. You're not what I was after, but all right!",
+   "lose": "Well. You're a better catch than the Tentacool.",
+   "after": [
+    "Slow day. The best sort, if you ask me."
+   ]
+  },
+  {
+   "class": "Camper",
+   "name": "Sota",
+   "look": "boy-brown",
+   "at": [
+    830,
+    702
+   ],
+   "face": "n",
+   "range": 3,
+   "turns": [
+    "n",
+    "w"
+   ],
+   "party": [
+    {
+     "national": 28,
+     "level": 34
+    },
+    {
+     "national": 111,
+     "level": 35
+    }
+   ],
+   "intro": "I slept on the shore last night. My Pokémon are rested. I'm not!",
+   "lose": "Ow. I should have slept more.",
+   "after": [
+    "The shore's cold at dawn. I'm off to find breakfast."
+   ]
+  },
+  {
+   "class": "Sailor",
+   "name": "Kaz",
+   "look": "man-orange-jacket",
+   "at": [
+    960,
+    704
+   ],
+   "face": "w",
+   "range": 4,
+   "turns": [
+    "w",
+    "e"
+   ],
+   "party": [
+    {
+     "national": 67,
+     "level": 34
+    },
+    {
+     "national": 73,
+     "level": 35
+    }
+   ],
+   "intro": "Land legs! Let's see if yours are any good!",
+   "lose": "Argh, beached!",
+   "after": [
+    "The sea's flat and the road's flat. I still can't walk a straight line."
+   ]
+  },
+  {
+   "class": "Swimmer",
+   "name": "Akira",
+   "look": "young-man",
+   "at": [
+    326,
+    690
+   ],
+   "face": "e",
+   "range": 3,
+   "turns": [
+    "e",
+    "s"
+   ],
+   "party": [
+    {
+     "national": 118,
+     "level": 32
+    },
+    {
+     "national": 119,
+     "level": 34
+    }
+   ],
+   "intro": "I'm in the water all day, so you're out of your depth!",
+   "lose": "Glub. You win.",
+   "after": [
+    "It's colder than it looks. Don't say I said so."
+   ]
+  },
+  {
+   "class": "Sailor",
+   "name": "Toma",
+   "look": "man-orange-shirt",
+   "at": [
+    239.5,
+    599.5
+   ],
+   "face": "e",
+   "range": 4,
+   "turns": [
+    "e",
+    "w"
+   ],
+   "party": [
+    {
+     "national": 62,
+     "level": 34
+    },
+    {
+     "national": 222,
+     "level": 33
+    }
+   ],
+   "intro": "You smell like a landlubber. Fight me and prove me wrong!",
+   "lose": "Fair winds to you, then.",
+   "after": [
+    "I'm waiting on a ship that's late. It's always late."
+   ]
+  }
+ ],
+ "rooms": {
+  "Glitter Lighthouse": {
+   "residents": [
+    {
+     "name": "Lamp Hand Rin",
+     "id": "olivine-lighthouse-hand-rin",
+     "look": "woman-blue-ponytail",
+     "talk": [
+      "Ottilie keeps the lamp. I keep the stairs swept, which is the harder job, ask anyone who's carried a broom up them.",
+      "The light is lit from dusk to dawn. Every ship on this coast steers by it."
+     ]
+    }
+   ]
+  },
+  "S.S. Aqua Gate": {
+   "residents": [
+    {
+     "name": "Gate Agent Takeo",
+     "id": "olivine-aqua-gate-agent-takeo",
+     "look": "man-dark-suit",
+     "talk": [
+      "Welcome to the S.S. Aqua terminal. Passengers board at the pier just outside.",
+      "[happy] Stand clear of the gangway when she docks, please. She has never once waited for anybody."
+     ]
+    }
+   ]
+  },
+  "Keeper's Cottage": {
+   "residents": [
+    {
+     "name": "Arlo",
+     "look": "boy-blond",
+     "talk": [
+      "Shh, Amphy's asleep by the stove. My aunt keeps the lighthouse. I keep the kettle on.",
+      "I watch the lamp turn from this window at night and count till I fall asleep. Lately it skips."
+     ]
+    }
+   ]
+  },
+  "Olivine House North": {
+   "residents": [
+    {
+     "name": "Mrs. Taro",
+     "look": "old-woman-purple",
+     "talk": [
+      "Is Taro down in the plaza telling the lighthouse story again? Let him. It's a good story.",
+      "[sweat] Fifty years in this house, and I swear those stairs get steeper every one of them."
+     ]
+    }
+   ]
+  },
+  "Olivine House Terrace": {
+   "residents": [
+    {
+     "name": "Mina's mother",
+     "look": "woman-brown",
+     "talk": [
+      "Has Mina been telling you she'll be a Gym Leader? Last week it was a ship. I'm not arguing with either.",
+      "Jasmine came to tea once. Barely said a word. Then I saw her battle. Goodness!"
+     ]
+    }
+   ]
+  },
+  "Olivine House Plaza": {
+   "residents": [
+    {
+     "name": "Mr. Sato",
+     "id": "mr-sato-tickets",
+     "look": "man-brown-suit",
+     "talk": [
+      "[angry] It's my day off. Whatever it is about ferry tickets, take it to the gate on the wharf. Please.",
+      "...Fine. If you're going to Vermilion, bring something to read. It's a long crossing."
+     ]
+    }
+   ]
+  },
+  "Olivine House Upper": {
+   "residents": [
+    {
+     "name": "Ines's son",
+     "look": "boy-blue",
+     "talk": [
+      "My mum lights every lamp in the city, and I hold the ladder. It's a very important job!",
+      "Come and look out our window! The Gym, the Center and the sea. Not bad, right?"
+     ]
+    }
+   ]
+  },
+  "Olivine House Upper East": {
+   "residents": [
+    {
+     "name": "Mrs. Doran",
+     "look": "woman-pink-dress",
+     "talk": [
+      "Looking for Doran? He'll be at the forge. He comes home smelling of iron and the sea.",
+      "He won't stop going on about the Steelix Vein. Says a Metal Coat from down there is the finest steel in Johto."
+     ]
+    }
+   ]
+  },
+  "Olivine House Middle": {
+   "residents": [
+    {
+     "name": "Bram's sister",
+     "look": "woman-blue-ponytail",
+     "talk": [
+      "Have you met my brother on the wharf? Big strong man. Terrified of Tentacool.",
+      "Going through the tunnel north of the wharf? It comes out in the Lighthouse Cove. It's dark in there, so bring a light."
+     ]
+    }
+   ]
+  },
+  "Olivine House Lower": {
+   "residents": [
+    {
+     "name": "Captain Hale",
+     "look": "elder-cane",
+     "talk": [
+      "My son sails on the Aqua now. I sailed on her grandmother. Hah!",
+      "[sweat] Every ship on this coast watches the Glitter Lighthouse. When it dims like this, we all worry."
+     ]
+    }
+   ]
+  },
+  "Olivine Cafe": {
+   "residents": [
+    {
+     "name": "Waiter Lino",
+     "look": "young-man-8dir",
+     "talk": [
+      "Table for one? Sit anywhere. The sailors take the big tables at noon.",
+      "Try Paola's fish soup. Best thing in Olivine. Don't tell the Gym I said so."
+     ]
+    }
+   ]
+  },
+  "MooMoo Farm House": {
+   "residents": [
+    {
+     "name": "Grandpa Moo",
+     "look": "old-man-bald",
+     "talk": [
+      "Holt runs the farm now. Me, I just taste the milk. Somebody has to.",
+      "Got a poorly Pokémon? Give it a Sitrus Berry and a warm place to sleep. Works on old men too."
+     ]
+    }
+   ]
+  },
+  "Marion House Rise": {
+   "residents": [
+    {
+     "name": "Sela's husband",
+     "look": "man-orange-shirt",
+     "talk": [
+      "Sela rings the bell and I mend the nets. Name a boat on the bay. Go on, I'll know it.",
+      "Staying long? Nobody's lonely in Marion. Somebody'll have you over for supper by tonight."
+     ]
+    }
+   ]
+  },
+  "Marion House Harbour": {
+   "residents": [
+    {
+     "name": "Mrs. Calder",
+     "look": "woman-dark-dress",
+     "talk": [
+      "Calder? He's out on the overlook, watching for fish that aren't there.",
+      "He says he walks the bay road every morning to check the tide. He's checking the bakery."
+     ]
+    }
+   ]
+  },
+  "Marion House Market": {
+   "residents": [
+    {
+     "name": "Pip's dad",
+     "look": "man-green-jacket",
+     "talk": [
+      "Did Pip tell you he's catching everything? I told him to catch his homework first.",
+      "After the market? Wait for the boats. No boats, no market."
+     ]
+    }
+   ]
+  },
+  "Arborville House Green": {
+   "residents": [
+    {
+     "name": "Fern's daughter",
+     "look": "woman-blonde",
+     "talk": [
+      "Have you seen Mum? She walks to the square every day and says hello to every tree on the way.",
+      "Come back in spring and walk the woods south of the village. They're full of Ledyba."
+     ]
+    }
+   ]
+  },
+  "Arborville House Oak": {
+   "residents": [
+    {
+     "name": "Wen's apprentice",
+     "look": "boy-brown",
+     "talk": [
+      "I'm learning to read bark. This one says 'old'. Honestly, they all say 'old'.",
+      "Wen says every tree is a house for Pokémon you can't see. I keep looking. I can't see them."
+     ]
+    }
+   ]
+  },
+  "Arborville House Bend": {
+   "residents": [
+    {
+     "name": "Weaver Amaya",
+     "look": "woman-purple",
+     "talk": [
+      "Like the basket? Fallen twigs only. I'd never cut a living branch.",
+      "Taking the coast road to Olivine? Go in the morning. The Hoothoot come out in the evening."
+     ]
+    }
+   ]
+  },
+  "Arborville House Mill": {
+   "residents": [
+    {
+     "name": "Miller Joss",
+     "look": "hiker",
+     "talk": [
+      "The mill wheel stopped years ago. I kept the house. Didn't feel right to leave.",
+      "Going to Marion? The bay road runs right past us, flat the whole way. Best kind of road."
+     ]
+    }
+   ]
+  },
+  "Arborville Tea House": {
+   "residents": [
+    {
+     "name": "Server Nami",
+     "look": "girl-orange",
+     "talk": [
+      "Berry tea? We only pick what falls from the village trees.",
+      "[sweat] Don't let Ivo give you the sailors' tea. You won't sleep for a week."
+     ]
+    }
+   ]
+  },
+  "The Kashi House": {
+   "residents": [
+    {
+     "id": "olivine-nori", "name": "Nori",
+     "look": "old-woman",
+     "talk": [
+      "Gen is out cutting windfall again. Every plank in this house came off the ground, none off a branch.",
+      "The Hoothoot sits on the beam all day and does nothing. I find I like that in a lodger."
+     ],
+     "pet": {
+      "national": 163,
+      "level": 12
+     }
+    }
+   ],
+   "look": {
+    "plant": [
+     "A potted fern, grown from a cutting that fell off the lane."
+    ]
+   }
+  },
+  "The Kusu House": {
+   "residents": [
+    {
+     "name": "Tadao",
+     "look": "man-orange-shirt",
+     "talk": [
+      "Ume is out with her basket. I'm not allowed to touch the jars until she says so.",
+      "[sweat] The Ledyba come in through the window and I'm the one who gets told off."
+     ],
+     "pet": {
+      "national": 165,
+      "level": 8
+     }
+    }
+   ]
+  },
+  "The Momi House": {
+   "residents": [
+    {
+     "name": "Grandpa Momo",
+     "look": "old-man-bald",
+     "talk": [
+      "Rin brings mushrooms home and I eat the ones she says are safe. So far, so good.",
+      "[?] Did you pass a lane with a leaning pine? Never trust a tree that leans. Mine are all straight."
+     ]
+    }
+   ]
+  },
+  "The Kaede House": {
+   "residents": [
+    {
+     "name": "Kodai's mum",
+     "look": "woman-apron",
+     "talk": [
+      "Kodai is out naming trees again. He came home last night to tell me one was sulking.",
+      "Wipe your feet. The mud follows everyone in, and I only just swept."
+     ]
+    }
+   ]
+  },
+  "The Hinoki House": {
+   "residents": [
+    {
+     "name": "Reiko",
+     "look": "old-woman-purple",
+     "talk": [
+      "Soma is carving a Hoothoot. It looks like a potato with eyes. I tell him it's lovely.",
+      "Every shelf has a bird on it. I'd like one with a boat, just once."
+     ]
+    }
+   ],
+   "look": {
+    "bookshelf": [
+     "Rows of carving knives in a wooden rack, and not a single book."
+    ]
+   }
+  },
+  "The Sugi House": {
+   "residents": [
+    {
+     "name": "Seamstress Haru",
+     "look": "woman-brown",
+     "talk": [
+      "Mind the pins on the floor. I find them with my feet, usually.",
+      "[happy] The Hoppip drifts in on a breeze and sleeps on the cloth. I've given up shooing it."
+     ],
+     "pet": {
+      "national": 187,
+      "level": 10
+     }
+    }
+   ]
+  },
+  "The Nara House": {
+   "residents": [
+    {
+     "name": "Eiji",
+     "look": "guard",
+     "talk": [
+      "I carried the post for thirty years. Takumi has my route and my knees say thank you.",
+      "[sweat] Don't let him tell you the mud is deep. It's deeper."
+     ]
+    }
+   ]
+  },
+  "The Nami House": {
+   "residents": [
+    {
+     "name": "Emi",
+     "look": "woman-apron",
+     "talk": [
+      "Daichi builds boats in the yard and talks to them. I stopped being jealous years ago.",
+      "[happy] The Wingull on the roof isn't ours. It acts like it is, though."
+     ],
+     "pet": {
+      "national": 278,
+      "level": 10
+     }
+    }
+   ],
+   "look": {
+    "tv": [
+     "A weather report for the bay: light wind, and a bell that rings on schedule."
+    ]
+   }
+  },
+  "The Kai House": {
+   "residents": [
+    {
+     "name": "Grandfather Kai",
+     "look": "old-man",
+     "talk": [
+      "I fished this bay before the bell was hung. Now I sit and listen to it instead.",
+      "Chiyo sends me off with fish and calls it a sendoff. It's a hint."
+     ]
+    }
+   ]
+  },
+  "The Sora House": {
+   "residents": [
+    {
+     "name": "Hana's gran",
+     "look": "old-woman-purple",
+     "talk": [
+      "Hana brings home a feather every evening and tells me whose it was. I nod.",
+      "[heart] She leans on the overlook rail and thinks I don't know. I know."
+     ]
+    }
+   ]
+  },
+  "The Iso House": {
+   "residents": [
+    {
+     "name": "Hajime",
+     "look": "man-grey-green",
+     "talk": [
+      "Mum's out the door before the bell stops. I stopped trying to catch her.",
+      "She'll be back at dusk with sand in her shoes and a story. Same one, usually."
+     ]
+    }
+   ]
+  },
+  "The Ferro House": {
+   "residents": [
+    {
+     "name": "Ironworker Gaku",
+     "look": "man-red-vest",
+     "talk": [
+      "The forge rings all day down the street. You stop hearing it after a year.",
+      "[sweat] Doran's hinges rust before they're hung. I keep telling him to oil the sea."
+     ]
+    }
+   ]
+  },
+  "The Aquila House": {
+   "residents": [
+    {
+     "name": "Pilot Sho",
+     "look": "man-brown-suit",
+     "talk": [
+      "I fly out of the air station when the post needs it. Today is my day off, so naturally I'm watching birds.",
+      "[happy] Pidgey never stop talking. That's what makes them good company."
+     ],
+     "pet": {
+      "national": 16,
+      "level": 14
+     }
+    }
+   ]
+  },
+  "The Corvo House": {
+   "residents": [
+    {
+     "name": "Widow Corvo",
+     "look": "woman-dark-dress",
+     "talk": [
+      "The gulls wake me before the bell does. I've named them all and none of them answer.",
+      "[sweat] Don't feed them on the sill. They take it as an invitation."
+     ],
+     "pet": {
+      "national": 278,
+      "level": 11
+     }
+    }
+   ]
+  },
+  "The Marino House": {
+   "residents": [
+    {
+     "name": "Cook Marino",
+     "look": "man-orange-shirt",
+     "talk": [
+      "I cook on the ships and I'm home for a few days. Paola won't let me near her kitchen, which is fair.",
+      "[happy] The galley's a cupboard with a stove. This kitchen feels like a ballroom."
+     ]
+    }
+   ],
+   "look": {
+    "fridge": [
+     "Plenty of fish, and a note that says: not for the cat."
+    ]
+   }
+  },
+  "The Vela House": {
+   "residents": [
+    {
+     "name": "Tutor Vela",
+     "look": "woman-blue-ponytail",
+     "talk": [
+      "The window looks over the whole harbour. I stopped watching the ships and started watching the gulls.",
+      "[?] Can you tell which mast is the S.S. Tidal's? I never can. They all look like toothpicks."
+     ]
+    }
+   ],
+   "look": {
+    "tv": [
+     "A shipping report, read out in a very serious voice. The lighthouse is mentioned twice."
+    ]
+   }
+  },
+  "Olivine City Battle Bus Depot": {
+   "residents": [
+    {
+     "name": "Clerk Ayame",
+     "look": "woman-grey-orange",
+     "talk": [
+      "The Battle Bus comes through when it comes through. I just keep the board chalked.",
+      "[sweat] Everyone asks me when the next one is. I point at the board. They ask again."
+     ]
+    }
+   ]
+  },
+  "Olivine City Pidgeot Air Station": {
+   "residents": [
+    {
+     "name": "Keeper Fumi",
+     "look": "man-suit-blond",
+     "talk": [
+      "The Pidgeot are fed and brushed by seven. After that it's waiting for passengers.",
+      "[happy] They preen each other on the rail. I like to think they're gossiping about me."
+     ]
+    }
+   ]
+  },
+  "The Rena House": {
+   "residents": [
+    {
+     "name": "Net-mender Orla",
+     "look": "woman-blue-ponytail",
+     "talk": [
+      "Mind the floor, the twine goes everywhere. Three nets to mend before the boats go out.",
+      "[sweat] My husband swears a Tentacool tangled the last one on purpose."
+     ],
+     "pet": {
+      "national": 72,
+      "level": 10
+     }
+    }
+   ],
+   "look": {
+    "tv": [
+     "A show about harbour tides, with the sound turned low."
+    ]
+   }
+  },
+  "The Porto House": {
+   "residents": [
+    {
+     "name": "Chandler Beppe",
+     "look": "man-grey-green",
+     "talk": [
+      "Rope, lamp oil, tar, I sell it all from the front room. Ask the sailors, they never go anywhere without my knots.",
+      "Come back at dusk. The lamps in the street are trimmed and lit by then."
+     ]
+    }
+   ]
+  },
+  "The Salina House": {
+   "residents": [
+    {
+     "name": "Salt-boiler Rosa",
+     "look": "old-woman",
+     "talk": [
+      "Salt is in everything in this house. The bread, the tea, my knees.",
+      "Come and sit a minute, dear. Nobody visits the top terrace any more, it's all those steps."
+     ],
+     "pet": {
+      "national": 220,
+      "level": 12
+     }
+    }
+   ]
+  },
+  "The Baia House": {
+   "residents": [
+    {
+     "name": "Pilot Dario",
+     "look": "man-orange-shirt",
+     "talk": [
+      "I steer the big ships in past the shoals. Tonight a fog's coming, I can feel it in my elbow.",
+      "[angry] My son wants to be a Trainer. I told him Gym first, ships later."
+     ],
+     "pet": {
+      "national": 279,
+      "level": 14
+     }
+    }
+   ]
+  },
+  "The Faro House": {
+   "residents": [
+    {
+     "name": "Lens-grinder Ugo",
+     "look": "elder-bald",
+     "talk": [
+      "I polished glass for the lighthouse once. A speck of dust in the wrong place and the whole beam wobbles.",
+      "Amphy was a tiny thing then. Funny how she is the one who lights it now."
+     ]
+    }
+   ],
+   "look": {
+    "tv": [
+     "The weather report: clear over the bay, hazy by the headland."
+    ]
+   }
+  },
+  "The Molo House": {
+   "residents": [
+    {
+     "name": "Dockhand Nino's wife",
+     "look": "woman-apron",
+     "talk": [
+      "He's on the pier since before dawn. I leave soup out and half of it is gone by noon, so I know he comes by.",
+      "[heart] Pick me out a sailor who writes home. That's my husband, every week."
+     ],
+     "pet": {
+      "national": 129,
+      "level": 9
+     }
+    }
+   ]
+  },
+  "The Scoglio House": {
+   "residents": [
+    {
+     "name": "Little Cesco",
+     "look": "boy-blue",
+     "talk": [
+      "I'm not allowed on the rocks by myself. So I look at them from the window and count the Krabby.",
+      "[happy] Yesterday there were eleven. Today there are nine. Where do they go?"
+     ]
+    }
+   ]
+  },
+  "The Onda House": {
+   "residents": [
+    {
+     "name": "Sail-maker Greta",
+     "look": "woman-purple",
+     "talk": [
+      "Don't lean on that table, it's pinned with a hundred needles. Canvas for a whole ship, I'm not near done.",
+      "The wind took my last sail clean up the hill. A Pidgeot brought it back, can you believe it?"
+     ],
+     "pet": {
+      "national": 17,
+      "level": 13
+     }
+    }
+   ],
+   "look": {
+    "tv": [
+     "A cooking programme. A pot of fish stew boils over."
+    ]
+   }
+  },
+  "The Riva House": {
+   "residents": [
+    {
+     "name": "Retired Captain Ilmo",
+     "look": "old-man-bald",
+     "talk": [
+      "Forty years at sea and my legs still rock on dry floor. My wife says I walk like a drunk Politoed.",
+      "[happy] Sit down, sit down. I have a story about a storm, you'll have time."
+     ]
+    }
+   ]
+  },
+  "The Golfo House": {
+   "residents": [
+    {
+     "name": "Baker Silvia",
+     "look": "woman-blonde",
+     "talk": [
+      "Fresh loaves for the early boats. If a sailor leaves hungry, it was not my fault.",
+      "[sweat] The oven keeps breaking, and I keep fixing it with a spoon."
+     ],
+     "pet": {
+      "national": 206,
+      "level": 10
+     }
+    }
+   ]
+  }
+ }
+}

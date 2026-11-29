@@ -1,1 +1,0 @@
-var e=`/assets/cave-silver-summit.json`;export{e as default};

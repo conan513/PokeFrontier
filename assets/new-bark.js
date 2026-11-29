@@ -1,1 +1,0 @@
-var e=`/assets/new-bark.json`;export{e as default};

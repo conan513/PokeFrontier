@@ -1,1 +1,0 @@
-var e=`/assets/whitestone.json`;export{e as default};

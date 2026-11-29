@@ -1,0 +1,272 @@
+{
+ "about": "Trainers inside Hoenn's Victory Road (content/world/cave-hoenn-victory-road.json): Ace Trainers graded from the entrance (54) to Summit Hall (61), and Wally waiting near the top. A cave keeps trainers only. Format: docs/content/townsfolk.md.",
+ "spots": {},
+ "people": [],
+ "trainers": [
+  {
+   "class": "Ace Trainer",
+   "name": "Corwin",
+   "look": "man-dark-suit",
+   "at": [
+    86.5,
+    312.5
+   ],
+   "face": "n",
+   "range": 4,
+   "music": "boy",
+   "party": [
+    {
+     "national": 297,
+     "level": 54
+    },
+    {
+     "national": 310,
+     "level": 54
+    },
+    {
+     "national": 277,
+     "level": 55
+    }
+   ],
+   "intro": "Eight badges, and this is where the real test starts. Show me.",
+   "lose": "Okay. You passed.",
+   "after": [
+    "Legs holding up? It's up the gravel to the Boulder Hall, then up, and then up some more."
+   ]
+  },
+  {
+   "class": "Ace Trainer",
+   "name": "Felicity",
+   "look": "woman-blonde",
+   "at": [
+    178.5,
+    322.5
+   ],
+   "face": "w",
+   "range": 4,
+   "music": "girl",
+   "party": [
+    {
+     "national": 308,
+     "level": 55
+    },
+    {
+     "national": 303,
+     "level": 55
+    },
+    {
+     "national": 315,
+     "level": 55
+    }
+   ],
+   "intro": "We train our fighters in the Hollow. Want to be our practice?",
+   "lose": "Hm. That went the wrong way round.",
+   "after": [
+    "See that crack of light in the east wall of the Hollow? Rock that thin's just waiting for a good shove."
+   ]
+  },
+  {
+   "class": "Ace Trainer",
+   "name": "Bram",
+   "look": "man-orange-jacket",
+   "at": [
+    100.5,
+    214.5
+   ],
+   "face": "n",
+   "range": 4,
+   "music": "boy",
+   "party": [
+    {
+     "national": 306,
+     "level": 56
+    },
+    {
+     "national": 76,
+     "level": 56
+    },
+    {
+     "national": 232,
+     "level": 56
+    }
+   ],
+   "intro": "I dropped a boulder on my own foot this morning, so I'm in a mood. Battle!",
+   "lose": "Great. Now my foot hurts more.",
+   "after": [
+    "Heading for the Still Water Cavern? It's east of here. Don't fall in the pool, the Whiscash are bigger than you."
+   ]
+  },
+  {
+   "class": "Ace Trainer",
+   "name": "Odette",
+   "look": "woman-dark-dress",
+   "at": [
+    210.5,
+    198.5
+   ],
+   "face": "e",
+   "range": 4,
+   "music": "girl",
+   "party": [
+    {
+     "national": 121,
+     "level": 57
+    },
+    {
+     "national": 340,
+     "level": 57
+    },
+    {
+     "national": 279,
+     "level": 57
+    },
+    {
+     "national": 230,
+     "level": 58
+    }
+   ],
+   "intro": "Still water, deep water. My team likes both.",
+   "lose": "Ripples. Just ripples.",
+   "after": [
+    "Have you got a light? Past the pool the road heads north into the Gallery, and it's pitch black. A Pokémon that can light the way works too."
+   ]
+  },
+  {
+   "class": "Ace Trainer",
+   "name": "Ingram",
+   "look": "man-suit-blond",
+   "at": [
+    258.5,
+    96.5
+   ],
+   "face": "e",
+   "range": 4,
+   "music": "boy",
+   "party": [
+    {
+     "national": 373,
+     "level": 58
+    },
+    {
+     "national": 357,
+     "level": 58
+    },
+    {
+     "national": 330,
+     "level": 58
+    }
+   ],
+   "intro": "I carved my name in the Gallery wall years ago. I come back every year to check it's still there!",
+   "lose": "My name's still there. My team, not so much.",
+   "after": [
+    "Everyone who carved a name here made it through. Most of them lost upstairs, sure. But they made it."
+   ]
+  },
+  {
+   "class": "Ace Trainer",
+   "name": "Yvaine",
+   "look": "woman-purple",
+   "at": [
+    324.5,
+    150.5
+   ],
+   "face": "s",
+   "range": 4,
+   "music": "girl",
+   "party": [
+    {
+     "national": 282,
+     "level": 59
+    },
+    {
+     "national": 344,
+     "level": 59
+    },
+    {
+     "national": 308,
+     "level": 59
+    }
+   ],
+   "intro": "Don't you love how dark the Gallery is? I wish they'd never lit it.",
+   "lose": "Oh. The lights came on.",
+   "after": [
+    "Summit Hall's the last big cavern, then it's daylight. Don't start celebrating yet, okay?"
+   ]
+  },
+  {
+   "class": "Ace Trainer",
+   "name": "Lazlo",
+   "look": "young-man",
+   "at": [
+    304.5,
+    236.5
+   ],
+   "face": "e",
+   "range": 4,
+   "music": "boy",
+   "party": [
+    {
+     "national": 306,
+     "level": 60
+    },
+    {
+     "national": 376,
+     "level": 60
+    },
+    {
+     "national": 295,
+     "level": 60
+    },
+    {
+     "national": 330,
+     "level": 61
+    }
+   ],
+   "intro": "Summit Hall! The last stop before the League, and I've been stuck here three weeks. Help me get unstuck!",
+   "lose": "Still stuck. Thanks, though.",
+   "after": [
+    "Go on up. Would you tell the Elite Four Lazlo says hello? They won't know who I am, but still."
+   ]
+  },
+  {
+   "class": "Pokémon Trainer",
+   "name": "Wally",
+   "look": "young-man",
+   "at": [
+    330.5,
+    300.5
+   ],
+   "face": "s",
+   "range": 4,
+   "music": "boy",
+   "party": [
+    {
+     "national": 334,
+     "level": 60
+    },
+    {
+     "national": 301,
+     "level": 60
+    },
+    {
+     "national": 315,
+     "level": 60
+    },
+    {
+     "national": 82,
+     "level": 61
+    },
+    {
+     "national": 282,
+     "level": 62
+    }
+   ],
+   "intro": "[!] It's you! I knew I'd catch up with you here. I came all the way from Verdanturf, and I'm not even out of breath! Let's battle, for real!",
+   "lose": "[...] I lost again. But I'm not going home. I'll keep going until I'm strong enough.",
+   "after": [
+    "Go on, the League's just ahead. I'll be right behind you. Next time, I won't be behind."
+   ],
+   "id": "ever-grande.wally"
+  }
+ ]
+}

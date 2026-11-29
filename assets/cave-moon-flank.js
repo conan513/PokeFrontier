@@ -1,1 +1,0 @@
-var e=`/assets/cave-moon-flank.json`;export{e as default};

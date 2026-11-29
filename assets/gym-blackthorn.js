@@ -1,1 +1,0 @@
-var e=`/assets/gym-blackthorn.json`;export{e as default};

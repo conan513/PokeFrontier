@@ -1,1 +1,0 @@
-var e=`/assets/goldenrod.json`;export{e as default};

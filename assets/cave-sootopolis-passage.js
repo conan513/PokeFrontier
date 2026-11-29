@@ -1,1 +1,0 @@
-var e=`/assets/cave-sootopolis-passage.json`;export{e as default};
