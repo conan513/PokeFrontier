@@ -121,12 +121,13 @@ function processBattle(ctx, message) {
         }
         if (op === "take") {
           const q = String(message.quest || "");
-          if (!q || q.length > 120) return;
+          const stage = String(message.stage || "step_1");
+          if (!q || q.length > 120 || stage.length > 120) return;
           let entry = charQuestState.list.find(x => x.quest === q);
           if (!entry) {
             entry = {
               quest: q,
-              stage: "step_1",
+              stage,
               chose: {},
               parts: [],
               done: [],
@@ -135,6 +136,7 @@ function processBattle(ctx, message) {
             };
             charQuestState.list.push(entry);
           }
+          if (entry.stage === "step_1" && stage !== "step_1") entry.stage = stage;
           charQuestState.qp = charQuestState.qp || 0;
           charQuests.set(charId, charQuestState);
           saveMap("char-quests", charQuests);

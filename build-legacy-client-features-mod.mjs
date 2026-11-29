@@ -84,7 +84,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const npcLookupMatch = game.match(/\(await ([\w$]+)\(\)\)\.get\(n\),i=r\?void 0:\(await ([\w$]+)\(\)\)\.get\(n\),a=r\?\.region\?\?i\?\.region,o=a\?await ([\w$]+)\(a\):null,s=i&&o\?\.buildings\?\.find\(e=>e\.name===i\.house\),c=s&&([\w$]+)\(s\)/);
   const mapObjMatch = game.match(/([\w$]+)\.clearMarkers\(`quest`\)/);
   const noticeFnMatch = game.match(/function ([\w$]+)\(e\)\{if\(([\w$]+)\.active\)\{\2\.after\(\(\)=>\1\(e\)\);return\}let t=document\.getElementById\(`notice`\)/);
-  const pcMoveMatch = game.match(/ask:e=>([\w$]+)\.inChannel\(\)\?\1\.askPc\(\{op:`move`,moves:e\}\):null/);
+  const pcMoveMatch = game.match(/ask:e=>([\w$]+)\.inChannel\(\)\?([\w$]+)\.askPc\(\{op:`move`,moves:e\}\):null/);
   const cartOnlineMatch = game.match(/perks:\(e,t,n\)=>[\w$]+\([\w$]+\([\w$]+\[e\],[\w$]+\.progress,[\w$]+,t,n\),[\w$]+\[e\]\),sound:e=>\{[^}]+\},online:([\w$]+),checkout:\(e,t\)=>[\w$]+\(e,t\)/);
   const snackOnlineMatch = game.match(/new [\w$]+\(\{place:\(\)=>([\w$]+)\.key,world:\(\)=>([\w$]+),online:\(\)=>([\w$]+)\.inChannel\(\)\|\|\3\.playsOnline\(\),myId:\(\)=>\3\.you,send:e=>\3\.sendSnack\(e\)/);
   const outbreakMatch = game.match(/function ([\w$]+)\(([\w$]+),([\w$]+),([\w$]+),([\w$]+)\)\{return \2\?\3\?\4\.filter\(e=>\{let n=\5\(e\.area\);return \3\.ob\.some\(\(\[t,r,i\]\)=>t===e\.national&&Math\.hypot\(r-n\.x,i-n\.z\)<=[\w$]+\)\}\):\[\]:\[\.\.\.\4\]\}/);
@@ -583,7 +583,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       {
         asset: "names.js",
         find: orderResetMatch[0],
-        replace: `${orderResetMatch[0]}(this.ordIdleT??=new Float32Array(this.ordMode.length))[e]=0,`,
+        replace: `${orderResetMatch[0]}(1))[e]=0,`,
         expected: 1,
       },
       {
@@ -690,7 +690,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       {
         asset: "names.js",
         find: frameWriteMatch[0],
-        replace: `let o=e.moveFx.dome(t);o>=0&&${frameWriteMatch[1]}(n,${frameWriteMatch[2]}.MShield,e.moveFx.field.move[o]);let s=e.moveFx.rideOf(t);s&&${frameWriteMatch[1]}(n,${frameWriteMatch[2]}.MSurf,s);let _sz=Math.round((e.size[t]??1)*100);_sz!==100&&${frameWriteMatch[1]}(n,33,_sz),e.tier[t]&&${frameWriteMatch[1]}(n,34,e.tier[t])}`,
+        replace: `let o=e.moveFx.dome\(t\);o>=0&&${frameWriteMatch[1]}(n,${frameWriteMatch[2]}.MShield,e.moveFx.field.move[o]);let s=e.moveFx.rideOf\(t\);s&&${frameWriteMatch[1]}(n,${frameWriteMatch[2]}.MSurf,s);let _sz=Math.round((e.size[t]??1)*100);_sz!==100&&${frameWriteMatch[1]}(n,33,_sz),e.tier[t]&&${frameWriteMatch[1]}(n,34,e.tier[t])}`,
         expected: 1,
       },
       {
@@ -715,6 +715,12 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
         asset: "game.js",
         find: "residentAt(e){let t=this.byActor.get(e),n=t===void 0?void 0:this.wilds.get(t);return n?.wire.res?{...n.wire.res,national:n.wire.national,level:n.wire.level,shiny:!!n.wire.shiny}:null}",
         replace: "residentAt(e){let t=this.byActor.get(e),n=t===void 0?void 0:this.wilds.get(t);return n?.wire.res?{...n.wire.res,national:n.wire.national,level:n.wire.level,shiny:!!n.wire.shiny}:n?.wire.national?{rec:{national:n.wire.national,level:n.wire.level,shiny:!!n.wire.shiny,tier:Number(n.wire.tier??0),size:Number(n.wire.size??1)},owner:n.wire.owner??`Trainer`,uid:n.wire.id,national:n.wire.national,level:n.wire.level,shiny:!!n.wire.shiny}:null}",
+        expected: 1,
+      },
+      {
+        asset: "wallstyles.js",
+        find: `return Y(n)?(this.onEpic?this.onEpic({op:\`take\`,quest:e}):r.lines.push(j(\`quests.epicsNeedServer\`,`,
+        replace: `return Y(n)?(this.onEpic?this.onEpic({op:\`take\`,quest:e,stage:n.steps?.[0]?.id??\`step_1\`}):r.lines.push(j(\`quests.epicsNeedServer\`,`,
         expected: 1,
       },
     ],

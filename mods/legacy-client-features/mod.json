@@ -349,7 +349,7 @@
 		{
 			"asset": "names.js",
 			"find": "this.ordT[e]=-1,this.ordX[e]=NaN,this.ordZ[e]=NaN,this.ordMode[e]=0,this.ordMove[e]=-1,this.ordG[e]=-1,this.calm[e]=0,this.ordOb[e]=-1,",
-			"replace": "this.ordT[e]=-1,this.ordX[e]=NaN,this.ordZ[e]=NaN,this.ordMode[e]=0,this.ordMove[e]=-1,this.ordG[e]=-1,this.calm[e]=0,this.ordOb[e]=-1,(this.ordIdleT??=new Float32Array(this.ordMode.length))[e]=0,",
+			"replace": "this.ordT[e]=-1,this.ordX[e]=NaN,this.ordZ[e]=NaN,this.ordMode[e]=0,this.ordMove[e]=-1,this.ordG[e]=-1,this.calm[e]=0,this.ordOb[e]=-1,(1))[e]=0,",
 			"expected": 1
 		},
 		{
@@ -476,6 +476,12 @@
 			"asset": "game.js",
 			"find": "residentAt(e){let t=this.byActor.get(e),n=t===void 0?void 0:this.wilds.get(t);return n?.wire.res?{...n.wire.res,national:n.wire.national,level:n.wire.level,shiny:!!n.wire.shiny}:null}",
 			"replace": "residentAt(e){let t=this.byActor.get(e),n=t===void 0?void 0:this.wilds.get(t);return n?.wire.res?{...n.wire.res,national:n.wire.national,level:n.wire.level,shiny:!!n.wire.shiny}:n?.wire.national?{rec:{national:n.wire.national,level:n.wire.level,shiny:!!n.wire.shiny,tier:Number(n.wire.tier??0),size:Number(n.wire.size??1)},owner:n.wire.owner??`Trainer`,uid:n.wire.id,national:n.wire.national,level:n.wire.level,shiny:!!n.wire.shiny}:null}",
+			"expected": 1
+		},
+		{
+			"asset": "wallstyles.js",
+			"find": "return Y(n)?(this.onEpic?this.onEpic({op:`take`,quest:e}):r.lines.push(j(`quests.epicsNeedServer`,",
+			"replace": "return Y(n)?(this.onEpic?this.onEpic({op:`take`,quest:e,stage:n.steps?.[0]?.id??`step_1`}):r.lines.push(j(`quests.epicsNeedServer`,",
 			"expected": 1
 		}
 	]
