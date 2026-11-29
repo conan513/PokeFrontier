@@ -6,7 +6,6 @@ import { getUserRoles, getWeather } from "../utils.js";
 import { getPlayerInitialMarks, getActiveDigSites, getActiveRegionPiles, getRegionFarmCrops } from "../dig.js";
 import { handleWebSocketMessage } from "./handlers.js";
 import { grantCompletedQuestRewards } from "./quest-rewards.js";
-import { stopPartySync } from "./party-sync.js";
 
 let nextPlayerId = 1;
 
@@ -67,61 +66,6 @@ export function setupWebSocket(server, wss) {
       set currentRegion(v) { currentRegion = v; },
       get room() { return room; },
       set room(v) { room = v; },
-    };
-
-    ctx.moveToChannel = (nextChannel, nextEventId = eventId) => {
-      const parsedChannel = Number(nextChannel);
-      const targetChannel = Number.isInteger(parsedChannel) ? parsedChannel : 0;
-      const targetEventId = String(nextEventId || "");
-      const nextRoom = roomFor(currentRegion, targetChannel, targetEventId);
-      if (nextRoom === room) return false;
-      const player = room.get(id);
-      if (!player) return false;
-
-      const departed = JSON.stringify({ t: "roster", del: [id], out: [id], o: [id] });
-      for (const [otherId, other] of room) {
-        if (otherId !== id && other.ws.readyState === WebSocket.OPEN) other.ws.send(departed);
-      }
-      room.delete(id);
-      channel = targetChannel;
-      eventId = targetEventId;
-      room = nextRoom;
-      room.set(id, player);
-
-      const others = [...room.entries()].filter(([otherId]) => otherId !== id);
-      ws.send(JSON.stringify({
-        t: "roster",
-        add: others.map(([otherId, other]) => ({
-          id: otherId,
-          char: other.char?.id,
-          name: other.char?.name,
-          user: other.char?.user,
-          place: other.place || other.state?.place || currentRegion,
-          look: other.state?.look ?? other.look ?? null,
-          party: other.state?.party ?? other.party ?? null,
-          ti: charQuests.get(other.char?.id)?.wornTitle ?? null,
-        })),
-      }));
-      for (const [otherId, other] of others) {
-        if (other.ws.readyState !== WebSocket.OPEN) continue;
-        other.ws.send(JSON.stringify({
-          t: "roster",
-          add: [{
-            id,
-            char: charId,
-            name: char.name,
-            user: account.username,
-            place: player.place || currentRegion,
-            look: player.look ?? player.state?.look ?? char.look ?? null,
-            party: player.party ?? player.state?.party ?? null,
-            ti: charQuests.get(charId)?.wornTitle ?? null,
-          }],
-        }));
-        if (player.lastA) other.ws.send(JSON.stringify({ t: "f", p: [{ id, a: player.lastA, m: player.lastM ?? null, ts: Date.now() }] }));
-        const otherA = other.lastA || other.state?.a || other.join?.a;
-        if (otherA) ws.send(JSON.stringify({ t: "f", p: [{ id: otherId, a: otherA, m: other.lastM ?? null, ts: Date.now() }] }));
-      }
-      return true;
     };
 
     const userRecord = users.get(account.username.toLowerCase());
@@ -244,7 +188,6 @@ export function setupWebSocket(server, wss) {
     });
 
     ws.on("close", () => {
-      stopPartySync(ctx);
       const active = findActiveTrade(id);
       if (active) {
         activeTrades.delete(active.trade.id);
@@ -261,25 +204,12 @@ export function setupWebSocket(server, wss) {
       }
       const activePty = findActiveParty(id);
       if (activePty) {
-        const releasedWilds = [];
-        for (const wire of activePty.wilds?.values() ?? []) {
-          if (wire.by === id) {
-            delete wire.by;
-            releasedWilds.push(wire);
-          }
-        }
         activePty.members = activePty.members.filter(m => m.id !== id);
         if (activePty.members.length === 0) {
           activeParties.delete(activePty.id);
         } else {
           if (activePty.leader === id) activePty.leader = activePty.members[0].id;
           broadcastPartyState(activePty);
-          for (const wire of releasedWilds) {
-            const packet = JSON.stringify({ t: "wd", add: [wire] });
-            for (const member of activePty.members) {
-              if (member.ws.readyState === WebSocket.OPEN) member.ws.send(packet);
-            }
-          }
         }
       }
       // Release any active NPC / trainer battle locks held by this connection

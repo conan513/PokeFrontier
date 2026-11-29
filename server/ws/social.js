@@ -12,27 +12,6 @@ function processSocial(ctx, message) {
   const room = ctx.room;
   const currentRegion = ctx.currentRegion;
 
-  const sendPartyFollow = (party, member) => {
-    const leader = party.members.find((entry) => entry.id === party.leader);
-    if (!leader?.place || leader.place === member.place || !Array.isArray(leader.at)) return;
-    const x = Number(leader.at[0]);
-    const z = Number(leader.at[1]);
-    if (!Number.isFinite(x) || !Number.isFinite(z)) return;
-    member.followTo = leader.place;
-    member.ws.send(JSON.stringify({
-      t: "party",
-      op: "tele",
-      auto: true,
-      from: leader.id,
-      name: leader.name,
-      label: "Party leader",
-      key: leader.place,
-      place: leader.place,
-      x,
-      z,
-    }));
-  };
-
       if (type === "friends") {
         const player = room.get(id);
         if (Array.isArray(message.users) && player) {
@@ -179,7 +158,6 @@ function processSocial(ctx, message) {
             }
           }
           if (active) {
-            activeDuels.delete(active.id);
             const foe = active.p1.id === id ? active.p2 : active.p1;
             if (foe.ws.readyState === WebSocket.OPEN) {
               foe.ws.send(JSON.stringify({ t: "duel", op: "over", id: active.id, result: "won" }));
@@ -197,13 +175,9 @@ function processSocial(ctx, message) {
               id: partyId,
               leader: id,
               region: currentRegion,
-              ch: ctx.channel ?? 1,
-              eventId: ctx.eventId ?? "",
               ad: message.ad ?? null,
-              wilds: new Map(),
-              wildsRegion: currentRegion,
               members: [
-                { id, charId: char.id, name: char.name, user: account.username, place: currentRegion, at: room.get(id)?.lastA ? [room.get(id).lastA[0], room.get(id).lastA[2] ?? room.get(id).lastA[1]] : null, ws },
+                { id, charId: char.id, name: char.name, user: account.username, place: currentRegion, ws },
               ],
             };
             activeParties.set(partyId, pty);
@@ -237,11 +211,9 @@ function processSocial(ctx, message) {
             ws.send(JSON.stringify({ t: "sys", text: "That party is full." }));
             return;
           }
-          const member = { id, charId: char.id, name: char.name, user: account.username, place: currentRegion, at: room.get(id)?.lastA ? [room.get(id).lastA[0], room.get(id).lastA[2] ?? room.get(id).lastA[1]] : null, ws };
+          const member = { id, charId: char.id, name: char.name, user: account.username, place: currentRegion, ws };
           pty.members.push(member);
-          ctx.moveToChannel?.(pty.ch, pty.eventId);
           broadcastPartyState(pty);
-          sendPartyFollow(pty, member);
           return;
         }
         if (message.op === "invite") {
@@ -278,24 +250,17 @@ function processSocial(ctx, message) {
                 id: partyId,
                 leader: invite.from,
                 region: currentRegion,
-                ch: ctx.channel ?? 1,
-                eventId: ctx.eventId ?? "",
-                wilds: new Map(),
-                wildsRegion: currentRegion,
                 members: [
-                  { id: invite.from, charId: leader.char.id, name: leader.char.name, user: leader.char.user, place: leader.place || currentRegion, at: leader.lastA ? [leader.lastA[0], leader.lastA[2] ?? leader.lastA[1]] : null, ws: leader.ws },
-                  { id, charId: char.id, name: char.name, user: account.username, place: currentRegion, at: room.get(id)?.lastA ? [room.get(id).lastA[0], room.get(id).lastA[2] ?? room.get(id).lastA[1]] : null, ws },
+                  { id: invite.from, charId: leader.char.id, name: leader.char.name, user: leader.char.user, place: leader.place || currentRegion, ws: leader.ws },
+                  { id, charId: char.id, name: char.name, user: account.username, place: currentRegion, ws },
                 ],
               };
               activeParties.set(partyId, pty);
             } else {
-              if (!pty.wilds) pty.wilds = new Map();
               if (!pty.members.some(m => m.id === id)) {
-                const member = { id, charId: char.id, name: char.name, user: account.username, place: currentRegion, at: room.get(id)?.lastA ? [room.get(id).lastA[0], room.get(id).lastA[2] ?? room.get(id).lastA[1]] : null, ws };
+                const member = { id, charId: char.id, name: char.name, user: account.username, place: currentRegion, ws };
                 pty.members.push(member);
-                ctx.moveToChannel?.(pty.ch, pty.eventId);
                 broadcastPartyState(pty);
-                sendPartyFollow(pty, member);
                 return;
               }
             }

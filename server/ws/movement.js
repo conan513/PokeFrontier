@@ -196,32 +196,7 @@ export function handleMovement(ctx, message) {
         const myParty = findActiveParty(id);
         if (myParty) {
           const member = myParty.members.find((entry) => entry.id === id);
-          if (member) {
-            member.place = player?.place || currentRegion;
-            member.at = [posX, posZ];
-            member.followTo = null;
-          }
-          if (myParty.leader === id) {
-            myParty.region = currentRegion;
-            for (const mate of myParty.members) {
-              if (mate.id === id || mate.place === currentRegion || mate.followTo === currentRegion) continue;
-              mate.followTo = currentRegion;
-              if (mate.ws.readyState === WebSocket.OPEN) {
-                mate.ws.send(JSON.stringify({
-                  t: "party",
-                  op: "tele",
-                  auto: true,
-                  from: id,
-                  name: char.name,
-                  label: "Party leader",
-                  key: currentRegion,
-                  place: currentRegion,
-                  x: posX,
-                  z: posZ,
-                }));
-              }
-            }
-          }
+          if (member) member.place = player?.place || currentRegion;
           const matePkt = JSON.stringify({ t: "mate", id, place: currentRegion, at: [posX, posZ] });
           for (const m of myParty.members) {
             if (m.id !== id) {
@@ -275,12 +250,9 @@ export function handleMovement(ctx, message) {
             }
           }
           const activePty = findActiveParty(id);
-          const targetChannel = activePty?.ch ?? channel;
-          const targetEventId = activePty?.eventId ?? eventId;
           if (activePty) {
             const mem = activePty.members.find(m => m.id === id);
             if (mem) mem.place = targetRegion;
-            if (activePty.leader === id) activePty.region = targetRegion;
             broadcastPartyState(activePty);
           }
           const prevPlayer = room.get(id);
@@ -290,13 +262,9 @@ export function handleMovement(ctx, message) {
             if (other.ws.readyState === WebSocket.OPEN) other.ws.send(outMsg);
           }
           currentRegion = targetRegion;
-          channel = targetChannel;
-          eventId = targetEventId;
           room = roomFor(currentRegion, channel, eventId);
           ctx.currentRegion = currentRegion;
           ctx.room = room;
-          ctx.channel = channel;
-          ctx.eventId = eventId;
           const preservedLook = prevPlayer?.look ?? prevPlayer?.state?.look ?? char?.look ?? null;
           const preservedParty = prevPlayer?.party ?? prevPlayer?.state?.party ?? null;
           const playerEntry = {

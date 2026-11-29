@@ -5,7 +5,6 @@ import { getRegionMarks, getPlayerInitialMarks, getActiveRegionPiles, getRegionF
 import { isStaff } from "../utils.js";
 import { broadcastToRoom, findActiveParty, broadcastPartyState } from "../rooms.js";
 import { normalizeFrameTs } from "./movement.js";
-import { sendPartySync, startPartySync } from "./party-sync.js";
 
 let nextFireId = 1;
 let nextSnackId = 1;
@@ -786,13 +785,6 @@ function processGameplay(ctx, message) {
       if (type === "aboard") {
         ws.send(JSON.stringify({ t: "aboard", r: message.r ?? 0 }));
         return;
-      }
-
-      // Party sync: send party Pokémon data to other players in the channel
-      // This runs after each message to keep party members' Pokémon info updated
-      if (type !== "peek" && type !== "roster" && type !== "info") {
-        sendPartySync(ctx);
-        startPartySync(ctx);
       }
 
 if (type === "road" || type === "exhibit") {

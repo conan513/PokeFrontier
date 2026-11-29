@@ -50,20 +50,11 @@ assert.ok(!legacyXpAsset.includes("grant(e,t){if(this.serverDecides||this.breed.
 assert.match(legacyGameAsset, /legacyBattleHpTags/);
 assert.match(legacyGameAsset, /updateBattleHpOverlay\(\)/);
 assert.match(legacyGameAsset, /r\.el\.style\.borderColor=([\w$]+)\.foes\.subarray\(0,\1\.nFoes\)\.includes\(n\)\?`#ef5350`:`#4da3ff`/);
-assert.match(legacyGameAsset, /syncLegacyPartyWilds/);
-assert.match(legacyGameAsset, /op:`sync`/);
-assert.match(legacyGameAsset, /op:`positions`/);
-assert.ok(legacyGameAsset.includes("legacyPartyWildSnapshotAt=0"));
-assert.ok(legacyGameAsset.includes("now-legacyPartyWildSnapshotAt>=1000"));
-assert.ok(legacyGameAsset.includes("legacyPartyWildSpecs=new Map"));
-assert.ok(legacyGameAsset.includes("legacyPartyWildSpecs.get(a)!==specOf(a)"));
-assert.ok(legacyGameAsset.includes("legacyPartyWildSpecs.get(a)===spec?legacyPartyWildIds.get(a):void 0"));
-assert.ok(legacyGameAsset.includes("if(e.auto){let n=B.party.find"));
+assert.ok(!legacyGameAsset.includes("syncLegacyPartyWilds"));
+assert.ok(!legacyGameAsset.includes("legacyPartyWildIds"));
+assert.ok(!legacyGameAsset.includes("op:`positions`"));
+assert.ok(!legacyGameAsset.includes("e.auto){let n=B.party.find"));
 assert.match(legacyGameAsset, /sendHeld\(e\)\{this\.inChannel\(\)&&this\.send\(\{t:`held-state`,on:e\}\)\}/);
-assert.ok(
-  legacyGameAsset.includes("e.send({t:`wild`,op:`pull`})}e.host.wildsOn?.(e.region,!0);return"),
-  "party followers must keep local wildlife held after the one-time snapshot pull",
-);
 assert.match(legacySettingsAsset, /battleHpBars/);
 assert.match(legacySettingsAsset, /battleHpBars:\{section:`interface`,[^}]*def:!0/);
 

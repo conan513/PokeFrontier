@@ -190,6 +190,10 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
     `function updateBattleHpOverlay(){if(!${settingsVar}.get(\`battleHpBars\`)||B\.battle<0&&!B\.nFoes){legacyBattleHpRoot.hidden=!0;legacyBattleHpTags.clear();legacyBattleHpRoot.replaceChildren();return}legacyBattleHpRoot.hidden=!1;let e=new Set(B\.party);for(let t of B\.foes.subarray(0,B\.nFoes))e.add(t);let t=new Set;for(let n of e){if(n<=0||n>=B\.count||!B\.alive[n]||B\.inBall[n]||B\.dying[n]||B\.kind[n]<2)continue;let r=legacyBattleHpTags.get(n);if(!r){let e=document.createElement(\`div\`),t=document.createElement(\`i\`);e.style.cssText=\`position:absolute;left:0;top:0;width:48px;height:8px;box-sizing:border-box;border:2px solid #fff;border-radius:4px;background:#17121f;box-shadow:0 1px 3px #000;overflow:hidden;transform:translate(-50%,-100%)\`;t.style.cssText=\`display:block;height:100%;width:100%;background:#50c878;transition:width .12s linear\`;e.appendChild(t);legacyBattleHpRoot.appendChild(e);r={el:e,fill:t};legacyBattleHpTags.set(n,r)}t.add(n);r.el.style.borderColor=B\.foes.subarray(0,B\.nFoes).includes(n)?\`#ef5350\`:\`#4da3ff\`;let i=Math.max(0,Math.min(1,B\.hp[n]/Math.max(1,B\.maxHp[n])));${vecVar}.set(B\.px[n],B\.py[n]+B\.air[n]+.8,B\.pz[n]).project(${camVar});r.el.style.display=${vecVar}.z<=1&&Math.abs(${vecVar}.x)<1.05&&Math.abs(${vecVar}.y)<1.05?\`\`:\`none\`;r.el.style.left=\`\${((${vecVar}.x+1)/2*innerWidth).toFixed(0)}px\`;r.el.style.top=\`\${((1-${vecVar}.y)/2*innerHeight).toFixed(0)}px\`;r.fill.style.width=\`\${(i*100).toFixed(0)}%\`;r.fill.style.background=i<=.25?\`#ef5350\`:i<=.5?\`#f5c542\`:\`#50c878\`;r.el.title=\`\${Math.ceil(B\.hp[n])}/\${Math.ceil(B\.maxHp[n])} HP\`;r.el.setAttribute(\`aria-label\`,r.el.title)}for(let[e,n]of legacyBattleHpTags)if(!t.has(e)){n.el.remove();legacyBattleHpTags.delete(e)}}` +
     `function syncLegacyPartyWilds(e){if(e.group&&e.group.leader!==e.you&&e.inChannel()){legacyPartyWildIds.clear();legacyPartyWildSpecs.clear();legacyPartyWildKey=\`\`;if(legacyPartyMemberRegion!==e.region){if(legacyPartyMemberRegion)e.host.wildsOn?.(legacyPartyMemberRegion,!1);e.wilds.begin();legacyPartyMemberRegion=e.region;e.send({t:\`wild\`,op:\`pull\`})}e.host.wildsOn?.(e.region,!0);return}if(legacyPartyMemberRegion){e.wilds.end();e.host.wildsOn?.(legacyPartyMemberRegion,!1);legacyPartyMemberRegion=\`\`}if(!e.group||e.group.leader!==e.you){legacyPartyWildIds.clear();legacyPartyWildSpecs.clear();legacyPartyWildKey=\`\`;return}if(!e.inChannel()||${worldStateVar}?.wd?.key!==e.region)return;let now=performance.now();let live=[...(${worldStateVar}?.spawnOf?.keys()??[])].filter(a=>B.alive[a]&&B.kind[a]>=3&&B.owner[a]<0),specOf=a=>\`\${B.kind[a]}:\${B.level[a]}:\${B.shiny[a]?1:0}\`;let changed=legacyPartyWildKey!==\`\${e.you}:\${e.region}:\${e.group.members.length}\`||live.length!==legacyPartyWildIds.size||live.some(a=>!legacyPartyWildIds.has(a)||legacyPartyWildSpecs.get(a)!==specOf(a));if(changed||now-legacyPartyWildSnapshotAt>=1000){legacyPartyWildSnapshotAt=now;let nextIds=new Map,nextSpecs=new Map;let list=live.map(a=>{let spec=specOf(a),wid=legacyPartyWildSpecs.get(a)===spec?legacyPartyWildIds.get(a):void 0;wid??=crypto.randomUUID();nextIds.set(a,wid);nextSpecs.set(a,spec);return{id:wid,national:B.kind[a]-2,level:B.level[a],x:Math.round(B.px[a]*100)/100,z:Math.round(B.pz[a]*100)/100,facing:B.facing[a],anim:B.anim[a],hp:Math.min(1,B.hp[a]/Math.max(1,B.maxHp[a])),shiny:!!B.shiny[a],size:B.size[a]??1,gender:B.gender[a],nature:B.nature[a],tier:B.tier?B.tier[a]:0,grades:B.grades?[...B.grades.subarray(a*6,a*6+6)]:[0,0,0,0,0,0]}});legacyPartyWildIds=nextIds;legacyPartyWildSpecs=nextSpecs;legacyPartyWildKey=\`\${e.you}:\${e.region}:\${e.group.members.length}\`;e.send({t:\`wild\`,op:\`sync\`,list})}if(now-legacyPartyWildAt<200)return;legacyPartyWildAt=now;let r=[];for(let[a,wid]of legacyPartyWildIds){if(!B.alive[a]||B.kind[a]<3||B.owner[a]>=0)continue;r.push([wid,Math.round(B.px[a]*100)/100,Math.round(B.pz[a]*100)/100,B.facing[a],B.anim[a],void 0,B.air[a],0,Math.min(1,B.hp[a]/Math.max(1,B.maxHp[a]))])}if(r.length)e.send({t:\`wild\`,op:\`positions\`,list:r})}`;
 
+  const battleOverlayHelperCode = helperCode
+    .slice(0, helperCode.indexOf("function syncLegacyPartyWilds"))
+    .replace(",legacyPartyWildIds=new Map,legacyPartyWildSpecs=new Map,legacyPartyWildKey=\`\`,legacyPartyWildAt=0,legacyPartyMemberRegion=\`\`", "");
+
   const manifest = {
     clientScripts: ["fullscreen.js"],
     patches: [
@@ -202,7 +206,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       {
         asset: "game.js",
         find: `function ${battleFn}(){let e=!!${battleStateVar}.formal?.duel;`,
-        replace: `${helperCode.replace(/\bB\b/g, battleStateVar)}function ${battleFn}(){let e=!!${battleStateVar}.formal?.duel;`,
+        replace: `${battleOverlayHelperCode.replace(/\bB\b/g, battleStateVar)}function ${battleFn}(){let e=!!${battleStateVar}.formal?.duel;`,
         expected: 1,
       },
       {
@@ -210,40 +214,11 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
         find: renderCall,
         replace: `${renderCall}updateBattleHpOverlay(),`,
         expected: 1,
-      },      {
-        asset: "game.js",
-        find: "this.draw(e,t),this.wilds.frame(e),this.fights.frame(e),",
-        replace: "this.draw(e,t),this.wilds.frame(e),syncLegacyPartyWilds(this),this.fights.frame(e),",
-        expected: 1,
-      },
-      {
-        asset: "game.js",
-        find: "i.wire.by&&!i.asked&&!this.host.mayTake?.(i.wire.by)",
-        replace: "i.wire.by&&!this.host.mayTake?.(i.wire.by)",
-        expected: 1,
-      },
-      {
-        asset: "game.js",
-        find: "mayTake:e=>{let t=this.host.world(),n=this.host.wd();return!!this.group?.members.some(t=>t.id===e)||!n.indoor&&!!n.wild?.(t.px[0],t.pz[0])}",
-        replace: "mayTake:e=>e===this.you",
-        expected: 1,
       },
       {
         asset: "game.js",
         find: "sendHeld(e){this.inChannel()&&this.send({t:`held`,on:e})}",
         replace: "sendHeld(e){this.inChannel()&&this.send({t:`held-state`,on:e})}",
-        expected: 1,
-      },
-      {
-        asset: "game.js",
-        find: "ballOut(e,t){let n=this.wilds.get(e);if(!n||n.mine||n.actor<0)return;let r=this.world(),i=n.actor;r.inBall[i]=0,t&&(r.flash[i]=1,r.squash[i]=.6)}",
-        replace: "ballOut(e,t,r=!1){let n=this.wilds.get(e);if(!n||n.mine||n.actor<0)return;let i=this.world(),a=n.actor;i.inBall[a]=0,t&&(i.flash[a]=1,i.squash[a]=.6),r||this.host.send({t:`wild`,op:`ballout`,id:e})}",
-        expected: 1,
-      },
-      {
-        asset: "game.js",
-        find: "if(e.op===`claimed`&&(this.wilds.get(e.id)?.actor??-1)<0)",
-        replace: "if(e.op===`ballout`){this.ballOut(e.id,!0,!0);return}if(e.op===`claimed`&&(this.wilds.get(e.id)?.actor??-1)<0)",
         expected: 1,
       },
       // Reversed online gating: default playsOnline() & meansOnline() to !1 so gameplay runs client-side,
@@ -676,24 +651,6 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
         asset: "game.js",
         find: "residentAt(e){let t=this.byActor.get(e),n=t===void 0?void 0:this.wilds.get(t);return n?.wire.res?{...n.wire.res,national:n.wire.national,level:n.wire.level,shiny:!!n.wire.shiny}:null}",
         replace: "residentAt(e){let t=this.byActor.get(e),n=t===void 0?void 0:this.wilds.get(t);return n?.wire.res?{...n.wire.res,national:n.wire.national,level:n.wire.level,shiny:!!n.wire.shiny}:n?.wire.national?{rec:{national:n.wire.national,level:n.wire.level,shiny:!!n.wire.shiny,tier:Number(n.wire.tier??0),size:Number(n.wire.size??1)},owner:n.wire.owner??`Trainer`,uid:n.wire.id,national:n.wire.national,level:n.wire.level,shiny:!!n.wire.shiny}:null}",
-        expected: 1,
-      },
-      {
-        asset: "game.js",
-        find: "legacyPartyWildIds=new Map,legacyPartyWildSpecs=new Map,legacyPartyWildKey=``,legacyPartyWildAt=0",
-        replace: "legacyPartyWildIds=new Map,legacyPartyWildSpecs=new Map,legacyPartyWildKey=``,legacyPartyWildSnapshotAt=0,legacyPartyWildAt=0",
-        expected: 1,
-      },
-      {
-        asset: "game.js",
-        find: "K.partyTele=e=>K.ui.teleOffer(e.name,e.label,Dq,t=>{if(K.partyTeleAnswer(e.from,t),!t)return;",
-        replace: "K.partyTele=e=>{if(e.auto){let n=B.party.find(e=>B.owner[e]===0&&B.alive[e]===1&&!B.dying[e]&&!B.inBall[e])??0,r=B.teleport.begin(n,{key:e.key,x:e.x,z:e.z,label:e.label,...e.place?{place:e.place}:{},rally:{x:e.x,z:e.z}},wq(),Rq()?void 0:Z.progress.flags);r&&J(r,B.px[0],B.py[0]+B.air[0]+1.8,B.pz[0],`weak`);return}K.ui.teleOffer(e.name,e.label,Dq,t=>{if(K.partyTeleAnswer(e.from,t),!t)return;",
-        expected: 1,
-      },
-      {
-        asset: "game.js",
-        find: "r&&J(r,B.px[0],B.py[0]+B.air[0]+1.8,B.pz[0],`weak`)});var X2e=3e4",
-        replace: "r&&J(r,B.px[0],B.py[0]+B.air[0]+1.8,B.pz[0],`weak`)});};var X2e=3e4",
         expected: 1,
       },
     ],
