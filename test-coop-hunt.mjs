@@ -200,3 +200,4 @@ saves.delete(`${charId2}:MAIN`);
 rooms.delete(TEST_REGION);
 
 console.log("Co-op party alpha hunt system passed.");
+process.exit(0);
