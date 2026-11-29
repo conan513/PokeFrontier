@@ -118,6 +118,10 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const peekedMatch = game.match(/peeked:e=>\{e\.rec\?([\w$]+)\.show\(\{\.\.\.e\.rec,national:Number\(e\.rec\.national\),level:Number\(e\.rec\.level\)\},e\.owner\):([\w$]+)\(null\)\}/);
   const phoneMapSpotMatch = game.match(/([\w$]+)\.clearMarkers\(`phone`\),\1\.addMarker\(`phone`,e\.x,e\.z,e\.label,\{region:e\.region,always:!0,rim:!0\}\),t&&\(\1\.setWaypoint\(e\.region,e\.x,e\.z\),([\w$]+)\.show\(`map`\)\)/);
   const campfireHealMatch = game.match(/for\(let ([\w$]+) of\[0,\.\.\.([\w$]+)\.party\]\)!\2\.alive\[\1\]\|\|\2\.inBall\[\1\]\|\|\2\.dying\[\1\]\|\|\2\.hp\[\1\]<=0\|\|\2\.hp\[\1\]>=\2\.maxHp\[\1\]\|\|!([\w$]+)\(\1\)\|\|\(\2\.hp\[\1\]=Math\.min\(\2\.maxHp\[\1\],\2\.hp\[\1\]\+([\w$]+)\(\2\.maxHp\[\1\]\)\)\)/);
+  // Party size tracker injected into party:state handler for XP boost
+  const partyStateMatch = game.match(/case`state`:this\.group=e\.members\.length\?\{leader:e\.leader,members:e\.members\}:null,this\.keepParty/);
+  // Revive bar: fix downHelp returning -1 when >800ms stale (causes bar to jump to 0 between server ticks)
+  const downHelpMatch = game.match(/downHelp\(e,t=performance\.now\(\)\)\{let n=this\.downs\.get\(e\);return n&&t-n\.helpAt<=800\?Math\.min\(1,\(n\.helped\+\(t-n\.helpAt\)\)\/Pye\):-1\}/);
 
   const realCareMatchFixed = realCareMatch?.[0]?.replace("this.meansOnline()", "this.realOnline()") ?? null;
   const realPartiesMatchFixed = realPartiesMatch?.[0]?.replace(`${realPartiesMatch[1]}.meansOnline()`, `${realPartiesMatch[1]}.realOnline()`) ?? null;
@@ -137,7 +141,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
     orderResetMatch, orderIdleMatch, hkItemToastMatch, ballBackMatch, pcSwapMatch,
     treeLitIdMatch, treeVFootMatch, treeBatchCullMatch,
     clashStepMatch, setWorldSpritesMatch, setWorldLoopClearMatch, clashAudioLoopMatch, clashQ4eGuardMatch, kzSynthDistMatch, puffsNanGuardMatch,
-    hzCapMatch, jqeGrassCapMatch, escFnMatch, frameWriteMatch, frameReadMatch, peekedMatch, phoneMapSpotMatch, campfireHealMatch,
+    hzCapMatch, jqeGrassCapMatch, escFnMatch, frameWriteMatch, frameReadMatch, peekedMatch, phoneMapSpotMatch, campfireHealMatch, downHelpMatch,
   }).filter(([, v]) => !v).map(([k]) => k);
   if (missingGame.length) {
     throw new Error(`Could not detect game.js anchors for legacy-client-features: ${missingGame.join(", ")}`);
@@ -211,7 +215,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const battleOverlayHelperCode = `${battleHpOverlayCode}${helperCode}`;
 
   const manifest = {
-    clientScripts: ["fullscreen.js"],
+    clientScripts: ["fullscreen.js", "coop.js"],
     patches: [
       {
         asset: "wallstyles.js",
@@ -290,7 +294,9 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       {
         asset: grantAsset,
         find: grantFind,
-        replace: "grant(e,t){if(this.breed.isEgg(e))return;let n=Math.round(t*this.held.expMul(e));",
+        // Remove serverDecides gate so offline XP always flows; XP is multiplied by party size bonus
+        // __lgcPartySize is set by coop.js from party:state WS messages (1 if solo)
+        replace: "grant(e,t){if(this.breed.isEgg(e))return;let _ps=Math.min(4,Math.max(1,(globalThis.__lgcPartySize??1)));let n=Math.round(t*this.held.expMul(e)*(1+0.15*(_ps-1)));",
         expected: 1,
       },
       {
@@ -522,6 +528,14 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
         asset: "game.js",
         find: campfireHealMatch[0],
         replace: `for(let ${campfireHealMatch[1]} of[0,...${campfireHealMatch[2]}.party])!${campfireHealMatch[2]}.alive[${campfireHealMatch[1]}]||${campfireHealMatch[2]}.dying[${campfireHealMatch[1]}]||${campfireHealMatch[2]}.hp[${campfireHealMatch[1]}]<=0||${campfireHealMatch[2]}.hp[${campfireHealMatch[1]}]>=${campfireHealMatch[2]}.maxHp[${campfireHealMatch[1]}]||(!${campfireHealMatch[3]}(0)&&(!${campfireHealMatch[3]}(${campfireHealMatch[1]})||${campfireHealMatch[2]}.inBall[${campfireHealMatch[1]}]))||(${campfireHealMatch[2]}.hp[${campfireHealMatch[1]}]=Math.min(${campfireHealMatch[2]}.maxHp[${campfireHealMatch[1]}],${campfireHealMatch[2]}.hp[${campfireHealMatch[1]}]+${campfireHealMatch[4]}(${campfireHealMatch[2]}.maxHp[${campfireHealMatch[1]}])))`,
+        expected: 1,
+      },
+      // Revive bar: fix downHelp returning -1 when server echo is >800ms stale, causing the bar to jump back to 0
+      // Now returns last known progress instead of -1 when stale (smooth bar between server ticks)
+      {
+        asset: "game.js",
+        find: downHelpMatch[0],
+        replace: `downHelp(e,t=performance.now()){let n=this.downs.get(e);if(!n)return -1;let d=t-n.helpAt;if(d<=800)return Math.min(1,(n.helped+d)/Pye);return n.helped>0?Math.min(1,n.helped/Pye):-1}`,
         expected: 1,
       },
       // Manual evolution: notify instead of auto-evolving on level-up/load

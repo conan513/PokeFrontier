@@ -1,6 +1,7 @@
 {
 	"clientScripts": [
-		"fullscreen.js"
+		"fullscreen.js",
+		"coop.js"
 	],
 	"patches": [
 		{
@@ -78,7 +79,7 @@
 		{
 			"asset": "names.js",
 			"find": "grant(e,t){if(this.serverDecides||this.breed.isEgg(e))return;let n=Math.round(t*this.held.expMul(e));",
-			"replace": "grant(e,t){if(this.breed.isEgg(e))return;let n=Math.round(t*this.held.expMul(e));",
+			"replace": "grant(e,t){if(this.breed.isEgg(e))return;let _ps=Math.min(4,Math.max(1,(globalThis.__lgcPartySize??1)));let n=Math.round(t*this.held.expMul(e)*(1+0.15*(_ps-1)));",
 			"expected": 1
 		},
 		{
@@ -301,6 +302,12 @@
 			"asset": "game.js",
 			"find": "for(let e of[0,...t.party])!t.alive[e]||t.inBall[e]||t.dying[e]||t.hp[e]<=0||t.hp[e]>=t.maxHp[e]||!r(e)||(t.hp[e]=Math.min(t.maxHp[e],t.hp[e]+ele(t.maxHp[e])))",
 			"replace": "for(let e of[0,...t.party])!t.alive[e]||t.dying[e]||t.hp[e]<=0||t.hp[e]>=t.maxHp[e]||(!r(0)&&(!r(e)||t.inBall[e]))||(t.hp[e]=Math.min(t.maxHp[e],t.hp[e]+ele(t.maxHp[e])))",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "downHelp(e,t=performance.now()){let n=this.downs.get(e);return n&&t-n.helpAt<=800?Math.min(1,(n.helped+(t-n.helpAt))/Pye):-1}",
+			"replace": "downHelp(e,t=performance.now()){let n=this.downs.get(e);if(!n)return -1;let d=t-n.helpAt;if(d<=800)return Math.min(1,(n.helped+d)/Pye);return n.helped>0?Math.min(1,n.helped/Pye):-1}",
 			"expected": 1
 		},
 		{

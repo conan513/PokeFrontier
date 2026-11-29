@@ -11,6 +11,38 @@ let nextSnackId = 1;
 const roomFires = new Map(); // place -> Map<fireId, fire>
 const roomSnacks = new Map(); // place -> Map<snackId, snack>
 
+// ----- Party Co-op Alpha Hunt -----
+// Map<huntId, {id, national, name, place, hp, maxHp, partyId, members: Set<charId>, loot, startedAt}>
+const activeAlphaHunts = new Map();
+let nextAlphaId = 1;
+
+// Loot table: indexed by national number for thematic drops, fallback to generic
+function alphaLootFor(national) {
+  const loot = { ultraBall: 2 };
+  // Every 5th national group gets a special berry/item
+  const tier = Math.floor(national / 50) % 4;
+  if (tier === 0) loot.sitrusBerry = 2;
+  else if (tier === 1) loot.hyperPotion = 1;
+  else if (tier === 2) loot.rareCandy = 1;
+  else loot.superPotion = 2;
+  return loot;
+}
+
+function sendToAlphaMembers(hunt, pkt, exclude = null) {
+  const pktStr = typeof pkt === "string" ? pkt : JSON.stringify(pkt);
+  for (const charId of hunt.members) {
+    if (charId === exclude) continue;
+    // Find the player's ws across all rooms
+    for (const room of rooms.values()) {
+      for (const [, p] of room) {
+        if (p.charId === charId && p.ws.readyState === WebSocket.OPEN) {
+          p.ws.send(pktStr);
+        }
+      }
+    }
+  }
+}
+
 function getActivePlaceFires(place) {
   const map = roomFires.get(place);
   if (!map) return [];
@@ -925,6 +957,81 @@ if (type === "road" || type === "exhibit") {
         return;
       }
 
+      // ----- Party Co-op Alpha Hunt -----
+      if (type === "coop") {
+        const op = message.op;
+
+        // Start a party alpha hunt: {t:"coop", op:"start", national, name, x, z}
+        if (op === "start") {
+          const party = findActiveParty(id);
+          if (!party || party.members.length < 2) {
+            ws.send(JSON.stringify({ t: "coop", op: "err", text: "You need to be in a party of at least 2 to start a co-op hunt!" }));
+            return;
+          }
+          const national = Math.max(1, Math.min(493, Number(message.national) || 1));
+          const partySize = Math.min(party.members.length, 8);
+          const maxHp = 100 + (partySize - 1) * 50;
+          const huntId = `ah_${nextAlphaId++}_${Date.now().toString(36)}`;
+          const memberCharIds = new Set(party.members.map(m => m.charId).filter(Boolean));
+          memberCharIds.add(charId);          const hunt = {
+            id: huntId,
+            national,
+            name: message.name || `Wild Pokémon #${national}`,
+            place: currentRegion,
+            hp: maxHp,
+            maxHp,
+            partyId: party.id,
+            members: memberCharIds,
+            loot: alphaLootFor(national),
+            startedAt: Date.now(),
+          };
+          activeAlphaHunts.set(huntId, hunt);
+          setTimeout(() => activeAlphaHunts.delete(huntId), 600_000);
+          const startPkt = JSON.stringify({ t: "coop", op: "hunt", id: huntId, national, name: hunt.name, hp: maxHp, maxHp, by: char.name });
+          sendToAlphaMembers(hunt, startPkt);
+          return;
+        }
+
+        // Hit the alpha: {t:"coop", op:"hit", id, dmg}
+        if (op === "hit") {
+          const hunt = activeAlphaHunts.get(String(message.id || ""));
+          if (!hunt) { ws.send(JSON.stringify({ t: "coop", op: "err", text: "No active hunt found." })); return; }
+          if (!hunt.members.has(charId)) return;
+          const rawDmg = Math.max(0, Number(message.dmg) || 10);
+          const dmg = Math.min(rawDmg, Math.ceil(hunt.maxHp * 0.3));
+          hunt.hp = Math.max(0, hunt.hp - dmg);
+          sendToAlphaMembers(hunt, JSON.stringify({ t: "coop", op: "hp", id: hunt.id, hp: hunt.hp, maxHp: hunt.maxHp, by: char.name, dmg }));
+          if (hunt.hp <= 0) {
+            sendToAlphaMembers(hunt, JSON.stringify({ t: "coop", op: "loot", id: hunt.id, national: hunt.national, name: hunt.name, items: hunt.loot }));
+            activeAlphaHunts.delete(hunt.id);
+          }
+          return;
+        }
+
+        // Cancel a hunt: {t:"coop", op:"cancel", id}
+        if (op === "cancel") {
+          const hunt = activeAlphaHunts.get(String(message.id || ""));
+          if (hunt && hunt.members.has(charId)) {
+            activeAlphaHunts.delete(hunt.id);
+            sendToAlphaMembers(hunt, JSON.stringify({ t: "coop", op: "cancel", id: hunt.id }));
+          }
+          return;
+        }
+
+        // List active hunts: {t:"coop", op:"list"}
+        if (op === "list") {
+          const party = findActiveParty(id);
+          const hunts = [];
+          for (const h of activeAlphaHunts.values()) {
+            if (party && h.partyId === party.id) hunts.push({ id: h.id, national: h.national, name: h.name, hp: h.hp, maxHp: h.maxHp });
+          }
+          ws.send(JSON.stringify({ t: "coop", op: "list", hunts }));
+          return;
+        }
+
+        return;
+      }
+
       if (type === "boss") {
         const relay = JSON.stringify({ t: "boss", from: id, ...message });
         for (const [otherId, other] of room) {
@@ -1185,12 +1292,12 @@ if (type === "road" || type === "exhibit") {
         if (op === "help") {
           const target = room.get(message.id) ?? room.get(Number(message.id)) ?? room.get(String(message.id || ""));
           if (target && target.downUntil) {
-            const elapsed = (target.downHelper === id && target.downHelpAt && (now - target.downHelpAt) <= 800)
+            // Count elapsed time since last help tick, regardless of who is helping.
+            // This fixes the bar stalling when helper changes or on the very first tick.
+            const elapsed = target.downHelpAt && (now - target.downHelpAt) <= 800
               ? (now - target.downHelpAt)
               : 0;
-            if (!target.downHelpAt || (now - target.downHelpAt) > 800 || target.downHelper !== id) {
-              target.downHelpMs = target.downHelpMs && (now - target.downHelpAt) <= 800 ? target.downHelpMs : 0;
-            }
+            // If helper changed, keep accumulated progress (don't reset).
             target.downHelpMs = (target.downHelpMs || 0) + elapsed;
             target.downHelper = id;
             target.downHelpAt = now;
@@ -1401,7 +1508,7 @@ if (type === "road" || type === "exhibit") {
 
 export function handleGameplay(ctx, message) {
   const type = message.t;
-  if (!(type === "loot" || type === "mark" || type === "marks" || type === "door" || type === "lift" || type === "seat" || type === "edit" || type === "art" || type === "turf" || type === "heed" || type === "pvp" || type === "aggr" || type === "fc" || type === "ct" || type === "gym" || type === "call" || type === "wev" || type === "roamers" || type === "herds" || type === "baits" || type === "tw" || type === "fa" || type === "info" || type === "duty" || type === "care" || type === "table" || type === "fire" || type === "snack" || type === "cook" || type === "faction" || type === "codename" || type === "mask" || type === "work" || type === "snag" || type === "bet" || type === "collector" || type === "w" || type === "hallwant" || type === "nf" || type === "peek" || type === "aboard" || type === "road" || type === "exhibit" || type === "place" || type === "active" || type === "held-state" || type === "held" || type === "claim" || type === "pf" || type === "safety" || type === "fr" || type === "reload" || type === "boss" || type === "raid" || type === "toggles" || type === "country" || type === "flair" || type === "gemblem" || type === "harvest" || type === "farm" || type === "tourney" || type === "down" || type === "staff" || type === "tag" || type === "race" || type === "shift")) return false;
+  if (!(type === "loot" || type === "mark" || type === "marks" || type === "door" || type === "lift" || type === "seat" || type === "edit" || type === "art" || type === "turf" || type === "heed" || type === "pvp" || type === "aggr" || type === "fc" || type === "ct" || type === "gym" || type === "call" || type === "wev" || type === "roamers" || type === "herds" || type === "baits" || type === "tw" || type === "fa" || type === "info" || type === "duty" || type === "care" || type === "table" || type === "fire" || type === "snack" || type === "cook" || type === "faction" || type === "codename" || type === "mask" || type === "work" || type === "snag" || type === "bet" || type === "collector" || type === "w" || type === "hallwant" || type === "nf" || type === "peek" || type === "aboard" || type === "road" || type === "exhibit" || type === "place" || type === "active" || type === "held-state" || type === "held" || type === "claim" || type === "pf" || type === "safety" || type === "fr" || type === "reload" || type === "boss" || type === "raid" || type === "toggles" || type === "country" || type === "flair" || type === "gemblem" || type === "harvest" || type === "farm" || type === "tourney" || type === "down" || type === "staff" || type === "tag" || type === "race" || type === "shift" || type === "coop")) return false;
   processGameplay(ctx, message);
   return true;
 }
