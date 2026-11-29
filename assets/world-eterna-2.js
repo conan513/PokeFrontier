@@ -1,0 +1,1 @@
+var e=`/assets/world-eterna.spec.json`;export{e as default};

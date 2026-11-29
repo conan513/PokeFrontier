@@ -1,0 +1,1 @@
+var e=`/assets/cave-rota-gate.json`;export{e as default};

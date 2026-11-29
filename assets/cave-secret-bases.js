@@ -1,0 +1,1 @@
+var e=`/assets/cave-secret-bases.json`;export{e as default};

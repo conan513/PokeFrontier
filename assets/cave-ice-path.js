@@ -1,0 +1,1 @@
+var e=`/assets/cave-ice-path.json`;export{e as default};

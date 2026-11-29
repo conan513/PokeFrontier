@@ -1,0 +1,1 @@
+var e=`/assets/gym-petalburg.json`;export{e as default};

@@ -1,0 +1,1 @@
+var e=`/assets/world-whitestone.json`;export{e as default};

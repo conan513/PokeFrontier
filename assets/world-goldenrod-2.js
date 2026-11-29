@@ -1,0 +1,1 @@
+var e=`/assets/world-goldenrod.spec.json`;export{e as default};

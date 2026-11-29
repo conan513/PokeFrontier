@@ -1,0 +1,1 @@
+var e=`/assets/gym-cianwood.json`;export{e as default};

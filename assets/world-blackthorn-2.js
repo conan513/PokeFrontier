@@ -1,0 +1,1 @@
+var e=`/assets/world-blackthorn.spec.json`;export{e as default};

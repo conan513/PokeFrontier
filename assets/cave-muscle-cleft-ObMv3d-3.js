@@ -1,0 +1,1 @@
+var e=`/assets/cave-muscle-cleft-CJQBSGy1.json`;export{e as default};

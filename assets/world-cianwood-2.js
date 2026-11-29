@@ -1,0 +1,1 @@
+var e=`/assets/world-cianwood.spec.json`;export{e as default};

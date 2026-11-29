@@ -1,0 +1,1 @@
+var e=`/assets/gym-rustboro.json`;export{e as default};

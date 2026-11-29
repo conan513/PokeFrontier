@@ -1,0 +1,1 @@
+var e=`/assets/cave-donto-hollow.json`;export{e as default};

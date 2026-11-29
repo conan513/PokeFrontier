@@ -1,0 +1,1 @@
+var e=`/assets/cave-tohjo-falls.json`;export{e as default};

@@ -1,0 +1,1 @@
+var e=`/assets/world-rock-tunnel.json`;export{e as default};

@@ -1,0 +1,1 @@
+var e=`/assets/cave-origin.json`;export{e as default};

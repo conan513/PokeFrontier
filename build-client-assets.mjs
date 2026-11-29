@@ -8,11 +8,6 @@ function withoutHash(filename) {
   return `${stem.replace(/-[A-Za-z0-9_-]{8}$/, "")}${extension}`;
 }
 
-function isHashedCollisionArtifact(filename) {
-  const match = /-([A-Za-z0-9_]{6})-(\d)\.[^.]+$/.exec(filename);
-  return Boolean(match && /[A-Z0-9_]/.test(match[1]));
-}
-
 function isHashedFilename(filename, knownSources, knownGenerated) {
   if (knownGenerated.has(filename)) return false;
   if (knownSources.has(filename)) return true;
@@ -106,13 +101,6 @@ export function buildClientAssets(projectRoot = process.cwd()) {
   }
   for (const name of files) {
     if (!aliases[name]) aliases[name] = reserveAlias(name, used, occupied);
-  }
-
-  const activeNames = new Set([...files, ...Object.values(aliases), ...previousSources]);
-  for (const name of fs.readdirSync(assetsDir)) {
-    if (isHashedCollisionArtifact(name) && !activeNames.has(name)) {
-      fs.rmSync(path.join(assetsDir, name), { force: true });
-    }
   }
 
   const replacementEntries = Object.entries(aliases).sort(([left], [right]) => right.length - left.length);

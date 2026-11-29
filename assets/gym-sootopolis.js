@@ -1,0 +1,1 @@
+var e=`/assets/gym-sootopolis.json`;export{e as default};

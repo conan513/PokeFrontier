@@ -1,0 +1,1 @@
+var e=`/assets/cave-sable-mine.json`;export{e as default};

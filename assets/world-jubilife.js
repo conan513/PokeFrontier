@@ -1,0 +1,1 @@
+var e=`/assets/world-jubilife.json`;export{e as default};

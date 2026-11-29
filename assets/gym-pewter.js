@@ -1,0 +1,1 @@
+var e=`/assets/gym-pewter.json`;export{e as default};

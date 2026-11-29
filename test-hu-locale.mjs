@@ -17,7 +17,7 @@ for (const file of ["src.js", "hu.js", "hu-2.js", "hu-3.js", "hu-words.js", "hu-
     : new URL(`./assets/${file}`, import.meta.url);
   fs.copyFileSync(source, path.join(tempAssets, file));
 }
-const { d: setLang, f: translate, u: translateText, n: supported, r: displayNames, p: initPromise } = await import(pathToFileURL(path.join(tempAssets, "i18n.js")).href);
+const { u: setLang, d: translate, l: translateText, n: supported, r: displayNames, f: initPromise } = await import(pathToFileURL(path.join(tempAssets, "i18n.js")).href);
 
 console.log("=== Hungarian Locale Verification ===");
 
@@ -27,7 +27,7 @@ assert(supported.includes("hu"), "Supported array must include 'hu'");
 assert.strictEqual(displayNames["hu"], "Magyar", "Display name for 'hu' must be 'Magyar'");
 console.log("   -> OK! 'hu' is in supported languages list with display name 'Magyar'.");
 
-// 2. Initialize i18n by loading the selected language
+// 2. Await initialization
 console.log("2. Initializing i18n...");
 await initPromise;
 console.log("   -> OK! i18n initialized.");

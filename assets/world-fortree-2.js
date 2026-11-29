@@ -1,0 +1,1 @@
+var e=`/assets/world-fortree.spec.json`;export{e as default};

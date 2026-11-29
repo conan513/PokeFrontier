@@ -1,0 +1,1 @@
+var e=`/assets/world-cave-old-cut.spec.json`;export{e as default};

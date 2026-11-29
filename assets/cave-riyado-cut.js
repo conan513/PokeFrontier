@@ -1,0 +1,1 @@
+var e=`/assets/cave-riyado-cut.json`;export{e as default};
