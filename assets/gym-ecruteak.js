@@ -1,1 +1,0 @@
-var e=`/assets/gym-ecruteak.json`;export{e as default};

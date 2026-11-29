@@ -1,1 +1,0 @@
-var e=`/assets/cave-bidoof-burrow.json`;export{e as default};

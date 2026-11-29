@@ -1,1 +1,0 @@
-var e=`/assets/cave-stonecut.json`;export{e as default};

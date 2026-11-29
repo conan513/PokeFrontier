@@ -1,1 +1,0 @@
-var e=`/assets/cave-caldera-heart.json`;export{e as default};

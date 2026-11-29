@@ -1,1 +1,0 @@
-var e=`/assets/world-slateport.spec.json`;export{e as default};

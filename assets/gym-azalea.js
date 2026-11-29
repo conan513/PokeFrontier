@@ -1,1 +1,0 @@
-var e=`/assets/gym-azalea.json`;export{e as default};

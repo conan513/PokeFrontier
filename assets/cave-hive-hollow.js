@@ -1,1 +1,0 @@
-var e=`/assets/cave-hive-hollow.json`;export{e as default};

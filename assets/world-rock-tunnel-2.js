@@ -1,1 +1,0 @@
-var e=`/assets/world-rock-tunnel.spec.json`;export{e as default};

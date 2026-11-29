@@ -1,1 +1,0 @@
-var e=`/assets/world-mt-silver.json`;export{e as default};

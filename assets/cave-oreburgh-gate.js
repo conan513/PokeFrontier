@@ -1,1 +1,0 @@
-var e=`/assets/cave-oreburgh-gate.json`;export{e as default};

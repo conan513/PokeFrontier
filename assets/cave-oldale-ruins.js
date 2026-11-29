@@ -1,1 +1,0 @@
-var e=`/assets/cave-oldale-ruins.json`;export{e as default};

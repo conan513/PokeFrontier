@@ -1,1 +1,0 @@
-var e=`/assets/world-mahogany.spec.json`;export{e as default};

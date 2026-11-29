@@ -49,7 +49,7 @@ assert.match(legacyFullscreenSource, /fullscreenchange/);
 assert.ok(!legacyXpAsset.includes("grant(e,t){if(this.serverDecides||this.breed.isEgg(e))return;"));
 assert.match(legacyGameAsset, /legacyBattleHpTags/);
 assert.match(legacyGameAsset, /updateBattleHpOverlay\(\)/);
-assert.match(legacyGameAsset, /r\.el\.style\.borderColor=B\.foes\.subarray\(0,B\.nFoes\)\.includes\(n\)\?`#ef5350`:`#4da3ff`/);
+assert.match(legacyGameAsset, /r\.el\.style\.borderColor=([A-Za-z_$][\w$]*)\.foes\.subarray\(0,\1\.nFoes\)\.includes\(n\)\?`#ef5350`:`#4da3ff`/);
 assert.match(legacyGameAsset, /syncLegacyPartyWilds/);
 assert.match(legacyGameAsset, /op:`sync`/);
 assert.match(legacyGameAsset, /op:`positions`/);
@@ -77,6 +77,7 @@ try {
     fs.writeFileSync(path.join(sourceAssets, name), content);
   }
   fs.writeFileSync(path.join(assets, "legacy-unreferenced-a234567B.js"), "preserve me in source");
+  fs.writeFileSync(path.join(assets, "legacy-chunk-ABCDef-2.js"), "stale hashed output");
   fs.writeFileSync(path.join(assets, "cave-camp-cut.js"), "normal hyphenated filename");
   fs.writeFileSync(path.join(assets, "cave-celadon-grotto-2.js"), "collision alias");
   fs.writeFileSync(path.join(root, "client-build.json"), JSON.stringify({
@@ -93,6 +94,7 @@ try {
   assert.match(fs.readFileSync(path.join(assets, "main-style.css"), "utf8"), /\.\/icon\.png/);
   assert.equal(fs.readFileSync(path.join(sourceAssets, "main-ABCDEFGH.js"), "utf8"), sources["main-ABCDEFGH.js"]);
   assert.equal(fs.readFileSync(path.join(sourceAssets, "legacy-unreferenced-a234567B.js"), "utf8"), "preserve me in source");
+  assert.equal(fs.existsSync(path.join(assets, "legacy-chunk-ABCDef-2.js")), false);
   assert.equal(fs.readFileSync(path.join(assets, "cave-camp-cut.js"), "utf8"), "normal hyphenated filename");
   assert.equal(fs.readFileSync(path.join(assets, "cave-celadon-grotto-2.js"), "utf8"), "collision alias");
   assert.equal(fs.readdirSync(assets).some((name) => {

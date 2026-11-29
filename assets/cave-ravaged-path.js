@@ -1,1 +1,0 @@
-var e=`/assets/cave-ravaged-path.json`;export{e as default};

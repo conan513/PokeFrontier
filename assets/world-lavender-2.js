@@ -1,1 +1,0 @@
-var e=`/assets/world-lavender.spec.json`;export{e as default};

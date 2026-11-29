@@ -1,1 +1,0 @@
-var e=`/assets/gym-fuchsia.json`;export{e as default};

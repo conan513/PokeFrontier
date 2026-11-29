@@ -1,1 +1,0 @@
-var e=`/assets/gym-eterna.json`;export{e as default};

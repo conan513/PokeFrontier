@@ -1,1 +1,0 @@
-var e=`/assets/cave-fiery-path.json`;export{e as default};

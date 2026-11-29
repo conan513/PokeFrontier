@@ -1,1 +1,0 @@
-var e=`/assets/world-fallarbor.spec.json`;export{e as default};

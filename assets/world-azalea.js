@@ -1,1 +1,0 @@
-var e=`/assets/world-azalea.json`;export{e as default};

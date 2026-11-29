@@ -1,1 +1,0 @@
-var e=`/assets/cave-ninja-warren.json`;export{e as default};

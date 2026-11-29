@@ -1,1 +1,0 @@
-var e=`/assets/cave-hedgerow.json`;export{e as default};

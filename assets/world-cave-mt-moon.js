@@ -1,1 +1,0 @@
-var e=`/assets/world-cave-mt-moon.json`;export{e as default};
