@@ -2,8 +2,8 @@
 	"patches": [
 		{
 			"asset": "game.js",
-			"find": "e.tag||=this.ui.nameTag(e.id,Yf(e.name),Yf(e.user))",
-			"replace": "e.tag||=this.ui.nameTag(e.id,e.ti?Yf(e.ti)+` - `+Yf(e.name):Yf(e.name),Yf(e.user))",
+			"find": "e.tag||=this.ui.nameTag(e.id,af(e.name),af(e.user))",
+			"replace": "e.tag||=this.ui.nameTag(e.id,e.ti?af(e.ti)+` - `+af(e.name):af(e.name),af(e.user))",
 			"expected": 1
 		},
 		{
