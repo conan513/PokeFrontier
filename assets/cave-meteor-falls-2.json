@@ -1,0 +1,221 @@
+{
+ "about": "Trainers inside Meteor Falls (content/world/cave-meteor-falls.json): a cave keeps trainers only. Steven, Hoenn's legendary boss trainer, stands in Dragon's Hollow, the innermost chamber, and battles only a Hoenn Champion. Format: docs/content/townsfolk.md.",
+ "spots": {},
+ "people": [],
+ "trainers": [
+  {
+   "class": "Cooltrainer",
+   "name": "Nicolas",
+   "look": "young-man",
+   "at": [
+    238.5,
+    190.5
+   ],
+   "face": "n",
+   "range": 4,
+   "music": "boy",
+   "party": [
+    {
+     "national": 333,
+     "level": 35
+    },
+    {
+     "national": 334,
+     "level": 37
+    }
+   ],
+   "intro": "Altaria and I came to hear the falls. Sing over it, Altaria, then let's battle!",
+   "lose": "The falls drowned us out.",
+   "after": [
+    "Have you been up the ramp on the north side? The water comes off the terrace in one big sheet. Stand in the spray, just not too long."
+   ]
+  },
+  {
+   "class": "Psychic",
+   "name": "Tsukiko",
+   "look": "woman-dark-dress",
+   "at": [
+    226.5,
+    56.5
+   ],
+   "face": "s",
+   "range": 4,
+   "music": "girl",
+   "party": [
+    {
+     "national": 338,
+     "level": 36
+    },
+    {
+     "national": 337,
+     "level": 36
+    },
+    {
+     "national": 344,
+     "level": 37
+    }
+   ],
+   "intro": "Sun and moon fell into this cave together. Can you hear them arguing? I come to listen.",
+   "lose": "They agreed on you.",
+   "after": [
+    "Pick up one of the heavy black stones on this terrace. Feel that? It wants to go back up to the sky."
+   ]
+  },
+  {
+   "class": "Hiker",
+   "name": "Goro",
+   "look": "hiker",
+   "at": [
+    124.5,
+    330.5
+   ],
+   "face": "w",
+   "range": 4,
+   "music": "boy",
+   "party": [
+    {
+     "national": 74,
+     "level": 35
+    },
+    {
+     "national": 75,
+     "level": 36
+    },
+    {
+     "national": 299,
+     "level": 36
+    }
+   ],
+   "intro": "Rustboro's just outside! But first, a battle. Hikers' rules.",
+   "lose": "Rolled right down the hill.",
+   "after": [
+    "Looking for the cove? Take the west passage, past the boulder. Nobody goes there, and that's how I like it."
+   ]
+  },
+  {
+   "class": "Tamer",
+   "name": "Ryuji",
+   "look": "man-dark-suit",
+   "at": [
+    250.5,
+    278.5
+   ],
+   "face": "w",
+   "range": 3,
+   "music": "boy",
+   "party": [
+    {
+     "national": 371,
+     "level": 37
+    },
+    {
+     "national": 334,
+     "level": 38
+    }
+   ],
+   "intro": "[angry] You want the deep chamber? That's where dragons are raised. Prove you're worth a dragon's time!",
+   "lose": "...You may pass. Quietly.",
+   "after": [
+    "There's a man down there poking at stones. He won't battle you, not unless you come back as Champion."
+   ]
+  },
+  {
+   "class": "Champion",
+   "name": "Steven",
+   "id": "hoenn.steven",
+   "look": {
+    "body": "ben",
+    "skin": "#f0c8a8",
+    "hair": "#7a8aa0",
+    "outfit": "#2e3a52",
+    "trim": "#c8ccd6",
+    "scarf": "#c83a3a",
+    "height": 2,
+    "hairStyle": 2175
+   },
+   "at": [
+    294.5,
+    314.5
+   ],
+   "face": "w",
+   "range": 0,
+   "music": "boy",
+   "league": "hoenn",
+   "role": "boss",
+   "type": "steel",
+   "build": [
+    "commander.focus",
+    "ace.peak"
+   ],
+   "refuse": "Steven: I come here to study the stones and to train where no one bothers me. When you are Hoenn's Champion, come back. Then we will have a battle worth remembering.",
+   "party": [
+    {
+     "national": 227,
+     "level": 77,
+     "moves": [
+      "Toxic",
+      "Aerial Ace",
+      "Spikes",
+      "Steel Wing"
+     ]
+    },
+    {
+     "national": 344,
+     "level": 75,
+     "moves": [
+      "Reflect",
+      "Light Screen",
+      "Ancient Power",
+      "Earthquake"
+     ]
+    },
+    {
+     "national": 306,
+     "level": 76,
+     "moves": [
+      "Thunder",
+      "Earthquake",
+      "Solar Beam",
+      "Dragon Claw"
+     ]
+    },
+    {
+     "national": 346,
+     "level": 76,
+     "moves": [
+      "Giga Drain",
+      "Ancient Power",
+      "Ingrain",
+      "Confuse Ray"
+     ]
+    },
+    {
+     "national": 348,
+     "level": 76,
+     "moves": [
+      "Water Pulse",
+      "Ancient Power",
+      "Aerial Ace",
+      "Slash"
+     ]
+    },
+    {
+     "national": 376,
+     "level": 78,
+     "moves": [
+      "Earthquake",
+      "Psychic",
+      "Meteor Mash",
+      "Shadow Ball"
+     ]
+    }
+   ],
+   "intro": "So the Champion found me! I've been looking forward to this. My Pokémon have trained in the deepest places in Hoenn. Show me what your team can do!",
+   "lose": "Your team really is the best in Hoenn. I'm glad I waited for you.",
+   "after": [
+    "Did you know the stones in these falls came down from the sky? I learn something new every time I come here.",
+    "Come back whenever you like. I'll keep training, and next time I'll be stronger."
+   ]
+  }
+ ]
+}

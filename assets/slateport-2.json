@@ -1,0 +1,3013 @@
+{
+ "about": "People of the slateport region (content/world/slateport.json): Slateport City (the market, the Oceanic Museum, Stern's shipyard, the Contest Hall and the Grand Festival dome, the harbour and its long pier), Route 110's south end, the bluffs and Mr. Big's garden, Driftwood Cove, the Route 109 beach and sand bars, the Route 108 shoals by the Abandoned Ship, and the Route 134 shoals. Anime characters: Captain Stern, Coordinator Robert and Drew (AG035), the museum's curator (AG036), Mr. Big (AG033), Tommy and his lost Marshtomp (AG032), and May's mother Caroline (AG121).",
+ "spots": {
+  "market": [
+   536,
+   296
+  ],
+  "market-west": [
+   496.5,
+   295.5
+  ],
+  "market-east": [
+   576.5,
+   295.5
+  ],
+  "fountain": [
+   530,
+   296
+  ],
+  "quay": [
+   656,
+   300
+  ],
+  "pier-root": [
+   684,
+   250
+  ],
+  "pier-mid": [
+   700,
+   250
+  ],
+  "pier-head": [
+   716,
+   248
+  ],
+  "terminal-front": [
+   652,
+   274
+  ],
+  "museum-front": [
+   610,
+   242
+  ],
+  "shipyard-yard": [
+   612,
+   196
+  ],
+  "slipway": [
+   672,
+   190
+  ],
+  "contest-steps": [
+   452,
+   196
+  ],
+  "upper-street": [
+   500,
+   200
+  ],
+  "gate-front": [
+   590,
+   172
+  ],
+  "north-street": [
+   512,
+   214
+  ],
+  "center-front": [
+   458,
+   262
+  ],
+  "festival-front": [
+   570,
+   348
+  ],
+  "beach-top": [
+   540,
+   360
+  ],
+  "beach": [
+   600,
+   470
+  ],
+  "beach-west": [
+   490,
+   470
+  ],
+  "seashore-front": [
+   607.6,
+   444.5
+  ],
+  "r110-road": [
+   516,
+   104
+  ],
+  "r110-pond": [
+   600,
+   146
+  ],
+  "garden": [
+   300,
+   630
+  ],
+  "garden-roses": [
+   280,
+   670
+  ],
+  "cove": [
+   300,
+   800
+  ],
+  "bluff-road": [
+   404,
+   124
+  ],
+  "bluff-crest": [
+   256,
+   256
+  ],
+  "home-upper": [
+   487,
+   189.6
+  ],
+  "home-gate": [
+   525,
+   190.1
+  ],
+  "home-seawall": [
+   477,
+   342.6
+  ],
+  "home-museum-row": [
+   601,
+   298.6
+  ],
+  "home-market": [
+   473.0,
+   277.4
+  ],
+  "home-quayside": [
+   658,
+   298.6
+  ],
+  "home-terrace": [
+   523,
+   228.6
+  ],
+  "home-beachfront": [
+   583,
+   336.6
+  ],
+  "fanclub-door": [
+   471,
+   224.6
+  ],
+  "rater-door": [
+   538.4,
+   226.7
+  ],
+  "museum-door": [
+   607.7,
+   234.4
+  ],
+  "seashore-door": [
+   607.6,
+   442.4
+  ],
+  "contest-door": [
+   448.1,
+   190.4
+  ],
+  "tent-door": [
+   462.4,
+   312.4
+  ],
+  "garden-door": [
+   333.0,
+   613.4
+  ]
+ },
+ "people": [
+  {
+   "name": "Captain Stern",
+   "look": "man-grey-green",
+   "home": "home-quayside",
+   "id": "captain-stern",
+   "day": [
+    {
+     "at": 6,
+     "to": "slipway",
+     "roam": 4
+    },
+    {
+     "at": 12,
+     "to": "shipyard-yard",
+     "roam": 3
+    },
+    {
+     "at": 15,
+     "to": "museum-front",
+     "roam": 3
+    },
+    {
+     "at": 18,
+     "to": "slipway",
+     "roam": 3
+    },
+    {
+     "at": 21,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[happy] Ahoy! Mind the timbers. If you want to see what the sea's told me so far, it's all in the museum next door.",
+    "Taking the S.S. Tidal? I built her on these very ways. She'll get you to Kanto and back without spilling your tea.",
+    "Have you been out past the shipyard? The Route 134 shoals run east till the current's too fast to stand in. Someday I'm charting what's past them."
+   ],
+   "say": [
+    "Mind the crane!",
+    "Fair winds!"
+   ],
+   "emotes": [
+    "happy",
+    "idea"
+   ]
+  },
+  {
+   "name": "Curator Maris",
+   "look": "scientist-woman",
+   "home": "museum-door",
+   "id": "curator-maris",
+   "day": [
+    {
+     "at": 8,
+     "to": "museum-front",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "market",
+     "roam": 5
+    },
+    {
+     "at": 14,
+     "to": "museum-front",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Come in, come in. Everything in here came out of the sea. Or fell into it.",
+    "[sweat] Please keep an eye out. Last month two gangs came in for the same exhibit, a stone off the sea floor. Red ones and blue ones. They broke a case and ran!",
+    "Have you met Captain Stern? He built half our models. He keeps telling me the real exhibits are still out in the deep."
+   ],
+   "say": [
+    "Please don't touch the glass.",
+    "Admission's free today."
+   ],
+   "emotes": [
+    "question",
+    "sweat"
+   ]
+  },
+  {
+   "name": "Coordinator Robert",
+   "look": "man-suit-blond",
+   "home": "contest-door",
+   "id": "coordinator-robert",
+   "pet": {"national": 350, "level": 40},
+   "day": [
+    {
+     "at": 9,
+     "to": "contest-steps",
+     "roam": 3
+    },
+    {
+     "at": 13,
+     "to": "festival-front",
+     "roam": 4
+    },
+    {
+     "at": 17,
+     "to": "contest-steps",
+     "roam": 3
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Thinking of entering a contest? Don't treat it like a battle with ribbons on. Show the judges your Pokémon at its most beautiful, and enjoy yourself.",
+    "My Milotic and I lost our very first contest, right here. So we came back. That's all there is to it.",
+    "[idea] Making Pokéblocks? Use a berry picked that same morning. The tree beside the hall has the best Pechas in town."
+   ],
+   "say": [
+    "Elegance.",
+    "Bravo!"
+   ],
+   "emotes": [
+    "happy",
+    "heart"
+   ]
+  },
+  {
+   "name": "Caroline",
+   "look": "woman-brown",
+   "home": "home-terrace",
+   "id": "caroline-slateport",
+   "day": [
+    {
+     "at": 9,
+     "to": "festival-front",
+     "roam": 4
+    },
+    {
+     "at": 13,
+     "to": "market",
+     "roam": 6
+    },
+    {
+     "at": 17,
+     "to": "festival-front",
+     "roam": 3
+    },
+    {
+     "at": 21,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "My daughter's in the Grand Festival this year! I came all the way from Petalburg, and I've got half her fan mail in my bag.",
+    "Her friends keep writing to her here, so I've asked the Center to hold the letters. I'm reading the boring ones out loud.",
+    "[heart] Win or lose in that dome, I'm proud of her. Don't you dare tell her. She'll cry and ruin her make-up."
+   ],
+   "say": [
+    "Go, go!",
+    "Oh, the ribbons!"
+   ],
+   "emotes": [
+    "heart",
+    "happy"
+   ]
+  },
+  {
+   "name": "Mr. Big",
+   "look": "man-orange-shirt",
+   "home": "garden-door",
+   "id": "mr-big",
+   "pet": {"national": 182, "level": 30},
+   "day": [
+    {
+     "at": 6,
+     "to": "garden",
+     "roam": 6
+    },
+    {
+     "at": 11,
+     "to": "garden-roses",
+     "roam": 3
+    },
+    {
+     "at": 15,
+     "to": "garden",
+     "roam": 6
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[happy] Come and smell the roses! Thirty years I spent on contest stages. Now I grow the colours I used to dream about.",
+    "Want a cool Pokéblock? Pick from the red bed. Cute, the pink. My Bellossom can find them all by smell.",
+    "[sweat] Oh, my poor old rose bed on the south side. Something digs it up every night, and my back won't let me sit up and catch it."
+   ],
+   "say": [
+    "Beautiful!",
+    "Smell that!"
+   ],
+   "emotes": [
+    "happy",
+    "heart"
+   ]
+  },
+  {
+   "name": "Tommy",
+   "look": "boy-blueshirt",
+   "home": "home-beachfront",
+   "id": "tommy-slateport",
+   "day": [
+    {
+     "at": 7,
+     "to": "pier-root",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "beach",
+     "roam": 6
+    },
+    {
+     "at": 16,
+     "to": "pier-root",
+     "roam": 3
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[sweat] Have you seen a Marshtomp? Blue, orange cheeks, about this tall? He's mine! He was on our boat when we drifted into the shoals.",
+    "We tied up by the old wreck on Route 108 for one night, and in the morning he was gone. I think he went into the ship.",
+    "Everyone says the wreck's haunted. Marshtomp isn't scared of ghosts. He's only scared of being alone. Please find him."
+   ],
+   "say": [
+    "Marshtomp!",
+    "Has anyone seen him?"
+   ],
+   "emotes": [
+    "sweat",
+    "question"
+   ]
+  },
+  {
+   "name": "Berry seller Ume",
+   "look": "old-woman",
+   "home": "home-market",
+   "id": "berry-seller-ume",
+   "day": [
+    {
+     "at": 6,
+     "to": "market-west",
+     "roam": 2
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Remedies for the road, love! The berries are spoken for: the Coordinators take every one I grow. Mushrooms at the weekend.",
+    "Entering a contest? Grow a good berry first. A good berry's half a ribbon."
+   ],
+   "say": [
+    "Berries!",
+    "Fresh today!"
+   ],
+   "emotes": [
+    "happy"
+   ],
+   "shop": "slateport-berry-stall"
+  },
+  {
+   "name": "Sea trader Jun",
+   "look": "man-orange-jacket",
+   "home": "home-seawall",
+   "id": "sea-trader-jun",
+   "day": [
+    {
+     "at": 7,
+     "to": "market-east",
+     "roam": 2
+    },
+    {
+     "at": 17,
+     "to": "quay",
+     "roam": 4
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Pearls? Water Stones? It all came up in a net. I've a Big Pearl too, if you think you can haggle for it.",
+    "My best stuff comes from the divers off Route 134. The currents bring them back quicker than they'd like."
+   ],
+   "say": [
+    "Treasures of the sea!",
+    "Look, don't lick."
+   ],
+   "emotes": [
+    "happy",
+    "idea"
+   ],
+   "shop": "slateport-sea-goods"
+  },
+  {
+   "name": "Ball maker Sato",
+   "look": "man-red-vest",
+   "home": "home-museum-row",
+   "id": "ball-maker-sato",
+   "day": [
+    {
+     "at": 8,
+     "to": "market",
+     "roam": 3
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Need Balls? Net Balls for the bugs and the swimmers, Dive Balls for the deep, Luxury Balls for the ones you love. Devon makes 'em, I sell 'em.",
+    "Going after something in the water? Take a Dive Ball. That Tentacool won't know what hit it."
+   ],
+   "say": [
+    "Balls! Every kind!",
+    "Catch something nice."
+   ],
+   "emotes": [
+    "happy"
+   ],
+   "shop": "slateport-ball-stall"
+  },
+  {
+   "name": "Dockhand Oli",
+   "look": "man-grey-green",
+   "home": "home-quayside",
+   "id": "dockhand-oli",
+   "pet": {"national": 66, "level": 20},
+   "day": [
+    {
+     "at": 5,
+     "to": "quay",
+     "roam": 6
+    },
+    {
+     "at": 13,
+     "to": "pier-mid",
+     "roam": 4
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Feel that? That's the Tidal coming in. Go stand on the landing at the end and you'll be first aboard.",
+    "Careful at the head of the pier. The shallows go on forever, then it drops off sharp. You could park a Wailord down there.",
+    "Got any Vermilion gossip? The Kanto sailors always do. We send 'em home with Slateport sunburn."
+   ],
+   "say": [
+    "Heave!",
+    "Coming through!"
+   ],
+   "emotes": [
+    "sweat"
+   ]
+  },
+  {
+   "name": "Sailor Wren",
+   "look": "woman-blue-ponytail",
+   "home": "home-upper",
+   "id": "sailor-wren",
+   "pet": {"national": 278, "level": 20},
+   "day": [
+    {
+     "at": 7,
+     "to": "pier-head",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "terminal-front",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "pier-head",
+     "roam": 3
+    },
+    {
+     "at": 21,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Riding the Tidal to Vermilion? Four hours out, four back. I'm on the crew. Come and say hi on deck.",
+    "Stand at the rail when we leave Kanto. You watch the coast go under, then nothing but sea, then Hoenn comes up green. I never get tired of it."
+   ],
+   "say": [
+    "Ahoy!",
+    "All aboard soon!"
+   ],
+   "emotes": [
+    "happy"
+   ]
+  },
+  {
+   "name": "Fisher Gale",
+   "look": "old-man-bald",
+   "home": "home-seawall",
+   "id": "fisher-gale",
+   "day": [
+    {
+     "at": 5,
+     "to": "pier-mid",
+     "roam": 3,
+     "face": "n"
+    },
+    {
+     "at": 11,
+     "to": "beach-top",
+     "roam": 4
+    },
+    {
+     "at": 16,
+     "to": "pier-mid",
+     "roam": 3,
+     "face": "s"
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Stick around till dusk. The Wailmer come right up to the pier. You can hear them blow from the Center.",
+    "See that rock way out south-east of the beach? Nobody can reach it. The Wailord sleep against it like a pillow. I'd love to get a closer look."
+   ],
+   "say": [
+    "Hm.",
+    "Bite, bite..."
+   ],
+   "emotes": [
+    "silence"
+   ]
+  },
+  {
+   "name": "Mimi",
+   "look": "girl-pigtails",
+   "home": "home-terrace",
+   "id": "tuber-mimi",
+   "pet": {"national": 298, "level": 8},
+   "day": [
+    {
+     "at": 9,
+     "to": "beach",
+     "roam": 8
+    },
+    {
+     "at": 17,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Did you know you can walk the sand bars right out to sea? Hop from one to the next! Just don't fall in the channel!",
+    "Go out on the boardwalk over the deep part! The Wailmer swim under it. They splash you on purpose, I know they do."
+   ],
+   "say": [
+    "Splash!",
+    "Catch me!"
+   ],
+   "emotes": [
+    "happy"
+   ]
+  },
+  {
+   "name": "Seashore House owner Pell",
+   "look": "woman-apron",
+   "home": "seashore-door",
+   "id": "seashore-owner-pell",
+   "day": [
+    {
+     "at": 8,
+     "to": "seashore-front",
+     "roam": 2
+    },
+    {
+     "at": 21,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Thirsty? Come into the Seashore House! Cold drinks, warm towels, and the best seat for the beach battles.",
+    "Going to take on everyone on this beach? Go ahead. Beat the lot and I'll know. I watch from the window."
+   ],
+   "say": [
+    "Cold drinks!",
+    "Come in out of the sun!"
+   ],
+   "emotes": [
+    "happy"
+   ]
+  },
+  {
+   "name": "Cyclist Hiro",
+   "look": "young-man",
+   "home": "home-gate",
+   "id": "cyclist-hiro",
+   "day": [
+    {
+     "at": 7,
+     "to": "gate-front",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "r110-road",
+     "roam": 5
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Ever ridden Cycling Road? Start at the gate by the shipyard. Up on that deck you fly over the ponds all the way to Mauville!",
+    "No bike? Take the road underneath, then. The grass down there's buzzing with Electrike and Plusle and Minun."
+   ],
+   "say": [
+    "Ding ding!",
+    "On your left!"
+   ],
+   "emotes": [
+    "happy"
+   ]
+  },
+  {
+   "name": "Ponch",
+   "look": "boy-redcap",
+   "home": "home-market",
+   "id": "market-kid-ponch",
+   "day": [
+    {
+     "at": 10,
+     "to": "fountain",
+     "roam": 6
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "My mum sells berries. My dad sells nothing. He just watches boats all day.",
+    "I saw guys in red hoods run through the market! One of them dropped something shiny off the beach wall. Splash! It's still down there, I bet."
+   ],
+   "say": [
+    "Hee hee!",
+    "Wanna race?"
+   ],
+   "emotes": [
+    "happy",
+    "question"
+   ]
+  },
+  {
+   "name": "Old Sirin",
+   "look": "old-woman-purple",
+   "home": "home-upper",
+   "id": "old-lady-sirin",
+   "pet": {"national": 300, "level": 15},
+   "day": [
+    {
+     "at": 8,
+     "to": "upper-street",
+     "roam": 4
+    },
+    {
+     "at": 13,
+     "to": "contest-steps",
+     "roam": 3
+    },
+    {
+     "at": 17,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Here for the Grand Festival? I've seen every one since they built the dome. The year the Milotic won, the whole city cried. Me too.",
+    "Have you found the cave under the bluffs yet? The sea breathes in there. My grandmother said fishermen used to pray in it before a long voyage."
+   ],
+   "say": [
+    "Lovely.",
+    "In my day..."
+   ],
+   "emotes": [
+    "silence",
+    "heart"
+   ]
+  },
+  {
+   "name": "Researcher Ovid",
+   "look": "scientist",
+   "home": "museum-door",
+   "id": "scientist-pell-museum",
+   "day": [
+    {
+     "at": 9,
+     "to": "museum-front",
+     "roam": 3
+    },
+    {
+     "at": 13,
+     "to": "slipway",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "museum-front",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Sorry, I'm logging currents. We track every one from here to Pacifidlog. The fast ones east of the shipyard make no sense at all.",
+    "Has Captain Stern told you about his sealed chambers? On the sea floor past Route 134, he says. He reads too many old charts."
+   ],
+   "say": [
+    "Fascinating.",
+    "Hm, salinity..."
+   ],
+   "emotes": [
+    "idea"
+   ]
+  },
+  {
+   "id": "slateport-f-nami",
+   "name": "Nami",
+   "look": "girl-orange",
+   "home": [
+    462,
+    194.5
+   ],
+   "day": [
+    {
+     "at": 8,
+     "to": "pier-root",
+     "roam": 3
+    },
+    {
+     "at": 11,
+     "to": "museum-front",
+     "roam": 3
+    },
+    {
+     "at": 15,
+     "to": "beach-top",
+     "roam": 3
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[happy] Grandpa says he never once wanted a boat to go under the water. So I'm not telling him I want a ride in Captain Stern's submarine.",
+    "Have you watched the ships come in at the quay? Grandpa can name every one of them from its horn."
+   ],
+   "say": [
+    "Toot toot!"
+   ]
+  },
+  {
+   "id": "slateport-f-teru",
+   "name": "Teru",
+   "look": "man-orange-shirt",
+   "home": [
+    475.4,
+    183.9
+   ],
+   "day": [
+    {
+     "at": 9,
+     "to": "market",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "museum-front",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "quay",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "My wife lost a label off a drawer of shells at the Museum, and now she brings Clamperl shells home to compare. Our kitchen smells like low tide.",
+    "[?] Is the market busy today? I'm meant to be buying fish, and I always come back with a hat."
+   ],
+   "say": [
+    "Fish, not hats. Fish, not hats."
+   ]
+  },
+  {
+   "id": "slateport-f-umi",
+   "name": "Umi",
+   "look": "woman-blonde",
+   "home": [
+    500.6,
+    193.6
+   ],
+   "day": [
+    {
+     "at": 9,
+     "to": "contest-steps",
+     "roam": 3
+    },
+    {
+     "at": 13,
+     "to": "festival-front",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "contest-steps",
+     "roam": 3
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "My sister's Skitty freezes every time the lights come up in the Contest Hall. Do you think it would help if they practised in the dark?",
+    "[happy] I clap loudest from the back row. Somebody has to."
+   ],
+   "say": [
+    "Go, Skitty, go!"
+   ]
+  },
+  {
+   "id": "slateport-f-riku",
+   "name": "Riku",
+   "look": "boy-blue",
+   "home": [
+    539.9,
+    191.9
+   ],
+   "day": [
+    {
+     "at": 8,
+     "to": "terminal-front",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "pier-mid",
+     "roam": 3
+    },
+    {
+     "at": 15,
+     "to": "terminal-front",
+     "roam": 3
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Dad sells the ferry tickets, so I know all the boats. The S.S. Tidal's the big one. Are you taking it to Lilycove?",
+    "[sweat] I'm not allowed past the gangplank without a ticket. Not even one Dad sold."
+   ],
+   "say": [
+    "That one's the Tidal!"
+   ]
+  },
+  {
+   "id": "slateport-f-shin",
+   "name": "Shin",
+   "look": "young-man",
+   "home": [
+    552.9,
+    188.2
+   ],
+   "day": [
+    {
+     "at": 6,
+     "to": "beach",
+     "roam": 4
+    },
+    {
+     "at": 11,
+     "to": "beach-west",
+     "roam": 4
+    },
+    {
+     "at": 15,
+     "to": "beach",
+     "roam": 4
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Grandma wants a Clamperl shell for her shelf, so I comb the beach every morning. So far it's been bottle caps and one very cross crab.",
+    "If you find a shell with a pearl still in it, don't show Grandma. She'll cry."
+   ],
+   "say": [
+    "Shell... no, bottle cap."
+   ]
+  },
+  {
+   "id": "slateport-f-kujira",
+   "name": "Mrs. Kujira",
+   "look": "woman-grey-orange",
+   "home": [
+    483.8,
+    226.1
+   ],
+   "day": [
+    {
+     "at": 8,
+     "to": "market-east",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "pier-root",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "market",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[sweat] Ever since that Wailmer spouted over Dad on the pier, he wants to walk out there every night. Would you keep an eye out for it if you're down that way?",
+    "Fish for supper again. Live by a harbour and nobody believes you could ever be tired of fish."
+   ],
+   "say": [
+    "Two mackerel, please."
+   ]
+  },
+  {
+   "id": "slateport-f-tetsu",
+   "name": "Tetsu",
+   "look": "man-green-jacket",
+   "home": [
+    469.6,
+    257.7
+   ],
+   "day": [
+    {
+     "at": 5,
+     "to": "quay",
+     "roam": 3
+    },
+    {
+     "at": 10,
+     "to": "slipway",
+     "roam": 3
+    },
+    {
+     "at": 14,
+     "to": "quay",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Mum feeds every Wingull in Slateport from our window. Have you seen our roof? I scrub it every Sunday.",
+    "I work the cranes on the quay. If you hear a crash, it wasn't me."
+   ],
+   "say": [
+    "Mind the hook!"
+   ]
+  },
+  {
+   "id": "slateport-f-yoko",
+   "name": "Yoko",
+   "look": "woman-pink-dress",
+   "home": [
+    482,
+    258.7
+   ],
+   "day": [
+    {
+     "at": 9,
+     "to": "terminal-front",
+     "roam": 3
+    },
+    {
+     "at": 13,
+     "to": "market",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "terminal-front",
+     "roam": 3
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "My husband's crewing the Lilycove ferry this week. I come down to wave it off, though from here I can never tell which one is him.",
+    "[happy] He brings me sweets back from Lilycove. I tell him they're far too sweet, and then I eat them all."
+   ],
+   "say": [
+    "Bye! Bye!"
+   ]
+  },
+  {
+   "id": "slateport-f-daichi",
+   "name": "Daichi",
+   "look": "man-orange-jacket",
+   "home": [
+    520.9,
+    258.7
+   ],
+   "day": [
+    {
+     "at": 7,
+     "to": "market-west",
+     "roam": 2
+    },
+    {
+     "at": 12,
+     "to": "fountain",
+     "roam": 3
+    },
+    {
+     "at": 15,
+     "to": "market-west",
+     "roam": 2
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I carry my sister's shell strings down to her stall every morning. If one breaks on the way, I tell her a Wingull took it.",
+    "[?] Have you bought one of Rina's strings yet? She'll tell you which shell is for luck. They all are, if you ask her."
+   ],
+   "say": [
+    "Shells, lucky shells!"
+   ]
+  },
+  {
+   "id": "slateport-f-minato",
+   "name": "Minato",
+   "look": "woman-brown",
+   "home": [
+    614.6,
+    301.2
+   ],
+   "day": [
+    {
+     "at": 8,
+     "to": "north-street",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "market",
+     "roam": 3
+    },
+    {
+     "at": 15,
+     "to": "upper-street",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Dad watches the harbour from his chair all day, so I bring him the sailing times from the terminal. He checks every ship that's late.",
+    "He says the Abandoned Ship off Route 108 was a fine liner once. Does anyone still go aboard her, do you think?"
+   ],
+   "say": [
+    "Sailing times, fresh from the board."
+   ]
+  },
+  {
+   "id": "slateport-f-kaito",
+   "pet": {"national": 263, "level": 14},
+   "name": "Kaito",
+   "look": "explorer",
+   "home": [
+    645.6,
+    298.4
+   ],
+   "day": [
+    {
+     "at": 6,
+     "to": "beach-west",
+     "roam": 4
+    },
+    {
+     "at": 12,
+     "to": "seashore-front",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "beach",
+     "roam": 4
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Sachi walks the tide line at dawn. I go at noon, after the good things are found. It's very relaxing.",
+    "Have you been in the Seashore House? The tubers battle on the sand right under the window."
+   ],
+   "say": [
+    "Nothing but sand. Lovely."
+   ]
+  },
+  {
+   "id": "slateport-f-sango",
+   "name": "Mrs. Sango",
+   "look": "woman-apron",
+   "home": [
+    489.6,
+    339.2
+   ],
+   "day": [
+    {
+     "at": 8,
+     "to": "beach-top",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "festival-front",
+     "roam": 3
+    },
+    {
+     "at": 15,
+     "to": "beach-top",
+     "roam": 3
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[sweat] Mei's Azurill bounces off everything. The fruit stall, the fountain, a sailor. Has it bounced off you yet?",
+    "We walk down to the beach after lunch so it can bounce on the sand instead of on people."
+   ],
+   "say": [
+    "Sorry! Sorry!"
+   ]
+  },
+  {
+   "id": "slateport-f-ren",
+   "name": "Ren",
+   "look": "young-man-8dir",
+   "home": [
+    502.6,
+    342.7
+   ],
+   "day": [
+    {
+     "at": 7,
+     "to": "quay",
+     "roam": 3
+    },
+    {
+     "at": 11,
+     "to": "pier-head",
+     "roam": 3
+    },
+    {
+     "at": 15,
+     "to": "quay",
+     "roam": 3
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "My father guides the big ships in past the breakwater. I want to do it too, but first he says I have to learn every tide. Every single one.",
+    "The S.S. Tidal sounds its horn twice once it's clear of the breakwater. Listen for it."
+   ],
+   "say": [
+    "High tide at four."
+   ]
+  },
+  {
+   "id": "slateport-f-kana",
+   "name": "Kana",
+   "look": "girl-red",
+   "home": [
+    539.3,
+    337.4
+   ],
+   "day": [
+    {
+     "at": 9,
+     "to": "pier-root",
+     "roam": 3
+    },
+    {
+     "at": 13,
+     "to": "fountain",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "pier-root",
+     "roam": 3
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Grandpa can't see the knots any more, so I hold the net and he tells me where. He's never wrong.",
+    "[happy] Want to see? I can tie a bowline with my eyes shut."
+   ],
+   "say": [
+    "Over, under, through!"
+   ]
+  },
+  {
+   "id": "slateport-f-kuroda",
+   "name": "Mrs. Kuroda",
+   "look": "woman-blue-outfit",
+   "home": [
+    596.3,
+    344.9
+   ],
+   "day": [
+    {
+     "at": 9,
+     "to": "shipyard-yard",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "market",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "museum-front",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "My husband comes home with rivet dust in his hair every night. Is Stern's submarine nearly finished? I'd like my bathtub back.",
+    "[?] Have you seen Captain Stern today? Kuroda says he's forgotten to eat again."
+   ],
+   "say": [
+    "Lunch for the yard!"
+   ]
+  },
+  {
+   "name": "Sho",
+   "id": "slateport-sho-deckboy",
+   "look": "boy-blond",
+   "home": [
+    499,
+    225.6
+   ],
+   "day": [
+    {
+     "at": 9,
+     "to": "pier-root",
+     "roam": 2
+    },
+    {
+     "at": 13,
+     "to": "beach-top",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "pier-mid",
+     "roam": 2
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Dad's on the Tidal crew. When the horn goes twice past the breakwater, I wave from the seawall. He always waves back. I think.",
+    "[?] Can you see Kanto from the end of the pier? Dad says on a very clear day, yes. I've never had a day clear enough."
+   ],
+   "say": [
+    "Two horns!",
+    "Wave!"
+   ],
+   "emotes": [
+    "happy",
+    "?"
+   ]
+  },
+  {
+   "name": "Granny Arashi",
+   "id": "slateport-granny-arashi",
+   "look": "old-woman",
+   "home": [
+    631.3,
+    295.9
+   ],
+   "day": [
+    {
+     "at": 8,
+     "to": "quay",
+     "roam": 2
+    },
+    {
+     "at": 12,
+     "to": "market",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "quay",
+     "roam": 2
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "My grandson Ryo sails on the cargo boats. I watch the sky for the weather, as if that helps. It helps me.",
+    "[happy] Have you been round the Oceanic Museum? My husband's old diving helmet is in a case on the second floor."
+   ],
+   "say": [
+    "Clear skies.",
+    "Mind the wind."
+   ],
+   "emotes": [
+    "...",
+    "heart"
+   ]
+  },
+  {
+   "name": "Porter Isao",
+   "id": "slateport-porter-isao",
+   "look": "man-orange-shirt",
+   "home": [
+    554.5,
+    343.1
+   ],
+   "day": [
+    {
+     "at": 5,
+     "to": "quay",
+     "roam": 2
+    },
+    {
+     "at": 9,
+     "to": "market-east",
+     "roam": 3
+    },
+    {
+     "at": 14,
+     "to": "market-west",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I carry crates from the quay to the market before the stalls open. The berry seller tips me in Pechas.",
+    "[sweat] Mind the fountain. Somebody's Azurill bounced into it this morning and the whole square got wet."
+   ],
+   "say": [
+    "Coming through!",
+    "Crates!"
+   ],
+   "emotes": [
+    "sweat",
+    "!"
+   ]
+  },
+  {
+   "name": "Rei",
+   "id": "slateport-rei",
+   "look": "girl-pinktop",
+   "home": [
+    611,
+    345.9
+   ],
+   "day": [
+    {
+     "at": 9,
+     "to": "festival-front",
+     "roam": 3
+    },
+    {
+     "at": 13,
+     "to": "contest-steps",
+     "roam": 2
+    },
+    {
+     "at": 16,
+     "to": "beach-top",
+     "roam": 3
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Mum says I can enter a contest when my Skitty stops falling asleep on stage. It fell asleep in the audience last time.",
+    "[happy] The Grand Festival dome hangs its winners' ribbons in the window. I've counted them all. One day one of them's going to be mine."
+   ],
+   "say": [
+    "Ribbons!",
+    "Wake up, Skitty!"
+   ],
+   "emotes": [
+    "happy",
+    "heart"
+   ]
+  },
+  {
+   "name": "Welder Tetsuo",
+   "id": "slateport-welder-tetsuo",
+   "look": "man-grey-green",
+   "home": "home-quayside",
+   "day": [
+    {
+     "at": 6,
+     "to": "shipyard-yard",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "slipway",
+     "roam": 2
+    },
+    {
+     "at": 16,
+     "to": "shipyard-yard",
+     "roam": 3
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Captain Stern's submarine is nearly finished. 'Nearly' has been the word for a year.",
+    "[!] If you hear a bang from the shipyard, it's the rivet gun. Probably."
+   ],
+   "say": [
+    "Sparks!",
+    "Nearly done."
+   ],
+   "emotes": [
+    "!",
+    "sweat"
+   ]
+  },
+  {
+   "name": "Mr. Hama",
+   "id": "slateport-mr-hama",
+   "look": "elder-bald",
+   "home": "seashore-door",
+   "day": [
+    {
+     "at": 9,
+     "to": "seashore-front",
+     "roam": 2
+    },
+    {
+     "at": 13,
+     "to": "beach",
+     "roam": 3
+    },
+    {
+     "at": 17,
+     "to": "seashore-front",
+     "roam": 2
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Twenty years I've watched the beach battles from the Seashore House window. The young ones get better every summer.",
+    "[happy] Cold drink, warm towel, best seat in the house. What more could anybody want?"
+   ],
+   "say": [
+    "Good battle!",
+    "Lovely day."
+   ],
+   "emotes": [
+    "happy",
+    "..."
+   ]
+  },
+  {
+   "name": "Coordinator Kiyomi",
+   "id": "slateport-kiyomi",
+   "look": "woman-blonde",
+   "home": [
+    457,
+    251.5
+   ],
+   "day": [
+    {
+     "at": 9,
+     "to": "contest-steps",
+     "roam": 2
+    },
+    {
+     "at": 12,
+     "to": "market",
+     "roam": 3
+    },
+    {
+     "at": 15,
+     "to": "festival-front",
+     "roam": 2
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Four ribbons and a place in the Grand Festival. My Milotic has never looked better, and I've never been more frightened.",
+    "[?] Have you watched a Grand Festival in the dome? The whole roof shakes when the crowd stands up."
+   ],
+   "say": [
+    "Deep breaths.",
+    "Shine, Milotic!"
+   ],
+   "emotes": [
+    "sweat",
+    "heart"
+   ]
+  },
+  {
+   "name": "Backpacker Lotte",
+   "id": "slateport-lotte",
+   "look": "backpacker",
+   "home": [
+    457,
+    251.5
+   ],
+   "day": [
+    {
+     "at": 8,
+     "to": "terminal-front",
+     "roam": 2
+    },
+    {
+     "at": 11,
+     "to": "market-east",
+     "roam": 3
+    },
+    {
+     "at": 15,
+     "to": "terminal-front",
+     "roam": 2
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I've a ticket for the Tidal and a bag full of the Slateport market. I don't think the bag will fit in my cabin.",
+    "[happy] The market here opens before the sun's up. I picked a Pecha for every day of the voyage on the way down."
+   ],
+   "say": [
+    "All aboard soon.",
+    "One more stall."
+   ],
+   "emotes": [
+    "happy",
+    "sweat"
+   ]
+  },
+  {
+   "name": "Diver Coral",
+   "id": "slateport-coral",
+   "look": "woman-blue-ponytail",
+   "home": [
+    457,
+    251.5
+   ],
+   "day": [
+    {
+     "at": 7,
+     "to": "pier-head",
+     "roam": 2
+    },
+    {
+     "at": 11,
+     "to": "quay",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "pier-mid",
+     "roam": 2
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I dive the shoals off Route 108, out by the Abandoned Ship. The water's so clear you can count the Clamperl.",
+    "[?] Have you got a Pokémon that can Dive? The best of the shoals is under the surface."
+   ],
+   "say": [
+    "Clear water today.",
+    "Down I go."
+   ],
+   "emotes": [
+    "happy",
+    "?"
+   ]
+  },
+  {
+   "name": "Old Hugo",
+   "id": "slateport-hugo",
+   "look": "elder-bald",
+   "home": [
+    457,
+    251.5
+   ],
+   "day": [
+    {
+     "at": 9,
+     "to": "museum-front",
+     "roam": 2
+    },
+    {
+     "at": 13,
+     "to": "fountain",
+     "roam": 2
+    },
+    {
+     "at": 15,
+     "to": "museum-front",
+     "roam": 2
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I came down from Petalburg to see the Oceanic Museum. Two whole days on the first floor, and I haven't reached the stairs.",
+    "[happy] Every case in there came out of the sea. Curator Maris told me where each one was found. I wrote it all down."
+   ],
+   "say": [
+    "One more case.",
+    "Marvellous."
+   ],
+   "emotes": [
+    "heart",
+    "..."
+   ]
+  },
+  {
+   "name": "Cyclist Pia",
+   "id": "slateport-pia",
+   "look": "girl-orange",
+   "home": [
+    457,
+    251.5
+   ],
+   "day": [
+    {
+     "at": 8,
+     "to": "gate-front",
+     "roam": 2
+    },
+    {
+     "at": 12,
+     "to": "market-west",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "gate-front",
+     "roam": 2
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I rode Cycling Road all the way down from Mauville in one go. My legs are still up on the deck somewhere.",
+    "[happy] I'm picking a bag of Oran Berries for the ride back up. Uphill is harder, apparently."
+   ],
+   "say": [
+    "Pedal on!",
+    "Uphill next."
+   ],
+   "emotes": [
+    "sweat",
+    "happy"
+   ]
+  },
+  {
+   "name": "Old Nobu",
+   "id": "slateport-nobu",
+   "look": "old-man-bald",
+   "home": [
+    457,
+    251.5
+   ],
+   "day": [
+    {
+     "at": 10,
+     "to": "north-street",
+     "roam": 2
+    },
+    {
+     "at": 13,
+     "to": "fountain",
+     "roam": 2
+    },
+    {
+     "at": 16,
+     "to": "north-street",
+     "roam": 2
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I take the boat down from Lilycove every month for the Pokémon Fan Club. We sit and talk about our Pokémon all afternoon.",
+    "[happy] The Chairman will look at your Pokémon and talk about it for an hour. Bring one in. I'll stay for the whole hour."
+   ],
+   "say": [
+    "Fine Pokémon!",
+    "Tell me more."
+   ],
+   "emotes": [
+    "happy",
+    "heart"
+   ]
+  }
+ ],
+ "trainers": [
+  {
+   "class": "Triathlete",
+   "name": "Kai",
+   "look": "young-man",
+   "at": [
+    522.5,
+    84.5
+   ],
+   "face": "s",
+   "range": 4,
+   "party": [
+    {
+     "national": 309,
+     "level": 27
+    },
+    {
+     "national": 310,
+     "level": 30
+    }
+   ],
+   "intro": "I'm on my ninth lap of Route 110. Let's call this lap ten!",
+   "lose": "Out of breath. And out of Pokémon.",
+   "after": [
+    "Cycling Road's faster, sure. But the Electrike live down here in the grass."
+   ]
+  },
+  {
+   "class": "Psychic",
+   "name": "Lyra",
+   "look": "woman-brown",
+   "at": [
+    504.5,
+    66.5
+   ],
+   "face": "e",
+   "range": 4,
+   "party": [
+    {
+     "national": 63,
+     "level": 27
+    },
+    {
+     "national": 177,
+     "level": 28
+    },
+    {
+     "national": 280,
+     "level": 27
+    }
+   ],
+   "intro": "I saw you coming before you left Mauville.",
+   "lose": "I did not see that coming.",
+   "after": [
+    "Come back at night. The pond up here hums, and Plusle and Minun come down to drink."
+   ]
+  },
+  {
+   "class": "Fisherman",
+   "name": "Ogden",
+   "look": "old-man",
+   "at": [
+    606.5,
+    146.5
+   ],
+   "face": "n",
+   "range": 4,
+   "party": [
+    {
+     "national": 270,
+     "level": 27
+    },
+    {
+     "national": 271,
+     "level": 29
+    },
+    {
+     "national": 129,
+     "level": 26
+    }
+   ],
+   "intro": "Shh! The Lotad are biting! ...Fine, a quick battle.",
+   "lose": "Scared the Lotad off. Worth it.",
+   "after": [
+    "Feel how cool the water is under the deck? The Lotad love it. So do I."
+   ]
+  },
+  {
+   "class": "Pokéfan",
+   "name": "Isa",
+   "look": "woman-pink-dress",
+   "at": [
+    656.5,
+    76.5
+   ],
+   "face": "w",
+   "range": 4,
+   "party": [
+    {
+     "national": 311,
+     "level": 28
+    },
+    {
+     "national": 312,
+     "level": 28
+    }
+   ],
+   "intro": "Aren't my Plusle and Minun just perfect together?",
+   "lose": "They're still perfect. Just tired.",
+   "after": [
+    "Go up on the knoll! The wild ones dance in pairs up there. It's the sweetest thing!"
+   ]
+  },
+  {
+   "class": "Hiker",
+   "name": "Toma",
+   "look": "hiker",
+   "at": [
+    372.5,
+    138.5
+   ],
+   "face": "e",
+   "range": 4,
+   "party": [
+    {
+     "national": 74,
+     "level": 28
+    },
+    {
+     "national": 299,
+     "level": 30
+    }
+   ],
+   "intro": "The bluff road is steep. My Nosepass always points up it.",
+   "lose": "My Nosepass is pointing at the ground now.",
+   "after": [
+    "Climb to the crest, go on. You can see the whole harbour from up there."
+   ]
+  },
+  {
+   "class": "Bird Keeper",
+   "name": "Kiri",
+   "look": "man-green-jacket",
+   "at": [
+    270.5,
+    236.5
+   ],
+   "face": "s",
+   "range": 4,
+   "party": [
+    {
+     "national": 276,
+     "level": 28
+    },
+    {
+     "national": 333,
+     "level": 29
+    },
+    {
+     "national": 279,
+     "level": 30
+    }
+   ],
+   "intro": "The wind on the crest is perfect for flying!",
+   "lose": "Grounded.",
+   "after": [
+    "See the Swablu up in the rocks? They nest where the clouds come in off the sea."
+   ]
+  },
+  {
+   "class": "Coordinator",
+   "name": "Drew",
+   "look": "kid-greenhair",
+   "at": [
+    455.5,
+    201
+   ],
+   "face": "s",
+   "range": 3,
+   "party": [
+    {
+     "national": 315,
+     "level": 30
+    },
+    {
+     "national": 284,
+     "level": 31
+    },
+    {
+     "national": 330,
+     "level": 32
+    }
+   ],
+   "intro": "A battle? Fine. Roselia could use the practice, even if you can't give it much.",
+   "lose": "...Not bad. For a beginner.",
+   "after": [
+    "Next time, it'll be on a contest stage. You won't like it."
+   ]
+  },
+  {
+   "class": "Tuber",
+   "name": "Lulu",
+   "look": "girl-orange",
+   "at": [
+    526.5,
+    476.5
+   ],
+   "face": "e",
+   "range": 4,
+   "party": [
+    {
+     "national": 183,
+     "level": 25
+    },
+    {
+     "national": 298,
+     "level": 24
+    }
+   ],
+   "intro": "My inner tube says I'm a champion!",
+   "lose": "My inner tube was wrong!",
+   "after": [
+    "Beat everybody on the beach and the Seashore House gives you a drink! I'm gonna do it someday!"
+   ]
+  },
+  {
+   "class": "Tuber",
+   "name": "Tad",
+   "look": "boy-chubby-blond",
+   "at": [
+    650.5,
+    500.5
+   ],
+   "face": "w",
+   "range": 4,
+   "party": [
+    {
+     "national": 116,
+     "level": 26
+    },
+    {
+     "national": 278,
+     "level": 26
+    }
+   ],
+   "intro": "Splash attack!",
+   "lose": "Splashed.",
+   "after": [
+    "Mum says the Wailmer channel's too deep for tubers. Every single day she says it."
+   ]
+  },
+  {
+   "class": "Sailor",
+   "name": "Huey",
+   "look": "man-orange-jacket",
+   "at": [
+    700.5,
+    312.5
+   ],
+   "face": "w",
+   "range": 3,
+   "party": [
+    {
+     "national": 296,
+     "level": 29
+    },
+    {
+     "national": 278,
+     "level": 29
+    }
+   ],
+   "intro": "Every sailor on this pier battles. It's the law of the sea!",
+   "lose": "The law of the sea is cruel.",
+   "after": [
+    "Waiting on the Tidal? Stand at the landing. She's never late."
+   ]
+  },
+  {
+   "class": "Swimmer",
+   "name": "Ren",
+   "look": "young-man-8dir",
+   "at": [
+    552.5,
+    748.5
+   ],
+   "face": "n",
+   "range": 4,
+   "party": [
+    {
+     "national": 72,
+     "level": 28
+    },
+    {
+     "national": 278,
+     "level": 28
+    },
+    {
+     "national": 318,
+     "level": 29
+    }
+   ],
+   "intro": "The sand bars are my training ground!",
+   "lose": "I'll swim it off.",
+   "after": [
+    "Hold on when you cross the boardwalk. It shakes when the Wailmer go under!"
+   ]
+  },
+  {
+   "class": "Swimmer",
+   "name": "Mira",
+   "look": "woman-blue-outfit",
+   "at": [
+    320.5,
+    912.5
+   ],
+   "face": "w",
+   "range": 4,
+   "party": [
+    {
+     "national": 118,
+     "level": 29
+    },
+    {
+     "national": 320,
+     "level": 30
+    }
+   ],
+   "intro": "Don't go near the wreck. Battle me instead!",
+   "lose": "Fine. Go near the wreck.",
+   "after": [
+    "Something knocks inside that hull at night. I don't swim past it after dark. Do you?"
+   ]
+  },
+  {
+   "class": "Fisherman",
+   "name": "Ewan",
+   "look": "man-green-jacket",
+   "at": [
+    336.5,
+    824.5
+   ],
+   "face": "s",
+   "range": 4,
+   "party": [
+    {
+     "national": 341,
+     "level": 29
+    },
+    {
+     "national": 73,
+     "level": 30
+    }
+   ],
+   "intro": "Corphish everywhere on this beach! I'll show you mine!",
+   "lose": "Pinched.",
+   "after": [
+    "See the tunnel at the back of the cove? Comes out on Route 110. Smugglers used it, so they say."
+   ]
+  },
+  {
+   "class": "Swimmer",
+   "name": "Kenji",
+   "look": "man-orange-jacket",
+   "at": [
+    880.5,
+    120.5
+   ],
+   "face": "w",
+   "range": 4,
+   "party": [
+    {
+     "national": 116,
+     "level": 30
+    },
+    {
+     "national": 319,
+     "level": 31
+    }
+   ],
+   "intro": "These currents could carry you to Pacifidlog!",
+   "lose": "I got carried away.",
+   "after": [
+    "Don't go past the last bar. The water runs fast to the east. You can't stand in it."
+   ]
+  },
+  {
+   "class": "Youngster",
+   "name": "Billy",
+   "look": "boy-blueshirt",
+   "at": [
+    459.5,
+    111.5
+   ],
+   "face": "s",
+   "range": 4,
+   "party": [
+    {
+     "national": 309,
+     "level": 27
+    },
+    {
+     "national": 261,
+     "level": 28
+    }
+   ],
+   "intro": "I'm training for the Mauville Gym! Wattson won't know what hit him!",
+   "lose": "Wattson might know, actually.",
+   "after": [
+    "I'm going to ride Cycling Road all the way to Mauville and battle Wattson the same day. That's the plan."
+   ]
+  },
+  {
+   "class": "Guitarist",
+   "name": "Leon",
+   "look": "young-man-8dir",
+   "at": [
+    535.5,
+    43.5
+   ],
+   "face": "w",
+   "range": 4,
+   "party": [
+    {
+     "national": 309,
+     "level": 28
+    },
+    {
+     "national": 316,
+     "level": 29
+    }
+   ],
+   "intro": "I play by the cycling deck so the riders get a song going past. Battle me between verses!",
+   "lose": "That's the end of the set.",
+   "after": [
+    "The Lotad under the deck come up when I play the slow ones. True story."
+   ]
+  },
+  {
+   "class": "Pokémon Ranger",
+   "name": "Oona",
+   "look": "woman-brown",
+   "at": [
+    268.5,
+    363.5
+   ],
+   "face": "w",
+   "range": 4,
+   "party": [
+    {
+     "national": 264,
+     "level": 29
+    },
+    {
+     "national": 277,
+     "level": 30
+    }
+   ],
+   "intro": "The bluffs are my patrol. Anyone walking them battles me first. Ranger's rules!",
+   "lose": "You can pass. Mind the cliff edge.",
+   "after": [
+    "Mr. Big's roses below the bluffs smell all the way up here on a south wind."
+   ]
+  },
+  {
+   "class": "Bird Keeper",
+   "name": "Ty",
+   "look": "man-orange-shirt",
+   "at": [
+    281.5,
+    199.5
+   ],
+   "face": "n",
+   "range": 4,
+   "party": [
+    {
+     "national": 276,
+     "level": 28
+    },
+    {
+     "national": 277,
+     "level": 29
+    }
+   ],
+   "intro": "My birds ride the wind off the bluffs like it's nothing. Can yours?",
+   "lose": "Grounded. For now.",
+   "after": [
+    "Watch the Swellow on a windy day. They hang still over the bluff's edge without beating a wing."
+   ]
+  },
+  {
+   "class": "Tuber",
+   "name": "Pip",
+   "look": "boy-cap-chubby",
+   "at": [
+    619.5,
+    376.5
+   ],
+   "face": "s",
+   "range": 4,
+   "party": [
+    {
+     "national": 183,
+     "level": 26
+    },
+    {
+     "national": 278,
+     "level": 27
+    }
+   ],
+   "intro": "I can float all the way to the sand bars! Battle me while I dry off!",
+   "lose": "I'm still wet. And I lost.",
+   "after": [
+    "My Marill's tail floats too. It's how I find it in the water."
+   ]
+  },
+  {
+   "class": "Aroma Lady",
+   "name": "Fleur",
+   "look": "woman-pink-dress",
+   "at": [
+    381.5,
+    643.5
+   ],
+   "face": "w",
+   "range": 4,
+   "party": [
+    {
+     "national": 315,
+     "level": 28
+    },
+    {
+     "national": 267,
+     "level": 29
+    }
+   ],
+   "intro": "Mr. Big lets me walk his garden if I don't pick anything. Battling isn't picking!",
+   "lose": "Not a petal out of place. Well, a few.",
+   "after": [
+    "Mr. Big talks to his roses. I've started talking to them too. They're very good listeners."
+   ]
+  }
+ ],
+ "rooms": {
+  "Slateport House Upper": {
+   "residents": [
+    {
+     "name": "Sirin's grandson",
+     "look": "boy-brown",
+     "talk": [
+      "Want to see Grandma's biscuit tin? It's full of ticket stubs. One from every Grand Festival!",
+      "Come back at night and look out our window. You can see the dome lights!"
+     ]
+    }
+   ]
+  },
+  "Slateport House Gate": {
+   "residents": [
+    {
+     "name": "Hiro's sister",
+     "look": "girl-red",
+     "talk": [
+      "Hiro rides Cycling Road to Mauville and back every morning. Says it clears his head. It really doesn't.",
+      "No bike? The gate keeper lets you through anyway now. Just watch out for the cyclists."
+     ]
+    }
+   ]
+  },
+  "Slateport House Seawall": {
+   "residents": [
+    {
+     "name": "Mrs. Gale",
+     "look": "old-woman",
+     "talk": [
+      "Looking for Gale? He'll be on the pier. Forty years in that spot and two fish to show for it.",
+      "Sorry about the smell. Jun from the market rents our back room. Seaweed, everywhere."
+     ]
+    }
+   ]
+  },
+  "Slateport House Museum Row": {
+   "residents": [
+    {
+     "name": "Sato's wife",
+     "look": "woman-blonde",
+     "talk": [
+      "My husband sells Poké Balls and he's never caught a thing. Professional detachment, he calls it.",
+      "Go see the submarine model in the museum. Locals get in free on festival days, and I'll say you're my cousin."
+     ]
+    }
+   ]
+  },
+  "Slateport House Market": {
+   "residents": [
+    {
+     "name": "Ume's son",
+     "look": "man-brown-suit",
+     "talk": [
+      "Mum's kept a stall in that square since before the fountain. I count the money. Mostly I count Antidotes.",
+      "Ponch told you about the men in red hoods? Believe him. He's not making it up, for once."
+     ]
+    }
+   ]
+  },
+  "Slateport House Quayside": {
+   "residents": [
+    {
+     "name": "Stern's first mate",
+     "look": "man-dark-suit",
+     "talk": [
+      "Looking for the Captain? He sleeps here when he works late in the yard. So, always.",
+      "[sweat] Now he wants to build a submarine. A submarine! I get seasick in the bath."
+     ]
+    }
+   ]
+  },
+  "Slateport House Terrace": {
+   "residents": [
+    {
+     "name": "Landlady Fumi",
+     "look": "woman-purple",
+     "talk": [
+      "Need a room for the Grand Festival? Sorry, the front one's taken. A lady from Petalburg. She cheers in her sleep.",
+      "If you want Mimi from upstairs, try the beach. She lives on that beach. I think she eats sand."
+     ]
+    }
+   ]
+  },
+  "Slateport House Beachfront": {
+   "residents": [
+    {
+     "name": "Tommy's father",
+     "look": "man-green-jacket",
+     "talk": [
+      "We were sailing up from Dewford when the fog came in, and we drifted onto the bars. That's the night Tommy's Marshtomp went missing.",
+      "Going out to the wreck on Route 108? Take a light, please. The passenger deck's pitch black."
+     ]
+    }
+   ]
+  },
+  "Pokémon Fan Club": {
+   "residents": [
+    {
+     "id": "slateport-fan-club-chairman",
+     "name": "Fan Club Chairman",
+     "look": "elder-cane",
+     "talk": [
+      "Oh, a guest! Do sit. Here we admire Pokémon. All of them. At length.",
+      "Let me see your Pokémon. If it's well cared for, I'll talk about it for an hour. Well, I'll do that anyway."
+     ]
+    }
+   ]
+  },
+  "Name Rater's House": {
+   "residents": [
+    {
+     "name": "Name Rater",
+     "look": "old-man",
+     "talk": [
+      "Hello! I'm the Name Rater. Does your Pokémon have a nickname yet? A good one's the start of a beautiful friendship.",
+      "Pick a name like you'd pick a contest bow. Something that suits, and then wear it proudly."
+     ]
+    }
+   ]
+  },
+  "Oceanic Museum": {
+   "residents": [
+    {
+     "name": "Museum guide",
+     "look": "woman-blue-outfit",
+     "talk": [
+      "Start down here with the currents and the tides. The deep is upstairs. Strange, I know.",
+      "Seen the submarine model in the corner? Captain Stern made it. He swears the real one will dive deeper than anything ever has."
+     ]
+    }
+   ]
+  },
+  "Slateport Contest Hall": {
+   "residents": [
+    {
+     "name": "Contest receptionist",
+     "look": "woman-pink-dress",
+     "talk": [
+      "Hi there! This is where the Hoenn Grand Festival happens. Want to practise? The stage is open today.",
+      "Collect five ribbons from contests around Hoenn and you're in the Grand Festival, right here under the dome. Think you can?"
+     ],
+     "id": "contest-receptionist-slateport",
+     "at": [
+      32,
+      51.6
+     ],
+     "face": "s"
+    },
+    {
+     "name": "Head judge",
+     "id": "contest-judge-slateport-1",
+     "look": "woman-dark-dress",
+     "talk": [
+      "[idea] I judge the whole performance: the coordinator, the Pokémon, and how well the two of them move as one.", "[?] Watching today? Sit where you can see the coordinator's face. That's where most contests are won."
+     ],
+     "face": "s",
+     "at": [
+      32,
+      18.3
+     ]
+    },
+    {
+     "name": "Contest judge",
+     "id": "contest-judge-slateport-2",
+     "look": "man-brown-suit",
+     "talk": [
+      "[happy] Remarkable! Forgive me. I practise my verdicts out loud between contests.", "[happy] A Pokémon that loves the stage shows it in the tail. Or the ears. Or all of it, if it's a Wigglytuff."
+     ],
+     "face": "s",
+     "at": [
+      28.45,
+      18.77
+     ]
+    },
+    {
+     "name": "Nurse Joy",
+     "id": "contest-judge-slateport-3",
+     "look": {
+      "body": "summer",
+      "skin": "#f6d5c5",
+      "hair": "#f03c78",
+      "outfit": "#ed8099",
+      "trim": "#ffffff",
+      "scarf": "#ffffff",
+      "height": 0,
+      "hairStyle": 2095
+     },
+     "tint": 0,
+     "talk": [
+      "[happy] When the Center can spare me, I sit on the panel here. My sister keeps the counter while I'm away.", "[?] Is your team rested for the stage? A tired Pokémon never sparkles. Pop into the Center first."
+     ],
+     "face": "s",
+     "at": [
+      35.55,
+      18.77
+     ]
+    }
+   ]
+  },
+  "Slateport Battle Tent": {
+   "residents": [
+    {
+     "name": "Tent attendant",
+     "look": "guard",
+     "talk": [
+      "Ever battled with borrowed Pokémon? That's what we do here. It's harder than it sounds.",
+      "[sweat] Sorry, we're still setting up for the season. Come back when the banners are out."
+     ]
+    }
+   ]
+  },
+  "Seashore House": {
+   "residents": [
+    {
+     "name": "Waiter Tomo",
+     "look": "young-man-8dir",
+     "talk": [
+      "Table by the window? You can watch the tubers battle while you drink.",
+      "Try Pell's lemonade. People come from Dewford for it. Between us, it's mostly sugar."
+     ]
+    }
+   ]
+  },
+  "Mr. Big's Garden House": {
+   "residents": [
+    {
+     "name": "Bellossom keeper Hana",
+     "look": "girl-bandana",
+     "talk": [
+      "I help Mr. Big with the garden. He talks to the roses, I water them. We both think we're doing the important part.",
+      "See the ribbon in the frame by the stove? Mr. Big won the Grand Festival with it, ages ago. Ask him. Actually, don't, he'll never stop."
+     ]
+    }
+   ]
+  },
+  "The Funabashi House": {
+   "residents": [
+    {
+     "name": "Captain Funabashi",
+     "id": "slateport-a-funabashi",
+     "look": "old-man",
+     "talk": [
+      "[happy] I sailed these waters for forty years and never once thought a boat should go under. Do you think Stern can do it?",
+      "Take a look at the water from the top road. Do you see the swell building out past the breakwater? I do not like it."
+     ],
+     "say": [
+      "Steady as she goes."
+     ]
+    }
+   ]
+  },
+  "The Shiomi House": {
+   "residents": [
+    {
+     "name": "Archivist Shiomi",
+     "id": "slateport-a-shiomi",
+     "look": "woman-grey-orange",
+     "talk": [
+      "[?] A label fell off a drawer of shells at the Museum and I can't tell which Clamperl it belonged to. You haven't picked one up, have you?",
+      "I carry the whole catalogue home in my head and it still won't let me sleep. Can you tell a Corphish shell from a Carvanha tooth?"
+     ]
+    }
+   ]
+  },
+  "The Nagisa House": {
+   "residents": [
+    {
+     "name": "Coordinator Nagisa",
+     "id": "slateport-a-nagisa",
+     "look": "woman-purple",
+     "talk": [
+      "[sweat] My Skitty froze on stage again. I don't want to give up on her yet. How do you calm a Pokémon who's nervous?",
+      "I'm practising my appeal right here in the living room. Would you watch one run and tell me if it's too much?"
+     ],
+     "say": [
+      "Almost time for the next contest."
+     ],
+     "pet": {
+      "national": 300,
+      "level": 14
+     }
+    }
+   ]
+  },
+  "The Tomari House": {
+   "residents": [
+    {
+     "name": "Ticket clerk Tomari",
+     "id": "slateport-a-tomari",
+     "look": "man-dark-suit",
+     "talk": [
+      "I sell the ferry tickets to Lilycove all day, and the line never shortens. Are you heading across? I can find you a seat by the rail.",
+      "[sweat] A passenger left a bag at the Harbour Terminal yesterday and it's still on my desk. Do you know who it might be?"
+     ]
+    }
+   ]
+  },
+  "The Kaigara House": {
+   "residents": [
+    {
+     "name": "Old Kaigara",
+     "id": "slateport-a-kaigara",
+     "look": "old-woman-purple",
+     "talk": [
+      "[happy] I've collected shells off the beach since I was a girl. Would you bring me a Clamperl shell if you find one down on Route 109?",
+      "My knees won't take the stairs to the shore any more. What's the beach like today?"
+     ],
+     "say": [
+      "Pearls come to those who wait."
+     ],
+     "pet": {
+      "national": 366,
+      "level": 10
+     }
+    }
+   ]
+  },
+  "The Kujira House": {
+   "residents": [
+    {
+     "name": "Grandpa Kujira",
+     "id": "slateport-a-kujira",
+     "look": "elder-bald",
+     "talk": [
+      "[!] A Wailmer came right up to the pier last night and blew a spout right over my head! Have you seen one yet?",
+      "My eyes are not what they were. Would you tell me if the Pelipper are roosting on the shipyard crane?"
+     ],
+     "say": [
+      "Listen for the whales."
+     ],
+     "pet": {
+      "national": 320,
+      "level": 12
+     }
+    }
+   ]
+  },
+  "The Ebisu House": {
+   "residents": [
+    {
+     "name": "Sailor Ebisu",
+     "id": "slateport-a-ebisu",
+     "look": "man-grey-green",
+     "talk": [
+      "Mr. Briney's boat is due in from Dewford and I'm waiting on a letter from my brother. Have you seen it tie up at the pier?",
+      "[?] Do you know what time the Tidal sails? I'd like to see my daughter off."
+     ],
+     "say": [
+      "Any word from Dewford?"
+     ]
+    },
+    {
+     "name": "Mrs. Ebisu",
+     "id": "slateport-a-ebisu-wife",
+     "look": "woman-dark-dress",
+     "talk": [
+      "He's been watching the harbour from that window since breakfast. Could you go and check the pier for him?", "[happy] If Mr. Briney's boat is in, tell him there's a letter waiting. That'll put a smile on my husband's face."
+     ]
+    }
+   ]
+  },
+  "The Kamome House": {
+   "residents": [
+    {
+     "name": "Gull-feeder Chiyo",
+     "id": "slateport-b-chiyo",
+     "look": "old-woman-purple",
+     "talk": [
+      "[happy] The Wingull know my window and they all come at breakfast. Would you spare a crust for them on your way down to the beach?",
+      "The Pelipper that sits on the roof next door is getting bold. I hope he doesn't take my washing again."
+     ],
+     "say": [
+      "Shoo, shoo, you greedy things."
+     ],
+     "pet": {
+      "national": 278,
+      "level": 10
+     }
+    }
+   ]
+  },
+  "The Ikari House": {
+   "residents": [
+    {
+     "name": "Deckhand Joji",
+     "id": "slateport-b-joji",
+     "look": "man-green-jacket",
+     "talk": [
+      "I'm on the Lilycove ferry this week, and the sea is flat as a plate. Are you heading out on her today?",
+      "[sweat] A lady left her parasol on the deck and I've been carrying it around for days. Do you know anyone who's missing one?"
+     ],
+     "say": [
+      "All aboard!"
+     ]
+    }
+   ]
+  },
+  "The Hokuto House": {
+   "residents": [
+    {
+     "name": "Shell-seller Rina",
+     "id": "slateport-b-rina",
+     "look": "woman-brown",
+     "talk": [
+      "I string Clamperl shells at my stall by the market. Would you like one for the one you love, or for yourself?",
+      "[?] Do you ever find a pearl in a shell? I check every single one I open, just in case."
+     ],
+     "say": [
+      "Sea-glass, shells, trinkets!"
+     ]
+    }
+   ]
+  },
+  "The Uminoya House": {
+   "residents": [
+    {
+     "name": "Old Sailor Genzo",
+     "id": "slateport-b-genzo",
+     "look": "old-man",
+     "talk": [
+      "I spent my life on boats and now I can't stop looking at the harbour from this chair. Will you tell me which ships are in today?",
+      "Mr. Briney's little boat comes in from Dewford most mornings. I wish I could take another trip out with him."
+     ],
+     "say": [
+      "Mind your sea legs."
+     ]
+    }
+   ]
+  },
+  "The Arashi House": {
+   "residents": [
+    {
+     "name": "Sailor Ryo",
+     "id": "slateport-b-ryo",
+     "look": "man-red-vest",
+     "talk": [
+      "[happy] Two weeks' leave and I've no idea what to do on land! Where would you eat first in the market?",
+      "My mother keeps feeding me fish stew. Will you come by and help me finish it?"
+     ],
+     "say": [
+      "Home at last!"
+     ]
+    }
+   ]
+  },
+  "The Kaizu House": {
+   "residents": [
+    {
+     "name": "Beachcomber Sachi",
+     "id": "slateport-b-sachi",
+     "look": "backpacker",
+     "talk": [
+      "I walk the tide line on the Route 109 beach every dawn. Have you found anything strange washed up lately?",
+      "[idea] Last week it was a rusty brass wheel, and I can't stop wondering what ship it came off. Could you keep an eye out for others?"
+     ],
+     "say": [
+      "What's the tide brought today?"
+     ]
+    }
+   ]
+  },
+  "The Sango House": {
+   "residents": [
+    {
+     "name": "Mei",
+     "id": "slateport-b-mei",
+     "look": "girl-pigtails",
+     "talk": [
+      "[happy] My Azurill bounces all the way to the pier and back. Would you like to see it try to catch a Wingull?",
+      "Mama says I can't go on the ferry alone. Will you tell me what Lilycove is like when you get there?"
+     ],
+     "say": [
+      "Bounce, bounce!"
+     ],
+     "pet": {
+      "national": 298,
+      "level": 8
+     }
+    }
+   ]
+  },
+  "The Asahi House": {
+   "residents": [
+    {
+     "name": "Harbour pilot Mori",
+     "id": "slateport-b-mori",
+     "look": "man-dark-suit",
+     "talk": [
+      "I guide the big ships in past the breakwater. Have you watched the S.S. Tidal come in? It's a sight worth seeing.",
+      "[sweat] A crowd in strange red uniforms stood on the quay last month, watching the ships. Did you see them too?"
+     ],
+     "say": [
+      "Steady at the wheel."
+     ]
+    }
+   ]
+  },
+  "The Yunagi House": {
+   "residents": [
+    {
+     "name": "Net-mender Taka",
+     "id": "slateport-b-taka",
+     "look": "elder-cane",
+     "talk": [
+      "My eyes are going, but my hands still know a net. Would you hold the end for me while I tie it off?",
+      "The Corphish chew through the corners every night, and the boys won't help me patch them. Do you know someone who would?"
+     ],
+     "say": [
+      "Hold it steady, dear."
+     ]
+    }
+   ]
+  },
+  "The Hamakaze House": {
+   "residents": [
+    {
+     "name": "Mrs. Hamakaze",
+     "id": "slateport-b-hamakaze",
+     "look": "woman-apron",
+     "talk": [
+      "I bake sweet buns for the market stalls before dawn. Would you try one while it's warm?",
+      "My son runs off to the shipyard to watch the submarine being built. Could you tell him lunch is ready?"
+     ],
+     "say": [
+      "Buns, still warm!"
+     ]
+    },
+    {
+     "name": "Kenta",
+     "id": "slateport-b-kenta",
+     "look": "boy-chubby-blond",
+     "talk": [
+      "[!] They're building a real submarine at Stern's Shipyard! Do you think they'll let me go inside once it's finished?",
+      "I climbed up to see the hull and got caught. Mum's going to hear about it. Will you not tell her?"
+     ],
+     "say": [
+      "Submarine!"
+     ]
+    }
+   ]
+  },
+  "The Sazanami House": {
+   "residents": [
+    {
+     "name": "Shipwright Kuroda",
+     "id": "slateport-b-kuroda",
+     "look": "hiker",
+     "talk": [
+      "I've been pounding rivets at Stern's yard all week. Would you tell me if you hear the hull ring true when you walk by?",
+      "[sweat] The Aqua folk who came looking for the Museum's parts left the whole town uneasy. Have you heard whether they're gone for good?"
+     ],
+     "say": [
+      "Hammer and rivets!"
+     ]
+    }
+   ]
+  },
+  "The Natsumi House": {
+   "residents": [
+    {
+     "name": "Fisher Natsu",
+     "id": "slateport-b-natsu",
+     "look": "woman-blue-outfit",
+     "talk": [
+      "I fish off the pier at dusk, and the Marill come up to see what I've caught. Would you like to try the rod?",
+      "[happy] My husband teases that I talk to the Wailmer. Do you think they can hear me?"
+     ],
+     "say": [
+      "Catch of the day!"
+     ],
+     "pet": {
+      "national": 320,
+      "level": 15
+     }
+    },
+    {
+     "name": "Husband Shun",
+     "id": "slateport-b-shun",
+     "look": "man-brown-suit",
+     "talk": [
+      "I keep the books for the market's fish stalls. Would you tell my wife she's late again for supper?", "[sweat] She forgets the time when the Marill come up. I've started bringing supper to the pier instead."
+     ]
+    }
+   ]
+  }
+ }
+}

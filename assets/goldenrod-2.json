@@ -1,0 +1,4054 @@
+{
+ "about": "People of the goldenrod region (content/world/goldenrod.json): Goldenrod City on its terraces, Bonitaville on Olivine Bay, Routes 34 to 37, the National Park, Ursaring Hollow and Bell Quarry. Format: docs/content/townsfolk.md. With the anime places: Bonitaville, Way Away Island, the Pokéathlon Dome and the Pokémon Jujitsu Academy.",
+ "spots": {
+  "pc-door": [
+   425.1,
+   513
+  ],
+  "mart-door": [
+   456.5,
+   503.9
+  ],
+  "flower-door": [
+   503,
+   514.1
+  ],
+  "bike-door": [
+   519,
+   514.1
+  ],
+  "game-door": [
+   367,
+   479.8
+  ],
+  "dept-door": [
+   546.6,
+   480.6
+  ],
+  "rater-door": [
+   578.6,
+   478
+  ],
+  "station-door": [
+   644.2,
+   361.2
+  ],
+  "rise-door": [
+   632,
+   501.5
+  ],
+  "terrace-door": [
+   668,
+   501.5
+  ],
+  "dojo-door": [
+   247.5,
+   456
+  ],
+  "boni-pc-door": [
+   163.1,
+   638.9
+  ],
+  "boni-mart-door": [
+   233,
+   639.1
+  ],
+  "harbour-door": [
+   185.2,
+   691.1
+  ],
+  "fishing-door": [
+   171.8,
+   691.1
+  ],
+  "plaza": [
+   476,
+   516.5
+  ],
+  "plaza-west": [
+   446,
+   544.5
+  ],
+  "plaza-east": [
+   504,
+   532
+  ],
+  "street-west": [
+   392,
+   494
+  ],
+  "street-mid": [
+   492,
+   494
+  ],
+  "street-east": [
+   588,
+   494
+  ],
+  "radio-top": [
+   478,
+   448
+  ],
+  "gym-yard": [
+   346,
+   577
+  ],
+  "game-front": [
+   367,
+   486
+  ],
+  "dept-front": [
+   546.6,
+   484.6
+  ],
+  "forecourt": [
+   648.5,
+   373.5
+  ],
+  "platform": [
+   686,
+   365
+  ],
+  "station-walk": [
+   632.5,
+   411.5
+  ],
+  "rise-yard": [
+   649.5,
+   535.5
+  ],
+  "terrace-yard": [
+   684,
+   540
+  ],
+  "dome-plaza": [
+   584.5,
+   601
+  ],
+  "harbour": [
+   330,
+   668
+  ],
+  "dojo-yard": [
+   276,
+   482
+  ],
+  "park-gate": [
+   299.5,
+   362.5
+  ],
+  "park-lawn": [
+   316.5,
+   181.5
+  ],
+  "boni-square": [
+   200,
+   658.5
+  ],
+  "boni-pier": [
+   200,
+   724
+  ],
+  "boni-garden": [
+   251,
+   684
+  ],
+  "boni-road": [
+   110,
+   704
+  ],
+  "daycare-yard": [
+   551,
+   790
+  ],
+  "daycare-door": [
+   539.75,
+   775
+  ],
+  "route37-bench": [
+   592,
+   200
+  ],
+  "sunny-rt37": [
+   604,
+   200
+  ],
+  "radio-door": [
+   466.8,
+   440.2
+  ],
+  "th5-door": [
+   504.0,
+   485.0
+  ],
+  "th22-door": [
+   420.5,
+   539.0
+  ],
+  "th33-door": [
+   457.5,
+   569.0
+  ],
+  "h1-door": [
+   422.0,
+   452.0
+  ],
+  "th14-door": [
+   512.3,
+   453.1
+  ],
+  "th27-door": [
+   571.5,
+   567.5
+  ],
+  "th10-door": [
+   406.0,
+   594.0
+  ],
+  "h8-door": [
+   425.5,
+   567.0
+  ],
+  "th31-door": [
+   396.5,
+   567.0
+  ],
+  "bc7-door": [
+   121.8,
+   669.1
+  ],
+  "bc4-door": [
+   263,
+   637.7
+  ],
+  "bc2-door": [
+   147,
+   638.1
+  ],
+  "bc10-door": [
+   152,
+   668.9
+  ],
+  "bc13-door": [
+   131.5,
+   619.2
+  ],
+  "bc6-door": [
+   156.7,
+   690.8
+  ],
+  "bc11-door": [
+   119.8,
+   638.5
+  ],
+  "dojo-door2": [
+   247.5,
+   456.5
+  ],
+  "depot-door": [
+   717.5,
+   528
+  ],
+  "air-door": [
+   656.0,
+   532.0
+  ]
+ },
+ "people": [
+  {
+   "name": "Contest officer Hal",
+   "id": "park-contest-officer",
+   "look": "guard",
+   "home": "dojo-door",
+   "day": [
+    {
+     "at": 6,
+     "to": "park-gate"
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Here for the Bug-Catching Contest? It's on in the park twice a day. Come and see me while the desk's open and I'll sign you up.", "[?] Bring your strongest Pokémon. The best catches in that park are bigger than they look from the path."
+   ],
+   "say": [
+    "Bug-Catching Contest! Entries at the park gate!"
+   ]
+  },
+  {
+   "name": "DJ Mary",
+   "id": "dj-mary",
+   "look": "woman-pink-dress",
+   "home": "station-door",
+   "day": [
+    {
+     "at": 8,
+     "to": "radio-top",
+     "roam": 5
+    },
+    {
+     "at": 12,
+     "to": "plaza",
+     "roam": 6
+    },
+    {
+     "at": 14,
+     "to": "radio-top",
+     "roam": 5
+    },
+    {
+     "at": 21,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[happy] Hi, hi! It's DJ Mary! Have you been up to the top of the Radio Tower yet? Best view in Goldenrod, I promise.",
+    "Got any gossip for me? I'm on every evening. If a Miltank gets loose downtown, I want to be the first one telling Johto!"
+   ],
+   "say": [
+    "Testing, testing...",
+    "You're listening to DJ Mary!",
+    "Ooh, that would make a good story."
+   ],
+   "emotes": [
+    "music",
+    "happy"
+   ]
+  },
+  {
+   "name": "Station Master Ueda",
+   "id": "station-master-ueda",
+   "look": "man-dark-suit",
+   "home": "station-door",
+   "day": [
+    {
+     "at": 6,
+     "to": "platform",
+     "roam": 4
+    },
+    {
+     "at": 11,
+     "to": "forecourt",
+     "roam": 5
+    },
+    {
+     "at": 13,
+     "to": "platform",
+     "roam": 4
+    },
+    {
+     "at": 22,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Riding the Magnet Train? It goes east from this platform to Violet, then on and on, all the way to Saffron.",
+    "It floats on magnets, you know. Never touches the rails. I've ridden it a thousand times and I still hold the handrail.",
+    "Got a Rail Pass? Then you ride free. Otherwise it's three hundred a stop, and exact change makes my day."
+   ],
+   "say": [
+    "Mind the gap!",
+    "Next train shortly.",
+    "All aboard, nearly."
+   ],
+   "emotes": [
+    "idea"
+   ]
+  },
+  {
+   "name": "Commuter Rika",
+   "look": "woman-blue-outfit",
+   "home": "rise-door",
+   "day": [
+    {
+     "at": 7,
+     "to": "forecourt",
+     "roam": 6
+    },
+    {
+     "at": 9,
+     "to": "dept-front",
+     "roam": 6
+    },
+    {
+     "at": 13,
+     "to": "plaza-east",
+     "roam": 6
+    },
+    {
+     "at": 18,
+     "to": "platform",
+     "roam": 3
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[sweat] Saffron again. An hour staring out of the window, then a whole day of meetings. Twice a week!",
+    "Stay on the station terrace till dusk. The Radio Tower's lights come on one floor at a time. It's the best part of my day."
+   ],
+   "say": [
+    "Running late!",
+    "Where did I put my pass..."
+   ],
+   "emotes": [
+    "sweat"
+   ]
+  },
+  {
+   "name": "Shopper Tomoe",
+   "pet": {"national": 209, "level": 15},
+   "look": "woman-blonde",
+   "home": "terrace-door",
+   "day": [
+    {
+     "at": 9,
+     "to": "dept-front",
+     "roam": 6
+    },
+    {
+     "at": 12,
+     "to": "plaza-west",
+     "roam": 4
+    },
+    {
+     "at": 13,
+     "to": "plaza",
+     "roam": 8
+    },
+    {
+     "at": 17,
+     "to": "plaza-east",
+     "roam": 4
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Have you been up all six floors of the Department Store? Try a Moomoo Milk from the rooftop. Best view in the city to drink it.",
+    "Want a tip? The TM Corner on 5F has Return and Frustration at the weekend. Get there early."
+   ],
+   "say": [
+    "Sale, sale, sale!",
+    "Oh, that's cute."
+   ],
+   "emotes": [
+    "heart",
+    "happy"
+   ]
+  },
+  {
+   "name": "Florist Sakura",
+   "pet": {"national": 182, "level": 20},
+   "look": "woman-apron",
+   "home": "flower-door",
+   "day": [
+    {
+     "at": 8,
+     "to": "plaza-east",
+     "roam": 5
+    },
+    {
+     "at": 12,
+     "to": "plaza",
+     "roam": 6
+    },
+    {
+     "at": 15,
+     "to": "plaza-east",
+     "roam": 5
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Need flowers? My shop was on this square before the Radio Tower went up, and I've wrapped half the bouquets in Goldenrod.",
+    "Ever see the Sunkern on Route 34? They all face the sun. I turn my flowers the same way. They look happier, don't they?"
+   ],
+   "say": [
+    "Fresh flowers!",
+    "Smell that?"
+   ],
+   "emotes": [
+    "heart"
+   ]
+  },
+  {
+   "name": "Bike Mechanic Kaito", "shop": "goldenrod-bike-shop",
+   "look": "man-orange-jacket",
+   "home": "bike-door",
+   "day": [
+    {
+     "at": 9,
+     "to": "street-mid",
+     "roam": 6
+    },
+    {
+     "at": 12,
+     "to": "plaza-east",
+     "roam": 5
+    },
+    {
+     "at": 14,
+     "to": "street-mid",
+     "roam": 6
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Riding a bike here? You'll love the streets and hate the stairs. Three levels, and every one's got steps.",
+    "When the city gets too loud I ride Route 34. It's flat all the way to the forest. You should try it."
+   ],
+   "say": [
+    "Chain needs oil.",
+    "Ring ring!"
+   ],
+   "emotes": [
+    "idea"
+   ]
+  },
+  {
+   "name": "Game Corner Regular Taku",
+   "look": "man-suit-blond",
+   "home": "game-door",
+   "day": [
+    {
+     "at": 10,
+     "to": "game-front",
+     "roam": 5
+    },
+    {
+     "at": 13,
+     "to": "street-west",
+     "roam": 6
+    },
+    {
+     "at": 15,
+     "to": "game-front",
+     "roam": 5
+    },
+    {
+     "at": 22,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Fancy a go in the Game Corner? The machines don't care how good a trainer you are. That's why I like them.",
+    "I dropped my lucky coin on the steps by the Gym once, and some kid brought it right back. Goldenrod people are all right."
+   ],
+   "say": [
+    "Feeling lucky...",
+    "One more spin."
+   ],
+   "emotes": [
+    "sweat",
+    "happy"
+   ]
+  },
+  {
+   "name": "Gym Fan Nana",
+   "look": "girl-pinktop",
+   "home": "pc-door",
+   "day": [
+    {
+     "at": 9,
+     "to": "gym-yard",
+     "roam": 5
+    },
+    {
+     "at": 12,
+     "to": "plaza-west",
+     "roam": 6
+    },
+    {
+     "at": 15,
+     "to": "gym-yard",
+     "roam": 5
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[happy] Have you seen Whitney's Miltank do Rollout? Round and round and round, and then BOOM, you're flat on the stage!",
+    "Lost to Whitney? Everyone says it isn't fair. Then they go train and come back. That's the whole point, isn't it?"
+   ],
+   "when": [
+    {
+     "if": "badge.plain",
+     "talk": [
+      "[!] You got the Plain Badge! Did Whitney cry? She always cries. Then she laughs, and then she's off again."
+     ]
+    }
+   ],
+   "say": [
+    "Go, Whitney!",
+    "Miltank, Miltank!"
+   ],
+   "emotes": [
+    "heart",
+    "music"
+   ]
+  },
+  {
+   "name": "Old Rui",
+   "look": "elder-cane",
+   "home": "rater-door",
+   "day": [
+    {
+     "at": 8,
+     "to": "street-east",
+     "roam": 4
+    },
+    {
+     "at": 11,
+     "to": "radio-top",
+     "roam": 4
+    },
+    {
+     "at": 15,
+     "to": "street-east",
+     "roam": 4
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Hear that hum from the Radio Tower hill? When I was a boy there were goats up there.",
+    "Have you named your Pokémon properly? The Name Rater lives just there. A good name makes them stand taller."
+   ],
+   "say": [
+    "Hm, hm.",
+    "Back in my day..."
+   ],
+   "emotes": [
+    "idea"
+   ]
+  },
+  {
+   "name": "Courier Jiro",
+   "look": "young-man",
+   "home": "mart-door",
+   "day": [
+    {
+     "at": 7,
+     "to": "street-west",
+     "roam": 8
+    },
+    {
+     "at": 10,
+     "to": "street-east",
+     "roam": 8
+    },
+    {
+     "at": 13,
+     "to": "harbour",
+     "roam": 6
+    },
+    {
+     "at": 16,
+     "to": "forecourt",
+     "roam": 6
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[sweat] Harbour up to downtown, downtown up to the station. All stairs, every parcel. Look at these legs.",
+    "Going down to the harbour? Take the tunnel under the bluff from the plaza. The lamps in the middle are out, but it saves you a lot of steps."
+   ],
+   "say": [
+    "Coming through!",
+    "Special delivery!"
+   ],
+   "emotes": [
+    "alert"
+   ]
+  },
+  {
+   "name": "Dock Worker Goro",
+   "look": "man-grey-green",
+   "home": "pc-door",
+   "day": [
+    {
+     "at": 6,
+     "to": "harbour",
+     "roam": 6
+    },
+    {
+     "at": 12,
+     "to": "plaza-west",
+     "roam": 5
+    },
+    {
+     "at": 13,
+     "to": "harbour",
+     "roam": 6
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Mind the crates! Every boat on Olivine Bay ties up here sooner or later, and they all bring crates.",
+    "If you go along the shore road to Bonitaville, they'll say their fish is better than ours. They're right. Don't tell them I said so."
+   ],
+   "say": [
+    "Heave!",
+    "Tide is turning."
+   ],
+   "emotes": [
+    "sweat"
+   ]
+  },
+  {
+   "name": "Athlete Mio",
+   "pet": {"national": 190, "level": 20},
+   "look": "girl-ponytail",
+   "home": "terrace-door",
+   "day": [
+    {
+     "at": 6,
+     "to": "dome-plaza",
+     "roam": 8
+    },
+    {
+     "at": 11,
+     "to": "street-mid",
+     "roam": 6
+    },
+    {
+     "at": 14,
+     "to": "dome-plaza",
+     "roam": 8
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Come and train at the Pokéathlon Dome! It opens at dawn. My Aipom runs the hurdles faster than I can.",
+    "It's not just about who's strongest. Speed, stamina, jump, power, skill. Then snacks!"
+   ],
+   "say": [
+    "One more lap!",
+    "Hup, hup!"
+   ],
+   "emotes": [
+    "happy"
+   ]
+  },
+  {
+   "name": "Sensei Hara",
+   "id": "sensei-hara",
+   "look": "old-man-bald",
+   "home": "dojo-door",
+   "day": [
+    {
+     "at": 6,
+     "to": "dojo-yard",
+     "roam": 5
+    },
+    {
+     "at": 12,
+     "to": "dojo-yard",
+     "roam": 4
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "A new student? Good. At this Academy, you learn to fall before you learn to throw.",
+    "A boy once ran off my mats because a Spinarak walked across them. Fear teaches too. It's just slow about it."
+   ],
+   "say": [
+    "Bow in.",
+    "Again.",
+    "Breathe."
+   ],
+   "emotes": [
+    "idea"
+   ]
+  },
+  {
+   "name": "Student Aiko",
+   "pet": {"national": 66, "level": 18},
+   "look": "girl-red",
+   "home": "dojo-door",
+   "day": [
+    {
+     "at": 7,
+     "to": "dojo-yard",
+     "roam": 6
+    },
+    {
+     "at": 13,
+     "to": "park-gate",
+     "roam": 6
+    },
+    {
+     "at": 16,
+     "to": "dojo-yard",
+     "roam": 6
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Sensei says my Pokémon and I move like one body. Then I trip on the mat. We're working on it.",
+    "[sweat] I train in the park up the road to get used to Bug Pokémon. I still squeak every time."
+   ],
+   "say": [
+    "Hi-yah!",
+    "Eep, a bug!"
+   ],
+   "emotes": [
+    "sweat",
+    "happy"
+   ]
+  },
+  {
+   "name": "Warden Kiri",
+   "pet": {"national": 58, "level": 25},
+   "id": "warden-kiri",
+   "look": "guard",
+   "home": "dojo-door",
+   "day": [
+    {
+     "at": 7,
+     "to": "park-gate",
+     "roam": 4
+    },
+    {
+     "at": 12,
+     "to": "park-lawn",
+     "roam": 6
+    },
+    {
+     "at": 15,
+     "to": "park-gate",
+     "roam": 4
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Off to the National Park? It's down in the bowl past this gate. Lawns, the pond, pines all round the rim, and more Bug Pokémon than you can count.",
+    "Stay on the paths on the way down, please. The rim's a cliff, and the cliff doesn't care how good you are."
+   ],
+   "say": [
+    "Keep to the path.",
+    "Lovely day for bugs."
+   ],
+   "emotes": [
+    "alert"
+   ]
+  },
+  {
+   "name": "Hiker Tobei",
+   "pet": {"national": 74, "level": 22},
+   "id": "hiker-tobei",
+   "look": "hiker",
+   "home": "station-door",
+   "day": [
+    {
+     "at": 7,
+     "to": "route37-bench",
+     "roam": 6
+    },
+    {
+     "at": 16,
+     "to": "forecourt",
+     "roam": 5
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Shh. See that round hollow west of the road? Ursaring Hollow. The bears come and go through a hole in the far wall, and the cubs nap in the moss.",
+    "Sit with me a bit. Listen before you look. You'll learn more about them that way."
+   ],
+   "say": [
+    "Hear that?",
+    "Quiet now..."
+   ],
+   "emotes": [
+    "question"
+   ]
+  },
+  {
+   "name": "Day Care Grandpa Ken",
+   "id": "daycare@route-34",
+   "look": "old-man",
+   "home": "daycare-door",
+   "day": [
+    {
+     "at": 7,
+     "to": "daycare-yard",
+     "roam": 6
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Need someone to mind your Pokémon? My wife and I run the Day Care here on Route 34. She raises them, I chase them.",
+    "[sweat] A Snubbull got out last week and followed a lady all the way to the Department Store. She bought it a scarf!"
+   ],
+   "say": [
+    "Hey, come back!",
+    "Easy, easy."
+   ],
+   "emotes": [
+    "sweat"
+   ]
+  },
+  {
+   "name": "Boatman Sho",
+   "id": "boatman-sho",
+   "look": "man-red-vest",
+   "home": "harbour-door",
+   "day": [
+    {
+     "at": 6,
+     "to": "boni-pier",
+     "roam": 4
+    },
+    {
+     "at": 12,
+     "to": "boni-square",
+     "roam": 5
+    },
+    {
+     "at": 14,
+     "to": "boni-pier",
+     "roam": 4
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Want to go to Way Away Island? At low water you can walk the causeway past my pier. At high water, you wait for me.",
+    "Nobody lives out there. But the old folk say, on clear nights, something sings out on the sand. Want to go and listen?"
+   ],
+   "say": [
+    "Tide is out!",
+    "Boat leaves when it leaves."
+   ],
+   "emotes": [
+    "idea"
+   ]
+  },
+  {
+   "name": "Fisher Nami",
+   "look": "woman-blue-ponytail",
+   "home": "fishing-door",
+   "day": [
+    {
+     "at": 5,
+     "to": "boni-pier",
+     "roam": 3
+    },
+    {
+     "at": 11,
+     "to": "boni-garden",
+     "roam": 6
+    },
+    {
+     "at": 15,
+     "to": "boni-pier",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[angry] That Remoraid just shot me again! And my lunch!",
+    "Wading out by the island? Watch for the Corsola in the shallows. Pretty, but they hurt if you step on them barefoot."
+   ],
+   "say": [
+    "Bite, bite...",
+    "Got one!"
+   ],
+   "emotes": [
+    "happy"
+   ]
+  },
+  {
+   "name": "Innkeeper Hoshi",
+   "look": "woman-brown",
+   "home": "boni-pc-door",
+   "day": [
+    {
+     "at": 8,
+     "to": "boni-square",
+     "roam": 6
+    },
+    {
+     "at": 13,
+     "to": "boni-garden",
+     "roam": 6
+    },
+    {
+     "at": 17,
+     "to": "boni-square",
+     "roam": 6
+    },
+    {
+     "at": 21,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Welcome! Hungry? Ours is the best fish on Olivine Bay. Goldenrod will argue with you, but they'll know it's true.",
+    "Which way are you headed? West's Olivine, east's the city. We like being right in the middle, just quieter."
+   ],
+   "say": [
+    "Welcome!",
+    "Fresh catch today."
+   ],
+   "emotes": [
+    "heart"
+   ]
+  },
+  {
+   "name": "Kid Umi",
+   "pet": {"national": 183, "level": 12},
+   "look": "kid-explorer",
+   "home": "harbour-door",
+   "day": [
+    {
+     "at": 9,
+     "to": "boni-garden",
+     "roam": 8
+    },
+    {
+     "at": 12,
+     "to": "boni-square",
+     "roam": 8
+    },
+    {
+     "at": 15,
+     "to": "boni-road",
+     "roam": 6
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[happy] I went all the way to Way Away Island by myself! Well, my Marill walked. I rode.",
+    "[!] Have you been to the cape south of the city? The sand drops right into deep water, and something big swims there. I saw a fin! I think."
+   ],
+   "say": [
+    "Race you!",
+    "Marill, wait!"
+   ],
+   "emotes": [
+    "happy",
+    "question"
+   ]
+  },
+  {
+   "id": "sunny-of-sunday",
+   "name": "Sunny",
+   "look": "boy-blond",
+   "home": "sunny-rt37",
+   "day": [
+    {
+     "at": 0,
+     "to": "sunny-rt37",
+     "in": true
+    },
+    {
+     "at": 8,
+     "to": "sunny-rt37",
+     "roam": 3,
+     "days": [
+      0
+     ]
+    },
+    {
+     "at": 19,
+     "to": "sunny-rt37",
+     "in": true
+    }
+   ],
+   "talk": [
+    "Sunday! That's me, Sunny. Did you meet all my brothers and sisters? Monica, Tuscany, Wesley, Arthur, Frieda and Santos?", "[happy] If you found all of them, you're a better finder than Mum. She always loses Arthur."
+   ],
+   "say": [
+    "Sunday again. My favourite."
+   ],
+   "gift": {
+    "item": "magnet",
+    "ask": "This Magnet's for you. See you next Sunday!",
+    "done": "There. Tell the others I said hello."
+   }
+  },
+  {
+   "name": "Technician Daigo",
+   "look": "man-grey-green",
+   "home": "radio-door",
+   "day": [
+    {
+     "at": 8,
+     "to": "radio-top",
+     "roam": 4
+    },
+    {
+     "at": 12,
+     "to": "plaza",
+     "roam": 6
+    },
+    {
+     "at": 15,
+     "to": "radio-top",
+     "roam": 4
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[sweat] Somebody keeps tripping the lift at the Radio Tower, and it's always on my shift. I think it's the Sunday crowd.",
+    "If you hear a hum on the hill, that's us, not a ghost. I get that question a lot."
+   ],
+   "say": [
+    "Cable's loose again."
+   ],
+   "emotes": [
+    "sweat"
+   ]
+  },
+  {
+   "name": "Baker Mei",
+   "look": "woman-apron",
+   "home": "th5-door",
+   "day": [
+    {
+     "at": 6,
+     "to": "street-mid",
+     "roam": 5
+    },
+    {
+     "at": 11,
+     "to": "plaza",
+     "roam": 6
+    },
+    {
+     "at": 15,
+     "to": "street-mid",
+     "roam": 5
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Bread's still warm, if you can find my stall. Last week a Sentret took a whole loaf and left me a pebble.",
+    "The people on this street all want rolls at the same hour. I'd love to know why."
+   ],
+   "say": [
+    "Fresh bread!",
+    "Mind your fingers."
+   ],
+   "emotes": [
+    "happy"
+   ],
+   "pet": {
+    "national": 161,
+    "level": 10
+   }
+  },
+  {
+   "name": "Schoolboy Ren",
+   "look": "boy-brown",
+   "home": "th22-door",
+   "day": [
+    {
+     "at": 8,
+     "to": "plaza-west",
+     "roam": 6
+    },
+    {
+     "at": 12,
+     "to": "gym-yard",
+     "roam": 6
+    },
+    {
+     "at": 16,
+     "to": "plaza-west",
+     "roam": 6
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[happy] I'm going to battle Whitney one day. Her Miltank's too fast, but I have a plan. It's a secret.",
+    "I get lost between the terraces. Every staircase looks like the last one."
+   ],
+   "say": [
+    "Wait up!",
+    "Almost late!"
+   ],
+   "emotes": [
+    "happy",
+    "question"
+   ],
+   "pet": {
+    "national": 19,
+    "level": 10
+   }
+  },
+  {
+   "name": "Kimi",
+   "look": "girl-orange",
+   "home": "th33-door",
+   "day": [
+    {
+     "at": 9,
+     "to": "plaza",
+     "roam": 6
+    },
+    {
+     "at": 13,
+     "to": "dept-front",
+     "roam": 6
+    },
+    {
+     "at": 17,
+     "to": "plaza",
+     "roam": 6
+    },
+    {
+     "at": 21,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "My friend's Snubbull is the fiercest thing in the city, until it sees a biscuit.",
+    "[heart] The Department Store has a rooftop with benches. I could stay there all day."
+   ],
+   "say": [
+    "Hee hee!"
+   ],
+   "emotes": [
+    "heart"
+   ]
+  },
+  {
+   "name": "Retiree Mr. Fuji",
+   "look": "old-man",
+   "home": "h1-door",
+   "day": [
+    {
+     "at": 7,
+     "to": "street-west",
+     "roam": 4
+    },
+    {
+     "at": 11,
+     "to": "radio-top",
+     "roam": 4
+    },
+    {
+     "at": 15,
+     "to": "street-west",
+     "roam": 4
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Sit with me a minute. My legs want a rest, and I never get to talk to young folk.",
+    "I've watched this city go from three streets to three levels. The pigeons are the same, at least."
+   ],
+   "say": [
+    "Hm, hm.",
+    "Nice day for a bench."
+   ],
+   "emotes": [
+    "idea"
+   ]
+  },
+  {
+   "name": "Milkman Gen",
+   "look": "man-orange-shirt",
+   "home": "th14-door",
+   "day": [
+    {
+     "at": 5,
+     "to": "street-mid",
+     "roam": 6
+    },
+    {
+     "at": 9,
+     "to": "street-east",
+     "roam": 6
+    },
+    {
+     "at": 13,
+     "to": "plaza-east",
+     "roam": 6
+    },
+    {
+     "at": 17,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[sweat] Miltank milk goes off in a day, so I'm always running. Whitney's herd gives more than the shops can hold.",
+    "Don't tell her, but I've had my eye on that Miltank, myself."
+   ],
+   "say": [
+    "Fresh milk!"
+   ],
+   "emotes": [
+    "sweat"
+   ]
+  },
+  {
+   "name": "Jogger Saki",
+   "look": "woman-grey-orange",
+   "home": "th27-door",
+   "day": [
+    {
+     "at": 6,
+     "to": "dome-plaza",
+     "roam": 8
+    },
+    {
+     "at": 10,
+     "to": "street-east",
+     "roam": 6
+    },
+    {
+     "at": 14,
+     "to": "dome-plaza",
+     "roam": 8
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[happy] Three laps of the Dome plaza before breakfast. My Aipom does four. It cheats; it uses its tail.",
+    "If you see me stopped, I'm not tired. I'm admiring the view."
+   ],
+   "say": [
+    "Left, right, left!",
+    "Keep up!"
+   ],
+   "emotes": [
+    "happy"
+   ],
+   "pet": {
+    "national": 190,
+    "level": 10
+   }
+  },
+  {
+   "name": "Tourist Mr. Haga",
+   "look": "man-brown-suit",
+   "home": "th10-door",
+   "day": [
+    {
+     "at": 9,
+     "to": "plaza",
+     "roam": 6
+    },
+    {
+     "at": 12,
+     "to": "dept-front",
+     "roam": 6
+    },
+    {
+     "at": 16,
+     "to": "platform",
+     "roam": 4
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Which floor has the rooftop? Everyone says go to the rooftop, and I keep ending up in the basement.",
+    "I came for one day, and now it's day four. The Game Corner's fault, I think."
+   ],
+   "say": [
+    "Excuse me!",
+    "Is this the way?"
+   ],
+   "emotes": [
+    "question"
+   ]
+  },
+  {
+   "name": "Student Kei",
+   "look": "young-man",
+   "home": "h8-door",
+   "day": [
+    {
+     "at": 8,
+     "to": "plaza-west",
+     "roam": 6
+    },
+    {
+     "at": 13,
+     "to": "gym-yard",
+     "roam": 6
+    },
+    {
+     "at": 18,
+     "to": "street-west",
+     "roam": 6
+    },
+    {
+     "at": 22,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I'm studying Pokémon contests at the Dome. My Marill is a better athlete than I am.",
+    "[sweat] Pass me a sandwich if you have one. I forgot lunch, and the Dome's cafe has a queue."
+   ],
+   "say": [
+    "Study, study..."
+   ],
+   "emotes": [
+    "sweat"
+   ],
+   "pet": {
+    "national": 183,
+    "level": 10
+   }
+  },
+  {
+   "name": "Aoi",
+   "look": "woman-blue-outfit",
+   "home": "th31-door",
+   "day": [
+    {
+     "at": 9,
+     "to": "plaza-west",
+     "roam": 5
+    },
+    {
+     "at": 14,
+     "to": "street-west",
+     "roam": 5
+    },
+    {
+     "at": 18,
+     "to": "plaza",
+     "roam": 5
+    },
+    {
+     "at": 22,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "She gave me a bag of sweets for no reason. I'm afraid to ask.",
+    "The Radio Tower's lit up by seven. That's my cue to head home."
+   ],
+   "say": [
+    "Sweet tooth!"
+   ],
+   "emotes": [
+    "happy"
+   ]
+  },
+  {
+   "name": "Net-mender Oki",
+   "look": "old-man-bald",
+   "home": "bc7-door",
+   "day": [
+    {
+     "at": 5,
+     "to": "boni-pier",
+     "roam": 3
+    },
+    {
+     "at": 11,
+     "to": "boni-road",
+     "roam": 5
+    },
+    {
+     "at": 15,
+     "to": "boni-pier",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[sweat] A Remoraid shot my net to ribbons again. I'm starting to think it's personal.",
+    "My knees say rain, but my knees also said rain last week."
+   ],
+   "say": [
+    "Knot, knot, knot.",
+    "Tide's turning."
+   ],
+   "emotes": [
+    "sweat"
+   ]
+  },
+  {
+   "name": "Mother Tsuru",
+   "look": "woman-brown",
+   "home": "bc4-door",
+   "day": [
+    {
+     "at": 8,
+     "to": "boni-garden",
+     "roam": 6
+    },
+    {
+     "at": 12,
+     "to": "boni-square",
+     "roam": 6
+    },
+    {
+     "at": 16,
+     "to": "boni-garden",
+     "roam": 6
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "My daughter's always at the pier. I only find out when she comes home soaked.",
+    "[heart] The garden's lovely this time of day. Don't let the Marill trample the flowers."
+   ],
+   "say": [
+    "Dinner's at six!"
+   ],
+   "emotes": [
+    "heart"
+   ]
+  },
+  {
+   "name": "Fishmonger Ryu",
+   "look": "man-red-vest",
+   "home": "bc2-door",
+   "day": [
+    {
+     "at": 6,
+     "to": "boni-pier",
+     "roam": 3
+    },
+    {
+     "at": 10,
+     "to": "boni-square",
+     "roam": 6
+    },
+    {
+     "at": 14,
+     "to": "boni-pier",
+     "roam": 3
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Fresh from the bay, and cheaper than Goldenrod's. Don't ask what Goldenrod charges, you'll be upset.",
+    "[angry] Somebody keeps leaving gull-feathers on my counter. I have a suspect."
+   ],
+   "say": [
+    "Fresh fish!",
+    "Mackerel! Mackerel!"
+   ],
+   "emotes": [
+    "alert"
+   ]
+  },
+  {
+   "name": "Hana",
+   "look": "girl-pigtails",
+   "home": "bc10-door",
+   "day": [
+    {
+     "at": 9,
+     "to": "boni-square",
+     "roam": 8
+    },
+    {
+     "at": 13,
+     "to": "boni-garden",
+     "roam": 8
+    },
+    {
+     "at": 16,
+     "to": "boni-square",
+     "roam": 8
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[happy] I found a pretty shell on the pier! I'm keeping it forever. Or till supper.",
+    "Mum says the bay's too deep to swim. I only dip my toes."
+   ],
+   "say": [
+    "Tag, you're it!",
+    "Shell! Shell!"
+   ],
+   "emotes": [
+    "happy"
+   ]
+  },
+  {
+   "name": "Sailor Kenji",
+   "look": "man-green-jacket",
+   "home": "bc13-door",
+   "day": [
+    {
+     "at": 5,
+     "to": "boni-pier",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "boni-square",
+     "roam": 5
+    },
+    {
+     "at": 15,
+     "to": "boni-pier",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Heading out on the bay this afternoon, if the wind's kind. If it isn't, I'll stay home and moan.",
+    "The lighthouse blinks from the Olivine side all night. I like to know it's there."
+   ],
+   "say": [
+    "Anchors aweigh.",
+    "Wind's up."
+   ],
+   "emotes": [
+    "idea"
+   ]
+  },
+  {
+   "name": "Painter Aya",
+   "pet": {"national": 235, "level": 25},
+   "look": "woman-purple",
+   "home": "bc6-door",
+   "day": [
+    {
+     "at": 9,
+     "to": "boni-garden",
+     "roam": 5
+    },
+    {
+     "at": 14,
+     "to": "boni-square",
+     "roam": 5
+    },
+    {
+     "at": 17,
+     "to": "boni-garden",
+     "roam": 5
+    },
+    {
+     "at": 21,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I paint the bay every day. It never looks the same twice, and the boats never stay still.",
+    "[idea] You, standing there. Could you hold that pose a while?"
+   ],
+   "say": [
+    "Hmm, more blue."
+   ],
+   "emotes": [
+    "idea"
+   ]
+  },
+  {
+   "name": "Boy Sota",
+   "look": "boy-redhair",
+   "home": "bc11-door",
+   "day": [
+    {
+     "at": 8,
+     "to": "boni-road",
+     "roam": 8
+    },
+    {
+     "at": 12,
+     "to": "boni-square",
+     "roam": 8
+    },
+    {
+     "at": 16,
+     "to": "boni-garden",
+     "roam": 8
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I want a Pokémon that can swim. A Psyduck would do. A Psyduck would do nicely.",
+    "[!] Have you heard the sand sing at night? Nami says it's the wind. She's wrong."
+   ],
+   "say": [
+    "Splash!",
+    "Hey, wait!"
+   ],
+   "emotes": [
+    "alert",
+    "question"
+   ]
+  },
+  {
+   "name": "Student Daiki",
+   "pet": {"national": 236, "level": 18},
+   "look": "boy-blond",
+   "home": "dojo-door2",
+   "day": [
+    {
+     "at": 7,
+     "to": "dojo-yard",
+     "roam": 6
+    },
+    {
+     "at": 12,
+     "to": "dojo-yard",
+     "roam": 4
+    },
+    {
+     "at": 16,
+     "to": "dojo-yard",
+     "roam": 6
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Sensei says I fall well. It's not much of a compliment, but I've decided to take it as one.",
+    "My Pokémon throw better than I do. I'm training them to be gentler about it."
+   ],
+   "say": [
+    "Hup!",
+    "Again, again."
+   ],
+   "emotes": [
+    "sweat"
+   ]
+  },
+  {
+   "name": "Depot Clerk Banri",
+   "look": "man-dark-suit",
+   "home": "depot-door",
+   "day": [
+    {
+     "at": 8,
+     "to": [
+      712,
+      568
+     ],
+     "roam": 4
+    },
+    {
+     "at": 13,
+     "to": [
+      725.5,
+      551.5
+     ],
+     "roam": 4
+    },
+    {
+     "at": 16,
+     "to": [
+      712,
+      568
+     ],
+     "roam": 4
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "The buses wait for no one. Not even me, and I'm the clerk.",
+    "[sweat] Visitors wander in from the quarry road, lost. I point them back with the same hand every time."
+   ],
+   "say": [
+    "Bus leaves soon!"
+   ],
+   "emotes": [
+    "sweat"
+   ]
+  },
+  {
+   "name": "Handler Nao",
+   "look": "woman-blue-outfit",
+   "home": "air-door",
+   "day": [
+    {
+     "at": 8,
+     "to": "street-east",
+     "roam": 5
+    },
+    {
+     "at": 13,
+     "to": "terrace-yard",
+     "roam": 5
+    },
+    {
+     "at": 17,
+     "to": "street-east",
+     "roam": 5
+    },
+    {
+     "at": 21,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Our Pidgeot are the fastest ride in Johto, or so they tell me. The Pidgeot don't talk about it.",
+    "[happy] If a Pidgeot ruffles its feathers at you, it likes you. If it turns its back, wait a minute."
+   ],
+   "say": [
+    "Steady, steady.",
+    "Good bird."
+   ],
+   "emotes": [
+    "happy"
+   ]
+  },
+  {
+   "name": "Barber's helper Yuki",
+   "id": "goldenrod-yuki-barber",
+   "look": "girl-ponytail",
+   "home": [
+    406,
+    594
+   ],
+   "day": [
+    {
+     "at": 9,
+     "to": "street-west",
+     "roam": 3
+    },
+    {
+     "at": 13,
+     "to": "plaza-west",
+     "roam": 3
+    },
+    {
+     "at": 17,
+     "to": "street-west",
+     "roam": 3
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "My brother trims Pokémon fur down in the Underground, and I sweep it up. Some days I sweep a whole Furret's worth.",
+    "[happy] Bring your Pokémon down for a trim. They always come out looking very pleased with themselves."
+   ],
+   "say": [
+    "Snip, snip!",
+    "Fresh trims!"
+   ],
+   "emotes": [
+    "happy",
+    "idea"
+   ]
+  },
+  {
+   "name": "Radio fan Ise",
+   "id": "goldenrod-ise-lucky",
+   "look": "man-brown-suit",
+   "home": [
+    477.5,
+    485
+   ],
+   "day": [
+    {
+     "at": 8,
+     "to": "radio-top",
+     "roam": 2
+    },
+    {
+     "at": 12,
+     "to": "plaza",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "radio-top",
+     "roam": 2
+    },
+    {
+     "at": 21,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I listen to DJ Mary every evening. Last week she read out my postcard about my Furret! Have you ever written in?",
+    "[!] Stand at the foot of the Radio Tower at six and you can hear every station at once. It's like the whole city talking."
+   ],
+   "say": [
+    "Six o'clock!",
+    "Turn it up!"
+   ],
+   "emotes": [
+    "!",
+    "sweat"
+   ]
+  },
+  {
+   "name": "Kouta",
+   "id": "goldenrod-kouta-trains",
+   "look": "boy-blond",
+   "home": [
+    625,
+    485
+   ],
+   "day": [
+    {
+     "at": 8,
+     "to": "forecourt",
+     "roam": 2
+    },
+    {
+     "at": 12,
+     "to": "platform",
+     "roam": 2
+    },
+    {
+     "at": 16,
+     "to": "station-walk",
+     "roam": 2
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I've counted every Magnet Train since the summer. It doesn't even touch the rails! How does it know where to go?",
+    "[happy] Station Master Ueda let me hold the whistle. I didn't blow it. I really, really wanted to."
+   ],
+   "say": [
+    "Here it comes!",
+    "Number two hundred!"
+   ],
+   "emotes": [
+    "happy",
+    "!"
+   ]
+  },
+  {
+   "name": "Cyclist Mana",
+   "id": "goldenrod-mana-cyclist",
+   "look": "woman-blue-ponytail",
+   "home": [
+    395,
+    485
+   ],
+   "day": [
+    {
+     "at": 8,
+     "to": "street-mid",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "plaza-east",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "street-east",
+     "roam": 3
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I bought this bike at the Bike Shop with a whole summer's wages. Now I ride it round the plaza to show it off. Forty laps so far.",
+    "[?] Which is faster round the plaza, a bike or a Ponyta? I've raced one twice and I'm not saying who won."
+   ],
+   "say": [
+    "On your left!",
+    "Ding ding!"
+   ],
+   "emotes": [
+    "happy",
+    "sweat"
+   ]
+  },
+  {
+   "name": "Florist's helper Mei",
+   "id": "goldenrod-mei-florist",
+   "look": "woman-pink-dress",
+   "home": [
+    539,
+    452.5
+   ],
+   "day": [
+    {
+     "at": 8,
+     "to": "plaza-east",
+     "roam": 2
+    },
+    {
+     "at": 12,
+     "to": "street-mid",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "plaza-east",
+     "roam": 2
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Half our flowers come up on the Magnet Train from Saffron, and they arrive sulking. A day in our window perks them right up.",
+    "Our Bellossom does the arranging. I just hold the vase and say how lovely it is."
+   ],
+   "say": [
+    "Fresh flowers!",
+    "Mind the petals."
+   ],
+   "emotes": [
+    "heart",
+    "happy"
+   ]
+  },
+  {
+   "name": "Rooftop vendor Kiku",
+   "id": "goldenrod-kiku-rooftop",
+   "look": "old-woman-purple",
+   "home": [
+    631,
+    635
+   ],
+   "day": [
+    {
+     "at": 9,
+     "to": "dept-front",
+     "roam": 2
+    },
+    {
+     "at": 13,
+     "to": "street-mid",
+     "roam": 3
+    },
+    {
+     "at": 17,
+     "to": "dept-front",
+     "roam": 2
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Moomoo Milk on the Department Store roof! Cold in summer, warm in winter, and the view's free.",
+    "[?] Have you been up on the roof at sunset? The whole city goes gold, and the Radio Tower lights come on one by one."
+   ],
+   "say": [
+    "Moomoo Milk!",
+    "Up on the roof!"
+   ],
+   "emotes": [
+    "happy",
+    "idea"
+   ]
+  },
+  {
+   "name": "Prize clerk Hoshino",
+   "id": "goldenrod-hoshino-prizes",
+   "look": "man-dark-suit",
+   "home": [
+    427,
+    485
+   ],
+   "day": [
+    {
+     "at": 9,
+     "to": "game-front",
+     "roam": 2
+    },
+    {
+     "at": 14,
+     "to": "street-west",
+     "roam": 3
+    },
+    {
+     "at": 18,
+     "to": "game-front",
+     "roam": 2
+    },
+    {
+     "at": 22,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I hand out the prizes at the Game Corner. Mostly I hand out sympathy.",
+    "[?] Coins or a quiet life? Everyone who walks through those doors has already picked coins."
+   ],
+   "say": [
+    "Prizes this way!",
+    "Better luck next time."
+   ],
+   "emotes": [
+    "sweat",
+    "..."
+   ]
+  },
+  {
+   "name": "Gym trainee Momoko",
+   "id": "goldenrod-momoko-gym",
+   "look": "woman-pink-dress",
+   "home": [
+    452,
+    485
+   ],
+   "day": [
+    {
+     "at": 7,
+     "to": "gym-yard",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "plaza-west",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "gym-yard",
+     "roam": 3
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Whitney cried after her first loss, you know. Then she trained twice as hard. I'm trying the second part without the first.",
+    "[happy] Her Miltank can Rollout the whole length of the Gym without touching a single trainer. We've measured."
+   ],
+   "say": [
+    "Rollout!",
+    "Again, again!"
+   ],
+   "emotes": [
+    "happy",
+    "!"
+   ]
+  },
+  {
+   "name": "Mrs. Nakano",
+   "id": "goldenrod-nakano",
+   "look": "old-woman",
+   "home": [
+    504,
+    485
+   ],
+   "day": [
+    {
+     "at": 9,
+     "to": "street-east",
+     "roam": 2
+    },
+    {
+     "at": 13,
+     "to": "plaza",
+     "roam": 3
+    },
+    {
+     "at": 17,
+     "to": "street-east",
+     "roam": 2
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "The Name Rater told me my Furret's name was 'adequate'. I've never been so proud.",
+    "[?] What's your partner called? Say it out loud. A good name sounds good in a hurry."
+   ],
+   "say": [
+    "Adequate!",
+    "Say it out loud."
+   ],
+   "emotes": [
+    "happy",
+    "heart"
+   ]
+  },
+  {
+   "name": "Breeder hopeful Asuka",
+   "id": "goldenrod-asuka",
+   "look": "woman-blonde",
+   "home": [
+    530.5,
+    485
+   ],
+   "day": [
+    {
+     "at": 8,
+     "to": "plaza-east",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "street-mid",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "plaza-east",
+     "roam": 3
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "The Day Care couple on Route 34 found an Egg once, and nobody knows where it came from. I've been down there every week since.",
+    "[?] Have you ever left two Pokémon with them? Did they come back with anything extra?"
+   ],
+   "say": [
+    "Any Eggs today?",
+    "Route 34!"
+   ],
+   "emotes": [
+    "?",
+    "idea"
+   ]
+  },
+  {
+   "name": "Busker Joji",
+   "id": "goldenrod-joji-busker",
+   "look": "man-green-jacket",
+   "home": [
+    379,
+    594
+   ],
+   "day": [
+    {
+     "at": 11,
+     "to": "plaza",
+     "roam": 2
+    },
+    {
+     "at": 15,
+     "to": "plaza-west",
+     "roam": 2
+    },
+    {
+     "at": 18,
+     "to": "plaza",
+     "roam": 2
+    },
+    {
+     "at": 22,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[music] I play the plaza every afternoon. When a Hoothoot joins in at dusk, the coins come in twice as fast.",
+    "Any requests? I know every song the Radio Tower has ever played. Most of them backwards."
+   ],
+   "say": [
+    "La la la!",
+    "Requests?"
+   ],
+   "emotes": [
+    "music",
+    "happy"
+   ]
+  },
+  {
+   "id": "racer@national-park-circuit",
+   "name": "Race Official Hana",
+   "look": "woman-blonde",
+   "home": [
+    205.5,
+    193.5
+   ],
+   "day": [
+    {
+     "at": 7,
+     "to": [
+      205.5,
+      193.5
+     ],
+     "face": "w"
+    },
+    {
+     "at": 21,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "The Park Circuit is two laps round the lake, on the paths and over the lawns.\n\nMind the people out walking. They don't move for racers.",
+    "Race on your own and it's a time trial, just you and the clock.\n\nBring your party and the leader can set a stake. Everyone pays it in, and the winners take the pot.",
+    "Breeze and Gale Cups hold everyone to the same top speed. No attacks and no trainer ride skills.\n\nThe Open Cup has no cap. Moves fly there, and a hit staggers whoever it lands on.",
+    "Breeze Cup Gold here is 1:15.6 or better, and Ace is 1:11.4. In the Gale Cup, Gold is 0:55.0.\n\nTake the gates in order. Miss one and you have to go back for it."
+   ],
+   "say": [
+    "Two laps of the park!",
+    "Round the lake and back!"
+   ]
+  },
+  {
+   "id": "racer@route-36-ridge-crossing",
+   "name": "Flag Marshal Noboru",
+   "look": "man-grey-green",
+   "home": [
+    983.5,
+    300.5
+   ],
+   "day": [
+    {
+     "at": 7,
+     "to": [
+      983.5,
+      300.5
+     ],
+     "face": "s"
+    },
+    {
+     "at": 21,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "The Ridge Crossing goes west along Route 36 to Goldenrod Station, then turns back and heads north up over the ridge.\n\nThe last gates take you down onto Route 37, toward Ecruteak City.",
+    "Race on your own and it's a time trial, just you and the clock.\n\nBring your party and the leader can set a stake. Everyone pays it in, and the winners take the pot.",
+    "Breeze and Gale Cups hold everyone to the same top speed. No attacks and no trainer ride skills.\n\nThe Open Cup has no cap. Moves fly there, and a hit staggers whoever it lands on.",
+    "Breeze Cup Gold here is 1:10.9 or better, and Ace is 1:07.0. In the Gale Cup, Gold is 0:51.9.\n\nTake the gates in order. Miss one and you have to go back for it."
+   ],
+   "say": [
+    "Round the station and over the ridge!",
+    "All the way to Route 37!"
+   ]
+  }
+ ],
+ "trainers": [
+  {
+   "class": "Youngster",
+   "name": "Taiga",
+   "look": "boy-redcap",
+   "at": [
+    510,
+    780
+   ],
+   "face": "w",
+   "range": 4,
+   "music": "boy",
+   "party": [
+    {
+     "national": 161,
+     "level": 27
+    },
+    {
+     "national": 162,
+     "level": 29
+    }
+   ],
+   "intro": "This is my road! Every Sentret on Route 34 knows my hat. Battle!",
+   "lose": "They know my hat... they just don't respect it.",
+   "after": [
+    "Furret curl up to sleep in a ball. I tried it. My back hurts."
+   ]
+  },
+  {
+   "class": "Picnicker",
+   "name": "Haruka",
+   "look": "girl-pigtails",
+   "at": [
+    498,
+    860
+   ],
+   "face": "e",
+   "range": 4,
+   "music": "girl",
+   "party": [
+    {
+     "national": 183,
+     "level": 28
+    },
+    {
+     "national": 187,
+     "level": 28
+    },
+    {
+     "national": 191,
+     "level": 27
+    }
+   ],
+   "intro": "You're stepping on my picnic blanket! Well, nearly. Battle me for the trouble!",
+   "lose": "My sandwiches lost too. A Hoppip blew them away.",
+   "after": [
+    "Look, my Sunkern's facing you. It only faces the sun. Must be a coincidence."
+   ]
+  },
+  {
+   "class": "Bug Catcher",
+   "name": "Shun",
+   "look": "kid-explorer",
+   "at": [
+    512,
+    930
+   ],
+   "face": "w",
+   "range": 4,
+   "music": "boy",
+   "party": [
+    {
+     "national": 165,
+     "level": 28
+    },
+    {
+     "national": 167,
+     "level": 28
+    },
+    {
+     "national": 214,
+     "level": 30
+    }
+   ],
+   "intro": "I caught this Heracross in the woods by the forest road! You don't believe me? Battle and see!",
+   "lose": "Okay, you believe me now, right?",
+   "after": [
+    "Want a Heracross? Find tree sap. They're always on the sap."
+   ]
+  },
+  {
+   "class": "Bug Catcher",
+   "name": "Wataru",
+   "look": "kid-explorer",
+   "at": [
+    214,
+    270
+   ],
+   "face": "e",
+   "range": 4,
+   "music": "boy",
+   "party": [
+    {
+     "national": 204,
+     "level": 28
+    },
+    {
+     "national": 165,
+     "level": 28
+    },
+    {
+     "national": 123,
+     "level": 30
+    }
+   ],
+   "intro": "The Bug-Catching Contest runs twice a day, and I'm practising on you in between!",
+   "lose": "Practice is practice. That's what I'm telling myself.",
+   "after": [
+    "If a Pineco drops off the pines on the rim, run. They go pop!"
+   ]
+  },
+  {
+   "class": "Bug Catcher",
+   "name": "Casey-Ann",
+   "look": "girl-orange",
+   "at": [
+    299.5,
+    305.5
+   ],
+   "face": "w",
+   "range": 4,
+   "music": "girl",
+   "party": [
+    {
+     "national": 167,
+     "level": 29
+    },
+    {
+     "national": 168,
+     "level": 31
+    }
+   ],
+   "intro": "I've been here since dawn waiting for night! That's when the Spinarak spin by the pond. Battle while I wait!",
+   "lose": "Ariados, you can stop sulking now.",
+   "after": [
+    "The silk by the pond's strong enough to swing on. Don't swing on it. I mean it."
+   ]
+  },
+  {
+   "class": "Lass",
+   "name": "Chie",
+   "look": "girl-ponytail",
+   "at": [
+    316,
+    384
+   ],
+   "face": "n",
+   "range": 4,
+   "music": "girl",
+   "party": [
+    {
+     "national": 209,
+     "level": 29
+    },
+    {
+     "national": 35,
+     "level": 29
+    }
+   ],
+   "intro": "My Snubbull looks scary, but it's the sweetest. Want to see how sweet? Battle!",
+   "lose": "Snubbull, you were scary enough. I'm proud of you.",
+   "after": [
+    "My Snubbull sits outside the Department Store waiting for the ladies to pet it. Shameless!"
+   ]
+  },
+  {
+   "class": "Hiker",
+   "name": "Daisuke",
+   "look": "hiker",
+   "at": [
+    820,
+    304
+   ],
+   "face": "w",
+   "range": 4,
+   "music": "boy",
+   "party": [
+    {
+     "national": 74,
+     "level": 29
+    },
+    {
+     "national": 231,
+     "level": 30
+    },
+    {
+     "national": 95,
+     "level": 30
+    }
+   ],
+   "intro": "Too steep to climb that ridge, even for me. So I'm battling you instead!",
+   "lose": "Flattened like the road. Ha!",
+   "after": [
+    "Poke around the floor of the quarry south of here. There are fossils. I found a shell once, before my Onix ate the rest."
+   ]
+  },
+  {
+   "class": "Picnicker",
+   "name": "Momo",
+   "look": "girl-pinktop",
+   "at": [
+    900,
+    310
+   ],
+   "face": "w",
+   "range": 4,
+   "music": "girl",
+   "party": [
+    {
+     "national": 179,
+     "level": 29
+    },
+    {
+     "national": 180,
+     "level": 31
+    }
+   ],
+   "intro": "Mareep wool makes the best blankets. Flaaffy wool makes the best static. Let's battle!",
+   "lose": "Zap! ...Oh, that was me.",
+   "after": [
+    "Going east to Violet? Look at the tower. It sways in the wind, on purpose!"
+   ]
+  },
+  {
+   "class": "Camper",
+   "name": "Ryota",
+   "look": "boy-cap-chubby",
+   "at": [
+    606.5,
+    142.5
+   ],
+   "face": "s",
+   "range": 4,
+   "music": "boy",
+   "party": [
+    {
+     "national": 163,
+     "level": 29
+    },
+    {
+     "national": 190,
+     "level": 29
+    },
+    {
+     "national": 58,
+     "level": 30
+    }
+   ],
+   "intro": "My tent's up and my fire's lit. You know what's next? You battle me!",
+   "lose": "Well, the fire's still lit.",
+   "after": [
+    "Hear the Hoothoot? They count the hours at night. Twelve hoos and it's midnight."
+   ]
+  },
+  {
+   "class": "Youngster",
+   "name": "Isamu",
+   "look": "boy-blue",
+   "at": [
+    606.5,
+    242.5
+   ],
+   "face": "n",
+   "range": 4,
+   "music": "boy",
+   "party": [
+    {
+     "national": 234,
+     "level": 30
+    },
+    {
+     "national": 203,
+     "level": 30
+    }
+   ],
+   "intro": "My Stantler's antlers make you see things. Like me winning!",
+   "lose": "Huh. I didn't see that coming. Neither did Stantler.",
+   "after": [
+    "Come back at dusk and stand still. The Stantler herds will walk right past you."
+   ]
+  },
+  {
+   "class": "Fisherman",
+   "name": "Kazuo",
+   "look": "man-orange-shirt",
+   "at": [
+    60,
+    704
+   ],
+   "face": "e",
+   "range": 4,
+   "music": "boy",
+   "party": [
+    {
+     "national": 223,
+     "level": 29
+    },
+    {
+     "national": 224,
+     "level": 31
+    }
+   ],
+   "intro": "Nothing biting today. You will do!",
+   "lose": "Even the Octillery is laughing at me.",
+   "after": [
+    "See the Olivine lighthouse winking out there? Pretty at night, from the bay."
+   ]
+  },
+  {
+   "class": "Sailor",
+   "name": "Hideo",
+   "look": "man-green-jacket",
+   "at": [
+    200,
+    760
+   ],
+   "face": "n",
+   "range": 4,
+   "music": "boy",
+   "party": [
+    {
+     "national": 222,
+     "level": 30
+    },
+    {
+     "national": 211,
+     "level": 30
+    },
+    {
+     "national": 72,
+     "level": 29
+    }
+   ],
+   "intro": "Ahoy! The causeway is mine till the tide comes in. Battle for passage!",
+   "lose": "Passage granted! Mind the Corsola.",
+   "after": [
+    "Dig in the sand on Way Away Island, where the waves turn back. You might find a pearl."
+   ]
+  },
+  {
+   "class": "Hiker",
+   "name": "Tetsu",
+   "look": "backpacker",
+   "at": [
+    780,
+    666
+   ],
+   "face": "e",
+   "range": 4,
+   "music": "boy",
+   "party": [
+    {
+     "national": 75,
+     "level": 31
+    },
+    {
+     "national": 246,
+     "level": 30
+    },
+    {
+     "national": 213,
+     "level": 30
+    }
+   ],
+   "intro": "The quarrymen packed up, but the rocks stayed. So did I. Battle!",
+   "lose": "Crumbled, like the old stair.",
+   "after": [
+    "Watch the Larvitar on the quarry floor. They eat the rock. Give them a few hundred years and there'll be no quarry."
+   ]
+  },
+  {
+   "class": "Bird Keeper",
+   "name": "Sora",
+   "look": "young-man",
+   "at": [
+    440,
+    258
+   ],
+   "face": "e",
+   "range": 4,
+   "music": "boy",
+   "party": [
+    {
+     "national": 198,
+     "level": 30
+    },
+    {
+     "national": 164,
+     "level": 31
+    }
+   ],
+   "intro": "Shh! The cubs are napping down there. Let's battle quietly.",
+   "lose": "...Okay, that was not quiet. Run before the big one wakes up!",
+   "after": [
+    "My Murkrow keeps going for the shiny things the bears bring home. One day it's going to get us both eaten."
+   ]
+  },
+  {
+   "class": "Youngster",
+   "name": "Naoki",
+   "look": "boy-blueshirt",
+   "at": [
+    760,
+    304
+   ],
+   "face": "e",
+   "range": 4,
+   "music": "boy",
+   "party": [
+    {
+     "national": 58,
+     "level": 29
+    },
+    {
+     "national": 234,
+     "level": 29
+    }
+   ],
+   "intro": "A Growlithe and a Stantler! You could say we own this road. Battle!",
+   "lose": "Okay, so we rent it.",
+   "after": [
+    "Stantler have the best antlers. Mine bit my hat."
+   ],
+   "turns": [
+    "e",
+    "s"
+   ]
+  },
+  {
+   "class": "Lass",
+   "name": "Miyu",
+   "look": "girl-pinktop",
+   "at": [
+    990,
+    335
+   ],
+   "face": "w",
+   "range": 4,
+   "music": "girl",
+   "party": [
+    {
+     "national": 39,
+     "level": 30
+    },
+    {
+     "national": 35,
+     "level": 29
+    },
+    {
+     "national": 183,
+     "level": 29
+    }
+   ],
+   "intro": "Almost to Violet and I'm already tired of walking. Battle me so I can sit down!",
+   "lose": "Fine, I'm sitting down anyway.",
+   "after": [
+    "Violet is close. You can see the tower sway from the next rise."
+   ],
+   "turns": [
+    "w",
+    "n"
+   ]
+  },
+  {
+   "class": "Camper",
+   "name": "Daichi",
+   "look": "boy-chubby-blond",
+   "at": [
+    586,
+    57
+   ],
+   "face": "s",
+   "range": 4,
+   "music": "boy",
+   "party": [
+    {
+     "national": 163,
+     "level": 28
+    },
+    {
+     "national": 44,
+     "level": 29
+    }
+   ],
+   "intro": "My tent leaks, my fire's out, and I'm in a mood. Battle!",
+   "lose": "Now I'm in a worse mood.",
+   "after": [
+    "Hoothoot never sleep when you want them to."
+   ]
+  },
+  {
+   "class": "Picnicker",
+   "name": "Rin",
+   "look": "girl-bandana",
+   "at": [
+    610,
+    100
+   ],
+   "face": "w",
+   "range": 4,
+   "music": "girl",
+   "party": [
+    {
+     "national": 187,
+     "level": 28
+    },
+    {
+     "national": 188,
+     "level": 30
+    }
+   ],
+   "intro": "Mind the flowers! My Hoppip hate being stepped on. So do I!",
+   "lose": "Hoppip, we tried.",
+   "after": [
+    "Hoppip drift on the breeze all the way to Goldenrod. I've lost three that way."
+   ],
+   "turns": [
+    "w",
+    "s"
+   ]
+  },
+  {
+   "class": "Bug Catcher",
+   "name": "Toma",
+   "look": "kid-greenhair",
+   "at": [
+    604,
+    320
+   ],
+   "face": "n",
+   "range": 4,
+   "music": "boy",
+   "party": [
+    {
+     "national": 15,
+     "level": 29
+    },
+    {
+     "national": 47,
+     "level": 29
+    },
+    {
+     "national": 193,
+     "level": 30
+    }
+   ],
+   "intro": "Bug Pokémon get a bad name. Let me show you the good one!",
+   "lose": "Big bugs bounce back. Little bugs, too.",
+   "after": [
+    "Yanma won't sit still on my arm. It's all eyes."
+   ]
+  },
+  {
+   "class": "School Kid",
+   "name": "Emi",
+   "look": "girl-red",
+   "at": [
+    201,
+    223
+   ],
+   "face": "s",
+   "range": 3,
+   "music": "girl",
+   "party": [
+    {
+     "national": 48,
+     "level": 28
+    },
+    {
+     "national": 49,
+     "level": 30
+    },
+    {
+     "national": 12,
+     "level": 29
+    }
+   ],
+   "intro": "I'm on a school trip! Teacher said practise battling. So, practise!",
+   "lose": "Teacher will be so proud. Or horrified.",
+   "after": [
+    "The park has a lot of Butterfree. We counted a hundred and one."
+   ],
+   "turns": [
+    "s",
+    "e"
+   ]
+  },
+  {
+   "class": "Hiker",
+   "name": "Gorou",
+   "look": "backpacker",
+   "at": [
+    835,
+    548
+   ],
+   "face": "e",
+   "range": 5,
+   "music": "boy",
+   "party": [
+    {
+     "national": 74,
+     "level": 29
+    },
+    {
+     "national": 95,
+     "level": 30
+    },
+    {
+     "national": 67,
+     "level": 30
+    }
+   ],
+   "intro": "Rocks everywhere! That means rock Pokémon everywhere. Battle!",
+   "lose": "Rocks aren't what they used to be.",
+   "after": [
+    "The old quarry road is rough. Take your time and watch the Larvitar."
+   ]
+  }
+ ],
+ "rooms": {
+  "Bonitaville Contest Hall": {
+   "residents": [
+    {
+     "name": "Contest receptionist",
+     "look": "woman-pink-dress",
+     "talk": [
+      "[happy] Welcome to the Bonitaville Contest Hall! Enter here for an Exhibition, or watch from the stands.",
+      "Bonitaville's Beauty Contest is the oldest on the bay. Breeders come from all over Johto to show what a good brush can do."
+     ],
+     "id": "contest-receptionist-bonitaville",
+     "at": [
+      32,
+      51.6
+     ],
+     "face": "s"
+    },
+    {
+     "name": "Head judge",
+     "id": "contest-judge-bonitaville-1",
+     "look": "woman-dark-dress",
+     "talk": [
+      "[idea] I judge the whole performance: the coordinator, the Pokémon, and how well the two of them move as one.", "[?] Have you entered a contest yet? Watch the coordinators who look at their Pokémon more than at us. They usually win."
+     ],
+     "face": "s",
+     "at": [
+      32,
+      18.3
+     ]
+    },
+    {
+     "name": "Contest judge",
+     "id": "contest-judge-bonitaville-2",
+     "look": "man-brown-suit",
+     "talk": [
+      "[happy] In Bonitaville we look at the coat first. A Vulpix brushed for a week catches the stage lights like nothing else.", "[idea] Bring a berry for after. A Pokémon that's been fussed over on stage likes a treat when the lights go down."
+     ],
+     "face": "s",
+     "at": [
+      28.45,
+      18.77
+     ]
+    }
+   ]
+  },
+  "Pokéathlon Dome": {
+   "residents": [
+    {
+     "name": "Attendant Hana",
+     "id": "goldenrod-dome-attendant-hana",
+     "look": "woman-blue-outfit",
+     "talk": [
+      "[happy] Welcome to the Pokéathlon Dome! The stands are up the stairs, and the next Pokéathlon starts at the top of the hour.",
+      "The athletes warm up from dawn. On a good morning you can hear the Pokémon running from the Route 34 road."
+     ]
+    }
+   ]
+  },
+  "House on the Rise": {
+   "residents": [
+    {
+     "name": "Mrs. Kubo",
+     "look": "woman-brown",
+     "talk": [
+      "Look, the train's in. My husband times every one from this window. He's never been wrong. Well, once.", "[?] Riding the Magnet Train today? Sit on the left going to Saffron. You see the sea for a whole minute."
+     ],
+     "pet": {
+      "national": 209,
+      "level": 14
+     }
+    }
+   ]
+  },
+  "Terrace House": {
+   "residents": [
+    {
+     "name": "Grandpa Ito",
+     "look": "old-man-bald",
+     "talk": [
+      "There were orchards on these terraces when I was young. Now it's all houses. I still grow tomatoes on the roof, though.", "[happy] Would you like a tomato? Take two. The roof grows more than an old man can eat."
+     ]
+    }
+   ]
+  },
+  "Harbour House": {
+   "residents": [
+    {
+     "name": "Grandma Sango",
+     "look": "old-woman",
+     "talk": [
+      "Taking my son's boat? If he says the tide's out, it's out. If he says noon, he means one.", "[?] Going over to Way Away Island? Take a hat. There's no shade on the causeway."
+     ],
+     "pet": {
+      "national": 183,
+      "level": 12
+     }
+    }
+   ]
+  },
+  "Fishing House": {
+   "residents": [
+    {
+     "name": "Old Fisher Tai",
+     "look": "old-man",
+     "talk": [
+      "Going out to the island? Mind your feet. The Corsola were there before me, and fifty years on, they still are.", "[happy] If a Corsola gives you a look, step round it. They've earned the right of way."
+     ]
+    }
+   ]
+  },
+  "Name Rater's House": {
+   "residents": [
+    {
+     "name": "The Name Rater",
+     "id": "name-rater-goldenrod",
+     "look": "elder-scientist",
+     "talk": [
+      "Hello, hello! I'm the Name Rater. A name's the first gift you give a Pokémon. Have you picked a good one?",
+      "Every name tells a story. Some stories are short. 'Bitey' is a very short story."
+     ]
+    }
+   ]
+  },
+  "Goldenrod Townhouse No. 1": {
+   "residents": [
+    {
+     "name": "Mrs. Ogawa",
+     "look": "woman-apron",
+     "talk": [
+      "[sweat] The Radio Tower hums right through my kitchen wall. I stop hearing it, then I hear it again.", "[?] Have you been up the Radio Tower? Ask them to turn it down a little. Just for me."
+     ]
+    }
+   ]
+  },
+  "Goldenrod Townhouse No. 2": {
+   "residents": [
+    {
+     "name": "Mr. Baba",
+     "look": "man-grey-green",
+     "talk": [
+      "The Gym fans go past at all hours. I keep the curtain shut, or they ask me the way.", "[?] Looking for the Gym? Down the hill, left at the fountain. There, now you won't need to knock."
+     ]
+    }
+   ]
+  },
+  "Goldenrod Townhouse No. 3": {
+   "residents": [
+    {
+     "name": "Miss Fujita",
+     "look": "woman-dark-dress",
+     "talk": [
+      "I work late at the Department Store. When I get in, all I want is a bath and the cat.", "[sweat] If you go to the Department Store, take the lift, not the stairs. Six floors is a lot after a long shift."
+     ],
+     "pet": {
+      "national": 52,
+      "level": 14
+     }
+    }
+   ]
+  },
+  "Goldenrod Townhouse No. 4": {
+   "residents": [
+    {
+     "name": "Mr. Nomura",
+     "look": "man-suit-blond",
+     "talk": [
+      "My Snubbull sleeps on my briefcase, so I can't leave. Best excuse for being late I've ever had.", "[happy] Do you have a Snubbull too? They look fierce and they're soft as bread. Don't tell mine I said that."
+     ],
+     "pet": {
+      "national": 209,
+      "level": 17
+     }
+    }
+   ]
+  },
+  "Goldenrod Townhouse No. 5": {
+   "residents": [
+    {
+     "name": "Granny Koto",
+     "look": "old-woman-purple",
+     "talk": [
+      "Come in, sit. You're too thin. Have you been eating on the road?", "[happy] There's rice in the pot. Sit down and eat before you go back out there."
+     ]
+    }
+   ],
+   "look": {
+    "fridge": [
+     "Pickles, pickles, and one lonely egg."
+    ]
+   }
+  },
+  "Goldenrod Townhouse No. 6": {
+   "residents": [
+    {
+     "name": "Yori",
+     "look": "boy-blueshirt",
+     "talk": [
+      "I'm meant to be studying. I watch trainers go past the window instead. Don't tell Mum.", "[?] What's the hardest Gym you've beaten? I want to know what to train for, for when I'm allowed."
+     ]
+    }
+   ]
+  },
+  "Goldenrod Townhouse No. 7": {
+   "residents": [
+    {
+     "name": "Mrs. Hanazono",
+     "look": "woman-pink-dress",
+     "talk": [
+      "The trains hum by all night. After a year, I can't sleep without them.", "[?] Have you ridden the train at night? The lights of the city run along under you like a river."
+     ]
+    }
+   ]
+  },
+  "Goldenrod Townhouse No. 8": {
+   "residents": [
+    {
+     "name": "Mr. Endo",
+     "look": "man-brown-suit",
+     "talk": [
+      "[sweat] I ride the Magnet Train to Saffron and the Magnet Train brings me home. I'd quit, but the window seat is lovely.", "[?] Going to Saffron? Try the noodle stall by the station. Tell them the man in the window seat sent you."
+     ]
+    }
+   ],
+   "look": {
+    "tv": [
+     "A quiz show. The contestant is losing badly."
+    ]
+   }
+  },
+  "Goldenrod Townhouse No. 9": {
+   "residents": [
+    {
+     "name": "Nozomi",
+     "look": "girl-red",
+     "talk": [
+      "Mum says I can have a Pokémon when I'm taller. I measure myself on the door every morning.", "[happy] I grew a whole finger since spring! Do you think a Pokémon would notice a finger?"
+     ]
+    }
+   ]
+  },
+  "Goldenrod Townhouse No. 10": {
+   "residents": [
+    {
+     "name": "Mr. Sakai",
+     "look": "old-man",
+     "talk": [
+      "I walk Route 34 every morning, and the old fellow at the Day Care waves. I've never once stopped to chat.", "[?] Have you met the old man at the Day Care? Say hello for me. One day I'll say it myself."
+     ],
+     "pet": {
+      "national": 161,
+      "level": 21
+     }
+    }
+   ]
+  },
+  "Goldenrod Townhouse No. 11": {
+   "residents": [
+    {
+     "name": "Mrs. Yano",
+     "look": "woman-brown",
+     "talk": [
+      "My husband says the Game Corner is for relaxing. He relaxes until midnight.", "[?] Have you been in the Game Corner? If you see a man in a green cap who looks too happy, send him home, please."
+     ]
+    }
+   ]
+  },
+  "Goldenrod Townhouse No. 12": {
+   "residents": [
+    {
+     "name": "Mr. Tsukada",
+     "look": "man-orange-shirt",
+     "talk": [
+      "I lost a glove in the Underground last winter and I still look for it. It was my good one.", "[?] Have you seen a brown glove down in the Underground? Left hand, bit worn at the thumb."
+     ]
+    }
+   ]
+  },
+  "Goldenrod Townhouse No. 13": {
+   "residents": [
+    {
+     "name": "Kaede",
+     "look": "woman-blue-outfit",
+     "talk": [
+      "I sing along when DJ Mary's on. The neighbours bang the wall, so she must be very good.", "[happy] Do you have a favourite song on the radio? I'll learn it and sing it too loud."
+     ]
+    }
+   ],
+   "look": {
+    "tv": [
+     "DJ Mary's face, mid-sentence, frozen on the screen."
+    ]
+   }
+  },
+  "Goldenrod Townhouse No. 14": {
+   "residents": [
+    {
+     "name": "Mr. Ishii",
+     "look": "old-man-bald",
+     "talk": [
+      "Up at three every day, and the city's still asleep. Nobody to hear me complain.", "[sleep] I bake the bread for the shops on the main street. By the time you're up, I'm ready for bed."
+     ]
+    }
+   ]
+  },
+  "Goldenrod Townhouse No. 15": {
+   "residents": [
+    {
+     "name": "Mrs. Wada",
+     "look": "woman-grey-orange",
+     "talk": [
+      "The Name Rater loved my Marill's name. My husband says that's just manners.", "[?] Have you taken your Pokémon to the Name Rater? Go. He'll make your Pokémon feel very important."
+     ],
+     "pet": {
+      "national": 183,
+      "level": 8
+     }
+    }
+   ]
+  },
+  "Goldenrod Townhouse No. 16": {
+   "residents": [
+    {
+     "name": "Mr. Orita",
+     "look": "man-green-jacket",
+     "talk": [
+      "[question] Which way did you come in? All the roads here feel like stairs.", "[sweat] I took the long way to the Mart this morning and ended up at the harbour. Is there a short way anywhere in this city?"
+     ]
+    }
+   ]
+  },
+  "Bonitaville Cottage No. 1": {
+   "residents": [
+    {
+     "name": "Mrs. Tomari",
+     "look": "woman-blue-ponytail",
+     "talk": [
+      "My husband's been out on the bay since before light. When the kettle stops, he'll turn up.", "[?] Did you see a little boat with a red stripe out on the bay? That's him. He'll be back with mackerel."
+     ],
+     "pet": {
+      "national": 183,
+      "level": 14
+     }
+    }
+   ]
+  },
+  "Bonitaville Cottage No. 2": {
+   "residents": [
+    {
+     "name": "Old Mr. Hama",
+     "look": "old-man-bald",
+     "talk": [
+      "My knee says rain. The sky says otherwise. We'll see who's right by supper.", "[?] Did you feel a spot of rain on your way in? Don't tell the sky. I want my knee to win."
+     ]
+    }
+   ]
+  },
+  "Bonitaville Cottage No. 3": {
+   "residents": [
+    {
+     "name": "Mrs. Sado",
+     "look": "woman-apron",
+     "talk": [
+      "Fish for supper again. Nobody in Bonitaville complains about fish. They complain about the wind.", "[happy] Would you like some grilled fish? There's always enough for one more in Bonitaville."
+     ]
+    }
+   ],
+   "look": {
+    "fridge": [
+     "Fish. Fish. A very small fish."
+    ]
+   }
+  },
+  "Bonitaville Cottage No. 4": {
+   "residents": [
+    {
+     "name": "Mina",
+     "look": "girl-ponytail",
+     "talk": [
+      "I'm not allowed on the pier alone. So my Marill and I go together, and that counts.", "[happy] Marill swims next to me when I wade in. Mum says that makes it safe. I think so too."
+     ],
+     "pet": {
+      "national": 183,
+      "level": 9
+     }
+    }
+   ]
+  },
+  "Bonitaville Cottage No. 5": {
+   "residents": [
+    {
+     "name": "Mr. Yasu",
+     "look": "man-red-vest",
+     "talk": [
+      "Nets need mending every week. A Remoraid always finds the one hole I missed.", "[?] Can you see in the dark? I've lost the end of the twine again."
+     ]
+    }
+   ]
+  },
+  "Bonitaville Cottage No. 6": {
+   "residents": [
+    {
+     "name": "Granny Sue",
+     "look": "old-woman",
+     "talk": [
+      "This end of the village gets the evening light. I sit and watch the bay, and the bay watches me.", "[happy] Stay till the sun goes down behind the island. The water turns the colour of tea."
+     ]
+    }
+   ],
+   "look": {
+    "plant": [
+     "A sea-grass wreath, drying on a hook."
+    ]
+   }
+  },
+  "Bonitaville Cottage No. 7": {
+   "residents": [
+    {
+     "name": "Jun",
+     "look": "young-man",
+     "talk": [
+      "I moved out here from Goldenrod for the quiet. Then the Pidgey found my roof.", "[?] Do Pidgey ever leave a roof once they've found one? Be honest with me."
+     ],
+     "pet": {
+      "national": 16,
+      "level": 18
+     }
+    }
+   ]
+  },
+  "Bonitaville Cottage No. 8": {
+   "residents": [
+    {
+     "name": "Ms. Ayame",
+     "look": "woman-purple",
+     "talk": [
+      "I paint the boats. Nobody likes the colour at first, and nobody repaints it after.", "[?] Which boat do you like best down at the pier? I painted the yellow one. Say the yellow one."
+     ]
+    }
+   ]
+  },
+  "Bonitaville Cottage No. 9": {
+   "residents": [
+    {
+     "name": "Grandpa Taro",
+     "look": "old-man",
+     "talk": [
+      "Sit anywhere that isn't the cat's chair. The cat knows which, and so will you.", "[...] The cat's name is Admiral. He's never once been on a boat."
+     ],
+     "pet": {
+      "national": 52,
+      "level": 10
+     }
+    }
+   ],
+   "look": {
+    "tv": [
+     "A fishing programme. Grandpa Taro talks over it."
+    ]
+   }
+  },
+  "Bonitaville Cottage No. 10": {
+   "residents": [
+    {
+     "name": "Mrs. Chika",
+     "look": "woman-brown",
+     "talk": [
+      "My girl's down at the square with her friends. I can hear them laughing from here.", "[happy] When she comes in, she'll tell me every single thing that happened. I like that part best."
+     ]
+    }
+   ]
+  },
+  "Bonitaville Cottage No. 11": {
+   "residents": [
+    {
+     "name": "Mr. Gotoh",
+     "look": "man-orange-shirt",
+     "talk": [
+      "I mended that fence myself. The nurse at the Center said it was good work, so everyone's heard.", "[?] Have you seen the fence on your way in? Go on, look again. It's straight, isn't it?"
+     ]
+    }
+   ]
+  },
+  "Bonitaville Cottage No. 12": {
+   "residents": [
+    {
+     "name": "Mr. Ezaki",
+     "look": "man-grey-green",
+     "talk": [
+      "Old Fisher Tai is close by, so I get his stories through the wall. Same ones every time. I know the endings.", "[happy] Ask Old Fisher Tai about the Corsola sometime. Then you'll know the stories too, and we can both sigh at the endings."
+     ]
+    }
+   ]
+  },
+  "Bonitaville Cottage No. 13": {
+   "residents": [
+    {
+     "name": "Mrs. Kuroda",
+     "look": "old-woman-purple",
+     "talk": [
+      "The tide is in. The Pokémon at my gate always know before I do.", "[?] Have you noticed how the Pokémon go quiet just before the tide turns? Stand at my gate one evening and watch."
+     ],
+     "pet": {
+      "national": 79,
+      "level": 8
+     }
+    }
+   ]
+  },
+  "Bonitaville Cottage No. 14": {
+   "residents": [
+    {
+     "name": "Mr. Fukuda",
+     "look": "elder-bald",
+     "talk": [
+      "I look for the lighthouse light every night, before bed. Hasn't missed once.", "[?] Can you see the lighthouse from where you're staying? If you can, wave at it for me tonight."
+     ]
+    }
+   ],
+   "look": {
+    "bookshelf": [
+     "Charts of the bay, annotated in pencil."
+    ]
+   }
+  },
+  "Goldenrod House No. 3": {
+   "residents": [
+    {
+     "name": "Mrs. Arai",
+     "look": "woman-pink-dress",
+     "talk": [
+      "The stairs on this terrace are the reason my knees are so strong. That's what I tell myself.", "[?] How many steps did you count coming up? Most people lose count by the bakery."
+     ]
+    }
+   ]
+  },
+  "Goldenrod Townhouse No. 22": {
+   "residents": [
+    {
+     "name": "Mr. Kimura",
+     "look": "man-orange-jacket",
+     "talk": [
+      "I deliver bicycles for the shop, and I still ride up the hill every day. Hate it. Love it.", "[?] Need a bike? Go and see the shop. Tell them who sent you and they might let you pay later."
+     ]
+    }
+   ]
+  },
+  "Goldenrod Townhouse No. 23": {
+   "residents": [
+    {
+     "name": "Haruna",
+     "look": "girl-orange",
+     "talk": [
+      "My Aipom stole my sandwich and ran onto the roof. I'm waiting for it to come down.", "[sweat] If you see an Aipom on a roof with half a sandwich, it's mine. The Aipom, not the sandwich."
+     ],
+     "pet": {
+      "national": 190,
+      "level": 20
+     }
+    }
+   ]
+  },
+  "Goldenrod House No. 4": {
+   "residents": [
+    {
+     "name": "Mr. Omura",
+     "look": "old-man",
+     "talk": [
+      "Whitney's been battling at the Gym since she was small. She cried then, too. Don't tell her I said so.", "[?] Are you going to take on Whitney? Watch for the Miltank's Rollout. And don't look sorry when she cries."
+     ]
+    }
+   ]
+  },
+  "Goldenrod Townhouse No. 24": {
+   "residents": [
+    {
+     "name": "Mrs. Hirota",
+     "look": "woman-blonde",
+     "talk": [
+      "I buy everything at the Department Store and carry it all home myself. Why am I so tired?", "[?] Is the sixth floor still selling those vending machine drinks? I carried twelve up the hill last week."
+     ]
+    }
+   ]
+  },
+  "Goldenrod Townhouse No. 25": {
+   "residents": [
+    {
+     "name": "Koji",
+     "look": "boy-brown",
+     "talk": [
+      "[happy] I'm going to be the Champion! After lunch. Mum says first I have to finish lunch.", "[happy] When I'm Champion I'm coming back here first. Mum will make lunch for everyone."
+     ],
+     "pet": {
+      "national": 19,
+      "level": 15
+     }
+    }
+   ]
+  },
+  "Goldenrod House No. 5": {
+   "residents": [
+    {
+     "name": "Miss Sera",
+     "look": "scientist-woman",
+     "talk": [
+      "I work at the Radio Tower, on the engineering side. If the music stops, I hear about it first.", "[?] Have you heard the Pokémon Music channel late at night? That's my favourite. I set it up myself."
+     ]
+    }
+   ],
+   "look": {
+    "tv": [
+     "Static, then DJ Mary, then static."
+    ]
+   }
+  },
+  "Goldenrod Townhouse No. 26": {
+   "residents": [
+    {
+     "name": "Mr. Ogino",
+     "look": "man-dark-suit",
+     "talk": [
+      "[sweat] Don't touch the thermostat. My wife and I have a treaty about the thermostat.", "[?] Is it hot out there or cold? Choose carefully. Whatever you say decides the thermostat tonight."
+     ]
+    }
+   ]
+  },
+  "Goldenrod House No. 6": {
+   "residents": [
+    {
+     "id": "goldenrod-granny-ume",
+     "name": "Granny Ume",
+     "look": "old-woman",
+     "talk": [
+      "My Sentret and I have been together longer than my husband and I were. He doesn't mind.", "[happy] Sentret still stands up on its tail when someone knocks. It's guarded this door for thirty years."
+     ],
+     "pet": {
+      "national": 161,
+      "level": 10
+     }
+    }
+   ]
+  },
+  "Goldenrod Townhouse No. 27": {
+   "residents": [
+    {
+     "id": "goldenrod-rei",
+     "name": "Rei",
+     "look": "girl-pigtails",
+     "talk": [
+      "I watch the athletes jog past to the Dome every morning. One day I'll be faster than all of them.", "[?] Have you been inside the Dome? What's the hurdles event like? I want to know before I'm old enough."
+     ]
+    }
+   ]
+  },
+  "Goldenrod Townhouse No. 28": {
+   "residents": [
+    {
+     "name": "Mr. Takeda",
+     "look": "hiker",
+     "talk": [
+      "I climb in the weekends and live in this flat the rest of the week. It's like a cave, with a kettle.", "[?] Have you been to Mt. Mortar? That's where I'm going this weekend. Bring a light if you go."
+     ]
+    }
+   ],
+   "look": {
+    "plant": [
+     "A dusty rock collection, labelled in a very big hand."
+    ]
+   }
+  },
+  "Goldenrod House No. 7": {
+   "residents": [
+    {
+     "name": "Mrs. Nagai",
+     "look": "woman-apron",
+     "talk": [
+      "Nobody on this road ever knocks. They all just stand at the gate and call.", "[happy] Go on, give us a shout from the gate next time. That's the Goldenrod way."
+     ]
+    }
+   ]
+  },
+  "Goldenrod Townhouse No. 29": {
+   "residents": [
+    {
+     "name": "Mr. Morita",
+     "look": "man-red-vest",
+     "talk": [
+      "Bell Quarry sent the last stone down our road years ago. I kept one for the doorstep.", "[?] Have you seen the quarry? They say they cut the stone for half the city there. I believe it."
+     ]
+    }
+   ]
+  },
+  "Goldenrod Townhouse No. 30": {
+   "residents": [
+    {
+     "name": "Sana",
+     "look": "woman-grey-orange",
+     "talk": [
+      "I keep a Hoothoot on my balcony. It tells me when to go to bed. Sometimes it's wrong.", "[happy] Hoothoot turns its head right round when I say goodnight. Can yours do that?"
+     ],
+     "pet": {
+      "national": 163,
+      "level": 11
+     }
+    }
+   ]
+  },
+  "Goldenrod Townhouse No. 31": {
+   "residents": [
+    {
+     "name": "Grandma Fumi",
+     "look": "old-woman",
+     "talk": [
+      "I brought up three children in this house. Now I mind other people's, and give them far too many sweets.", "[happy] Would you like a sweet? Take two. Nobody's counting in this house."
+     ]
+    }
+   ],
+   "look": {
+    "fridge": [
+     "Sweets. A great many sweets."
+    ]
+   }
+  },
+  "Goldenrod House No. 8": {
+   "residents": [
+    {
+     "name": "Mr. Higa",
+     "look": "man-brown-suit",
+     "talk": [
+      "The Radio Tower's lit up every night. Don't they ever sleep up there?", "[?] Have you been up the tower at night? I'd love to know what they do up there till dawn."
+     ]
+    }
+   ]
+  },
+  "Goldenrod Townhouse No. 32": {
+   "residents": [
+    {
+     "name": "Chiaki",
+     "look": "woman-purple",
+     "talk": [
+      "I sing in the shower and the whole street gets the concert. They've never complained. They're polite.", "[?] Do you have a favourite song? I take requests. The neighbours don't get a say."
+     ]
+    }
+   ]
+  },
+  "Goldenrod Townhouse No. 33": {
+   "residents": [
+    {
+     "name": "Yuzu",
+     "look": "girl-bandana",
+     "talk": [
+      "My Snubbull sits at the Department Store door to be petted. It takes the long way home.", "[?] Have you seen a Snubbull by the store door, waiting to be petted? Give it a scratch. It'll walk home happier."
+     ],
+     "pet": {
+      "national": 209,
+      "level": 9
+     }
+    }
+   ]
+  },
+  "Goldenrod House No. 9": {
+   "residents": [
+    {
+     "name": "Mr. Kanda",
+     "look": "elder-bald",
+     "talk": [
+      "This house is older than the gym. It leans a bit, but then so do I.", "[?] Would you like to sit a while? The chair by the window is the one that doesn't wobble."
+     ]
+    }
+   ]
+  },
+  "Goldenrod Townhouse No. 34": {
+   "residents": [
+    {
+     "name": "Mrs. Ono",
+     "look": "woman-dark-dress",
+     "talk": [
+      "The Pokéathlon Dome's right near us, and the music starts at dawn. I've learned all the cheers.", "[happy] Want to hear the cheer for the relay? I'll do it quietly. Mostly."
+     ]
+    }
+   ]
+  },
+  "Goldenrod Townhouse No. 35": {
+   "residents": [
+    {
+     "name": "Gen",
+     "look": "boy-chubby-blond",
+     "talk": [
+      "My Phanpy sleeps in the tub. It's the only place it's comfortable. Mum has stopped asking.", "[?] Do you know how to get a Phanpy to like baths? Mine likes the tub, but only empty."
+     ],
+     "pet": {
+      "national": 231,
+      "level": 18
+     }
+    }
+   ]
+  },
+  "Goldenrod House No. 10": {
+   "residents": [
+    {
+     "name": "Mr. Ito-Sawa",
+     "look": "old-man",
+     "talk": [
+      "I'm too old to climb, so I look at the sky. Plenty to see, in Goldenrod, if you look up.", "[?] Have you seen the Pidgeot fly in at the Air Station? Look up around noon. They come in very low."
+     ]
+    }
+   ]
+  },
+  "Goldenrod Townhouse No. 17": {
+   "residents": [
+    {
+     "name": "Mrs. Mizuno",
+     "look": "woman-brown",
+     "talk": [
+      "My boy's gone off with that Aipom again. If it brings him back with sticky hands, I'll know.", "[?] Have you seen a little boy and an Aipom running about? Tell him supper's at six, sticky hands or not."
+     ],
+     "pet": {
+      "national": 190,
+      "level": 10
+     }
+    }
+   ]
+  },
+  "Goldenrod Townhouse No. 18": {
+   "residents": [
+    {
+     "name": "Mr. Saeki",
+     "look": "young-man",
+     "talk": [
+      "[idea] I'm writing a song about the city, but all I have is 'Goldenrod, Goldenrod'. It's a start.", "[?] What rhymes with Goldenrod? I've tried everything. 'Holden-rod' isn't a word."
+     ]
+    }
+   ],
+   "look": {
+    "bookshelf": [
+     "Songbooks, with nothing written in them."
+    ]
+   }
+  },
+  "Goldenrod House No. 1": {
+   "residents": [
+    {
+     "name": "Mr. Uchida",
+     "look": "man-orange-jacket",
+     "talk": [
+      "Quiet here, up the hill. You hear the Radio Tower, the trains, and your own tea.", "[happy] Sit a moment. The kettle's on, and the view is free."
+     ]
+    }
+   ]
+  },
+  "Goldenrod Townhouse No. 19": {
+   "residents": [
+    {
+     "name": "Miss Noe",
+     "look": "woman-pink-dress",
+     "talk": [
+      "I have a Marill and a window box. I'd say they're the same size.", "[?] Do you think Marill would like a bigger window box? It keeps looking at the one next door."
+     ],
+     "pet": {
+      "national": 183,
+      "level": 19
+     }
+    }
+   ]
+  },
+  "Goldenrod Townhouse No. 20": {
+   "residents": [
+    {
+     "name": "Mr. Kitano",
+     "look": "man-suit-blond",
+     "talk": [
+      "The bike shop's a few streets over. I've been 'popping in' for three weeks now.", "[?] Have you ever bought a bike? How long did it take you to decide? I'm on week three."
+     ]
+    }
+   ]
+  },
+  "Goldenrod House No. 2": {
+   "residents": [
+    {
+     "name": "Granny Haru",
+     "look": "old-woman-purple",
+     "talk": [
+      "[happy] Come back at dusk, and I'll have tea. The city looks best from my doorstep then.", "[?] Have you watched the Radio Tower lights come on? Stand at the top of the steps. It's like the city waking up."
+     ]
+    }
+   ]
+  },
+  "Goldenrod Townhouse No. 21": {
+   "residents": [
+    {
+     "name": "Mr. Yoshii",
+     "look": "man-green-jacket",
+     "talk": [
+      "The Underground is just down the road. I go down to shop, and I come up and the sun's out. Every time, it startles me.", "[?] Have you found the Underground's back stairs? They come out by the Game Corner. I always forget which ones."
+     ]
+    }
+   ]
+  },
+  "The Shiomi House": {
+   "residents": [
+    {
+     "name": "Mr. Shiomi",
+     "id": "bonitaville-shiomi",
+     "look": "man-grey-green",
+     "talk": [
+      "My wife hangs the washing out over the water and the gulls keep stealing from it. Do you have anything that scares them off?",
+      "Do the boats look low to you? My eyes are tired."
+     ],
+     "say": [
+      "Salt on the wind."
+     ]
+    }
+   ]
+  },
+  "The Umino House": {
+   "residents": [
+    {
+     "name": "Mrs. Umino",
+     "id": "bonitaville-umino",
+     "look": "woman-apron",
+     "talk": [
+      "Mr. Ezaki next door tells the same stories every evening, and now my own children know the endings too. I can't decide whether to be cross.",
+      "Tonight it's the one about the storm. Come and listen if you like. It's good, I promise."
+     ],
+     "say": [
+      "Supper soon."
+     ]
+    }
+   ]
+  },
+  "The Sailmaker's Cottage": {
+   "residents": [
+    {
+     "name": "Sailmaker Dai",
+     "id": "bonitaville-dai",
+     "look": "man-orange-jacket",
+     "talk": [
+      "[sweat] A gust took a whole sail off the line and into the bay. I've fished for it twice and it's still out there.",
+      "If you see white cloth floating past the pier, it's mine. Please say so."
+     ],
+     "say": [
+      "Stitch, stitch."
+     ]
+    }
+   ]
+  },
+  "The Sakamoto House": {
+   "residents": [
+    {
+     "name": "Mrs. Sakamoto",
+     "id": "bonitaville-sakamoto",
+     "look": "woman-brown",
+     "talk": [
+      "My daughter wants to enter her Pokémon in the Contest Hall. I want to say yes. I'm only afraid she'll be disappointed.",
+      "Do you think a Rattata could win? She believes it can."
+     ],
+     "say": [
+      "Hmm hmm."
+     ]
+    }
+   ]
+  },
+  "The Tomita House": {
+   "residents": [
+    {
+     "name": "Mr. Tomita",
+     "id": "bonitaville-tomita",
+     "look": "old-man-bald",
+     "talk": [
+      "I've been meaning to fix the gate since spring, but the wind keeps swinging it loose. Do you know anyone with a spare hinge?",
+      "Mind the gate on your way out, it swings hard."
+     ],
+     "say": [
+      "Creak, creak."
+     ]
+    }
+   ]
+  },
+  "The Breeder's House": {
+   "residents": [
+    {
+     "name": "Breeder Ruri",
+     "id": "bonitaville-ruri",
+     "look": "woman-blue-outfit",
+     "talk": [
+      "[idea] Brushing my Vulpix an hour a day for the Beauty Contest. Its tail shines, but I fear the judges will want more.",
+      "Would you tell me if you think it looks dull? Be honest, I can take it."
+     ],
+     "say": [
+      "Brush, brush, brush."
+     ],
+     "pet": {
+      "national": 37,
+      "level": 12
+     }
+    }
+   ]
+  },
+  "The Hamano House": {
+   "residents": [
+    {
+     "name": "Mr. Hamano",
+     "id": "bonitaville-hamano",
+     "look": "man-suit-blond",
+     "talk": [
+      "The nurse at the Center keeps visitors up late talking. I live beside it and can hear every word she says.",
+      "Do you know if the next boat's on time? Someone owes me a letter."
+     ],
+     "say": [
+      "Hello, hello."
+     ]
+    }
+   ]
+  }
+ }
+}

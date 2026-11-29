@@ -2,8 +2,8 @@
   "patches": [
     {
       "asset": "game.js",
-      "find": "D5e=18e4",
-      "replace": "D5e=30e3",
+      "find": "setInterval(()=>void B6(),h5e),document.addEventListener(`visibilitychange`,()=>void B6()),B6();",
+      "replace": "setInterval(()=>void B6(),30e3),document.addEventListener(`visibilitychange`,()=>void B6()),B6();",
       "expected": 1
     },
     {
