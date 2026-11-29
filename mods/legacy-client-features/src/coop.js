@@ -54,7 +54,7 @@
   }
 
   function escHtml(s) {
-    return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
 
   function showToast(text, color = '#333') {
@@ -135,7 +135,7 @@
           showToast(`⚠️ ${escHtml(data.text)}`, '#c62828');
           break;
       }
-    } catch {}
+    } catch { }
   }
 
   // Patch WebSocket to capture the game's connection and intercept messages.

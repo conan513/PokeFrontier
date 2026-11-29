@@ -119,6 +119,56 @@ function processBattle(ctx, message) {
           }));
           return;
         }
+        if (op === "take") {
+          const q = String(message.quest || "");
+          if (!q || q.length > 120) return;
+          let entry = charQuestState.list.find(x => x.quest === q);
+          if (!entry) {
+            entry = {
+              quest: q,
+              stage: "step_1",
+              chose: {},
+              parts: [],
+              done: [],
+              credited: [],
+              level: 0,
+            };
+            charQuestState.list.push(entry);
+          }
+          charQuestState.qp = charQuestState.qp || 0;
+          charQuests.set(charId, charQuestState);
+          saveMap("char-quests", charQuests);
+          ws.send(JSON.stringify({
+            t: "quest",
+            op: "state",
+            list: formatQuestList(charQuestState.list || []),
+            qp: charQuestState.qp || 0,
+            unlocks: formatQuestUnlocks(charQuestState.unlocks || []),
+          }));
+          return;
+        }
+        if (op === "choose") {
+          const q = String(message.quest || "");
+          const stage = String(message.stage || "");
+          const pick = String(message.pick || "");
+          if (!q || q.length > 120 || stage.length > 120 || pick.length > 120) return;
+          let entry = charQuestState.list.find(x => x.quest === q);
+          if (!entry) entry = { quest: q, stage, chose: {}, parts: [], done: [], credited: [] };
+          entry.chose = entry.chose && typeof entry.chose === "object" ? entry.chose : {};
+          entry.chose[stage] = pick;
+          entry.stage = stage;
+          if (!charQuestState.list.includes(entry)) charQuestState.list.push(entry);
+          charQuests.set(charId, charQuestState);
+          saveMap("char-quests", charQuests);
+          ws.send(JSON.stringify({
+            t: "quest",
+            op: "state",
+            list: formatQuestList(charQuestState.list || []),
+            qp: charQuestState.qp || 0,
+            unlocks: formatQuestUnlocks(charQuestState.unlocks || []),
+          }));
+          return;
+        }
         ws.send(JSON.stringify({ t: "quest", ok: true, ...message }));
         return;
       }
