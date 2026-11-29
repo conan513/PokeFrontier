@@ -28,6 +28,12 @@ const legacyGameAsset = applyModPatches(
   "legacy-client-features",
   "game.js",
 );
+const legacyNamesAsset = applyModPatches(
+  fs.readFileSync(new URL("./assets/names.js", import.meta.url), "utf8"),
+  legacyManifest.patches,
+  "legacy-client-features",
+  "names.js",
+);
 const legacySettingsAsset = applyModPatches(
   fs.readFileSync(new URL("./assets/wallstyles.js", import.meta.url), "utf8"),
   legacyManifest.patches,
@@ -49,7 +55,9 @@ assert.match(legacyFullscreenSource, /fullscreenchange/);
 assert.ok(!legacyXpAsset.includes("grant(e,t){if(this.serverDecides||this.breed.isEgg(e))return;"));
 assert.match(legacyGameAsset, /legacyBattleHpTags/);
 assert.match(legacyGameAsset, /updateBattleHpOverlay\(\)/);
+assert.match(legacyGameAsset, /typeof P\.get!==`function`\|\|P\.get\(`battleHpBars`\)/);
 assert.match(legacyGameAsset, /r\.el\.style\.borderColor=([A-Za-z_$][\w$]*)\.foes\.subarray\(0,\1\.nFoes\)\.includes\(n\)\?`#ef5350`:`#4da3ff`/);
+assert.match(legacyNamesAsset, /W9=\{en:\[`9`\],hu:\[`9`\]/);
 assert.match(legacyGameAsset, /syncLegacyPartyWilds/);
 assert.match(legacyGameAsset, /op:`sync`/);
 assert.match(legacyGameAsset, /op:`positions`/);
