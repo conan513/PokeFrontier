@@ -117,6 +117,11 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const sizeTierDecodeMatch = game.match(/return r&&\(e\.hr\.counterUntil\[t\]=i\(([\w$]+)\.MFlags\)&([\w$]+)\.Counter\?e\.tick\+1:0\),!\(i\(\1\.MFlags\)&\2\.Burrowed\)\}/) ?? [optionalPatchAnchor];
   const peekedMatch = game.match(/peeked:e=>\{e\.rec\?([\w$]+)\.show\(\{\.\.\.e\.rec,national:Number\(e\.rec\.national\),level:Number\(e\.rec\.level\)\},e\.owner\):([\w$]+)\(null\)\}/) ?? [optionalPatchAnchor];
   const residentRecordMatch = game.match(/residentAt\(e\)\{let t=this\.byActor\.get\(e\),n=t===void 0\?void 0:this\.wilds\.get\(t\);return n\?\.wire\.res\?\{\.\.\.n\.wire\.res,national:n\.wire\.national,level:n\.wire\.level,shiny:!!n\.wire\.shiny\}:null\}/) ?? [optionalPatchAnchor];
+  const ballOutFind = "ballOut(e,t){let n=this.wilds.get(e);if(!n||n.mine||n.actor<0)return;let r=this.world(),i=n.actor;r.inBall[i]=0,t&&(r.flash[i]=1,r.squash[i]=.6)}";
+  const ballOutMatch = game.includes(ballOutFind) ? [ballOutFind] : null;
+  const ballOutReplace = "ballOut(e,t,r=!1){let n=this.wilds.get(e);if(!n||n.mine||n.actor<0)return;let i=this.world(),a=n.actor;i.inBall[a]=0,t&&(i.flash[a]=1,i.squash[a]=.6),r||this.host.send({t:`wild`,op:`ballout`,id:e})}";
+  const ballOutReceiveFind = "if(e.op===`claimed`&&(this.wilds.get(e.id)?.actor??-1)<0)";
+  const ballOutReceiveMatch = game.includes(ballOutReceiveFind) ? [ballOutReceiveFind] : null;
 
   const realCareMatchFixed = realCareMatch?.[0]?.replace("this.meansOnline()", "this.realOnline()") ?? null;
   const realPartiesMatchFixed = realPartiesMatch?.[0]?.replace("K.meansOnline()", "K.realOnline()") ?? null;
@@ -136,7 +141,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
     orderResetMatch, orderIdleMatch, hkItemToastMatch, ballBackMatch, pcSwapMatch,
     treeLitIdMatch, treeVFootMatch, treeBatchCullMatch,
     clashStepMatch, setWorldSpritesMatch, setWorldLoopClearMatch, clashAudioLoopMatch, clashQ4eGuardMatch, kzSynthDistMatch, puffsNanGuardMatch,
-    hzCapMatch, jqeGrassCapMatch,
+    hzCapMatch, jqeGrassCapMatch, ballOutMatch, ballOutReceiveMatch,
   }).filter(([, v]) => !v).map(([k]) => k);
   if (missingGame.length) {
     throw new Error(`Could not detect game.js anchors for legacy-client-features: ${missingGame.join(", ")}`);
@@ -668,6 +673,18 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
         asset: "game.js",
         find: residentRecordMatch[0],
         replace: residentRecordMatch[0].replace(":null}", ":n?.wire.national?{rec:{national:n.wire.national,level:n.wire.level,shiny:!!n.wire.shiny,tier:Number(n.wire.tier??0),size:Number(n.wire.size??1)},owner:n.wire.owner??`Trainer`,uid:n.wire.id,national:n.wire.national,level:n.wire.level,shiny:!!n.wire.shiny}:null}"),
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: ballOutMatch[0],
+        replace: ballOutReplace,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: ballOutReceiveMatch[0],
+        replace: "if(e.op===`ballout`){this.ballOut(e.id,!0,!0);return}" + ballOutReceiveMatch[0],
         expected: 1,
       },
     ],

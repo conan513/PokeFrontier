@@ -315,7 +315,7 @@ export async function handleWorldRoutes(req, res, url, body) {
       letters.set(recipient, [...current, newLetter]);
       saveMap("letters", letters);
 
-      notifyPlayer(recipient, { t: "letter" });
+      notifyPlayer(recipient, { t: "letter", ...newLetter });
       notifyPlayer(recipient, { t: "mail", n: 1, char: recipient });
       json(res, 200, { ok: true });
       return;

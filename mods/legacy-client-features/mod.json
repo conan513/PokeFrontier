@@ -326,6 +326,18 @@
 			"find": "residentAt(e){let t=this.byActor.get(e),n=t===void 0?void 0:this.wilds.get(t);return n?.wire.res?{...n.wire.res,national:n.wire.national,level:n.wire.level,shiny:!!n.wire.shiny}:null}",
 			"replace": "residentAt(e){let t=this.byActor.get(e),n=t===void 0?void 0:this.wilds.get(t);return n?.wire.res?{...n.wire.res,national:n.wire.national,level:n.wire.level,shiny:!!n.wire.shiny}:n?.wire.national?{rec:{national:n.wire.national,level:n.wire.level,shiny:!!n.wire.shiny,tier:Number(n.wire.tier??0),size:Number(n.wire.size??1)},owner:n.wire.owner??`Trainer`,uid:n.wire.id,national:n.wire.national,level:n.wire.level,shiny:!!n.wire.shiny}:null}",
 			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "ballOut(e,t){let n=this.wilds.get(e);if(!n||n.mine||n.actor<0)return;let r=this.world(),i=n.actor;r.inBall[i]=0,t&&(r.flash[i]=1,r.squash[i]=.6)}",
+			"replace": "ballOut(e,t,r=!1){let n=this.wilds.get(e);if(!n||n.mine||n.actor<0)return;let i=this.world(),a=n.actor;i.inBall[a]=0,t&&(i.flash[a]=1,i.squash[a]=.6),r||this.host.send({t:`wild`,op:`ballout`,id:e})}",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "if(e.op===`claimed`&&(this.wilds.get(e.id)?.actor??-1)<0)",
+			"replace": "if(e.op===`ballout`){this.ballOut(e.id,!0,!0);return}if(e.op===`claimed`&&(this.wilds.get(e.id)?.actor??-1)<0)",
+			"expected": 1
 		}
 	]
 }
