@@ -692,14 +692,14 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       },
       {
         asset: "game.js",
-        find: "G.partyTele=e=>G.ui.teleOffer(e.name,e.label,Oq,t=>{if(G.partyTeleAnswer(e.from,t),!t)return;",
-        replace: "G.partyTele=e=>{if(e.auto){let n=z.party.find(e=>z.owner[e]===0&&z.alive[e]===1&&!z.dying[e]&&!z.inBall[e])??0,r=z.teleport.begin(n,{key:e.key,x:e.x,z:e.z,label:e.label,...e.place?{place:e.place}:{},rally:{x:e.x,z:e.z}},Tq(),zq()?void 0:Z.progress.flags);r&&J(r,z.px[0],z.py[0]+z.air[0]+1.8,z.pz[0],`weak`);return}G.ui.teleOffer(e.name,e.label,Oq,t=>{if(G.partyTeleAnswer(e.from,t),!t)return;",
+        find: "K.partyTele=e=>K.ui.teleOffer(e.name,e.label,Dq,t=>{if(K.partyTeleAnswer(e.from,t),!t)return;",
+        replace: "K.partyTele=e=>{if(e.auto){let n=B.party.find(e=>B.owner[e]===0&&B.alive[e]===1&&!B.dying[e]&&!B.inBall[e])??0,r=B.teleport.begin(n,{key:e.key,x:e.x,z:e.z,label:e.label,...e.place?{place:e.place}:{},rally:{x:e.x,z:e.z}},wq(),Rq()?void 0:Z.progress.flags);r&&J(r,B.px[0],B.py[0]+B.air[0]+1.8,B.pz[0],`weak`);return}K.ui.teleOffer(e.name,e.label,Dq,t=>{if(K.partyTeleAnswer(e.from,t),!t)return;",
         expected: 1,
       },
       {
         asset: "game.js",
-        find: "r&&J(r,z.px[0],z.py[0]+z.air[0]+1.8,z.pz[0],`weak`)});var U2e=3e4",
-        replace: "r&&J(r,z.px[0],z.py[0]+z.air[0]+1.8,z.pz[0],`weak`)});};var U2e=3e4",
+        find: "r&&J(r,B.px[0],B.py[0]+B.air[0]+1.8,B.pz[0],`weak`)});var X2e=3e4",
+        replace: "r&&J(r,B.px[0],B.py[0]+B.air[0]+1.8,B.pz[0],`weak`)});};var X2e=3e4",
         expected: 1,
       },
     ],

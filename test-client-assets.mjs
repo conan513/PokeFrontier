@@ -55,7 +55,7 @@ assert.match(legacyGameAsset, /op:`sync`/);
 assert.match(legacyGameAsset, /op:`positions`/);
 assert.ok(legacyGameAsset.includes("legacyPartyWildSnapshotAt=0"));
 assert.ok(legacyGameAsset.includes("now-legacyPartyWildSnapshotAt>=1000"));
-assert.ok(legacyGameAsset.includes("if(e.auto){let n=z.party.find"));
+assert.ok(legacyGameAsset.includes("if(e.auto){let n=B.party.find"));
 assert.match(legacyGameAsset, /sendHeld\(e\)\{this\.inChannel\(\)&&this\.send\(\{t:`held-state`,on:e\}\)\}/);
 assert.ok(
   legacyGameAsset.includes("e.send({t:`wild`,op:`pull`})}e.host.wildsOn?.(e.region,!0);return"),

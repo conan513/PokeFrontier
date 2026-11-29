@@ -2,20 +2,20 @@
 	"patches": [
 		{
 			"asset": "game.js",
-			"find": "Ck=Cl.filter(e=>Sk.some(t=>t.set===e.id))",
-			"replace": "Ck=Cl.filter(e=>e.id===`kanto`&&Sk.some(t=>t.set===e.id))",
+			"find": "Fk=gc.filter(e=>Pk.some(t=>t.set===e.id))",
+			"replace": "Fk=gc.filter(e=>e.id===`kanto`&&Pk.some(t=>t.set===e.id))",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "let n=Sk.filter(e=>e.set===t)",
-			"replace": "let n=Sk.filter(e=>e.set===t&&e.town===`Pallet Town`)",
+			"find": "let n=Pk.filter(e=>e.set===t)",
+			"replace": "let n=Pk.filter(e=>e.set===t&&e.town===`Pallet Town`)",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "Ck.length<2?{pages:[r,j(`opening.whereHeaded`,`And where are you headed? This balloon stops all over Kanto.`)],choice:g",
-			"replace": "Ck.length<1?{pages:[r,j(`opening.whereHeaded`,`And where are you headed? This balloon stops all over Kanto.`)],choice:g",
+			"find": "Fk.length<2?{pages:[r,M(`opening.whereHeaded`,`And where are you headed? This balloon stops all over Kanto.`)],choice:g",
+			"replace": "Fk.length<1?{pages:[r,M(`opening.whereHeaded`,`And where are you headed? This balloon stops all over Kanto.`)],choice:g",
 			"expected": 1
 		},
 		{
