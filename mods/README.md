@@ -50,7 +50,7 @@ The upstream legal/unofficial notices and credits are intentionally preserved. T
 
 ## Legacy client features
 
-The enabled `legacy-client-features` mod restores the online XP grant fix and a fullscreen control. Party membership does not move members between channels or regions, and wild encounters remain client-local. All bundle edits are checked literal patches; composition fails if an upstream anchor changes.
+The enabled `legacy-client-features` mod restores the online XP grant fix, a fullscreen control, and optional battle HP bars. Own Pokémon use blue bars and opponents use red bars. Party membership does not move members between channels or regions, and wild encounters remain client-local. All bundle edits are checked literal patches; composition fails if an upstream anchor changes.
 
 ## Hungarian locale
 

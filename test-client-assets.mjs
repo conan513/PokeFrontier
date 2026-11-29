@@ -47,8 +47,17 @@ assert.ok(legacyManifest.patches.some((patch) => patch.find.includes("this.serve
 assert.match(legacyFullscreenSource, /requestFullscreen/);
 assert.match(legacyFullscreenSource, /fullscreenchange/);
 assert.ok(!legacyXpAsset.includes("grant(e,t){if(this.serverDecides||this.breed.isEgg(e))return;"));
-assert.ok(!legacyGameAsset.includes("legacyBattleHpTags"));
-assert.ok(!legacyGameAsset.includes("updateBattleHpOverlay"));
+assert.match(legacyGameAsset, /legacyBattleHpTags/);
+assert.match(legacyGameAsset, /updateBattleHpOverlay\(\)/);
+assert.match(legacyGameAsset, /r\.fill\.style\.background=a/);
+const hpOverlayStart = legacyGameAsset.indexOf("function updateBattleHpOverlay");
+const hpOverlayEnd = legacyGameAsset.indexOf("function legacyDailyHash", hpOverlayStart);
+const hpOverlay = legacyGameAsset.slice(hpOverlayStart, hpOverlayEnd);
+assert.match(hpOverlay, /#ef5350/);
+assert.match(hpOverlay, /#4da3ff/);
+assert.ok(hpOverlay.includes("a=i?`#ef5350`:`#4da3ff`"));
+assert.ok(!hpOverlay.includes("#50c878"));
+assert.ok(!hpOverlay.includes("#f5c542"));
 assert.ok(legacyGameAsset.includes('#btn-ball .pball[data-ball="greatBall"]'));
 assert.ok(legacyGameAsset.includes("syncLegacyDailySideQuests"));
 assert.ok(!legacyGameAsset.includes("syncLegacyBattleWilds"));
@@ -57,7 +66,7 @@ assert.ok(!legacyGameAsset.includes("legacyPartyWildIds"));
 assert.ok(!legacyGameAsset.includes("op:`positions`"));
 assert.ok(!legacyGameAsset.includes("e.auto){let n=B.party.find"));
 assert.match(legacyGameAsset, /sendHeld\(e\)\{this\.inChannel\(\)&&this\.send\(\{t:`held-state`,on:e\}\)\}/);
-assert.ok(!legacySettingsAsset.includes("battleHpBars"));
+assert.match(legacySettingsAsset, /battleHpBars:\{section:`interface`,[^}]*def:!0/);
 
 try {
   const assets = path.join(root, "assets");

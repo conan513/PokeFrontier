@@ -28,6 +28,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const awBasketRenderMatch = aw.match(/let d=t\?Math\.max\(0,this\.eyeY-r\):0,f=t\?d\*7:0,p=t\?2\*Math\.atan\(1\/[\w$]+\)\*180\/[\w$]+:90;this\.camB\.fov!==p&&\(this\.camB\.fov=p,this\.camB\.updateProjectionMatrix\(\)\),this\.camB\.position\.set\(i\.x,this\.eyeY\+f,i\.z\),this\.camB\.up\.set\(Math\.cos\(this\.eyeA\),0,Math\.sin\(this\.eyeA\)\),this\.camB\.lookAt\(i\.x,this\.eyeY-10,i\.z\),this\.h\.outside\(this\.below,this\.camB,a,i\.x,i\.z,this\.extra\)\}else this\.plan&&this\.throughPanes\(this\.plan,i\.x,l-([\w$]+),i\.z,u,d,a\);if\(this\.flip\+\+,this\.hasDeck\)/);
 
   const battleMatch = game.match(/function ([\w$]+)\(\)\{let e=!!([\w$]+)\.formal\?\.duel;/);
+  const showFpsMatch = ws.match(/showFps:\{section:`video`,label:([\w$]+)\(`settings\.showFpsPing`,`Show FPS and ping`\),kind:`bool`,def:!1\},cameraShake:/);
   const missingPre = Object.entries({
     ogMatch,
     questGiveMatch,
@@ -41,6 +42,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
     awJyMatch,
     awBasketRenderMatch,
     battleMatch,
+    showFpsMatch,
   }).filter(([, v]) => !v).map(([k]) => k);
   if (missingPre.length) {
     throw new Error(`Could not detect wallstyles, authoredworld, or battle anchors for legacy-client-features: ${missingPre.join(", ")}`);
@@ -49,6 +51,8 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const [ogFull, ogFn, itemValidFn, clampFn, maxMoneyVar] = ogMatch;
   const battleFn = battleMatch[1];
   const battleStateVar = battleMatch[2];
+  const labelFn = showFpsMatch[1];
+  const renderCallMatch = game.match(new RegExp(`([\\w$]+\\(\\),${battleFn.replace(/\$/g, "\\$")}\\(\\),[\\w$]+\\(\\),[\\w$]+\\(\\),)`));
 
   const onlineGateMatch = game.match(/playsOnline\(\)\{return this\.cloud\}meansOnline\(\)\{return this\.shared&&!!this\.session&&this\.retryAt!==1\/0\}wildsDue\(e\)\{return this\.playsOnline\(\)\?!\(this\.inChannel\(\)&&this\.region===e\):!1\}/);
   const realCareMatch = game.match(/this\.meansOnline\(\)\?Promise\.resolve\(\{why:`away`,text:[\w$]+\(`main\.reconnecting`/);
@@ -118,7 +122,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const realCounterMatchFixed = realCounterMatch?.[0]?.replace(`${realCounterMatch[1]}.meansOnline()`, `${realCounterMatch[1]}.realOnline()`) ?? null;
 
   const missingGame = Object.entries({
-    onlineGateMatch, realCareMatch, realPartiesMatch, realUnreachableMatch, realErrandsWaitMatch, realCounterMatch,
+    renderCallMatch, onlineGateMatch, realCareMatch, realPartiesMatch, realUnreachableMatch, realErrandsWaitMatch, realCounterMatch,
     spawnOfMatch, vecCamMatch, ballThrowMatch, ballWheelMatch, ballIconMatch, useItemMatch, takeHeldMatch,
     foragePartyMatch, cookMatch, evolveWaitMatch, momSuppliesMatch, moveRemindMatch, tradeEvoMatch,
     supBtnMatch, supTabMatch, wsAgainMatch, wsMarkWhereMatch,
@@ -136,11 +140,13 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   }
 
   const worldStateVar = spawnOfMatch[1];
+  const renderCall = renderCallMatch[1];
   const vecVar = vecCamMatch[1];
   const camVar = vecCamMatch[2];
   const netVar = realPartiesMatch[1];
   const bagVar = takeHeldMatch[2];
   const menusVar = cookMatch[2];
+  const settingsVar = supTabMatch[1];
   const placeVar = snackOnlineMatch[1];
   const sfxEnumVar = setWorldLoopClearMatch[3];
   const escFn = escFnMatch[1];
@@ -195,15 +201,30 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
 #btn-ball .pball[data-ball="snagBall"]:not(.ds){background:linear-gradient(#4b2c78 0 44%,#1c1c22 44% 56%,#8a6db8 56%)}\`;document.head.appendChild(s)})();` +
     dailyQuestHelper;
 
-  const battleOverlayHelperCode = helperCode;
+  const battleHpOverlayCode =
+    `var legacyBattleHpRoot=document.createElement(\`div\`),legacyBattleHpTags=new Map;legacyBattleHpRoot.id=\`legacy-battle-hp-tags\`;legacyBattleHpRoot.style.cssText=\`position:fixed;inset:0;z-index:31;pointer-events:none;overflow:hidden\`;document.body.appendChild(legacyBattleHpRoot);` +
+    `function updateBattleHpOverlay(){if(!${settingsVar}.get(\`battleHpBars\`)||B.battle<0&&!B.nFoes){legacyBattleHpRoot.hidden=!0;legacyBattleHpTags.clear();legacyBattleHpRoot.replaceChildren();return}legacyBattleHpRoot.hidden=!1;let e=new Set(B.party);for(let t of B.foes.subarray(0,B.nFoes))e.add(t);let t=new Set;for(let n of e){if(n<=0||n>=B.count||!B.alive[n]||B.inBall[n]||B.dying[n]||B.kind[n]<2)continue;let r=legacyBattleHpTags.get(n);if(!r){let e=document.createElement(\`div\`),t=document.createElement(\`i\`);e.style.cssText=\`position:absolute;left:0;top:0;width:48px;height:8px;box-sizing:border-box;border:2px solid #fff;border-radius:4px;background:#17121f;box-shadow:0 1px 3px #000;overflow:hidden;transform:translate(-50%,-100%)\`;t.style.cssText=\`display:block;height:100%;width:100%;transition:width .12s linear\`;e.appendChild(t);legacyBattleHpRoot.appendChild(e);r={el:e,fill:t};legacyBattleHpTags.set(n,r)}let i=B.foes.subarray(0,B.nFoes).includes(n),a=i?\`#ef5350\`:\`#4da3ff\`,o=Math.max(0,Math.min(1,B.hp[n]/Math.max(1,B.maxHp[n])));t.add(n);r.el.style.borderColor=a;${vecVar}.set(B.px[n],B.py[n]+B.air[n]+.8,B.pz[n]).project(${camVar});r.el.style.display=${vecVar}.z<=1&&Math.abs(${vecVar}.x)<1.05&&Math.abs(${vecVar}.y)<1.05?\`\`:\`none\`;r.el.style.left=\`\${((${vecVar}.x+1)/2*innerWidth).toFixed(0)}px\`;r.el.style.top=\`\${((1-${vecVar}.y)/2*innerHeight).toFixed(0)}px\`;r.fill.style.width=\`\${(o*100).toFixed(0)}%\`;r.fill.style.background=a;r.el.title=\`\${Math.ceil(B.hp[n])}/\${Math.ceil(B.maxHp[n])} HP\`;r.el.setAttribute(\`aria-label\`,r.el.title)}for(let[e,n]of legacyBattleHpTags)if(!t.has(e)){n.el.remove();legacyBattleHpTags.delete(e)}}`;
+  const battleOverlayHelperCode = `${battleHpOverlayCode}${helperCode}`;
 
   const manifest = {
     clientScripts: ["fullscreen.js"],
     patches: [
       {
+        asset: "wallstyles.js",
+        find: `showFps:{section:\`video\`,label:${labelFn}(\`settings.showFpsPing\`,\`Show FPS and ping\`),kind:\`bool\`,def:!1},cameraShake:`,
+        replace: `showFps:{section:\`video\`,label:${labelFn}(\`settings.showFpsPing\`,\`Show FPS and ping\`),kind:\`bool\`,def:!1},battleHpBars:{section:\`interface\`,label:${labelFn}(\`settings.battleHpBars\`,\`Battle Pokémon HP bars\`),kind:\`bool\`,def:!0},cameraShake:`,
+        expected: 1,
+      },
+      {
         asset: "game.js",
         find: `function ${battleFn}(){let e=!!${battleStateVar}.formal?.duel;`,
         replace: `${battleOverlayHelperCode.replace(/\bB\b/g, battleStateVar)}function ${battleFn}(){let e=!!${battleStateVar}.formal?.duel;`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: renderCall,
+        replace: `${renderCall}updateBattleHpOverlay(),`,
         expected: 1,
       },
       {
