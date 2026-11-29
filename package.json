@@ -5,7 +5,7 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "update:client": "python3 download_assets.py && node build-client-assets.mjs && node build-rom-autoload-mod.mjs && node build-pokemon-forever-mod.mjs && node build-legacy-client-features-mod.mjs && node build-mod-overlays.mjs && node download-sprites.mjs && node download-maps.mjs && node download-wallpapers.mjs && node download-events.mjs",
+    "update:client": "python3 download_assets.py && node build-client-assets.mjs && node build-rom-autoload-mod.mjs && node build-pokemon-forever-mod.mjs && node build-legacy-client-features-mod.mjs && node build-online-count-refresh-mod.mjs && node build-kanto-start-mod.mjs && node build-mod-overlays.mjs && node download-sprites.mjs && node download-maps.mjs && node download-wallpapers.mjs && node download-events.mjs",
     "download:sprites": "node download-sprites.mjs",
     "download:maps": "node download-maps.mjs",
     "download:events": "node download-events.mjs",
