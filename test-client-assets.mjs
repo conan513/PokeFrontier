@@ -49,7 +49,7 @@ assert.match(legacyFullscreenSource, /fullscreenchange/);
 assert.ok(!legacyXpAsset.includes("grant(e,t){if(this.serverDecides||this.breed.isEgg(e))return;"));
 assert.match(legacyGameAsset, /legacyBattleHpTags/);
 assert.match(legacyGameAsset, /updateBattleHpOverlay\(\)/);
-assert.match(legacyGameAsset, /r\.el\.style\.borderColor=B\.foes\.subarray\(0,B\.nFoes\)\.includes\(n\)\?`#ef5350`:`#4da3ff`/);
+assert.match(legacyGameAsset, /r\.el\.style\.borderColor=([\w$]+)\.foes\.subarray\(0,\1\.nFoes\)\.includes\(n\)\?`#ef5350`:`#4da3ff`/);
 assert.match(legacyGameAsset, /syncLegacyPartyWilds/);
 assert.match(legacyGameAsset, /op:`sync`/);
 assert.match(legacyGameAsset, /op:`positions`/);

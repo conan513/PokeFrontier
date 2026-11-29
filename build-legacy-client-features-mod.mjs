@@ -28,7 +28,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const awJyMatch = aw.match(/function ([\w$]+)\(e,t\)\{let n=new ([\w$]+)\(\{map:e\}\);return n\.onBeforeCompile=/);
   const awBasketRenderMatch = aw.match(/let d=t\?Math\.max\(0,this\.eyeY-r\):0,f=t\?d\*7:0,p=t\?2\*Math\.atan\(1\/[\w$]+\)\*180\/[\w$]+:90;this\.camB\.fov!==p&&\(this\.camB\.fov=p,this\.camB\.updateProjectionMatrix\(\)\),this\.camB\.position\.set\(i\.x,this\.eyeY\+f,i\.z\),this\.camB\.up\.set\(Math\.cos\(this\.eyeA\),0,Math\.sin\(this\.eyeA\)\),this\.camB\.lookAt\(i\.x,this\.eyeY-10,i\.z\),this\.h\.outside\(this\.below,this\.camB,a,i\.x,i\.z,this\.extra\)\}else this\.plan&&this\.throughPanes\(this\.plan,i\.x,l-([\w$]+),i\.z,u,d,a\);if\(this\.flip\+\+,this\.hasDeck\)/);
 
-  const battleMatch = game.match(/function ([\w$]+)\(\)\{let e=!!B\.formal\?\.duel;/);
+  const battleMatch = game.match(/function ([\w$]+)\(\)\{let e=!!([\w$]+)\.formal\?\.duel;/);
   const missingPre = Object.entries({
     showFpsMatch,
     ogMatch,
@@ -51,14 +51,15 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const labelFn = showFpsMatch[1];
   const [ogFull, ogFn, itemValidFn, clampFn, maxMoneyVar] = ogMatch;
   const battleFn = battleMatch[1];
+  const battleStateVar = battleMatch[2];
 
   const renderCallMatch = game.match(new RegExp(`([\\w$]+\\(\\),${battleFn.replace(/\$/g, "\\$")}\\(\\),[\\w$]+\\(\\),[\\w$]+\\(\\),)`));
   const onlineGateMatch = game.match(/playsOnline\(\)\{return this\.cloud\}meansOnline\(\)\{return this\.shared&&!!this\.session&&this\.retryAt!==1\/0\}wildsDue\(e\)\{return this\.playsOnline\(\)\?!\(this\.inChannel\(\)&&this\.region===e\):!1\}/);
   const realCareMatch = game.match(/this\.meansOnline\(\)\?Promise\.resolve\(\{why:`away`,text:[\w$]+\(`main\.reconnecting`/);
-  const realPartiesMatch = game.match(/parties:\(\)=>K\.meansOnline\(\)\?([\w$]+)\?\?=new ([\w$]+)\(([\w$]+)\(\)\):null/);
-  const realUnreachableMatch = game.match(/([\w$]+)=\(\)=>K\.meansOnline\(\)&&!K\.inChannel\(\)\?[\w$]+\(`main\.reconnecting`/);
-  const realErrandsWaitMatch = game.match(/errandsWait:\(\)=>!K\.inChannel\(\)&&K\.meansOnline\(\)/);
-  const realCounterMatch = game.match(/K\.meansOnline\(\)\?\(n\(!1,[\w$]+\(`main\.counterOffline`/);
+  const realPartiesMatch = game.match(/parties:\(\)=>([\w$]+)\.meansOnline\(\)\?([\w$]+)\?\?=new ([\w$]+)\(([\w$]+)\(\)\):null/);
+  const realUnreachableMatch = game.match(/([\w$]+)=\(\)=>([\w$]+)\.meansOnline\(\)&&!\2\.inChannel\(\)\?[\w$]+\(`main\.reconnecting`/);
+  const realErrandsWaitMatch = game.match(/errandsWait:\(\)=>!([\w$]+)\.inChannel\(\)&&\1\.meansOnline\(\)/);
+  const realCounterMatch = game.match(/([\w$]+)\.meansOnline\(\)\?\(n\(!1,[\w$]+\(`main\.counterOffline`/);
   const supBtnMatch = game.match(/n\.hidden=e\.supporter\(\);let i=document\.getElementById\(`fpsmeter`\)/);
   const shopOnlineMatch = game.match(/online:\(\)=>e\.online\?\.\(\)\?\?!1,commit:\(\)=>e\.commit\?\.\(\)\?\?Promise\.resolve\(null\),sendMart:\(t,n\)=>e\.sendMart\?\.\(t,n\)/);
   const spawnOfMatch = game.match(/let n=([\w$]+),r=n\?\.spawnOf\.get/);
@@ -66,28 +67,28 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const ballThrowMatch = game.match(/if\(([\w$]+)\(\)&&t\?\.id!==`snagBall`\)return ([\w$]+)\(\),null;/);
   const ballWheelMatch = game.match(/if\(([\w$]+)&&([\w$]+)<0&&!\(e\.ctrlKey\|\|e\.metaKey\)\)\{let n=performance\.now\(\),r=n-([\w$]+)>([\w$]+);if\(\3=n,r\)\{([\w$]+)=0,([\w$]+)\(Math\.sign\(t\)\);return\}for\(\5\+=e\.deltaMode\?t\*33:t;Math\.abs\(\5\)>=([\w$]+);\)\{let e=Math\.sign\(\5\);\5-=e\*\7,\6\(e\)\}return\}/);
   const ballIconMatch = game.match(/\(e\?\.id\?\?``\)!==([\w$]+)\)\{let t=\1=e\?\.id\?\?``,n=e\?([\w$]+)\(e\.id\)\.hg\?\?\2\(e\.id\)\.icon:void 0;n\?([\w$]+)\(([\w$]+),n\)\.then\(e=>\{\1===t&&([\w$]+)\(e\)\}\):\5\(null\)\}/);
-  const useItemMatch = game.match(/function [\w$]+\(e,t\)\{let n=[\w$]+\(e\);if\(([\w$]+)\(\)\)([\w$]+)\(\);else if\(!B\.bagUsable\(\)&&n\.teach===void 0\)/);
-  const takeHeldMatch = game.match(/:\(K\.meansOnline\(\)\|\|U\.add\(t,1\),null\)/);
-  const foragePartyMatch = game.match(/B\.forageServed=[\w$]+\(\),B\.partyServed=K\.fights\.on\|\|K\.meansOnline\(\)/);
-  const cookMatch = game.match(/new ([\w$]+)\(\{menus:W,online:([\w$]+),away:([\w$]+),myId:\(\)=>K\.you/);
+  const useItemMatch = game.match(/function [\w$]+\(e,t\)\{let n=[\w$]+\(e\);if\(([\w$]+)\(\)\)([\w$]+)\(\);else if\(![\w$]+\.bagUsable\(\)&&n\.teach===void 0\)/);
+  const takeHeldMatch = game.match(/:\(([\w$]+)\.meansOnline\(\)\|\|([\w$]+)\.add\(t,1\),null\)/);
+  const foragePartyMatch = game.match(/([\w$]+)\.forageServed=([\w$]+)\(\),\1\.partyServed=([\w$]+)\.fights\.on\|\|\3\.meansOnline\(\)/);
+  const cookMatch = game.match(/new ([\w$]+)\(\{menus:([\w$]+),online:([\w$]+),away:([\w$]+),myId:\(\)=>([\w$]+)\.you/);
   const evolveWaitMatch = game.match(/else if\(!\(t\.t>=5\.5&&([\w$]+)\(\)\)&&t\.t>=5\.5\)/);
-  const momSuppliesMatch = game.match(/async function [\w$]+\(e,t\)\{let n=Object\.entries\(([\w$]+)\(e\)\);if\(K\.meansOnline\(\)\|\|([\w$]+)\(\)\)/);
-  const moveRemindMatch = game.match(/remind:\(e,t,n,r\)=>([\w$]+)\(\)\?`away`:K\.fights\.on\?\(K\.fights\.remind\(e,t,n,r\),!0\):!1/);
-  const tradeEvoMatch = game.match(/ask:\(e,t\)=>([\w$]+)\(\)\?`away`:K\.fights\.on\?\(K\.fights\.trade\(e,t\),!0\):!1/);
-  const supTabMatch = game.match(/,P\.addTab\(`supporter`,\(\)=>[\w$]+\(`supporter\.title`,`Supporter`\),e=>\{[\w$]+\?\.\(\),[\w$]+=[\w$]+\(e,K,[\w$]+,\(\)=>[\w$]+\([\w$]+,`card`\)\)\},\(\)=>\{[\w$]+\?\.\(\),[\w$]+=null\}\)/);
+  const momSuppliesMatch = game.match(/async function [\w$]+\(e,t\)\{let n=Object\.entries\(([\w$]+)\(e\)\);if\(([\w$]+)\.meansOnline\(\)\|\|([\w$]+)\(\)\)/);
+  const moveRemindMatch = game.match(/remind:\(e,t,n,r\)=>([\w$]+)\(\)\?`away`:([\w$]+)\.fights\.on\?\(\2\.fights\.remind\(e,t,n,r\),!0\):!1/);
+  const tradeEvoMatch = game.match(/ask:\(e,t\)=>([\w$]+)\(\)\?`away`:([\w$]+)\.fights\.on\?\(\2\.fights\.trade\(e,t\),!0\):!1/);
+  const supTabMatch = game.match(/,([\w$]+)\.addTab\(`supporter`,\(\)=>[\w$]+\(`supporter\.title`,`Supporter`\),e=>\{[\w$]+\?\.\(\),[\w$]+=[\w$]+\(e,[\w$]+,[\w$]+,\(\)=>[\w$]+\([\w$]+,`card`\)\)\},\(\)=>\{[\w$]+\?\.\(\),[\w$]+=null\}\)/);
   const qmarkPalMatch = game.match(/([\w$]+)=\{gold:\{k:`#2b2433`,h:`#fff4b8`,f:`#ffd23c`,s:`#d8901c`\},epic:\{k:`#2a1018`,h:`#ffc08a`,f:`#ff6a2a`,s:`#b02a1a`\}\},([\w$]+)=new Map;function ([\w$]+)\(e,t\)\{let n=`\$\{e\}\$\{t\?`e`:`g`\}`/);
   const qmarkPlaceMatch = game.match(/if\(!a\|\|a\.kind!==t\.kind\|\|a\.epic!==t\.epic\)\{a\?\.el\.remove\(\);let n=document\.createElement\(`div`\);n\.className=`qmark\$\{t\.epic\?` epic`:``\}`,n\.style\.backgroundImage=`url\(\$\{([\w$]+)\(t\.kind,t\.epic\)\}\)\$\{t\.epic\?`, radial-gradient\(closest-side, rgba\(255, 96, 32, 0\.6\), rgba\(255, 96, 32, 0\)\)`:``\}`,n\.style\.width=`\$\{([\w$]+)\[t\.kind\]\[0\]\.length\*([\w$]+)\}px`,n\.style\.height=`\$\{\(\2\[t\.kind\]\.length\+1\)\*\3\}px`,this\.layer\.appendChild\(n\),this\.shown\.set\(e,a=\{el:n,kind:t\.kind,epic:t\.epic,/);
-  const o1eMatch = game.match(/function ([\w$]+)\(\)\{([\w$]+\(\),[\w$]+\(\),)([\w$]+)\.ensureFamily\(B\.party\.length>0\)/);
+  const o1eMatch = game.match(/function ([\w$]+)\(\)\{([\w$]+\(\),[\w$]+\(\),)([\w$]+)\.ensureFamily\(([\w$]+)\.party\.length>0\)/);
   const npcLookupMatch = game.match(/\(await ([\w$]+)\(\)\)\.get\(n\),i=r\?void 0:\(await ([\w$]+)\(\)\)\.get\(n\),a=r\?\.region\?\?i\?\.region,o=a\?await ([\w$]+)\(a\):null,s=i&&o\?\.buildings\?\.find\(e=>e\.name===i\.house\),c=s&&([\w$]+)\(s\)/);
   const mapObjMatch = game.match(/([\w$]+)\.clearMarkers\(`quest`\)/);
   const noticeFnMatch = game.match(/function ([\w$]+)\(e\)\{if\(([\w$]+)\.active\)\{\2\.after\(\(\)=>\1\(e\)\);return\}let t=document\.getElementById\(`notice`\)/);
-  const pcMoveMatch = game.match(/ask:e=>K\.inChannel\(\)\?K\.askPc\(\{op:`move`,moves:e\}\):null/);
-  const cartOnlineMatch = game.match(/perks:\(e,t,n\)=>[\w$]+\([\w$]+\([\w$]+\[e\],Z\.progress,U,t,n\),[\w$]+\[e\]\),sound:e=>\{[^}]+\},online:([\w$]+),checkout:\(e,t\)=>[\w$]+\(e,t\)/);
-  const snackOnlineMatch = game.match(/new [\w$]+\(\{place:\(\)=>z\.key,world:\(\)=>B,online:\(\)=>K\.inChannel\(\)\|\|K\.playsOnline\(\),myId:\(\)=>K\.you,send:e=>K\.sendSnack\(e\)/);
+  const pcMoveMatch = game.match(/ask:e=>([\w$]+)\.inChannel\(\)\?\1\.askPc\(\{op:`move`,moves:e\}\):null/);
+  const cartOnlineMatch = game.match(/perks:\(e,t,n\)=>[\w$]+\([\w$]+\([\w$]+\[e\],[\w$]+\.progress,[\w$]+,t,n\),[\w$]+\[e\]\),sound:e=>\{[^}]+\},online:([\w$]+),checkout:\(e,t\)=>[\w$]+\(e,t\)/);
+  const snackOnlineMatch = game.match(/new [\w$]+\(\{place:\(\)=>([\w$]+)\.key,world:\(\)=>([\w$]+),online:\(\)=>([\w$]+)\.inChannel\(\)\|\|\3\.playsOnline\(\),myId:\(\)=>\3\.you,send:e=>\3\.sendSnack\(e\)/);
   const outbreakMatch = game.match(/function ([\w$]+)\(([\w$]+),([\w$]+),([\w$]+),([\w$]+)\)\{return \2\?\3\?\4\.filter\(e=>\{let n=\5\(e\.area\);return \3\.ob\.some\(\(\[t,r,i\]\)=>t===e\.national&&Math\.hypot\(r-n\.x,i-n\.z\)<=[\w$]+\)\}\):\[\]:\[\.\.\.\4\]\}/);
   const partySignHideMatch = game.match(/case`hide`:return this\.draft\.hide\?delete this\.draft\.hide:this\.draft\.hide=1,!0;/);
   const evoOfferMatch = game.match(/function ([\w$]+)\(e\)\{([\w$]+)\?\.a!==e&&!([\w$]+)\.includes\(e\)&&\3\.push\(e\)\}/);
-  const evoLoadMatch = game.match(/for\(let e of p\)\{let t=B\.party\[e\];t!==void 0&&B\.evolveTo\[t\]&&!([\w$]+)\.includes\(t\)&&\1\.push\(t\)\}/);
+  const evoLoadMatch = game.match(/for\(let e of p\)\{let t=([\w$]+)\.party\[e\];t!==void 0&&\1\.evolveTo\[t\]&&!([\w$]+)\.includes\(t\)&&\2\.push\(t\)\}/);
   const evoCaptionMatch = game.match(/([\w$]+)\(([\w$]+)\(`main\.evolutionStopped`,`Huh\? \{name\} stopped evolving!`,\{name:([\w$]+)\(n\)\}\),2500\)/);
   const partyActsMatch = game.match(/<div class="acts">\$\{([\w$]+)\(e,n\)\}/);
   const partyStaysClickMatch = game.match(/else if\(a\.stays\)\{let e=Number\(a\.stays\);this\.host\.stays\?\.\(e,!this\.host\.world\(\)\.stays\[e\]\),this\.render\(\)\}/);
@@ -95,26 +96,30 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const orderResetMatch = names.match(/this\.ordT\[e\]=-1,this\.ordX\[e\]=NaN,this\.ordZ\[e\]=NaN,this\.ordMode\[e\]=0,this\.ordMove\[e\]=-1,this\.ordG\[e\]=-1,this\.calm\[e\]=0,this\.ordOb\[e\]=-1,/);
   const orderIdleMatch = names.match(/let f=this\.nearestFoe\(this\.px\[e\],this\.pz\[e\],2\.5,e\);if\(f>=0\)\{this\.partnerFight\(e,f,t,n\);return\}d>\.4\?this\.go\(e,s,c,Math\.min\(10,3\+d\*3\),n,t\):this\.steer\(e,0,0,0,r,t\);return\}/);
   const hkItemToastMatch = game.match(/function ([\w$]+)\(e,t\)\{if\(([\w$]+)\(e\)\)\{let t=([\w$]+)\(e\);([\w$]+)\(\{name:t\.name,\.\.\.t\.hg\?\{hg:t\.hg\}:\{\},rank:-1\}\),([\w$]+)\(([\w$]+)\.select\)\|\|([\w$]+)\.blip\(\);return\}/);
-  const ballBackMatch = game.match(/([\w$]+)\?U\.lean\(([\w$]+),1\):([\w$]+)\|\|U\.add\(\2\)/);
-  const pcSwapMatch = game.match(/o&&([\w$]+)\(o\)&&U\.add\(o,1\)/);
+  const ballBackMatch = game.match(/([\w$]+)\?([\w$]+)\.lean\(([\w$]+),1\):([\w$]+)\|\|\2\.add\(\3\)/);
+  const pcSwapMatch = game.match(/o&&([\w$]+)\(o\)&&([\w$]+)\.add\(o,1\)/);
   const treeLitIdMatch = names.match(/float litId = seasonHash\(floor\(vLitRoot\.xz \* 0\.5\)\);/);
   const treeVFootMatch = names.match(/seasonHash\(floor\(vFoot\.xz\)\)/);
   const treeBatchCullMatch = names.match(/this\.mesh=new ([\w$]+)\(this\.alloc\(\),n\),this\.mesh\.visible=!1,this\.mesh\.userData\.outline=!1/);
   const clashStepMatch = names.match(/if\(!i\|\|!a\)([\w$]+)\(n\)\?this\.finish\(n,i\?n\.a:a\?n\.b:-1\):!i&&!a&&this\.finish\(n,-1\);/);
   const setWorldSpritesMatch = game.match(/([\w$]+)\.open\(\)\.then\(e=>\{e&&([\w$]+)\.setSprites\(\1\)\}\)/);
-  const setWorldLoopClearMatch = game.match(/z\.code&&([\w$]+)\.loopEffect\(z\.code,L\.lowHealth,!1\)/);
-  const clashAudioLoopMatch = game.match(/for\(let e of B\.clash\.active\)i\(([\w$]+)\(B,e\)\);e&&i\(e\);for\(let e of K\.clashesShown\(\)\)i\(e\);/);
+  const setWorldLoopClearMatch = game.match(/([\w$]+)\.code&&([\w$]+)\.loopEffect\(\1\.code,([\w$]+)\.lowHealth,!1\)/);
+  const clashAudioLoopMatch = game.match(/for\(let e of ([\w$]+)\.clash\.active\)i\(([\w$]+)\(\1,e\)\);e&&i\(e\);for\(let e of ([\w$]+)\.clashesShown\(\)\)i\(e\);/);
   const clashQ4eGuardMatch = game.match(/o=r\?null:([\w$]+)\(\),s=o\?([\w$]+)\[o\.family-1\]:void 0;/);
-  const kzSynthDistMatch = game.match(/function ([\w$]+)\(e,t,n\)\{let r=n>=2\?L\.superEffective:n<1\?L\.notEffective:L\.effective;([\w$]+)\(e\.move,`hit`,\{\.\.\.t,rate:\.94\+Math\.random\(\)\*\.12\}\),R\(r,t\)\|\|I\.hit\(e\.power\)/);
+  const kzSynthDistMatch = game.match(/function ([\w$]+)\(e,t,n\)\{let r=n>=2\?([\w$]+)\.superEffective:n<1\?\2\.notEffective:\2\.effective;([\w$]+)\(e\.move,`hit`,\{\.\.\.t,rate:\.94\+Math\.random\(\)\*\.12\}\),([\w$]+)\(r,t\)\|\|([\w$]+)\.hit\(e\.power\)/);
   const puffsNanGuardMatch = game.match(/if\(n\.t\+=t,n\.t<0\)continue;if\(n\.t>=n\.life\)\{this\.puffs\.splice\(e,1\);continue\}/);
   const hzCapMatch = game.match(/([\w$]+)=([\w$]+)\(([\w$]+),([\w$]+),([\w$]+)\.fov\*Math\.PI\/180,([\w$]+)\/([\w$]+)\)\+8,([\w$]+)&&\(\1=Math\.min\(\1,\3\+([\w$]+)\.fogFar\*([\w$]+)\.haze\+8\)\),/);
   const jqeGrassCapMatch = game.match(/function ([\w$]+)\(e,t,n=0\)\{let r=Math\.max\(([\w$]+)\.drawDistance\(\)\.floraRadius,n\),i=([\w$]+)\.size\?([\w$]+):null;([\w$]+)\.place\(([\w$]+),e,t,Math\.max\(Math\.min\(r,([\w$]+)\),n\),([\w$]+),i\),/);
+  const escFnMatch = game.match(/data-panel="\$\{([\w$]+)\(/);
+  const frameWriteMatch = names.match(/let o=e\.moveFx\.dome\(t\);o>=0&&([\w$]+)\(n,([\w$]+)\.MShield,e\.moveFx\.field\.move\[o\]\);let s=e\.moveFx\.rideOf\(t\);s&&\1\(n,\2\.MSurf,s\)\}/);
+  const frameReadMatch = game.match(/return r&&\(e\.hr\.counterUntil\[t\]=i\(([\w$]+)\.MFlags\)&([\w$]+)\.Counter\?e\.tick\+1:0\),!\(i\(\1\.MFlags\)&\2\.Burrowed\)\}/);
+  const peekedMatch = game.match(/peeked:e=>\{e\.rec\?([\w$]+)\.show\(\{\.\.\.e\.rec,national:Number\(e\.rec\.national\),level:Number\(e\.rec\.level\)\},e\.owner\):([\w$]+)\(null\)\}/);
 
   const realCareMatchFixed = realCareMatch?.[0]?.replace("this.meansOnline()", "this.realOnline()") ?? null;
-  const realPartiesMatchFixed = realPartiesMatch?.[0]?.replace("K.meansOnline()", "K.realOnline()") ?? null;
-  const realUnreachableMatchFixed = realUnreachableMatch?.[0]?.replace("K.meansOnline()", "K.realOnline()") ?? null;
-  const realErrandsWaitMatchFixed = realErrandsWaitMatch?.[0]?.replace("K.meansOnline()", "K.realOnline()") ?? null;
-  const realCounterMatchFixed = realCounterMatch?.[0]?.replace("K.meansOnline()", "K.realOnline()") ?? null;
+  const realPartiesMatchFixed = realPartiesMatch?.[0]?.replace(`${realPartiesMatch[1]}.meansOnline()`, `${realPartiesMatch[1]}.realOnline()`) ?? null;
+  const realUnreachableMatchFixed = realUnreachableMatch?.[0]?.replace(`${realUnreachableMatch[2]}.meansOnline()`, `${realUnreachableMatch[2]}.realOnline()`) ?? null;
+  const realErrandsWaitMatchFixed = realErrandsWaitMatch?.[0]?.replace(`${realErrandsWaitMatch[1]}.meansOnline()`, `${realErrandsWaitMatch[1]}.realOnline()`) ?? null;
+  const realCounterMatchFixed = realCounterMatch?.[0]?.replace(`${realCounterMatch[1]}.meansOnline()`, `${realCounterMatch[1]}.realOnline()`) ?? null;
 
   const missingGame = Object.entries({
     renderCallMatch, onlineGateMatch, realCareMatch, realPartiesMatch, realUnreachableMatch, realErrandsWaitMatch, realCounterMatch,
@@ -128,7 +133,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
     orderResetMatch, orderIdleMatch, hkItemToastMatch, ballBackMatch, pcSwapMatch,
     treeLitIdMatch, treeVFootMatch, treeBatchCullMatch,
     clashStepMatch, setWorldSpritesMatch, setWorldLoopClearMatch, clashAudioLoopMatch, clashQ4eGuardMatch, kzSynthDistMatch, puffsNanGuardMatch,
-    hzCapMatch, jqeGrassCapMatch,
+    hzCapMatch, jqeGrassCapMatch, escFnMatch, frameWriteMatch, frameReadMatch, peekedMatch,
   }).filter(([, v]) => !v).map(([k]) => k);
   if (missingGame.length) {
     throw new Error(`Could not detect game.js anchors for legacy-client-features: ${missingGame.join(", ")}`);
@@ -138,6 +143,13 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const worldStateVar = spawnOfMatch[1];
   const vecVar = vecCamMatch[1];
   const camVar = vecCamMatch[2];
+  const netVar = realPartiesMatch[1];
+  const bagVar = takeHeldMatch[2];
+  const menusVar = cookMatch[2];
+  const settingsVar = supTabMatch[1];
+  const placeVar = snackOnlineMatch[1];
+  const sfxEnumVar = setWorldLoopClearMatch[3];
+  const escFn = escFnMatch[1];
 
   // Find whichever stable JS file holds `grant(e,t){if(this.serverDecides||this.breed.isEgg(e))return;`
   let grantAsset = null;
@@ -168,14 +180,14 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const dailyQuestHelper =
     `var legacyDailyNpcCache=null,legacyDailyLastKey=\`\`,legacyDailyNotifiedDay=-1,legacyDailyBusy=!1;` +
     `function legacyDailyHash(s){let h=2166136261;for(let i=0;i<s.length;i++)h=(h^s.charCodeAt(i))*16777619>>>0;return h}` +
-    `async function syncLegacyDailySideQuests(){if(legacyDailyBusy||typeof Z===\`undefined\`||!Z?.book||!Z?.progress||typeof ${mapObjVar}===\`undefined\`)return;let b=Z.book,p=Z.progress,k=\`\${b.day}:\${p.version}\`;if(k===legacyDailyLastKey)return;legacyDailyBusy=!0;try{if(!legacyDailyNpcCache){let[d,f]=await Promise.all([${dxFn}(),${fxFn}()]);legacyDailyNpcCache={d,f}}let{d,f}=legacyDailyNpcCache,byReg=new Map;for(let q of b.defs){if(q.kind!==\`side\`||q.folded||q.board||!q.giver)continue;let st=p.quests.get(q.id);if(!st?.done||(st.at??-1)>=b.day)continue;let npc=d.get(q.giver)??f.get(q.giver),reg=npc?.region;if(!reg)continue;if(!byReg.has(reg))byReg.set(reg,[]);byReg.get(reg).push({q,npc,inHouse:!d.has(q.giver)})}let next=new Set,picks=[];for(let[reg,list]of byReg){list.sort((a,c)=>a.q.id.localeCompare(c.q.id));let idx=(legacyDailyHash(\`\${b.day}:\${reg}\`)>>>0)%list.length;let pick=list[idx];next.add(pick.q.id);picks.push({reg,...pick})}let prev=b.dailyRepeats;let changed=!prev||prev.size!==next.size||[...next].some(x=>!prev.has(x));b.dailyRepeats=next;if(changed)b.freshMarks();${mapObjVar}.clearMarkers(\`duty\`);let regCache=new Map;for(let it of picks){let x=it.npc.at?.[0],z0=it.npc.at?.[1];if(it.inHouse){let wd=regCache.get(it.reg)??await ${uxFn}(it.reg).catch(()=>null);regCache.set(it.reg,wd);let bd=wd?.buildings?.find(e=>e\.name===it.npc.house),pt=bd&&${yiFn}(bd);x=pt?pt.x:bd?.x;z0=pt?pt.z:bd?.z}if(typeof x===\`number\`&&typeof z0===\`number\`)${mapObjVar}.addMarker(\`duty\`,x,z0,it.q.title,{region:it.reg,always:!0,rim:!0})}if(picks.length&&legacyDailyNotifiedDay!==b.day&&typeof ${modalObj}!==\`undefined\`&&!${modalObj}.active){legacyDailyNotifiedDay=b.day;let cur=z?.region,local=picks.find(x=>x.reg===cur)??picks[0],hu=${i18nFn}(\`journal.done\`,\`Done\`)===\`Kész\`;${noticeFn}(hu?\`Napi segítségkérés: \${local.q.title} — kék ! jelzi a térképen!\`:\`Daily help request: \${local.q.title} — marked with a blue ! on the map!\`)}legacyDailyLastKey=k}catch{}finally{legacyDailyBusy=!1}}`;
+    `async function syncLegacyDailySideQuests(){if(legacyDailyBusy||typeof Z===\`undefined\`||!Z?.book||!Z?.progress||typeof ${mapObjVar}===\`undefined\`)return;let b=Z.book,p=Z.progress,k=\`\${b.day}:\${p.version}\`;if(k===legacyDailyLastKey)return;legacyDailyBusy=!0;try{if(!legacyDailyNpcCache){let[d,f]=await Promise.all([${dxFn}(),${fxFn}()]);legacyDailyNpcCache={d,f}}let{d,f}=legacyDailyNpcCache,byReg=new Map;for(let q of b.defs){if(q.kind!==\`side\`||q.folded||q.board||!q.giver)continue;let st=p.quests.get(q.id);if(!st?.done||(st.at??-1)>=b.day)continue;let npc=d.get(q.giver)??f.get(q.giver),reg=npc?.region;if(!reg)continue;if(!byReg.has(reg))byReg.set(reg,[]);byReg.get(reg).push({q,npc,inHouse:!d.has(q.giver)})}let next=new Set,picks=[];for(let[reg,list]of byReg){list.sort((a,c)=>a.q.id.localeCompare(c.q.id));let idx=(legacyDailyHash(\`\${b.day}:\${reg}\`)>>>0)%list.length;let pick=list[idx];next.add(pick.q.id);picks.push({reg,...pick})}let prev=b.dailyRepeats;let changed=!prev||prev.size!==next.size||[...next].some(x=>!prev.has(x));b.dailyRepeats=next;if(changed)b.freshMarks();${mapObjVar}.clearMarkers(\`duty\`);let regCache=new Map;for(let it of picks){let x=it.npc.at?.[0],z0=it.npc.at?.[1];if(it.inHouse){let wd=regCache.get(it.reg)??await ${uxFn}(it.reg).catch(()=>null);regCache.set(it.reg,wd);let bd=wd?.buildings?.find(e=>e\.name===it.npc.house),pt=bd&&${yiFn}(bd);x=pt?pt.x:bd?.x;z0=pt?pt.z:bd?.z}if(typeof x===\`number\`&&typeof z0===\`number\`)${mapObjVar}.addMarker(\`duty\`,x,z0,it.q.title,{region:it.reg,always:!0,rim:!0})}if(picks.length&&legacyDailyNotifiedDay!==b.day&&typeof ${modalObj}!==\`undefined\`&&!${modalObj}.active){legacyDailyNotifiedDay=b.day;let cur=${placeVar}?.region,local=picks.find(x=>x.reg===cur)??picks[0],hu=${i18nFn}(\`journal.done\`,\`Done\`)===\`Kész\`;${noticeFn}(hu?\`Napi segítségkérés: \${local.q.title} — kék ! jelzi a térképen!\`:\`Daily help request: \${local.q.title} — marked with a blue ! on the map!\`)}legacyDailyLastKey=k}catch{}finally{legacyDailyBusy=!1}}`;
 
   const helperCode =
     `var legacyBattleHpRoot=document.createElement(\`div\`),legacyBattleHpTags=new Map,legacyPartyWildIds=new Map,legacyPartyWildKey=\`\`,legacyPartyWildAt=0,legacyPartyMemberRegion=\`\`;` +
     `(()=>{let s=document.createElement(\`style\`);s.textContent=\`#btn-ball .pball[data-ball="greatBall"]:not(.ds){background:linear-gradient(#2b7de9 0 44%,#1c1c22 44% 56%,#f4f4f4 56%)}#btn-ball .pball[data-ball="ultraBall"]:not(.ds){background:linear-gradient(#262930 0 44%,#1c1c22 44% 56%,#f4f4f4 56%);border-color:#e8b923}#btn-ball .pball[data-ball="masterBall"]:not(.ds){background:linear-gradient(#7b3fe4 0 44%,#1c1c22 44% 56%,#f4f4f4 56%)}#btn-ball .pball[data-ball="safariBall"]:not(.ds){background:linear-gradient(#4d8f44 0 44%,#1c1c22 44% 56%,#e6dcc0 56%)}#btn-ball .pball[data-ball="premierBall"]:not(.ds){background:linear-gradient(#f4f4f4 0 44%,#d83b3b 44% 56%,#f4f4f4 56%)}#btn-ball .pball[data-ball="healBall"]:not(.ds){background:linear-gradient(#f38eb8 0 44%,#4fa7e8 44% 56%,#fce4ef 56%)}#btn-ball .pball[data-ball="quickBall"]:not(.ds){background:linear-gradient(#3da5e8 0 44%,#f2d03b 44% 56%,#3da5e8 56%)}#btn-ball .pball[data-ball="duskBall"]:not(.ds){background:linear-gradient(#276b3c 0 44%,#16181c 44% 56%,#e0522c 56%)}#btn-ball .pball[data-ball="timerBall"]:not(.ds){background:linear-gradient(#f0f0f0 0 44%,#1c1c22 44% 56%,#d83b3b 56%)}#btn-ball .pball[data-ball="netBall"]:not(.ds){background:linear-gradient(#2c9ab7 0 44%,#1c1c22 44% 56%,#f4f4f4 56%)}#btn-ball .pball[data-ball="nestBall"]:not(.ds){background:linear-gradient(#7bc950 0 44%,#d8b44c 44% 56%,#f4f4f4 56%)}#btn-ball .pball[data-ball="diveBall"]:not(.ds){background:linear-gradient(#4faee8 0 44%,#1b4f8c 44% 56%,#e8f6ff 56%)}#btn-ball .pball[data-ball="repeatBall"]:not(.ds){background:linear-gradient(#e86830 0 44%,#1c1c22 44% 56%,#f4f4f4 56%)}#btn-ball .pball[data-ball="luxuryBall"]:not(.ds){background:linear-gradient(#222228 0 44%,#d8a72c 44% 56%,#222228 56%)}#btn-ball .pball[data-ball="snagBall"]:not(.ds){background:linear-gradient(#4b2c78 0 44%,#1c1c22 44% 56%,#8a6db8 56%)}\`;document.head.appendChild(s)})();` +
     dailyQuestHelper +
     `legacyBattleHpRoot.id=\`legacy-battle-hp-tags\`;legacyBattleHpRoot.style.cssText=\`position:fixed;inset:0;z-index:31;pointer-events:none;overflow:hidden\`;document.body.appendChild(legacyBattleHpRoot);` +
-    `function updateBattleHpOverlay(){if(!P.get(\`battleHpBars\`)||B\.battle<0&&!B\.nFoes){legacyBattleHpRoot.hidden=!0;legacyBattleHpTags.clear();legacyBattleHpRoot.replaceChildren();return}legacyBattleHpRoot.hidden=!1;let e=new Set(B\.party);for(let t of B\.foes.subarray(0,B\.nFoes))e.add(t);let t=new Set;for(let n of e){if(n<=0||n>=B\.count||!B\.alive[n]||B\.inBall[n]||B\.dying[n]||B\.kind[n]<2)continue;let r=legacyBattleHpTags.get(n);if(!r){let e=document.createElement(\`div\`),t=document.createElement(\`i\`);e.style.cssText=\`position:absolute;left:0;top:0;width:48px;height:8px;box-sizing:border-box;border:2px solid #fff;border-radius:4px;background:#17121f;box-shadow:0 1px 3px #000;overflow:hidden;transform:translate(-50%,-100%)\`;t.style.cssText=\`display:block;height:100%;width:100%;background:#50c878;transition:width .12s linear\`;e.appendChild(t);legacyBattleHpRoot.appendChild(e);r={el:e,fill:t};legacyBattleHpTags.set(n,r)}t.add(n);r.el.style.borderColor=B\.foes.subarray(0,B\.nFoes).includes(n)?\`#ef5350\`:\`#4da3ff\`;let i=Math.max(0,Math.min(1,B\.hp[n]/Math.max(1,B\.maxHp[n])));${vecVar}.set(B\.px[n],B\.py[n]+B\.air[n]+.8,B\.pz[n]).project(${camVar});r.el.style.display=${vecVar}.z<=1&&Math.abs(${vecVar}.x)<1.05&&Math.abs(${vecVar}.y)<1.05?\`\`:\`none\`;r.el.style.left=\`\${((${vecVar}.x+1)/2*innerWidth).toFixed(0)}px\`;r.el.style.top=\`\${((1-${vecVar}.y)/2*innerHeight).toFixed(0)}px\`;r.fill.style.width=\`\${(i*100).toFixed(0)}%\`;r.fill.style.background=i<=.25?\`#ef5350\`:i<=.5?\`#f5c542\`:\`#50c878\`;r.el.title=\`\${Math.ceil(B\.hp[n])}/\${Math.ceil(B\.maxHp[n])} HP\`;r.el.setAttribute(\`aria-label\`,r.el.title)}for(let[e,n]of legacyBattleHpTags)if(!t.has(e)){n.el.remove();legacyBattleHpTags.delete(e)}}` +
+    `function updateBattleHpOverlay(){if(!${settingsVar}.get(\`battleHpBars\`)||B\.battle<0&&!B\.nFoes){legacyBattleHpRoot.hidden=!0;legacyBattleHpTags.clear();legacyBattleHpRoot.replaceChildren();return}legacyBattleHpRoot.hidden=!1;let e=new Set(B\.party);for(let t of B\.foes.subarray(0,B\.nFoes))e.add(t);let t=new Set;for(let n of e){if(n<=0||n>=B\.count||!B\.alive[n]||B\.inBall[n]||B\.dying[n]||B\.kind[n]<2)continue;let r=legacyBattleHpTags.get(n);if(!r){let e=document.createElement(\`div\`),t=document.createElement(\`i\`);e.style.cssText=\`position:absolute;left:0;top:0;width:48px;height:8px;box-sizing:border-box;border:2px solid #fff;border-radius:4px;background:#17121f;box-shadow:0 1px 3px #000;overflow:hidden;transform:translate(-50%,-100%)\`;t.style.cssText=\`display:block;height:100%;width:100%;background:#50c878;transition:width .12s linear\`;e.appendChild(t);legacyBattleHpRoot.appendChild(e);r={el:e,fill:t};legacyBattleHpTags.set(n,r)}t.add(n);r.el.style.borderColor=B\.foes.subarray(0,B\.nFoes).includes(n)?\`#ef5350\`:\`#4da3ff\`;let i=Math.max(0,Math.min(1,B\.hp[n]/Math.max(1,B\.maxHp[n])));${vecVar}.set(B\.px[n],B\.py[n]+B\.air[n]+.8,B\.pz[n]).project(${camVar});r.el.style.display=${vecVar}.z<=1&&Math.abs(${vecVar}.x)<1.05&&Math.abs(${vecVar}.y)<1.05?\`\`:\`none\`;r.el.style.left=\`\${((${vecVar}.x+1)/2*innerWidth).toFixed(0)}px\`;r.el.style.top=\`\${((1-${vecVar}.y)/2*innerHeight).toFixed(0)}px\`;r.fill.style.width=\`\${(i*100).toFixed(0)}%\`;r.fill.style.background=i<=.25?\`#ef5350\`:i<=.5?\`#f5c542\`:\`#50c878\`;r.el.title=\`\${Math.ceil(B\.hp[n])}/\${Math.ceil(B\.maxHp[n])} HP\`;r.el.setAttribute(\`aria-label\`,r.el.title)}for(let[e,n]of legacyBattleHpTags)if(!t.has(e)){n.el.remove();legacyBattleHpTags.delete(e)}}` +
     `function syncLegacyPartyWilds(e){if(e.group&&e.group.leader!==e.you&&e.inChannel()){legacyPartyWildIds.clear();legacyPartyWildKey=\`\`;if(legacyPartyMemberRegion!==e.region){if(legacyPartyMemberRegion)e.host.wildsOn?.(legacyPartyMemberRegion,!1);e.wilds.begin();legacyPartyMemberRegion=e.region;e.send({t:\`wild\`,op:\`pull\`})}e.host.wildsOn?.(e.region,!0);return}if(legacyPartyMemberRegion){e.wilds.end();e.host.wildsOn?.(legacyPartyMemberRegion,!1);legacyPartyMemberRegion=\`\`}if(!e.group||e.group.leader!==e.you){legacyPartyWildIds.clear();legacyPartyWildKey=\`\`;return}if(!e.inChannel()||${worldStateVar}?.wd?.key!==e.region)return;let now=performance.now();let live=[...(${worldStateVar}?.spawnOf?.keys()??[])].filter(a=>B.alive[a]&&B.kind[a]>=3&&B.owner[a]<0);let changed=legacyPartyWildKey!==\`\${e.you}:\${e.region}:\${e.group.members.length}\`||live.length!==legacyPartyWildIds.size||live.some(a=>!legacyPartyWildIds.has(a));if(changed){let nextIds=new Map;let list=live.map(a=>{let wid=legacyPartyWildIds.get(a)??crypto.randomUUID();nextIds.set(a,wid);return{id:wid,national:B.kind[a]-2,level:B.level[a],x:Math.round(B.px[a]*100)/100,z:Math.round(B.pz[a]*100)/100,facing:B.facing[a],anim:B.anim[a],hp:Math.min(1,B.hp[a]/Math.max(1,B.maxHp[a])),shiny:!!B.shiny[a],size:B.size[a]??1,gender:B.gender[a],nature:B.nature[a],tier:B.tier?B.tier[a]:0,grades:B.grades?[...B.grades.subarray(a*6,a*6+6)]:[0,0,0,0,0,0]}});legacyPartyWildIds=nextIds;legacyPartyWildKey=\`\${e.you}:\${e.region}:\${e.group.members.length}\`;e.send({t:\`wild\`,op:\`sync\`,list})}if(now-legacyPartyWildAt<200)return;legacyPartyWildAt=now;let r=[];for(let[a,wid]of legacyPartyWildIds){if(!B.alive[a]||B.kind[a]<3||B.owner[a]>=0)continue;r.push([wid,Math.round(B.px[a]*100)/100,Math.round(B.pz[a]*100)/100,B.facing[a],B.anim[a],void 0,B.air[a],0,Math.min(1,B.hp[a]/Math.max(1,B.maxHp[a]))])}if(r.length)e.send({t:\`wild\`,op:\`positions\`,list:r})}`;
 
   const manifest = {
@@ -189,8 +201,8 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       },
       {
         asset: "game.js",
-        find: `function ${battleFn}(){let e=!!B.formal?.duel;`,
-        replace: `${helperCode}function ${battleFn}(){let e=!!B.formal?.duel;`,
+        find: `function ${battleFn}(){let e=!!${battleStateVar}.formal?.duel;`,
+        replace: `${helperCode.replace(/\bB\b/g, battleStateVar)}function ${battleFn}(){let e=!!${battleStateVar}.formal?.duel;`,
         expected: 1,
       },
       {
@@ -220,6 +232,18 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
         asset: "game.js",
         find: "sendHeld(e){this.inChannel()&&this.send({t:`held`,on:e})}",
         replace: "sendHeld(e){this.inChannel()&&this.send({t:`held-state`,on:e})}",
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: "ballOut(e,t){let n=this.wilds.get(e);if(!n||n.mine||n.actor<0)return;let r=this.world(),i=n.actor;r.inBall[i]=0,t&&(r.flash[i]=1,r.squash[i]=.6)}",
+        replace: "ballOut(e,t,r=!1){let n=this.wilds.get(e);if(!n||n.mine||n.actor<0)return;let i=this.world(),a=n.actor;i.inBall[a]=0,t&&(i.flash[a]=1,i.squash[a]=.6),r||this.host.send({t:`wild`,op:`ballout`,id:e})}",
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: "if(e.op===`claimed`&&(this.wilds.get(e.id)?.actor??-1)<0)",
+        replace: "if(e.op===`ballout`){this.ballOut(e.id,!0,!0);return}if(e.op===`claimed`&&(this.wilds.get(e.id)?.actor??-1)<0)",
         expected: 1,
       },
       // Reversed online gating: default playsOnline() & meansOnline() to !1 so gameplay runs client-side,
@@ -323,7 +347,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       {
         asset: "game.js",
         find: o1eMatch[0],
-        replace: `function ${o1eMatch[1]}(){${o1eMatch[2]}syncLegacyDailySideQuests(),${o1eMatch[3]}.ensureFamily(B.party.length>0)`,
+        replace: `function ${o1eMatch[1]}(){${o1eMatch[2]}syncLegacyDailySideQuests(),${o1eMatch[3]}.ensureFamily(${o1eMatch[4]}.party.length>0)`,
         expected: 1,
       },
       {
@@ -389,19 +413,19 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       {
         asset: "game.js",
         find: takeHeldMatch[0],
-        replace: `:((globalThis.__legacySuppressItemPop=(globalThis.__legacySuppressItemPop||0)+1,U.add(t,1),globalThis.__legacySuppressItemPop--),null)`,
+        replace: `:((globalThis.__legacySuppressItemPop=(globalThis.__legacySuppressItemPop||0)+1,${bagVar}.add(t,1),globalThis.__legacySuppressItemPop--),null)`,
         expected: 1,
       },
       {
         asset: "game.js",
         find: foragePartyMatch[0],
-        replace: "B.forageServed=!1,B.partyServed=!1",
+        replace: `${battleStateVar}.forageServed=!1,${battleStateVar}.partyServed=!1`,
         expected: 1,
       },
       {
         asset: "game.js",
         find: cookMatch[0],
-        replace: `new ${cookMatch[1]}({menus:W,online:()=>!1,away:()=>!1,myId:()=>K\.you`,
+        replace: `new ${cookMatch[1]}({menus:${menusVar},online:()=>!1,away:()=>!1,myId:()=>${netVar}.you`,
         expected: 1,
       },
       {
@@ -413,7 +437,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       {
         asset: "game.js",
         find: momSuppliesMatch[0],
-        replace: momSuppliesMatch[0].replace(`if(K.meansOnline()||${momSuppliesMatch[2]}())`, "if(!1)"),
+        replace: momSuppliesMatch[0].replace(`if(${momSuppliesMatch[2]}.meansOnline()||${momSuppliesMatch[3]}())`, "if(!1)"),
         expected: 1,
       },
       {
@@ -466,7 +490,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       {
         asset: "game.js",
         find: snackOnlineMatch[0],
-        replace: snackOnlineMatch[0].replace("online:()=>K.inChannel()||K.playsOnline()", "online:()=>!1"),
+        replace: snackOnlineMatch[0].replace(`online:()=>${netVar}.inChannel()||${netVar}.playsOnline()`, "online:()=>!1"),
         expected: 1,
       },
       // Outbreaks: always return locally computed outbreaks so phone/NPC outbreak spawns work online
@@ -500,7 +524,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       {
         asset: "game.js",
         find: partyActsMatch[0],
-        replace: `<div class="acts">\${(()=>{let _evo=!e.breed.isEgg(n)?(e.evolveTo[n]||e.dueEvolutionOf?.(n)||0):0;return _evo?\`<button class="primary" data-evolve="\${n}" style="background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;border-color:#ffd54f;font-weight:700;box-shadow:0 0 10px rgba(245,158,11,.6)">✨ Evolve → \${N(t.species?.(_evo)??\`\`)}\</button>\`:\`\`})()}\${${partyActsMatch[1]}(e,n)}`,
+        replace: `<div class="acts">\${(()=>{let _evo=!e.breed.isEgg(n)?(e.evolveTo[n]||e.dueEvolutionOf?.(n)||0):0;return _evo?\`<button class="primary" data-evolve="\${n}" style="background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;border-color:#ffd54f;font-weight:700;box-shadow:0 0 10px rgba(245,158,11,.6)">✨ Evolve → \${${escFn}(t.species?.(_evo)??\`\`)}\</button>\`:\`\`})()}\${${partyActsMatch[1]}(e,n)}`,
         expected: 1,
       },
       {
@@ -545,13 +569,13 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       {
         asset: "game.js",
         find: ballBackMatch[0],
-        replace: `${ballBackMatch[1]}?U.lean(${ballBackMatch[2]},1):${ballBackMatch[3]}||(globalThis.__legacySuppressItemPop=(globalThis.__legacySuppressItemPop||0)+1,U.add(${ballBackMatch[2]}),globalThis.__legacySuppressItemPop--)`,
+        replace: `${ballBackMatch[1]}?${ballBackMatch[2]}.lean(${ballBackMatch[3]},1):${ballBackMatch[4]}||(globalThis.__legacySuppressItemPop=(globalThis.__legacySuppressItemPop||0)+1,${ballBackMatch[2]}.add(${ballBackMatch[3]}),globalThis.__legacySuppressItemPop--)`,
         expected: 1,
       },
       {
         asset: "game.js",
         find: pcSwapMatch[0],
-        replace: `o&&${pcSwapMatch[1]}(o)&&(globalThis.__legacySuppressItemPop=(globalThis.__legacySuppressItemPop||0)+1,U.add(o,1),globalThis.__legacySuppressItemPop--)`,
+        replace: `o&&${pcSwapMatch[1]}(o)&&(globalThis.__legacySuppressItemPop=(globalThis.__legacySuppressItemPop||0)+1,${pcSwapMatch[2]}.add(o,1),globalThis.__legacySuppressItemPop--)`,
         expected: 1,
       },
       // Tree/season flicker fixes
@@ -583,25 +607,25 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       {
         asset: "game.js",
         find: setWorldLoopClearMatch[0],
-        replace: `z.code&&${setWorldLoopClearMatch[1]}.loopEffect(z.code,L.lowHealth,!1),(()=>{for(let _k of[...${setWorldLoopClearMatch[1]}.loops.keys()])${setWorldLoopClearMatch[1]}.loopAt(_k,\`\`,0,null);${setWorldSpritesMatch[1]}.gba.puffs.length=0,${setWorldSpritesMatch[1]}.gba.beamWave.clear(),${setWorldSpritesMatch[1]}.gba.dashTrail.clear(),${setWorldSpritesMatch[2]}.domes.length=0,${setWorldSpritesMatch[2]}.dolls.clear(),${setWorldSpritesMatch[2]}.keyDolls.clear()})()`,
+        replace: `${setWorldLoopClearMatch[1]}.code&&${setWorldLoopClearMatch[2]}.loopEffect(${setWorldLoopClearMatch[1]}.code,${setWorldLoopClearMatch[3]}.lowHealth,!1),(()=>{for(let _k of[...${setWorldLoopClearMatch[2]}.loops.keys()])${setWorldLoopClearMatch[2]}.loopAt(_k,\`\`,0,null);${setWorldSpritesMatch[1]}.gba.puffs.length=0,${setWorldSpritesMatch[1]}.gba.beamWave.clear(),${setWorldSpritesMatch[1]}.gba.dashTrail.clear(),${setWorldSpritesMatch[2]}.domes.length=0,${setWorldSpritesMatch[2]}.dolls.clear(),${setWorldSpritesMatch[2]}.keyDolls.clear()})()`,
         expected: 1,
       },
       {
         asset: "game.js",
         find: clashAudioLoopMatch[0],
-        replace: `for(let e of B.clash.active)B.alive[e.a]&&!B.dying[e.a]&&!B.inBall[e.a]&&B.alive[e.b]&&!B.dying[e.b]&&!B.inBall[e.b]&&i(${clashAudioLoopMatch[1]}(B,e));e&&i(e);for(let e of K.clashesShown())(e.a===void 0||B.alive[e.a]&&!B.dying[e.a]&&!B.inBall[e.a])&&i(e);`,
+        replace: `for(let e of ${clashAudioLoopMatch[1]}.clash.active)${clashAudioLoopMatch[1]}.alive[e.a]&&!${clashAudioLoopMatch[1]}.dying[e.a]&&!${clashAudioLoopMatch[1]}.inBall[e.a]&&${clashAudioLoopMatch[1]}.alive[e.b]&&!${clashAudioLoopMatch[1]}.dying[e.b]&&!${clashAudioLoopMatch[1]}.inBall[e.b]&&i(${clashAudioLoopMatch[2]}(${clashAudioLoopMatch[1]},e));e&&i(e);for(let e of ${clashAudioLoopMatch[3]}.clashesShown())(e.a===void 0||${clashAudioLoopMatch[1]}.alive[e.a]&&!${clashAudioLoopMatch[1]}.dying[e.a]&&!${clashAudioLoopMatch[1]}.inBall[e.a])&&i(e);`,
         expected: 1,
       },
       {
         asset: "game.js",
         find: clashQ4eGuardMatch[0],
-        replace: `o=(()=>{let _o=r?null:${clashQ4eGuardMatch[1]}();return _o&&_o.a>=0&&(!B.alive[_o.a]||B.dying[_o.a]||B.inBall[_o.a])?null:_o})(),s=o?${clashQ4eGuardMatch[2]}[o.family-1]:void 0;`,
+        replace: `o=(()=>{let _o=r?null:${clashQ4eGuardMatch[1]}();return _o&&_o.a>=0&&(!${battleStateVar}.alive[_o.a]||${battleStateVar}.dying[_o.a]||${battleStateVar}.inBall[_o.a])?null:_o})(),s=o?${clashQ4eGuardMatch[2]}[o.family-1]:void 0;`,
         expected: 1,
       },
       {
         asset: "game.js",
         find: kzSynthDistMatch[0],
-        replace: `function ${kzSynthDistMatch[1]}(e,t,n){let r=n>=2?L.superEffective:n<1?L.notEffective:L.effective;${kzSynthDistMatch[2]}(e.move,\`hit\`,{...t,rate:.94+Math.random()*.12});let _near=t?.x===void 0||(t.x-B.px[0])**2+(t.z-B.pz[0])**2<900;R(r,t)||(_near&&I.hit(e.power))`,
+        replace: `function ${kzSynthDistMatch[1]}(e,t,n){let r=n>=2?${kzSynthDistMatch[2]}.superEffective:n<1?${kzSynthDistMatch[2]}.notEffective:${kzSynthDistMatch[2]}.effective;${kzSynthDistMatch[3]}(e.move,\`hit\`,{...t,rate:.94+Math.random()*.12});let _near=t?.x===void 0||(t.x-${battleStateVar}.px[0])**2+(t.z-${battleStateVar}.pz[0])**2<900;${kzSynthDistMatch[4]}(r,t)||(_near&&${kzSynthDistMatch[5]}.hit(e.power))`,
         expected: 1,
       },
       {
@@ -626,20 +650,20 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       // Sync size and tier for remote players' Pokémon in world frames and examine/party-wild views
       {
         asset: "names.js",
-        find: "let o=e.moveFx.dome(t);o>=0&&e8(n,E.MShield,e.moveFx.field.move[o]);let s=e.moveFx.rideOf(t);s&&e8(n,E.MSurf,s)}",
-        replace: "let o=e.moveFx.dome(t);o>=0&&e8(n,E.MShield,e.moveFx.field.move[o]);let s=e.moveFx.rideOf(t);s&&e8(n,E.MSurf,s);let _sz=Math.round((e.size[t]??1)*100);_sz!==100&&e8(n,33,_sz),e.tier[t]&&e8(n,34,e.tier[t])}",
+        find: frameWriteMatch[0],
+        replace: `let o=e.moveFx.dome(t);o>=0&&${frameWriteMatch[1]}(n,${frameWriteMatch[2]}.MShield,e.moveFx.field.move[o]);let s=e.moveFx.rideOf(t);s&&${frameWriteMatch[1]}(n,${frameWriteMatch[2]}.MSurf,s);let _sz=Math.round((e.size[t]??1)*100);_sz!==100&&${frameWriteMatch[1]}(n,33,_sz),e.tier[t]&&${frameWriteMatch[1]}(n,34,e.tier[t])}`,
         expected: 1,
       },
       {
         asset: "game.js",
-        find: "return r&&(e.hr.counterUntil[t]=i(T.MFlags)&bt.Counter?e.tick+1:0),!(i(T.MFlags)&bt.Burrowed)}",
-        replace: "return e.size[t]=i(33)?i(33)/100:1,e.tier[t]=i(34),r&&(e.hr.counterUntil[t]=i(T.MFlags)&bt.Counter?e.tick+1:0),!(i(T.MFlags)&bt.Burrowed)}",
+        find: frameReadMatch[0],
+        replace: `return e.size[t]=i(33)?i(33)/100:1,e.tier[t]=i(34),r&&(e.hr.counterUntil[t]=i(${frameReadMatch[1]}.MFlags)&${frameReadMatch[2]}.Counter?e.tick+1:0),!(i(${frameReadMatch[1]}.MFlags)&${frameReadMatch[2]}.Burrowed)}`,
         expected: 1,
       },
       {
         asset: "game.js",
-        find: "peeked:e=>{e.rec?o8.show({...e.rec,national:Number(e.rec.national),level:Number(e.rec.level)},e.owner):dY(null)}",
-        replace: "peeked:e=>{e.rec?o8.show({...e.rec,national:Number(e.rec.national),level:Number(e.rec.level),tier:Number(e.rec.tier??0),size:Number(e.rec.size??1)},e.owner):dY(null)}",
+        find: peekedMatch[0],
+        replace: `peeked:e=>{e.rec?${peekedMatch[1]}.show({...e.rec,national:Number(e.rec.national),level:Number(e.rec.level),tier:Number(e.rec.tier??0),size:Number(e.rec.size??1)},e.owner):${peekedMatch[2]}(null)}`,
         expected: 1,
       },
       {
