@@ -238,7 +238,10 @@ export async function handlePlayerRoutes(req, res, url, body) {
         const uname = c.user?.toLowerCase();
         if (uname && !charByUser.has(uname)) charByUser.set(uname, c);
       }
-      return list.map((f) => {
+      const selfLower = userKey.toLowerCase();
+      return list
+        .filter((f) => !(f && typeof f.user === "string" && f.user.toLowerCase() === selfLower))
+        .map((f) => {
         if (!f || typeof f.user !== "string") return f;
         const uname = f.user.toLowerCase();
         const online = f.state === "friend" ? onlineByUser.get(uname) : null;
@@ -282,8 +285,8 @@ export async function handlePlayerRoutes(req, res, url, body) {
     }
     if (req.method === "POST") {
       const targetUser = (body?.user ?? "").replace(/^@/, "").toLowerCase();
-      if (!targetUser) {
-        json(res, 400, { ok: false, reason: "invalid user" });
+      if (!targetUser || targetUser === userKey.toLowerCase()) {
+        json(res, 400, { ok: false, reason: targetUser ? "cannot add yourself" : "invalid user" });
         return;
       }
       const existing = current.find((f) => f.user?.toLowerCase() === targetUser);
