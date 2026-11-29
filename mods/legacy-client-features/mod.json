@@ -299,6 +299,12 @@
 		},
 		{
 			"asset": "game.js",
+			"find": "for(let e of[0,...t.party])!t.alive[e]||t.inBall[e]||t.dying[e]||t.hp[e]<=0||t.hp[e]>=t.maxHp[e]||!r(e)||(t.hp[e]=Math.min(t.maxHp[e],t.hp[e]+ele(t.maxHp[e])))",
+			"replace": "for(let e of[0,...t.party])!t.alive[e]||t.dying[e]||t.hp[e]<=0||t.hp[e]>=t.maxHp[e]||(!r(0)&&(!r(e)||t.inBall[e]))||(t.hp[e]=Math.min(t.maxHp[e],t.hp[e]+ele(t.maxHp[e])))",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
 			"find": "function S$e(e){dW?.a!==e&&!lW.includes(e)&&lW.push(e)}",
 			"replace": "function S$e(e){if(!e&&e!==0)return;let _n=Q(e),_hu=j(`journal.done`,`Done`)===`Kész`;mW(_hu?`✨ ${_n} készen áll a fejlődésre! Nyisd meg a Csapat menüt az Evolve gombhoz!`:`✨ ${_n} is ready to evolve! Open your Party menu to evolve it.`,4500)}",
 			"expected": 1

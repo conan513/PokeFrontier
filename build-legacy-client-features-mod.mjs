@@ -117,6 +117,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const frameReadMatch = game.match(/return r&&\(e\.hr\.counterUntil\[t\]=i\(([\w$]+)\.MFlags\)&([\w$]+)\.Counter\?e\.tick\+1:0\),!\(i\(\1\.MFlags\)&\2\.Burrowed\)\}/);
   const peekedMatch = game.match(/peeked:e=>\{e\.rec\?([\w$]+)\.show\(\{\.\.\.e\.rec,national:Number\(e\.rec\.national\),level:Number\(e\.rec\.level\)\},e\.owner\):([\w$]+)\(null\)\}/);
   const phoneMapSpotMatch = game.match(/([\w$]+)\.clearMarkers\(`phone`\),\1\.addMarker\(`phone`,e\.x,e\.z,e\.label,\{region:e\.region,always:!0,rim:!0\}\),t&&\(\1\.setWaypoint\(e\.region,e\.x,e\.z\),([\w$]+)\.show\(`map`\)\)/);
+  const campfireHealMatch = game.match(/for\(let ([\w$]+) of\[0,\.\.\.([\w$]+)\.party\]\)!\2\.alive\[\1\]\|\|\2\.inBall\[\1\]\|\|\2\.dying\[\1\]\|\|\2\.hp\[\1\]<=0\|\|\2\.hp\[\1\]>=\2\.maxHp\[\1\]\|\|!([\w$]+)\(\1\)\|\|\(\2\.hp\[\1\]=Math\.min\(\2\.maxHp\[\1\],\2\.hp\[\1\]\+([\w$]+)\(\2\.maxHp\[\1\]\)\)\)/);
 
   const realCareMatchFixed = realCareMatch?.[0]?.replace("this.meansOnline()", "this.realOnline()") ?? null;
   const realPartiesMatchFixed = realPartiesMatch?.[0]?.replace(`${realPartiesMatch[1]}.meansOnline()`, `${realPartiesMatch[1]}.realOnline()`) ?? null;
@@ -136,7 +137,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
     orderResetMatch, orderIdleMatch, hkItemToastMatch, ballBackMatch, pcSwapMatch,
     treeLitIdMatch, treeVFootMatch, treeBatchCullMatch,
     clashStepMatch, setWorldSpritesMatch, setWorldLoopClearMatch, clashAudioLoopMatch, clashQ4eGuardMatch, kzSynthDistMatch, puffsNanGuardMatch,
-    hzCapMatch, jqeGrassCapMatch, escFnMatch, frameWriteMatch, frameReadMatch, peekedMatch, phoneMapSpotMatch,
+    hzCapMatch, jqeGrassCapMatch, escFnMatch, frameWriteMatch, frameReadMatch, peekedMatch, phoneMapSpotMatch, campfireHealMatch,
   }).filter(([, v]) => !v).map(([k]) => k);
   if (missingGame.length) {
     throw new Error(`Could not detect game.js anchors for legacy-client-features: ${missingGame.join(", ")}`);
@@ -514,6 +515,13 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
         asset: "game.js",
         find: phoneMapSpotMatch[0],
         replace: `${phoneMapSpotMatch[1]}.clearMarkers(\`phone\`),${phoneMapSpotMatch[1]}.addMarker(\`phone\`,e.x,e.z,e.label,{region:e.region,always:!0,rim:!0}),t&&(${phoneMapSpotMatch[2]}.show(\`map\`),${phoneMapSpotMatch[1]}.pointAt(e.region,e.x,e.z))`,
+        expected: 1,
+      },
+      // Campfire heal: heal all living party Pokemon (including those in Poke Balls) when the player stands near a lit campfire
+      {
+        asset: "game.js",
+        find: campfireHealMatch[0],
+        replace: `for(let ${campfireHealMatch[1]} of[0,...${campfireHealMatch[2]}.party])!${campfireHealMatch[2]}.alive[${campfireHealMatch[1]}]||${campfireHealMatch[2]}.dying[${campfireHealMatch[1]}]||${campfireHealMatch[2]}.hp[${campfireHealMatch[1]}]<=0||${campfireHealMatch[2]}.hp[${campfireHealMatch[1]}]>=${campfireHealMatch[2]}.maxHp[${campfireHealMatch[1]}]||(!${campfireHealMatch[3]}(0)&&(!${campfireHealMatch[3]}(${campfireHealMatch[1]})||${campfireHealMatch[2]}.inBall[${campfireHealMatch[1]}]))||(${campfireHealMatch[2]}.hp[${campfireHealMatch[1]}]=Math.min(${campfireHealMatch[2]}.maxHp[${campfireHealMatch[1]}],${campfireHealMatch[2]}.hp[${campfireHealMatch[1]}]+${campfireHealMatch[4]}(${campfireHealMatch[2]}.maxHp[${campfireHealMatch[1]}])))`,
         expected: 1,
       },
       // Manual evolution: notify instead of auto-evolving on level-up/load
