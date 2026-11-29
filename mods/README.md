@@ -50,7 +50,7 @@ The upstream legal/unofficial notices and credits are intentionally preserved. T
 
 ## Legacy client features
 
-The enabled `legacy-client-features` mod restores the online XP grant fix, a fullscreen control, and optional battle HP bars. The HP bars have a `Battle Pokémon HP bars` setting. Party membership remains available, but party members no longer share leader-owned wild Pokémon or get moved into the leader's channel/world. All bundle edits are checked literal patches; composition fails if an upstream anchor changes.
+The enabled `legacy-client-features` mod restores the online XP grant fix, a fullscreen control, and optional battle HP bars. The HP bars have a `Battle Pokémon HP bars` setting. Party membership does not move members between channels or regions. Wild Pokémon pulled into a battle are shared with players in the same region, who can claim and help against the encounter. All bundle edits are checked literal patches; composition fails if an upstream anchor changes.
 
 ## Hungarian locale
 

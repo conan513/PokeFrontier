@@ -96,7 +96,8 @@ try {
 
   assert(!normalOther.welcome.roster.some((player) => player.id === normal.welcome.you), "separate channels should keep separate player rosters");
   assert(!eventA.welcome.roster.some((player) => player.id === normal.welcome.you), "event instances should not see normal-region players");
-  assert.equal(normal.welcome.wilds, undefined, "online join must not disable client-generated random spawns");
+  assert.equal(normal.welcome.wilds, 1, "online join should enable shared wild battle entities");
+  assert.equal(normal.welcome.fights, 0, "shared wild entities should not enable the movement-freezing fights flag");
   const gameEpoch = Date.UTC(2026, 0, 1);
   const gameDayMs = 30 * 60_000;
   const sharedGameDay = Math.floor((normal.welcome.now - gameEpoch) / gameDayMs);

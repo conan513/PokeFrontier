@@ -440,6 +440,12 @@
 			"find": "residentAt(e){let t=this.byActor.get(e),n=t===void 0?void 0:this.wilds.get(t);return n?.wire.res?{...n.wire.res,national:n.wire.national,level:n.wire.level,shiny:!!n.wire.shiny}:null}",
 			"replace": "residentAt(e){let t=this.byActor.get(e),n=t===void 0?void 0:this.wilds.get(t);return n?.wire.res?{...n.wire.res,national:n.wire.national,level:n.wire.level,shiny:!!n.wire.shiny}:n?.wire.national?{rec:{national:n.wire.national,level:n.wire.level,shiny:!!n.wire.shiny,tier:Number(n.wire.tier??0),size:Number(n.wire.size??1)},owner:n.wire.owner??`Trainer`,uid:n.wire.id,national:n.wire.national,level:n.wire.level,shiny:!!n.wire.shiny}:null}",
 			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "if(i.wire.by&&!i.asked&&!this.host.mayTake?.(i.wire.by))return",
+			"replace": "if(i.wire.by&&!i.wire.coop&&!i.asked&&!this.host.mayTake?.(i.wire.by))return",
+			"expected": 1
 		}
 	]
 }

@@ -7,6 +7,7 @@ import { handleEconomy } from "./economy.js";
 import { handleSocial } from "./social.js";
 import { handleBattle } from "./battle.js";
 import { handleGameplay } from "./gameplay.js";
+import { handleWildlife } from "./wildlife.js";
 
 export function updatePersistentState(ctx, message) {
   const type = message.t;
@@ -58,6 +59,7 @@ export function handleWebSocketMessage(ctx, message) {
   if (handleEconomy(ctx, message)) return;
   if (handleSocial(ctx, message)) return;
   if (handleBattle(ctx, message)) return;
+  if (handleWildlife(ctx, message)) return;
   if (handleGameplay(ctx, message)) return;
 
   // Unknown relay fallback
