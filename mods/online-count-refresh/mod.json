@@ -8,8 +8,8 @@
     },
     {
       "asset": "game.js",
-      "find": "case`wd`:for(let t of e.add??[])this.upsert(t);",
-      "replace": "case`wd`:for(let[t,n,r,i,a,o,s]of e.hit??[]){let c=this.wilds.get(t);if(c){c.wire={...c.wire,hp:s};this.hurt(c);if(c.actor>=0){let w=this.world();w.hp[c.actor]=ov(w,c.actor,s);w.flash[c.actor]=1,w.events.push({type:E.Hit,x:r,y:V(r,i)+.8,z:i,power:n,dirX:a,dirZ:o,mult:1,actor:c.actor,ambient:!0,spar:!0})}}}for(let t of e.add??[])this.upsert(t);",
+      "find": "case`wd`:for(let t of e.add??[])this.upsert(t);for(let t of e.s??[])this.moved(t);for(let[t,n,r,i,a,o]of e.sw??[]){let e=this.wilds.get(t);e&&!e.mine&&!e.over&&e.actor>=0&&this.host.swing?.(t,e.wire.national,e.wire.level,n,r,i,a,o,this.world().nature[e.actor])}for(let t of e.ko??[])this.knocked(t);for(let t of e.out??[])this.drop(t);for(let t of e.cry??[]){let e=this.wilds.get(t)?.actor??-1;e>=0&&this.host.cry?.(e)}return;",
+      "replace": "case`wd`:for(let[t,n,r,i,a,o,s]of e.hit??[]){let c=this.wilds.get(t);if(c){c.wire={...c.wire,hp:s};this.hurt(c);if(c.actor>=0){let w=this.world();w.hp[c.actor]=ov(w,c.actor,s);w.flash[c.actor]=1,w.events.push({type:E.Hit,x:r,y:V(r,i)+.8,z:i,power:n,dirX:a,dirZ:o,mult:1,actor:c.actor,ambient:!0,spar:!0})}}}for(let t of e.add??[])this.upsert(t);for(let t of e.s??[])this.moved(t);for(let[t,n,r,i,a,o]of e.sw??[]){let e=this.wilds.get(t);e&&!e.mine&&!e.over&&e.actor>=0&&this.host.swing?.(t,e.wire.national,e.wire.level,n,r,i,a,o,this.world().nature[e.actor])}for(let t of e.ko??[])this.knocked(t);for(let t of e.out??[])this.drop(t);for(let t of e.cry??[]){let e=this.wilds.get(t)?.actor??-1;e>=0&&this.host.cry?.(e)}return;",
       "expected": 1
     }
   ]
