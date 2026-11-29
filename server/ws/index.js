@@ -32,8 +32,8 @@ export function setupWebSocket(server, wss) {
 
     const charId = url.searchParams.get("c") ?? "";
     const region = url.searchParams.get("region") ?? "world-kanto";
-    const channel = Number(url.searchParams.get("n") ?? 0);
-    const eventId = url.searchParams.get("ev") ?? "";
+    let channel = Number(url.searchParams.get("n") ?? 0);
+    let eventId = url.searchParams.get("ev") ?? "";
     const protocol = req.headers["sec-websocket-protocol"];
     const key = Array.isArray(protocol) ? protocol.find((x) => x.startsWith("key.")) : String(protocol ?? "").split(",").map((x) => x.trim()).find((x) => x.startsWith("key."));
     const token = key?.slice(4) ?? "";
@@ -56,8 +56,10 @@ export function setupWebSocket(server, wss) {
       req,
       url,
       charId,
-      channel,
-      eventId,
+      get channel() { return channel; },
+      set channel(v) { channel = v; },
+      get eventId() { return eventId; },
+      set eventId(v) { eventId = v; },
       account,
       char,
       id,
@@ -65,6 +67,61 @@ export function setupWebSocket(server, wss) {
       set currentRegion(v) { currentRegion = v; },
       get room() { return room; },
       set room(v) { room = v; },
+    };
+
+    ctx.moveToChannel = (nextChannel, nextEventId = eventId) => {
+      const parsedChannel = Number(nextChannel);
+      const targetChannel = Number.isInteger(parsedChannel) ? parsedChannel : 0;
+      const targetEventId = String(nextEventId || "");
+      const nextRoom = roomFor(currentRegion, targetChannel, targetEventId);
+      if (nextRoom === room) return false;
+      const player = room.get(id);
+      if (!player) return false;
+
+      const departed = JSON.stringify({ t: "roster", del: [id], out: [id], o: [id] });
+      for (const [otherId, other] of room) {
+        if (otherId !== id && other.ws.readyState === WebSocket.OPEN) other.ws.send(departed);
+      }
+      room.delete(id);
+      channel = targetChannel;
+      eventId = targetEventId;
+      room = nextRoom;
+      room.set(id, player);
+
+      const others = [...room.entries()].filter(([otherId]) => otherId !== id);
+      ws.send(JSON.stringify({
+        t: "roster",
+        add: others.map(([otherId, other]) => ({
+          id: otherId,
+          char: other.char?.id,
+          name: other.char?.name,
+          user: other.char?.user,
+          place: other.place || other.state?.place || currentRegion,
+          look: other.state?.look ?? other.look ?? null,
+          party: other.state?.party ?? other.party ?? null,
+          ti: charQuests.get(other.char?.id)?.wornTitle ?? null,
+        })),
+      }));
+      for (const [otherId, other] of others) {
+        if (other.ws.readyState !== WebSocket.OPEN) continue;
+        other.ws.send(JSON.stringify({
+          t: "roster",
+          add: [{
+            id,
+            char: charId,
+            name: char.name,
+            user: account.username,
+            place: player.place || currentRegion,
+            look: player.look ?? player.state?.look ?? char.look ?? null,
+            party: player.party ?? player.state?.party ?? null,
+            ti: charQuests.get(charId)?.wornTitle ?? null,
+          }],
+        }));
+        if (player.lastA) other.ws.send(JSON.stringify({ t: "f", p: [{ id, a: player.lastA, m: player.lastM ?? null, ts: Date.now() }] }));
+        const otherA = other.lastA || other.state?.a || other.join?.a;
+        if (otherA) ws.send(JSON.stringify({ t: "f", p: [{ id: otherId, a: otherA, m: other.lastM ?? null, ts: Date.now() }] }));
+      }
+      return true;
     };
 
     const userRecord = users.get(account.username.toLowerCase());

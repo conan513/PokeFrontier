@@ -22,8 +22,8 @@ async function register(name) {
   return { session, character: await characterResponse.json() };
 }
 
-async function connect(account) {
-  const params = new URLSearchParams({ region: "world-kanto", n: "0", c: account.character.id });
+async function connect(account, region = "world-kanto", channel = 0) {
+  const params = new URLSearchParams({ region, n: String(channel), c: account.character.id });
   const ws = new WebSocket(`${wsOrigin}/ws?${params}`, ["pmp", `key.${account.session.token}`]);
   const messages = [];
   ws.on("message", (raw) => {
@@ -187,7 +187,38 @@ try {
   member.ws.close();
   await ownerReleased;
 
-  console.log("Single-owner party wildlife, spectator relay, rejected competing updates, and disconnect release passed.");
+  leader.ws.send(JSON.stringify({ t: "s", a: [44, 0, 66] }));
+  await new Promise((resolve) => setTimeout(resolve, 30));
+  const crossRegionMember = await connect(await register("D"), "world-johto", 7);
+  clients.push(crossRegionMember);
+  const followedParty = waitFor(crossRegionMember.ws, crossRegionMember.messages, (message) => message.t === "party" && message.op === "state", "party state after cross-region join");
+  const leaderFollow = waitFor(crossRegionMember.ws, crossRegionMember.messages, (message) => message.t === "party" && message.op === "tele" && message.auto === true, "automatic leader follow after cross-region join");
+  crossRegionMember.ws.send(JSON.stringify({ t: "party", op: "join", to: String(leader.welcome.you) }));
+  await followedParty;
+  const followPacket = await leaderFollow;
+  assert.equal(followPacket.place, "world-kanto", "cross-region join should target the leader's current world");
+  assert.equal(followPacket.key, "world-kanto", "the existing teleport API should receive the leader's world key");
+  assert.deepEqual([followPacket.x, followPacket.z], [44, 66], "automatic follow should use the leader's latest position");
+  crossRegionMember.ws.send(JSON.stringify({ t: "cross", to: "world-kanto" }));
+  crossRegionMember.ws.send(JSON.stringify({ t: "s", a: [44, 0, 66] }));
+  const channelPeer = await connect(await register("E"), "world-kanto", 0);
+  clients.push(channelPeer);
+  assert(channelPeer.welcome.roster.some((player) => player.id === crossRegionMember.welcome.you), "party join should move the member into the leader's channel for the current region");
+  const leaderRegionFollow = waitFor(crossRegionMember.ws, crossRegionMember.messages, (message) => message.t === "party" && message.op === "tele" && message.auto === true && message.key === "world-johto", "automatic follow after leader changes regions");
+  leader.ws.send(JSON.stringify({ t: "cross", to: "world-johto" }));
+  leader.ws.send(JSON.stringify({ t: "s", a: [18, 0, 29] }));
+  const regionFollowPacket = await leaderRegionFollow;
+  assert.deepEqual([regionFollowPacket.x, regionFollowPacket.z], [18, 29], "leader region changes should follow its first published position");
+  crossRegionMember.ws.send(JSON.stringify({ t: "cross", to: "world-johto" }));
+  crossRegionMember.ws.send(JSON.stringify({ t: "s", a: [18, 0, 29] }));
+  const sharedRoomRoad = waitFor(leader.ws, leader.messages, (message) => message.t === "road" && message.id === crossRegionMember.welcome.you && message.partyTest === "shared-room", "shared channel event relay");
+  crossRegionMember.ws.send(JSON.stringify({ t: "road", partyTest: "shared-room" }));
+  assert.equal((await sharedRoomRoad).partyTest, "shared-room", "region-following members should relay events through the leader's channel");
+  const manualFollow = waitFor(crossRegionMember.ws, crossRegionMember.messages, (message) => message.t === "party" && message.op === "tele" && message.from === leader.welcome.you && message.key === "world-johto" && message.x === 1, "manual party teleport relay");
+  leader.ws.send(JSON.stringify({ t: "party", op: "tele", auto: true, key: "world-johto", x: 1, z: 2 }));
+  assert.equal((await manualFollow).auto, false, "manual party teleport requests must not spoof automatic follow");
+
+  console.log("Party wildlife relay, disconnect release, and automatic cross-region leader follow passed.");
 } finally {
   for (const client of clients) client.ws.close();
 }

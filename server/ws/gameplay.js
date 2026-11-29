@@ -817,7 +817,10 @@ if (type === "road" || type === "exhibit") {
         const pty = findActiveParty(id);
         if (pty) {
           const mem = pty.members.find(m => m.id === id);
-          if (mem) mem.place = newPlace;
+          if (mem) {
+            mem.place = newPlace;
+            if (Array.isArray(message.a)) mem.at = [message.a[0], message.a[2] ?? message.a[1]];
+          }
           broadcastPartyState(pty);
         }
         for (const [otherId, other] of room) {
