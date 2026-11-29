@@ -97,7 +97,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const treeLitIdMatch = names.match(/float litId = seasonHash\(floor\(vLitRoot\.xz \* 0\.5\)\);/);
   const treeVFootMatch = names.match(/seasonHash\(floor\(vFoot\.xz\)\)/);
   const treeBatchCullMatch = names.match(/this\.mesh=new ([\w$]+)\(this\.alloc\(\),n\),this\.mesh\.visible=!1,this\.mesh\.userData\.outline=!1/);
-  const clashStepMatch = names.match(/if\(!i\|\|!a\)([\w$]+)\(n\)\?this\.finish\(n,i\?n\.a:a\?n\.b:-1\):!i&&!a&&this\.finish\(n,-1\);/);
+  const clashStepMatch = names.match(/if\(!i\|\|!a\)([\w$]+)\.host\|\|!\1\.remote\?this\.finish\(n,i\?n\.a:a\?n\.b:-1\):!i&&!a&&this\.finish\(n,-1\);/);
   const setWorldSpritesMatch = game.match(/([\w$]+)\.open\(\)\.then\(e=>\{e&&([\w$]+)\.setSprites\(\1\)\}\)/);
   const setWorldLoopClearMatch = game.match(/([\w$]+)\.code&&([\w$]+)\.loopEffect\(\1\.code,([\w$]+)\.lowHealth,!1\)/);
   const clashAudioLoopMatch = game.match(/for\(let e of ([\w$]+)\.clash\.active\)i\(([\w$]+)\(\1,e\)\);e&&i\(e\);for\(let e of ([\w$]+)\.clashesShown\(\)\)i\(e\);/);
@@ -567,7 +567,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       {
         asset: "names.js",
         find: clashStepMatch[0],
-        replace: `if(!i||!a){if(${clashStepMatch[1]}(n))this.finish(n,i?n.a:a?n.b:-1);else if((!i&&!a)||!e.alive[n.a]||!e.alive[n.b]||e.dying[n.a]||e.dying[n.b]||e.inBall[n.a]||e.inBall[n.b])this.finish(n,-1);}`,
+        replace: `if(!i||!a){if(${clashStepMatch[1]}.host||!${clashStepMatch[1]}.remote)this.finish(n,i?n.a:a?n.b:-1);else if((!i&&!a)||!e.alive[n.a]||!e.alive[n.b]||e.dying[n.a]||e.dying[n.b]||e.inBall[n.a]||e.inBall[n.b])this.finish(n,-1);}`,
         expected: 1,
       },
       {
