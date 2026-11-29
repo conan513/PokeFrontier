@@ -147,6 +147,14 @@ function processSocial(ctx, message) {
           return;
         }
 
+        if ((message.op === "confront" || message.op === "arrest") && message.to) {
+          const target = room.get(message.to);
+          if (target?.ws.readyState === WebSocket.OPEN) {
+            target.ws.send(JSON.stringify({ t: "duel", op: message.op, from: id, to: message.to }));
+          }
+          return;
+        }
+
         if (message.op === "cancel") {
           const pending = [...pendingDuels.entries()].find(([, d]) => d.from === id || d.to === id);
           if (pending) {
@@ -501,6 +509,14 @@ function processSocial(ctx, message) {
                 rev: (p2.rev || 0) + 1,
               }));
             }
+          }
+          return;
+        }
+
+        if ((message.op === "confront" || message.op === "arrest") && message.to) {
+          const target = room.get(message.to);
+          if (target?.ws.readyState === WebSocket.OPEN) {
+            target.ws.send(JSON.stringify({ t: "duel", op: message.op, from: id, to: message.to }));
           }
           return;
         }

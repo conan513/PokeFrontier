@@ -58,6 +58,7 @@ assert.match(hpOverlay, /#4da3ff/);
 assert.ok(hpOverlay.includes("a=i?`#ef5350`:`#4da3ff`"));
 assert.ok(!hpOverlay.includes("#50c878"));
 assert.ok(!hpOverlay.includes("#f5c542"));
+assert.match(legacyGameAsset, /\.update\(z,\[0,\.\.\.z\.party\].{0,180},`off`\)/);
 assert.ok(legacyGameAsset.includes('#btn-ball .pball[data-ball="greatBall"]'));
 assert.ok(legacyGameAsset.includes("syncLegacyDailySideQuests"));
 assert.ok(!legacyGameAsset.includes("syncLegacyBattleWilds"));
@@ -66,7 +67,7 @@ assert.ok(!legacyGameAsset.includes("legacyPartyWildIds"));
 assert.ok(!legacyGameAsset.includes("op:`positions`"));
 assert.ok(!legacyGameAsset.includes("e.auto){let n=B.party.find"));
 assert.match(legacyGameAsset, /sendHeld\(e\)\{this\.inChannel\(\)&&this\.send\(\{t:`held-state`,on:e\}\)\}/);
-assert.match(legacySettingsAsset, /battleHpBars:\{section:`interface`,[^}]*def:!0/);
+assert.ok(!legacySettingsAsset.includes("hpBars"));
 
 try {
   const assets = path.join(root, "assets");

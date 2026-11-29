@@ -1025,13 +1025,98 @@ if (type === "road" || type === "exhibit") {
 
       if (type === "tourney") {
         const op = message.op;
+        if (op === "host") {
+          const name = String(message.name ?? "").trim().slice(0, 32);
+          if (!name) {
+            ws.send(JSON.stringify({ t: "tourney", op: "no", text: "Enter a tournament name." }));
+            return;
+          }
+          const newId = "t_" + crypto.randomBytes(5).toString("hex");
+          const fee = Math.max(0, Number(message.fee) || 0);
+          const cap = Math.max(2, Math.min(64, Number(message.cap) || 8));
+          const start = Number(message.start) || (Date.now() + 600_000);
+          const created = {
+            id: newId,
+            name,
+            cup: "open",
+            format: String(message.format || "singles"),
+            fee,
+            cap,
+            start,
+            state: "open",
+            host: charId,
+            hostName: char?.name || account.username,
+            pw: typeof message.pw === "string" && message.pw ? message.pw.slice(0, 16) : undefined,
+            entries: [charId],
+          };
+          tourneys.set(newId, created);
+          saveMap("tourneys", tourneys);
+          ws.send(JSON.stringify({
+            t: "tourney",
+            op: "open",
+            card: {
+              id: created.id,
+              name: created.name,
+              cup: created.cup,
+              format: created.format,
+              fee: created.fee,
+              cap: created.cap,
+              state: created.state,
+              start: created.start,
+              entries: created.entries.length,
+              mine: true,
+              host: true,
+            },
+          }));
+          return;
+        }
         const tid = String(message.id ?? "");
         const t = tourneys.get(tid);
-        if (!t || (t.state && t.state !== "open")) {
-          ws.send(JSON.stringify({ t: "tourney", op: "no", text: "Tournament is not open." }));
+        if (!t) {
+          ws.send(JSON.stringify({ t: "tourney", op: "no", text: "Tournament not found." }));
           return;
         }
         t.entries = Array.isArray(t.entries) ? t.entries : [];
+        if (op === "remove") {
+          if (t.host && t.host !== charId) {
+            ws.send(JSON.stringify({ t: "tourney", op: "no", text: "Only the host can remove entrants." }));
+            return;
+          }
+          const targetUser = String(message.user ?? "").toLowerCase();
+          t.entries = t.entries.filter((e) => {
+            const c = characters.get(e);
+            return e !== message.user && c?.user?.toLowerCase() !== targetUser && c?.name?.toLowerCase() !== targetUser;
+          });
+          tourneys.set(tid, t);
+          saveMap("tourneys", tourneys);
+          ws.send(JSON.stringify({ t: "tourney", op: "done", id: tid }));
+          return;
+        }
+        if (op === "start") {
+          if (t.host && t.host !== charId) {
+            ws.send(JSON.stringify({ t: "tourney", op: "no", text: "Only the host can start the tournament." }));
+            return;
+          }
+          t.state = "active";
+          tourneys.set(tid, t);
+          saveMap("tourneys", tourneys);
+          ws.send(JSON.stringify({ t: "tourney", op: "on", id: tid }));
+          return;
+        }
+        if (op === "cancel") {
+          if (t.host && t.host !== charId) {
+            ws.send(JSON.stringify({ t: "tourney", op: "no", text: "Only the host can cancel the tournament." }));
+            return;
+          }
+          tourneys.delete(tid);
+          saveMap("tourneys", tourneys);
+          ws.send(JSON.stringify({ t: "tourney", op: "done", id: tid }));
+          return;
+        }
+        if (t.state && t.state !== "open") {
+          ws.send(JSON.stringify({ t: "tourney", op: "no", text: "Tournament is not open." }));
+          return;
+        }
         if (op === "enter") {
           if (!t.entries.includes(charId)) {
             t.entries.push(charId);
@@ -1127,7 +1212,62 @@ if (type === "road" || type === "exhibit") {
             targetPlayer.ws.send(JSON.stringify({ t: "staff", op: "go", by: char.name, place: message.place, a: message.a }));
           }
         }
+        if (message.op === "taggable") {
+          const player = room.get(id);
+          if (player) {
+            player.tg = message.on ? 1 : 0;
+            const updPkt = JSON.stringify({ t: "roster", upd: [{ id, tg: player.tg }] });
+            for (const [otherId, other] of room) {
+              if (otherId !== id && other.ws.readyState === WebSocket.OPEN) other.ws.send(updPkt);
+            }
+          }
+        }
         ws.send(JSON.stringify({ t: "staff", ok: true, ...message }));
+        return;
+      }
+
+      if (type === "tag") {
+        const target = room.get(message.id);
+        if (target?.tg) {
+          target.tg = 0;
+          const updPkt = JSON.stringify({ t: "roster", upd: [{ id: target.id, tg: 0 }] });
+          const taggedPkt = JSON.stringify({
+            t: "tagged",
+            by: id,
+            it: target.id,
+            name: char?.name || account.username,
+            user: account.username,
+            hider: target.char?.name || target.char?.user || "Trainer",
+          });
+          for (const [, other] of room) {
+            if (other.ws.readyState === WebSocket.OPEN) {
+              if (other.id !== target.id) other.ws.send(updPkt);
+              other.ws.send(taggedPkt);
+            }
+          }
+        }
+        return;
+      }
+
+      if (type === "race") {
+        if (message.op === "desk") {
+          ws.send(JSON.stringify({ t: "race", op: "desk", c: message.c, rows: [] }));
+          return;
+        }
+        for (const [otherId, other] of room) {
+          if (otherId !== id && other.ws.readyState === WebSocket.OPEN) {
+            other.ws.send(JSON.stringify({ ...message, id }));
+          }
+        }
+        return;
+      }
+
+      if (type === "shift") {
+        if (message.op === "take") {
+          ws.send(JSON.stringify({ t: "shift", op: "no", text: "Shift gyms are not active on this local server." }));
+          return;
+        }
+        ws.send(JSON.stringify({ t: "shift", op: "list", list: [] }));
         return;
       }
 
@@ -1230,7 +1370,7 @@ if (type === "road" || type === "exhibit") {
 
 export function handleGameplay(ctx, message) {
   const type = message.t;
-  if (!(type === "loot" || type === "mark" || type === "marks" || type === "door" || type === "lift" || type === "seat" || type === "edit" || type === "art" || type === "turf" || type === "heed" || type === "pvp" || type === "aggr" || type === "fc" || type === "ct" || type === "gym" || type === "call" || type === "wev" || type === "roamers" || type === "herds" || type === "baits" || type === "tw" || type === "fa" || type === "info" || type === "duty" || type === "care" || type === "table" || type === "fire" || type === "snack" || type === "cook" || type === "faction" || type === "codename" || type === "mask" || type === "work" || type === "snag" || type === "bet" || type === "collector" || type === "w" || type === "hallwant" || type === "nf" || type === "peek" || type === "aboard" || type === "road" || type === "exhibit" || type === "place" || type === "active" || type === "held-state" || type === "held" || type === "claim" || type === "pf" || type === "safety" || type === "fr" || type === "reload" || type === "boss" || type === "raid" || type === "toggles" || type === "country" || type === "flair" || type === "gemblem" || type === "harvest" || type === "farm" || type === "tourney" || type === "down" || type === "staff")) return false;
+  if (!(type === "loot" || type === "mark" || type === "marks" || type === "door" || type === "lift" || type === "seat" || type === "edit" || type === "art" || type === "turf" || type === "heed" || type === "pvp" || type === "aggr" || type === "fc" || type === "ct" || type === "gym" || type === "call" || type === "wev" || type === "roamers" || type === "herds" || type === "baits" || type === "tw" || type === "fa" || type === "info" || type === "duty" || type === "care" || type === "table" || type === "fire" || type === "snack" || type === "cook" || type === "faction" || type === "codename" || type === "mask" || type === "work" || type === "snag" || type === "bet" || type === "collector" || type === "w" || type === "hallwant" || type === "nf" || type === "peek" || type === "aboard" || type === "road" || type === "exhibit" || type === "place" || type === "active" || type === "held-state" || type === "held" || type === "claim" || type === "pf" || type === "safety" || type === "fr" || type === "reload" || type === "boss" || type === "raid" || type === "toggles" || type === "country" || type === "flair" || type === "gemblem" || type === "harvest" || type === "farm" || type === "tourney" || type === "down" || type === "staff" || type === "tag" || type === "race" || type === "shift")) return false;
   processGameplay(ctx, message);
   return true;
 }

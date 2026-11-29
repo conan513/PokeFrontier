@@ -727,7 +727,8 @@ export async function handleWorldRoutes(req, res, url, body) {
     const spots = [];
     for (const [, room] of rooms) {
       for (const [, player] of room) {
-        if (player.hidden) continue;
+        if (player.hidden || player.tg) continue;
+        if (player.char?.user === account.username) continue;
         const pos = player.lastA ?? player.state?.a ?? player.join?.a;
         const place = player.place || player.state?.place || player.join?.place || room.region;
         if (typeof place === "string" && place && Array.isArray(pos) && Number.isFinite(Number(pos[0])) && Number.isFinite(Number(pos[1]))) {
@@ -736,6 +737,11 @@ export async function handleWorldRoutes(req, res, url, body) {
       }
     }
     json(res, 200, { spots });
+    return;
+  }
+
+  if ((url.pathname === "/api/test-server/ticket" || url.pathname === "/api/test-server/enter") && req.method === "POST") {
+    json(res, 501, { error: "not_configured", text: "Test server is not configured on this local server." });
     return;
   }
 

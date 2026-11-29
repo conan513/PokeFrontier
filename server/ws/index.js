@@ -48,6 +48,29 @@ export function setupWebSocket(server, wss) {
     let currentRegion = region;
     let room = roomFor(currentRegion, channel, eventId);
     const id = nextPlayerId++;
+
+    // Evict any existing active connection for the same character so a player never
+    // appears twice in roster / on the map after a reconnect or page refresh.
+    for (const [, existingRoom] of rooms) {
+      for (const [oldId, oldPlayer] of existingRoom) {
+        if (oldPlayer.char?.id === charId) {
+          existingRoom.delete(oldId);
+          for (const [, other] of existingRoom) {
+            if (other.ws.readyState === WebSocket.OPEN) {
+              other.ws.send(JSON.stringify({ t: "roster", del: [oldId], out: [oldId], o: [oldId] }));
+              other.ws.send(JSON.stringify({ t: "f", o: [oldId] }));
+            }
+          }
+          if (oldPlayer.ws.readyState === WebSocket.OPEN) {
+            try {
+              oldPlayer.ws.send(JSON.stringify({ t: "taken", char: charId }));
+              oldPlayer.ws.close(4000, "TakenElsewhere");
+            } catch {}
+          }
+        }
+      }
+    }
+
     room.set(id, { id, ws, char, state: null });
 
     const ctx = {

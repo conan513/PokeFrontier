@@ -53,6 +53,8 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const battleStateVar = battleMatch[2];
   const labelFn = showFpsMatch[1];
   const renderCallMatch = game.match(new RegExp(`([\\w$]+\\(\\),${battleFn.replace(/\$/g, "\\$")}\\(\\),[\\w$]+\\(\\),[\\w$]+\\(\\),)`));
+  const hpOverUpdateMatch = game.match(/([\w$]+)\.update\(([\w$]+),\[0,\.\.\.\2\.party\],e=>e===0\?[\w$]+\.[\w$]+\*\.95:[\w$]+\.drawnHeight\(\2\.kind\[e\]-2\),[\w$]+\.get\(`hpBars`\)\)/);
+  const hpBarsSettingMatch = ws.match(/hpBars:\{section:`interface`,label:j\(`settings\.hpBars`,`HP bars over heads`\),kind:`choice`,def:`[^`]+`,options:\[\[`hurt`,j\(`settings\.hpBars\.hurt`,`When hurt`\)\],\[`always`,j\(`settings\.hpBars\.always`,`Always`\)\],\[`off`,j\(`settings\.off`,`Off`\)\]\],note:j\(`settings\.hpBars\.note`,`[^`]*`\)\},customCursors:/);
 
   const onlineGateMatch = game.match(/playsOnline\(\)\{return this\.cloud\}meansOnline\(\)\{return this\.shared&&!!this\.session&&this\.retryAt!==1\/0\}wildsDue\(e\)\{return this\.playsOnline\(\)\?!\(this\.inChannel\(\)&&this\.region===e\):!1\}/);
   const realCareMatch = game.match(/this\.meansOnline\(\)\?Promise\.resolve\(\{why:`away`,text:[\w$]+\(`main\.reconnecting`/);
@@ -122,7 +124,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const realCounterMatchFixed = realCounterMatch?.[0]?.replace(`${realCounterMatch[1]}.meansOnline()`, `${realCounterMatch[1]}.realOnline()`) ?? null;
 
   const missingGame = Object.entries({
-    renderCallMatch, onlineGateMatch, realCareMatch, realPartiesMatch, realUnreachableMatch, realErrandsWaitMatch, realCounterMatch,
+    renderCallMatch, hpOverUpdateMatch, hpBarsSettingMatch, onlineGateMatch, realCareMatch, realPartiesMatch, realUnreachableMatch, realErrandsWaitMatch, realCounterMatch,
     spawnOfMatch, vecCamMatch, ballThrowMatch, ballWheelMatch, ballIconMatch, useItemMatch, takeHeldMatch,
     foragePartyMatch, cookMatch, evolveWaitMatch, momSuppliesMatch, moveRemindMatch, tradeEvoMatch,
     supBtnMatch, supTabMatch, wsAgainMatch, wsMarkWhereMatch,
@@ -211,6 +213,12 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
     patches: [
       {
         asset: "wallstyles.js",
+        find: hpBarsSettingMatch[0],
+        replace: "customCursors:",
+        expected: 1,
+      },
+      {
+        asset: "wallstyles.js",
         find: `showFps:{section:\`video\`,label:${labelFn}(\`settings.showFpsPing\`,\`Show FPS and ping\`),kind:\`bool\`,def:!1},cameraShake:`,
         replace: `showFps:{section:\`video\`,label:${labelFn}(\`settings.showFpsPing\`,\`Show FPS and ping\`),kind:\`bool\`,def:!1},battleHpBars:{section:\`interface\`,label:${labelFn}(\`settings.battleHpBars\`,\`Battle Pokémon HP bars\`),kind:\`bool\`,def:!0},cameraShake:`,
         expected: 1,
@@ -225,6 +233,12 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
         asset: "game.js",
         find: renderCall,
         replace: `${renderCall}updateBattleHpOverlay(),`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: hpOverUpdateMatch[0],
+        replace: hpOverUpdateMatch[0].replace(/,[\w$]+\.get\(`hpBars`\)\)$/, ",`off`)") ,
         expected: 1,
       },
       {
@@ -507,11 +521,11 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
         replace: "for(let e of p){}",
         expected: 1,
       },
-      // Party UI: show prominent Evolve button when a Pokémon is ready to evolve
+      // Party UI: show prominent Evolve button when ready, or disabled button if species can evolve later
       {
         asset: "game.js",
         find: partyActsMatch[0],
-        replace: `<div class="acts">\${(()=>{let _evo=!e.breed.isEgg(n)?(e.evolveTo[n]||e.dueEvolutionOf?.(n)||0):0;return _evo?\`<button class="primary" data-evolve="\${n}" style="background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;border-color:#ffd54f;font-weight:700;box-shadow:0 0 10px rgba(245,158,11,.6)">✨ Evolve → \${${escFn}(t.species?.(_evo)??\`\`)}\</button>\`:\`\`})()}\${${partyActsMatch[1]}(e,n)}`,
+        replace: `<div class="acts">\${(()=>{if(e.breed.isEgg(n))return\`\`;let _evo=e.evolveTo[n]||e.dueEvolutionOf?.(n)||0;if(_evo)return\`<button class="primary" data-evolve="\${n}" style="background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;border-color:#ffd54f;font-weight:700;box-shadow:0 0 10px rgba(245,158,11,.6)">✨ Evolve → \${${escFn}(t.species?.(_evo)??\`\`)}\</button>\`;let _nat=e.kind[n]-2,_can=!!e.evolutions?.get(_nat)?.length||!!e.bond?.evolutions?.get(_nat)?.length;if(!_can&&e.preEvo){for(let _p of e.preEvo.values()){if(_p.from===_nat){_can=!0;break}}}return _can?\`<button disabled style="opacity:.45;cursor:not-allowed">✨ Evolve</button>\`:\`\`})()}\${${partyActsMatch[1]}(e,n)}`,
         expected: 1,
       },
       {
