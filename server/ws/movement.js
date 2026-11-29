@@ -8,14 +8,32 @@ function wornTitleFor(charId) {
   return charQuests.get(charId)?.wornTitle ?? null;
 }
 
+function forRegionPlayers(region, visit) {
+  const prefix = `${region}:`;
+  for (const [roomKey, regionRoom] of rooms) {
+    if (!roomKey.startsWith(prefix)) continue;
+    for (const [playerId, player] of regionRoom) visit(playerId, player);
+  }
+}
+
+function broadcastToRegion(region, payload, excludeId) {
+  const json = JSON.stringify(payload);
+  forRegionPlayers(region, (playerId, player) => {
+    if (playerId !== excludeId && player.ws.readyState === WebSocket.OPEN) {
+      player.ws.send(json);
+    }
+  });
+}
+
+function getRegionPlayers(region) {
+  const players = [];
+  forRegionPlayers(region, (playerId, player) => players.push([playerId, player]));
+  return players;
+}
+
 export function handleBatchedFrames(ctx, message) {
-  const { ws, room, id } = ctx;
-      const relay = JSON.stringify(message);
-      for (const [otherId, other] of room) {
-        if (otherId !== id && other.ws.readyState === WebSocket.OPEN) {
-          other.ws.send(relay);
-        }
-      }
+  const { ws, id, currentRegion } = ctx;
+      broadcastToRegion(currentRegion, message, id);
       let maxSeq = 0;
       for (const frame of message) {
         if (Array.isArray(frame) && typeof frame[0] === "number" && frame[0] > maxSeq) {
@@ -58,12 +76,17 @@ export function normalizeFrameTs(player, clientTs) {
 
 export function handleMovement(ctx, message) {
   const type = message.t;
-  if (!["join", "state", "s", "mv", "cross"].includes(type)) return false;
+  if (!["active", "join", "state", "s", "mv", "cross"].includes(type)) return false;
 
   const { ws, char, account, id, charId } = ctx;
   let { channel, eventId } = ctx;
   let room = ctx.room;
   let currentRegion = ctx.currentRegion;
+
+  if (type === "active") {
+    broadcastToRegion(currentRegion, { ...message, id }, id);
+    return true;
+  }
 
   if (message.t === "join") {
       const player = room.get(id);
@@ -81,27 +104,26 @@ export function handleMovement(ctx, message) {
         if (message.a) player.lastA = message.a;
         if (message.m) player.lastM = message.m;
       }
-      for (const [otherId, other] of room) {
+      const rosterUpdate = {
+        t: "roster",
+        add: [{
+          id,
+          char: charId,
+          name: char.name,
+          user: account.username,
+          place: myPlace,
+          look: message.look ?? null,
+          party: message.party ?? null,
+          ti: wornTitleFor(charId),
+        }],
+      };
+      broadcastToRegion(currentRegion, rosterUpdate, id);
+      for (const [otherId, other] of getRegionPlayers(currentRegion)) {
         if (otherId === id) continue;
         const otherPlace = other.place || other.state?.place || other.join?.place || currentRegion;
-        if (other.ws.readyState === WebSocket.OPEN) {
-          other.ws.send(JSON.stringify({
-            t: "roster",
-            add: [{
-              id,
-              char: charId,
-              name: char.name,
-              user: account.username,
-              place: myPlace,
-              look: message.look ?? null,
-              party: message.party ?? null,
-              ti: wornTitleFor(charId),
-            }],
-          }));
-          if (message.a) {
-            const initFrame = { id, a: message.a, m: message.m ?? null, ts: normalizeFrameTs(player, message.ts) };
-            other.ws.send(JSON.stringify({ t: "f", p: [initFrame] }));
-          }
+        if (otherId !== id && message.a && other.ws.readyState === WebSocket.OPEN) {
+          const initFrame = { id, a: message.a, m: message.m ?? null, ts: normalizeFrameTs(player, message.ts) };
+          other.ws.send(JSON.stringify({ t: "f", p: [initFrame] }));
         }
         ws.send(JSON.stringify({
           t: "roster",
@@ -117,8 +139,10 @@ export function handleMovement(ctx, message) {
           }],
         }));
         const otherA = other.lastA || other.state?.a || other.join?.a;
-        if (otherA) {
-          const otherFrame = { id: otherId, a: otherA, m: other.lastM || other.state?.m || other.join?.m || null, ts: normalizeFrameTs(other) };
+        if (other.lastFrame || otherA) {
+          const otherFrame = other.lastFrame
+            ? { ...other.lastFrame, ts: normalizeFrameTs(other) }
+            : { id: otherId, a: otherA, m: other.lastM || other.state?.m || other.join?.m || null, ts: normalizeFrameTs(other) };
           ws.send(JSON.stringify({ t: "f", p: [otherFrame] }));
         }
       }
@@ -129,26 +153,19 @@ export function handleMovement(ctx, message) {
       const player = room.get(id);
       if (player && message.state) player.lastA = message.state;
       const sFlat = { id, a: message.state, m: null, ts: normalizeFrameTs(player) };
-      const fPayload = JSON.stringify({ t: "f", p: [sFlat] });
-      for (const [otherId, other] of room) {
-        if (otherId === id) continue;
-        if (other.ws.readyState === WebSocket.OPEN) {
-          other.ws.send(fPayload);
-        }
-      }
+      broadcastToRegion(currentRegion, { t: "f", p: [sFlat] }, id);
 
     return true;
   }
   if (message.t === "s") {
       const player = room.get(id);
       if (player) {
-        player.lastFrame = message;
         if (message.a) player.lastA = message.a;
         if (message.m) player.lastM = message.m;
         if (!player.joined) {
           player.joined = true;
           if (!player.place) player.place = currentRegion;
-          const lateAdd = JSON.stringify({
+          const lateAdd = {
             t: "roster",
             add: [{
               id,
@@ -160,12 +177,8 @@ export function handleMovement(ctx, message) {
               party: player.party ?? null,
               ti: wornTitleFor(charId),
             }],
-          });
-          for (const [otherId, other] of room) {
-            if (otherId !== id && other.ws.readyState === WebSocket.OPEN) {
-              other.ws.send(lateAdd);
-            }
-          }
+          };
+          broadcastToRegion(currentRegion, lateAdd, id);
         }
       }
       const sFrame = {
@@ -175,20 +188,15 @@ export function handleMovement(ctx, message) {
         ts: normalizeFrameTs(player, message.ts),
         ...(message.mt !== undefined ? { mt: message.mt } : {}),
         ...(message.v !== undefined ? { v: message.v } : {}),
-        ...(message.b ? { b: message.b } : {}),
-        ...(message.outs ? { outs: message.outs } : {}),
-        ...(message.fx ? { fx: message.fx } : {}),
-        ...(message.dz ? { dz: message.dz } : {}),
-        ...(message.mv ? { mv: message.mv } : {}),
-        ...(message.nb ? { nb: message.nb } : {}),
+        ...(message.b !== undefined ? { b: message.b } : {}),
+        ...(message.outs !== undefined ? { outs: message.outs } : {}),
+        ...(message.fx !== undefined ? { fx: message.fx } : {}),
+        ...(message.dz !== undefined ? { dz: message.dz } : {}),
+        ...(message.mv !== undefined ? { mv: message.mv } : {}),
+        ...(message.nb !== undefined ? { nb: message.nb } : {}),
       };
-      const fPayload = JSON.stringify({ t: "f", p: [sFrame] });
-      for (const [otherId, other] of room) {
-        if (otherId === id) continue;
-        if (other.ws.readyState === WebSocket.OPEN) {
-          other.ws.send(fPayload);
-        }
-      }
+      if (player) player.lastFrame = sFrame;
+      broadcastToRegion(currentRegion, { t: "f", p: [sFrame] }, id);
 
       if (Array.isArray(message.a) && message.a.length >= 2) {
         const posX = Number(message.a[0]);
@@ -257,10 +265,7 @@ export function handleMovement(ctx, message) {
           }
           const prevPlayer = room.get(id);
           room.delete(id);
-          const outMsg = JSON.stringify({ t: "roster", del: [id], out: [id], o: [id] });
-          for (const [, other] of room) {
-            if (other.ws.readyState === WebSocket.OPEN) other.ws.send(outMsg);
-          }
+          broadcastToRegion(currentRegion, { t: "roster", del: [id], out: [id], o: [id] }, id);
           currentRegion = targetRegion;
           room = roomFor(currentRegion, channel, eventId);
           ctx.currentRegion = currentRegion;
@@ -278,11 +283,12 @@ export function handleMovement(ctx, message) {
             state: prevPlayer?.state ?? null,
             lastA: prevPlayer?.lastA,
             lastM: prevPlayer?.lastM,
+            lastFrame: prevPlayer?.lastFrame,
             tsOffset: prevPlayer?.tsOffset,
             lastSentTs: prevPlayer?.lastSentTs,
           };
           room.set(id, playerEntry);
-          const roomRoster = [...room.entries()].filter(([otherId]) => otherId !== id).map(([otherId, other]) => ({
+          const roomRoster = getRegionPlayers(currentRegion).filter(([otherId]) => otherId !== id).map(([otherId, other]) => ({
             id: otherId,
             char: other.char?.id,
             name: other.char?.name,
@@ -293,11 +299,24 @@ export function handleMovement(ctx, message) {
             ti: wornTitleFor(other.char?.id),
           }));
           ws.send(JSON.stringify({ t: "roster", add: roomRoster }));
-          for (const [otherId, other] of room) {
+          broadcastToRegion(currentRegion, {
+            t: "roster",
+            add: [{ id, char: charId, name: char?.name, user: account.username, place: currentRegion, look: preservedLook, party: preservedParty, ti: wornTitleFor(charId) }],
+          }, id);
+          if (playerEntry.lastFrame || playerEntry.lastA) {
+            const ownFrame = playerEntry.lastFrame
+              ? { ...playerEntry.lastFrame, ts: normalizeFrameTs(playerEntry) }
+              : { id, a: playerEntry.lastA, m: playerEntry.lastM ?? null, ts: normalizeFrameTs(playerEntry) };
+            broadcastToRegion(currentRegion, { t: "f", p: [ownFrame] }, id);
+          }
+          for (const [otherId, other] of getRegionPlayers(currentRegion)) {
             if (otherId === id) continue;
             const otherA = other.lastA || other.state?.a || other.join?.a;
-            if (otherA) {
-              ws.send(JSON.stringify({ t: "f", p: [{ id: otherId, a: otherA, m: other.lastM || other.state?.m || other.join?.m || null, ts: normalizeFrameTs(other) }] }));
+            if (other.lastFrame || otherA) {
+              const otherFrame = other.lastFrame
+                ? { ...other.lastFrame, ts: normalizeFrameTs(other) }
+                : { id: otherId, a: otherA, m: other.lastM || other.state?.m || other.join?.m || null, ts: normalizeFrameTs(other) };
+              ws.send(JSON.stringify({ t: "f", p: [otherFrame] }));
             }
           }
           ws.send(JSON.stringify({ t: "sky", sky: getWeather(currentRegion) }));
@@ -308,20 +327,6 @@ export function handleMovement(ctx, message) {
           const currentRegMarks = getRegionMarks(currentRegion);
           if (currentRegMarks.length > 0) {
             ws.send(JSON.stringify({ t: "marks", add: currentRegMarks }));
-          }
-          const inMsg = JSON.stringify({
-            t: "roster",
-            add: [{ id, char: char.id, name: char.name, user: account.username, place: currentRegion, look: preservedLook, party: preservedParty, ti: wornTitleFor(charId) }],
-          });
-          const inPoseMsg = playerEntry.lastA ? JSON.stringify({
-            t: "f",
-            p: [{ id, a: playerEntry.lastA, m: playerEntry.lastM ?? null, ts: normalizeFrameTs(playerEntry) }],
-          }) : null;
-          for (const [otherId, other] of room) {
-            if (otherId !== id && other.ws.readyState === WebSocket.OPEN) {
-              other.ws.send(inMsg);
-              if (inPoseMsg) other.ws.send(inPoseMsg);
-            }
           }
         }
         return true;
