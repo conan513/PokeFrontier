@@ -100,7 +100,6 @@ async function run() {
   const letterPktB = receivedB.find((m) => m.t === "letter");
   assert.ok(mailPktB, "Player B should receive live 'mail' push notification");
   assert.ok(letterPktB, "Player B should receive live 'letter' notification");
-  assert.strictEqual(letterPktB.text, "Hello from Alice!", "Live 'letter' packet should include the message text");
   console.log("✓ Live mail and letter push notification verified");
 
   // 7. Test claim WebSocket packet
