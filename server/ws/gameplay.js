@@ -43,6 +43,43 @@ function sendToAlphaMembers(hunt, pkt, exclude = null) {
   }
 }
 
+// Grant loot items into each member's save and send a 'settled' delta so the client
+// updates the bag immediately without a reload. Same pattern as grantQuestReward.
+function grantCoopLoot(hunt) {
+  for (const charId of hunt.members) {
+    const saveKey = `${charId}:MAIN`;
+    const currentSave = saves.get(saveKey);
+    let rev = Date.now();
+    if (currentSave?.data && typeof currentSave.data === "object") {
+      const data = structuredClone(currentSave.data);
+      const inventory = data.items && typeof data.items === "object" && !Array.isArray(data.items)
+        ? data.items : {};
+      for (const [item, qty] of Object.entries(hunt.loot)) {
+        inventory[item] = Math.max(0, Number(inventory[item] ?? 0)) + qty;
+      }
+      data.items = inventory;
+      rev = (currentSave.rev ?? 0) + 1;
+      saves.set(saveKey, { ...currentSave, data, rev, savedAt: Date.now() });
+    }
+    // Push 'settled' so the client applies the delta to the live bag
+    for (const room of rooms.values()) {
+      for (const [, p] of room) {
+        if (p.charId === charId && p.ws.readyState === WebSocket.OPEN) {
+          p.ws.send(JSON.stringify({
+            t: "settled",
+            id: `coop_${hunt.id}_${charId}`,
+            why: `coop hunt: ${hunt.name}`,
+            delta: { items: hunt.loot },
+            rev,
+            quiet: true,
+          }));
+        }
+      }
+    }
+  }
+  saveMap("saves", saves);
+}
+
 function getActivePlaceFires(place) {
   const map = roomFires.get(place);
   if (!map) return [];
@@ -1002,6 +1039,9 @@ if (type === "road" || type === "exhibit") {
           hunt.hp = Math.max(0, hunt.hp - dmg);
           sendToAlphaMembers(hunt, JSON.stringify({ t: "coop", op: "hp", id: hunt.id, hp: hunt.hp, maxHp: hunt.maxHp, by: char.name, dmg }));
           if (hunt.hp <= 0) {
+            // 1. Grant real items into every member's save file
+            grantCoopLoot(hunt);
+            // 2. Notify all members of the win + what they received
             sendToAlphaMembers(hunt, JSON.stringify({ t: "coop", op: "loot", id: hunt.id, national: hunt.national, name: hunt.name, items: hunt.loot }));
             activeAlphaHunts.delete(hunt.id);
           }

@@ -141,7 +141,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
     orderResetMatch, orderIdleMatch, hkItemToastMatch, ballBackMatch, pcSwapMatch,
     treeLitIdMatch, treeVFootMatch, treeBatchCullMatch,
     clashStepMatch, setWorldSpritesMatch, setWorldLoopClearMatch, clashAudioLoopMatch, clashQ4eGuardMatch, kzSynthDistMatch, puffsNanGuardMatch,
-    hzCapMatch, jqeGrassCapMatch, escFnMatch, frameWriteMatch, frameReadMatch, peekedMatch, phoneMapSpotMatch, campfireHealMatch, downHelpMatch,
+    hzCapMatch, jqeGrassCapMatch, escFnMatch, frameWriteMatch, frameReadMatch, peekedMatch, phoneMapSpotMatch, campfireHealMatch, downHelpMatch, partyStateMatch,
   }).filter(([, v]) => !v).map(([k]) => k);
   if (missingGame.length) {
     throw new Error(`Could not detect game.js anchors for legacy-client-features: ${missingGame.join(", ")}`);
@@ -528,6 +528,14 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
         asset: "game.js",
         find: campfireHealMatch[0],
         replace: `for(let ${campfireHealMatch[1]} of[0,...${campfireHealMatch[2]}.party])!${campfireHealMatch[2]}.alive[${campfireHealMatch[1]}]||${campfireHealMatch[2]}.dying[${campfireHealMatch[1]}]||${campfireHealMatch[2]}.hp[${campfireHealMatch[1]}]<=0||${campfireHealMatch[2]}.hp[${campfireHealMatch[1]}]>=${campfireHealMatch[2]}.maxHp[${campfireHealMatch[1]}]||(!${campfireHealMatch[3]}(0)&&(!${campfireHealMatch[3]}(${campfireHealMatch[1]})||${campfireHealMatch[2]}.inBall[${campfireHealMatch[1]}]))||(${campfireHealMatch[2]}.hp[${campfireHealMatch[1]}]=Math.min(${campfireHealMatch[2]}.maxHp[${campfireHealMatch[1]}],${campfireHealMatch[2]}.hp[${campfireHealMatch[1]}]+${campfireHealMatch[4]}(${campfireHealMatch[2]}.maxHp[${campfireHealMatch[1]}])))`,
+        expected: 1,
+      },
+      // Party size tracker: inject __lgcPartySize into game.js party:state handler so XP boost in names.js works
+      // coop.js WS interceptor also sets this, but this patch is the reliable fallback inside game.js itself
+      {
+        asset: "game.js",
+        find: partyStateMatch[0],
+        replace: `case\`state\`:globalThis.__lgcPartySize=e.members.length||1;this.group=e.members.length?{leader:e.leader,members:e.members}:null,this.keepParty`,
         expected: 1,
       },
       // Revive bar: fix downHelp returning -1 when server echo is >800ms stale, causing the bar to jump back to 0
