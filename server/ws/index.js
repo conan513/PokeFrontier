@@ -6,7 +6,6 @@ import { getUserRoles, getWeather } from "../utils.js";
 import { getPlayerInitialMarks, getActiveDigSites, getActiveRegionPiles, getRegionFarmCrops } from "../dig.js";
 import { handleWebSocketMessage } from "./handlers.js";
 import { grantCompletedQuestRewards } from "./quest-rewards.js";
-import { releaseWildParticipant, sendWildSnapshot } from "./wildlife.js";
 
 let nextPlayerId = 1;
 
@@ -83,7 +82,7 @@ export function setupWebSocket(server, wss) {
       sw: 0,
       kept: 0,
       fights: 0,
-      wilds: 1,
+      wilds: 0,
       rv: 0,
       bouts: 0,
       mask: 0,
@@ -106,7 +105,6 @@ export function setupWebSocket(server, wss) {
     }));
 
     ws.send(JSON.stringify({ t: "clock", now: Date.now() }));
-    sendWildSnapshot(ctx);
     ws.send(JSON.stringify({ t: "sky", sky: getWeather(currentRegion) }));
     ws.send(JSON.stringify({ t: "piles", place: currentRegion, list: getActiveRegionPiles(currentRegion) }));
     const initialDigSites = getActiveDigSites(currentRegion);
@@ -190,7 +188,6 @@ export function setupWebSocket(server, wss) {
     });
 
     ws.on("close", () => {
-      releaseWildParticipant(ctx);
       const active = findActiveTrade(id);
       if (active) {
         activeTrades.delete(active.trade.id);

@@ -72,7 +72,6 @@ export async function handleWorldRoutes(req, res, url, body) {
         { key: "realtime", label: "Channels and live play", state: "up", at: now },
         { key: "database", label: "Cloud saves", state: "up", at: now },
         { key: "signin", label: "Sign-in and accounts", state: "up", at: now },
-        { key: "wilds", label: "Wild Pokémon", state: "up", at: now },
       ],
       stream: null,
     });

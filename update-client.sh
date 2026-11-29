@@ -8,6 +8,7 @@ npm run update:client
 
 echo "=== 2. Ellenőrző tesztek futtatása ==="
 npm run test:client-assets
+npm run test:wild-sync-disabled
 npm run test:hu-locale
 npm run test:client-api
 

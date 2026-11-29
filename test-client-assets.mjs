@@ -47,16 +47,17 @@ assert.ok(legacyManifest.patches.some((patch) => patch.find.includes("this.serve
 assert.match(legacyFullscreenSource, /requestFullscreen/);
 assert.match(legacyFullscreenSource, /fullscreenchange/);
 assert.ok(!legacyXpAsset.includes("grant(e,t){if(this.serverDecides||this.breed.isEgg(e))return;"));
-assert.match(legacyGameAsset, /legacyBattleHpTags/);
-assert.match(legacyGameAsset, /updateBattleHpOverlay\(\)/);
-assert.match(legacyGameAsset, /r\.el\.style\.borderColor=([\w$]+)\.foes\.subarray\(0,\1\.nFoes\)\.includes\(n\)\?`#ef5350`:`#4da3ff`/);
+assert.ok(!legacyGameAsset.includes("legacyBattleHpTags"));
+assert.ok(!legacyGameAsset.includes("updateBattleHpOverlay"));
+assert.ok(legacyGameAsset.includes('#btn-ball .pball[data-ball="greatBall"]'));
+assert.ok(legacyGameAsset.includes("syncLegacyDailySideQuests"));
+assert.ok(!legacyGameAsset.includes("syncLegacyBattleWilds"));
 assert.ok(!legacyGameAsset.includes("syncLegacyPartyWilds"));
 assert.ok(!legacyGameAsset.includes("legacyPartyWildIds"));
 assert.ok(!legacyGameAsset.includes("op:`positions`"));
 assert.ok(!legacyGameAsset.includes("e.auto){let n=B.party.find"));
 assert.match(legacyGameAsset, /sendHeld\(e\)\{this\.inChannel\(\)&&this\.send\(\{t:`held-state`,on:e\}\)\}/);
-assert.match(legacySettingsAsset, /battleHpBars/);
-assert.match(legacySettingsAsset, /battleHpBars:\{section:`interface`,[^}]*def:!0/);
+assert.ok(!legacySettingsAsset.includes("battleHpBars"));
 
 try {
   const assets = path.join(root, "assets");

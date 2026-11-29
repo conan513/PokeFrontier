@@ -15,7 +15,6 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const aw = fs.readFileSync(awPath, "utf8");
   const names = fs.readFileSync(namesPath, "utf8");
 
-  const showFpsMatch = ws.match(/showFps:\{section:`video`,label:([\w$]+)\(`settings\.showFpsPing`,`Show FPS and ping`\),kind:`bool`,def:!1\},cameraShake:/);
   const ogMatch = ws.match(/function ([\w$]+)\(e,t,n,r=!1\)\{let i=\[\];if\(!n\)return i;for\(let\[a,o\]of Object\.entries\(n\.items\?\?\{\}\)\)([\w$]+)\(a\)&&o&&\(r\|\|t\.add\(a,o\),i\.push\(\{kind:`item`,item:a,n:o\}\),a===`pokedex`&&e\.set\(`item\.pokedex`\)\);if\(n\.money\)\{let t=([\w$]+)\(n\.money,([\w$]+)\);r\|\|e\.pay\(t\),i\.push\(\{kind:`money`,n:t\}\)\}/);
   const questGiveMatch = ws.match(/n\.kind===`pokemon`&&!o&&this\.give\(\{national:n\.national,level:n\.level\}\)/);
   const wsAgainMatch = ws.match(/again\(e,t\)\{let n=this\.byId\.get\(e\)\?\.repeat,r=Math\.floor\(Date\.now\(\)\/864e5\);return!n\|\|n===`once`\|\|t\.real===void 0\?!1:n===`daily`\?t\.real<r:Math\.floor\(\(t\.real\+3\)\/7\)<Math\.floor\(\(r\+3\)\/7\)\}/);
@@ -30,7 +29,6 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
 
   const battleMatch = game.match(/function ([\w$]+)\(\)\{let e=!!([\w$]+)\.formal\?\.duel;/);
   const missingPre = Object.entries({
-    showFpsMatch,
     ogMatch,
     questGiveMatch,
     wsAgainMatch,
@@ -48,12 +46,10 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
     throw new Error(`Could not detect wallstyles, authoredworld, or battle anchors for legacy-client-features: ${missingPre.join(", ")}`);
   }
 
-  const labelFn = showFpsMatch[1];
   const [ogFull, ogFn, itemValidFn, clampFn, maxMoneyVar] = ogMatch;
   const battleFn = battleMatch[1];
   const battleStateVar = battleMatch[2];
 
-  const renderCallMatch = game.match(new RegExp(`([\\w$]+\\(\\),${battleFn.replace(/\$/g, "\\$")}\\(\\),[\\w$]+\\(\\),[\\w$]+\\(\\),)`));
   const onlineGateMatch = game.match(/playsOnline\(\)\{return this\.cloud\}meansOnline\(\)\{return this\.shared&&!!this\.session&&this\.retryAt!==1\/0\}wildsDue\(e\)\{return this\.playsOnline\(\)\?!\(this\.inChannel\(\)&&this\.region===e\):!1\}/);
   const realCareMatch = game.match(/this\.meansOnline\(\)\?Promise\.resolve\(\{why:`away`,text:[\w$]+\(`main\.reconnecting`/);
   const realPartiesMatch = game.match(/parties:\(\)=>([\w$]+)\.meansOnline\(\)\?([\w$]+)\?\?=new ([\w$]+)\(([\w$]+)\(\)\):null/);
@@ -122,7 +118,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const realCounterMatchFixed = realCounterMatch?.[0]?.replace(`${realCounterMatch[1]}.meansOnline()`, `${realCounterMatch[1]}.realOnline()`) ?? null;
 
   const missingGame = Object.entries({
-    renderCallMatch, onlineGateMatch, realCareMatch, realPartiesMatch, realUnreachableMatch, realErrandsWaitMatch, realCounterMatch,
+    onlineGateMatch, realCareMatch, realPartiesMatch, realUnreachableMatch, realErrandsWaitMatch, realCounterMatch,
     spawnOfMatch, vecCamMatch, ballThrowMatch, ballWheelMatch, ballIconMatch, useItemMatch, takeHeldMatch,
     foragePartyMatch, cookMatch, evolveWaitMatch, momSuppliesMatch, moveRemindMatch, tradeEvoMatch,
     supBtnMatch, supTabMatch, wsAgainMatch, wsMarkWhereMatch,
@@ -139,14 +135,12 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
     throw new Error(`Could not detect game.js anchors for legacy-client-features: ${missingGame.join(", ")}`);
   }
 
-  const renderCall = renderCallMatch[1];
   const worldStateVar = spawnOfMatch[1];
   const vecVar = vecCamMatch[1];
   const camVar = vecCamMatch[2];
   const netVar = realPartiesMatch[1];
   const bagVar = takeHeldMatch[2];
   const menusVar = cookMatch[2];
-  const settingsVar = supTabMatch[1];
   const placeVar = snackOnlineMatch[1];
   const sfxEnumVar = setWorldLoopClearMatch[3];
   const escFn = escFnMatch[1];
@@ -183,42 +177,33 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
     `async function syncLegacyDailySideQuests(){if(legacyDailyBusy||typeof Z===\`undefined\`||!Z?.book||!Z?.progress||typeof ${mapObjVar}===\`undefined\`)return;let b=Z.book,p=Z.progress,k=\`\${b.day}:\${p.version}\`;if(k===legacyDailyLastKey)return;legacyDailyBusy=!0;try{if(!legacyDailyNpcCache){let[d,f]=await Promise.all([${dxFn}(),${fxFn}()]);legacyDailyNpcCache={d,f}}let{d,f}=legacyDailyNpcCache,byReg=new Map;for(let q of b.defs){if(q.kind!==\`side\`||q.folded||q.board||!q.giver)continue;let st=p.quests.get(q.id);if(!st?.done||(st.at??-1)>=b.day)continue;let npc=d.get(q.giver)??f.get(q.giver),reg=npc?.region;if(!reg)continue;if(!byReg.has(reg))byReg.set(reg,[]);byReg.get(reg).push({q,npc,inHouse:!d.has(q.giver)})}let next=new Set,picks=[];for(let[reg,list]of byReg){list.sort((a,c)=>a.q.id.localeCompare(c.q.id));let idx=(legacyDailyHash(\`\${b.day}:\${reg}\`)>>>0)%list.length;let pick=list[idx];next.add(pick.q.id);picks.push({reg,...pick})}let prev=b.dailyRepeats;let changed=!prev||prev.size!==next.size||[...next].some(x=>!prev.has(x));b.dailyRepeats=next;if(changed)b.freshMarks();${mapObjVar}.clearMarkers(\`duty\`);let regCache=new Map;for(let it of picks){let x=it.npc.at?.[0],z0=it.npc.at?.[1];if(it.inHouse){let wd=regCache.get(it.reg)??await ${uxFn}(it.reg).catch(()=>null);regCache.set(it.reg,wd);let bd=wd?.buildings?.find(e=>e\.name===it.npc.house),pt=bd&&${yiFn}(bd);x=pt?pt.x:bd?.x;z0=pt?pt.z:bd?.z}if(typeof x===\`number\`&&typeof z0===\`number\`)${mapObjVar}.addMarker(\`duty\`,x,z0,it.q.title,{region:it.reg,always:!0,rim:!0})}if(picks.length&&legacyDailyNotifiedDay!==b.day&&typeof ${modalObj}!==\`undefined\`&&!${modalObj}.active){legacyDailyNotifiedDay=b.day;let cur=${placeVar}?.region,local=picks.find(x=>x.reg===cur)??picks[0],hu=${i18nFn}(\`journal.done\`,\`Done\`)===\`Kész\`;${noticeFn}(hu?\`Napi segítségkérés: \${local.q.title} — kék ! jelzi a térképen!\`:\`Daily help request: \${local.q.title} — marked with a blue ! on the map!\`)}legacyDailyLastKey=k}catch{}finally{legacyDailyBusy=!1}}`;
 
   const helperCode =
-    `var legacyBattleHpRoot=document.createElement(\`div\`),legacyBattleHpTags=new Map,legacyBattleWildServerIds=new Map,legacyBattleWildPending=new Map,legacyBattleWildKey=\`\`,legacyBattleWildAt=0;` +
-    `(()=>{let s=document.createElement(\`style\`);s.textContent=\`#btn-ball .pball[data-ball="greatBall"]:not(.ds){background:linear-gradient(#2b7de9 0 44%,#1c1c22 44% 56%,#f4f4f4 56%)}#btn-ball .pball[data-ball="ultraBall"]:not(.ds){background:linear-gradient(#262930 0 44%,#1c1c22 44% 56%,#f4f4f4 56%);border-color:#e8b923}#btn-ball .pball[data-ball="masterBall"]:not(.ds){background:linear-gradient(#7b3fe4 0 44%,#1c1c22 44% 56%,#f4f4f4 56%)}#btn-ball .pball[data-ball="safariBall"]:not(.ds){background:linear-gradient(#4d8f44 0 44%,#1c1c22 44% 56%,#e6dcc0 56%)}#btn-ball .pball[data-ball="premierBall"]:not(.ds){background:linear-gradient(#f4f4f4 0 44%,#d83b3b 44% 56%,#f4f4f4 56%)}#btn-ball .pball[data-ball="healBall"]:not(.ds){background:linear-gradient(#f38eb8 0 44%,#4fa7e8 44% 56%,#fce4ef 56%)}#btn-ball .pball[data-ball="quickBall"]:not(.ds){background:linear-gradient(#3da5e8 0 44%,#f2d03b 44% 56%,#3da5e8 56%)}#btn-ball .pball[data-ball="duskBall"]:not(.ds){background:linear-gradient(#276b3c 0 44%,#16181c 44% 56%,#e0522c 56%)}#btn-ball .pball[data-ball="timerBall"]:not(.ds){background:linear-gradient(#f0f0f0 0 44%,#1c1c22 44% 56%,#d83b3b 56%)}#btn-ball .pball[data-ball="netBall"]:not(.ds){background:linear-gradient(#2c9ab7 0 44%,#1c1c22 44% 56%,#f4f4f4 56%)}#btn-ball .pball[data-ball="nestBall"]:not(.ds){background:linear-gradient(#7bc950 0 44%,#d8b44c 44% 56%,#f4f4f4 56%)}#btn-ball .pball[data-ball="diveBall"]:not(.ds){background:linear-gradient(#4faee8 0 44%,#1b4f8c 44% 56%,#e8f6ff 56%)}#btn-ball .pball[data-ball="repeatBall"]:not(.ds){background:linear-gradient(#e86830 0 44%,#1c1c22 44% 56%,#f4f4f4 56%)}#btn-ball .pball[data-ball="luxuryBall"]:not(.ds){background:linear-gradient(#222228 0 44%,#d8a72c 44% 56%,#222228 56%)}#btn-ball .pball[data-ball="snagBall"]:not(.ds){background:linear-gradient(#4b2c78 0 44%,#1c1c22 44% 56%,#8a6db8 56%)}\`;document.head.appendChild(s)})();` +
-    dailyQuestHelper +
-    `legacyBattleHpRoot.id=\`legacy-battle-hp-tags\`;legacyBattleHpRoot.style.cssText=\`position:fixed;inset:0;z-index:31;pointer-events:none;overflow:hidden\`;document.body.appendChild(legacyBattleHpRoot);` +
-    `function updateBattleHpOverlay(){if(!${settingsVar}.get(\`battleHpBars\`)||B\.battle<0&&!B\.nFoes){legacyBattleHpRoot.hidden=!0;legacyBattleHpTags.clear();legacyBattleHpRoot.replaceChildren();return}legacyBattleHpRoot.hidden=!1;let e=new Set(B\.party);for(let t of B\.foes.subarray(0,B\.nFoes))e.add(t);let t=new Set;for(let n of e){if(n<=0||n>=B\.count||!B\.alive[n]||B\.inBall[n]||B\.dying[n]||B\.kind[n]<2)continue;let r=legacyBattleHpTags.get(n);if(!r){let e=document.createElement(\`div\`),t=document.createElement(\`i\`);e.style.cssText=\`position:absolute;left:0;top:0;width:48px;height:8px;box-sizing:border-box;border:2px solid #fff;border-radius:4px;background:#17121f;box-shadow:0 1px 3px #000;overflow:hidden;transform:translate(-50%,-100%)\`;t.style.cssText=\`display:block;height:100%;width:100%;background:#50c878;transition:width .12s linear\`;e.appendChild(t);legacyBattleHpRoot.appendChild(e);r={el:e,fill:t};legacyBattleHpTags.set(n,r)}t.add(n);r.el.style.borderColor=B\.foes.subarray(0,B\.nFoes).includes(n)?\`#ef5350\`:\`#4da3ff\`;let i=Math.max(0,Math.min(1,B\.hp[n]/Math.max(1,B\.maxHp[n])));${vecVar}.set(B\.px[n],B\.py[n]+B\.air[n]+.8,B\.pz[n]).project(${camVar});r.el.style.display=${vecVar}.z<=1&&Math.abs(${vecVar}.x)<1.05&&Math.abs(${vecVar}.y)<1.05?\`\`:\`none\`;r.el.style.left=\`\${((${vecVar}.x+1)/2*innerWidth).toFixed(0)}px\`;r.el.style.top=\`\${((1-${vecVar}.y)/2*innerHeight).toFixed(0)}px\`;r.fill.style.width=\`\${(i*100).toFixed(0)}%\`;r.fill.style.background=i<=.25?\`#ef5350\`:i<=.5?\`#f5c542\`:\`#50c878\`;r.el.title=\`\${Math.ceil(B\.hp[n])}/\${Math.ceil(B\.maxHp[n])} HP\`;r.el.setAttribute(\`aria-label\`,r.el.title)}for(let[e,n]of legacyBattleHpTags)if(!t.has(e)){n.el.remove();legacyBattleHpTags.delete(e)}}` +
-    `function syncLegacyBattleWilds(e){if(!e.inChannel()||!e.realPlaysOnline?.())return;let inBattle=B.battle>=0&&B.nFoes>0;if(!inBattle){if(legacyBattleWildServerIds.size||legacyBattleWildPending.size){for(let[a,sid]of legacyBattleWildServerIds)e.send({t:\`wild\`,op:\`end\`,id:sid,why:\`released\`});legacyBattleWildServerIds.clear();legacyBattleWildPending.clear();legacyBattleWildKey=\`\`}return}let now=performance.now();let foes=[...B.foes.subarray(0,B.nFoes)].filter(a=>a>0&&a<B.count&&B.alive[a]&&!B.inBall[a]&&!B.dying[a]&&B.kind[a]>=3&&B.owner[a]<0);for(let[a,sid]of legacyBattleWildServerIds){if(!B.alive[a]||B.inBall[a]||B.dying[a]){e.send({t:\`wild\`,op:\`end\`,id:sid,why:B.inBall[a]?\`caught\`:\`fainted\`});legacyBattleWildServerIds.delete(a);legacyBattleWildPending.delete(a)}}let specOf=a=>\`\${B.kind[a]}:\${B.level[a]}\`;let key=\`\${e.you}:\${e.region}:\${foes.map(a=>specOf(a)).join(\`\,\`)}\`;if(key!==legacyBattleWildKey){legacyBattleWildKey=key;for(let a of foes){if(!legacyBattleWildServerIds.has(a)&&!legacyBattleWildPending.has(a)){legacyBattleWildPending.set(a,{national:B.kind[a]-2,x:Math.round(B.px[a]*100)/100,z:Math.round(B.pz[a]*100)/100});e.send({t:\`wild\`,op:\`call\`,national:B.kind[a]-2,level:B.level[a],x:Math.round(B.px[a]*100)/100,z:Math.round(B.pz[a]*100)/100,facing:B.facing[a]??0,anim:B.anim[a]??0})}}}let wm=e.wilds?.wilds;if(wm&&legacyBattleWildPending.size){for(let[a,pend]of legacyBattleWildPending){for(let[sid,w]of wm){if(w.wire.national===pend.national&&Math.hypot(w.wire.x-pend.x,w.wire.z-pend.z)<=1.5){legacyBattleWildServerIds.set(a,sid);legacyBattleWildPending.delete(a);e.send({t:\`wild\`,op:\`claim\`,id:sid});break}}}}if(now-legacyBattleWildAt<200)return;legacyBattleWildAt=now;for(let[a,sid]of legacyBattleWildServerIds){if(!B.alive[a]||B.inBall[a]||B.dying[a])continue;e.send({t:\`wild\`,op:\`pos\`,id:sid,x:Math.round(B.px[a]*100)/100,z:Math.round(B.pz[a]*100)/100,hp:Math.min(1,B.hp[a]/Math.max(1,B.maxHp[a])),facing:B.facing[a]??0,anim:B.anim[a]??0})}}`;
+    `(()=>{let s=document.createElement("style");s.textContent=
+      \`#btn-ball .pball[data-ball="greatBall"]:not(.ds){background:linear-gradient(#2b7de9 0 44%,#1c1c22 44% 56%,#f4f4f4 56%)}
+#btn-ball .pball[data-ball="ultraBall"]:not(.ds){background:linear-gradient(#262930 0 44%,#1c1c22 44% 56%,#f4f4f4 56%);border-color:#e8b923}
+#btn-ball .pball[data-ball="masterBall"]:not(.ds){background:linear-gradient(#7b3fe4 0 44%,#1c1c22 44% 56%,#f4f4f4 56%)}
+#btn-ball .pball[data-ball="safariBall"]:not(.ds){background:linear-gradient(#4d8f44 0 44%,#1c1c22 44% 56%,#e6dcc0 56%)}
+#btn-ball .pball[data-ball="premierBall"]:not(.ds){background:linear-gradient(#f4f4f4 0 44%,#d83b3b 44% 56%,#f4f4f4 56%)}
+#btn-ball .pball[data-ball="healBall"]:not(.ds){background:linear-gradient(#f38eb8 0 44%,#4fa7e8 44% 56%,#fce4ef 56%)}
+#btn-ball .pball[data-ball="quickBall"]:not(.ds){background:linear-gradient(#3da5e8 0 44%,#f2d03b 44% 56%,#3da5e8 56%)}
+#btn-ball .pball[data-ball="duskBall"]:not(.ds){background:linear-gradient(#276b3c 0 44%,#16181c 44% 56%,#e0522c 56%)}
+#btn-ball .pball[data-ball="timerBall"]:not(.ds){background:linear-gradient(#f0f0f0 0 44%,#1c1c22 44% 56%,#d83b3b 56%)}
+#btn-ball .pball[data-ball="netBall"]:not(.ds){background:linear-gradient(#2c9ab7 0 44%,#1c1c22 44% 56%,#f4f4f4 56%)}
+#btn-ball .pball[data-ball="nestBall"]:not(.ds){background:linear-gradient(#7bc950 0 44%,#d8b44c 44% 56%,#f4f4f4 56%)}
+#btn-ball .pball[data-ball="diveBall"]:not(.ds){background:linear-gradient(#4faee8 0 44%,#1b4f8c 44% 56%,#e8f6ff 56%)}
+#btn-ball .pball[data-ball="repeatBall"]:not(.ds){background:linear-gradient(#e86830 0 44%,#1c1c22 44% 56%,#f4f4f4 56%)}
+#btn-ball .pball[data-ball="luxuryBall"]:not(.ds){background:linear-gradient(#222228 0 44%,#d8a72c 44% 56%,#222228 56%)}
+#btn-ball .pball[data-ball="snagBall"]:not(.ds){background:linear-gradient(#4b2c78 0 44%,#1c1c22 44% 56%,#8a6db8 56%)}\`;document.head.appendChild(s)})();` +
+    dailyQuestHelper;
 
-  const battleOverlayHelperCode = helperCode
-    .slice(0, helperCode.indexOf("function syncLegacyBattleWilds"))
-    .replace(",legacyBattleWildServerIds=new Map,legacyBattleWildPending=new Map,legacyBattleWildKey=\`\`,legacyBattleWildAt=0", "");
-
-  const wildSyncHelperCode =
-    `var legacyBattleWildServerIds=new Map,legacyBattleWildPending=new Map,legacyBattleWildKey=\`\`,legacyBattleWildAt=0;` +
-    helperCode
-      .slice(helperCode.indexOf("function syncLegacyBattleWilds"))
-      .replace(/\bB\b/g, battleStateVar);
+  const battleOverlayHelperCode = helperCode;
 
   const manifest = {
     clientScripts: ["fullscreen.js"],
     patches: [
       {
-        asset: "wallstyles.js",
-        find: `showFps:{section:\`video\`,label:${labelFn}(\`settings.showFpsPing\`,\`Show FPS and ping\`),kind:\`bool\`,def:!1},cameraShake:`,
-        replace: `showFps:{section:\`video\`,label:${labelFn}(\`settings.showFpsPing\`,\`Show FPS and ping\`),kind:\`bool\`,def:!1},battleHpBars:{section:\`interface\`,label:${labelFn}(\`settings.battleHpBars\`,\`Battle Pokémon HP bars\`),kind:\`bool\`,def:!0},cameraShake:`,
-        expected: 1,
-      },
-      {
         asset: "game.js",
         find: `function ${battleFn}(){let e=!!${battleStateVar}.formal?.duel;`,
         replace: `${battleOverlayHelperCode.replace(/\bB\b/g, battleStateVar)}function ${battleFn}(){let e=!!${battleStateVar}.formal?.duel;`,
-        expected: 1,
-      },
-      {
-        asset: "game.js",
-        find: renderCall,
-        replace: `${renderCall}updateBattleHpOverlay(),`,
         expected: 1,
       },
       {
@@ -328,7 +313,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       {
         asset: "game.js",
         find: o1eMatch[0],
-        replace: `${wildSyncHelperCode}function ${o1eMatch[1]}(){${o1eMatch[2]}syncLegacyDailySideQuests(),syncLegacyBattleWilds(${netVar}),${o1eMatch[3]}.ensureFamily(${o1eMatch[4]}.party.length>0)`,
+        replace: `function ${o1eMatch[1]}(){${o1eMatch[2]}syncLegacyDailySideQuests(),${o1eMatch[3]}.ensureFamily(${o1eMatch[4]}.party.length>0)`,
         expected: 1,
       },
       {
@@ -531,7 +516,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       {
         asset: "names.js",
         find: orderIdleMatch[0],
-        replace: `let f=this.nearestFoe(this.px[e],this.pz[e],2.5,e);if(f>=0){this.ordIdleT&&(this.ordIdleT[e]=0),this.partnerFight(e,f,t,n);return}if(d>.4){this.ordIdleT&&(this.ordIdleT[e]=0),this.go(e,s,c,Math.min(10,3+d*3),n,t)}else{if(!this.formal&&this.battle<0&&this.arena<0){let _it=this.ordIdleT??=new Float32Array(this.ordMode.length);if((_it[e]+=t)>=3){_it[e]=0,this.orderActor(e,{follow:!0},!1);return}}this.steer(e,0,0,0,r,t)}return}`,
+        replace: `let f=this.nearestFoe(this.px\[e\],this.pz\[e\],2\.5,e\);if\(f>=0\){this.ordIdleT&&(this.ordIdleT[e]=0),this.partnerFight\(e,f,t,n\);return}if\(d>\.4\){this.ordIdleT&&(this.ordIdleT[e]=0),this.go\(e,s,c,Math\.min\(10,3+d\*3\),n,t\)}else{if(!this.formal&&this.battle<0&&this.arena<0){let _it=this.ordIdleT??=new Float32Array(this.ordMode.length);if((_it[e]+=t)>=3){_it[e]=0,this.orderActor\(e,{follow:!0},!1);return}}this.steer\(e,0,0,0,r,t\)}return}`,
         expected: 1,
       },
       // Unified item gain popup toast (#lootfeed) for all obtained/found/crafted/harvested/quest items
