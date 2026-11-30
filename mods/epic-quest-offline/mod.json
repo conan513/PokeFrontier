@@ -1,13 +1,4 @@
 {
-	"clientScripts": [
-		"epic-offline.js"
-	],
-	"patches": [
-		{
-			"asset": "game.js",
-			"find": "epic:e=>{G.sendQuest(e)?u1=!1:e.op!==`step`&&!u1&&(u1=!0,X([j(`main.epicsNeedTheOfficial`,`[...] Epics need the official server: come back when you are online.`)]))}",
-			"replace": "epic:e=>{let _online=G.inChannel();if(_online){G.sendQuest(e)?u1=!1:e.op!==`step`&&!u1&&(u1=!0,X([j(`main.epicsNeedTheOfficial`,`[...] Epics need the official server: come back when you are online.`)]))}else{let _op=e.op;if(_op===`state`)Z.epicState(e.list,e.qp,e.unlocks);else if(_op===`credit`)Z.epicCredit(e);else if(_op===`part`)Z.book.epicPart(e.quest,e.stage,e.part);else if(_op===`no`)Z.book.epicNo(e.quest,e.stage,e.why);else if(_op===`choose`)Z.book.epicChoose?.(e.quest,e.stage,e.pick);else if(_op===`take`)Z.book.epicTake?.(e.quest,e.stage);else if(_op===`step`)Z.book.epicStep?.(e.quest,e.stage,e.next);else if(_op===`deed`)Z.epicState([],void 0,e.unlocks);else if(_op===`served`)Z.epicServed?.(e);else if(_op===`vote`)Z.book.epicVote?.(e.quest,e.stage,e.pick);else if(_op===`gather`)Y8.receive({op:`gather`,g:e.g,quest:e.quest,stage:e.stage,who:e.who});else if(_op===`close`)Y8.receive({op:`close`,g:e.g,ok:e.ok});else if(_op===`class`)Y8.classTold(e);else if(_op===`use`)Y8.receive({op:`use`,service:e.service});else if(_op===`begin`)Y8.receive({op:`begin`,quest:e.quest,stage:e.stage});else X([j(`main.epicsNeedTheOfficial`,`[...] Epics need the official server: come back when you are online.`)]);!e.op!==`step`&&!u1&&(u1=!0)}}",
-			"expected": 1
-		}
-	]
+	"clientScripts": [],
+	"patches": []
 }

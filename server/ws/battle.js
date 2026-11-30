@@ -4,6 +4,121 @@ import { saves, daycareState, battles, activeNpcLocks, charQuests, battleMoves, 
 import { formatQuestList, formatQuestUnlocks } from "../state.js";
 import { grantQuestReward } from "./quest-rewards.js";
 
+const epicGatherings = new Map();
+
+function sendQuestState(ws, state) {
+  ws.send(JSON.stringify({
+    t: "quest",
+    op: "state",
+    list: formatQuestList(state.list),
+    qp: state.qp || 0,
+    unlocks: formatQuestUnlocks(state.unlocks || []),
+  }));
+}
+
+function epicGroupKey(ctx, groupId) {
+  return `${ctx.channel || ""}:${groupId}`;
+}
+
+function sendEpicGroup(ctx, group, op = "gather", extra = {}) {
+  const packet = JSON.stringify({
+    t: "quest",
+    op,
+    g: group.id,
+    quest: group.quest,
+    stage: group.stage,
+    who: [...group.members.values()].map(member => member.name),
+    by: group.hostName,
+    on: group.on,
+    ...extra,
+  });
+  for (const [playerId, player] of ctx.room) {
+    if (player.ws.readyState === WebSocket.OPEN && (player.place ?? ctx.currentRegion) === group.place) {
+      player.ws.send(packet);
+    }
+  }
+}
+
+function sendEpicAvailability(ctx, place) {
+  const list = [...epicGatherings.values()]
+    .filter(group => group.channel === ctx.channel && group.place === place)
+    .map(group => group.id);
+  const packet = JSON.stringify({ t: "quest", op: "up", place, list });
+  for (const [, player] of ctx.room) {
+    if (player.ws.readyState === WebSocket.OPEN && (player.place ?? ctx.currentRegion) === place) {
+      player.ws.send(packet);
+    }
+  }
+}
+
+function processEpicGroup(ctx, message) {
+  const op = message.op;
+  if (op === "gather") {
+    const quest = String(message.quest || "");
+    const stage = String(message.stage || "");
+    if (!quest || quest.length > 120 || !stage || stage.length > 120) return true;
+    const id = `${quest}_${stage}`;
+    const key = epicGroupKey(ctx, id);
+    let group = epicGatherings.get(key);
+    if (!group || group.hostId === ctx.id || group.on) {
+      group = {
+        id,
+        quest,
+        stage,
+        channel: ctx.channel,
+        place: ctx.currentRegion,
+        hostId: ctx.id,
+        hostName: ctx.char?.name || "Trainer",
+        members: new Map([[ctx.id, { id: ctx.id, name: ctx.char?.name || "Trainer" }]]),
+        on: false,
+      };
+      epicGatherings.set(key, group);
+    }
+    sendEpicGroup(ctx, group);
+    sendEpicAvailability(ctx, group.place);
+    return true;
+  }
+
+  const id = typeof message.g === "string" ? message.g.slice(0, 242) : "";
+  if (!id) return false;
+  const key = epicGroupKey(ctx, id);
+  const group = epicGatherings.get(key);
+  if (!group || group.place !== ctx.currentRegion) return true;
+
+  if (op === "join") {
+    group.members.set(ctx.id, { id: ctx.id, name: ctx.char?.name || "Trainer" });
+    sendEpicGroup(ctx, group);
+    return true;
+  }
+  if (op === "leave") {
+    group.members.delete(ctx.id);
+    if (ctx.id === group.hostId || group.members.size === 0) {
+      epicGatherings.delete(key);
+      sendEpicGroup(ctx, group, "close", { ok: false });
+      sendEpicAvailability(ctx, group.place);
+    } else {
+      sendEpicGroup(ctx, group);
+    }
+    return true;
+  }
+  if (op === "start") {
+    if (ctx.id === group.hostId && group.members.size > 0) {
+      group.on = true;
+      sendEpicGroup(ctx, group);
+    }
+    return true;
+  }
+  if (op === "close") {
+    if (ctx.id === group.hostId) {
+      epicGatherings.delete(key);
+      sendEpicGroup(ctx, group, "close", { ok: message.ok === true });
+      sendEpicAvailability(ctx, group.place);
+    }
+    return true;
+  }
+  return false;
+}
+
 function processBattle(ctx, message) {
 
   const type = message.t;
@@ -70,6 +185,7 @@ function processBattle(ctx, message) {
           const q = String(message.quest || "");
           const stage = String(message.stage || "step_1");
           if (!q || q.length > 120 || stage.length > 120) return;
+          charQuestState.list = Array.isArray(charQuestState.list) ? charQuestState.list : [];
           let entry = charQuestState.list.find(x => x.quest === q);
           if (!entry) {
             entry = { quest: q, stage, done: [], credited: [] };
@@ -99,14 +215,7 @@ function processBattle(ctx, message) {
             }));
           return;
         }
-        if (op === "gather") {
-          const gKey = `${message.quest || "epic"}_${message.stage || "1"}`;
-          ws.send(JSON.stringify({ t: "quest", op: "gather", g: gKey, who: [char.name] }));
-          for (const [, other] of room) {
-            if (other.ws.readyState === WebSocket.OPEN) {
-              other.ws.send(JSON.stringify({ t: "quest", op: "up", place: currentRegion, list: [gKey] }));
-            }
-          }
+        if (["gather", "join", "start", "leave", "close"].includes(op) && processEpicGroup(ctx, message)) {
           return;
         }
         if (op === "drop") {
@@ -119,29 +228,19 @@ function processBattle(ctx, message) {
             charQuests.set(charId, charQuestState);
             saveMap("char-quests", charQuests);
           }
-          ws.send(JSON.stringify({
-            t: "quest",
-            op: "state",
-            list: formatQuestList(charQuestState.list),
-            qp: charQuestState.qp || 0,
-            unlocks: formatQuestUnlocks(charQuestState.unlocks || []),
-          }));
+          sendQuestState(ws, charQuestState);
           return;
         }
         if (op === "state") {
-          ws.send(JSON.stringify({
-            t: "quest",
-            op: "state",
-            list: formatQuestList(charQuestState.list || []),
-            qp: charQuestState.qp || 0,
-            unlocks: formatQuestUnlocks(charQuestState.unlocks || []),
-          }));
+          charQuestState.list = Array.isArray(charQuestState.list) ? charQuestState.list : [];
+          sendQuestState(ws, charQuestState);
           return;
         }
         if (op === "take") {
           const q = String(message.quest || "");
           const stage = String(message.stage || "step_1");
           if (!q || q.length > 120 || stage.length > 120) return;
+          charQuestState.list = Array.isArray(charQuestState.list) ? charQuestState.list : [];
           let entry = charQuestState.list.find(x => x.quest === q);
           if (!entry) {
             entry = {
@@ -152,20 +251,20 @@ function processBattle(ctx, message) {
               done: [],
               credited: [],
               level: 0,
+              epic: true,
             };
             charQuestState.list.push(entry);
           }
-          if (entry.stage === "step_1" && stage !== "step_1") entry.stage = stage;
+          entry.epic = true;
+          entry.chose = entry.chose && typeof entry.chose === "object" ? entry.chose : {};
+          entry.parts = Array.isArray(entry.parts) ? entry.parts : [];
+          entry.done = Array.isArray(entry.done) ? entry.done : [];
+          entry.credited = Array.isArray(entry.credited) ? entry.credited : [];
+          if (!entry.stage || entry.stage === "step_1" && stage !== "step_1") entry.stage = stage;
           charQuestState.qp = charQuestState.qp || 0;
           charQuests.set(charId, charQuestState);
           saveMap("char-quests", charQuests);
-          ws.send(JSON.stringify({
-            t: "quest",
-            op: "state",
-            list: formatQuestList(charQuestState.list || []),
-            qp: charQuestState.qp || 0,
-            unlocks: formatQuestUnlocks(charQuestState.unlocks || []),
-          }));
+          sendQuestState(ws, charQuestState);
           return;
         }
         if (op === "choose") {
@@ -174,20 +273,38 @@ function processBattle(ctx, message) {
           const pick = String(message.pick || "");
           if (!q || q.length > 120 || stage.length > 120 || pick.length > 120) return;
           let entry = charQuestState.list.find(x => x.quest === q);
-          if (!entry) entry = { quest: q, stage, chose: {}, parts: [], done: [], credited: [] };
-          entry.chose = entry.chose && typeof entry.chose === "object" ? entry.chose : {};
-          entry.chose[stage] = pick;
-          entry.stage = stage;
-          if (!charQuestState.list.includes(entry)) charQuestState.list.push(entry);
+          if (entry && entry.stage !== null) {
+            entry.epic = true;
+            entry.chose = entry.chose && typeof entry.chose === "object" ? entry.chose : {};
+            entry.chose[stage] = pick;
+            entry.stage = stage;
+          }
           charQuests.set(charId, charQuestState);
           saveMap("char-quests", charQuests);
-          ws.send(JSON.stringify({
-            t: "quest",
-            op: "state",
-            list: formatQuestList(charQuestState.list || []),
-            qp: charQuestState.qp || 0,
-            unlocks: formatQuestUnlocks(charQuestState.unlocks || []),
-          }));
+          sendQuestState(ws, charQuestState);
+          return;
+        }
+        if (op === "part") {
+          const q = String(message.quest || "");
+          const stage = String(message.stage || "");
+          const part = String(message.part || "");
+          if (!q || q.length > 120 || !stage || stage.length > 120 || !part || part.length > 120) return;
+          charQuestState.list = Array.isArray(charQuestState.list) ? charQuestState.list : [];
+          const entry = charQuestState.list.find(item => item.quest === q && item.stage === stage && item.stage !== null);
+          if (!entry) return;
+          entry.epic = true;
+          entry.parts = Array.isArray(entry.parts) ? entry.parts : [];
+          if (!entry.parts.includes(part)) {
+            entry.parts.push(part);
+            charQuests.set(charId, charQuestState);
+            saveMap("char-quests", charQuests);
+          }
+          const packet = JSON.stringify({ t: "quest", op: "part", quest: q, stage, part, by: char?.name || "Trainer" });
+          for (const [, player] of room) {
+            if (player.ws.readyState === WebSocket.OPEN && (player.place ?? currentRegion) === currentRegion) {
+              player.ws.send(packet);
+            }
+          }
           return;
         }
         ws.send(JSON.stringify({ t: "quest", ok: true, ...message }));

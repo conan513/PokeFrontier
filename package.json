@@ -14,6 +14,7 @@
     "test:world-sync": "node test-world-sync.mjs",
     "test:wild-sync-disabled": "node test-wild-party.mjs",
     "test:quest-rewards": "node test-quest-rewards.mjs",
+    "test:epic-server": "node test-epic-server.mjs",
     "test:hu-locale": "node test-hu-locale.mjs",
     "make:cert": "fish make-local-cert.sh",
     "start:tls": "fish start-tls.sh"

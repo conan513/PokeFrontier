@@ -54,9 +54,9 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const labelFn = showFpsMatch[1];
   const renderCallMatch = game.match(new RegExp(`([\\w$]+\\(\\),${battleFn.replace(/\$/g, "\\$")}\\(\\),[\\w$]+\\(\\),[\\w$]+\\(\\),)`));
   const hpOverUpdateMatch = game.match(/([\w$]+)\.update\(([\w$]+),\[0,\.\.\.\2\.party\],e=>e===0\?[\w$]+\.[\w$]+\*\.95:[\w$]+\.drawnHeight\(\2\.kind\[e\]-2\),[\w$]+\.get\(`hpBars`\)\)/);
-  const hpBarsSettingMatch = ws.match(/hpBars:\{section:\`interface\`,label:P\(\`settings\.hpBars\`,\`HP bars over heads\`\),kind:\`choice\`,def:\`[^\`]+\`,options:\[\[\`hurt\`,P\(\`settings\.hpBars\.hurt\`,\`When hurt\`\)\],\[\`always\`,P\(\`settings\.hpBars\.always\`,\`Always\`\)\],\[\`off\`,P\(\`settings\.off\`,\`Off\`\)\]\],note:P\(\`settings\.hpBars\.note\`,\`[^\`]*\`\)\},battlePops:/);
+  const hpBarsSettingMatch = ws.match(/hpBars:\{section:\`interface\`,label:[\w$]+\(\`settings\.hpBars\`,\`HP bars over heads\`\),kind:\`choice\`,def:\`[^\`]+\`,options:\[\[\`hurt\`,[\w$]+\(\`settings\.hpBars\.hurt\`,\`When hurt\`\)\],\[\`always\`,[\w$]+\(\`settings\.hpBars\.always\`,\`Always\`\)\],\[\`off\`,[\w$]+\(\`settings\.off\`,\`Off\`\)\]\],note:[\w$]+\(\`settings\.hpBars\.note\`,\`[^\`]*\`\)\},battlePops:/);
 
-  const onlineGateMatch = game.match(/playsOnline\(\)\{return this\.cloud\}meansOnline\(\)\{return this\.shared&&!!this\.session&&this\.retryAt!==1\/0\}wildsDue\(e\)\{return this\.playsOnline\(\)\?!\(this\.inChannel\(\)&&this\.region===e\):!1\}/);
+  const onlineGateMatch = game.match(/playsOnline\(\)\{return this\.cloud&&!this\.touring\}touring=!1;soloTour\(e\)\{e!==this\.touring&&\(this\.touring=e,e\?this\.disconnect\(`offline`\):this\.retryAt=0\)\}get onTour\(\)\{return this\.touring\}meansOnline\(\)\{return this\.shared&&!!this\.session&&this\.retryAt!==1\/0&&!this\.touring\}wildsDue\(e\)\{return this\.touring\?!0:this\.playsOnline\(\)\?!\(this\.inChannel\(\)&&this\.region===e\):!1\}/);
   const realCareMatch = game.match(/this\.meansOnline\(\)\?Promise\.resolve\(\{why:`away`,text:[\w$]+\(`main\.reconnecting`/);
   const realPartiesMatch = game.match(/parties:\(\)=>([\w$]+)\.meansOnline\(\)\?([\w$]+)\?\?=new ([\w$]+)\(([\w$]+)\(\)\):null/);
   const realUnreachableMatch = game.match(/([\w$]+)=\(\)=>([\w$]+)\.meansOnline\(\)&&!\2\.inChannel\(\)\?[\w$]+\(`main\.reconnecting`/);
@@ -175,7 +175,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   if (!grantAsset) {
     throw new Error("Could not find grant() anchor in any assets/*.js file");
   }
-  const xpGrantMatch = grantContent.match(/this\.grant\(([\w$]+),Math\.round\(([\w$]+)\*([\w$]+)\.league\)\);/);
+  const xpGrantMatch = grantContent.match(/this\.grant\(([\w$]+),Math\.round\(([\w$]+)\*([\w$]+)\.league\)\)/);
   if (!xpGrantMatch) {
     throw new Error(`Could not find XP grant anchor in ${grantAsset}`);
   }
@@ -258,7 +258,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       {
         asset: "game.js",
         find: onlineGateMatch[0],
-        replace: "playsOnline(){return!1}realPlaysOnline(){return this.cloud}meansOnline(){return!1}realOnline(){return this.shared&&!!this.session&&this.retryAt!==1/0}wildsDue(e){return this.realPlaysOnline()?!(this.inChannel()&&this.region===e):!1}",
+        replace: "playsOnline(){return!1}realPlaysOnline(){return this.cloud&&!this.touring}touring=!1;soloTour(e){e!==this.touring&&(this.touring=e,e?this.disconnect(`offline`):this.retryAt=0)}get onTour(){return this.touring}meansOnline(){return!1}realOnline(){return this.shared&&!!this.session&&this.retryAt!==1/0&&!this.touring}wildsDue(e){return this.touring?!0:this.realPlaysOnline()?!(this.inChannel()&&this.region===e):!1}",
         expected: 1,
       },
       {
@@ -302,7 +302,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       {
         asset: grantAsset,
         find: xpGrantMatch[0],
-        replace: `let _s=this.trained(${xpGrantMatch[1]})?this.trainerOf(${xpGrantMatch[1]}).party.filter(_p=>this.alive[_p]&&!this.inBall[_p]&&!this.dying[_p]&&!this.tower.holds(_p)&&!this.breed.isEgg(_p)):[];let _n=_s.length>1?_s:[${xpGrantMatch[1]}];for(let _p of _n)this.grant(_p,Math.max(1,Math.round((this.trained(_p)?Math.round(${xpGrantMatch[2]}*this.leagueExp(_p)):${xpGrantMatch[2]})/_n.length)));`,
+        replace: `(()=>{let _s=this.trained(${xpGrantMatch[1]})?this.trainerOf(${xpGrantMatch[1]}).party.filter(_p=>this.alive[_p]&&!this.inBall[_p]&&!this.dying[_p]&&!this.tower.holds(_p)&&!this.breed.isEgg(_p)):[];let _n=_s.length>1?_s:[${xpGrantMatch[1]}];for(let _p of _n)this.grant(_p,Math.max(1,Math.round((this.trained(_p)?Math.round(${xpGrantMatch[2]}*this.leagueExp(_p)):${xpGrantMatch[2]})/_n.length)))})()`,
         expected: 1,
       },
       {

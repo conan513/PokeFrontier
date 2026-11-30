@@ -1424,8 +1424,8 @@
           "masterShard": 10
         },
         "get": "masterBall",
-        "money": 250000,
-        "ask": "Ten Master Shards! That's enough shell for a whole ball. The core costs us ₽250,000 to cast. Shall I build you a Master Ball?",
+        "money": 100000,
+        "ask": "Ten Master Shards! That's enough shell for a whole ball. The core costs us ₽100,000 to cast. Shall I build you a Master Ball?",
         "done": "There. A Master Ball, the real thing, cast from your shards. Save it for the one that won't stay in anything else."
       },
       "home": [
