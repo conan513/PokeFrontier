@@ -6,8 +6,8 @@
 	"patches": [
 		{
 			"asset": "wallstyles.js",
-			"find": "hpBars:{section:`interface`,label:P(`settings.hpBars`,`HP bars over heads`),kind:`choice`,def:`hurt`,options:[[`hurt`,P(`settings.hpBars.hurt`,`When hurt`)],[`always`,P(`settings.hpBars.always`,`Always`)],[`off`,P(`settings.off`,`Off`)]],note:P(`settings.hpBars.note`,`Your trainer and your Pokémon out, green, yellow and red as their HP falls.`)}",
-			"replace": "customCursors:",
+			"find": "hpBars:{section:`interface`,label:P(`settings.hpBars`,`HP bars over heads`),kind:`choice`,def:`hurt`,options:[[`hurt`,P(`settings.hpBars.hurt`,`When hurt`)],[`always`,P(`settings.hpBars.always`,`Always`)],[`off`,P(`settings.off`,`Off`)]],note:P(`settings.hpBars.note`,`Your trainer and your Pokémon out, green, yellow and red as their HP falls.`)},battlePops:",
+			"replace": "battlePops:",
 			"expected": 1
 		},
 		{
