@@ -109,6 +109,25 @@ function processBattle(ctx, message) {
           }
           return;
         }
+        if (op === "drop") {
+          const q = String(message.quest || "");
+          if (!q || q.length > 120) return;
+          charQuestState.list = Array.isArray(charQuestState.list) ? charQuestState.list : [];
+          const remaining = charQuestState.list.filter(entry => entry?.quest !== q);
+          if (remaining.length !== charQuestState.list.length) {
+            charQuestState.list = remaining;
+            charQuests.set(charId, charQuestState);
+            saveMap("char-quests", charQuests);
+          }
+          ws.send(JSON.stringify({
+            t: "quest",
+            op: "state",
+            list: formatQuestList(charQuestState.list),
+            qp: charQuestState.qp || 0,
+            unlocks: formatQuestUnlocks(charQuestState.unlocks || []),
+          }));
+          return;
+        }
         if (op === "state") {
           ws.send(JSON.stringify({
             t: "quest",
