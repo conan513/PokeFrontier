@@ -75,6 +75,13 @@ try {
   assert.equal(charQuests.get(charA).list.length, 0, "dropping should clear active epic progress");
   assert.equal(receivedA.at(-1).op, "state");
 
+  send(ctxA, "take", { quest: questId, stage: "step_1" });
+  const restartedEpic = charQuests.get(charA).list[0];
+  assert.equal(restartedEpic.stage, "step_1", "resetting should allow restarting from the first stage");
+  assert.deepEqual(restartedEpic.chose, {}, "resetting should clear previous choices");
+  assert.deepEqual(restartedEpic.parts, [], "resetting should clear collected parts");
+  assert.deepEqual(restartedEpic.credited, [], "resetting should clear credited progress");
+
   send(ctxA, "gather", { quest: questId, stage: "step_1" });
   assert.ok(receivedB.some(message => message.op === "up" && message.list.includes(groupId)));
   send(ctxB, "join", { g: groupId });

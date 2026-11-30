@@ -720,13 +720,13 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       {
         asset: "wallstyles.js",
         find: "epicState(e,t,n){",
-        replace: "epicDrop(e){let t=this.byId.get(e);if(!t||!this.epics.has(e))return!1;this.epics.delete(e),this.epicLv.delete(e),this.p.quests.delete(e),this.p.set(`quest.${e}.active`,!1),this.p.set(`quest.${e}.done`,!1);for(let n of t.steps)n.id&&this.p.set(`quest.${e}.${n.id}`,!1);for(let n of this.epicAsked)n.startsWith(`${e}:`)&&this.epicAsked.delete(n);for(let n of this.epicSaid)n.startsWith(`${e}:`)&&this.epicSaid.delete(n);for(let n of this.epicRefused.keys())n.startsWith(`${e}:`)&&this.epicRefused.delete(n);return this.p.tracked===e&&(this.p.tracked=this.active()[0]?.id??``),this.p.version++,!0}epicState(e,t,n){",
+        replace: "epicDrop(e){let t=this.byId.get(e);if(!t||!Y(t))return!1;this.epics.delete(e),this.epicLv.delete(e),this.p.quests.delete(e),this.p.set(`quest.${e}.active`,!1),this.p.set(`quest.${e}.done`,!1);for(let n of t.steps)n.id&&this.p.set(`quest.${e}.${n.id}`,!1);for(let n of this.epicAsked)n.startsWith(`${e}:`)&&this.epicAsked.delete(n);for(let n of this.epicSaid)n.startsWith(`${e}:`)&&this.epicSaid.delete(n);for(let n of this.epicRefused.keys())n.startsWith(`${e}:`)&&this.epicRefused.delete(n);return this.p.tracked===e&&(this.p.tracked=this.active()[0]?.id??``),this.p.version++,!0}epicState(e,t,n){",
         expected: 1,
       },
       {
         asset: "game.js",
         find: "</p><h3>${M(t.title)}</h3>${m?",
-        replace: "</p><h3>${M(t.title)}</h3>${s&&!o?`<button data-epic-drop=\"${t.id}\" class=\"drop${globalThis.__legacyEpicDropArming===`epic:${t.id}`?` arming`:``}\">${globalThis.__legacyEpicDropArming===`epic:${t.id}`?`Drop?`:`Drop`}</button>`:``}${m?",
+        replace: "</p><h3>${M(t.title)}</h3>${s?`<button data-epic-drop=\"${t.id}\" class=\"drop${globalThis.__legacyEpicDropArming===`epic:${t.id}`?` arming`:``}\">${globalThis.__legacyEpicDropArming===`epic:${t.id}`?`Reset?`:`Reset`}</button>`:``}${m?",
         expected: 1,
       },
       {
