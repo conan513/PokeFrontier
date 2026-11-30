@@ -184,35 +184,39 @@ function processBattle(ctx, message) {
         if (op === "step") {
           const q = String(message.quest || "");
           const stage = String(message.stage || "step_1");
-          if (!q || q.length > 120 || stage.length > 120) return;
+          const next = message.next;
+          if (!q || q.length > 120 || stage.length > 120 || next !== undefined && next !== null && (typeof next !== "string" || next.length > 120)) return;
           charQuestState.list = Array.isArray(charQuestState.list) ? charQuestState.list : [];
           let entry = charQuestState.list.find(x => x.quest === q);
           if (!entry) {
-            entry = { quest: q, stage, done: [], credited: [] };
+            entry = { quest: q, stage, done: [], credited: [], epic: true };
             charQuestState.list.push(entry);
           }
+          entry.epic = true;
           entry.done = Array.isArray(entry.done) ? entry.done : [];
           entry.credited = Array.isArray(entry.credited) ? entry.credited : [];
+          entry.chose = entry.chose && typeof entry.chose === "object" ? entry.chose : {};
           const part = typeof message.part === "string" && message.part.length <= 120 ? message.part : "";
           const creditKey = `${stage}:${part}`;
           const newlyCredited = !entry.credited.includes(creditKey);
           if (part && !entry.done.includes(part)) entry.done.push(part);
-          entry.stage = stage;
+          if (entry.stage === stage || !entry.stage) entry.stage = next === undefined ? stage : next;
           if (newlyCredited) {
             entry.credited.push(creditKey);
             charQuestState.qp = (charQuestState.qp || 0) + 10;
           }
           charQuests.set(charId, charQuestState);
           saveMap("char-quests", charQuests);
-          ws.send(JSON.stringify(newlyCredited
-            ? { t: "quest", op: "credit", quest: q, stage, unlocks: [] }
-            : {
-              t: "quest",
-              op: "state",
-              list: formatQuestList(charQuestState.list),
-              qp: charQuestState.qp || 0,
-              unlocks: formatQuestUnlocks(charQuestState.unlocks || []),
-            }));
+          ws.send(JSON.stringify({
+            t: "quest",
+            op: "credit",
+            quest: q,
+            stage,
+            ...(next !== undefined ? { next } : {}),
+            ...(entry.chose[stage] ? { pick: entry.chose[stage] } : {}),
+            qp: charQuestState.qp || 0,
+            unlocks: [],
+          }));
           return;
         }
         if (["gather", "join", "start", "leave", "close"].includes(op) && processEpicGroup(ctx, message)) {

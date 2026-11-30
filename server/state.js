@@ -74,7 +74,7 @@ export function formatQuestList(list) {
   return list.map(item => {
     if (Array.isArray(item)) return item;
     const q = item.quest || "";
-    const stage = item.stage || "done";
+    const stage = item.epic && item.stage === null ? null : item.stage || "done";
     const chose = Array.isArray(item.chose) ? item.chose : Object.entries(item.chose || {});
     const parts = item.parts || item.done || [];
     const lv = item.level || item.lv || 0;

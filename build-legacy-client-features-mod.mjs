@@ -20,6 +20,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const wsAgainMatch = ws.match(/again\(e,t\)\{let n=this\.byId\.get\(e\)\?\.repeat,r=Math\.floor\(Date\.now\(\)\/864e5\);return!n\|\|n===`once`\|\|t\.real===void 0\?!1:n===`daily`\?t\.real<r:Math\.floor\(\(t\.real\+3\)\/7\)<Math\.floor\(\(r\+3\)\/7\)\}/);
   const wsMarkWhereMatch = ws.match(/for\(let\{d:t\}of this\.offersFor\(e,!0\)\)if\(!([\w$]+)\(t\)\|\|!this\.needs\(t\)\.some\(e=>!e\.ok\)\)return\{kind:`!`,epic:\1\(t\)\};return null/);
   const wsBagAddMatch = ws.match(/add\(e,t=1\)\{t>0&&\(this\.counts\.set\(e,this\.real\(e\)\+t\),([\w$]+)\.note\(\{k:`item`,id:e,d:t,why:`game`\}\)\)\}/);
+  const epicReportMatch = ws.match(/this\.onEpic\(\{op:`step`,quest:e\.id,stage:t\.id\}\)/);
   const awFacesMatch = aw.match(/faces=\[0,1,2,3\]\.map\(\(\)=>new ([\w$]+)\(512,512\)\)/);
   const awBelowMatch = aw.match(/below=new ([\w$]+)\(768,768\)/);
   const awFilterMatch = aw.match(/for\(let e of\[this\.pane\.texture,this\.below\.texture,\.\.\.this\.faces\.map\(e=>e\.texture\)\]\)e\.magFilter=([\w$]+)/);
@@ -35,6 +36,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
     wsAgainMatch,
     wsMarkWhereMatch,
     wsBagAddMatch,
+    epicReportMatch,
     awFacesMatch,
     awBelowMatch,
     awFilterMatch,
@@ -56,13 +58,13 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const hpOverUpdateMatch = game.match(/([\w$]+)\.update\(([\w$]+),\[0,\.\.\.\2\.party\],e=>e===0\?[\w$]+\.[\w$]+\*\.95:[\w$]+\.drawnHeight\(\2\.kind\[e\]-2\),[\w$]+\.get\(`hpBars`\)\)/);
   const hpBarsSettingMatch = ws.match(/hpBars:\{section:\`interface\`,label:[\w$]+\(\`settings\.hpBars\`,\`HP bars over heads\`\),kind:\`choice\`,def:\`[^\`]+\`,options:\[\[\`hurt\`,[\w$]+\(\`settings\.hpBars\.hurt\`,\`When hurt\`\)\],\[\`always\`,[\w$]+\(\`settings\.hpBars\.always\`,\`Always\`\)\],\[\`off\`,[\w$]+\(\`settings\.off\`,\`Off\`\)\]\],note:[\w$]+\(\`settings\.hpBars\.note\`,\`[^\`]*\`\)\},battlePops:/);
 
-  const onlineGateMatch = game.match(/playsOnline\(\)\{return this\.cloud&&!this\.touring\}touring=!1;soloTour\(e\)\{e!==this\.touring&&\(this\.touring=e,e\?this\.disconnect\(`offline`\):this\.retryAt=0\)\}get onTour\(\)\{return this\.touring\}meansOnline\(\)\{return this\.shared&&!!this\.session&&this\.retryAt!==1\/0&&!this\.touring\}wildsDue\(e\)\{return this\.touring\?!0:this\.playsOnline\(\)\?!\(this\.inChannel\(\)&&this\.region===e\):!1\}/);
-  const realCareMatch = game.match(/this\.meansOnline\(\)\?Promise\.resolve\(\{why:`away`,text:[\w$]+\(`main\.reconnecting`/);
+  const onlineGateMatch = game.match(/playsOnline\(\)\{return this\.cloud&&!this\.touring\}touring=!1;soloTour\(e\)\{e!==this\.touring&&\(this\.touring=e,e\?this\.disconnect\(`offline`\):this\.retryAt=0\)\}get onTour\(\)\{return this\.touring\}meansOnline\(e=!1\)\{return this\.shared&&!!this\.session&&this\.retryAt!==1\/0&&\(e\|\|!this\.touring\)\}wildsDue\(e\)\{return this\.touring\?!0:this\.playsOnline\(\)\}/);
+  const realCareMatch = game.match(/this\.playsOnline\(\)\?Promise\.resolve\(\{why:`away`,text:this\.meansOnline\(\)\?j\(`main\.reconnecting`/);
   const realPartiesMatch = game.match(/parties:\(\)=>([\w$]+)\.meansOnline\(\)\?([\w$]+)\?\?=new ([\w$]+)\(([\w$]+)\(\)\):null/);
-  const realUnreachableMatch = game.match(/([\w$]+)=\(\)=>([\w$]+)\.meansOnline\(\)&&!\2\.inChannel\(\)\?[\w$]+\(`main\.reconnecting`/);
+  const realUnreachableMatch = game.match(/([\w$]+)=\(\)=>!([\w$]+)\.meansOnline\(\)\|\|\2\.inChannel\(\)\?!1:\(([\w$]+)\(\),!0\)/);
   const realErrandsWaitMatch = game.match(/errandsWait:\(\)=>!([\w$]+)\.inChannel\(\)&&\1\.meansOnline\(\)/);
-  const realCounterMatch = game.match(/([\w$]+)\.meansOnline\(\)\?\(n\(!1,[\w$]+\(`main\.counterOffline`/);
-  const supBtnMatch = game.match(/n\.hidden=e\.supporter\(\);let i=document\.getElementById\(`fpsmeter`\)/);
+  const realCounterMatch = game.match(/[\w$]+=\(\)=>[\w$]+\(\)\?([\w$]+)\.meansOnline\(\)\?j\(`main\.reconnecting`,[\s\S]{0,160}?j\(`main\.counterOffline`/);
+  const supBtnMatch = game.match(/n\.className=`menu-sup`/);
   const shopOnlineMatch = game.match(/online:\(\)=>e\.online\?\.\(\)\?\?!1,commit:\(\)=>e\.commit\?\.\(\)\?\?Promise\.resolve\(null\),sendMart:\(t,n\)=>e\.sendMart\?\.\(t,n\)/);
   const spawnOfMatch = game.match(/let n=([\w$]+),r=n\?\.spawnOf\.get/);
   const vecCamMatch = game.match(/([\w$]+)\.copy\(e\)\.project\(([\w$]+)\),\1\.z>1\?/);
@@ -118,8 +120,6 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const peekedMatch = game.match(/peeked:e=>\{e\.rec\?([\w$]+)\.show\(\{\.\.\.e\.rec,national:Number\(e\.rec\.national\),level:Number\(e\.rec\.level\)\},\{owner:e\.owner,party:!0\}\):([\w$]+)\(null\)\}/);
   const phoneMapSpotMatch = game.match(/([\w$]+)\.clearMarkers\(`phone`\),\1\.addMarker\(`phone`,e\.x,e\.z,e\.label,\{region:e\.region,always:!0,rim:!0\}\),t&&\(\1\.setWaypoint\(e\.region,e\.x,e\.z\),([\w$]+)\.show\(`map`\)\)/);
   const campfireHealMatch = game.match(/for\(let ([\w$]+) of\[0,\.\.\.([\w$]+)\.party\]\)!\2\.alive\[\1\]\|\|\2\.inBall\[\1\]\|\|\2\.dying\[\1\]\|\|\2\.hp\[\1\]<=0\|\|\2\.hp\[\1\]>=\2\.maxHp\[\1\]\|\|!([\w$]+)\(\1\)\|\|\(\2\.hp\[\1\]=Math\.min\(\2\.maxHp\[\1\],\2\.hp\[\1\]\+([\w$]+)\(\2\.maxHp\[\1\]\)\)\)/);
-  // Party size tracker injected into party:state handler for XP boost
-  const partyStateMatch = game.match(/case`state`:this\.group=e\.members\.length\?\{leader:e\.leader,members:e\.members\}:null,this\.keepParty/);
   // Revive bar: fix downHelp returning -1 when >800ms stale (causes bar to jump to 0 between server ticks)
   const downHelpMatch = game.match(/downHelp\(e,t=performance\.now\(\)\)\{let n=this\.downs\.get\(e\);return n&&t-n\.helpAt<=800\?Math\.min\(1,\(n\.helped\+\(t-n\.helpAt\)\)\/[\w$]+\):-1\}/);
 
@@ -141,7 +141,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
     orderResetMatch, orderIdleMatch, hkItemToastMatch, ballBackMatch, pcSwapMatch,
     treeLitIdMatch, treeVFootMatch, treeBatchCullMatch,
     clashStepMatch, setWorldSpritesMatch, setWorldLoopClearMatch, clashAudioLoopMatch, clashQ4eGuardMatch, puffsNanGuardMatch,
-    hzCapMatch, escFnMatch, frameWriteMatch, frameReadMatch, peekedMatch, phoneMapSpotMatch, campfireHealMatch, downHelpMatch, partyStateMatch,
+    hzCapMatch, escFnMatch, frameWriteMatch, frameReadMatch, peekedMatch, phoneMapSpotMatch, campfireHealMatch, downHelpMatch,
   }).filter(([, v]) => !v).map(([k]) => k);
   if (missingGame.length) {
     throw new Error(`Could not detect game.js anchors for legacy-client-features: ${missingGame.join(", ")}`);
@@ -215,7 +215,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const battleOverlayHelperCode = `${battleHpOverlayCode}${helperCode}`;
 
   const manifest = {
-    clientScripts: ["fullscreen.js", "coop.js"],
+    clientScripts: ["fullscreen.js"],
     patches: [
       {
         asset: "wallstyles.js",
@@ -225,7 +225,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       },
       {
         asset: "wallstyles.js",
-        find: `showFps:{section:\`video\`,label:${labelFn}(\`settings.showFpsPing\`,\`Show FPS and ping\`),kind:\`bool\`,def:!1},cameraShake:`,
+        find: showFpsMatch[0],
         replace: `showFps:{section:\`video\`,label:${labelFn}(\`settings.showFpsPing\`,\`Show FPS and ping\`),kind:\`bool\`,def:!1},battleHpBars:{section:\`interface\`,label:${labelFn}(\`settings.battleHpBars\`,\`Battle Pokémon HP bars\`),kind:\`bool\`,def:!0},cameraShake:`,
         expected: 1,
       },
@@ -258,7 +258,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       {
         asset: "game.js",
         find: onlineGateMatch[0],
-        replace: "playsOnline(){return!1}realPlaysOnline(){return this.cloud&&!this.touring}touring=!1;soloTour(e){e!==this.touring&&(this.touring=e,e?this.disconnect(`offline`):this.retryAt=0)}get onTour(){return this.touring}meansOnline(){return!1}realOnline(){return this.shared&&!!this.session&&this.retryAt!==1/0&&!this.touring}wildsDue(e){return this.touring?!0:this.realPlaysOnline()?!(this.inChannel()&&this.region===e):!1}",
+        replace: "playsOnline(){return!1}realPlaysOnline(){return this.cloud&&!this.touring}touring=!1;soloTour(e){e!==this.touring&&(this.touring=e,e?this.disconnect(`offline`):this.retryAt=0)}get onTour(){return this.touring}meansOnline(e=!1){return!1}realOnline(e=!1){return this.shared&&!!this.session&&this.retryAt!==1/0&&(e||!this.touring)}wildsDue(e){return this.touring?!0:this.realPlaysOnline()?!(this.inChannel()&&this.region===e):!1}",
         expected: 1,
       },
       {
@@ -294,9 +294,8 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       {
         asset: grantAsset,
         find: grantFind,
-        // Remove serverDecides gate so offline XP always flows; XP is multiplied by party size bonus
-        // __lgcPartySize is set by coop.js from party:state WS messages (1 if solo)
-        replace: "grant(e,t){if(this.breed.isEgg(e))return;let _ps=Math.min(4,Math.max(1,(globalThis.__lgcPartySize??1)));let n=Math.round(t*this.held.expMul(e)*(1+0.15*(_ps-1)));",
+        // Remove serverDecides gate so offline XP always flows.
+        replace: "grant(e,t){if(this.breed.isEgg(e))return;let n=Math.round(t*this.held.expMul(e));",
         expected: 1,
       },
       {
@@ -464,7 +463,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       {
         asset: "game.js",
         find: supBtnMatch[0],
-        replace: supBtnMatch[0].replace("n.hidden=e.supporter()", "n.hidden=!0"),
+        replace: supBtnMatch[0].replace("n.className=`menu-sup`", "n.className=`menu-sup`,n.hidden=!0"),
         expected: 1,
       },
       {
@@ -530,15 +529,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
         replace: `for(let ${campfireHealMatch[1]} of[0,...${campfireHealMatch[2]}.party])!${campfireHealMatch[2]}.alive[${campfireHealMatch[1]}]||${campfireHealMatch[2]}.dying[${campfireHealMatch[1]}]||${campfireHealMatch[2]}.hp[${campfireHealMatch[1]}]<=0||${campfireHealMatch[2]}.hp[${campfireHealMatch[1]}]>=${campfireHealMatch[2]}.maxHp[${campfireHealMatch[1]}]||(!${campfireHealMatch[3]}(0)&&(!${campfireHealMatch[3]}(${campfireHealMatch[1]})||${campfireHealMatch[2]}.inBall[${campfireHealMatch[1]}]))||(${campfireHealMatch[2]}.hp[${campfireHealMatch[1]}]=Math.min(${campfireHealMatch[2]}.maxHp[${campfireHealMatch[1]}],${campfireHealMatch[2]}.hp[${campfireHealMatch[1]}]+${campfireHealMatch[4]}(${campfireHealMatch[2]}.maxHp[${campfireHealMatch[1]}])))`,
         expected: 1,
       },
-      // Party size tracker: inject __lgcPartySize into game.js party:state handler so XP boost in names.js works
-      // coop.js WS interceptor also sets this, but this patch is the reliable fallback inside game.js itself
-      {
-        asset: "game.js",
-        find: partyStateMatch[0],
-        replace: `case\`state\`:globalThis.__lgcPartySize=e.members.length||1;this.group=e.members.length?{leader:e.leader,members:e.members}:null,this.keepParty`,
-        expected: 1,
-      },
-      // Revive bar: fix downHelp returning -1 when server echo is >800ms stale, causing the bar to jump back to 0
+      // Revive bar: fix downHelp returning -1 when server echo is >800ms stale, causing the bar to jump to 0
       // Now returns last known progress instead of -1 when stale (smooth bar between server ticks)
       {
         asset: "game.js",
@@ -739,6 +730,12 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
         asset: "wallstyles.js",
         find: `return Y(n)?(this.onEpic?this.onEpic({op:\`take\`,quest:e}):r.lines.push(j(\`quests.epicsNeedServer\`,`,
         replace: `return Y(n)?(this.onEpic?this.onEpic({op:\`take\`,quest:e,stage:n.steps?.[0]?.id??\`step_1\`}):r.lines.push(j(\`quests.epicsNeedServer\`,`,
+        expected: 1,
+      },
+      {
+        asset: "wallstyles.js",
+        find: epicReportMatch[0],
+        replace: "this.onEpic({op:`step`,quest:e.id,stage:t.id,next:e.steps[e.steps.indexOf(t)+1]?.id??null})",
         expected: 1,
       },
     ],

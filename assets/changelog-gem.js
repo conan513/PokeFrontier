@@ -1,0 +1,1 @@
+var e=e=>e.replace(/\{emerald:([^{}]+)\}/g,`<b class="gem-emerald">$1</b>`),t=e=>e.replace(/\{emerald:([^{}]+)\}/g,`$1`);export{t as n,e as t};

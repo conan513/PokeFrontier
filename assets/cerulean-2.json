@@ -1205,7 +1205,8 @@
     },
     {
      "at": 19,
-     "to": "home"
+     "to": "recovery-porch",
+     "face": "s"
     }
    ],
    "talk": [

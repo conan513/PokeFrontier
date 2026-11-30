@@ -2986,11 +2986,33 @@
   "Safari Zone Gate": {
    "residents": [
     {
-     "name": "Safari attendant",
+     "name": "Safari attendant Nami",
+     "id": "safari-game-attendant-hoenn",
+     "at": [
+      12.8,
+      19
+     ],
+     "face": "w",
+     "one": true,
+     "look": "woman-brown",
+     "talk": [
+      "Playing the Safari Game? Safari Balls and a few hours on the plateau, and the rest is down to your aim.",
+      "[?] A tip: the Highlands hold Pokémon from across the sea. Go slowly up there, and bring bait."
+     ]
+    },
+    {
+     "name": "Safari attendant Kai",
+     "id": "safari-game-attendant-hoenn-2",
+     "at": [
+      20,
+      21.2
+     ],
+     "face": "s",
+     "one": true,
      "look": "man-green-jacket",
      "talk": [
-      "Going in? Enter by the arch outside. Thirty Safari Balls, and the Pokémon decide the rest.",
-      "No battling inside. You throw bait, you throw mud, you throw the ball. Then you hope."
+      "Playing the Safari Game? Your Pokémon wait here at the desk while you go in with Safari Balls.",
+      "[happy] Don't worry about your Pokémon. We keep them fed. The Zigzagoon especially."
      ]
     }
    ]

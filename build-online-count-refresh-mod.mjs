@@ -8,25 +8,18 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)));
 const gameJs = fs.readFileSync(path.join(root, "assets", "game.js"), "utf8");
 
-// Pattern: <VAR>=18e4,<FN>=async ()=>{if(document.hidden)return;let e=await <fetchFn>();<counter>.setOnline(
+// Match the polling timer only when its hidden-tab callback updates the online counter.
 // This is the online-count polling interval (default 180s → we change to 30s)
 const intervalMatch = gameJs.match(
-  /([A-Za-z_$][A-Za-z0-9_$]*)=18e4,([A-Za-z_$][A-Za-z0-9_$]*)=async\s*\(\)\s*=>\s*\{if\(document\.hidden\)/
+  /([A-Za-z_$][A-Za-z0-9_$]*)=18e4,([A-Za-z_$][A-Za-z0-9_$]*)=async\s*\(\)\s*=>\s*\{if\(document\.hidden\)[\s\S]{0,1000}?\.setOnline\(/
 );
 
 if (!intervalMatch) {
-  // Fallback: find any =18e4 followed by setInterval using that var + online fetch
-  const fallback = gameJs.match(
-    /([A-Za-z_$][A-Za-z0-9_$]*)=18e4[^;]*;setInterval\(\(\)=>void\s+[A-Za-z_$][A-Za-z0-9_$]*\(\),\1\)/
+  console.error(
+    "Could not detect online-count polling interval variable in assets/game.js.\n" +
+    "Expected an 18e4 timer whose hidden-tab callback calls setOnline()."
   );
-  if (!fallback) {
-    console.error(
-      "Could not detect online-count polling interval variable in assets/game.js.\n" +
-      "Search for a pattern like: VAR=18e4,...async()=>{if(document.hidden)..."
-    );
-    process.exit(1);
-  }
-  intervalMatch = fallback;
+  process.exit(1);
 }
 
 const intervalVar = intervalMatch[1];
