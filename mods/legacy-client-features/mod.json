@@ -469,13 +469,13 @@
 		{
 			"asset": "game.js",
 			"find": "</p><h3>${M(t.title)}</h3>${m?",
-			"replace": "</p><h3>${M(t.title)}</h3>${s&&!o?`<button data-epic-drop=\"${t.id}\" class=\"drop${this.arming===`epic:${t.id}`?` arming`:``}\">${this.arming===`epic:${t.id}`?`Drop?`:`Drop`}</button>`:``}${m?",
+			"replace": "</p><h3>${M(t.title)}</h3>${s&&!o?`<button data-epic-drop=\"${t.id}\" class=\"drop${globalThis.__legacyEpicDropArming===`epic:${t.id}`?` arming`:``}\">${globalThis.__legacyEpicDropArming===`epic:${t.id}`?`Drop?`:`Drop`}</button>`:``}${m?",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
 			"find": "let c=e.dataset.drop;if(c)return this.arming===c?(this.arming=``,this.h.quests().drop(c),!0):(this.arming=c,this.h.progress().version++,!0);let l=e.dataset.track;",
-			"replace": "let d=e.dataset.epicDrop;if(d)return this.arming===`epic:${d}`?(this.arming=``,Z.book.epicDrop(d),G.inChannel()&&Z.book.onEpic?.({op:`drop`,quest:d}),this.h.progress().version++,!0):(this.arming=`epic:${d}`,this.h.progress().version++,!0);let c=e.dataset.drop;if(c)return this.arming===c?(this.arming=``,this.h.quests().drop(c),!0):(this.arming=c,this.h.progress().version++,!0);let l=e.dataset.track;",
+			"replace": "let d=e.dataset.epicDrop;if(d)return globalThis.__legacyEpicDropArming===`epic:${d}`?(globalThis.__legacyEpicDropArming=``,Z.book.epicDrop(d),G.inChannel()&&Z.book.onEpic?.({op:`drop`,quest:d}),this.h.progress().version++,!0):(globalThis.__legacyEpicDropArming=`epic:${d}`,this.h.progress().version++,!0);let c=e.dataset.drop;if(c)return this.arming===c?(this.arming=``,this.h.quests().drop(c),!0):(this.arming=c,this.h.progress().version++,!0);let l=e.dataset.track;",
 			"expected": 1
 		}
 	]

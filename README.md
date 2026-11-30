@@ -43,6 +43,16 @@ npm run start:tls
 
 The generated certificate is self-signed, so browsers will warn until it is trusted. Do not expose this development certificate or the prototype server directly to the public Internet. For Internet access, use a properly trusted certificate and a hardened reverse proxy.
 
+### Production certificate renewal
+
+When Certbot renews the production certificate, the Node server must be restarted to load it. Install the deploy hook once from the project directory:
+
+```bash
+sudo ./install-certbot-renew-hook.sh
+```
+
+The hook restarts the server as the owner of the project directory and enables `certbot.timer` when that systemd timer is available. If Certbot uses a different renewal scheduler, keep that scheduler enabled; the deploy hook still handles the restart after a successful renewal.
+
 Run only one server process against `data/local-server.sqlite` at a time. Choose either HTTP on port 8090 or TLS on port 8443; two simultaneous processes can hold stale in-memory snapshots.
 
 The server exposes:
