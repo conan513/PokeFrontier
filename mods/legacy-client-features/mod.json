@@ -477,6 +477,12 @@
 			"find": "let c=e.dataset.drop;if(c)return this.arming===c?(this.arming=``,this.h.quests().drop(c),!0):(this.arming=c,this.h.progress().version++,!0);let l=e.dataset.track;",
 			"replace": "let d=e.dataset.epicDrop;if(d)return globalThis.__legacyEpicDropArming===`epic:${d}`?(globalThis.__legacyEpicDropArming=``,Z.book.epicDrop(d),G.inChannel()&&Z.book.onEpic?.({op:`drop`,quest:d}),this.h.progress().version++,!0):(globalThis.__legacyEpicDropArming=`epic:${d}`,this.h.progress().version++,!0);let c=e.dataset.drop;if(c)return this.arming===c?(this.arming=``,this.h.quests().drop(c),!0):(this.arming=c,this.h.progress().version++,!0);let l=e.dataset.track;",
 			"expected": 1
+		},
+		{
+			"asset": "kanto-2.json",
+			"find": "     \"id\": \"teacher-hana\",\n     \"name\": \"Ms. Hana\",\n     \"look\": \"woman-blue-outfit\",\n     \"at\": [\n      12,\n      8\n     ],\n     \"face\": \"s\",\n     \"if\": {\n      \"none\": [\n       \"quest.kanto-first-day.class\"\n      ]\n     },\n     \"talk\": [",
+			"replace": "     \"id\": \"teacher-hana\",\n     \"name\": \"Ms. Hana\",\n     \"look\": \"woman-blue-outfit\",\n     \"at\": [\n      12,\n      8\n     ],\n     \"face\": \"s\",\n     \"talk\": [",
+			"expected": 1
 		}
 	]
 }

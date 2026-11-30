@@ -744,6 +744,12 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
     ],
   };
 
+  manifest.patches.push({
+    asset: "kanto-2.json",
+    find: '     "id": "teacher-hana",\n     "name": "Ms. Hana",\n     "look": "woman-blue-outfit",\n     "at": [\n      12,\n      8\n     ],\n     "face": "s",\n     "if": {\n      "none": [\n       "quest.kanto-first-day.class"\n      ]\n     },\n     "talk": [',
+    replace: '     "id": "teacher-hana",\n     "name": "Ms. Hana",\n     "look": "woman-blue-outfit",\n     "at": [\n      12,\n      8\n     ],\n     "face": "s",\n     "talk": [',
+    expected: 1,
+  });
   manifest.patches = manifest.patches.filter((patch) => patch.find.length > 0 && (!patch.find.includes("quests.epicsNeedServer") || ws.includes(patch.find)));
   fs.writeFileSync(modJsonPath, JSON.stringify(manifest, null, "\t") + "\n", "utf8");
   return { patches: manifest.patches.length, grantAsset };
