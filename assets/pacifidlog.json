@@ -12398,7 +12398,7 @@
    "d": 16.5,
    "kind": "house",
    "name": "Sky Pillar",
-   "model": "en_suzu",
+   "model": "kit:sky-pillar",
    "interior": "none"
   },
   {
@@ -12910,7 +12910,7 @@
  ],
  "places": [
   {
-   "name": "Sky Pillar Summit",
+   "name": "The Pillar's Ledge",
    "poly": [
     [
      484,
@@ -12930,7 +12930,7 @@
     ]
    ],
    "music": "cave-of-origin",
-   "blurb": "The top of the Sky Pillar, over the clouds on a stormy day. The old tower stands on a crown of rock, and the wind never stops. Whatever used to rest up here isn't resting here today."
+   "blurb": "A ledge of bare rock high on the islet, where the old tower stands. Its door is open, and the wind comes out of it."
   },
   {
    "name": "Sky Pillar",
@@ -13033,7 +13033,7 @@
     ]
    ],
    "music": "sealed-chamber",
-   "blurb": "A spire of rock on its own islet, with the ancient tower on its crown. The only way up is inside: a dark stair through floor after crumbling floor."
+   "blurb": "A spire of rock on its own islet, and on its crown the ancient tower, its top lost in the cloud. The way up the rock is a cave in its flank."
   },
   {
    "name": "Corsola Reef",
@@ -13597,7 +13597,7 @@
    "z": 154.5,
    "text": [
     "Sky Pillar",
-    "The way up is inside. The floors are old and some are not there any more."
+    "The way up the rock is the cave. The floors of the tower are old, and some are not there any more."
    ],
    "kind": "notice"
   },
@@ -14128,18 +14128,18 @@
     142
    ],
    "r": 10,
-   "blurb": "The way in is a dark mouth in the spire's foot. High above, the old tower on the crown catches the light long after the sea has gone grey."
+   "blurb": "The way in is a dark mouth in the spire's flank. High above, the old tower on the crown catches the light long after the sea has gone grey."
   },
   {
-   "id": "sky-pillar-summit",
-   "name": "Sky Pillar Summit",
+   "id": "sky-pillar-ledge",
+   "name": "The Pillar's Ledge",
    "at": [
     505,
     110
    ],
    "r": 7,
    "sacred": true,
-   "blurb": "The roof of Hoenn. Scales as long as your arm lie in the cracks of the stone, green and very old. Something huge has slept up here, and may again."
+   "blurb": "The tower goes up and up from here, tier on tier of pale stone, until the cloud takes it. Its door stands open."
   },
   {
    "id": "mirage-island",
@@ -14340,6 +14340,21 @@
     114.5
    ],
    "name": "Jojo Rumble Tunnel"
+  },
+  {
+   "id": "sky-pillar-door",
+   "back": "door",
+   "at": [
+    502.5,
+    85.5
+   ],
+   "to": "sky-pillar",
+   "toAt": [
+    44.5,
+    235.5
+   ],
+   "name": "Sky Pillar",
+   "door": true
   }
  ]
 }

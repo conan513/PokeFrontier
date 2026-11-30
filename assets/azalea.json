@@ -16800,6 +16800,16 @@
    "name": "Planter",
    "model": "plant01",
    "interior": "none"
+  },
+  {
+   "x": 275,
+   "z": 296,
+   "w": 4.6,
+   "d": 4.9,
+   "kind": "house",
+   "model": "a13_anemo",
+   "interior": "none",
+   "name": "Lent Defense Machine"
   }
  ],
  "props": [
@@ -18211,8 +18221,8 @@
   },
   {
    "id": "lent-hidden-ether",
-   "x": 204,
-   "z": 336,
+   "x": 274.5,
+   "z": 291.5,
    "item": "ether",
    "hidden": true
   },
@@ -18861,8 +18871,8 @@
    "id": "lent-machine",
    "name": "The Defense Machine",
    "at": [
-    248,
-    304
+    277,
+    296
    ],
    "r": 10,
    "blurb": "A humming machine on the square of Lent Town, built to keep psychic trouble out. It sometimes clicks on its own."

@@ -134,7 +134,7 @@
       "intro": "Team Rocket pays better than Silph ever did.",
       "lose": "Hmm. A flaw in my calculations.",
       "after": [
-        "The prototype upstairs catches anything. Anything at all."
+        "They say the prototype upstairs catches anything. Anything at all."
       ]
     },
     {
@@ -366,7 +366,7 @@
       "intro": "Team Rocket pays better than Silph ever did.",
       "lose": "Hmm. A flaw in my calculations.",
       "after": [
-        "The prototype upstairs catches anything. Anything at all."
+        "They say the prototype upstairs catches anything. Anything at all."
       ]
     },
     {
@@ -706,7 +706,7 @@
       "intro": "Team Rocket pays better than Silph ever did.",
       "lose": "Hmm. A flaw in my calculations.",
       "after": [
-        "The prototype upstairs catches anything. Anything at all."
+        "They say the prototype upstairs catches anything. Anything at all."
       ]
     },
     {
@@ -1166,7 +1166,9 @@
         }
       ],
       "talk": [
-        "This floor's quiet. Too quiet. I'm staying right here."
+        "This floor is where we finished the Master Ball prototype. Team Rocket wanted the vault; what they really wanted was the shell.",
+        "The violet shards left where a rift's keeper falls are the same shell. Bring me ten Master Shards and ₽250,000 for the core, and I'll build you a Master Ball.",
+        "A keeper met again at its haunt won't stay in any other ball. Not an Ultra Ball, not a Timer Ball. Only a Master Ball holds it."
       ]
     },
     {
@@ -1415,8 +1417,17 @@
     },
     {
       "id": "silph-co.10f-silph-worker-1",
-      "name": "Silph worker",
+      "name": "Ball Engineer Mina",
       "look": "woman-pink-dress",
+      "barter": {
+        "give": {
+          "masterShard": 10
+        },
+        "get": "masterBall",
+        "money": 250000,
+        "ask": "Ten Master Shards! That's enough shell for a whole ball. The core costs us ₽250,000 to cast. Shall I build you a Master Ball?",
+        "done": "There. A Master Ball, the real thing, cast from your shards. Save it for the one that won't stay in anything else."
+      },
       "home": [
         47,
         213

@@ -531,6 +531,8 @@
     "sweat"
    ],
    "when": [
+    { "if": "quest.johto-gs-ball.active", "talk": ["That gold and silver ball is warm whenever it faces the forest. Ilex Shrine is north, past Route 34's trees."] },
+    { "if": "quest.johto-gs-ball.done", "talk": ["Every ball I carve, I think of that gold one. A ball that knows the only Pokémon it's for. That's what an Apricorn ball is trying to be."] },
     { "if": "quest.johto-slowpoke-well.done", "talk": ["[happy] Back at the bench, back still aching, and nobody selling tails in my plaza. That's a good week."] },
     { "if": "quest.johto-slowpoke-well.active", "talk": ["[angry] Don't mind me. I'm just standing here very carefully. My back and I are not speaking.", "Those crooks bring the tails up the ladder after dark. The well head is on the hill north-east of the Pokémon Center."] }
    ]

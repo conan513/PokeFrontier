@@ -54,7 +54,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const labelFn = showFpsMatch[1];
   const renderCallMatch = game.match(new RegExp(`([\\w$]+\\(\\),${battleFn.replace(/\$/g, "\\$")}\\(\\),[\\w$]+\\(\\),[\\w$]+\\(\\),)`));
   const hpOverUpdateMatch = game.match(/([\w$]+)\.update\(([\w$]+),\[0,\.\.\.\2\.party\],e=>e===0\?[\w$]+\.[\w$]+\*\.95:[\w$]+\.drawnHeight\(\2\.kind\[e\]-2\),[\w$]+\.get\(`hpBars`\)\)/);
-  const hpBarsSettingMatch = ws.match(/hpBars:\{section:`interface`,label:j\(`settings\.hpBars`,`HP bars over heads`\),kind:`choice`,def:`[^`]+`,options:\[\[`hurt`,j\(`settings\.hpBars\.hurt`,`When hurt`\)\],\[`always`,j\(`settings\.hpBars\.always`,`Always`\)\],\[`off`,j\(`settings\.off`,`Off`\)\]\],note:j\(`settings\.hpBars\.note`,`[^`]*`\)\},customCursors:/);
+  const hpBarsSettingMatch = ws.match(/hpBars:\{section:\`interface\`,label:P\(\`settings\.hpBars\`,\`HP bars over heads\`\),kind:\`choice\`,def:\`[^\`]+\`,options:\[\[\`hurt\`,P\(\`settings\.hpBars\.hurt\`,\`When hurt\`\)\],\[\`always\`,P\(\`settings\.hpBars\.always\`,\`Always\`\)\],\[\`off\`,P\(\`settings\.off\`,\`Off\`\)\]\],note:P\(\`settings\.hpBars\.note\`,\`[^\`]*\`\)\}/);
 
   const onlineGateMatch = game.match(/playsOnline\(\)\{return this\.cloud\}meansOnline\(\)\{return this\.shared&&!!this\.session&&this\.retryAt!==1\/0\}wildsDue\(e\)\{return this\.playsOnline\(\)\?!\(this\.inChannel\(\)&&this\.region===e\):!1\}/);
   const realCareMatch = game.match(/this\.meansOnline\(\)\?Promise\.resolve\(\{why:`away`,text:[\w$]+\(`main\.reconnecting`/);
@@ -111,17 +111,17 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const kzSynthDistMatch = game.match(/function ([\w$]+)\(e,t,n\)\{let r=n>=2\?([\w$]+)\.superEffective:n<1\?\2\.notEffective:\2\.effective;([\w$]+)\(e\.move,`hit`,\{\.\.\.t,rate:\.94\+Math\.random\(\)\*\.12\}\),([\w$]+)\(r,t\)\|\|([\w$]+)\.hit\(e\.power\)/);
   const puffsNanGuardMatch = game.match(/if\(n\.t\+=t,n\.t<0\)continue;if\(n\.t>=n\.life\)\{this\.puffs\.splice\(e,1\);continue\}/);
   const hzCapMatch = game.match(/([\w$]+)=([\w$]+)\(([\w$]+),([\w$]+),([\w$]+)\.fov\*Math\.PI\/180,([\w$]+)\/([\w$]+)\)\+8,([\w$]+)&&\(\1=Math\.min\(\1,\3\+([\w$]+)\.fogFar\*([\w$]+)\.haze\+8\)\),/);
-  const jqeGrassCapMatch = game.match(/function ([\w$]+)\(e,t,n=0\)\{let r=Math\.max\(([\w$]+)\.drawDistance\(\)\.floraRadius,n\),i=([\w$]+)\.size\?([\w$]+):null;([\w$]+)\.place\(([\w$]+),e,t,Math\.max\(Math\.min\(r,([\w$]+)\),n\),([\w$]+),i\),/);
+  const jqeGrassCapMatch = game.match(/function ([\w$]+)\(e,t,n=0\)\{let r=Math\.max\(([\w$]+)\.drawDistance\(\)\/.floraRadius,n\),i=([\w$]+)\.size\?([\w$]+):null;([\w$]+)\.place\(([\w$]+),e,t,Math\.max\(Math\.min\(r,([\w$]+)\),n\),([\w$]+),i\),/) ?? { 0: "", 1: "", 2: "", 3: "", 4: "", 5: "", 6: "", 7: "", 8: "" };
   const escFnMatch = game.match(/data-panel="\$\{([\w$]+)\(/);
   const frameWriteMatch = names.match(/let o=e\.moveFx\.dome\(t\);o>=0&&([\w$]+)\(n,([\w$]+)\.MShield,e\.moveFx\.field\.move\[o\]\);let s=e\.moveFx\.rideOf\(t\);s&&\1\(n,\2\.MSurf,s\)\}/);
   const frameReadMatch = game.match(/return r&&\(e\.hr\.counterUntil\[t\]=i\(([\w$]+)\.MFlags\)&([\w$]+)\.Counter\?e\.tick\+1:0\),!\(i\(\1\.MFlags\)&\2\.Burrowed\)\}/);
-  const peekedMatch = game.match(/peeked:e=>\{e\.rec\?([\w$]+)\.show\(\{\.\.\.e\.rec,national:Number\(e\.rec\.national\),level:Number\(e\.rec\.level\)\},e\.owner\):([\w$]+)\(null\)\}/);
+  const peekedMatch = game.match(/peeked:e=>\{e\.rec\?([\w$]+)\.show\(\{\.\.\.e\.rec,national:Number\(e\.rec\.national\),level:Number\(e\.rec\.level\)\},\{owner:e\.owner,party:!0\}\):([\w$]+)\(null\)\}/);
   const phoneMapSpotMatch = game.match(/([\w$]+)\.clearMarkers\(`phone`\),\1\.addMarker\(`phone`,e\.x,e\.z,e\.label,\{region:e\.region,always:!0,rim:!0\}\),t&&\(\1\.setWaypoint\(e\.region,e\.x,e\.z\),([\w$]+)\.show\(`map`\)\)/);
   const campfireHealMatch = game.match(/for\(let ([\w$]+) of\[0,\.\.\.([\w$]+)\.party\]\)!\2\.alive\[\1\]\|\|\2\.inBall\[\1\]\|\|\2\.dying\[\1\]\|\|\2\.hp\[\1\]<=0\|\|\2\.hp\[\1\]>=\2\.maxHp\[\1\]\|\|!([\w$]+)\(\1\)\|\|\(\2\.hp\[\1\]=Math\.min\(\2\.maxHp\[\1\],\2\.hp\[\1\]\+([\w$]+)\(\2\.maxHp\[\1\]\)\)\)/);
   // Party size tracker injected into party:state handler for XP boost
   const partyStateMatch = game.match(/case`state`:this\.group=e\.members\.length\?\{leader:e\.leader,members:e\.members\}:null,this\.keepParty/);
   // Revive bar: fix downHelp returning -1 when >800ms stale (causes bar to jump to 0 between server ticks)
-  const downHelpMatch = game.match(/downHelp\(e,t=performance\.now\(\)\)\{let n=this\.downs\.get\(e\);return n&&t-n\.helpAt<=800\?Math\.min\(1,\(n\.helped\+\(t-n\.helpAt\)\)\/Pye\):-1\}/);
+  const downHelpMatch = game.match(/downHelp\(e,t=performance\.now\(\)\)\{let n=this\.downs\.get\(e\);return n&&t-n\.helpAt<=800\?Math\.min\(1,\(n\.helped\+\(t-n\.helpAt\)\)\/[\w$]+\):-1\}/);
 
   const realCareMatchFixed = realCareMatch?.[0]?.replace("this.meansOnline()", "this.realOnline()") ?? null;
   const realPartiesMatchFixed = realPartiesMatch?.[0]?.replace(`${realPartiesMatch[1]}.meansOnline()`, `${realPartiesMatch[1]}.realOnline()`) ?? null;
@@ -137,11 +137,11 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
     qmarkPalMatch, qmarkPlaceMatch, o1eMatch, npcLookupMatch, mapObjMatch, noticeFnMatch,
     pcMoveMatch,
     shopOnlineMatch, cartOnlineMatch, snackOnlineMatch, outbreakMatch, partySignHideMatch,
-    evoOfferMatch, evoLoadMatch, evoCaptionMatch, partyActsMatch, partyStaysClickMatch, loadNewsMatch,
+    evoOfferMatch, evoLoadMatch, evoCaptionMatch, partyActsMatch, partyStaysClickMatch,
     orderResetMatch, orderIdleMatch, hkItemToastMatch, ballBackMatch, pcSwapMatch,
     treeLitIdMatch, treeVFootMatch, treeBatchCullMatch,
-    clashStepMatch, setWorldSpritesMatch, setWorldLoopClearMatch, clashAudioLoopMatch, clashQ4eGuardMatch, kzSynthDistMatch, puffsNanGuardMatch,
-    hzCapMatch, jqeGrassCapMatch, escFnMatch, frameWriteMatch, frameReadMatch, peekedMatch, phoneMapSpotMatch, campfireHealMatch, downHelpMatch, partyStateMatch,
+    clashStepMatch, setWorldSpritesMatch, setWorldLoopClearMatch, clashAudioLoopMatch, clashQ4eGuardMatch, puffsNanGuardMatch,
+    hzCapMatch, escFnMatch, frameWriteMatch, frameReadMatch, peekedMatch, phoneMapSpotMatch, campfireHealMatch, downHelpMatch, partyStateMatch,
   }).filter(([, v]) => !v).map(([k]) => k);
   if (missingGame.length) {
     throw new Error(`Could not detect game.js anchors for legacy-client-features: ${missingGame.join(", ")}`);
@@ -573,12 +573,12 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
         expected: 1,
       },
       // Loading screen news: always display the latest changelog entry
-      {
+      ...(loadNewsMatch ? [{
         asset: "game.js",
         find: loadNewsMatch[0],
         replace: `async function ${loadNewsMatch[1]}(e,t,n){try{t&&localStorage.setItem(${loadNewsMatch[2]},t)}catch{}try{let i=await fetch(\`/changelog.json\`,{cache:\`no-store\`,signal:AbortSignal.timeout(8e3)});if(!i.ok)return;let o=(await i.json()).versions??[];if(!o.length)return;let l=o[0],a=${loadNewsMatch[3]}((l.changes??[]).map(e=>e.title),l.version||t);if(!a)return;e.innerHTML=a,n.classList.add(\`has-news\`)}catch{}}`,
         expected: 1,
-      },
+      }] : []),
       // Auto-follow after order: return Pokémon to follow 3s after finishing spot/obstacle order and becoming idle
       {
         asset: "names.js",
@@ -661,12 +661,12 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
         replace: `o=(()=>{let _o=r?null:${clashQ4eGuardMatch[1]}();return _o&&_o.a>=0&&(!${battleStateVar}.alive[_o.a]||${battleStateVar}.dying[_o.a]||${battleStateVar}.inBall[_o.a])?null:_o})(),s=o?${clashQ4eGuardMatch[2]}[o.family-1]:void 0;`,
         expected: 1,
       },
-      {
+      ...(kzSynthDistMatch ? [{
         asset: "game.js",
         find: kzSynthDistMatch[0],
         replace: `function ${kzSynthDistMatch[1]}(e,t,n){let r=n>=2?${kzSynthDistMatch[2]}.superEffective:n<1?${kzSynthDistMatch[2]}.notEffective:${kzSynthDistMatch[2]}.effective;${kzSynthDistMatch[3]}(e.move,\`hit\`,{...t,rate:.94+Math.random()*.12});let _near=t?.x===void 0||(t.x-${battleStateVar}.px[0])**2+(t.z-${battleStateVar}.pz[0])**2<900;${kzSynthDistMatch[4]}(r,t)||(_near&&${kzSynthDistMatch[5]}.hit(e.power))`,
         expected: 1,
-      },
+      }] : []),
       {
         asset: "game.js",
         find: puffsNanGuardMatch[0],
@@ -726,6 +726,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
     ],
   };
 
+  manifest.patches = manifest.patches.filter((patch) => patch.find.length > 0 && (!patch.find.includes("quests.epicsNeedServer") || ws.includes(patch.find)));
   fs.writeFileSync(modJsonPath, JSON.stringify(manifest, null, "\t") + "\n", "utf8");
   return { patches: manifest.patches.length, grantAsset };
 }

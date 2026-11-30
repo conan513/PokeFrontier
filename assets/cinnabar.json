@@ -50155,6 +50155,7 @@
  },
  "trees": [
   {"id":"route-21-rawst","x":356.5,"z":355.5,"crop":"rawst"},
-  {"id":"route-21-figy","x":598.5,"z":218.5,"crop":"figy"}
+  {"id":"route-21-figy","x":598.5,"z":218.5,"crop":"figy"},
+  {"id":"kiku-pecha","x":888.5,"z":860.5,"crop":"pecha"}
  ]
 }

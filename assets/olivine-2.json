@@ -292,6 +292,29 @@
  },
  "people": [
   {
+   "name": "Professor Ivy",
+   "look": "scientist-woman",
+   "home": "quay",
+   "id": "professor-ivy",
+   "day": [
+    {
+     "at": 0,
+     "to": "quay",
+     "roam": 3
+    }
+   ],
+   "talk": [
+    "I study how Pokémon change from island to island. Valencia's are a different shape from yours, and nobody knows why.",
+    "The ferry from the Orange Islands docks here once a week. I came up on it with a very odd ball in my luggage."
+   ],
+   "when": [
+    { "if": "quest.johto-gs-ball.done", "talk": ["Kurt wrote to me. It opened! And only for Celebi. I knew that ball was more than a curiosity.", "I'll be on the next ferry home. Valencia's sand may have more secrets in it."] }
+   ],
+   "say": [
+    "Oh, the sea air."
+   ]
+  },
+  {
    "name": "Sailor Hale",
    "look": "man-orange-jacket",
    "home": "lower-door",

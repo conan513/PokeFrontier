@@ -11,7 +11,7 @@ fs.mkdirSync(tempAssets, { recursive: true });
 const modManifest = JSON.parse(fs.readFileSync(new URL("./mods/hungarian-locale/mod.json", import.meta.url), "utf8"));
 const i18nSource = fs.readFileSync(new URL("./assets/i18n.js", import.meta.url), "utf8");
 fs.writeFileSync(path.join(tempAssets, "i18n.js"), applyModPatches(i18nSource, modManifest.patches, "hungarian-locale", "i18n.js"));
-for (const file of ["src.js", "hu.js", "hu-2.js", "hu-3.js", "hu-words.js", "hu-said-overrides.js"]) {
+for (const file of ["src.js", "webstore.js", "hu.js", "hu-2.js", "hu-3.js", "hu-words.js", "hu-said-overrides.js"]) {
   const source = ["hu.js", "hu-2.js", "hu-3.js", "hu-words.js"].includes(file)
     ? new URL(`./mods/hungarian-locale/assets/${file}`, import.meta.url)
     : new URL(`./assets/${file}`, import.meta.url);

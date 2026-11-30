@@ -588,7 +588,7 @@
     ]
    ],
    "music": "pmd-sky-pillar",
-   "blurb": "Inside the ancient tower: stairs worn into dips, floors that crack under a careless step, and wind whistling down from somewhere very high."
+   "blurb": "The way up through the islet's rock: a cave that climbs ledge by ledge, out to where the tower stands. Wind whistles down it from somewhere very high."
   }
  ],
  "obstacles": [
@@ -600,7 +600,7 @@
     80
    ],
    "r": 14,
-   "hint": "The second floor's windows were bricked up long ago. A light, or a Pokémon's glow, would show the way."
+   "hint": "No light reaches this far into the rock. A light, or a Pokémon's glow, would show the way."
   },
   {
    "id": "pillar-dark-4f",
@@ -610,12 +610,12 @@
     100
    ],
    "r": 12,
-   "hint": "Pitch dark, and the floor creaks. Something with a light would help."
+   "hint": "Pitch dark, and the ledge is narrow. Something with a light would help."
   },
   {
    "id": "pillar-rubble-3f",
    "kind": "cracked",
-   "hint": "A heap of fallen masonry closes off an alcove. A heavy blow would clear it.",
+   "hint": "A heap of fallen rock closes off a hollow. A heavy blow would clear it.",
    "at": [
     70.5,
     12.5
@@ -709,24 +709,14 @@
  ],
  "discoveries": [
   {
-   "id": "crumbled-floor",
-   "name": "The Crumbled Floor",
-   "at": [
-    134,
-    34
-   ],
-   "r": 6,
-   "blurb": "Half the third floor has fallen through. You can see the second floor six steps down, and a lot of old stone on it."
-  },
-  {
-   "id": "pillar-top-stair",
-   "name": "The Top Stair",
+   "id": "pillar-light",
+   "name": "Daylight Above",
    "at": [
     96,
     74
    ],
    "r": 8,
-   "blurb": "The last stair, open at the top. The wind pouring down it smells of rain and of something like cut metal."
+   "blurb": "Grey daylight at the top of the climb, and the wind pouring down it smells of rain. The ledge, and the tower, are just above."
   }
  ],
  "caves": [
@@ -738,7 +728,10 @@
     169.5
    ],
    "to": "pacifidlog",
-   "toAt": [501.5, 133.5],
+   "toAt": [
+    534.5,
+    87.5
+   ],
    "name": "Route 131"
   },
   {
@@ -753,7 +746,7 @@
     505.5,
     112.5
    ],
-   "name": "Sky Pillar Summit"
+   "name": "The Pillar's Ledge"
   }
  ],
  "signs": [
@@ -762,7 +755,7 @@
    "z": 160.5,
    "text": [
     "Sky Pillar",
-    "Mind the floors. The ones that sound hollow are."
+    "The way up the rock. The tower stands on the ledge at the top."
    ],
    "kind": "notice"
   }
