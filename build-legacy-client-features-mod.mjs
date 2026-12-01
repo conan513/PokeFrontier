@@ -60,7 +60,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
 
   const onlineGateMatch = game.match(/playsOnline\(\)\{return this\.cloud&&!this\.touring\}touring=!1;soloTour\(e\)\{e!==this\.touring&&\(this\.touring=e,e\?this\.disconnect\(`offline`\):this\.retryAt=0\)\}get onTour\(\)\{return this\.touring\}meansOnline\(e=!1\)\{return this\.shared&&!!this\.session&&this\.retryAt!==1\/0&&\(e\|\|!this\.touring\)\}wildsDue\(e\)\{return this\.touring\?!0:this\.playsOnline\(\)\}/);
   const realCareMatch = game.match(/this\.playsOnline\(\)\?Promise\.resolve\(\{why:`away`,text:this\.meansOnline\(\)\?j\(`main\.reconnecting`/);
-  const realPartiesMatch = game.match(/parties:\(\)=>([\w$]+)\.meansOnline\(\)\?([\w$]+)\?\?=new ([\w$]+)\(([\w$]+)\(\)\):null/);
+  const realPartiesMatch = game.match(/parties:\(\)=>([\w$]+)\.meansOnline\(\)\?([\w$]+)\?\?=new ([\w$]+)\(([\w$]+)\(\):null/);
   const realUnreachableMatch = game.match(/([\w$]+)=\(\)=>!([\w$]+)\.meansOnline\(\)\|\|\2\.inChannel\(\)\?!1:\(([\w$]+)\(\),!0\)/);
   const realErrandsWaitMatch = game.match(/errandsWait:\(\)=>!([\w$]+)\.inChannel\(\)&&\1\.meansOnline\(\)/);
   const realCounterMatch = game.match(/[\w$]+=\(\)=>[\w$]+\(\)\?([\w$]+)\.meansOnline\(\)\?j\(`main\.reconnecting`,[\s\S]{0,160}?j\(`main\.counterOffline`/);
@@ -115,7 +115,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const hzCapMatch = game.match(/([\w$]+)=([\w$]+)\(([\w$]+),([\w$]+),([\w$]+)\.fov\*Math\.PI\/180,([\w$]+)\/([\w$]+)\)\+8,([\w$]+)&&\(\1=Math\.min\(\1,\3\+([\w$]+)\.fogFar\*([\w$]+)\.haze\+8\)\),/);
   const jqeGrassCapMatch = game.match(/function ([\w$]+)\(e,t,n=0\)\{let r=Math\.max\(([\w$]+)\.drawDistance\(\)\/.floraRadius,n\),i=([\w$]+)\.size\?([\w$]+):null;([\w$]+)\.place\(([\w$]+),e,t,Math\.max\(Math\.min\(r,([\w$]+)\),n\),([\w$]+),i\),/) ?? { 0: "", 1: "", 2: "", 3: "", 4: "", 5: "", 6: "", 7: "", 8: "" };
   const escFnMatch = game.match(/data-panel="\$\{([\w$]+)\(/);
-  const frameWriteMatch = names.match(/let o=e\.moveFx\.dome\(t\);o>=0&&([\w$]+)\(n,([\w$]+)\.MShield,e\.moveFx\.field\.move\[o\]\);let s=e\.moveFx\.rideOf\(t\);s&&\1\(n,\2\.MSurf,s\)\}/);
+  const frameWriteMatch = names.match(/let o=e\.moveFx\.dome\(t\);o>=0&&([\w$]+)\(n,([\w$]+)\.MShield,e\.moveFx\.field\.move\[o\]\);let s=e\.moveFx\.rideOf\(t\);s&&\(this\.camB\.fov=p,this\.camB\.updateProjectionMatrix\(\)\),this\.camB\.position\.set\(i\.x,this\.eyeY\+f,i\.z\),this\.camB\.up\.set\(Math\.cos\(this\.eyeA\),0,Math\.sin\(this\.eyeA\)\),this\.camB\.lookAt\(i\.x,this\.eyeY-10,i\.z\),this\.h\.outside\(this\.below,this\.camB,a,i\.x,i\.z,this\.extra\)\}else this\.plan&&this\.throughPanes\(this\.plan,i\.x,l-([\w$]+),i\.z,u,d,a\);if\(this\.flip\+\+,this\.hasDeck\)/);
   const frameReadMatch = game.match(/return r&&\(e\.hr\.counterUntil\[t\]=i\(([\w$]+)\.MFlags\)&([\w$]+)\.Counter\?e\.tick\+1:0\),!\(i\(\1\.MFlags\)&\2\.Burrowed\)\}/);
   const peekedMatch = game.match(/peeked:e=>\{e\.rec\?([\w$]+)\.show\(\{\.\.\.e\.rec,national:Number\(e\.rec\.national\),level:Number\(e\.rec\.level\)\},\{owner:e\.owner,party:!0\}\):([\w$]+)\(null\)\}/);
   const phoneMapSpotMatch = game.match(/([\w$]+)\.clearMarkers\(`phone`\),\1\.addMarker\(`phone`,e\.x,e\.z,e\.label,\{region:e\.region,always:!0,rim:!0\}\),t&&\(\1\.setWaypoint\(e\.region,e\.x,e\.z\),([\w$]+)\.show\(`map`\)\)/);
@@ -337,7 +337,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       {
         asset: "game.js",
         find: qmarkPalMatch[0],
-        replace: `${qmarkPalMatch[1]}={gold:{k:\`#2b2433\`,h:\`#fff4b8\`,f:\`#ffd23c\`,s:\`#d8901c\`},epic:{k:\`#2a1018\`,h:\`#ffc08a\`,f:\`#ff6a2a\`,s:\`#b02a1a\`},daily:{k:\`#0a1c38\`,h:\`#b8ebff\`,f:\`#38a8ff\`,s:\`#1464b8\`}},${qmarkPalMatch[2]}=new Map;function ${qmarkPalMatch[3]}(e,t,d=!1){let n=\`\${e}\${t?\`e\`:d?\`d\`:\`g\`}\``,
+        replace: `${qmarkPalMatch[1]}={gold:{k:\`#2b2433\`,h:\`#fff4b8\`,f:\`#ffd23c\`,s:\`#d8901c\`},epic:{k:\`#2a1018\`,h:\`#ffc08a\`,f:\`#ff6a2a\`,s:\`#b02a1a\`},daily:{k:\`#0a1c38\`,h:\`#b8ebff\`,f:\`#38a8ff\`,s:\`#1464b8\`}},${qmarkPalMatch[2]}=new Map;function ${qmarkPalMatch[3]}(e,t,d=!1){let n=\`\${e}\${t?\`e\`:d?\`daily\`:\`g\`}\``,
         expected: 1,
       },
       {
@@ -574,7 +574,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       {
         asset: "names.js",
         find: orderResetMatch[0],
-        replace: orderResetMatch[0],
+         replace: orderResetMatch[0],
         expected: 1,
       },
       {
@@ -681,7 +681,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       {
         asset: "names.js",
         find: frameWriteMatch[0],
-        replace: `let o=e.moveFx.dome\(t\);o>=0&&${frameWriteMatch[1]}(n,${frameWriteMatch[2]}.MShield,e.moveFx.field.move[o]);let s=e.moveFx.rideOf\(t\);s&&${frameWriteMatch[1]}(n,${frameWriteMatch[2]}.MSurf,s);let _sz=Math.round((e.size[t]??1)*100);_sz!==100&&${frameWriteMatch[1]}(n,33,_sz),e.tier[t]&&${frameWriteMatch[1]}(n,34,e.tier[t])}`,
+        replace: `let o=e\.moveFx\.dome\(t\);o>=0&&${frameWriteMatch[1]}(n,${frameWriteMatch[2]}.MShield,e\.moveFx\.field\.move\[o\]);let s=e\.moveFx\.rideOf\(t\);s&&${frameWriteMatch[1]}(n,${frameWriteMatch[2]}.MSurf,s);let _sz=Math.round((e.size[t]??1)*100);_sz!==100&&${frameWriteMatch[1]}(n,33,_sz),e.tier[t]&&${frameWriteMatch[1]}(n,34,e.tier[t])}`,
         expected: 1,
       },
       {
@@ -741,12 +741,6 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
     ],
   };
 
-  manifest.patches.push({
-    asset: "kanto-2.json",
-    find: '     "id": "teacher-hana",\n     "name": "Ms. Hana",\n     "look": "woman-blue-outfit",\n     "at": [\n      12,\n      8\n     ],\n     "face": "s",\n     "if": {\n      "none": [\n       "quest.kanto-first-day.class"\n      ]\n     },\n     "talk": [',
-    replace: '     "id": "teacher-hana",\n     "name": "Ms. Hana",\n     "look": "woman-blue-outfit",\n     "at": [\n      12,\n      8\n     ],\n     "face": "s",\n     "talk": [',
-    expected: 1,
-  });
   manifest.patches = manifest.patches.filter((patch) => patch.find.length > 0 && (!patch.find.includes("quests.epicsNeedServer") || ws.includes(patch.find)));
   fs.writeFileSync(modJsonPath, JSON.stringify(manifest, null, "\t") + "\n", "utf8");
   return { patches: manifest.patches.length, grantAsset };

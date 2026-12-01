@@ -476,12 +476,6 @@
 			"find": "this.onEpic({op:`step`,quest:e.id,stage:t.id})",
 			"replace": "this.onEpic({op:`step`,quest:e.id,stage:t.id,next:e.steps[e.steps.indexOf(t)+1]?.id??null})",
 			"expected": 1
-		},
-		{
-			"asset": "kanto-2.json",
-			"find": "     \"id\": \"teacher-hana\",\n     \"name\": \"Ms. Hana\",\n     \"look\": \"woman-blue-outfit\",\n     \"at\": [\n      12,\n      8\n     ],\n     \"face\": \"s\",\n     \"if\": {\n      \"none\": [\n       \"quest.kanto-first-day.class\"\n      ]\n     },\n     \"talk\": [",
-			"replace": "     \"id\": \"teacher-hana\",\n     \"name\": \"Ms. Hana\",\n     \"look\": \"woman-blue-outfit\",\n     \"at\": [\n      12,\n      8\n     ],\n     \"face\": \"s\",\n     \"talk\": [",
-			"expected": 1
 		}
 	]
 }
