@@ -426,7 +426,7 @@
 		{
 			"asset": "names.js",
 			"find": "let o=e.moveFx.dome(t);o>=0&&E3(n,M.MShield,e.moveFx.field.move[o]);let s=e.moveFx.rideOf(t);s&&E3(n,M.MSurf,s)",
-			"replace": "let o=e.moveFx.dome(t);o>=0&&E3(n,M.MShield,e.moveFx.field.move[o]);let s=e.moveFx.rideOf(t);s&&E3(n,M.MSurf,s);let _sz=Math.round((e.size[t]??1)*100);_sz!==100&&E3(n,33,_sz),e.tier[t]&&E3(n,34,e.tier[t])}",
+			"replace": "let o=e.moveFx.dome(t);o>=0&&E3(n,M.MShield,e.moveFx.field.move[o]);let s=e.moveFx.rideOf(t);s&&E3(n,M.MSurf,s);let _sz=Math.round((e.size[t]??1)*100);_sz!==100&&E3(n,33,_sz),e.tier[t]&&E3(n,34,e.tier[t])",
 			"expected": 1
 		},
 		{

@@ -681,7 +681,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       {
         asset: "names.js",
         find: frameWriteMatch[0],
-        replace: `let o=e\.moveFx\.dome\(t\);o>=0&&${frameWriteMatch[1]}(n,${frameWriteMatch[2]}.MShield,e\.moveFx\.field\.move\[o\]);let s=e\.moveFx\.rideOf\(t\);s&&${frameWriteMatch[1]}(n,${frameWriteMatch[2]}.MSurf,s);let _sz=Math.round((e.size[t]??1)*100);_sz!==100&&${frameWriteMatch[1]}(n,33,_sz),e.tier[t]&&${frameWriteMatch[1]}(n,34,e.tier[t])}`,
+        replace: `let o=e\.moveFx\.dome\(t\);o>=0&&${frameWriteMatch[1]}(n,${frameWriteMatch[2]}.MShield,e\.moveFx\.field\.move\[o\]);let s=e\.moveFx\.rideOf\(t\);s&&${frameWriteMatch[1]}(n,${frameWriteMatch[2]}.MSurf,s);let _sz=Math.round((e.size[t]??1)*100);_sz!==100&&${frameWriteMatch[1]}(n,33,_sz),e.tier[t]&&${frameWriteMatch[1]}(n,34,e.tier[t])`,
         expected: 1,
       },
       {
