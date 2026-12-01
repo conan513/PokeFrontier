@@ -120,7 +120,7 @@
 		{
 			"asset": "game.js",
 			"find": "dLe={gold:{k:`#2b2433`,h:`#fff4b8`,f:`#ffd23c`,s:`#d8901c`},epic:{k:`#2a1018`,h:`#ffc08a`,f:`#ff6a2a`,s:`#b02a1a`}},QT=new Map;function fLe(e,t){let n=`${e}${t?`e`:`g`}`",
-			"replace": "dLe={gold:{k:`#2b2433`,h:`#fff4b8`,f:`#ffd23c`,s:`#d8901c`},epic:{k:`#2a1018`,h:`#ffc08a`,f:`#ff6a2a`,s:`#b02a1a`},daily:{k:`#0a1c38`,h:`#b8ebff`,f:`#38a8ff`,s:`#1464b8`}},QT=new Map;function fLe(e,t,d=!1){let n=`${e}${t?`e`:d?`d`:`g`}`",
+			"replace": "dLe={gold:{k:`#2b2433`,h:`#fff4b8`,f:`#ffd23c`,s:`#d8901c`},epic:{k:`#2a1018`,h:`#ffc08a`,f:`#ff6a2a`,s:`#b02a1a`},daily:{k:`#0a1c38`,h:`#b8ebff`,f:`#38a8ff`,s:`#1464b8`}},QT=new Map;function fLe(e,t,d=!1){let n=`${e}${t?`e`:d?`daily`:`g`}`",
 			"expected": 1
 		},
 		{
@@ -425,7 +425,7 @@
 		},
 		{
 			"asset": "names.js",
-			"find": "let o=e.moveFx.dome(t);o>=0&&E3(n,M.MShield,e.moveFx.field.move[o]);let s=e.moveFx.rideOf(t);s&&E3(n,M.MSurf,s)}",
+			"find": "let o=e.moveFx.dome(t);o>=0&&E3(n,M.MShield,e.moveFx.field.move[o]);let s=e.moveFx.rideOf(t);s&&E3(n,M.MSurf,s)",
 			"replace": "let o=e.moveFx.dome(t);o>=0&&E3(n,M.MShield,e.moveFx.field.move[o]);let s=e.moveFx.rideOf(t);s&&E3(n,M.MSurf,s);let _sz=Math.round((e.size[t]??1)*100);_sz!==100&&E3(n,33,_sz),e.tier[t]&&E3(n,34,e.tier[t])}",
 			"expected": 1
 		},
