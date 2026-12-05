@@ -38844,8 +38844,8 @@
   },
   {
    "id": "aqua-crate",
-   "x": 711.5,
-   "z": 483.5,
+   "x": 715.5,
+   "z": 484.5,
    "item": "diveBall",
    "n": 3
   }
@@ -39566,8 +39566,8 @@
    "id": "cove-rock",
    "name": "Cove Rock",
    "at": [
-    470,
-    548
+    475.5,
+    529.5
    ],
    "r": 6,
    "blurb": "From the pier head: a rock far out in the cove with one stunted pine on it. A Wailmer sleeps in its lee. No one wades out there; the water is too deep."

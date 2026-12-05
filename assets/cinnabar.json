@@ -45266,7 +45266,6 @@
    "z": 646,
    "w": 15,
    "d": 10,
-   "kind": "gym",
    "name": "The Old Gym",
    "model": "sk_gym",
    "interior": "none"
@@ -45325,7 +45324,6 @@
    "z": 562,
    "w": 15,
    "d": 10,
-   "kind": "gym",
    "name": "Yas Gym",
    "model": "ya_gym",
    "interior": "none"
@@ -45335,7 +45333,6 @@
    "z": 564,
    "w": 15,
    "d": 10,
-   "kind": "gym",
    "name": "Kaz Gym",
    "model": "ta_gym",
    "interior": "none"
@@ -50136,7 +50133,7 @@
    "name": "Caldera Heart"
   },
   {
-   "id": "pokemon-mansion",
+   "id": "pokemon-mansion", "back": "door-7",
    "at": [
     180.5,
     861.5

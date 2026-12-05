@@ -20427,7 +20427,6 @@
    "z": 112,
    "w": 14,
    "d": 12,
-   "kind": "gym",
    "model": "ybc_fgm",
    "name": "Fighting Spirit Gym",
    "interior": "none"
@@ -23918,8 +23917,8 @@
    "id": "squad-pit-1",
    "kind": "soil",
    "at": [
-    927.5,
-    270.5
+    940.5,
+    272.5
    ],
    "r": 1.5,
    "gives": {
@@ -23932,8 +23931,8 @@
    "id": "squad-pit-2",
    "kind": "soil",
    "at": [
-    918.5,
-    292.5
+    933.5,
+    286.5
    ],
    "r": 1.5,
    "gives": {
@@ -23946,8 +23945,8 @@
    "id": "squad-pit-3",
    "kind": "soil",
    "at": [
-    908.5,
-    312.5
+    924.5,
+    308.5
    ],
    "r": 1.5,
    "gives": {
@@ -25052,8 +25051,8 @@
    "id": "squirtle-hideout",
    "name": "Squirtle Squad Hideout",
    "at": [
-    934,
-    244
+    940.5,
+    246.5
    ],
    "r": 8,
    "blurb": "A den under the bridge: a crate for a table, five tiny pairs of sunglasses, and a sign that says NO ADULTS."

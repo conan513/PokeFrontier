@@ -16151,8 +16151,8 @@
   },
   {
    "id": "harbour-pearl",
-   "x": 442.5,
-   "z": 306.5,
+   "x": 475.5,
+   "z": 303.5,
    "item": "pearl",
    "hidden": true
   },
@@ -16177,8 +16177,8 @@
   },
   {
    "id": "lagoon-nugget",
-   "x": 878.5,
-   "z": 340.5,
+   "x": 882.5,
+   "z": 348.5,
    "item": "nugget",
    "hidden": true
   },
@@ -16646,8 +16646,8 @@
    "id": "cianwood-harbour",
    "name": "Cianwood Harbour",
    "at": [
-    443,
-    301.5
+    474.5,
+    295.5
    ],
    "r": 8,
    "blurb": "The quays under the cliffs. Boats from the islands tie up here, and the gulls say the best fish comes in at dusk."

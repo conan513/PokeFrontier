@@ -9183,8 +9183,8 @@
   },
   {
    "id": "den-mystic-water",
-   "x": 812.5,
-   "z": 363.5,
+   "x": 809.5,
+   "z": 358.5,
    "item": "mysticWater",
    "hidden": true
   },
@@ -9197,8 +9197,8 @@
   },
   {
    "id": "mere-never-melt",
-   "x": 288.5,
-   "z": 236.5,
+   "x": 255.5,
+   "z": 266.5,
    "item": "neverMeltIce",
    "hidden": true
   },

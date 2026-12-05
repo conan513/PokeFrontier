@@ -14544,8 +14544,8 @@
   },
   {
    "id": "crater-mysticwater",
-   "x": 424.5,
-   "z": 322.5,
+   "x": 447.5,
+   "z": 298.5,
    "item": "mysticWater",
    "hidden": true
   },
@@ -14611,8 +14611,8 @@
   },
   {
    "id": "mahogany-rim-nugget",
-   "x": 366.5,
-   "z": 162.5,
+   "x": 365.5,
+   "z": 161.5,
    "item": "nugget"
   },
   {

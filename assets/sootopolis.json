@@ -37863,15 +37863,15 @@
   },
   {
    "id": "wales-hidden-pearl",
-   "x": 760.5,
-   "z": 278.5,
+   "x": 756.5,
+   "z": 274.5,
    "item": "bigPearl",
    "hidden": true
   },
   {
    "id": "soot-hidden-mystic",
-   "x": 809.9,
-   "z": 519.7,
+   "x": 814.5,
+   "z": 518.5,
    "item": "mysticWater",
    "hidden": true
   },
@@ -37917,8 +37917,8 @@
   },
   {
    "id": "gorge-hidden-nugget",
-   "x": 437.5,
-   "z": 780.5,
+   "x": 435.5,
+   "z": 783.5,
    "item": "nugget",
    "hidden": true
   },
@@ -38415,8 +38415,8 @@
    "id": "monsu-altar",
    "name": "Monsu Altar",
    "at": [
-    468,
-    170
+    487.5,
+    183.5
    ],
    "r": 10,
    "blurb": "Stones older than any town in Hoenn, carved with two shapes: one like a mountain, one like a wave. Something has been leaning on them recently.",

@@ -1162,7 +1162,7 @@
   },
   {
    "id": "jojo-rumble-f2-ladder0-down",
-   "at": [232.5, 78.5],
+   "at": [231.5, 78.5],
    "to": "cave-jojo-rumble",
    "toAt": [230.5, 86.5],
    "name": "Ladder down",

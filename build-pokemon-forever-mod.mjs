@@ -30,14 +30,15 @@ export function buildPokemonForeverMod(projectRoot = process.cwd()) {
 
   const titleDiscord = game.match(/\$\{`<a class="discord" href="\$\{[\w$]+\}" target="_blank" rel="noopener">\$\{[\w$]+\(`title\.joinDiscord`,`Join the Discord`\)\}<\/a>`\}/)?.[0];
   const titleCredits = game.match(/<a href="\$\{[\w$]+\}" data-panel="\$\{[\w$]+\([\w$]+\(`title\.panelCredits`,`Credits`\)\)\}">\$\{[\w$]+\(`title\.credits`,`Credits`\)\}<\/a>/)?.[0];
-  const titleSupport = game.match(/<a href="\$\{[\w$]+\}" target="_blank" rel="noopener" data-panel="\$\{[\w$]+\([\w$]+\(`title\.supportCreator`,`Support the creator`\)\)\}">\$\{[\w$]+\(`title\.supportCreator`,`Support the creator`\)\}<\/a>/)?.[0];
+  const titleSupport = game.match(/<a href="\$\{[\w$]+(?:\(\))?\}" target="_blank" rel="noopener" data-panel="\$\{(?:[\w$]+\()?[\w$]+\(`title\.supportCreator`,`Support the creator`\)\)?\}">\$\{[\w$]+\(`title\.supportCreator`,`Support the creator`\)\}<\/a>/)?.[0];
   const launcherFnHead = game.match(/(async function [\w$]+\(e\)\{)let t=[\w$]+\(navigator\.userAgent,[\w$]+\(\)\);if\(!e\|\|!t\)return;/)?.[1];
-  const srvPick = game.match(/<label class="srvpick">\$\{[\w$]+\(`game-tab\.server`,`Server`\)\}<select data-server><\/select><\/label>/)?.[0];
+  const srvPick = game.match(/<div class="srvpick"><span id="lbl-srv">\$\{[\w$]+\(`game-tab\.server`,`Server`\)\}<\/span><div class="seg" role="radiogroup" aria-labelledby="lbl-srv">\$\{[\w$]+\.map\(e=>`<button type="button" role="radio" aria-checked="false" data-srv="\$\{e\.id\}"><b>\$\{[\w$]+\(e\.id\)\}<\/b><small>…<\/small><\/button>`\)\.join\(``\)\}<\/div><\/div>/)?.[0]
+    ?? game.match(/<label class="srvpick">\$\{[\w$]+\(`game-tab\.server`,`Server`\)\}<select data-server><\/select><\/label>/)?.[0];
 
   const i18nFn = landing.match(/([\w$]+)\(`landing\.journey`,/)?.[1];
   const trailerId = landing.match(/var [\w$]+=`([A-Za-z0-9_-]{11})`;function [\w$]+\(e\)\{let t=e\.querySelector\(`\.frame`\)/)?.[1];
   const landingCredits = landing.match(/\$\{[\w$]+\([\w$]+,[\w$]+\(`landing\.credits`,`Credits`\)\)\}/)?.[0];
-  const landingSupport = landing.match(/<a href="\$\{[\w$]+\}" target="_blank" rel="noopener" data-panel="\$\{[\w$]+\(`title\.supportCreator`,`Support the creator`\)\}">\$\{[\w$]+\(`title\.supportCreator`,`Support the creator`\)\}<\/a>/)?.[0];
+  const landingSupport = landing.match(/<a href="\$\{[\w$]+(?:\(\))?\}" target="_blank" rel="noopener" data-panel="\$\{(?:[\w$]+\()?[\w$]+\(`title\.supportCreator`,`Support the creator`\)\)?\}">\$\{[\w$]+\(`title\.supportCreator`,`Support the creator`\)\}<\/a>/)?.[0];
   const landingDiscord = landing.match(/\$\{`<a href="\$\{[\w$]+\}" target="_blank" rel="noopener">Discord<\/a>`\}/)?.[0];
 
   if (titleDiscord && titleCredits && titleSupport && launcherFnHead && srvPick && i18nFn && trailerId && landingCredits && landingSupport && landingDiscord) {

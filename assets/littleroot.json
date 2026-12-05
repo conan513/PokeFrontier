@@ -22958,7 +22958,7 @@
   {
    "id": "tidebar-starpiece",
    "x": 795.5,
-   "z": 640.5,
+   "z": 587.5,
    "item": "starPiece",
    "hidden": true
   },
@@ -23544,8 +23544,8 @@
    "id": "tide-bar",
    "name": "The Tide Bar",
    "at": [
-    800,
-    600
+    796,
+    585
    ],
    "r": 12,
    "blurb": "The middle of the sand bar. Deep water on both sides, the town behind you, the isle ahead."

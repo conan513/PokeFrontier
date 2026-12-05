@@ -1850,7 +1850,7 @@
   },
   {
    "id": "silver-tunnel-f1-ladder4-up",
-   "at": [74.5, 155.5],
+   "at": [71.5, 153.5],
    "to": "cave-silver-tunnel",
    "toAt": [69.5, 159.5],
    "name": "Ladder up",

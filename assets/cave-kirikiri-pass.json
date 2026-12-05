@@ -2155,7 +2155,7 @@
   },
   {
    "id": "kirikiri-pass-f1-ladder0-down",
-   "at": [36.5, 27.5],
+   "at": [36.5, 26.5],
    "to": "cave-kirikiri-pass",
    "toAt": [45.5, 26.5],
    "name": "Ladder down",

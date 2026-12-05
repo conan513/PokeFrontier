@@ -12440,7 +12440,7 @@
   },
   {
    "id": "hoenn-victory-road-f3-ladder9-down",
-   "at": [735.5, 137.5],
+   "at": [735.5, 136.5],
    "to": "cave-hoenn-victory-road",
    "toAt": [729.5, 131.5],
    "name": "Ladder down",

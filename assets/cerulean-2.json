@@ -475,7 +475,7 @@
   },
   {
    "id": "rinta",
-   "name": "Bike Seller Rinta", "shop": "cerulean-bike-shop", "barter": {"give": {"bikeVoucher": 1}, "get": "bicycle", "ask": "Is that a Bike Voucher? I haven't seen one in years. It's good for one bicycle. Shall I wheel it out?", "done": "There. One bicycle, with the Fan Club's compliments. Keep it on the road and it flies."},
+   "name": "Bike Seller Rinta", "shop": "cerulean-bike-shop",
    "look": "man-orange-shirt",
    "home": "bike-door",
    "speed": 2.2,
@@ -657,7 +657,7 @@
    "speed": 2.8,
    "day": [
     {
-     "at": 8,
+     "at": 6,
      "to": "charmander-rock",
      "roam": 3
     },
@@ -672,7 +672,7 @@
      "roam": 3
     },
     {
-     "at": 19,
+     "at": 20,
      "to": "home"
     }
    ],

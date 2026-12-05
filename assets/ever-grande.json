@@ -46647,8 +46647,8 @@
   },
   {
    "id": "cove-kingsrock",
-   "x": 804.5,
-   "z": 534.5,
+   "x": 773.5,
+   "z": 516.5,
    "item": "kingsRock",
    "hidden": true
   },
@@ -47117,8 +47117,8 @@
    "id": "hidden-cove",
    "name": "Wallace's Cove",
    "at": [
-    786,
-    516
+    780.5,
+    510.5
    ],
    "r": 10,
    "blurb": "A cove no path reaches, under the League's cliff. The story in the village is that the Champion swims here at dawn when nobody is looking."

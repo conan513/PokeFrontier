@@ -19930,8 +19930,8 @@
   },
   {
    "id": "beach-hidden-pearl",
-   "x": 470.5,
-   "z": 520.5,
+   "x": 467.5,
+   "z": 557.5,
    "item": "bigPearl",
    "hidden": true
   },
@@ -20636,8 +20636,8 @@
    "id": "far-rock",
    "name": "Far Rock",
    "at": [
-    708,
-    456
+    713.5,
+    455.5
    ],
    "r": 12,
    "blurb": "From the beach's east point: a lone rock far out in the deep water, south-east. Wailord have been seen sleeping beside it. Nothing walks out there."

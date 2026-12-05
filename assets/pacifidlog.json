@@ -13658,7 +13658,8 @@
    "x": 90.5,
    "z": 172.5,
    "item": "pearl",
-   "hidden": true
+   "hidden": true,
+   "y": 1.25
   },
   {
    "id": "contest-raft-ultra",
@@ -13797,7 +13798,7 @@
    "id": "jojo-split-rock",
    "kind": "cracked",
    "at": [
-    600.5,
+    612.5,
     540.5
    ],
    "r": 1.4,

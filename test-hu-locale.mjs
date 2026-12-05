@@ -17,7 +17,7 @@ for (const file of ["src.js", "webstore.js", "hu.js", "hu-2.js", "hu-3.js", "hu-
     : new URL(`./assets/${file}`, import.meta.url);
   fs.copyFileSync(source, path.join(tempAssets, file));
 }
-const { d: setLang, f: translate, u: translateText, n: supported, r: displayNames, s: initPromise } = await import(pathToFileURL(path.join(tempAssets, "i18n.js")).href);
+const { l: setLang, u: translate, c: translateText, m: supported, h: displayNames, d: initPromise } = await import(pathToFileURL(path.join(tempAssets, "i18n.js")).href);
 
 console.log("=== Hungarian Locale Verification ===");
 

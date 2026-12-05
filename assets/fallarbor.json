@@ -33177,8 +33177,8 @@
   },
   {
    "id": "crater-meteor-chip",
-   "x": 762.5,
-   "z": 444.5,
+   "x": 751.5,
+   "z": 463.5,
    "item": "stardust"
   },
   {
@@ -33190,8 +33190,8 @@
   },
   {
    "id": "r115-beach-hidden",
-   "x": 58.5,
-   "z": 800.5,
+   "x": 43.5,
+   "z": 797.5,
    "item": "bigPearl",
    "hidden": true
   },

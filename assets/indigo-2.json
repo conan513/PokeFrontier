@@ -178,7 +178,8 @@
      "to": "home"
     }
    ],
-   "until": {
+   "guards": "Pokémon League",
+   "lifts": {
     "all": [
      "badge.boulder",
      "badge.cascade",
@@ -198,13 +199,37 @@
      "badge.rising"
     ]
    },
-   "guards": "Pokémon League",
    "talk": [
     "Stop there. You want through these doors? Everyone does. The Indigo League takes all sixteen Badges, Kanto's eight and Johto's eight.",
     "[...] Not all sixteen yet. Sorry. If someone in your party is on their run inside, give me their name and I'll let you in to watch. Only to watch.",
     "Hoping to spot the Elite Four out here? You won't. They'll be waiting for you inside. The Stadium on the plaza is where everyone else battles."
    ],
    "when": [
+    {
+     "if": {
+      "all": [
+       "badge.boulder",
+       "badge.cascade",
+       "badge.thunder",
+       "badge.rainbow",
+       "badge.soul",
+       "badge.marsh",
+       "badge.volcano",
+       "badge.earth",
+       "badge.zephyr",
+       "badge.hive",
+       "badge.plain",
+       "badge.fog",
+       "badge.storm",
+       "badge.mineral",
+       "badge.glacier",
+       "badge.rising"
+      ]
+     },
+     "talk": [
+      "[!] Sixteen Badges. The doors are yours, Champion-to-be. Go in and face the Elite Four."
+     ]
+    },
     {
      "if": {
       "all": [
@@ -1334,7 +1359,9 @@
    "emotes": [
     "idea"
    ]
-  }
+  },
+  {"id": "brock-victory-road", "name": "Brock", "look": {"body": "ben", "skin": "#dba878", "hair": "#45291a", "outfit": "#a2a947", "trim": "#9e4539", "scarf": "#fb6b1d", "height": 1, "hairStyle": 2127}, "home": [843.5, 622.5], "face": "n", "if": "quest.kanto-victory-road.foot", "talk": ["Blue's partners hold the road all the way up. Misty and I aren't climbing it without someone who's beaten Lance."], "say": ["Ready when you are."], "day": [{"at": 0, "to": [843.5, 622.5], "face": "n"}]},
+  {"id": "misty-victory-road", "name": "Misty", "look": {"body": "summer", "skin": "#f6d5c5", "hair": "#f08030", "outfit": "#f9c22b", "trim": "#e83b3b", "scarf": "#e83b3b", "height": -1, "hairStyle": 2098}, "home": [847.5, 622.5], "face": "n", "if": "quest.kanto-victory-road.foot", "talk": ["[angry] Blue thinks he can close a whole mountain because he feels like it. Let's go and change his mind."], "say": ["Hmph!"], "day": [{"at": 0, "to": [847.5, 622.5], "face": "n"}]}
  ],
  "trainers": [
   {

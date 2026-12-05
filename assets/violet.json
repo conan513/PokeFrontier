@@ -14876,7 +14876,7 @@
    "z": 606,
    "text": [
     "Violet Junction",
-    "A halt for the Magnet Train, the first stop out of the city."
+    "A halt for the Magnet Train, the first stop out of the city. Tickets are sold at Goldenrod or Saffron Station."
    ],
    "kind": "notice"
   },
@@ -15261,8 +15261,8 @@
    "id": "alph-rock",
    "kind": "cracked",
    "at": [
-    224.5,
-    448.5
+    404.5,
+    806.5
    ],
    "r": 1.4,
    "hp": 4,

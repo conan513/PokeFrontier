@@ -29,10 +29,10 @@ const legacyGameAsset = applyModPatches(
   "game.js",
 );
 const legacySettingsAsset = applyModPatches(
-  fs.readFileSync(new URL("./assets/wallstyles.js", import.meta.url), "utf8"),
+  fs.readFileSync(new URL("./assets/authoredworld.js", import.meta.url), "utf8"),
   legacyManifest.patches,
   "legacy-client-features",
-  "wallstyles.js",
+  "authoredworld.js",
 );
 assert.match(brandSourceText, /pokemon-forever-phone-wordmark/);
 assert.match(brandSourceText, /flex-direction:column/);
@@ -67,6 +67,8 @@ assert.ok(!legacyGameAsset.includes("legacyPartyWildIds"));
 assert.ok(!legacyGameAsset.includes("op:`positions`"));
 assert.ok(!legacyGameAsset.includes("e.auto){let n=B.party.find"));
 assert.match(legacyGameAsset, /sendHeld\(e\)\{this\.inChannel\(\)&&this\.send\(\{t:`held-state`,on:e\}\)\}/);
+assert.ok(!legacyGameAsset.includes("sendPc({op:`hold`"));
+assert.match(legacyGameAsset, /signedIn:\(\)=>[\w$]+\.meansOnline\(\),[^}]*,ask:\(\)=>!1,/);
 assert.ok(!legacySettingsAsset.includes("hpBars"));
 
 try {

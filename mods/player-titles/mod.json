@@ -2,8 +2,8 @@
 	"patches": [
 		{
 			"asset": "game.js",
-			"find": "e.ti!==void 0&&(t.ti=e.ti||void 0)",
-			"replace": "e.ti!==void 0&&(t.ti=e.ti||void 0,t.tag?.remove(),t.tag=null)",
+			"find": "t.ti!==void 0&&(e.ti=t.ti||void 0)",
+			"replace": "t.ti!==void 0&&(e.ti=t.ti||void 0,e.tag?.remove(),e.tag=null)",
 			"expected": 1
 		}
 	]

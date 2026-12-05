@@ -25919,7 +25919,7 @@
    "id": "jetty-switch",
    "kind": "machine",
    "at": [
-    660.5,
+    658.5,
     632.5
    ],
    "links": [
@@ -26077,6 +26077,7 @@
     266,
     280
    ],
+   "care": "route-117",
    "r": 10,
    "groups": 2,
    "species": [

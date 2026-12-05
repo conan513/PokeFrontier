@@ -17957,8 +17957,8 @@
   },
   {
    "id": "moon-beach-star",
-   "x": 600.5,
-   "z": 906.5,
+   "x": 602.5,
+   "z": 910.5,
    "item": "starPiece"
   },
   {
@@ -18391,8 +18391,8 @@
    "id": "twin-isles",
    "name": "The Twin Isles",
    "at": [
-    652,
-    834
+    669.5,
+    827.5
    ],
    "r": 10,
    "blurb": "From the island's east shore two rocks show over the water, one tall, one short. No shoal goes there. Something with a broad back might carry you, one day."
@@ -18401,8 +18401,8 @@
    "id": "moon-beach",
    "name": "Moon Beach",
    "at": [
-    560,
-    910
+    559.5,
+    921.5
    ],
    "r": 12,
    "blurb": "Southern Island's south beach, pale as a coin. Corsola grow in the shallows, and on still nights Staryu come up and glitter along the waterline."

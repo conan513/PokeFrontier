@@ -593,7 +593,7 @@
    "name": "Day Care Grandpa",
    "look": "old-man-bald",
    "home": "daycare-door",
-   "id": "daycare-grandpa",
+   "id": "daycare@route-117",
    "day": [
     {
      "at": 6,

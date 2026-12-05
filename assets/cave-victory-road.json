@@ -11295,7 +11295,7 @@
   {
    "text": [
     "Boulder Hall",
-    "The gate opens when the keystone moves. Nobody remembers which one that is."
+    "The gate opens when the keystone moves. It is the boulder with a chain on it: ride a heavy Pokémon into it to shove it."
    ],
    "kind": "notice",
    "x": 434.5,
@@ -11610,7 +11610,7 @@
    "links": [
     "hall-gate"
    ],
-   "hint": "A boulder with a chain round it, running to the gate. A strong Pokémon could shove it.",
+   "hint": "A boulder with a chain round it, running to the gate. Ride a heavy Pokémon into it to shove it.",
    "at": [462.5, 360.5]
   },
   {
@@ -15860,6 +15860,22 @@
    "at": [315.5, 872.5],
    "to": "cave-victory-road",
    "toAt": [308.5, 864.5],
+   "name": "Ladder down",
+   "ladder": "down"
+  },
+  {
+   "id": "victory-road-f1-ladder11-up",
+   "at": [236.5, 50.5],
+   "to": "cave-victory-road",
+   "toAt": [231.5, 57.5],
+   "name": "Ladder up",
+   "ladder": "up"
+  },
+  {
+   "id": "victory-road-f1-ladder11-down",
+   "at": [233.5, 55.5],
+   "to": "cave-victory-road",
+   "toAt": [238.5, 48.5],
    "name": "Ladder down",
    "ladder": "down"
   }
