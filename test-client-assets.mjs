@@ -49,6 +49,7 @@ assert.match(legacyFullscreenSource, /fullscreenchange/);
 assert.ok(!legacyXpAsset.includes("grant(e,t){if(this.serverDecides||this.breed.isEgg(e))return;"));
 assert.match(legacyGameAsset, /legacyBattleHpTags/);
 assert.match(legacyGameAsset, /updateBattleHpOverlay\(\)/);
+assert.match(legacyGameAsset, /\.update\([\w$]+,(?:[\w$]+\.size\?\[\]:)?\[0,\.\.\.[\w$]+\.party\],e=>e===0\?[\w$]+\.[\w$]+\*\.95:[\w$]+\.drawnHeight\([\w$]+\.kind\[e\]-2\),`off`(?:,[\w$]+)*\)/);
 assert.match(legacyGameAsset, /r\.fill\.style\.background=a/);
 const hpOverlayStart = legacyGameAsset.indexOf("function updateBattleHpOverlay");
 const hpOverlayEnd = legacyGameAsset.indexOf("function legacyDailyHash", hpOverlayStart);

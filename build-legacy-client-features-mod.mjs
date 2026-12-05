@@ -60,7 +60,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const battleStateVar = battleMatch[2];
   const labelFn = showFpsMatch[1];
   const renderCallMatch = game.match(new RegExp(`([\\w$]+\\(\\),${battleFn.replace(/\$/g, "\\$")}\\(\\),[\\w$]+\\(\\),[\\w$]+\\(\\),)`));
-  const hpOverUpdateMatch = game.match(/([\w$]+)\.update\(([\w$]+),\[0,\.\.\.\2\.party\],e=>e===0\?[\w$]+\.[\w$]+\*\.95:[\w$]+\.drawnHeight\(\2\.kind\[e\]-2\),([\w$]+)\.get\(`hpBars`\)\)/);
+  const hpOverUpdateMatch = game.match(/([\w$]+)\.update\(([\w$]+),(?:[\w$]+\.size\?\[\]:)?\[0,\.\.\.\2\.party\],e=>e===0\?[\w$]+\.[\w$]+\*\.95:[\w$]+\.drawnHeight\(\2\.kind\[e\]-2\),([\w$]+)\.get\(`hpBars`\)(?:,[\w$]+)*\)/);
   const hpBarsSettingMatch = aw.match(/hpBars:\{section:\`interface\`,label:[\w$]+\(\`settings\.hpBars\`,\`HP bars over heads\`\),kind:\`choice\`,def:\`[^\`]+\`,options:\[\[\`hurt\`,[\w$]+\(\`settings\.hpBars\.hurt\`,\`When hurt\`\)\],\[\`always\`,[\w$]+\(\`settings\.hpBars\.always\`,\`Always\`\)\],\[\`off\`,[\w$]+\(\`settings\.off\`,\`Off\`\)\]\],note:[\w$]+\(\`settings\.hpBars\.note\`,\`[^\`]*\`\)\},battlePops:/);
 
   const onlineGateMatch = game.match(/playsOnline\(\)\{return this\.cloud&&!this\.touring\}touring=!1;soloTour\(e\)\{e!==this\.touring&&\(this\.touring=e,e\?this\.disconnect\(`offline`\):this\.retryAt=0\)\}get onTour\(\)\{return this\.touring\}meansOnline\(e=!1\)\{return this\.shared&&!!this\.session&&this\.retryAt!==1\/0&&\(e\|\|!this\.touring\)\}wildsDue\(e\)\{return this\.touring\?!0:this\.playsOnline\(\)\}/);
@@ -262,7 +262,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       {
         asset: "game.js",
         find: hpOverUpdateMatch[0],
-        replace: hpOverUpdateMatch[0].replace(/,[\w$]+\.get\(`hpBars`\)\)$/, ",`off`)") ,
+        replace: hpOverUpdateMatch[0].replace(`${hpOverUpdateMatch[3]}.get(\`hpBars\`)`, "`off`"),
         expected: 1,
       },
       {
