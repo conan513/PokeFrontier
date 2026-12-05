@@ -86,6 +86,7 @@ The server exposes:
 - staff: `/api/mod/bans`, `/api/staff/players`, `/api/staff/roles`, `/api/staff/give`, `/api/staff/reports`, `/api/staff/log`, `/api/staff/profile`, `/api/staff/economy`, `/api/staff/rp`, `/api/staff/save`, `/api/staff/map-backups`
 - `WS /ws?region=<region>&n=<channel>&c=<character-id>`
 - `WS /api/presence?c=<character-id>`
+- `WS /api/chat/socket?langs=<comma-separated-channels>`
 
 The WebSocket subprotocol is `pmp` plus `key.<token>`. The full client-derived URL and message-type inventories are in [protocol-http_paths.txt](protocol-http_paths.txt) and [protocol-manifest.json](protocol-manifest.json); these include candidate URL templates extracted from the minified client.
 
@@ -104,6 +105,7 @@ Working:
 - gathering & berry farming (`dig` sites sync + value-based rarity tiers in `server/dig.js`; `farm` `plant`/`pick`/`crops`/`got` with client-matched 6h/8h/72h timers)
 - matchmaking (`/api/match`), Harvest Drive, tourneys, mail queue (`/api/mail`, `/api/claim`), RP shop (`/api/rp/*`), and side-quest `errand` steps
 - static browser asset hosting, local sprite/map proxy caching, and auto-adapting mod builders (`build-rom-autoload-mod.mjs`, `build-legacy-client-features-mod.mjs`, `build-mod-overlays.mjs`)
+- version-pinned PokeAPI CSV proxy/cache and authenticated `/api/chat/socket` chat rooms
 - client workshop drafts and submission review
 - account-box search and party-board listing
 - Oak/Elm quest items are settled into the inventory and cloud save; legacy completions are backfilled once after server restart and reconnect

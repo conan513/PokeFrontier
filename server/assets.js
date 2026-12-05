@@ -25,6 +25,31 @@ export function upstreamAsset(pathname, file) {
   return task;
 }
 
+function pokeApiRequest(pathname) {
+  const match = pathname.match(/^\/pokeapi\/([a-f0-9]{7,40})\/([a-z0-9_]+\.csv)$/i);
+  if (!match) return null;
+  return { commit: match[1], filename: match[2] };
+}
+
+export async function upstreamPokeApiAsset(pathname, file, fetchImpl = fetch) {
+  const request = pokeApiRequest(pathname);
+  if (!request) return null;
+  const pending = inflightAssets.get(pathname);
+  if (pending) return pending;
+  const task = fetchImpl(
+    `https://raw.githubusercontent.com/PokeAPI/pokeapi/${request.commit}/data/v2/csv/${request.filename}`,
+    { headers: { "user-agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(30000) },
+  ).then(async (response) => {
+    if (!response.ok) return null;
+    const content = Buffer.from(await response.arrayBuffer());
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, content);
+    return content;
+  }).finally(() => inflightAssets.delete(pathname));
+  inflightAssets.set(pathname, task);
+  return task;
+}
+
 export async function warmWorldChunks() {
   const mainFile = path.join(root, "assets", "game.js");
   if (!fs.existsSync(mainFile)) return;
@@ -81,6 +106,43 @@ export function safeStatic(req, res) {
   const url = new URL(req.url, `http://${req.headers.host ?? "localhost"}`);
   let pathname = decodeURIComponent(url.pathname);
   if (pathname === "/") pathname = "/index.html";
+  if (pathname.startsWith("/pokeapi/")) {
+    if (req.method !== "GET" && req.method !== "HEAD") {
+      res.writeHead(405, { allow: "GET, HEAD" });
+      res.end();
+      return;
+    }
+    const request = pokeApiRequest(pathname);
+    if (!request) {
+      json(res, 404, { error: "not found" });
+      return;
+    }
+    const file = path.join(root, "client-source", "pokeapi", request.commit, request.filename);
+    const sendCsv = (content) => {
+      if (!content) {
+        json(res, 404, { error: "PokeAPI CSV not found" });
+        return;
+      }
+      res.writeHead(200, {
+        ...SECURITY_HEADERS,
+        "content-type": "text/csv; charset=utf-8",
+        "content-length": content.length,
+        "cache-control": "public, max-age=31536000, immutable",
+      });
+      res.end(req.method === "HEAD" ? undefined : content);
+    };
+    fs.readFile(file, (error, content) => {
+      if (!error) {
+        sendCsv(content);
+        return;
+      }
+      upstreamPokeApiAsset(pathname, file).then(sendCsv).catch((fetchError) => {
+        console.warn(`[POKEAPI 502] ${pathname}: ${fetchError.message}`);
+        json(res, 502, { error: "PokeAPI CSV upstream unavailable" });
+      });
+    });
+    return;
+  }
   let file = path.resolve(root, `.${pathname}`);
   if (!file.startsWith(root + path.sep) && file !== path.join(root, "index.html")) {
     json(res, 403, { error: "forbidden" });

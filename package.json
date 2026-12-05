@@ -11,6 +11,8 @@
     "download:events": "node download-events.mjs",
     "test:client-assets": "node test-client-assets.mjs",
     "test:client-api": "node test-client-api-contract.mjs",
+    "test:chat-socket": "node test-chat-socket.mjs",
+    "test:pokeapi-proxy": "node test-pokeapi-proxy.mjs",
     "test:world-sync": "node test-world-sync.mjs",
     "test:wild-sync-disabled": "node test-wild-party.mjs",
     "test:quest-rewards": "node test-quest-rewards.mjs",

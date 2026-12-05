@@ -6,17 +6,22 @@ import { getUserRoles, getWeather } from "../utils.js";
 import { getPlayerInitialMarks, getActiveDigSites, getActiveRegionPiles, getRegionFarmCrops } from "../dig.js";
 import { handleWebSocketMessage } from "./handlers.js";
 import { grantCompletedQuestRewards } from "./quest-rewards.js";
+import { handleChatSocket } from "./chat-socket.js";
 
 let nextPlayerId = 1;
 
 export function setupWebSocket(server, wss) {
   server.on("upgrade", (req, socket, head) => {
     const url = new URL(req.url, `http://${req.headers.host ?? "localhost"}`);
-    if (!url.pathname.startsWith("/ws") && url.pathname !== "/api/presence") { socket.destroy(); return; }
+    if (!url.pathname.startsWith("/ws") && url.pathname !== "/api/presence" && url.pathname !== "/api/chat/socket") { socket.destroy(); return; }
     wss.handleUpgrade(req, socket, head, (ws) => wss.emit("connection", ws, req, url));
   });
 
   wss.on("connection", (ws, req, url) => {
+    if (url.pathname === "/api/chat/socket") {
+      handleChatSocket(ws, req, url);
+      return;
+    }
     if (url.pathname === "/api/presence") {
       const pCharId = url.searchParams.get("c") ?? "";
       const pProto = req.headers["sec-websocket-protocol"];
