@@ -54,4 +54,4 @@ The enabled `legacy-client-features` mod restores the online XP grant fix, a ful
 
 ## Hungarian locale
 
-The enabled `hungarian-locale` mod restores the previous UI, dialogue and word dictionaries. It registers `Magyar` in the language picker and supports automatic locale selection for Hungarian browsers. Its words wrapper reapplies the retained NPC dialogue overrides after loading the base words dictionary so translated dialogue is not replaced by untranslated duplicates. Run `npm run test:hu-locale` to verify the locale dictionaries.
+The enabled `hungarian-locale` mod restores the previous UI, dialogue and word dictionaries. It registers `Magyar` in the language picker and supports automatic locale selection for Hungarian browsers. PokeAPI has no Hungarian name tables, so the Pokémon data-name loader falls back to English while the UI remains Hungarian. Its words wrapper reapplies the retained NPC dialogue overrides after loading the base words dictionary so translated dialogue is not replaced by untranslated duplicates. Run `npm run test:hu-locale` to verify the locale dictionaries.

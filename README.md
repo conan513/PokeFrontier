@@ -67,6 +67,7 @@ The server exposes:
 - `GET /api/status`
 - `GET /api/ping`
 - `GET /api/channels`
+- `POST /api/seat` (authenticated local admission check; the single-server instance does not queue seats)
 - `GET /api/parties`
 - `GET /api/map/players`
 - `GET /api/events`

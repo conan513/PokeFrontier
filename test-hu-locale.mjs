@@ -9,6 +9,9 @@ const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), "pokefrontier-hu-locale-"
 const tempAssets = path.join(tempRoot, "assets");
 fs.mkdirSync(tempAssets, { recursive: true });
 const modManifest = JSON.parse(fs.readFileSync(new URL("./mods/hungarian-locale/mod.json", import.meta.url), "utf8"));
+const namesSource = fs.readFileSync(new URL("./assets/names.js", import.meta.url), "utf8");
+const localizedNamesSource = applyModPatches(namesSource, modManifest.patches, "hungarian-locale", "names.js");
+assert.ok(localizedNamesSource.includes('hu:[`9`]'), "Hungarian Pokémon names should fall back to PokeAPI's English names");
 const i18nSource = fs.readFileSync(new URL("./assets/i18n.js", import.meta.url), "utf8");
 fs.writeFileSync(path.join(tempAssets, "i18n.js"), applyModPatches(i18nSource, modManifest.patches, "hungarian-locale", "i18n.js"));
 for (const file of ["src.js", "webstore.js", "hu.js", "hu-2.js", "hu-3.js", "hu-words.js", "hu-said-overrides.js"]) {

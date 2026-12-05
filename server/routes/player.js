@@ -4,6 +4,17 @@ import { json, auth } from "../utils.js";
 import { notifyPlayer } from "../rooms.js";
 
 export async function handlePlayerRoutes(req, res, url, body) {
+  if (url.pathname === "/api/seat" && req.method === "POST") {
+    const account = auth(req);
+    if (!account) { json(res, 401, { reason: "login required" }); return; }
+    if (typeof body?.server !== "string" || !body.server.trim()) {
+      json(res, 400, { reason: "server required" });
+      return;
+    }
+    json(res, 200, { ok: true });
+    return;
+  }
+
   if (url.pathname === "/api/save" && ["GET", "PUT", "DELETE"].includes(req.method)) {
     const account = auth(req);
     if (!account) { json(res, 401, { reason: "login required" }); return; }

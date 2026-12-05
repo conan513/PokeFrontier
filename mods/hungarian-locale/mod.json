@@ -11,6 +11,12 @@
 			"find": "u=[`en`,`ja`,`zh-hans`,`zh-hant`,`ko`,`fr`,`de`,`es`,`it`,`pt-br`],d={en:`English`,ja:`日本語`,\"zh-hans\":`简体中文`,\"zh-hant\":`繁體中文`,ko:`한국어`,fr:`Français`,de:`Deutsch`,es:`Español`,it:`Italiano`,\"pt-br\":`Português (Brasil)`},te={en:`EN`,ja:`日本語`,\"zh-hans\":`简体`,\"zh-hant\":`繁體`,ko:`한국어`,fr:`FR`,de:`DE`,es:`ES`,it:`IT`,\"pt-br\":`PT`};",
 			"replace": "u=[`en`,`ja`,`zh-hans`,`zh-hant`,`ko`,`fr`,`de`,`es`,`it`,`pt-br`,`hu`],d={en:`English`,ja:`日本語`,\"zh-hans\":`简体中文`,\"zh-hant\":`繁體中文`,ko:`한국어`,fr:`Français`,de:`Deutsch`,es:`Español`,it:`Italiano`,\"pt-br\":`Português (Brasil)`,hu:`Magyar`},te={en:`EN`,ja:`日本語`,\"zh-hans\":`简体`,\"zh-hant\":`繁體`,ko:`한국어`,fr:`FR`,de:`DE`,es:`ES`,it:`IT`,\"pt-br\":`PT`,hu:`HU`};",
 			"expected": 1
+		},
+		{
+			"asset": "names.js",
+			"find": "var VK={en:[`9`],ja:[`11`,`1`],\"zh-hans\":[`12`],\"zh-hant\":[`4`],ko:[`3`],fr:[`5`],de:[`6`],es:[`7`,`14`],it:[`8`],\"pt-br\":[`13`]};",
+			"replace": "var VK={en:[`9`],ja:[`11`,`1`],\"zh-hans\":[`12`],\"zh-hant\":[`4`],ko:[`3`],fr:[`5`],de:[`6`],es:[`7`,`14`],it:[`8`],\"pt-br\":[`13`],hu:[`9`]};",
+			"expected": 1
 		}
 	]
 }

@@ -35,6 +35,11 @@ try {
   assert.equal(registered.status, 200);
   const token = registered.body.token;
   const username = registered.body.user.toLowerCase();
+  assert.equal((await request("/api/seat", "POST", { server: "am" })).status, 401);
+  const seat = await request("/api/seat", "POST", { server: "am" }, token);
+  assert.equal(seat.status, 200);
+  assert.deepEqual(seat.body, { ok: true });
+  assert.equal((await request("/api/seat", "POST", {}, token)).status, 400);
   users.set(username, { ...users.get(username), roles: ["admin"] });
 
   assert.deepEqual((await request("/api/leaders")).body.groups, []);
