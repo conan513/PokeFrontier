@@ -12,10 +12,10 @@ const regionMatch = gameJs.match(new RegExp(
   `(${identifier})=(${identifier})\\.filter\\(e=>(${identifier})\\.some\\(t=>t\\.set===e\\.id\\)\\)`
 ));
 const townMatch = gameJs.match(new RegExp(
-  `let n=(${identifier})\\.filter\\(e=>e\\.set===t\\);return\\{pages:\\[j\\(\\x60opening\\.whichTown\\x60`
+  `let n=(${identifier})\\.filter\\(e=>e\\.set===t\\);return\\{pages:\\[(?:${identifier})\\(\\x60opening\\.whichTown\\x60`
 ));
 const branchMatch = gameJs.match(new RegExp(
-  `\\]:(${identifier})\\.length<2\\?\\{pages:\\[r,j\\(\\x60opening\\.whereHeaded\\x60`
+  `\\]:(${identifier})\\.length<2\\?\\{pages:\\[r,(?:${identifier})\\(\\x60opening\\.whereHeaded\\x60`
 ));
 const regionPrompt = "`opening.whereHeadedRegions`,`And where are you headed? This balloon flies all over Kanto and Johto.`";
 
@@ -26,8 +26,6 @@ if (!regionMatch || !townMatch || !branchMatch || !gameJs.includes(regionPrompt)
 
 const regionFilter = regionMatch[0];
 const townFilter = townMatch[0].slice(0, townMatch[0].indexOf(";return"));
-const regionBranch = branchMatch[1];
-const whereHeaded = "`opening.whereHeaded`";
 const manifest = {
   patches: [
     {
@@ -50,8 +48,8 @@ const manifest = {
     },
     {
       asset: "game.js",
-      find: `]:${regionBranch}.length<2?{pages:[r,j(${whereHeaded}`,
-      replace: `]:${regionBranch}.length<1?{pages:[r,j(${whereHeaded}`,
+      find: branchMatch[0],
+      replace: branchMatch[0].replace(`${branchMatch[1]}.length<2?`, `${branchMatch[1]}.length<1?`),
       expected: 1,
     },
     {

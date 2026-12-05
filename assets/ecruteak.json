@@ -9606,6 +9606,8 @@
    "id": "tin-tower-summit",
    "sacred": true,
    "name": "The Bell Tower",
+   "building": "Bell Tower",
+   "floor": 10,
    "at": [
     470,
     372

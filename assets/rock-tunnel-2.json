@@ -28,7 +28,7 @@
   },
   "people": [
     {
-      "name": "Bill", "id": "bill", "look": "young-man", "home": "cottage-door", "speed": 2.6, "if": { "or": [{ "week": ["!day.tue", "!day.thu", "!day.sat"] }, "quest.kanto-bills-lighthouse.cottage"] }, "until": { "any": ["quest.kanto-bills-lighthouse.logs", "quest.kanto-bills-lighthouse.night", "quest.kanto-bills-lighthouse.gone"] },
+      "name": "Bill", "id": "bill", "look": "young-man", "home": "cottage-door", "speed": 2.6, "if": { "or": [{ "week": ["!day.tue", "!day.thu", "!day.sat"] }, "quest.kanto-bills-lighthouse.cottage"] }, "until": { "any": ["quest.kanto-bills-lighthouse.visit", "quest.kanto-bills-lighthouse.logs", "quest.kanto-bills-lighthouse.night", "quest.kanto-bills-lighthouse.gone"] },
       "day": [ { "at": 8, "to": "cape-tip", "roam": 6 }, { "at": 12, "to": "home" }, { "at": 14, "to": "bluff-edge", "roam": 4 }, { "at": 19, "to": "home" } ],
       "talk": [
         "[happy] Oh, a visitor! Sorry about the smell of solder. I'm Bill. I build things, and sometimes they even work!",

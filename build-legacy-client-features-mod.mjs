@@ -24,6 +24,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const wsBagAddMatch = quests.match(/add\(e,t=1\)\{t>0&&\(this\.counts\.set\(e,this\.real\(e\)\+t\),([\w$]+)\.note\(\{k:`item`,id:e,d:t,why:`game`\}\)\)\}/);
   const epicReportMatch = quests.match(/this\.onEpic\(\{op:`step`,quest:e\.id,stage:t\.id\}\)/);
   const epicTakeMatch = quests.match(/return ([\w$]+)\(n\)\?\(this\.onEpic\?this\.onEpic\(\{op:`take`,quest:e\}\):r\.lines\.push\(([\w$]+)\(`quests\.epicsNeedServer`,/);
+  const epicCardMatch = game.match(/<\/p><h3>\$\{[\w$]+\(t\.title\)\}<\/h3>\$\{m\?/);
   const awFacesMatch = aw.match(/faces=\[0,1,2,3\]\.map\(\(\)=>new ([\w$]+)\(512,512\)\)/);
   const awBelowMatch = aw.match(/below=new ([\w$]+)\(768,768\)/);
   const awFilterMatch = aw.match(/for\(let e of\[this\.pane\.texture,this\.below\.texture,\.\.\.this\.faces\.map\(e=>e\.texture\)\]\)e\.magFilter=([\w$]+)/);
@@ -40,7 +41,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
     wsMarkWhereMatch,
     wsBagAddMatch,
     epicReportMatch,
-    epicTakeMatch,
+    epicTakeMatch, epicCardMatch,
     awFacesMatch,
     awBelowMatch,
     awFilterMatch,
@@ -63,11 +64,11 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const hpBarsSettingMatch = aw.match(/hpBars:\{section:\`interface\`,label:[\w$]+\(\`settings\.hpBars\`,\`HP bars over heads\`\),kind:\`choice\`,def:\`[^\`]+\`,options:\[\[\`hurt\`,[\w$]+\(\`settings\.hpBars\.hurt\`,\`When hurt\`\)\],\[\`always\`,[\w$]+\(\`settings\.hpBars\.always\`,\`Always\`\)\],\[\`off\`,[\w$]+\(\`settings\.off\`,\`Off\`\)\]\],note:[\w$]+\(\`settings\.hpBars\.note\`,\`[^\`]*\`\)\},battlePops:/);
 
   const onlineGateMatch = game.match(/playsOnline\(\)\{return this\.cloud&&!this\.touring\}touring=!1;soloTour\(e\)\{e!==this\.touring&&\(this\.touring=e,e\?this\.disconnect\(`offline`\):this\.retryAt=0\)\}get onTour\(\)\{return this\.touring\}meansOnline\(e=!1\)\{return this\.shared&&!!this\.session&&this\.retryAt!==1\/0&&\(e\|\|!this\.touring\)\}wildsDue\(e\)\{return this\.touring\?!0:this\.playsOnline\(\)\}/);
-  const realCareMatch = game.match(/this\.playsOnline\(\)\?Promise\.resolve\(\{why:`away`,text:this\.meansOnline\(\)\?j\(`main\.reconnecting`/);
+  const realCareMatch = game.match(/this\.playsOnline\(\)\?Promise\.resolve\(\{why:`away`,text:this\.meansOnline\(\)\?[\w$]+\(`main\.reconnecting`/);
   const realPartiesMatch = game.match(/parties:\(\)=>([\w$]+)\.meansOnline\(\)\?([\w$]+)\?\?=new ([\w$]+)\(([\w$]+)\(\)\):null/);
   const realUnreachableMatch = game.match(/([\w$]+)=\(\)=>!([\w$]+)\.meansOnline\(\)\|\|\2\.inChannel\(\)\?!1:\(([\w$]+)\(\),!0\)/);
   const realErrandsWaitMatch = game.match(/errandsWait:\(\)=>!([\w$]+)\.inChannel\(\)&&\1\.meansOnline\(\)/);
-  const realCounterMatch = game.match(/[\w$]+=\(\)=>[\w$]+\(\)\?([\w$]+)\.meansOnline\(\)\?j\(`main\.reconnecting`,[\s\S]{0,160}?j\(`main\.counterOffline`/);
+  const realCounterMatch = game.match(/[\w$]+=\(\)=>[\w$]+\(\)\?([\w$]+)\.meansOnline\(\)\?[\w$]+\(`main\.reconnecting`,[\s\S]{0,160}?[\w$]+\(`main\.counterOffline`/);
   const supBtnMatch = game.match(/n\.className=`menu-sup`/);
   const shopOnlineMatch = game.match(/online:\(\)=>e\.online\?\.\(\)\?\?!1,commit:\(\)=>e\.commit\?\.\(\)\?\?Promise\.resolve\(null\),sendMart:\(t,n\)=>e\.sendMart\?\.\(t,n\)/);
   const spawnOfMatch = game.match(/let n=([\w$]+),r=n\?\.spawnOf\.get/);
@@ -75,7 +76,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const ballThrowMatch = game.match(/if\(([\w$]+)\(\)&&t\?\.id!==`snagBall`\)return ([\w$]+)\(\),null;/);
   const ballWheelMatch = game.match(/if\(([\w$]+)&&([\w$]+)<0&&!\(e\.ctrlKey\|\|e\.metaKey\)\)\{let n=performance\.now\(\),r=n-([\w$]+)>([\w$]+);if\(\3=n,r\)\{([\w$]+)=0,([\w$]+)\(Math\.sign\(t\)\);return\}for\(\5\+=e\.deltaMode\?t\*33:t;Math\.abs\(\5\)>=([\w$]+);\)\{let e=Math\.sign\(\5\);\5-=e\*\7,\6\(e\)\}return\}/);
   const ballIconMatch = game.match(/\(e\?\.id\?\?``\)!==([\w$]+)\)\{let t=\1=e\?\.id\?\?``,n=e\?([\w$]+)\(e\.id\)\.hg\?\?\2\(e\.id\)\.icon:void 0;n\?([\w$]+)\(([\w$]+),n\)\.then\(e=>\{\1===t&&([\w$]+)\(e\)\}\):\5\(null\)\}/);
-  const useItemMatch = game.match(/function [\w$]+\(e,t\)\{let n=[\w$]+\(e\);if\(([\w$]+)\(\)\)([\w$]+)\(\);else if\(![\w$]+\.bagUsable\(\)&&n\.teach===void 0\)/);
+  const useItemMatch = game.match(/function [\w$]+\(e,t\)\{let n=[\w$]+\(e\);if\(([\w$]+)\(\)\)/);
   const takeHeldMatch = game.match(/:\(([\w$]+)\.meansOnline\(\)\|\|([\w$]+)\.add\(t,1\),null\)/);
   const foragePartyMatch = game.match(/([\w$]+)\.forageServed=([\w$]+)\(\),\1\.partyServed=([\w$]+)\.fights\.on\|\|\3\.meansOnline\(\)/);
   const cookMatch = game.match(/new ([\w$]+)\(\{menus:([\w$]+),online:([\w$]+),away:([\w$]+),myId:\(\)=>([\w$]+)\.you/);
@@ -789,8 +790,11 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       },
       {
         asset: "game.js",
-        find: "</p><h3>${M(t.title)}</h3>${m?",
-        replace: "</p><h3>${M(t.title)}</h3>${s?`<button data-epic-drop=\"${t.id}\" class=\"drop${globalThis.__legacyEpicDropArming===`epic:${t.id}`?` arming`:``}\">${globalThis.__legacyEpicDropArming===`epic:${t.id}`?`Reset?`:`Reset`}</button>`:``}${m?",
+        find: epicCardMatch[0],
+        replace: epicCardMatch[0].replace(
+          "</h3>${m?",
+          "</h3>${s?`<button data-epic-drop=\"${t.id}\" class=\"drop${globalThis.__legacyEpicDropArming===`epic:${t.id}`?` arming`:``}\">${globalThis.__legacyEpicDropArming===`epic:${t.id}`?`Reset?`:`Reset`}</button>`:``}${m?",
+        ),
         expected: 1,
       },
       {

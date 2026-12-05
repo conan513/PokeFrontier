@@ -58,7 +58,7 @@ assert.match(hpOverlay, /#4da3ff/);
 assert.ok(hpOverlay.includes("a=i?`#ef5350`:`#4da3ff`"));
 assert.ok(!hpOverlay.includes("#50c878"));
 assert.ok(!hpOverlay.includes("#f5c542"));
-assert.match(legacyGameAsset, /\.update\(z,\[0,\.\.\.z\.party\].{0,180},`off`\)/);
+assert.match(legacyGameAsset, /function [\w$]+\(e,t\)\{let n=[\w$]+\(e\);if\(!1\)/);
 assert.ok(legacyGameAsset.includes('#btn-ball .pball[data-ball="greatBall"]'));
 assert.ok(legacyGameAsset.includes("syncLegacyDailySideQuests"));
 assert.ok(!legacyGameAsset.includes("syncLegacyBattleWilds"));
