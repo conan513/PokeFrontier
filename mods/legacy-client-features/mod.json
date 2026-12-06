@@ -544,6 +544,12 @@
 			"expected": 1
 		},
 		{
+			"asset": "game.js",
+			"find": "async function gZe(e,t,n){if(!t)return;let i=null;try{i=r.get(XM),r.set(XM,t)}catch{return}if(i&&i!==t)try{let r=QM(hZe((await Wxe({signal:AbortSignal.timeout(8e3)})).versions??[],i,t),t);if(!r)return;e.innerHTML=r,n.classList.add(`has-news`)}catch{}}",
+			"replace": "async function gZe(e,t,n){try{t&&r.set(XM,t)}catch{}try{let d=await Wxe({signal:AbortSignal.timeout(3e3)}).catch(async()=>{let r=await fetch(`/changelog.json`,{cache:`no-store`});return r.ok?await r.json():null}),i=(d?.versions??[])[0];if(!i)return;let a=QM((i.changes??[]).map(e=>e.title),i.version||t);if(!a)return;e.innerHTML=a,n.classList.add(`has-news`)}catch{}}",
+			"expected": 1
+		},
+		{
 			"asset": "names.js",
 			"find": "this.ordT[e]=-1,this.ordX[e]=NaN,this.ordZ[e]=NaN,this.ordMode[e]=0,this.ordMove[e]=-1,this.ordG[e]=-1,this.calm[e]=0,this.ordOb[e]=-1,",
 			"replace": "this.ordT[e]=-1,this.ordX[e]=NaN,this.ordZ[e]=NaN,this.ordMode[e]=0,this.ordMove[e]=-1,this.ordG[e]=-1,this.calm[e]=0,this.ordOb[e]=-1,",

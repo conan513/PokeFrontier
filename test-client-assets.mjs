@@ -278,6 +278,7 @@ try {
     assert.match(genGame, /await zW\(\),!/);
     assert.match(genGame, /setInterval\(\(\)=>\{Hnt\(\),Knt\(\)\},6e4\)/);
     assert.match(genGame, /await this\.ensure\(e,n\)\.catch\(\(\)=>\{\}\),await new Promise\(e=>setTimeout\(e,250\)\)/);
+    assert.match(genGame, /\(\(i\.changes\?\?\[\]\)\.map\(e=>e\.title\),i\.version\|\|t\)/);
   }
   console.log("Stable client aliases and mod overlays passed.");
 } finally {

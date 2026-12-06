@@ -156,7 +156,8 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const evoCaptionMatch = game.match(/([\w$]+)\(([\w$]+)\(`main\.evolutionStopped`,`Huh\? \{name\} stopped evolving!`,\{name:([\w$]+)\(n\)\}\),2500\)/);
   const partyActsMatch = game.match(/<div class="acts">\$\{([\w$]+)\(e,n\)\}/);
   const partyEvolveClickMatch = game.match(/else if\(a\.evolve\)this\.host\.evolveAgain\?\.\(Number\(a\.evolve\)\),this\.render\(\);/);
-  const loadNewsMatch = game.match(/async function ([\w$]+)\(e,t,n\)\{if\(!t\)return;let [ir]=null;try\{[ir]=(?:localStorage\.getItem\([\w$]+\)|[\w$]+\.get\([\w$]+\)),([\w$]+\.(?:setItem|set)\([\w$]+,t\))\}catch\{return\}if\([ir]&&[ir]!==t\)try\{let [ir]=await fetch\(`\/changelog\.json`,\{cache:`no-store`,signal:AbortSignal\.timeout\(8e3\)\}\);if\(!\3\.ok\)return;let a=([\w$]+)\([\w$]+\(\(await \3\.json\(\)\)\.versions\?\?\[\],[ir],t\),t\);if\(!a\)return;e\.innerHTML=a,n\.classList\.add\(`has-news`\)\}catch\{\}\}/);
+  const loadNewsMatch = game.match(/async function ([\w$]+)\(e,t,n\)\{if\(!t\)return;let [ir]=null;try\{[ir]=(?:localStorage\.getItem\([\w$]+\)|[\w$]+\.get\([\w$]+\)),([\w$]+\.(?:setItem|set)\([\w$]+,t\))\}catch\{return\}if\([ir]&&[ir]!==t\)try\{let r=([\w$]+)\([\w$]+\(\(await ([\w$]+)\(\{signal:AbortSignal\.timeout\(8e3\)\}\)\)\.versions\?\?\[\],[ir],t\),t\);if\(!r\)return;e\.innerHTML=r,n\.classList\.add\(`has-news`\)\}catch\{\}\}/)
+    ?? game.match(/async function ([\w$]+)\(e,t,n\)\{if\(!t\)return;let [ir]=null;try\{[ir]=(?:localStorage\.getItem\([\w$]+\)|[\w$]+\.get\([\w$]+\)),([\w$]+\.(?:setItem|set)\([\w$]+,t\))\}catch\{return\}if\([ir]&&[ir]!==t\)try\{let [ir]=await fetch\(`\/changelog\.json`,\{cache:`no-store`,signal:AbortSignal\.timeout\(8e3\)\}\);if\(!\3\.ok\)return;let a=([\w$]+)\([\w$]+\(\(await \3\.json\(\)\)\.versions\?\?\[\],[ir],t\),t\);if\(!a\)return;e\.innerHTML=a,n\.classList\.add\(`has-news`\)\}catch\{\}\}/);
   const orderResetMatch = names.match(/this\.ordT\[e\]=-1,this\.ordX\[e\]=NaN,this\.ordZ\[e\]=NaN,this\.ordMode\[e\]=0,this\.ordMove\[e\]=-1,this\.ordG\[e\]=-1,this\.calm\[e\]=0,this\.ordOb\[e\]=-1,/);
   const orderIdleMatch = names.match(/let f=this\.nearestFoe\(this\.px\[e\],this\.pz\[e\],2\.5,e\);if\(f>=0\)\{this\.partnerFight\(e,f,t,n\);return\}d>\.4\?this\.go\(e,s,c,Math\.min\(10,3\+d\*3\),n,t\):this\.steer\(e,0,0,0,r,t\);return\}/);
   const hkItemToastMatch = game.match(/function ([\w$]+)\(e,t\)\{if\(([\w$]+)\(e\)\)\{let t=([\w$]+)\(e\);([\w$]+)\(\{name:t\.name,\.\.\.t\.hg\?\{hg:t\.hg\}:\{\},rank:-1\}\),([\w$]+)\(([\w$]+)\.select\)\|\|([\w$]+)\.blip\(\);return\}/);
@@ -217,6 +218,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
     treeLitIdMatch, treeVFootMatch, treeBatchCullMatch,
     clashStepMatch, setWorldSpritesMatch, setWorldLoopClearMatch, clashAudioLoopMatch, clashQ4eGuardMatch, puffsNanGuardMatch,
     hzCapMatch, escFnMatch, frameWriteMatch, frameReadMatch, peekedMatch, phoneMapSpotMatch, campfireHealMatch, downHelpMatch,
+    loadNewsMatch,
     awCrowdAtlasHeightMatch, awJ9Match, aheadZoneMatch, aheadLoadMatch, fltEditsMatch, telemetryIntervalMatch, musicPrefetchMatch,
   }).filter(([, v]) => !v).map(([k]) => k);
   if (missingGame.length) {
@@ -823,12 +825,14 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
         expected: 1,
       },
       // Loading screen news: always display the latest changelog entry
-      ...(loadNewsMatch ? [{
+      {
         asset: "game.js",
         find: loadNewsMatch[0],
-        replace: `async function ${loadNewsMatch[1]}(e,t,n){try{t&&${loadNewsMatch[2]}}catch{}try{let i=await fetch(\`/changelog.json\`,{cache:\`no-store\`,signal:AbortSignal.timeout(8e3)});if(!i.ok)return;let o=(await i.json()).versions??[];if(!o.length)return;let l=o[0],a=${loadNewsMatch[4]}((l.changes??[]).map(e=>e.title),l.version||t);if(!a)return;e.innerHTML=a,n.classList.add(\`has-news\`)}catch{}}`,
+        replace: loadNewsMatch[0].includes("fetch(`/changelog.json`")
+          ? `async function ${loadNewsMatch[1]}(e,t,n){try{t&&${loadNewsMatch[2]}}catch{}try{let i=await fetch(\`/changelog.json\`,{cache:\`no-store\`,signal:AbortSignal.timeout(8e3)});if(!i.ok)return;let o=(await i.json()).versions??[];if(!o.length)return;let l=o[0],a=${loadNewsMatch[4]}((l.changes??[]).map(e=>e.title),l.version||t);if(!a)return;e.innerHTML=a,n.classList.add(\`has-news\`)}catch{}}`
+          : `async function ${loadNewsMatch[1]}(e,t,n){try{t&&${loadNewsMatch[2]}}catch{}try{let d=await ${loadNewsMatch[4]}({signal:AbortSignal.timeout(3e3)}).catch(async()=>{let r=await fetch(\`/changelog.json\`,{cache:\`no-store\`});return r.ok?await r.json():null}),i=(d?.versions??[])[0];if(!i)return;let a=${loadNewsMatch[3]}((i.changes??[]).map(e=>e.title),i.version||t);if(!a)return;e.innerHTML=a,n.classList.add(\`has-news\`)}catch{}}`,
         expected: 1,
-      }] : []),
+      },
       // Auto-follow after order: return Pokémon to follow 3s after finishing spot/obstacle order and becoming idle
       {
         asset: "names.js",
