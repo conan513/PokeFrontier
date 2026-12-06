@@ -2,70 +2,153 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { root } from "../config.js";
-import { rooms, users, saves, worldEdits, safetyRules, letters, worldEvents, stalls, reports, matchmakingQueue, sbases, tales, boards, saveMap, worldWarmStatus, characters, inflightAssets, friends, guilds, economy, activeParties, tourneys } from "../state.js";
+import { rooms, users, saves, worldEdits, safetyRules, letters, worldEvents, stalls, reports, matchmakingQueue, sbases, tales, boards, saveMap, worldWarmStatus, characters, inflightAssets, friends, guilds, economy, activeParties, tourneys, charFactions, charQuests } from "../state.js";
 import { json, auth, calendarEvents, setWeather, isStaff } from "../utils.js";
 import { notifyPlayer, broadcastToRoom } from "../rooms.js";
 import { canAccessLocalRomSource } from "../local-rom-access.js";
 import { upstreamAsset } from "../assets.js";
 
 let cachedBuildInfo = null;
-let cachedLeaders = null;
-const LEADERS_CACHE_MS = 5 * 60_000;
 
-function validateLeaderboards(value) {
-  if (!value || typeof value !== "object" || !Array.isArray(value.groups) || value.groups.length > 16) {
-    throw new Error("Invalid leaderboard response");
-  }
-  const groups = value.groups.map((group) => {
-    if (!group || typeof group.id !== "string" || typeof group.name !== "string" || !Array.isArray(group.boards) || group.boards.length > 32) {
-      throw new Error("Invalid leaderboard group");
-    }
-    return {
-      id: group.id.slice(0, 80),
-      name: group.name.slice(0, 100),
-      boards: group.boards.map((board) => {
-        if (!board || typeof board.id !== "string" || typeof board.name !== "string" || !Array.isArray(board.rows) || board.rows.length > 100) {
-          throw new Error("Invalid leaderboard board");
-        }
-        return {
-          id: board.id.slice(0, 80),
-          name: board.name.slice(0, 100),
-          unit: typeof board.unit === "string" ? board.unit.slice(0, 40) : "",
-          rows: board.rows.map((row) => {
-            if (!row || typeof row.name !== "string" || !Number.isFinite(row.value)) {
-              throw new Error("Invalid leaderboard row");
-            }
-            return {
-              name: row.name.slice(0, 100),
-              value: row.value,
-              ...(typeof row.note === "string" ? { note: row.note.slice(0, 120) } : {}),
-            };
-          }),
-        };
-      }),
-    };
-  });
-  return { ...(Number.isFinite(value.at) ? { at: value.at } : {}), groups };
+function leaderboardRows(entries) {
+  return entries
+    .filter((entry) => entry && typeof entry.name === "string" && entry.name && Number.isFinite(entry.value))
+    .sort((a, b) => b.value - a.value || a.name.localeCompare(b.name))
+    .slice(0, 25)
+    .map(({ name, value, note }) => ({
+      name: name.slice(0, 100),
+      value,
+      ...(typeof note === "string" ? { note: note.slice(0, 120) } : {}),
+    }));
 }
 
-async function getLeaderboards() {
-  if (cachedLeaders && Date.now() - cachedLeaders.at < LEADERS_CACHE_MS) return cachedLeaders.value;
-  try {
-    const response = await fetch("https://pokem.onl/api/leaders", {
-      headers: { "user-agent": "Mozilla/5.0" },
-      signal: AbortSignal.timeout(8000),
-    });
-    if (!response.ok) throw new Error(`Upstream returned HTTP ${response.status}`);
-    const value = validateLeaderboards(await response.json());
-    cachedLeaders = { at: Date.now(), value };
-    return value;
-  } catch (error) {
-    if (cachedLeaders) {
-      console.warn("[LEADERS] Upstream unavailable; serving cached leaderboard data:", error.message);
-      return cachedLeaders.value;
+function localLeaderboards() {
+  const trainers = [];
+  const dexCaught = [];
+  const dexSeen = [];
+  const rankedByFormat = new Map();
+  const towerById = new Map();
+  const factionById = new Map();
+  const guildMembers = new Map();
+  const titleCounts = [];
+
+  for (const [charId, char] of characters) {
+    if (!char || typeof char.name !== "string" || !char.name) continue;
+    const save = saves.get(`${charId}:MAIN`) ?? saves.get(charId);
+    const data = save?.data && typeof save.data === "object" ? save.data : {};
+    const progress = data.progress && typeof data.progress === "object" ? data.progress : {};
+    const countUnique = (list) => Array.isArray(list)
+      ? new Set(list
+        .map((entry) => entry && typeof entry === "object" ? entry.national ?? entry.id : entry)
+        .filter((entry) => entry !== null && entry !== undefined)
+        .map(String)).size
+      : 0;
+    const caught = countUnique(progress.caught);
+    const seen = countUnique(progress.seen);
+    if (caught > 0) dexCaught.push({ name: char.name, value: caught });
+    if (seen > 0) dexSeen.push({ name: char.name, value: seen });
+
+    const level = Number(data.trainerLevel);
+    if (Number.isFinite(level) && level > 0) trainers.push({ name: char.name, value: level });
+
+    const unlockedTitles = Array.isArray(charQuests.get(charId)?.unlocks)
+      ? charQuests.get(charId).unlocks.filter((unlock) => typeof unlock === "string" && unlock.startsWith("title.")).length
+      : 0;
+    if (unlockedTitles > 0) titleCounts.push({ name: char.name, value: unlockedTitles });
+
+    const ratings = char.ratings && typeof char.ratings === "object" ? char.ratings : {};
+    for (const [format, result] of Object.entries(ratings)) {
+      if (!result || typeof result !== "object") continue;
+      const elo = Number(result.elo);
+      if (!Number.isFinite(elo)) continue;
+      const wins = Math.max(0, Number(result.wins) || 0);
+      const losses = Math.max(0, Number(result.losses) || 0);
+      const baseline = format === "standard" ? 1200 : 1000;
+      if (wins + losses === 0 && elo === baseline) continue;
+      const rows = rankedByFormat.get(format) ?? [];
+      rows.push({ name: char.name, value: elo, ...(wins + losses > 0 ? { note: `${wins + losses} games` } : {}) });
+      rankedByFormat.set(format, rows);
     }
-    throw error;
+
+    const towerBest = progress.tower?.best;
+    if (towerBest && typeof towerBest === "object" && !Array.isArray(towerBest)) {
+      for (const [towerId, bestValue] of Object.entries(towerBest)) {
+        const value = Number(bestValue);
+        if (!Number.isFinite(value) || value <= 0) continue;
+        const rows = towerById.get(towerId) ?? [];
+        rows.push({ name: char.name, value });
+        towerById.set(towerId, rows);
+      }
+    }
+
+    const faction = charFactions.get(charId);
+    if (typeof faction?.faction === "string" && faction.faction && Number.isFinite(Number(faction.standing))) {
+      const rows = factionById.get(faction.faction) ?? [];
+      rows.push({ name: char.name, value: Number(faction.standing) });
+      factionById.set(faction.faction, rows);
+    }
+
+    const guild = guilds.get(charId)?.guild;
+    const guildName = typeof guild === "string" ? guild : guild?.name;
+    if (typeof guildName === "string" && guildName.trim()) {
+      const members = guildMembers.get(guildName.trim()) ?? [];
+      members.push(char.name);
+      guildMembers.set(guildName.trim(), members);
+    }
   }
+
+  const formatLabel = (format) => ({
+    standard: "Open Level 50",
+    doubles: "Doubles",
+    tower: "Tower",
+    frontier: "Frontier",
+  }[format] ?? format.replace(/[-_]/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase()));
+  const knownFormats = new Set(["standard", ...rankedByFormat.keys()]);
+  const rankedBoards = [...knownFormats].map((format) => ({
+    id: format,
+    name: formatLabel(format),
+    unit: "rating",
+    rows: leaderboardRows(rankedByFormat.get(format) ?? []),
+  }));
+  const towerIds = new Set(["battle-tower", ...towerById.keys()]);
+  const towerBoards = [...towerIds].map((towerId) => ({
+    id: towerId,
+    name: towerId.replace(/[-_]/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase()),
+    unit: "streak",
+    rows: leaderboardRows(towerById.get(towerId) ?? []),
+  }));
+  const factionIds = new Set(["league", ...factionById.keys()]);
+  const factionBoards = [...factionIds].map((factionId) => ({
+    id: factionId,
+    name: factionId.replace(/[-_]/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase()),
+    unit: "pts",
+    rows: leaderboardRows(factionById.get(factionId) ?? []),
+  }));
+  const guildRows = [...guildMembers.entries()].map(([name, members]) => ({
+    name,
+    value: members.length,
+    note: `${members.length} members`,
+  }));
+
+  return {
+    at: Date.now(),
+    groups: [
+      { id: "dex", name: "Pokédex", boards: [
+        { id: "caught", name: "Species caught", unit: "species", rows: leaderboardRows(dexCaught) },
+        { id: "seen", name: "Species seen", unit: "species", rows: leaderboardRows(dexSeen) },
+      ] },
+      { id: "ranked", name: "Ranked", boards: rankedBoards },
+      { id: "tower", name: "Tower", boards: towerBoards },
+      { id: "factions", name: "Factions", boards: factionBoards },
+      { id: "trainers", name: "Trainers", boards: [
+        { id: "level", name: "Trainer level", unit: "Lv", rows: leaderboardRows(trainers) },
+        { id: "titles", name: "Titles owned", unit: "titles", rows: leaderboardRows(titleCounts) },
+      ] },
+      { id: "guilds", name: "Guilds", boards: [
+        { id: "members", name: "Members", unit: "members", rows: leaderboardRows(guildRows) },
+      ] },
+    ],
+  };
 }
 
 function getClientBuildInfo() {
@@ -164,12 +247,7 @@ export async function handleWorldRoutes(req, res, url, body) {
   }
 
   if (url.pathname === "/api/leaders" && req.method === "GET") {
-    try {
-      json(res, 200, await getLeaderboards());
-    } catch (error) {
-      console.warn("[LEADERS] Could not load upstream leaderboard data:", error.message);
-      json(res, 502, { ok: false, error: "leaderboards_unavailable" });
-    }
+    json(res, 200, localLeaderboards());
     return;
   }
 

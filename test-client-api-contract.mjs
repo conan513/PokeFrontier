@@ -12,7 +12,7 @@ process.chdir(tempDir);
 let server;
 try {
   const { requestListener } = await import(new URL("./server/routes/index.js", import.meta.url));
-  const { mailQueue, rooms, staffBoard, staffServerCaps, users } =
+  const { mailQueue, rooms, staffBoard, staffServerCaps, users, characters, saves, charQuests, charFactions, guilds } =
     await import(new URL("./server/state.js", import.meta.url));
   const { presenceSockets } = await import(new URL("./server/rooms.js", import.meta.url));
   const { handleWebSocketMessage } = await import(new URL("./server/ws/handlers.js", import.meta.url));
@@ -47,38 +47,55 @@ try {
   assert.equal((await request("/api/email", "POST", { email: "contract@example.com" }, token)).status, 503);
   assert.equal((await request("/api/reset/request", "POST", { name: username })).status, 503);
 
+  const leaderCharId = `leader-contract-${Date.now()}`;
+  characters.set(leaderCharId, {
+    id: leaderCharId, user: username, name: "Local Contract Trainer",
+    ratings: { standard: { elo: 1425, wins: 3, losses: 1, streak: 2 } },
+  });
+  saves.set(`${leaderCharId}:MAIN`, {
+    data: {
+      trainerLevel: 12,
+      progress: {
+        caught: [1, 25, 25],
+        seen: [1, 2, 25],
+        tower: { best: { "battle-tower": 7 } },
+      },
+    },
+  });
+  charQuests.set(leaderCharId, { unlocks: ["title.pokedex_bearer", "dex"] });
+  charFactions.set(leaderCharId, { faction: "league", standing: 250 });
+  guilds.set(leaderCharId, { guild: "Contract Guild" });
   const originalFetch = globalThis.fetch;
-  let leaderFetches = 0;
+  let externalLeaderFetches = 0;
   globalThis.fetch = async (url, options) => {
-    if (url !== "https://pokem.onl/api/leaders") return originalFetch(url, options);
-    assert.equal(url, "https://pokem.onl/api/leaders");
-    assert.ok(options.signal);
-    leaderFetches++;
-    return {
-      ok: true,
-      json: async () => ({
-        at: Date.now(),
-        groups: [{
-          id: "ranked",
-          name: "Ranked",
-          boards: [{
-            id: "open",
-            name: "Open Level 50",
-            unit: "rating",
-            rows: [{ name: "Contract Trainer", value: 1200, note: "1 games" }],
-          }],
-        }],
-      }),
-    };
+    if (String(url).startsWith(origin)) return originalFetch(url, options);
+    externalLeaderFetches++;
+    throw new Error(`Unexpected external leaderboard request: ${url}`);
   };
   try {
     const leaders = await request("/api/leaders");
     assert.equal(leaders.status, 200);
-    assert.equal(leaders.body.groups[0].boards[0].rows[0].name, "Contract Trainer");
-    assert.equal((await request("/api/leaders")).body.groups.length, 1);
-    assert.equal(leaderFetches, 1, "leaderboard endpoint should cache successful responses");
+    const groups = leaders.body.groups;
+    const board = (groupId, boardId) => groups.find((group) => group.id === groupId).boards.find((item) => item.id === boardId);
+    assert.equal(board("dex", "caught").rows[0].name, "Local Contract Trainer");
+    assert.equal(board("dex", "caught").rows[0].value, 2, "duplicate species should count once");
+    assert.equal(board("dex", "seen").rows[0].value, 3);
+    assert.deepEqual(board("ranked", "standard").rows[0], {
+      name: "Local Contract Trainer", value: 1425, note: "4 games",
+    });
+    assert.equal(board("tower", "battle-tower").rows[0].value, 7);
+    assert.equal(board("factions", "league").rows[0].value, 250);
+    assert.equal(board("trainers", "level").rows[0].value, 12);
+    assert.equal(board("trainers", "titles").rows[0].value, 1);
+    assert.equal(board("guilds", "members").rows[0].name, "Contract Guild");
+    assert.equal(externalLeaderFetches, 0, "leaderboard endpoint must not fetch upstream data");
   } finally {
     globalThis.fetch = originalFetch;
+    characters.delete(leaderCharId);
+    saves.delete(`${leaderCharId}:MAIN`);
+    charQuests.delete(leaderCharId);
+    charFactions.delete(leaderCharId);
+    guilds.delete(leaderCharId);
   }
   assert.deepEqual((await request("/api/parties", "GET", undefined, token)).body.parties, []);
   assert.equal((await request("/api/patreon/link", "POST", {}, token)).status, 501);
