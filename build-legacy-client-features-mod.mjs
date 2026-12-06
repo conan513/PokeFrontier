@@ -253,6 +253,10 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
   const awGradesMatch = aw.match(/\s*<dl class="grades">\$\{([\w$]+)\(c\.stats,c\.focus\)\}<\/dl>/);
   const artClearPortalMatch = game.match(/let r=([\w$]+)\(e,t\);if\(!r\)\{([\w$]+)=!0,([\w$]+)=null;return\}/);
   const artLiftBlockMatch = game.match(/if\(!\(([\w$]+)\(r\)\?!([\w$]+)\(([\w$]+)\(\),r,e,t,([\w$]+)\.moveX,\4\.moveY,([\w$]+)\)\|\|!\5&&([\w$]+):!\5&&!o\)\)\{if\(r\.kind===`lift`\)\{if\(([\w$]+)\|\|!r\.lifts\?\.length\)\{\5=!1;return\}let e=r\.stop===void 0\?([\w$]+)\.key:r\.toMap,t=([\w$]+)\(e,([\w$]+)\(\)\),n=r\.stop\?\?t\.stop,i=r\.lifts\[n\];if\(n>=0&&([\w$]+)\(t,n\)&&\(\5\|\|o\)\)\{let t=r\.stop===void 0\?i\?\{\.\.\.r,toMap:i\.toMap,toX:i\.toX,toZ:i\.toZ\}:null:r;t&&([\w$]+)\(\{\.\.\.t,kind:`stairs`\}\)\.then\(\(\)=>\{r\.stop!==void 0&&\8\.key===e&&([\w$]+)\(e\)\}\);return\}if\(!\5\)return;if\(\5=!1,r\.stop===void 0\)\{\13\(e\);return\}([\w$]+)\(e,r\.stop\)/);
+  const saveCadenceMatch = game.match(/([\w$]+)=9e5,([\w$]+)=6e5,([\w$]+)=6e5,([\w$]+)=3e4,([\w$]+)=15e3,/);
+  const flushIntervalMatch = game.match(/\(`pagehide`,\(\)=>\{for\(let e of this\.dirty\)this\.keepLast\(e\),this\.push\(e,!0,!0\)\}\),setInterval\(\(\)=>this\.flushSaves\(!1\),3e4\)\)/);
+  const saveSyncFlushMatch = game.match(/([\w$]+)\.progress=a,\1\.pos=s,\1\.region=o\.region,\1\.posAt=c,await ([\w$]+)\(([\w$]+),u\),([\w$]+)\.saveChanged\(([\w$]+),u,a\)\}/);
+  const pagehideSaveMatch = game.match(/addEventListener\(`pagehide`,\(\)=>void ([\w$]+)\(\)\),document\.addEventListener\(`visibilitychange`,\(\)=>\{document\.hidden&&\1\(\)\.then\(\(\)=>([\w$]+)\.flushSaves\(!0\)\)\}\)/);
 
   // Detect any quest pickup items buried/cliffed by an older baked `world-<region>.json` overlay
   const staleWorldBoxes = { "world-mt-silver": [[682, 735, 679, 730]] };
@@ -341,6 +345,7 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
     partyExpFracMatch, partySummaryLvMatch, partySummaryExpMatch, pokeboxClassHeadMatch, pokeboxAvgLvMatch, pokeboxCardLvMatch, pokeboxGridLvMatch, pokeboxDetailLvMatch, pokeboxSlotLvMatch, pokeboxSwapLvMatch, pokeboxHostIctMatch, pokeboxViewerQctMatch,
     awHudLvMatch, awCardL8Match, awCardKreMatch, awCardHeaderZ8Match, awPopExpMatch, awPopExpTextMatch, partyCrownNoteMatch, pokeboxHeldMatch, awGradesMatch,
     artClearPortalMatch, artLiftBlockMatch,
+    saveCadenceMatch, flushIntervalMatch, saveSyncFlushMatch, pagehideSaveMatch,
   }).filter(([, v]) => !v).map(([k]) => k);
   if (missingGame.length) {
     throw new Error(`Could not detect game.js anchors for legacy-client-features: ${missingGame.join(", ")}`);
@@ -1555,10 +1560,35 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
       {
         asset: "game.js",
         find: artLiftBlockMatch[0],
-        replace: (()=>{
-          const [ , b0V, ileV, S0V, moveV, h0V, underV, qV, placeV, agV, wvV, bieV, pitV, ertV, trtV ] = artLiftBlockMatch;
+        replace: (() => {
+          const [, b0V, ileV, S0V, moveV, h0V, underV, qV, placeV, agV, wvV, bieV, pitV, ertV, trtV] = artLiftBlockMatch;
           return `let _lw=r.kind===\`lift\`&&!${qV}&&globalThis.__pfLiftWait===r;if(r.kind===\`lift\`&&!${qV}&&r.lifts?.length){let _lc=r.stop===void 0?${placeV}.key:r.toMap,_ls=${agV}(_lc,${wvV}()),_ln=r.stop??_ls.stop;(_ln<0||!${bieV}(_ls,_ln))&&(globalThis.__pfLiftWait=r,_lw=!0)}if(!(${b0V}(r)?!${ileV}(${S0V}(),r,e,t,${moveV}.moveX,${moveV}.moveY,${h0V})||!${h0V}&&${underV}:!${h0V}&&!o&&!_lw)){if(r.kind===\`lift\`){if(${qV}||!r.lifts?.length){${h0V}=!1,globalThis.__pfLiftWait=null;return}let e=r.stop===void 0?${placeV}.key:r.toMap,t=${agV}(e,${wvV}()),n=r.stop??t.stop,i=r.lifts[n];if(n>=0&&${bieV}(t,n)&&(${h0V}||o||globalThis.__pfLiftWait===r)){globalThis.__pfLiftWait=null;let t=r.stop===void 0?i?{...r,toMap:i.toMap,toX:i.toX,toZ:i.toZ}:null:r;t&&${pitV}({...t,kind:\`stairs\`}).then(()=>{r.stop!==void 0&&${placeV}.key===e&&${ertV}(e)});return}if(!${h0V})return;if(${h0V}=!1,r.stop===void 0){${ertV}(e);return}globalThis.__pfLiftWait=r,${trtV}(e,r.stop)`;
         })(),
+        expected: 1,
+      },
+      // 1-minute local cloud-save cadence + synchronous pagehide keepLast flush
+      {
+        asset: "game.js",
+        find: saveCadenceMatch[0],
+        replace: `${saveCadenceMatch[1]}=9e5,${saveCadenceMatch[2]}=6e4,${saveCadenceMatch[3]}=6e4,${saveCadenceMatch[4]}=3e4,${saveCadenceMatch[5]}=15e3,`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: flushIntervalMatch[0],
+        replace: `(\`pagehide\`,()=>{}),setInterval(()=>this.flushSaves(!1),3e4))`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: saveSyncFlushMatch[0],
+        replace: `${saveSyncFlushMatch[1]}.progress=a,${saveSyncFlushMatch[1]}.pos=s,${saveSyncFlushMatch[1]}.region=o.region,${saveSyncFlushMatch[1]}.posAt=c,${saveSyncFlushMatch[4]}.saveChanged(${saveSyncFlushMatch[5]},u,a),await ${saveSyncFlushMatch[2]}(${saveSyncFlushMatch[3]},u)}`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: pagehideSaveMatch[0],
+        replace: `addEventListener(\`pagehide\`,()=>{${pagehideSaveMatch[1]}(\`full\`);for(let _e of ${pagehideSaveMatch[2]}.dirty)${pagehideSaveMatch[2]}.keepLast(_e),${pagehideSaveMatch[2]}.push(_e,!0,!0)}),document.addEventListener(\`visibilitychange\`,()=>{document.hidden&&${pagehideSaveMatch[1]}().then(()=>${pagehideSaveMatch[2]}.flushSaves(!0))})`,
         expected: 1,
       },
     ],

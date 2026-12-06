@@ -1100,6 +1100,30 @@
 			"find": "if(!(V1(r)?!lle(U1(),r,e,t,V.moveX,V.moveY,P1)||!P1&&I1:!P1&&!o)){if(r.kind===`lift`){if(q||!r.lifts?.length){P1=!1;return}let e=r.stop===void 0?L.key:r.toMap,t=rg(e,Iy()),n=r.stop??t.stop,i=r.lifts[n];if(n>=0&&jie(t,n)&&(P1||o)){let t=r.stop===void 0?i?{...r,toMap:i.toMap,toX:i.toX,toZ:i.toZ}:null:r;t&&H0({...t,kind:`stairs`}).then(()=>{r.stop!==void 0&&L.key===e&&B1(e)});return}if(!P1)return;if(P1=!1,r.stop===void 0){B1(e);return}z1(e,r.stop)",
 			"replace": "let _lw=r.kind===`lift`&&!q&&globalThis.__pfLiftWait===r;if(r.kind===`lift`&&!q&&r.lifts?.length){let _lc=r.stop===void 0?L.key:r.toMap,_ls=rg(_lc,Iy()),_ln=r.stop??_ls.stop;(_ln<0||!jie(_ls,_ln))&&(globalThis.__pfLiftWait=r,_lw=!0)}if(!(V1(r)?!lle(U1(),r,e,t,V.moveX,V.moveY,P1)||!P1&&I1:!P1&&!o&&!_lw)){if(r.kind===`lift`){if(q||!r.lifts?.length){P1=!1,globalThis.__pfLiftWait=null;return}let e=r.stop===void 0?L.key:r.toMap,t=rg(e,Iy()),n=r.stop??t.stop,i=r.lifts[n];if(n>=0&&jie(t,n)&&(P1||o||globalThis.__pfLiftWait===r)){globalThis.__pfLiftWait=null;let t=r.stop===void 0?i?{...r,toMap:i.toMap,toX:i.toX,toZ:i.toZ}:null:r;t&&H0({...t,kind:`stairs`}).then(()=>{r.stop!==void 0&&L.key===e&&B1(e)});return}if(!P1)return;if(P1=!1,r.stop===void 0){B1(e);return}globalThis.__pfLiftWait=r,z1(e,r.stop)",
 			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "wke=9e5,Tke=6e5,Eke=6e5,qy=3e4,Dke=15e3,",
+			"replace": "wke=9e5,Tke=6e4,Eke=6e4,qy=3e4,Dke=15e3,",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "(`pagehide`,()=>{for(let e of this.dirty)this.keepLast(e),this.push(e,!0,!0)}),setInterval(()=>this.flushSaves(!1),3e4))",
+			"replace": "(`pagehide`,()=>{}),setInterval(()=>this.flushSaves(!1),3e4))",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "W$.progress=a,W$.pos=s,W$.region=o.region,W$.posAt=c,await Nje(f$,u),G.saveChanged(xe,u,a)}",
+			"replace": "W$.progress=a,W$.pos=s,W$.region=o.region,W$.posAt=c,G.saveChanged(xe,u,a),await Nje(f$,u)}",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "addEventListener(`pagehide`,()=>void V$()),document.addEventListener(`visibilitychange`,()=>{document.hidden&&V$().then(()=>G.flushSaves(!0))})",
+			"replace": "addEventListener(`pagehide`,()=>{V$(`full`);for(let _e of G.dirty)G.keepLast(_e),G.push(_e,!0,!0)}),document.addEventListener(`visibilitychange`,()=>{document.hidden&&V$().then(()=>G.flushSaves(!0))})",
+			"expected": 1
 		}
 	]
 }

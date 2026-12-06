@@ -290,6 +290,9 @@ try {
     assert.match(genGame, /roomTarget\(_forBeacon=!1\)\{let e=this\.h\.place\(\);/);
     assert.ok(genGame.includes("let _rt=this.roomTarget(!0);return _rt&&t.push(_rt),t"));
     assert.ok(genGame.includes("if(_forBeacon&&ids.some(x=>b.mark(x)))return null"));
+    assert.match(genGame, /=9e5,[\w$]+=6e4,[\w$]+=6e4,[\w$]+=3e4,[\w$]+=15e3,/);
+    assert.match(genGame, /setInterval\(\(\)=>this\.flushSaves\(!1\),3e4\)/);
+    assert.match(genGame, /addEventListener\(`pagehide`,\(\)=>\{[\w$]+\(`full`\);for\(let _e of [\w$]+\.dirty\)/);
     assert.match(genGame, /epicPart\(e\.quest,e\.stage,e\.part\),[\w$]+\.book\.epicRetry\?\.\(\)/);
     assert.match(genGame, /mirror:\(\)=>null,playsOnline:\(\)=>!1/);
     assert.match(genGame, /epics\.get\(`kanto-tower-rival`\)\?\.stage===`streak`/);
