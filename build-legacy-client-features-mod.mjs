@@ -257,6 +257,10 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
   const flushIntervalMatch = game.match(/\(`pagehide`,\(\)=>\{for\(let e of this\.dirty\)this\.keepLast\(e\),this\.push\(e,!0,!0\)\}\),setInterval\(\(\)=>this\.flushSaves\(!1\),3e4\)\)/);
   const saveSyncFlushMatch = game.match(/([\w$]+)\.progress=a,\1\.pos=s,\1\.region=o\.region,\1\.posAt=c,await ([\w$]+)\(([\w$]+),u\),([\w$]+)\.saveChanged\(([\w$]+),u,a\)\}/);
   const pagehideSaveMatch = game.match(/addEventListener\(`pagehide`,\(\)=>void ([\w$]+)\(\)\),document\.addEventListener\(`visibilitychange`,\(\)=>\{document\.hidden&&\1\(\)\.then\(\(\)=>([\w$]+)\.flushSaves\(!0\)\)\}\)/);
+  const liftSpeedMatch = names.match(/var ([\w$]+)=\{from:0,t0:0,stops:\[\]\},([\w$]+)=2400,([\w$]+)=4e3,([\w$]+)=400;/);
+  const liftStateAckMatch = game.match(/([\w$]+)=new Map,([\w$]+)=\(e,t\)=>\{\1\.set\(e,t\)\},([\w$]+)=\(e,t,n\)=>\{\1\.set\(e,([\w$]+)\(\1\.get\(e\)\?\?([\w$]+),t,n\)\)\}/);
+  const liftCallZ1Match = game.match(/function ([\w$]+)\(e,t\)\{([\w$]+)\.liftCall\(e,t\)\|\|([\w$]+)\(e,t,([\w$]+)\(\)\)\}/);
+  const liftWaitBannerMatch = game.match(/r\.stop!==void 0\)\{let e=a\.stop===r\.stop\?a\.doors:0;this\.nearest\(r\)\?\.set\(e\),o&&e>0&&!\(o\.stop===r\.stop&&o\.doors>0\)&&\(this\.host\.play\(([\w$]+)\.chime,\{x:r\.x,z:r\.z\}\),this\.host\.play\(\1\.doors,\{x:r\.x,z:r\.z\}\)\);continue\}/);
 
   // Detect any quest pickup items buried/cliffed by an older baked `world-<region>.json` overlay
   const staleWorldBoxes = { "world-mt-silver": [[682, 735, 679, 730]] };
@@ -346,6 +350,7 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
     awHudLvMatch, awCardL8Match, awCardKreMatch, awCardHeaderZ8Match, awPopExpMatch, awPopExpTextMatch, partyCrownNoteMatch, pokeboxHeldMatch, awGradesMatch,
     artClearPortalMatch, artLiftBlockMatch,
     saveCadenceMatch, flushIntervalMatch, saveSyncFlushMatch, pagehideSaveMatch,
+    liftSpeedMatch, liftStateAckMatch, liftCallZ1Match, liftWaitBannerMatch,
   }).filter(([, v]) => !v).map(([k]) => k);
   if (missingGame.length) {
     throw new Error(`Could not detect game.js anchors for legacy-client-features: ${missingGame.join(", ")}`);
@@ -1589,6 +1594,31 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
         asset: "game.js",
         find: pagehideSaveMatch[0],
         replace: `addEventListener(\`pagehide\`,()=>{${pagehideSaveMatch[1]}(\`full\`);for(let _e of ${pagehideSaveMatch[2]}.dirty)${pagehideSaveMatch[2]}.keepLast(_e),${pagehideSaveMatch[2]}.push(_e,!0,!0)}),document.addEventListener(\`visibilitychange\`,()=>{document.hidden&&${pagehideSaveMatch[1]}().then(()=>${pagehideSaveMatch[2]}.flushSaves(!0))})`,
+        expected: 1,
+      },
+      // Faster elevator travel (800ms/floor matching server), server-ack fallback, and live floor readout while waiting
+      {
+        asset: "names.js",
+        find: liftSpeedMatch[0],
+        replace: `var ${liftSpeedMatch[1]}={from:0,t0:0,stops:[]},${liftSpeedMatch[2]}=800,${liftSpeedMatch[3]}=4e3,${liftSpeedMatch[4]}=400;`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: liftStateAckMatch[0],
+        replace: `${liftStateAckMatch[1]}=new Map,${liftStateAckMatch[2]}=(e,t)=>{${liftStateAckMatch[1]}.set(e,t),(globalThis.__pfLiftAckAt??=new Map).set(e,Date.now())},${liftStateAckMatch[3]}=(e,t,n)=>{${liftStateAckMatch[1]}.set(e,${liftStateAckMatch[4]}(${liftStateAckMatch[1]}.get(e)??${liftStateAckMatch[5]},t,n))}`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: liftCallZ1Match[0],
+        replace: `function ${liftCallZ1Match[1]}(e,t){let _r=Date.now();if(${liftCallZ1Match[2]}.liftCall(e,t)){setTimeout(()=>{(globalThis.__pfLiftAckAt?.get(e)??0)<_r&&${liftCallZ1Match[3]}(e,t,${liftCallZ1Match[4]}())},500)}else ${liftCallZ1Match[3]}(e,t,${liftCallZ1Match[4]}())}`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: liftWaitBannerMatch[0],
+        replace: `r.stop!==void 0){let e=a.stop===r.stop?a.doors:0;this.nearest(r)?.set(e),o&&e>0&&!(o.stop===r.stop&&o.doors>0)&&(this.host.play(${liftWaitBannerMatch[1]}.chime,{x:r.x,z:r.z}),this.host.play(${liftWaitBannerMatch[1]}.doors,{x:r.x,z:r.z}));if(globalThis.__pfLiftWait===r&&a.moving){let s=Math.max(0,Math.min(r.lifts.length-1,Math.round(a.pos)));n=\`Elevator · \${r.lifts[s].label.split(\` \`)[0]}\${a.dir>0?\` ▲\`:\` ▼\`} → \${r.lifts[r.stop]?.label.split(\` \`)[0]??\`\`}\`}continue}`,
         expected: 1,
       },
     ],

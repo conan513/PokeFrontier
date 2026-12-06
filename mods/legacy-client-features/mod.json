@@ -1124,6 +1124,30 @@
 			"find": "addEventListener(`pagehide`,()=>void V$()),document.addEventListener(`visibilitychange`,()=>{document.hidden&&V$().then(()=>G.flushSaves(!0))})",
 			"replace": "addEventListener(`pagehide`,()=>{V$(`full`);for(let _e of G.dirty)G.keepLast(_e),G.push(_e,!0,!0)}),document.addEventListener(`visibilitychange`,()=>{document.hidden&&V$().then(()=>G.flushSaves(!0))})",
 			"expected": 1
+		},
+		{
+			"asset": "names.js",
+			"find": "var Yae={from:0,t0:0,stops:[]},C3=2400,Xae=4e3,Zae=400;",
+			"replace": "var Yae={from:0,t0:0,stops:[]},C3=800,Xae=4e3,Zae=400;",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "ng=new Map,cTe=(e,t)=>{ng.set(e,t)},lTe=(e,t,n)=>{ng.set(e,ose(ng.get(e)??tpe,t,n))}",
+			"replace": "ng=new Map,cTe=(e,t)=>{ng.set(e,t),(globalThis.__pfLiftAckAt??=new Map).set(e,Date.now())},lTe=(e,t,n)=>{ng.set(e,ose(ng.get(e)??tpe,t,n))}",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "function z1(e,t){G.liftCall(e,t)||lTe(e,t,Iy())}",
+			"replace": "function z1(e,t){let _r=Date.now();if(G.liftCall(e,t)){setTimeout(()=>{(globalThis.__pfLiftAckAt?.get(e)??0)<_r&&lTe(e,t,Iy())},500)}else lTe(e,t,Iy())}",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "r.stop!==void 0){let e=a.stop===r.stop?a.doors:0;this.nearest(r)?.set(e),o&&e>0&&!(o.stop===r.stop&&o.doors>0)&&(this.host.play(ig.chime,{x:r.x,z:r.z}),this.host.play(ig.doors,{x:r.x,z:r.z}));continue}",
+			"replace": "r.stop!==void 0){let e=a.stop===r.stop?a.doors:0;this.nearest(r)?.set(e),o&&e>0&&!(o.stop===r.stop&&o.doors>0)&&(this.host.play(ig.chime,{x:r.x,z:r.z}),this.host.play(ig.doors,{x:r.x,z:r.z}));if(globalThis.__pfLiftWait===r&&a.moving){let s=Math.max(0,Math.min(r.lifts.length-1,Math.round(a.pos)));n=`Elevator · ${r.lifts[s].label.split(` `)[0]}${a.dir>0?` ▲`:` ▼`} → ${r.lifts[r.stop]?.label.split(` `)[0]??``}`}continue}",
+			"expected": 1
 		}
 	]
 }

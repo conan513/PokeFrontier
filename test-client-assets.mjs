@@ -294,6 +294,7 @@ try {
     assert.match(genGame, /setInterval\(\(\)=>this\.flushSaves\(!1\),3e4\)/);
     assert.match(genGame, /addEventListener\(`pagehide`,\(\)=>\{[\w$]+\(`full`\);for\(let _e of [\w$]+\.dirty\)/);
     assert.ok(genGame.includes("_w.ride?.on||_w.ride?.behind)return;"), "Auto-battle should pause while riding a mount");
+    assert.ok(genGame.includes("__pfLiftAckAt"), "Lift should fall back to local schedule if server does not ack");
     assert.match(genGame, /epicPart\(e\.quest,e\.stage,e\.part\),[\w$]+\.book\.epicRetry\?\.\(\)/);
     assert.match(genGame, /mirror:\(\)=>null,playsOnline:\(\)=>!1/);
     assert.match(genGame, /epics\.get\(`kanto-tower-rival`\)\?\.stage===`streak`/);
@@ -329,6 +330,7 @@ try {
     assert.match(genGame, /menus\.capOverNote/);
     assert.match(genGame, /menus\.capAtNote/);
     assert.match(genGame, /__pfLiftWait/);
+    assert.match(genNames, /=800,[\w$]+=4e3,[\w$]+=400;/);
     assert.match(genAw, /hud\.capOverNote/);
     assert.match(genAw, /hud\.capAtNote/);
     // Extract and unit-test runtime gymCap / applyCap / syncCap / trueLevel logic directly

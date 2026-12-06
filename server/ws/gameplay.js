@@ -34,7 +34,7 @@ function getNormalizedFactionRec(charId) {
 
 let nextFireId = 1;
 
-const LIFT_TRAVEL_MS = 2400;
+const LIFT_TRAVEL_MS = 800;
 const LIFT_DWELL_MS = 4000;
 const LIFT_REOPEN_THRESHOLD_MS = 400;
 
@@ -547,10 +547,17 @@ function processGameplay(ctx, message) {
         const next = stepLiftState(liftStates.get(car), stop, Date.now());
         liftStates.set(car, next);
         const liftPayload = JSON.stringify({ t: "lift", id, car, stop, from: next.from, t0: next.t0, stops: next.stops });
+        const sentSockets = new Set();
         for (const rMap of rooms.values()) {
           for (const member of rMap.values()) {
-            if (member.ws.readyState === WebSocket.OPEN) member.ws.send(liftPayload);
+            if (member.ws?.readyState === WebSocket.OPEN && !sentSockets.has(member.ws)) {
+              sentSockets.add(member.ws);
+              member.ws.send(liftPayload);
+            }
           }
+        }
+        if (ws?.readyState === WebSocket.OPEN && !sentSockets.has(ws)) {
+          ws.send(liftPayload);
         }
         return;
       }
