@@ -23,14 +23,14 @@
 		},
 		{
 			"asset": "game.js",
-			"find": "function M8e(){let e=!!R.formal?.duel;",
-			"replace": "var legacyBattleHpRoot=document.createElement(`div`),legacyBattleHpTags=new Map;legacyBattleHpRoot.id=`legacy-battle-hp-tags`;legacyBattleHpRoot.style.cssText=`position:fixed;inset:0;z-index:31;pointer-events:none;overflow:hidden`;document.body.appendChild(legacyBattleHpRoot);function updateBattleHpOverlay(){if(!M.get(`battleHpBars`)||R.battle<0&&!R.nFoes){legacyBattleHpRoot.hidden=!0;legacyBattleHpTags.clear();legacyBattleHpRoot.replaceChildren();return}legacyBattleHpRoot.hidden=!1;let e=new Set(R.party);for(let t of R.foes.subarray(0,R.nFoes))e.add(t);let t=new Set;for(let n of e){if(n<=0||n>=R.count||!R.alive[n]||R.inBall[n]||R.dying[n]||R.kind[n]<2)continue;let r=legacyBattleHpTags.get(n);if(!r){let e=document.createElement(`div`),t=document.createElement(`i`);e.style.cssText=`position:absolute;left:0;top:0;width:48px;height:8px;box-sizing:border-box;border:2px solid #fff;border-radius:4px;background:#17121f;box-shadow:0 1px 3px #000;overflow:hidden;transform:translate(-50%,-100%)`;t.style.cssText=`display:block;height:100%;width:100%;transition:width .12s linear`;e.appendChild(t);legacyBattleHpRoot.appendChild(e);r={el:e,fill:t};legacyBattleHpTags.set(n,r)}let i=R.foes.subarray(0,R.nFoes).includes(n),a=i?`#ef5350`:`#4da3ff`,o=Math.max(0,Math.min(1,R.hp[n]/Math.max(1,R.maxHp[n])));t.add(n);r.el.style.borderColor=a;Y.set(R.px[n],R.py[n]+R.air[n]+.8,R.pz[n]).project(N);r.el.style.display=Y.z<=1&&Math.abs(Y.x)<1.05&&Math.abs(Y.y)<1.05?``:`none`;r.el.style.left=`${((Y.x+1)/2*innerWidth).toFixed(0)}px`;r.el.style.top=`${((1-Y.y)/2*innerHeight).toFixed(0)}px`;r.fill.style.width=`${(o*100).toFixed(0)}%`;r.fill.style.background=a;r.el.title=`${Math.ceil(R.hp[n])}/${Math.ceil(R.maxHp[n])} HP`;r.el.setAttribute(`aria-label`,r.el.title)}for(let[e,n]of legacyBattleHpTags)if(!t.has(e)){n.el.remove();legacyBattleHpTags.delete(e)}}(()=>{let s=document.createElement(\"style\");s.textContent=\n      `#btn-ball .pball[data-ball=\"greatBall\"]:not(.ds){background:linear-gradient(#2b7de9 0 44%,#1c1c22 44% 56%,#f4f4f4 56%)}\n#btn-ball .pball[data-ball=\"ultraBall\"]:not(.ds){background:linear-gradient(#262930 0 44%,#1c1c22 44% 56%,#f4f4f4 56%);border-color:#e8b923}\n#btn-ball .pball[data-ball=\"masterBall\"]:not(.ds){background:linear-gradient(#7b3fe4 0 44%,#1c1c22 44% 56%,#f4f4f4 56%)}\n#btn-ball .pball[data-ball=\"safariBall\"]:not(.ds){background:linear-gradient(#4d8f44 0 44%,#1c1c22 44% 56%,#e6dcc0 56%)}\n#btn-ball .pball[data-ball=\"premierBall\"]:not(.ds){background:linear-gradient(#f4f4f4 0 44%,#d83b3b 44% 56%,#f4f4f4 56%)}\n#btn-ball .pball[data-ball=\"healBall\"]:not(.ds){background:linear-gradient(#f38eb8 0 44%,#4fa7e8 44% 56%,#fce4ef 56%)}\n#btn-ball .pball[data-ball=\"quickBall\"]:not(.ds){background:linear-gradient(#3da5e8 0 44%,#f2d03b 44% 56%,#3da5e8 56%)}\n#btn-ball .pball[data-ball=\"duskBall\"]:not(.ds){background:linear-gradient(#276b3c 0 44%,#16181c 44% 56%,#e0522c 56%)}\n#btn-ball .pball[data-ball=\"timerBall\"]:not(.ds){background:linear-gradient(#f0f0f0 0 44%,#1c1c22 44% 56%,#d83b3b 56%)}\n#btn-ball .pball[data-ball=\"netBall\"]:not(.ds){background:linear-gradient(#2c9ab7 0 44%,#1c1c22 44% 56%,#f4f4f4 56%)}\n#btn-ball .pball[data-ball=\"nestBall\"]:not(.ds){background:linear-gradient(#7bc950 0 44%,#d8b44c 44% 56%,#f4f4f4 56%)}\n#btn-ball .pball[data-ball=\"diveBall\"]:not(.ds){background:linear-gradient(#4faee8 0 44%,#1b4f8c 44% 56%,#e8f6ff 56%)}\n#btn-ball .pball[data-ball=\"repeatBall\"]:not(.ds){background:linear-gradient(#e86830 0 44%,#1c1c22 44% 56%,#f4f4f4 56%)}\n#btn-ball .pball[data-ball=\"luxuryBall\"]:not(.ds){background:linear-gradient(#222228 0 44%,#d8a72c 44% 56%,#222228 56%)}\n#btn-ball .pball[data-ball=\"snagBall\"]:not(.ds){background:linear-gradient(#4b2c78 0 44%,#1c1c22 44% 56%,#8a6db8 56%)}`;document.head.appendChild(s)})();var legacyDailyNpcCache=null,legacyDailyLastKey=``,legacyDailyNotifiedDay=-1,legacyDailyBusy=!1;function legacyDailyHash(s){let h=2166136261;for(let i=0;i<s.length;i++)h=(h^s.charCodeAt(i))*16777619>>>0;return h}async function syncLegacyDailySideQuests(){if(legacyDailyBusy||typeof Z===`undefined`||!Z?.book||!Z?.progress||typeof I7===`undefined`)return;let b=Z.book,p=Z.progress,k=`${b.day}:${p.version}`;if(k===legacyDailyLastKey)return;legacyDailyBusy=!0;try{if(!legacyDailyNpcCache){let f=await Gx(),d=new Map;legacyDailyNpcCache={d,f}}let{d,f}=legacyDailyNpcCache,byReg=new Map;for(let q of b.defs){if(q.kind!==`side`||q.folded||q.board||!q.giver)continue;let st=p.quests.get(q.id);if(!st?.done||(st.at??-1)>=b.day)continue;let npc=d.get(q.giver);if(npc===void 0&&!f.has(q.giver)){npc=(await Wx(q.giver))??null;d.set(q.giver,npc)}let inHouse=!npc;npc??=f.get(q.giver);let reg=npc?.region;if(!reg)continue;if(!byReg.has(reg))byReg.set(reg,[]);byReg.get(reg).push({q,npc,inHouse})}let next=new Set,picks=[];for(let[reg,list]of byReg){list.sort((a,c)=>a.q.id.localeCompare(c.q.id));let idx=(legacyDailyHash(`${b.day}:${reg}`)>>>0)%list.length;let pick=list[idx];next.add(pick.q.id);picks.push({reg,...pick})}let prev=b.dailyRepeats;let changed=!prev||prev.size!==next.size||[...next].some(x=>!prev.has(x));b.dailyRepeats=next;if(changed)b.freshMarks();I7.clearMarkers(`duty`);let regCache=new Map;for(let it of picks){let x=it.npc.at?.[0],z0=it.npc.at?.[1];if(it.inHouse){let wd=regCache.get(it.reg)??await Hx(it.reg).catch(()=>null);regCache.set(it.reg,wd);let bd=wd?.buildings?.find(e=>e.name===it.npc.house),pt=bd&&si(bd);x=pt?pt.x:bd?.x;z0=pt?pt.z:bd?.z}if(typeof x===`number`&&typeof z0===`number`)I7.addMarker(`duty`,x,z0,it.q.title,{region:it.reg,always:!0,rim:!0})}if(picks.length&&legacyDailyNotifiedDay!==b.day&&typeof _R!==`undefined`&&!_R.active){legacyDailyNotifiedDay=b.day;let cur=L?.region,local=picks.find(x=>x.reg===cur)??picks[0],hu=A(`journal.done`,`Done`)===`Kész`;gG(hu?`Napi segítségkérés: ${local.q.title} — kék ! jelzi a térképen!`:`Daily help request: ${local.q.title} — marked with a blue ! on the map!`)}legacyDailyLastKey=k}catch{}finally{legacyDailyBusy=!1}}function M8e(){let e=!!R.formal?.duel;",
+			"find": "function z8e(){let e=!!R.formal?.duel;",
+			"replace": "var legacyBattleHpRoot=document.createElement(`div`),legacyBattleHpTags=new Map;legacyBattleHpRoot.id=`legacy-battle-hp-tags`;legacyBattleHpRoot.style.cssText=`position:fixed;inset:0;z-index:31;pointer-events:none;overflow:hidden`;document.body.appendChild(legacyBattleHpRoot);function updateBattleHpOverlay(){if(!M.get(`battleHpBars`)||R.battle<0&&!R.nFoes){legacyBattleHpRoot.hidden=!0;legacyBattleHpTags.clear();legacyBattleHpRoot.replaceChildren();return}legacyBattleHpRoot.hidden=!1;let e=new Set(R.party);for(let t of R.foes.subarray(0,R.nFoes))e.add(t);let t=new Set;for(let n of e){if(n<=0||n>=R.count||!R.alive[n]||R.inBall[n]||R.dying[n]||R.kind[n]<2)continue;let r=legacyBattleHpTags.get(n);if(!r){let e=document.createElement(`div`),t=document.createElement(`i`);e.style.cssText=`position:absolute;left:0;top:0;width:48px;height:8px;box-sizing:border-box;border:2px solid #fff;border-radius:4px;background:#17121f;box-shadow:0 1px 3px #000;overflow:hidden;transform:translate(-50%,-100%)`;t.style.cssText=`display:block;height:100%;width:100%;transition:width .12s linear`;e.appendChild(t);legacyBattleHpRoot.appendChild(e);r={el:e,fill:t};legacyBattleHpTags.set(n,r)}let i=R.foes.subarray(0,R.nFoes).includes(n),a=i?`#ef5350`:`#4da3ff`,o=Math.max(0,Math.min(1,R.hp[n]/Math.max(1,R.maxHp[n])));t.add(n);r.el.style.borderColor=a;Y.set(R.px[n],R.py[n]+R.air[n]+.8,R.pz[n]).project(N);r.el.style.display=Y.z<=1&&Math.abs(Y.x)<1.05&&Math.abs(Y.y)<1.05?``:`none`;r.el.style.left=`${((Y.x+1)/2*innerWidth).toFixed(0)}px`;r.el.style.top=`${((1-Y.y)/2*innerHeight).toFixed(0)}px`;r.fill.style.width=`${(o*100).toFixed(0)}%`;r.fill.style.background=a;r.el.title=`${Math.ceil(R.hp[n])}/${Math.ceil(R.maxHp[n])} HP`;r.el.setAttribute(`aria-label`,r.el.title)}for(let[e,n]of legacyBattleHpTags)if(!t.has(e)){n.el.remove();legacyBattleHpTags.delete(e)}}(()=>{let s=document.createElement(\"style\");s.textContent=\n      `#btn-ball .pball[data-ball=\"greatBall\"]:not(.ds){background:linear-gradient(#2b7de9 0 44%,#1c1c22 44% 56%,#f4f4f4 56%)}\n#btn-ball .pball[data-ball=\"ultraBall\"]:not(.ds){background:linear-gradient(#262930 0 44%,#1c1c22 44% 56%,#f4f4f4 56%);border-color:#e8b923}\n#btn-ball .pball[data-ball=\"masterBall\"]:not(.ds){background:linear-gradient(#7b3fe4 0 44%,#1c1c22 44% 56%,#f4f4f4 56%)}\n#btn-ball .pball[data-ball=\"safariBall\"]:not(.ds){background:linear-gradient(#4d8f44 0 44%,#1c1c22 44% 56%,#e6dcc0 56%)}\n#btn-ball .pball[data-ball=\"premierBall\"]:not(.ds){background:linear-gradient(#f4f4f4 0 44%,#d83b3b 44% 56%,#f4f4f4 56%)}\n#btn-ball .pball[data-ball=\"healBall\"]:not(.ds){background:linear-gradient(#f38eb8 0 44%,#4fa7e8 44% 56%,#fce4ef 56%)}\n#btn-ball .pball[data-ball=\"quickBall\"]:not(.ds){background:linear-gradient(#3da5e8 0 44%,#f2d03b 44% 56%,#3da5e8 56%)}\n#btn-ball .pball[data-ball=\"duskBall\"]:not(.ds){background:linear-gradient(#276b3c 0 44%,#16181c 44% 56%,#e0522c 56%)}\n#btn-ball .pball[data-ball=\"timerBall\"]:not(.ds){background:linear-gradient(#f0f0f0 0 44%,#1c1c22 44% 56%,#d83b3b 56%)}\n#btn-ball .pball[data-ball=\"netBall\"]:not(.ds){background:linear-gradient(#2c9ab7 0 44%,#1c1c22 44% 56%,#f4f4f4 56%)}\n#btn-ball .pball[data-ball=\"nestBall\"]:not(.ds){background:linear-gradient(#7bc950 0 44%,#d8b44c 44% 56%,#f4f4f4 56%)}\n#btn-ball .pball[data-ball=\"diveBall\"]:not(.ds){background:linear-gradient(#4faee8 0 44%,#1b4f8c 44% 56%,#e8f6ff 56%)}\n#btn-ball .pball[data-ball=\"repeatBall\"]:not(.ds){background:linear-gradient(#e86830 0 44%,#1c1c22 44% 56%,#f4f4f4 56%)}\n#btn-ball .pball[data-ball=\"luxuryBall\"]:not(.ds){background:linear-gradient(#222228 0 44%,#d8a72c 44% 56%,#222228 56%)}\n#btn-ball .pball[data-ball=\"snagBall\"]:not(.ds){background:linear-gradient(#4b2c78 0 44%,#1c1c22 44% 56%,#8a6db8 56%)}`;document.head.appendChild(s)})();var legacyDailyNpcCache=null,legacyDailyLastKey=``,legacyDailyNotifiedDay=-1,legacyDailyBusy=!1;function legacyDailyHash(s){let h=2166136261;for(let i=0;i<s.length;i++)h=(h^s.charCodeAt(i))*16777619>>>0;return h}async function syncLegacyDailySideQuests(){if(legacyDailyBusy||typeof Z===`undefined`||!Z?.book||!Z?.progress||typeof I7===`undefined`)return;let b=Z.book,p=Z.progress,k=`${b.day}:${p.version}`;if(k===legacyDailyLastKey)return;legacyDailyBusy=!0;try{if(!legacyDailyNpcCache){let f=await Ux(),d=new Map;legacyDailyNpcCache={d,f}}let{d,f}=legacyDailyNpcCache,byReg=new Map;for(let q of b.defs){if(q.kind!==`side`||q.folded||q.board||!q.giver)continue;let st=p.quests.get(q.id);if(!st?.done||(st.at??-1)>=b.day)continue;let npc=d.get(q.giver);if(npc===void 0&&!f.has(q.giver)){npc=(await Hx(q.giver))??null;d.set(q.giver,npc)}let inHouse=!npc;npc??=f.get(q.giver);let reg=npc?.region;if(!reg)continue;if(!byReg.has(reg))byReg.set(reg,[]);byReg.get(reg).push({q,npc,inHouse})}let next=new Set,picks=[];for(let[reg,list]of byReg){list.sort((a,c)=>a.q.id.localeCompare(c.q.id));let idx=(legacyDailyHash(`${b.day}:${reg}`)>>>0)%list.length;let pick=list[idx];next.add(pick.q.id);picks.push({reg,...pick})}let prev=b.dailyRepeats;let changed=!prev||prev.size!==next.size||[...next].some(x=>!prev.has(x));b.dailyRepeats=next;if(changed)b.freshMarks();I7.clearMarkers(`duty`);let regCache=new Map;for(let it of picks){let x=it.npc.at?.[0],z0=it.npc.at?.[1];if(it.inHouse){let wd=regCache.get(it.reg)??await Bx(it.reg).catch(()=>null);regCache.set(it.reg,wd);let bd=wd?.buildings?.find(e=>e.name===it.npc.house),pt=bd&&ra(bd);x=pt?pt.x:bd?.x;z0=pt?pt.z:bd?.z}if(typeof x===`number`&&typeof z0===`number`)I7.addMarker(`duty`,x,z0,it.q.title,{region:it.reg,always:!0,rim:!0})}if(picks.length&&legacyDailyNotifiedDay!==b.day&&typeof hR!==`undefined`&&!hR.active){legacyDailyNotifiedDay=b.day;let cur=L?.region,local=picks.find(x=>x.reg===cur)??picks[0],hu=A(`journal.done`,`Done`)===`Kész`;mG(hu?`Napi segítségkérés: ${local.q.title} — kék ! jelzi a térképen!`:`Daily help request: ${local.q.title} — marked with a blue ! on the map!`)}legacyDailyLastKey=k}catch{}finally{legacyDailyBusy=!1}}function z8e(){let e=!!R.formal?.duel;",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "Gnt(),M8e(),L8e(),j6e(),",
-			"replace": "Gnt(),M8e(),L8e(),j6e(),updateBattleHpOverlay(),",
+			"find": "Qnt(),z8e(),W8e(),R6e(),",
+			"replace": "Qnt(),z8e(),W8e(),R6e(),updateBattleHpOverlay(),",
 			"expected": 1
 		},
 		{
@@ -41,8 +41,8 @@
 		},
 		{
 			"asset": "game.js",
-			"find": "A1e=class{host;d=null;w=null;trainer=-1;char=``;mons=new Map",
-			"replace": "A1e=class{host;d=null;w=null;trainer=-1;char=``;foeMods=null;modsApplied=-1;mons=new Map",
+			"find": "L1e=class{host;d=null;w=null;trainer=-1;char=``;mons=new Map",
+			"replace": "L1e=class{host;d=null;w=null;trainer=-1;char=``;foeMods=null;modsApplied=-1;mons=new Map",
 			"expected": 1
 		},
 		{
@@ -71,8 +71,8 @@
 		},
 		{
 			"asset": "game.js",
-			"find": "l5e.update(R,lY.size?[]:[0,...R.party],e=>e===0?CY.h*.95:uB.drawnHeight(R.kind[e]-2),M.get(`hpBars`)",
-			"replace": "l5e.update(R,lY.size?[]:[0,...R.party],e=>e===0?CY.h*.95:uB.drawnHeight(R.kind[e]-2),`off`",
+			"find": "g5e.update(R,sY.size?[]:[0,...R.party],e=>e===0?xY.h*.95:cB.drawnHeight(R.kind[e]-2),M.get(`hpBars`)",
+			"replace": "g5e.update(R,sY.size?[]:[0,...R.party],e=>e===0?xY.h*.95:cB.drawnHeight(R.kind[e]-2),`off`",
 			"expected": 1
 		},
 		{
@@ -89,26 +89,26 @@
 		},
 		{
 			"asset": "game.js",
-			"find": "R.party.includes(e.actor)&&jn.note({k:`evolve`,uid:M1.of(e.actor),to:t}),",
-			"replace": "R.party.includes(e.actor)&&(M1.memos.set(e.actor,{...M1.memo(e.actor),evolvedOn:Date.now()}),jn.note({k:`evolve`,uid:M1.of(e.actor),to:t})),",
+			"find": "R.party.includes(e.actor)&&An.note({k:`evolve`,uid:A1.of(e.actor),to:t}),",
+			"replace": "R.party.includes(e.actor)&&(A1.memos.set(e.actor,{...A1.memo(e.actor),evolvedOn:Date.now()}),An.note({k:`evolve`,uid:A1.of(e.actor),to:t})),",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "e.power===1&&e.actor!==void 0&&jn.note({k:`level`,uid:M1.of(e.actor),to:R.level[e.actor]})",
-			"replace": "e.power===1&&e.actor!==void 0&&(R.party.includes(e.actor)&&M1.memos.set(e.actor,{...M1.memo(e.actor),hatchedOn:Date.now()}),jn.note({k:`level`,uid:M1.of(e.actor),to:R.level[e.actor]}))",
+			"find": "e.power===1&&e.actor!==void 0&&An.note({k:`level`,uid:A1.of(e.actor),to:R.level[e.actor]})",
+			"replace": "e.power===1&&e.actor!==void 0&&(R.party.includes(e.actor)&&A1.memos.set(e.actor,{...A1.memo(e.actor),hatchedOn:Date.now()}),An.note({k:`level`,uid:A1.of(e.actor),to:R.level[e.actor]}))",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "e.metOn?new Date(e.metOn).toLocaleDateString(bp,{year:`numeric`,month:`short`,day:`numeric`}):``",
-			"replace": "e.metOn?new Date(e.metOn).toLocaleString(bp,{year:`numeric`,month:`short`,day:`numeric`,hour:`numeric`,minute:`2-digit`}):``",
+			"find": "e.metOn?new Date(e.metOn).toLocaleDateString(xp,{year:`numeric`,month:`short`,day:`numeric`}):``",
+			"replace": "e.metOn?new Date(e.metOn).toLocaleString(xp,{year:`numeric`,month:`short`,day:`numeric`,hour:`numeric`,minute:`2-digit`}):``",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
 			"find": "${a?`<dt>${A(`menus.date`,`Date`)}</dt><dd>${a}</dd>`:``}",
-			"replace": "${a?`<dt>${A(`menus.date`,`Date`)}</dt><dd>${a}</dd>`:``}${e.hatchedOn?`<dt>${A(`menus.hatchedOn`,`Hatched`)}</dt><dd>${new Date(e.hatchedOn).toLocaleString(bp,{year:`numeric`,month:`short`,day:`numeric`,hour:`numeric`,minute:`2-digit`})}</dd>`:``}${e.evolvedOn?`<dt>${A(`menus.evolvedOn`,`Evolved`)}</dt><dd>${new Date(e.evolvedOn).toLocaleString(bp,{year:`numeric`,month:`short`,day:`numeric`,hour:`numeric`,minute:`2-digit`})}</dd>`:``}",
+			"replace": "${a?`<dt>${A(`menus.date`,`Date`)}</dt><dd>${a}</dd>`:``}${e.hatchedOn?`<dt>${A(`menus.hatchedOn`,`Hatched`)}</dt><dd>${new Date(e.hatchedOn).toLocaleString(xp,{year:`numeric`,month:`short`,day:`numeric`,hour:`numeric`,minute:`2-digit`})}</dd>`:``}${e.evolvedOn?`<dt>${A(`menus.evolvedOn`,`Evolved`)}</dt><dd>${new Date(e.evolvedOn).toLocaleString(xp,{year:`numeric`,month:`short`,day:`numeric`,hour:`numeric`,minute:`2-digit`})}</dd>`:``}",
 			"expected": 1
 		},
 		{
@@ -131,14 +131,14 @@
 		},
 		{
 			"asset": "game.js",
-			"find": "parties:()=>G.meansOnline()?Oct??=new dTe(jct()):null",
-			"replace": "parties:()=>G.realOnline()?Oct??=new dTe(jct()):null",
+			"find": "parties:()=>G.meansOnline()?Fct??=new yTe(Rct()):null",
+			"replace": "parties:()=>G.realOnline()?Fct??=new yTe(Rct()):null",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "ZY=()=>!G.meansOnline()||G.inChannel()?!1:(XY(),!0)",
-			"replace": "ZY=()=>!G.realOnline()||G.inChannel()?!1:(XY(),!0)",
+			"find": "YY=()=>!G.meansOnline()||G.inChannel()?!1:(JY(),!0)",
+			"replace": "YY=()=>!G.realOnline()||G.inChannel()?!1:(JY(),!0)",
 			"expected": 1
 		},
 		{
@@ -149,8 +149,8 @@
 		},
 		{
 			"asset": "game.js",
-			"find": "M6=()=>Y3()?G.meansOnline()?A(`main.reconnecting`,`Reconnecting to the server… try again in a moment.`):A(`main.counterOffline`",
-			"replace": "M6=()=>Y3()?G.realOnline()?A(`main.reconnecting`,`Reconnecting to the server… try again in a moment.`):A(`main.counterOffline`",
+			"find": "A6=()=>q3()?G.meansOnline()?A(`main.reconnecting`,`Reconnecting to the server… try again in a moment.`):A(`main.counterOffline`",
+			"replace": "A6=()=>q3()?G.realOnline()?A(`main.reconnecting`,`Reconnecting to the server… try again in a moment.`):A(`main.counterOffline`",
 			"expected": 1
 		},
 		{
@@ -173,8 +173,8 @@
 		},
 		{
 			"asset": "quests.js",
-			"find": "function X(e,t,n,r=!1){let i=[];if(!n)return i;for(let[a,o]of Object.entries(n.items??{}))B(a)&&o&&(r||t.add(a,o),i.push({kind:`item`,item:a,n:o}),a===`pokedex`&&e.set(`item.pokedex`));if(n.money){let t=Ee(n.money,F);r||e.pay(t),i.push({kind:`money`,n:t})}",
-			"replace": "function X(e,t,n,r=!1){let i=[];if(!n)return i;for(let[a,o]of Object.entries(n.items??{}))B(a)&&o&&(t.add(a,o),i.push({kind:`item`,item:a,n:o}),a===`pokedex`&&e.set(`item.pokedex`));if(n.money){let t=Ee(n.money,F);e.pay(t),i.push({kind:`money`,n:t})}",
+			"find": "function X(e,t,n,r=!1){let i=[];if(!n)return i;for(let[a,o]of Object.entries(n.items??{}))B(a)&&o&&(r||t.add(a,o),i.push({kind:`item`,item:a,n:o}),a===`pokedex`&&e.set(`item.pokedex`));if(n.money){let t=Se(n.money,F);r||e.pay(t),i.push({kind:`money`,n:t})}",
+			"replace": "function X(e,t,n,r=!1){let i=[];if(!n)return i;for(let[a,o]of Object.entries(n.items??{}))B(a)&&o&&(t.add(a,o),i.push({kind:`item`,item:a,n:o}),a===`pokedex`&&e.set(`item.pokedex`));if(n.money){let t=Se(n.money,F);e.pay(t),i.push({kind:`money`,n:t})}",
 			"expected": 1
 		},
 		{
@@ -197,86 +197,86 @@
 		},
 		{
 			"asset": "game.js",
-			"find": "SBe={gold:{k:`#2b2433`,h:`#fff4b8`,f:`#ffd23c`,s:`#d8901c`},epic:{k:`#2a1018`,h:`#ffc08a`,f:`#ff6a2a`,s:`#b02a1a`}},tD=new Map;function CBe(e,t){let n=`${e}${t?`e`:`g`}`",
-			"replace": "SBe={gold:{k:`#2b2433`,h:`#fff4b8`,f:`#ffd23c`,s:`#d8901c`},epic:{k:`#2a1018`,h:`#ffc08a`,f:`#ff6a2a`,s:`#b02a1a`},daily:{k:`#0a1c38`,h:`#b8ebff`,f:`#38a8ff`,s:`#1464b8`}},tD=new Map;function CBe(e,t,d=!1){let n=`${e}${t?`e`:d?`daily`:`g`}`",
+			"find": "kBe={gold:{k:`#2b2433`,h:`#fff4b8`,f:`#ffd23c`,s:`#d8901c`},epic:{k:`#2a1018`,h:`#ffc08a`,f:`#ff6a2a`,s:`#b02a1a`}},$E=new Map;function ABe(e,t){let n=`${e}${t?`e`:`g`}`",
+			"replace": "kBe={gold:{k:`#2b2433`,h:`#fff4b8`,f:`#ffd23c`,s:`#d8901c`},epic:{k:`#2a1018`,h:`#ffc08a`,f:`#ff6a2a`,s:`#b02a1a`},daily:{k:`#0a1c38`,h:`#b8ebff`,f:`#38a8ff`,s:`#1464b8`}},$E=new Map;function ABe(e,t,d=!1){let n=`${e}${t?`e`:d?`daily`:`g`}`",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "a=SBe[t?`epic`:`gold`]",
-			"replace": "a=SBe[t?`epic`:d?`daily`:`gold`]",
+			"find": "a=kBe[t?`epic`:`gold`]",
+			"replace": "a=kBe[t?`epic`:d?`daily`:`gold`]",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "if(!a||a.kind!==t.kind||a.epic!==t.epic){a?.el.remove();let n=document.createElement(`div`);n.className=`qmark${t.epic?` epic`:``}`,n.style.backgroundImage=`url(${CBe(t.kind,t.epic)})${t.epic?`, radial-gradient(closest-side, rgba(255, 96, 32, 0.6), rgba(255, 96, 32, 0))`:``}`,n.style.width=`${eD[t.kind][0].length*$E}px`,n.style.height=`${(eD[t.kind].length+1)*$E}px`,this.layer.appendChild(n),this.shown.set(e,a={el:n,kind:t.kind,epic:t.epic,",
-			"replace": "if(!a||a.kind!==t.kind||a.epic!==t.epic||a.daily!==!!t.daily){a?.el.remove();let n=document.createElement(`div`);n.className=`qmark${t.epic?` epic`:``}${t.daily?` daily`:``}`,n.style.backgroundImage=`url(${CBe(t.kind,t.epic,!!t.daily)})${t.epic?`, radial-gradient(closest-side, rgba(255, 96, 32, 0.6), rgba(255, 96, 32, 0))`:t.daily?`, radial-gradient(closest-side, rgba(56, 168, 255, 0.55), rgba(56, 168, 255, 0))`:``}`,n.style.width=`${eD[t.kind][0].length*$E}px`,n.style.height=`${(eD[t.kind].length+1)*$E}px`,this.layer.appendChild(n),this.shown.set(e,a={el:n,kind:t.kind,epic:t.epic,daily:!!t.daily,",
+			"find": "if(!a||a.kind!==t.kind||a.epic!==t.epic){a?.el.remove();let n=document.createElement(`div`);n.className=`qmark${t.epic?` epic`:``}`,n.style.backgroundImage=`url(${ABe(t.kind,t.epic)})${t.epic?`, radial-gradient(closest-side, rgba(255, 96, 32, 0.6), rgba(255, 96, 32, 0))`:``}`,n.style.width=`${QE[t.kind][0].length*ZE}px`,n.style.height=`${(QE[t.kind].length+1)*ZE}px`,this.layer.appendChild(n),this.shown.set(e,a={el:n,kind:t.kind,epic:t.epic,",
+			"replace": "if(!a||a.kind!==t.kind||a.epic!==t.epic||a.daily!==!!t.daily){a?.el.remove();let n=document.createElement(`div`);n.className=`qmark${t.epic?` epic`:``}${t.daily?` daily`:``}`,n.style.backgroundImage=`url(${ABe(t.kind,t.epic,!!t.daily)})${t.epic?`, radial-gradient(closest-side, rgba(255, 96, 32, 0.6), rgba(255, 96, 32, 0))`:t.daily?`, radial-gradient(closest-side, rgba(56, 168, 255, 0.55), rgba(56, 168, 255, 0))`:``}`,n.style.width=`${QE[t.kind][0].length*ZE}px`,n.style.height=`${(QE[t.kind].length+1)*ZE}px`,this.layer.appendChild(n),this.shown.set(e,a={el:n,kind:t.kind,epic:t.epic,daily:!!t.daily,",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "function olt(){alt(),Yct(),Qct(),W6.ensureFamily(R.party.length>0)",
-			"replace": "function olt(){alt(),Yct(),Qct(),syncLegacyDailySideQuests(),W6.ensureFamily(R.party.length>0)",
+			"find": "function flt(){dlt(),tlt(),ilt(),H6.ensureFamily(R.party.length>0)",
+			"replace": "function flt(){dlt(),tlt(),ilt(),syncLegacyDailySideQuests(),H6.ensureFamily(R.party.length>0)",
 			"expected": 1
 		},
 		{
 			"asset": "authoredworld.js",
-			"find": "faces=[0,1,2,3].map(()=>new nc(512,512))",
-			"replace": "faces=[0,1,2,3].map(()=>new nc(1024,1024))",
+			"find": "faces=[0,1,2,3].map(()=>new Wo(512,512))",
+			"replace": "faces=[0,1,2,3].map(()=>new Wo(1024,1024))",
 			"expected": 1
 		},
 		{
 			"asset": "authoredworld.js",
-			"find": "below=new nc(768,768)",
-			"replace": "below=new nc(1024,1024)",
+			"find": "below=new Wo(768,768)",
+			"replace": "below=new Wo(1024,1024)",
 			"expected": 1
 		},
 		{
 			"asset": "authoredworld.js",
-			"find": "for(let e of[this.pane.texture,this.below.texture,...this.faces.map(e=>e.texture)])e.magFilter=ac",
-			"replace": "for(let e of[this.below.texture,...this.faces.map(e=>e.texture)])e.magFilter=ac",
+			"find": "for(let e of[this.pane.texture,this.below.texture,...this.faces.map(e=>e.texture)])e.magFilter=Ko",
+			"replace": "for(let e of[this.below.texture,...this.faces.map(e=>e.texture)])e.magFilter=Ko",
 			"expected": 1
 		},
 		{
 			"asset": "authoredworld.js",
-			"find": "function BI(e,t){let n=new fc({map:e});return n.onBeforeCompile=",
-			"replace": "function legacyAirBlurMat(e,s){let t=new fc({map:e,depthWrite:!1,fog:!1});return t.onBeforeCompile=e=>{e.uniforms.paneSize=s,e.fragmentShader=`uniform vec2 paneSize;\\n${e.fragmentShader.replace(`#include <map_fragment>`,`#ifdef USE_MAP\\nvec2 _uv=clamp(gl_FragCoord.xy/paneSize,0.001,0.999);\\nvec2 _b=vec2(2.6)/paneSize;\\nvec4 sampledDiffuseColor=texture2D(map,_uv)*0.227027+(texture2D(map,clamp(_uv+vec2(_b.x,0.0),0.001,0.999))+texture2D(map,clamp(_uv-vec2(_b.x,0.0),0.001,0.999))+texture2D(map,clamp(_uv+vec2(0.0,_b.y),0.001,0.999))+texture2D(map,clamp(_uv-vec2(0.0,_b.y),0.001,0.999)))*0.121622+(texture2D(map,clamp(_uv+vec2(_b.x,_b.y),0.001,0.999))+texture2D(map,clamp(_uv+vec2(-_b.x,_b.y),0.001,0.999))+texture2D(map,clamp(_uv+vec2(_b.x,-_b.y),0.001,0.999))+texture2D(map,clamp(_uv+vec2(-_b.x,-_b.y),0.001,0.999)))*0.071621;\\n#ifdef DECODE_VIDEO_TEXTURE\\nsampledDiffuseColor=sRGBTransferEOTF(sampledDiffuseColor);\\n#endif\\ndiffuseColor*=sampledDiffuseColor;\\n#endif`)}`},t.customProgramCacheKey=()=>`pidgeot-air-blur-v2`,t}function BI(e,t){let n=new fc({map:e});return n.onBeforeCompile=",
+			"find": "function VI(e,t){let n=new Qo({map:e});return n.onBeforeCompile=",
+			"replace": "function legacyAirBlurMat(e,s){let t=new Qo({map:e,depthWrite:!1,fog:!1});return t.onBeforeCompile=e=>{e.uniforms.paneSize=s,e.fragmentShader=`uniform vec2 paneSize;\\n${e.fragmentShader.replace(`#include <map_fragment>`,`#ifdef USE_MAP\\nvec2 _uv=clamp(gl_FragCoord.xy/paneSize,0.001,0.999);\\nvec2 _b=vec2(2.6)/paneSize;\\nvec4 sampledDiffuseColor=texture2D(map,_uv)*0.227027+(texture2D(map,clamp(_uv+vec2(_b.x,0.0),0.001,0.999))+texture2D(map,clamp(_uv-vec2(_b.x,0.0),0.001,0.999))+texture2D(map,clamp(_uv+vec2(0.0,_b.y),0.001,0.999))+texture2D(map,clamp(_uv-vec2(0.0,_b.y),0.001,0.999)))*0.121622+(texture2D(map,clamp(_uv+vec2(_b.x,_b.y),0.001,0.999))+texture2D(map,clamp(_uv+vec2(-_b.x,_b.y),0.001,0.999))+texture2D(map,clamp(_uv+vec2(_b.x,-_b.y),0.001,0.999))+texture2D(map,clamp(_uv+vec2(-_b.x,-_b.y),0.001,0.999)))*0.071621;\\n#ifdef DECODE_VIDEO_TEXTURE\\nsampledDiffuseColor=sRGBTransferEOTF(sampledDiffuseColor);\\n#endif\\ndiffuseColor*=sampledDiffuseColor;\\n#endif`)}`},t.customProgramCacheKey=()=>`pidgeot-air-blur-v2`,t}function VI(e,t){let n=new Qo({map:e});return n.onBeforeCompile=",
 			"expected": 1
 		},
 		{
 			"asset": "authoredworld.js",
-			"find": "belowMaterial=new fc({map:this.below.texture,depthWrite:!1,fog:!1});skyMaterials=this.faces.map(e=>new fc({map:e.texture,depthWrite:!1,fog:!1}))",
+			"find": "belowMaterial=new Qo({map:this.below.texture,depthWrite:!1,fog:!1});skyMaterials=this.faces.map(e=>new Qo({map:e.texture,depthWrite:!1,fog:!1}))",
 			"replace": "belowMaterial=legacyAirBlurMat(this.pane.texture,this.paneSize);skyMaterials=this.faces.map(()=>legacyAirBlurMat(this.pane.texture,this.paneSize))",
 			"expected": 1
 		},
 		{
 			"asset": "authoredworld.js",
-			"find": "let d=t?Math.max(0,this.eyeY-r):0,f=t?d*7:0,p=t?2*Math.atan(1/TI)*180/J:90;this.camB.fov!==p&&(this.camB.fov=p,this.camB.updateProjectionMatrix()),this.camB.position.set(i.x,this.eyeY+f,i.z),this.camB.up.set(Math.cos(this.eyeA),0,Math.sin(this.eyeA)),this.camB.lookAt(i.x,this.eyeY-10,i.z),this.h.outside(this.below,this.camB,a,i.x,i.z,this.extra)}else this.plan&&this.throughPanes(this.plan,i.x,l-RI,i.z,u,d,a);if(this.flip++,this.hasDeck)",
-			"replace": "let _buf=this.h.renderer.getDrawingBufferSize(this.buffer),_w=Math.max(1,Math.floor(_buf.x)),_h=Math.max(1,Math.floor(_buf.y)),_rw=Math.max(1,Math.floor(_w*.5)),_rh=Math.max(1,Math.floor(_h*.5));(this.pane.width!==_rw||this.pane.height!==_rh)&&this.pane.setSize(_rw,_rh),this.pane.scissorTest=!1,this.paneSize.value.set(_w,_h);let _cam=this.h.camera,_cx=(this.plan.x0+this.plan.x1)/2,_cz=(this.plan.z0+this.plan.z1)/2,_ci=Math.cos(this.eyeA),_si=Math.sin(this.eyeA);this.cabinToWorld.set(_ci,0,-_si,i.x-(_ci*_cx-_si*_cz),0,1,0,this.eyeY-1.3,_si,0,_ci,i.z-(_si*_cx+_ci*_cz),0,0,0,1),_cam.updateMatrixWorld();let _p=this.camP;this.at.multiplyMatrices(this.cabinToWorld,_cam.matrixWorld).decompose(_p.position,_p.quaternion,_p.scale),_p.near=_cam.near,_p.far=_cam.far,_p.updateMatrixWorld(),_p.projectionMatrix.copy(_cam.projectionMatrix),_p.projectionMatrixInverse.copy(_cam.projectionMatrixInverse),this.h.outside(this.pane,_p,a,i.x,i.z,this.extra)}else this.plan&&this.throughPanes(this.plan,i.x,l-RI,i.z,u,d,a);if(this.flip++,!f&&this.hasDeck)",
+			"find": "let d=t?Math.max(0,this.eyeY-r):0,f=t?d*7:0,p=t?2*Math.atan(1/EI)*180/J:90;this.camB.fov!==p&&(this.camB.fov=p,this.camB.updateProjectionMatrix()),this.camB.position.set(i.x,this.eyeY+f,i.z),this.camB.up.set(Math.cos(this.eyeA),0,Math.sin(this.eyeA)),this.camB.lookAt(i.x,this.eyeY-10,i.z),this.h.outside(this.below,this.camB,a,i.x,i.z,this.extra)}else this.plan&&this.throughPanes(this.plan,i.x,l-zI,i.z,u,d,a);if(this.flip++,this.hasDeck)",
+			"replace": "let _buf=this.h.renderer.getDrawingBufferSize(this.buffer),_w=Math.max(1,Math.floor(_buf.x)),_h=Math.max(1,Math.floor(_buf.y)),_rw=Math.max(1,Math.floor(_w*.5)),_rh=Math.max(1,Math.floor(_h*.5));(this.pane.width!==_rw||this.pane.height!==_rh)&&this.pane.setSize(_rw,_rh),this.pane.scissorTest=!1,this.paneSize.value.set(_w,_h);let _cam=this.h.camera,_cx=(this.plan.x0+this.plan.x1)/2,_cz=(this.plan.z0+this.plan.z1)/2,_ci=Math.cos(this.eyeA),_si=Math.sin(this.eyeA);this.cabinToWorld.set(_ci,0,-_si,i.x-(_ci*_cx-_si*_cz),0,1,0,this.eyeY-1.3,_si,0,_ci,i.z-(_si*_cx+_ci*_cz),0,0,0,1),_cam.updateMatrixWorld();let _p=this.camP;this.at.multiplyMatrices(this.cabinToWorld,_cam.matrixWorld).decompose(_p.position,_p.quaternion,_p.scale),_p.near=_cam.near,_p.far=_cam.far,_p.updateMatrixWorld(),_p.projectionMatrix.copy(_cam.projectionMatrix),_p.projectionMatrixInverse.copy(_cam.projectionMatrixInverse),this.h.outside(this.pane,_p,a,i.x,i.z,this.extra)}else this.plan&&this.throughPanes(this.plan,i.x,l-zI,i.z,u,d,a);if(this.flip++,!f&&this.hasDeck)",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "if(YY()&&n?.id!==`snagBall`)return XY(),null;",
-			"replace": "if(!1)return XY(),null;",
+			"find": "if(qY()&&n?.id!==`snagBall`)return JY(),null;",
+			"replace": "if(!1)return JY(),null;",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "if(PK&&sq<0&&!(e.ctrlKey||e.metaKey)){let n=performance.now(),r=n-BR>B4e;if(BR=n,r){zR=0,EZ(Math.sign(t));return}for(zR+=e.deltaMode?t*33:t;Math.abs(zR)>=VR;){let e=Math.sign(zR);zR-=e*VR,EZ(e)}return}",
-			"replace": "if(PK&&sq<0&&!(e.ctrlKey||e.metaKey)){let n=performance.now();if(n-BR>=160){BR=n,EZ(Math.sign(t))}return}",
+			"find": "if(MK&&aq<0&&!(e.ctrlKey||e.metaKey)){let n=performance.now(),r=n-RR>q4e;if(RR=n,r){LR=0,wZ(Math.sign(t));return}for(LR+=e.deltaMode?t*33:t;Math.abs(LR)>=zR;){let e=Math.sign(LR);LR-=e*zR,wZ(e)}return}",
+			"replace": "if(MK&&aq<0&&!(e.ctrlKey||e.metaKey)){let n=performance.now();if(n-RR>=160){RR=n,wZ(Math.sign(t))}return}",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "(e?.id??``)!==Kq){let t=Kq=e?.id??``,n=e?T(e.id).hg??T(e.id).icon:void 0;n?nf(zW,n).then(e=>{Kq===t&&qq(e)}):qq(null)}",
-			"replace": "(e?.id??``)!==Kq){let _el=document.querySelector(`#btn-ball .pball`);_el&&(_el.dataset.ball=e?.id??``);let t=Kq=e?.id??``,n=e?T(e.id).hg??T(e.id).icon:void 0;n?nf(zW,n).then(e=>{Kq===t&&qq(e)}):qq(null)}",
+			"find": "(e?.id??``)!==Wq){let t=Wq=e?.id??``,n=e?T(e.id).hg??T(e.id).icon:void 0;n?Lf(LW,n).then(e=>{Wq===t&&Gq(e)}):Gq(null)}",
+			"replace": "(e?.id??``)!==Wq){let _el=document.querySelector(`#btn-ball .pball`);_el&&(_el.dataset.ball=e?.id??``);let t=Wq=e?.id??``,n=e?T(e.id).hg??T(e.id).icon:void 0;n?Lf(LW,n).then(e=>{Wq===t&&Gq(e)}):Gq(null)}",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "function wX(e,t){let n=T(e);if(YY())",
-			"replace": "function wX(e,t){let n=T(e);if(!1)",
+			"find": "function SX(e,t){let n=T(e);if(qY())",
+			"replace": "function SX(e,t){let n=T(e);if(!1)",
 			"expected": 1
 		},
 		{
@@ -287,37 +287,37 @@
 		},
 		{
 			"asset": "game.js",
-			"find": "R.forageServed=JY(),R.partyServed=G.fights.on||G.meansOnline()",
+			"find": "R.forageServed=KY(),R.partyServed=G.fights.on||G.meansOnline()",
 			"replace": "R.forageServed=!1,R.partyServed=!1",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "new Q2e({menus:U,online:JY,away:ZY,myId:()=>G.you",
-			"replace": "new Q2e({menus:U,online:()=>!1,away:()=>!1,myId:()=>G.you",
+			"find": "new a4e({menus:U,online:KY,away:YY,myId:()=>G.you",
+			"replace": "new a4e({menus:U,online:()=>!1,away:()=>!1,myId:()=>G.you",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "else if(!(t.t>=5.5&&YY())&&t.t>=5.5)",
+			"find": "else if(!(t.t>=5.5&&qY())&&t.t>=5.5)",
 			"replace": "else if(!(t.t>=5.5&&!1)&&t.t>=5.5)",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "async function Fpt(e,t){let n=Object.entries(noe(e));if(G.meansOnline()||y6())",
-			"replace": "async function Fpt(e,t){let n=Object.entries(noe(e));if(!1)",
+			"find": "async function Vpt(e,t){let n=Object.entries(Dae(e));if(G.meansOnline()||_6())",
+			"replace": "async function Vpt(e,t){let n=Object.entries(Dae(e));if(!1)",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "remind:(e,t,n,r)=>YY()?`away`:G.fights.on?(G.fights.remind(e,t,n,r),!0):!1",
+			"find": "remind:(e,t,n,r)=>qY()?`away`:G.fights.on?(G.fights.remind(e,t,n,r),!0):!1",
 			"replace": "remind:(e,t,n,r)=>!1?`away`:G.fights.on?(G.fights.remind(e,t,n,r),!0):!1",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "ask:(e,t,n)=>YY()?`away`:G.fights.on?(G.fights.trade(e,t,e=>{e!==null&&n(e)}),!0):!1",
+			"find": "ask:(e,t,n)=>qY()?`away`:G.fights.on?(G.fights.trade(e,t,e=>{e!==null&&n(e)}),!0):!1",
 			"replace": "ask:(e,t,n)=>!1?`away`:G.fights.on?(G.fights.trade(e,t,e=>{e!==null&&n(e)}),!0):!1",
 			"expected": 1
 		},
@@ -335,32 +335,32 @@
 		},
 		{
 			"asset": "game.js",
-			"find": ",ask:(e,t)=>{let n=F1()[R.party.indexOf(e)]?.uid;return JY()?n?Y3()?A(`main.reconnecting`,`Reconnecting to the server… try again in a moment.`):(G.sendPc({op:`hold`,uid:n,item:t}),!0):A(`main.heldWait`,`One moment: that Pokémon is still being saved. Try again shortly.`):!1}",
+			"find": ",ask:(e,t)=>{let n=N1()[R.party.indexOf(e)]?.uid;return KY()?n?q3()?A(`main.reconnecting`,`Reconnecting to the server… try again in a moment.`):(G.sendPc({op:`hold`,uid:n,item:t}),!0):A(`main.heldWait`,`One moment: that Pokémon is still being saved. Try again shortly.`):!1}",
 			"replace": ",ask:()=>!1",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "let a=C1[t];if(!a||a.egg!==void 0)return r;if((a.item??``)===n)return null;if(JY())return a.uid?M6()||G.pcBusy()?M6()??A(`main.moveOnItsWay`,`The last move is still settling: one moment.`):(G.sendPc({op:`hold`,uid:a.uid,item:n}),null):A(`main.heldWait`,`One moment: that Pokémon is still being saved. Try again shortly.`);",
-			"replace": "let a=C1[t];if(!a||a.egg!==void 0)return r;if((a.item??``)===n)return null;",
+			"find": "let a=x1[t];if(!a||a.egg!==void 0)return r;if((a.item??``)===n)return null;if(KY())return a.uid?A6()||G.pcBusy()?A6()??A(`main.moveOnItsWay`,`The last move is still settling: one moment.`):(G.sendPc({op:`hold`,uid:a.uid,item:n}),null):A(`main.heldWait`,`One moment: that Pokémon is still being saved. Try again shortly.`);",
+			"replace": "let a=x1[t];if(!a||a.egg!==void 0)return r;if((a.item??``)===n)return null;",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "function _ft(e,t){if(JY())return M6()||G.pcBusy()?M6()??A(`main.moveOnItsWay`,`The last move is still settling: one moment.`):(G.sendPc({op:`mark`,uid:e,marks:t}),null);",
-			"replace": "function _ft(e,t){",
+			"find": "function Cft(e,t){if(KY())return A6()||G.pcBusy()?A6()??A(`main.moveOnItsWay`,`The last move is still settling: one moment.`):(G.sendPc({op:`mark`,uid:e,marks:t}),null);",
+			"replace": "function Cft(e,t){",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "function vft(e,t){if(JY())return M6()||G.pcBusy()?M6()??A(`main.moveOnItsWay`,`The last move is still settling: one moment.`):(G.sendPc({op:`lock`,uid:e,on:t}),null);",
-			"replace": "function vft(e,t){",
+			"find": "function wft(e,t){if(KY())return A6()||G.pcBusy()?A6()??A(`main.moveOnItsWay`,`The last move is still settling: one moment.`):(G.sendPc({op:`lock`,uid:e,on:t}),null);",
+			"replace": "function wft(e,t){",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "return JY()?gft(M1.of(e),r):(r?R.nick.set(e,r):R.nick.delete(e),K7(),H1(),null)",
-			"replace": "return r?R.nick.set(e,r):R.nick.delete(e),K7(),H1(),null",
+			"find": "return KY()?Sft(A1.of(e),r):(r?R.nick.set(e,r):R.nick.delete(e),K7(),B1(),null)",
+			"replace": "return r?R.nick.set(e,r):R.nick.delete(e),K7(),B1(),null",
 			"expected": 1
 		},
 		{
@@ -377,14 +377,14 @@
 		},
 		{
 			"asset": "game.js",
-			"find": "M6()?!1:n>0&&G.inChannel()?!G.pcBusy()&&(G.sendPc({op:`stow`,item:e,n}),!0):n<=0||!H.stow(e,n)?!1:",
-			"replace": "M6()?!1:n<=0||!H.stow(e,n)?!1:",
+			"find": "A6()?!1:n>0&&G.inChannel()?!G.pcBusy()&&(G.sendPc({op:`stow`,item:e,n}),!0):n<=0||!H.stow(e,n)?!1:",
+			"replace": "A6()?!1:n<=0||!H.stow(e,n)?!1:",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "M6()?!1:G.inChannel()?!G.pcBusy()&&(G.sendPc({op:`unstow`,item:e,n:r}),!0):",
-			"replace": "M6()?!1:",
+			"find": "A6()?!1:G.inChannel()?!G.pcBusy()&&(G.sendPc({op:`unstow`,item:e,n:r}),!0):",
+			"replace": "A6()?!1:",
 			"expected": 1
 		},
 		{
@@ -395,20 +395,20 @@
 		},
 		{
 			"asset": "game.js",
-			"find": "perks:(e,t,n)=>TS(_pe(Gl[e],Z.progress,H,t,n),Gl[e]),sound:e=>{e===`no`?iZ(null):I(F.select)||P.blip()},online:JY,checkout:(e,t)=>bnt(e,t)",
-			"replace": "perks:(e,t,n)=>TS(_pe(Gl[e],Z.progress,H,t,n),Gl[e]),sound:e=>{e===`no`?iZ(null):I(F.select)||P.blip()},online:()=>!1,checkout:(e,t)=>bnt(e,t)",
+			"find": "perks:(e,t,n)=>CS(bpe(ld[e],Z.progress,H,t,n),ld[e]),sound:e=>{e===`no`?nZ(null):I(F.select)||P.blip()},online:KY,checkout:(e,t)=>Dnt(e,t)",
+			"replace": "perks:(e,t,n)=>CS(bpe(ld[e],Z.progress,H,t,n),ld[e]),sound:e=>{e===`no`?nZ(null):I(F.select)||P.blip()},online:()=>!1,checkout:(e,t)=>Dnt(e,t)",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "new Y2e({place:()=>L.key,world:()=>R,online:()=>G.inChannel()||G.playsOnline(),myId:()=>G.you,send:e=>G.sendSnack(e)",
-			"replace": "new Y2e({place:()=>L.key,world:()=>R,online:()=>!1,myId:()=>G.you,send:e=>G.sendSnack(e)",
+			"find": "new n4e({place:()=>L.key,world:()=>R,online:()=>G.inChannel()||G.playsOnline(),myId:()=>G.you,send:e=>G.sendSnack(e)",
+			"replace": "new n4e({place:()=>L.key,world:()=>R,online:()=>!1,myId:()=>G.you,send:e=>G.sendSnack(e)",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "function CN(e,t,n,r){return e?t?n.filter(e=>{let n=r(e.area);return t.ob.some(([t,r,i])=>t===e.national&&Math.hypot(r-n.x,i-n.z)<=YZe)}):[]:[...n]}",
-			"replace": "function CN(e,t,n,r){return[...n]}",
+			"find": "function xN(e,t,n,r){return e?t?n.filter(e=>{let n=r(e.area);return t.ob.some(([t,r,i])=>t===e.national&&Math.hypot(r-n.x,i-n.z)<=nQe)}):[]:[...n]}",
+			"replace": "function xN(e,t,n,r){return[...n]}",
 			"expected": 1
 		},
 		{
@@ -425,38 +425,38 @@
 		},
 		{
 			"asset": "game.js",
-			"find": "for(let e of[0,...t.party])!t.alive[e]||t.inBall[e]||t.dying[e]||t.hp[e]<=0||t.hp[e]>=t.maxHp[e]||!r(e)||(t.hp[e]=Math.min(t.maxHp[e],t.hp[e]+Wie(t.maxHp[e])))",
-			"replace": "for(let e of[0,...t.party])!t.alive[e]||t.dying[e]||t.hp[e]<=0||t.hp[e]>=t.maxHp[e]||(!r(0)&&(!r(e)||t.inBall[e]))||(t.hp[e]=Math.min(t.maxHp[e],t.hp[e]+Wie(t.maxHp[e])))",
+			"find": "for(let e of[0,...t.party])!t.alive[e]||t.inBall[e]||t.dying[e]||t.hp[e]<=0||t.hp[e]>=t.maxHp[e]||!r(e)||(t.hp[e]=Math.min(t.maxHp[e],t.hp[e]+Xne(t.maxHp[e])))",
+			"replace": "for(let e of[0,...t.party])!t.alive[e]||t.dying[e]||t.hp[e]<=0||t.hp[e]>=t.maxHp[e]||(!r(0)&&(!r(e)||t.inBall[e]))||(t.hp[e]=Math.min(t.maxHp[e],t.hp[e]+Xne(t.maxHp[e])))",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "downHelp(e,t=performance.now()){let n=this.downs.get(e);return n&&t-n.helpAt<=800?Math.min(1,(n.helped+(t-n.helpAt))/sCe):-1}",
-			"replace": "downHelp(e,t=performance.now()){let n=this.downs.get(e);if(!n)return -1;let d=t-n.helpAt;if(d<=800)return Math.min(1,(n.helped+d)/sCe);return n.helped>0?Math.min(1,n.helped/sCe):-1}",
+			"find": "downHelp(e,t=performance.now()){let n=this.downs.get(e);return n&&t-n.helpAt<=800?Math.min(1,(n.helped+(t-n.helpAt))/hCe):-1}",
+			"replace": "downHelp(e,t=performance.now()){let n=this.downs.get(e);if(!n)return -1;let d=t-n.helpAt;if(d<=800)return Math.min(1,(n.helped+d)/hCe);return n.helped>0?Math.min(1,n.helped/hCe):-1}",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "function t8e(e){gK?.a!==e&&!pK.includes(e)&&pK.push(e)}",
-			"replace": "function t8e(e){if(!e&&e!==0)return;let _n=Q(e),_hu=A(`journal.done`,`Done`)===`Kész`;yK(_hu?`✨ ${_n} készen áll a fejlődésre! Nyisd meg a Csapat menüt az Evolve gombhoz!`:`✨ ${_n} is ready to evolve! Open your Party menu to evolve it.`,4500)}",
+			"find": "function c8e(e){mK?.a!==e&&!dK.includes(e)&&dK.push(e)}",
+			"replace": "function c8e(e){if(!e&&e!==0)return;let _n=Q(e),_hu=A(`journal.done`,`Done`)===`Kész`;_K(_hu?`✨ ${_n} készen áll a fejlődésre! Nyisd meg a Csapat menüt az Evolve gombhoz!`:`✨ ${_n} is ready to evolve! Open your Party menu to evolve it.`,4500)}",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "for(let e of p){let t=R.party[e];t!==void 0&&(R.evolveTo[t]||hK.has(t))&&!pK.includes(t)&&pK.push(t)}",
+			"find": "for(let e of p){let t=R.party[e];t!==void 0&&(R.evolveTo[t]||pK.has(t))&&!dK.includes(t)&&dK.push(t)}",
 			"replace": "for(let e of p){}",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "<div class=\"acts\">${LPe(e,n)}",
-			"replace": "<div class=\"acts\">${(()=>{if(e.breed.isEgg(n))return``;let _evo=e.evolveTo[n]||e.dueEvolutionOf?.(n)||0;if(_evo)return`<button class=\"primary\" data-evolve=\"${n}\" style=\"background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;border-color:#ffd54f;font-weight:700;box-shadow:0 0 10px rgba(245,158,11,.6)\">✨ Evolve → ${j(t.species?.(_evo)??``)}</button>`;let _nat=e.kind[n]-2,_can=!!e.evolutions?.get(_nat)?.length||!!e.bond?.evolutions?.get(_nat)?.length;if(!_can&&e.preEvo){for(let _p of e.preEvo.values()){if(_p.from===_nat){_can=!0;break}}}return _can?`<button disabled style=\"opacity:.45;cursor:not-allowed\">✨ Evolve</button>`:``})()}${LPe(e,n)}",
+			"find": "<div class=\"acts\">${WPe(e,n)}",
+			"replace": "<div class=\"acts\">${(()=>{if(e.breed.isEgg(n))return``;let _evo=e.evolveTo[n]||e.dueEvolutionOf?.(n)||0;if(_evo)return`<button class=\"primary\" data-evolve=\"${n}\" style=\"background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;border-color:#ffd54f;font-weight:700;box-shadow:0 0 10px rgba(245,158,11,.6)\">✨ Evolve → ${j(t.species?.(_evo)??``)}</button>`;let _nat=e.kind[n]-2,_can=!!e.evolutions?.get(_nat)?.length||!!e.bond?.evolutions?.get(_nat)?.length;if(!_can&&e.preEvo){for(let _p of e.preEvo.values()){if(_p.from===_nat){_can=!0;break}}}return _can?`<button disabled style=\"opacity:.45;cursor:not-allowed\">✨ Evolve</button>`:``})()}${WPe(e,n)}",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
 			"find": "else if(a.stays){let e=Number(a.stays);this.host.stays?.(e,!this.host.world().stays[e]),this.render()}",
-			"replace": "else if(a.stays){let e=Number(a.stays);this.host.stays?.(e,!this.host.world().stays[e]),this.render()}else if(a.evolve){let _idx=Number(a.evolve),_w=this.host.world(),_to=_w.evolveTo[_idx]||_w.dueEvolutionOf?.(_idx)||0;if(_to){_w.evolveTo[_idx]=_to;pK.includes(_idx)||pK.push(_idx);this.close?.()}}",
+			"replace": "else if(a.stays){let e=Number(a.stays);this.host.stays?.(e,!this.host.world().stays[e]),this.render()}else if(a.evolve){let _idx=Number(a.evolve),_w=this.host.world(),_to=_w.evolveTo[_idx]||_w.dueEvolutionOf?.(_idx)||0;if(_to){_w.evolveTo[_idx]=_to;dK.includes(_idx)||dK.push(_idx);this.close?.()}}",
 			"expected": 1
 		},
 		{
@@ -479,20 +479,20 @@
 		},
 		{
 			"asset": "game.js",
-			"find": "function _X(e,t){if(An(e)){let t=T(e);bb({name:t.name,...t.hg?{hg:t.hg}:{},rank:-1}),I(F.select)||P.blip();return}",
-			"replace": "var __legacyItemPopAt=new Map;globalThis.__legacyOnItemGain=(e,n=1)=>{if(globalThis.__legacySuppressItemPop>0||!An(e))return;let t=T(e);if(!t)return;__legacyItemPopAt.set(e,performance.now()),bb({name:n>1?`${t.name} ×${n}`:t.name,...t.hg?{hg:t.hg}:{},rank:-1}),I(F.select)||P.blip()};function _X(e,t){if(An(e)){if(performance.now()-(__legacyItemPopAt.get(e)??-1e9)<150)return;let t=T(e);__legacyItemPopAt.set(e,performance.now()),bb({name:t.name,...t.hg?{hg:t.hg}:{},rank:-1}),I(F.select)||P.blip();return}",
+			"find": "function hX(e,t){if(kn(e)){let t=T(e);vb({name:t.name,...t.hg?{hg:t.hg}:{},rank:-1}),I(F.select)||P.blip();return}",
+			"replace": "var __legacyItemPopAt=new Map;globalThis.__legacyOnItemGain=(e,n=1)=>{if(globalThis.__legacySuppressItemPop>0||!kn(e))return;let t=T(e);if(!t)return;__legacyItemPopAt.set(e,performance.now()),vb({name:n>1?`${t.name} ×${n}`:t.name,...t.hg?{hg:t.hg}:{},rank:-1}),I(F.select)||P.blip()};function hX(e,t){if(kn(e)){if(performance.now()-(__legacyItemPopAt.get(e)??-1e9)<150)return;let t=T(e);__legacyItemPopAt.set(e,performance.now()),vb({name:t.name,...t.hg?{hg:t.hg}:{},rank:-1}),I(F.select)||P.blip();return}",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "zG?H.lean(RG,1):BG||H.add(RG)",
-			"replace": "zG?H.lean(RG,1):BG||(globalThis.__legacySuppressItemPop=(globalThis.__legacySuppressItemPop||0)+1,H.add(RG),globalThis.__legacySuppressItemPop--)",
+			"find": "LG?H.lean(IG,1):RG||H.add(IG)",
+			"replace": "LG?H.lean(IG,1):RG||(globalThis.__legacySuppressItemPop=(globalThis.__legacySuppressItemPop||0)+1,H.add(IG),globalThis.__legacySuppressItemPop--)",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "o&&An(o)&&H.add(o,1)",
-			"replace": "o&&An(o)&&(globalThis.__legacySuppressItemPop=(globalThis.__legacySuppressItemPop||0)+1,H.add(o,1),globalThis.__legacySuppressItemPop--)",
+			"find": "o&&kn(o)&&H.add(o,1)",
+			"replace": "o&&kn(o)&&(globalThis.__legacySuppressItemPop=(globalThis.__legacySuppressItemPop||0)+1,H.add(o,1),globalThis.__legacySuppressItemPop--)",
 			"expected": 1
 		},
 		{
@@ -521,26 +521,26 @@
 		},
 		{
 			"asset": "game.js",
-			"find": "L.code&&NB.loopEffect(L.code,F.lowHealth,!1)",
-			"replace": "L.code&&NB.loopEffect(L.code,F.lowHealth,!1),(()=>{for(let _k of[...NB.loops.keys()])NB.loopAt(_k,``,0,null);qz.gba.puffs.length=0,qz.gba.beamWave.clear(),qz.gba.dashTrail.clear(),Uz.domes.length=0,Uz.dolls.clear(),Uz.keyDolls.clear()})()",
+			"find": "L.code&&jB.loopEffect(L.code,F.lowHealth,!1)",
+			"replace": "L.code&&jB.loopEffect(L.code,F.lowHealth,!1),(()=>{for(let _k of[...jB.loops.keys()])jB.loopAt(_k,``,0,null);Gz.gba.puffs.length=0,Gz.gba.beamWave.clear(),Gz.gba.dashTrail.clear(),Vz.domes.length=0,Vz.dolls.clear(),Vz.keyDolls.clear()})()",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "for(let e of R.clash.active)i(Pwe(R,e));e&&i(e);for(let e of G.clashesShown())i(e);",
-			"replace": "for(let e of R.clash.active)R.alive[e.a]&&!R.dying[e.a]&&!R.inBall[e.a]&&R.alive[e.b]&&!R.dying[e.b]&&!R.inBall[e.b]&&i(Pwe(R,e));e&&i(e);for(let e of G.clashesShown())(e.a===void 0||R.alive[e.a]&&!R.dying[e.a]&&!R.inBall[e.a])&&i(e);",
+			"find": "for(let e of R.clash.active)i(Hwe(R,e));e&&i(e);for(let e of G.clashesShown())i(e);",
+			"replace": "for(let e of R.clash.active)R.alive[e.a]&&!R.dying[e.a]&&!R.inBall[e.a]&&R.alive[e.b]&&!R.dying[e.b]&&!R.inBall[e.b]&&i(Hwe(R,e));e&&i(e);for(let e of G.clashesShown())(e.a===void 0||R.alive[e.a]&&!R.dying[e.a]&&!R.inBall[e.a])&&i(e);",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "o=r?null:Wut(),s=o?aa[o.family-1]:void 0;",
-			"replace": "o=(()=>{let _o=r?null:Wut();return _o&&_o.a>=0&&(!R.alive[_o.a]||R.dying[_o.a]||R.inBall[_o.a])?null:_o})(),s=o?aa[o.family-1]:void 0;",
+			"find": "o=r?null:Xut(),s=o?Os[o.family-1]:void 0;",
+			"replace": "o=(()=>{let _o=r?null:Xut();return _o&&_o.a>=0&&(!R.alive[_o.a]||R.dying[_o.a]||R.inBall[_o.a])?null:_o})(),s=o?Os[o.family-1]:void 0;",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "function X$(e,t,n){let r=n>=2?F.superEffective:n<1?F.notEffective:F.effective;cV(e.move,`hit`,{...t,rate:.94+Math.random()*.12},Ktt(e)),I(r,t)||P.hit(e.power)",
-			"replace": "function X$(e,t,n){let r=n>=2?F.superEffective:n<1?F.notEffective:F.effective;cV(e.move,`hit`,{...t,rate:.94+Math.random()*.12},Ktt(e));let _near=t?.x===void 0||(t.x-R.px[0])**2+(t.z-R.pz[0])**2<900;I(r,t)||(_near&&P.hit(e.power))",
+			"find": "function J$(e,t,n){let r=n>=2?F.superEffective:n<1?F.notEffective:F.effective;oV(e.move,`hit`,{...t,rate:.94+Math.random()*.12},$tt(e)),I(r,t)||P.hit(e.power)",
+			"replace": "function J$(e,t,n){let r=n>=2?F.superEffective:n<1?F.notEffective:F.effective;oV(e.move,`hit`,{...t,rate:.94+Math.random()*.12},$tt(e));let _near=t?.x===void 0||(t.x-R.px[0])**2+(t.z-R.pz[0])**2<900;I(r,t)||(_near&&P.hit(e.power))",
 			"expected": 1
 		},
 		{
@@ -551,14 +551,14 @@
 		},
 		{
 			"asset": "game.js",
-			"find": "y$=sFe(g,f,N.fov*Math.PI/180,r/i)+8,p&&(y$=Math.min(y$,g+_.fogFar*oz.haze+8)),",
-			"replace": "y$=Math.min(sFe(g,f,N.fov*Math.PI/180,r/i)+8,g+_.fogFar+8),p&&(y$=Math.min(y$,g+_.fogFar*oz.haze+8)),",
+			"find": "_$=mFe(g,f,N.fov*Math.PI/180,r/i)+8,p&&(_$=Math.min(_$,g+_.fogFar*iz.haze+8)),",
+			"replace": "_$=Math.min(mFe(g,f,N.fov*Math.PI/180,r/i)+8,g+_.fogFar+8),p&&(_$=Math.min(_$,g+_.fogFar*iz.haze+8)),",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "function V3e(e,t,n=0){let r=Math.max(M.drawDistance().floraRadius,n),i=z0.size?V0:null;nH.place(L,e,t,Math.max(Math.min(r,iH),n),ldt,i),",
-			"replace": "function V3e(e,t,n=0){let r=Math.max(M.drawDistance().floraRadius,n),i=z0.size?V0:null;nH.place(L,e,t,Math.min(Math.max(Math.min(r,iH),n),iH+24),ldt,i),",
+			"find": "function J3e(e,t,n=0){let r=Math.max(M.drawDistance().floraRadius,n),i=L0.size?z0:null;eH.place(L,e,t,Math.max(Math.min(r,nH),n),hdt,i),",
+			"replace": "function J3e(e,t,n=0){let r=Math.max(M.drawDistance().floraRadius,n),i=L0.size?z0:null;eH.place(L,e,t,Math.min(Math.max(Math.min(r,nH),n),nH+24),hdt,i),",
 			"expected": 1
 		},
 		{
@@ -575,8 +575,8 @@
 		},
 		{
 			"asset": "game.js",
-			"find": "peeked:e=>{e.rec?H6.show({...e.rec,national:Number(e.rec.national),level:Number(e.rec.level)},{owner:e.owner,party:!0}):iZ(null)}",
-			"replace": "peeked:e=>{e.rec?H6.show({...e.rec,national:Number(e.rec.national),level:Number(e.rec.level),tier:Number(e.rec.tier??0),size:Number(e.rec.size??1)},e.owner):iZ(null)}",
+			"find": "peeked:e=>{e.rec?B6.show({...e.rec,national:Number(e.rec.national),level:Number(e.rec.level)},{owner:e.owner,party:!0}):nZ(null)}",
+			"replace": "peeked:e=>{e.rec?B6.show({...e.rec,national:Number(e.rec.national),level:Number(e.rec.level),tier:Number(e.rec.tier??0),size:Number(e.rec.size??1)},e.owner):nZ(null)}",
 			"expected": 1
 		},
 		{
@@ -611,8 +611,8 @@
 		},
 		{
 			"asset": "quests.js",
-			"find": "return J(n)?(this.onEpic?this.onEpic({op:`take`,quest:e}):r.lines.push(x(`quests.epicsNeedServer`,",
-			"replace": "return J(n)?(this.onEpic?this.onEpic({op:`take`,quest:e,stage:n.steps?.[0]?.id??`step_1`}):r.lines.push(x(`quests.epicsNeedServer`,",
+			"find": "return J(n)?(this.onEpic?this.onEpic({op:`take`,quest:e}):r.lines.push(b(`quests.epicsNeedServer`,",
+			"replace": "return J(n)?(this.onEpic?this.onEpic({op:`take`,quest:e,stage:n.steps?.[0]?.id??`step_1`}):r.lines.push(b(`quests.epicsNeedServer`,",
 			"expected": 1
 		},
 		{

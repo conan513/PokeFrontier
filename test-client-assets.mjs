@@ -53,7 +53,7 @@ assert.match(legacyGameAsset, /hatchedOn:Date\.now\(\)/);
 assert.match(legacyGameAsset, /evolvedOn:Date\.now\(\)/);
 assert.ok(legacyGameAsset.includes("n.hatchedOn=Math.floor(t.hatchedOn)"));
 assert.ok(legacyGameAsset.includes("n.evolvedOn=Math.floor(t.evolvedOn)"));
-assert.match(legacyGameAsset, /toLocaleString\(bp,\{year:`numeric`,month:`short`,day:`numeric`,hour:`numeric`,minute:`2-digit`\}\)/);
+assert.match(legacyGameAsset, /toLocaleString\([\w$]+,\{year:`numeric`,month:`short`,day:`numeric`,hour:`numeric`,minute:`2-digit`\}\)/);
 assert.match(legacyGameAsset, /menus\.hatchedOn/);
 assert.match(legacyGameAsset, /menus\.evolvedOn/);
 assert.match(legacyGameAsset, /ready:\(e,t\)=>G\.sendDuel\(\{op:`ready`,id:e,team:t,mods:R\.skills\.mods\?\?\{\}\}\)/);

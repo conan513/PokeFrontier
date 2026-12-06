@@ -1,1 +1,1 @@
-var e=e=>e.replace(/\{emerald:([^{}]+)\}/g,`<b class="gem-emerald">$1</b>`),t=e=>e.replace(/\{emerald:([^{}]+)\}/g,`$1`);export{t as n,e as t};
+import{t as e}from"./i18n.js";async function t(t={}){let n=async e=>{let n=await fetch(e,{cache:`no-store`,...t});if(!n.ok)throw Error(String(n.status));return await n.json()};return e===`en`?n(`/changelog.json`):n(`/changelog.${e}.json`).catch(()=>n(`/changelog.json`))}var n=e=>e.replace(/\{emerald:([^{}]+)\}/g,`<b class="gem-emerald">$1</b>`),r=e=>e.replace(/\{emerald:([^{}]+)\}/g,`$1`);export{r as n,t as r,n as t};
