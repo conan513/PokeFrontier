@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
 import { WebSocket } from "ws";
-import { tokens, users, characters, homeLeases, charQuests, activeTrades, activeDuels, activeParties, activeNpcLocks, formatQuestList, formatQuestUnlocks, rooms, friends } from "../state.js";
+import { tokens, users, characters, homeLeases, homeJobs, charQuests, activeTrades, activeDuels, activeParties, activeNpcLocks, formatQuestList, formatQuestUnlocks, rooms, friends } from "../state.js";
 import { roomFor, broadcastPartyState, findActiveTrade, findActiveDuel, findActiveParty, presenceSockets, notifyPlayer } from "../rooms.js";
 import { getUserRoles, getWeather } from "../utils.js";
 import { getPlayerInitialMarks, getActiveDigSites, getActiveRegionPiles, getRegionFarmCrops } from "../dig.js";
@@ -187,10 +187,22 @@ export function setupWebSocket(server, wss) {
     const myLeases = [];
     for (const [homeId, lease] of homeLeases) {
       if (lease.charId === charId) {
-        myLeases.push({ home: homeId, district: lease.district || "kanto", rent: lease.rent || 100 });
+        myLeases.push({
+          home: homeId,
+          district: lease.district || "kanto",
+          rent: lease.rent || 100,
+          fund: Number.isSafeInteger(lease.fund) ? lease.fund : 0,
+          access: lease.access || "open",
+          guests: Array.isArray(lease.guests) ? lease.guests : [],
+        });
       }
     }
     ws.send(JSON.stringify({ t: "home", op: "mine", leases: myLeases }));
+    ws.send(JSON.stringify({
+      t: "home",
+      op: "jobs",
+      list: [...homeJobs.values()].filter(job => job.charId === charId),
+    }));
 
     const charQuestState = charQuests.get(charId);
     if (charQuestState) {

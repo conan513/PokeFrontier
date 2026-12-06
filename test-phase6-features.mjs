@@ -38,9 +38,20 @@ async function run() {
   const initialSave = await fetch(`${BASE_URL}/api/save?char=${charA}&slot=MAIN`, {
     method: "PUT",
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${tokenA}` },
-    body: JSON.stringify({ data: { items: { pokeBall: 2 }, progress: { money: 100 }, party: [], box: [] } }),
+    body: JSON.stringify({
+      data: {
+        items: { pokeBall: 2 },
+        progress: { money: 5000, bank: 40 },
+        party: [
+          { uid: "home-trainee", national: 1, level: 5, grades: [3, 3, 3, 3, 3, 3], train: [0, 0, 0, 0, 0, 0], moves: [] },
+          { uid: "home-stays", national: 4, level: 5, grades: [3, 3, 3, 3, 3, 3], train: [0, 0, 0, 0, 0, 0], moves: [] },
+        ],
+        box: [],
+      },
+    }),
   });
   assert.strictEqual(initialSave.status, 200, "Initial cloud save should succeed");
+  const initialSaveData = await initialSave.json();
 
   // 2. Setup second user for social relays
   const userB = `p6b_${Math.random().toString(36).slice(2, 8)}`;
@@ -64,6 +75,12 @@ async function run() {
   });
   const charDataB = await charResB.json();
   const charB = charDataB.id;
+  const initialSaveB = await fetch(`${BASE_URL}/api/save?char=${charB}&slot=MAIN`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${tokenB}` },
+    body: JSON.stringify({ data: { progress: { money: 200 }, party: [], box: [] } }),
+  });
+  assert.strictEqual(initialSaveB.status, 200, "Buddy's cloud save should succeed");
 
   // 3. Connect WebSockets
   const region = "world-kanto";
@@ -93,6 +110,7 @@ async function run() {
   assert.ok(homeDoors, "wsA should receive initial home doors packet");
   const homeMarket = receivedA.find(m => m.t === "home" && m.op === "market");
   assert.ok(homeMarket && homeMarket.cap === 3, "wsA should receive initial home market rates");
+  assert.ok(receivedA.some(m => m.t === "home" && m.op === "jobs" && Array.isArray(m.list)), "wsA should receive its training jobs");
   console.log("✓ Initial housing synchronization verified");
 
   // Helper function to send and wait for specific response
@@ -140,6 +158,48 @@ async function run() {
     });
   }
 
+  // Bank transfers are server-authoritative and require the latest committed save revision.
+  const banked = await sendAndWait(
+    wsA,
+    { t: "pc", op: "bank", n: 25, rev: initialSaveData.rev, id: "phone-bank-deposit" },
+    m => m.t === "pc" && m.op === "bank" && m.id === "phone-bank-deposit",
+  );
+  assert.strictEqual(banked.ok, true, "Bank deposit should be accepted");
+  const afterDeposit = await (await fetch(`${BASE_URL}/api/save?char=${charA}&slot=MAIN`, {
+    headers: { Authorization: `Bearer ${tokenA}` },
+  })).json();
+  assert.deepStrictEqual(
+    { money: afterDeposit.data.progress.money, bank: afterDeposit.data.progress.bank },
+    { money: 4975, bank: 65 },
+    "Bank deposit should atomically persist both balances",
+  );
+  await sendAndWait(
+    wsA,
+    { t: "pc", op: "bank", n: 25, rev: initialSaveData.rev, id: "phone-bank-deposit" },
+    m => m.t === "pc" && m.op === "bank" && m.id === "phone-bank-deposit",
+  );
+  const afterDuplicateDeposit = await (await fetch(`${BASE_URL}/api/save?char=${charA}&slot=MAIN`, {
+    headers: { Authorization: `Bearer ${tokenA}` },
+  })).json();
+  assert.deepStrictEqual(
+    { money: afterDuplicateDeposit.data.progress.money, bank: afterDuplicateDeposit.data.progress.bank },
+    { money: 4975, bank: 65 },
+    "Retrying a bank request should not apply the transfer twice",
+  );
+  const staleBank = await sendAndWait(
+    wsA,
+    { t: "pc", op: "unbank", n: 5, rev: initialSaveData.rev, id: "phone-bank-stale" },
+    m => m.t === "refused" && m.of === "pc" && m.id === "phone-bank-stale",
+  );
+  assert.strictEqual(staleBank.why, "stale", "Bank should reject requests based on stale saves");
+  const withdrawn = await sendAndWait(
+    wsA,
+    { t: "pc", op: "unbank", n: 5, rev: afterDeposit.rev, id: "phone-bank-withdraw" },
+    m => m.t === "pc" && m.op === "unbank" && m.id === "phone-bank-withdraw",
+  );
+  assert.strictEqual(withdrawn.ok, true, "Bank withdrawal should be accepted");
+  console.log("✓ Phone bank deposits, withdrawals, and stale-revision protection verified");
+
   // 4. Test Wardrobe: buy, dye, mix
   console.log("Testing Wardrobe functions...");
   const boughtWardrobe = await sendAndWait(wsA, { t: "wardrobe", op: "buy", item: "beret" }, m => m.t === "wardrobe" && m.op === "bought" && m.item === "beret");
@@ -156,13 +216,104 @@ async function run() {
   console.log("Testing Housing system...");
   const leaseHome = await sendAndWait(wsA, { t: "home", op: "lease", home: "pallet_cottage_1", district: "kanto" }, m => m.t === "home" && m.op === "mine");
   assert.ok(Array.isArray(leaseHome.leases) && leaseHome.leases.length > 0, "Home leasing should return active lease");
+  assert.strictEqual(leaseHome.leases[0].fund, 0, "New Home leases should expose their rent-fund balance");
+  const currentSave = await (await fetch(`${BASE_URL}/api/save?char=${charA}&slot=MAIN`, {
+    headers: { Authorization: `Bearer ${tokenA}` },
+  })).json();
+  const homeFunded = await sendAndWait(
+    wsA,
+    { t: "home", op: "fund", home: "pallet_cottage_1", n: 150, rev: currentSave.rev },
+    m => m.t === "home" && m.op === "mine" && m.leases?.some(lease => lease.home === "pallet_cottage_1" && lease.fund === 150),
+  );
+  assert.strictEqual(homeFunded.leases[0].fund, 150, "Home funding should update the persistent rent fund");
+  const updatedSave = await (await fetch(`${BASE_URL}/api/save?char=${charA}&slot=MAIN`, {
+    headers: { Authorization: `Bearer ${tokenA}` },
+  })).json();
+  assert.strictEqual(updatedSave.data.progress.money, 4830, "Home funding should persist the matching money deduction");
+  const homeAccess = await sendAndWait(
+    wsA,
+    { t: "home", op: "access", home: "pallet_cottage_1", mode: "locked" },
+    m => m.t === "home" && m.op === "mine" && m.leases?.some(lease => lease.home === "pallet_cottage_1" && lease.access === "locked"),
+  );
+  assert.strictEqual(homeAccess.leases[0].access, "locked", "Home access settings should persist");
+  const homeAccessBroadcast = await waitForMessage(
+    receivedB,
+    wsB,
+    m => m.t === "home" && m.op === "doors" && m.list?.some(door => door[0] === "pallet_cottage_1" && door[2] === "locked"),
+  );
+  assert.ok(homeAccessBroadcast, "Home access changes should reach other connected players");
+  const unauthorizedAccess = await sendAndWait(
+    wsB,
+    { t: "home", op: "access", home: "pallet_cottage_1", mode: "open" },
+    m => m.t === "home" && m.op === "no",
+  );
+  assert.match(unauthorizedAccess.text, /do not own/i, "Only the home owner may change access");
 
   const homeLayout = await sendAndWait(wsA, { t: "home", op: "layout", home: "pallet_cottage_1", layout: [[1, 2, "sofa"]] }, m => m.t === "home" && m.op === "layout");
   assert.strictEqual(homeLayout.home, "pallet_cottage_1", "Home layout should persist");
 
   const homeStation = await sendAndWait(wsA, { t: "home", op: "stations", home: "pallet_cottage_1", s: { stands: [] } }, m => m.t === "home" && m.op === "stations");
   assert.strictEqual(homeStation.home, "pallet_cottage_1", "Home stations should persist");
+  await sendAndWait(
+    wsB,
+    { t: "home", op: "lease", home: "buddy_home", district: "kanto" },
+    m => m.t === "home" && m.op === "mine" && m.leases?.some(lease => lease.home === "buddy_home"),
+  );
+  await sendAndWait(
+    wsB,
+    { t: "home", op: "job", act: "offer", home: "buddy_home", price: 10 },
+    m => m.t === "home" && m.op === "stations" && m.home === "buddy_home" && m.s?.offer === 10,
+  );
+  const beforeTraining = await (await fetch(`${BASE_URL}/api/save?char=${charA}&slot=MAIN`, {
+    headers: { Authorization: `Bearer ${tokenA}` },
+  })).json();
+  const trainingJob = await sendAndWait(
+    wsA,
+    {
+      t: "home",
+      op: "job",
+      act: "leave",
+      home: "buddy_home",
+      mon: { from: "party", i: 0, national: 1, level: 5, uid: "home-trainee" },
+      stat: 1,
+      price: 10,
+      rev: beforeTraining.rev,
+    },
+    m => m.t === "home" && m.op === "jobs" && m.list?.some(job => job.home === "buddy_home"),
+  );
+  const activeJob = trainingJob.list.find(job => job.home === "buddy_home");
+  assert.ok(activeJob && activeJob.paid === 70, "Leaving a Pokémon should create a fully funded seven-day training job");
+  const whileTraining = await (await fetch(`${BASE_URL}/api/save?char=${charA}&slot=MAIN`, {
+    headers: { Authorization: `Bearer ${tokenA}` },
+  })).json();
+  assert.deepStrictEqual(whileTraining.data.party.map(mon => mon.uid), ["home-stays"], "The Pokémon should be safely held outside the party while training");
+  assert.strictEqual(whileTraining.data.progress.money, 4760, "Training should charge its quoted game-day price");
+  const returnedJobs = await sendAndWait(
+    wsA,
+    { t: "home", op: "job", act: "back", id: activeJob.id, rev: whileTraining.rev },
+    m => m.t === "home" && m.op === "jobs" && !m.list?.some(job => job.id === activeJob.id),
+  );
+  assert.ok(Array.isArray(returnedJobs.list), "Returning training should update the phone's job list");
+  const afterTraining = await (await fetch(`${BASE_URL}/api/save?char=${charA}&slot=MAIN`, {
+    headers: { Authorization: `Bearer ${tokenA}` },
+  })).json();
+  assert.deepStrictEqual(afterTraining.data.party.map(mon => mon.uid), ["home-stays", "home-trainee"], "The trained Pokémon should return to the party");
+  const trainedMon = afterTraining.data.party.find(mon => mon.uid === "home-trainee");
+  assert.ok(Array.isArray(trainedMon.train) && trainedMon.train[1] > 0 && trainedMon.train[1] <= 10, "Returning the Pokémon should apply its elapsed stat training");
+  const spentDays = Math.min(activeJob.days, Math.max(0, Math.ceil((Date.now() - activeJob.since) / (30 * 60_000))));
+  const expectedRefund = activeJob.paid - spentDays * activeJob.price;
+  assert.strictEqual(afterTraining.data.progress.money, 4760 + expectedRefund, "Taking a Pokémon back should refund training days not yet begun");
+  const afterBusinessPayment = await (await fetch(`${BASE_URL}/api/save?char=${charB}&slot=MAIN`, {
+    headers: { Authorization: `Bearer ${tokenB}` },
+  })).json();
+  assert.strictEqual(afterBusinessPayment.data.progress.money, 200 + spentDays * activeJob.price, "Training fees should be paid to the home owner");
   console.log("✓ Housing leasing, layouts, and stations verified");
+  if (process.env.PHONE_TESTS_ONLY === "1") {
+    wsA.close();
+    wsB.close();
+    console.log("=== PHONE BANK AND HOME TESTS PASSED ===");
+    return;
+  }
 
   // 6. Test Minigames & Overworld Activities
   console.log("Testing Minigames & Campsite activities...");

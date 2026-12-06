@@ -1,6 +1,6 @@
 import { roomKeyFor } from "../rooms.js";
 import { WebSocket } from "ws";
-import { saves, daycareState, battles, activeNpcLocks, charQuests, battleMoves, saveMap, characters, quests } from "../state.js";
+import { saves, daycareState, battles, activeNpcLocks, charQuests, battleMoves, saveMap, characters, quests, sqlite } from "../state.js";
 import { formatQuestList, formatQuestUnlocks } from "../state.js";
 import { grantQuestReward } from "./quest-rewards.js";
 
@@ -129,6 +129,90 @@ function processEpicGroup(ctx, message) {
   return false;
 }
 
+function refusePc(ws, message, why, text) {
+  ws.send(JSON.stringify({
+    t: "refused",
+    of: "pc",
+    id: message.id,
+    why,
+    text,
+  }));
+}
+
+function processBank(ctx, message) {
+  const { ws, charId } = ctx;
+  const op = message.op;
+  const requestId = typeof message.id === "string" && message.id.length <= 120 ? message.id : "";
+  const amount = message.n;
+  if (!requestId || !["bank", "unbank"].includes(op) || !Number.isSafeInteger(amount) || amount <= 0) {
+    refusePc(ws, message, "bank", "That bank transfer is invalid.");
+    return;
+  }
+
+  const key = `${charId}:MAIN`;
+  const save = saves.get(key);
+  if (!save?.data) {
+    refusePc(ws, message, "bank", "Your saved game could not be found.");
+    return;
+  }
+  const previous = save.lastPcBank;
+  if (previous?.id === requestId && previous.op === op && previous.amount === amount) {
+    ws.send(JSON.stringify({ t: "settled", ...previous.settlement }));
+    ws.send(JSON.stringify({ t: "pc", ok: true, op, id: requestId, rev: previous.rev }));
+    return;
+  }
+  if (!Number.isSafeInteger(message.rev) || message.rev !== save.rev) {
+    refusePc(ws, message, "stale", "Your saved game changed. Please reconnect and try again.");
+    return;
+  }
+
+  const data = structuredClone(save.data);
+  data.progress = data.progress && typeof data.progress === "object" ? data.progress : {};
+  const money = Number(data.progress.money ?? 0);
+  const bank = Number(data.progress.bank ?? 0);
+  if (!Number.isSafeInteger(money) || money < 0 || !Number.isSafeInteger(bank) || bank < 0) {
+    refusePc(ws, message, "bank", "Your saved balance is invalid.");
+    return;
+  }
+  if (op === "bank" && money < amount || op === "unbank" && bank < amount) {
+    refusePc(ws, message, "bank", "There is not enough money for that transfer.");
+    return;
+  }
+
+  const delta = op === "bank"
+    ? { money: -amount, bank: amount }
+    : { money: amount, bank: -amount };
+  const nextMoney = money + delta.money;
+  const nextBank = bank + delta.bank;
+  if (!Number.isSafeInteger(nextMoney) || !Number.isSafeInteger(nextBank) || !Number.isSafeInteger(save.rev + 1)) {
+    refusePc(ws, message, "bank", "That transfer would exceed the supported balance.");
+    return;
+  }
+  data.progress.money = nextMoney;
+  data.progress.bank = nextBank;
+  const rev = save.rev + 1;
+  const settlement = {
+    id: `pc-bank:${requestId}`,
+    why: `pc ${op}`,
+    delta,
+    rev,
+    quiet: true,
+  };
+  const nextSave = {
+    ...save,
+    data,
+    rev,
+    savedAt: Date.now(),
+    lastPcBank: { id: requestId, op, amount, settlement, rev },
+  };
+  const nextSaves = new Map(saves);
+  nextSaves.set(key, nextSave);
+  sqlite.db.transaction(() => sqlite.set("saves", Object.fromEntries(nextSaves)))();
+  saves.set(key, nextSave);
+  ws.send(JSON.stringify({ t: "settled", ...settlement }));
+  ws.send(JSON.stringify({ t: "pc", ok: true, op, id: requestId, rev }));
+}
+
 function processBattle(ctx, message) {
 
   const type = message.t;
@@ -139,6 +223,10 @@ function processBattle(ctx, message) {
   const currentRegion = ctx.currentRegion;
 
       if (type === "pc" || type === "errand") {
+        if (type === "pc" && (message.op === "bank" || message.op === "unbank")) {
+          processBank(ctx, message);
+          return;
+        }
         ws.send(JSON.stringify({
           t: type,
           ok: true,

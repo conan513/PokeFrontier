@@ -75,6 +75,7 @@ export const charWardrobes = loadMap("char-wardrobes");
 export const homeLeases = loadMap("home-leases");
 export const homeLayouts = loadMap("home-layouts");
 export const homeStations = loadMap("home-stations");
+export const homeJobs = loadMap("home-jobs");
 export const charQuests = loadMap("char-quests");
 
 export function formatQuestList(list) {

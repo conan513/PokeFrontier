@@ -4,6 +4,12 @@
 	],
 	"patches": [
 		{
+			"asset": "server-url.js",
+			"find": "var t=`https://api.pokem.onl`,n=new Set(",
+			"replace": "var t=`https://91.146.159.189:8090`,n=new Set(",
+			"expected": 1
+		},
+		{
 			"asset": "authoredworld.js",
 			"find": "hpBars:{section:`interface`,label:R(`settings.hpBars`,`HP bars over heads`),kind:`choice`,def:`hurt`,options:[[`hurt`,R(`settings.hpBars.hurt`,`When hurt`)],[`always`,R(`settings.hpBars.always`,`Always`)],[`off`,R(`settings.off`,`Off`)]],note:R(`settings.hpBars.note`,`Your trainer and your Pokémon out, green, yellow and red as their HP falls.`)},",
 			"replace": "",
@@ -372,13 +378,13 @@
 		{
 			"asset": "game.js",
 			"find": "if(G.inChannel())return G.pcBusy()?(t?.(A(`main.moveOnItsWay`,`The last move is still settling: one moment.`),0),0):(G.sendPc({op:`bank`,n:r},e=>t?.(e,e?0:r)),r);let a=n.bankIn(r)",
-			"replace": "let a=n.bankIn(r)",
+			"replace": "if(G.inChannel())return G.pcBusy()?(t?.(A(`main.moveOnItsWay`,`The last move is still settling: one moment.`),0),0):(G.commit().then(o=>o===null?t?.(A(`works.noSave`,`Your game could not save just now: try again.`),0):G.sendPc({op:`bank`,n:r,rev:o},e=>t?.(e,e?0:r))),r);let a=n.bankIn(r)",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
 			"find": "if(G.inChannel())return G.pcBusy()?(t?.(A(`main.moveOnItsWay`,`The last move is still settling: one moment.`),0),0):(G.sendPc({op:`unbank`,n:r},e=>t?.(e,e?0:r)),r);let a=n.bankOut(r)",
-			"replace": "let a=n.bankOut(r)",
+			"replace": "if(G.inChannel())return G.pcBusy()?(t?.(A(`main.moveOnItsWay`,`The last move is still settling: one moment.`),0),0):(G.commit().then(o=>o===null?t?.(A(`works.noSave`,`Your game could not save just now: try again.`),0):G.sendPc({op:`unbank`,n:r,rev:o},e=>t?.(e,e?0:r))),r);let a=n.bankOut(r)",
 			"expected": 1
 		},
 		{
@@ -569,8 +575,8 @@
 		},
 		{
 			"asset": "names.js",
-			"find": "let o=e.moveFx.dome(t);o>=0&&C8(n,b.MShield,e.moveFx.field.move[o]);let s=e.moveFx.rideOf(t);s&&C8(n,b.MSurf,s)",
-			"replace": "let o=e.moveFx.dome(t);o>=0&&C8(n,b.MShield,e.moveFx.field.move[o]);let s=e.moveFx.rideOf(t);s&&C8(n,b.MSurf,s);let _sz=Math.round((e.size[t]??1)*100);_sz!==100&&C8(n,33,_sz),e.tier[t]&&C8(n,34,e.tier[t])",
+			"find": "let o=e.moveFx.dome(t);o>=0&&y8(n,b.MShield,e.moveFx.field.move[o]);let s=e.moveFx.rideOf(t);s&&y8(n,b.MSurf,s)",
+			"replace": "let o=e.moveFx.dome(t);o>=0&&y8(n,b.MShield,e.moveFx.field.move[o]);let s=e.moveFx.rideOf(t);s&&y8(n,b.MSurf,s);let _sz=Math.round((e.size[t]??1)*100);_sz!==100&&y8(n,33,_sz),e.tier[t]&&y8(n,34,e.tier[t])",
 			"expected": 1
 		},
 		{

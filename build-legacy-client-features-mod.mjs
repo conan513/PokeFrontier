@@ -8,6 +8,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const questsPath = path.join(assetsDir, "quests.js");
   const awPath = path.join(assetsDir, "authoredworld.js");
   const namesPath = path.join(assetsDir, "names.js");
+  const serverUrlPath = path.join(assetsDir, "server-url.js");
   const src2Path = path.join(assetsDir, "src-2.js");
   const modJsonPath = path.join(projectRoot, "mods", "legacy-client-features", "mod.json");
 
@@ -15,7 +16,9 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const quests = fs.readFileSync(questsPath, "utf8");
   const aw = fs.readFileSync(awPath, "utf8");
   const names = fs.readFileSync(namesPath, "utf8");
+  const serverUrl = fs.readFileSync(serverUrlPath, "utf8");
   const src2 = fs.readFileSync(src2Path, "utf8");
+  const serverApiOrigin = "https://91.146.159.189:8090";
 
   const ogMatch = quests.match(/function ([\w$]+)\(e,t,n,r=!1\)\{let i=\[\];if\(!n\)return i;for\(let\[a,o\]of Object\.entries\(n\.items\?\?\{\}\)\)([\w$]+)\(a\)&&o&&\(r\|\|t\.add\(a,o\),i\.push\(\{kind:`item`,item:a,n:o\}\),a===`pokedex`&&e\.set\(`item\.pokedex`\)\);if\(n\.money\)\{let t=([\w$]+)\(n\.money,([\w$]+)\);r\|\|e\.pay\(t\),i\.push\(\{kind:`money`,n:t\}\)\}/);
   const questGiveMatch = quests.match(/n\.kind===`pokemon`&&!o&&this\.give\(\{national:n\.national,level:n\.level\}\)/);
@@ -24,6 +27,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const wsBagAddMatch = quests.match(/add\(e,t=1\)\{t>0&&\(this\.counts\.set\(e,this\.real\(e\)\+t\),([\w$]+)\.note\(\{k:`item`,id:e,d:t,why:`game`\}\)\)\}/);
   const epicReportMatch = quests.match(/this\.onEpic\(\{op:`step`,quest:e\.id,stage:t\.id\}\)/);
   const epicTakeMatch = quests.match(/return ([\w$]+)\(n\)\?\(this\.onEpic\?this\.onEpic\(\{op:`take`,quest:e\}\):r\.lines\.push\(([\w$]+)\(`quests\.epicsNeedServer`,/);
+  const serverUrlApiMatch = serverUrl.match(/var t=`https:\/\/api\.pokem\.onl`,n=new Set\(/);
   const epicCardMatch = game.match(/<\/p><h3>\$\{[\w$]+\(t\.title\)\}<\/h3>\$\{m\?/);
   const awFacesMatch = aw.match(/faces=\[0,1,2,3\]\.map\(\(\)=>new ([\w$]+)\(512,512\)\)/);
   const awBelowMatch = aw.match(/below=new ([\w$]+)\(768,768\)/);
@@ -48,6 +52,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
     wsBagAddMatch,
     epicReportMatch,
     epicTakeMatch, epicCardMatch,
+    serverUrlApiMatch,
     awFacesMatch,
     awBelowMatch,
     awFilterMatch,
@@ -115,6 +120,14 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const partyRenameMatch = game.match(/return [\w$]+\(\)\?[\w$]+\([\w$]+\.of\(e\),r\):\((r\?[\w$]+\.nick\.set\(e,r\):[\w$]+\.nick\.delete\(e\),[\w$]+\(\),[\w$]+\(\),null)\)/);
   const pcBankInMatch = game.match(/if\(([\w$]+)\.inChannel\(\)\)return \1\.pcBusy\(\)\?\(t\?\.\([\w$]+\(`main\.moveOnItsWay`,`The last move is still settling: one moment\.`\),0\),0\):\(\1\.sendPc\(\{op:`bank`,n:r\},e=>t\?\.\(e,e\?0:r\)\),r\);(let a=n\.bankIn\(r\))/);
   const pcBankOutMatch = game.match(/if\(([\w$]+)\.inChannel\(\)\)return \1\.pcBusy\(\)\?\(t\?\.\([\w$]+\(`main\.moveOnItsWay`,`The last move is still settling: one moment\.`\),0\),0\):\(\1\.sendPc\(\{op:`unbank`,n:r\},e=>t\?\.\(e,e\?0:r\)\),r\);(let a=n\.bankOut\(r\))/);
+  const pcBankInReplacement = pcBankInMatch?.[0].replace(
+    `${pcBankInMatch[1]}.sendPc({op:\`bank\`,n:r},e=>t?.(e,e?0:r))`,
+    `${pcBankInMatch[1]}.commit().then(o=>o===null?t?.(A(\`works.noSave\`,\`Your game could not save just now: try again.\`),0):${pcBankInMatch[1]}.sendPc({op:\`bank\`,n:r,rev:o},e=>t?.(e,e?0:r)))`,
+  );
+  const pcBankOutReplacement = pcBankOutMatch?.[0].replace(
+    `${pcBankOutMatch[1]}.sendPc({op:\`unbank\`,n:r},e=>t?.(e,e?0:r))`,
+    `${pcBankOutMatch[1]}.commit().then(o=>o===null?t?.(A(\`works.noSave\`,\`Your game could not save just now: try again.\`),0):${pcBankOutMatch[1]}.sendPc({op:\`unbank\`,n:r,rev:o},e=>t?.(e,e?0:r)))`,
+  );
   const pcStowMatch = game.match(/([\w$]+\(\)\?!1:)n>0&&([\w$]+)\.inChannel\(\)\?!\2\.pcBusy\(\)&&\(\2\.sendPc\(\{op:`stow`,item:e,n\}\),!0\):(n<=0\|\|![\w$]+\.stow\(e,n\)\?!1:)/);
   const pcUnstowMatch = game.match(/([\w$]+\(\)\?!1:)([\w$]+)\.inChannel\(\)\?!\2\.pcBusy\(\)&&\(\2\.sendPc\(\{op:`unstow`,item:e,n:r\}\),!0\):/);
   const cartOnlineMatch = game.match(/perks:\(e,t,n\)=>[\w$]+\([\w$]+\([\w$]+\[e\],[\w$]+\.progress,[\w$]+,t,n\),[\w$]+\[e\]\),sound:e=>\{[^}]+\},online:([\w$]+),checkout:\(e,t\)=>[\w$]+\(e,t\)/);
@@ -168,7 +181,10 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
     foragePartyMatch, cookMatch, evolveWaitMatch, momSuppliesMatch, moveRemindMatch, tradeEvoMatch,
     supBtnMatch, wsAgainMatch, wsMarkWhereMatch,
     qmarkPalMatch, qmarkPlaceMatch, o1eMatch, npcLookupMatch, mapObjMatch, noticeFnMatch,
-    pcMoveMatch, heldAskMatch, pcHoldBoxMatch, pcMarkMatch, pcLockMatch, partyRenameMatch, pcBankInMatch, pcBankOutMatch, pcStowMatch, pcUnstowMatch,
+    pcMoveMatch, heldAskMatch, pcHoldBoxMatch, pcMarkMatch, pcLockMatch, partyRenameMatch, pcBankInMatch, pcBankOutMatch,
+    pcBankInReplacement: pcBankInReplacement && pcBankInReplacement !== pcBankInMatch?.[0],
+    pcBankOutReplacement: pcBankOutReplacement && pcBankOutReplacement !== pcBankOutMatch?.[0],
+    pcStowMatch, pcUnstowMatch,
     shopOnlineMatch, cartOnlineMatch, snackOnlineMatch, outbreakMatch, partySignHideMatch,
     evoOfferMatch, evoLoadMatch, evoCaptionMatch, partyActsMatch, partyStaysClickMatch,
     orderResetMatch, orderIdleMatch, hkItemToastMatch, ballBackMatch, pcSwapMatch,
@@ -256,6 +272,12 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const manifest = {
     clientScripts: ["fullscreen.js"],
     patches: [
+      {
+        asset: "server-url.js",
+        find: serverUrlApiMatch[0],
+        replace: "var t=`" + serverApiOrigin + "`,n=new Set(",
+        expected: 1,
+      },
       {
         asset: "authoredworld.js",
         find: hpBarsSettingMatch[0],
@@ -616,8 +638,8 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
         replace: "ask:()=>null",
         expected: 1,
       },
-      // Held items, PC box held items, marks, locks, party rename, bank, and item storage:
-      // force local execution instead of stubbed server pc ops
+      // Held items, PC box held items, marks, locks, party rename, and item storage:
+      // force local execution instead of stubbed server pc ops.
       {
         asset: "game.js",
         find: heldAskMatch[0],
@@ -651,13 +673,13 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       {
         asset: "game.js",
         find: pcBankInMatch[0],
-        replace: pcBankInMatch[2],
+        replace: pcBankInReplacement,
         expected: 1,
       },
       {
         asset: "game.js",
         find: pcBankOutMatch[0],
-        replace: pcBankOutMatch[2],
+        replace: pcBankOutReplacement,
         expected: 1,
       },
       {

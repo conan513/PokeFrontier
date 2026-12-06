@@ -1,7 +1,88 @@
 import crypto from "node:crypto";
 import { WebSocket } from "ws";
-import { friends, activeDuels, pendingDuels, activeParties, pendingPartyInvites, pendingSocialInvites, activeTrades, saves, sbases, homeLeases, homeLayouts, homeStations, daycareState, saveMap, users, rooms, battles, trades } from "../state.js";
+import { friends, activeDuels, pendingDuels, activeParties, pendingPartyInvites, pendingSocialInvites, activeTrades, saves, sbases, homeLeases, homeLayouts, homeStations, homeJobs, daycareState, saveMap, users, rooms, battles, trades, sqlite } from "../state.js";
 import { findActiveDuel, findActiveParty, broadcastPartyState, findActiveTrade, broadcastToRoom } from "../rooms.js";
+import { GAME_DAY_MS } from "../config.js";
+
+function homeLeaseForClient(homeId, lease) {
+  return {
+    home: homeId,
+    district: lease.district || "kanto",
+    rent: lease.rent || 100,
+    fund: Number.isSafeInteger(lease.fund) ? lease.fund : 0,
+    access: ["open", "friends", "locked"].includes(lease.access) ? lease.access : "open",
+    guests: Array.isArray(lease.guests) ? lease.guests : [],
+  };
+}
+
+function sendHomeMine(ws, charId) {
+  const leases = [];
+  for (const [homeId, lease] of homeLeases) {
+    if (lease.charId === charId) leases.push(homeLeaseForClient(homeId, lease));
+  }
+  ws.send(JSON.stringify({ t: "home", op: "mine", leases }));
+}
+
+function sendHomeDoors(room) {
+  const doors = [...homeLeases].map(([homeId, lease]) => [
+    homeId,
+    lease.name || lease.charName || "Trainer Home",
+    lease.access || "open",
+  ]);
+  const packet = JSON.stringify({ t: "home", op: "doors", list: doors });
+  for (const player of room.values()) {
+    if (player.ws.readyState === WebSocket.OPEN) player.ws.send(packet);
+  }
+}
+
+function commitHomeChanges(nextSaves, nextLeases) {
+  sqlite.db.transaction(() => {
+    sqlite.set("saves", Object.fromEntries(nextSaves));
+    sqlite.set("home-leases", Object.fromEntries(nextLeases));
+  })();
+  saves.clear();
+  for (const [key, save] of nextSaves) saves.set(key, save);
+  homeLeases.clear();
+  for (const [key, lease] of nextLeases) homeLeases.set(key, lease);
+}
+
+function sendHomeJobs(ws, charId) {
+  const list = [...homeJobs.values()].filter(job => job.charId === charId);
+  ws.send(JSON.stringify({ t: "home", op: "jobs", list }));
+}
+
+function commitHomeJobChanges(nextSaves, nextJobs) {
+  sqlite.db.transaction(() => {
+    sqlite.set("saves", Object.fromEntries(nextSaves));
+    sqlite.set("home-jobs", Object.fromEntries(nextJobs));
+  })();
+  saves.clear();
+  for (const [key, save] of nextSaves) saves.set(key, save);
+  homeJobs.clear();
+  for (const [key, job] of nextJobs) homeJobs.set(key, job);
+}
+
+function trainingValue(job, now) {
+  const duration = Math.max(1, job.due - job.since);
+  const progress = Math.max(0, Math.min(1, (now - job.since) / duration));
+  return Math.min(10, job.trainStart + (10 - job.trainStart) * progress);
+}
+
+function trainingCost(job, now) {
+  const days = Math.min(job.days, Math.max(0, Math.ceil((now - job.since) / GAME_DAY_MS)));
+  return days * job.price;
+}
+
+function homeTrainingValues(mon) {
+  if (mon.train !== undefined && (!Array.isArray(mon.train) || mon.train.length > 6)) return null;
+  const values = Array.from({ length: 6 }, (_, index) => {
+    const value = Array.isArray(mon.train) ? mon.train[index] : undefined;
+    if (value === undefined) return 0;
+    if (typeof value !== "number" || !Number.isFinite(value)) return null;
+    return Math.max(0, Math.min(10, value));
+  });
+  return values.some(value => value === null) ? null : values;
+}
 
 function sanitizeDuelMods(value) {
   if (value === undefined || value === null) return {};
@@ -625,17 +706,310 @@ function processSocial(ctx, message) {
           return;
         }
         if (op === "mine") {
-          const myLeases = [];
-          for (const [homeId, lease] of homeLeases) {
-            if (lease.charId === charId) {
-              myLeases.push({ home: homeId, district: lease.district || "kanto", rent: lease.rent || 100 });
-            }
+          sendHomeMine(ws, charId);
+          return;
+        }
+        if (op === "jobs") {
+          sendHomeJobs(ws, charId);
+          return;
+        }
+        if (op === "fund") {
+          const homeId = String(message.home || "");
+          const lease = homeLeases.get(homeId);
+          const amount = message.n;
+          if (!lease || lease.charId !== charId) {
+            ws.send(JSON.stringify({ t: "home", op: "no", text: "You do not own that home." }));
+            return;
           }
-          ws.send(JSON.stringify({ t: "home", op: "mine", leases: myLeases }));
+          if (!Number.isSafeInteger(amount) || amount <= 0) {
+            ws.send(JSON.stringify({ t: "home", op: "no", text: "Enter a valid amount for the rent fund." }));
+            return;
+          }
+          const key = `${charId}:MAIN`;
+          const save = saves.get(key);
+          if (!save?.data || !Number.isSafeInteger(message.rev) || save.rev !== message.rev) {
+            ws.send(JSON.stringify({ t: "home", op: "no", text: "Your saved game changed. Please reconnect and try again." }));
+            return;
+          }
+          const data = structuredClone(save.data);
+          data.progress = data.progress && typeof data.progress === "object" ? data.progress : {};
+          const money = Number(data.progress.money ?? 0);
+          const fund = Number.isSafeInteger(lease.fund) ? lease.fund : 0;
+          if (!Number.isSafeInteger(money) || money < amount) {
+            ws.send(JSON.stringify({ t: "home", op: "no", text: "There is not enough money for that rent-fund payment." }));
+            return;
+          }
+          if (!Number.isSafeInteger(fund + amount)) {
+            ws.send(JSON.stringify({ t: "home", op: "no", text: "The rent fund cannot hold a larger balance." }));
+            return;
+          }
+          if (!Number.isSafeInteger(save.rev + 1)) {
+            ws.send(JSON.stringify({ t: "home", op: "no", text: "Your save cannot accept another update right now." }));
+            return;
+          }
+          data.progress.money = money - amount;
+          const rev = save.rev + 1;
+          const nextSaves = new Map(saves);
+          nextSaves.set(key, { ...save, data, rev, savedAt: Date.now() });
+          const nextLeases = new Map(homeLeases);
+          nextLeases.set(homeId, { ...lease, fund: fund + amount });
+          commitHomeChanges(nextSaves, nextLeases);
+          ws.send(JSON.stringify({
+            t: "settled",
+            id: `home-fund:${crypto.randomBytes(8).toString("hex")}`,
+            why: "home rent fund",
+            delta: { money: -amount },
+            rev,
+            quiet: true,
+          }));
+          sendHomeMine(ws, charId);
+          return;
+        }
+        if (op === "access") {
+          const homeId = String(message.home || "");
+          const lease = homeLeases.get(homeId);
+          if (!lease || lease.charId !== charId) {
+            ws.send(JSON.stringify({ t: "home", op: "no", text: "You do not own that home." }));
+            return;
+          }
+          if (!["open", "friends", "locked"].includes(message.mode)) {
+            ws.send(JSON.stringify({ t: "home", op: "no", text: "That home access setting is invalid." }));
+            return;
+          }
+          const nextLeases = new Map(homeLeases);
+          nextLeases.set(homeId, { ...lease, access: message.mode });
+          sqlite.db.transaction(() => sqlite.set("home-leases", Object.fromEntries(nextLeases)))();
+          homeLeases.set(homeId, nextLeases.get(homeId));
+          sendHomeMine(ws, charId);
+          sendHomeDoors(room);
+          return;
+        }
+        if (op === "job") {
+          const act = message.act;
+          const homeId = String(message.home || "");
+          const lease = homeLeases.get(homeId);
+          if (act === "offer") {
+            if (!lease || lease.charId !== charId) {
+              ws.send(JSON.stringify({ t: "home", op: "no", text: "You do not own that home." }));
+              return;
+            }
+            const price = message.price;
+            if (price !== null && (!Number.isSafeInteger(price) || price <= 0 || price > 1_000_000)) {
+              ws.send(JSON.stringify({ t: "home", op: "no", text: "Enter a valid training price per game day." }));
+              return;
+            }
+            const station = { ...(homeStations.get(homeId) || {}) };
+            if (price === null) delete station.offer;
+            else station.offer = price;
+            homeStations.set(homeId, station);
+            saveMap("home-stations", homeStations);
+            ws.send(JSON.stringify({ t: "home", op: "stations", home: homeId, s: station }));
+            return;
+          }
+          if (act === "leave") {
+            const station = homeStations.get(homeId);
+            const price = station?.offer;
+            const requestPrice = message.price;
+            const ref = message.mon;
+            const stat = message.stat;
+            if (!lease || lease.charId === charId || !Number.isSafeInteger(price) || price <= 0 || requestPrice !== price) {
+              ws.send(JSON.stringify({ t: "home", op: "no", text: "That training business is not taking Pokémon right now." }));
+              return;
+            }
+            if (!ref || !["party", "box"].includes(ref.from) || !Number.isSafeInteger(ref.i) || ref.i < 0
+              || !Number.isSafeInteger(stat) || stat < 0 || stat > 5) {
+              ws.send(JSON.stringify({ t: "home", op: "no", text: "That Pokémon or training stat is invalid." }));
+              return;
+            }
+            const key = `${charId}:MAIN`;
+            const save = saves.get(key);
+            if (!save?.data || !Number.isSafeInteger(message.rev) || save.rev !== message.rev) {
+              ws.send(JSON.stringify({ t: "home", op: "no", text: "Your saved game changed. Please reconnect and try again." }));
+              return;
+            }
+            const data = structuredClone(save.data);
+            const field = ref.from === "party" ? "party" : "box";
+            const list = Array.isArray(data[field]) ? data[field] : [];
+            let monIndex = ref.i;
+            if (typeof ref.uid === "string" && list[monIndex]?.uid !== ref.uid) {
+              monIndex = list.findIndex(mon => mon?.uid === ref.uid);
+            }
+            const mon = list[monIndex];
+            if (!mon || mon.egg !== undefined || mon.national !== ref.national || mon.level !== ref.level
+              || ref.from === "party" && list.length <= 1) {
+              ws.send(JSON.stringify({ t: "home", op: "no", text: "That Pokémon is no longer available to train." }));
+              return;
+            }
+            const train = homeTrainingValues(mon);
+            if (!train) {
+              ws.send(JSON.stringify({ t: "home", op: "no", text: "That Pokémon has invalid training data and cannot be sent." }));
+              return;
+            }
+            const trainStart = train[stat];
+            if (trainStart >= 10) {
+              ws.send(JSON.stringify({ t: "home", op: "no", text: "That stat is already fully trained." }));
+              return;
+            }
+            const duration = Math.ceil((10 - trainStart) / 10 * 7 * GAME_DAY_MS);
+            const days = Math.max(1, Math.ceil(duration / GAME_DAY_MS));
+            const paid = price * days;
+            const ownerSaveKey = `${lease.charId}:MAIN`;
+            const ownerSave = saves.get(ownerSaveKey);
+            const money = Number(data.progress?.money ?? 0);
+            if (!ownerSave?.data || !Number.isSafeInteger(money) || money < paid || !Number.isSafeInteger(paid)) {
+              ws.send(JSON.stringify({ t: "home", op: "no", text: "The trainer or their business cannot accept payment right now." }));
+              return;
+            }
+            data.progress = data.progress && typeof data.progress === "object" ? data.progress : {};
+            data.progress.money = money - paid;
+            const now = Date.now();
+            const id = crypto.randomBytes(12).toString("hex");
+            const job = {
+              id,
+              charId,
+              ownerCharId: lease.charId,
+              home: homeId,
+              owner: lease.charName || "Trainer",
+              stat,
+              national: mon.national,
+              level: mon.level,
+              ...(typeof mon.nick === "string" ? { nick: mon.nick } : {}),
+              price,
+              paid,
+              days,
+              since: now,
+              due: now + duration,
+              trainStart,
+              mon: list.splice(monIndex, 1)[0],
+            };
+            const rev = save.rev + 1;
+            if (!Number.isSafeInteger(rev)) {
+              ws.send(JSON.stringify({ t: "home", op: "no", text: "Your save cannot accept another update right now." }));
+              return;
+            }
+            const nextSaves = new Map(saves);
+            nextSaves.set(key, { ...save, data, rev, savedAt: now });
+            const nextJobs = new Map(homeJobs);
+            nextJobs.set(id, job);
+            commitHomeJobChanges(nextSaves, nextJobs);
+            ws.send(JSON.stringify({
+              t: "settled",
+              id: `home-job-leave:${id}`,
+              why: "home training",
+              delta: { money: -paid, take: [{ from: ref.from, i: monIndex, ...(job.mon.uid ? { uid: job.mon.uid } : {}) }] },
+              rev,
+              quiet: true,
+            }));
+            sendHomeJobs(ws, charId);
+            return;
+          }
+          if (act === "back") {
+            const id = String(message.id || "");
+            const job = homeJobs.get(id);
+            if (!job || job.charId !== charId) {
+              ws.send(JSON.stringify({ t: "home", op: "no", text: "That training job could not be found." }));
+              return;
+            }
+            if (!job.mon || !Number.isSafeInteger(job.stat) || job.stat < 0 || job.stat > 5
+              || !Number.isSafeInteger(job.paid) || !Number.isSafeInteger(job.price) || job.price <= 0
+                || !Number.isSafeInteger(job.days) || job.days <= 0 || job.paid !== job.price * job.days
+                || !Number.isSafeInteger(job.since) || !Number.isSafeInteger(job.due) || job.due <= job.since
+                || typeof job.trainStart !== "number" || !Number.isFinite(job.trainStart) || job.trainStart < 0 || job.trainStart > 10
+                || typeof job.ownerCharId !== "string" || !job.ownerCharId) {
+              ws.send(JSON.stringify({ t: "home", op: "no", text: "That training job has invalid saved data." }));
+              return;
+            }
+            const key = `${charId}:MAIN`;
+            const save = saves.get(key);
+            if (!save?.data || !Number.isSafeInteger(message.rev) || save.rev !== message.rev) {
+              ws.send(JSON.stringify({ t: "home", op: "no", text: "Your saved game changed. Please reconnect and try again." }));
+              return;
+            }
+            const now = Date.now();
+            const earned = trainingCost(job, now);
+            const refund = job.paid - earned;
+            const data = structuredClone(save.data);
+            data.progress = data.progress && typeof data.progress === "object" ? data.progress : {};
+            const money = Number(data.progress.money ?? 0);
+            if (!Number.isSafeInteger(money) || !Number.isSafeInteger(money + refund)) {
+              ws.send(JSON.stringify({ t: "home", op: "no", text: "Your saved balance cannot accept this refund." }));
+              return;
+            }
+            const mon = structuredClone(job.mon);
+            const train = homeTrainingValues(mon);
+            if (!train) {
+              ws.send(JSON.stringify({ t: "home", op: "no", text: "That Pokémon has invalid training data and cannot be returned." }));
+              return;
+            }
+            train[job.stat] = trainingValue(job, now);
+            mon.train = train;
+            data.progress.money = money + refund;
+            data.party = Array.isArray(data.party) ? data.party : [];
+            data.box = Array.isArray(data.box) ? data.box : [];
+            (data.party.length < 6 ? data.party : data.box).push(mon);
+
+            const nextSaves = new Map(saves);
+            const rev = save.rev + 1;
+            if (!Number.isSafeInteger(rev)) {
+              ws.send(JSON.stringify({ t: "home", op: "no", text: "Your save cannot accept another update right now." }));
+              return;
+            }
+            nextSaves.set(key, { ...save, data, rev, savedAt: now });
+            const nextJobs = new Map(homeJobs);
+            nextJobs.delete(id);
+            const ownerKey = `${job.ownerCharId || ""}:MAIN`;
+            const ownerSave = saves.get(ownerKey);
+            let ownerRev;
+            if (earned > 0) {
+              if (!ownerSave?.data) {
+                ws.send(JSON.stringify({ t: "home", op: "no", text: "The business owner save is unavailable; your Pokémon remains safe in training." }));
+                return;
+              }
+              const ownerData = structuredClone(ownerSave.data);
+              ownerData.progress = ownerData.progress && typeof ownerData.progress === "object" ? ownerData.progress : {};
+              const ownerMoney = Number(ownerData.progress.money ?? 0);
+              ownerRev = ownerSave.rev + 1;
+              if (!Number.isSafeInteger(ownerMoney) || !Number.isSafeInteger(ownerMoney + earned) || !Number.isSafeInteger(ownerRev)) {
+                ws.send(JSON.stringify({ t: "home", op: "no", text: "The business cannot accept its payment right now." }));
+                return;
+              }
+              ownerData.progress.money = ownerMoney + earned;
+              nextSaves.set(ownerKey, { ...ownerSave, data: ownerData, rev: ownerRev, savedAt: now });
+            }
+            commitHomeJobChanges(nextSaves, nextJobs);
+            ws.send(JSON.stringify({
+              t: "settled",
+              id: `home-job-back:${id}`,
+              why: "home training returned",
+              delta: { money: refund, give: [mon] },
+              rev,
+              quiet: true,
+            }));
+            if (earned > 0 && ownerRev !== undefined) {
+              const ownerPacket = JSON.stringify({
+                t: "settled",
+                id: `home-job-earned:${id}`,
+                why: "home training business",
+                delta: { money: earned },
+                rev: ownerRev,
+                quiet: true,
+              });
+              for (const player of room.values()) {
+                if (player.char?.id === job.ownerCharId && player.ws.readyState === WebSocket.OPEN) player.ws.send(ownerPacket);
+              }
+            }
+            sendHomeJobs(ws, charId);
+            return;
+          }
+          ws.send(JSON.stringify({ t: "home", op: "no", text: "That training action is not available on this server." }));
           return;
         }
         if (op === "layout") {
           const homeId = String(message.home);
+          if (homeLeases.get(homeId)?.charId !== charId) {
+            ws.send(JSON.stringify({ t: "home", op: "no", text: "You do not own that home." }));
+            return;
+          }
           homeLayouts.set(homeId, message.layout || []);
           saveMap("home-layouts", homeLayouts);
           ws.send(JSON.stringify({ t: "home", op: "layout", home: homeId, layout: message.layout || [] }));
@@ -643,6 +1017,10 @@ function processSocial(ctx, message) {
         }
         if (op === "stations") {
           const homeId = String(message.home);
+          if (homeLeases.get(homeId)?.charId !== charId) {
+            ws.send(JSON.stringify({ t: "home", op: "no", text: "You do not own that home." }));
+            return;
+          }
           homeStations.set(homeId, message.s || {});
           saveMap("home-stations", homeStations);
           ws.send(JSON.stringify({ t: "home", op: "stations", home: homeId, s: message.s || {} }));
@@ -660,6 +1038,8 @@ function processSocial(ctx, message) {
             district,
             access: "open",
             rent,
+            fund: 0,
+            guests: [],
             at: Date.now(),
           };
           homeLeases.set(homeId, lease);
@@ -673,11 +1053,14 @@ function processSocial(ctx, message) {
             rev: Date.now(),
             quiet: true,
           }));
-          const myLeases = [...homeLeases.values()].filter(l => l.charId === charId);
-          ws.send(JSON.stringify({ t: "home", op: "mine", leases: myLeases }));
+          sendHomeMine(ws, charId);
           return;
         }
         if (op === "invite") {
+          if (homeLeases.get(String(message.home || ""))?.charId !== charId) {
+            ws.send(JSON.stringify({ t: "home", op: "no", text: "You do not own that home." }));
+            return;
+          }
           const targetChar = String(message.to || "");
           for (const [, other] of room) {
             if ((other.char?.id === targetChar || other.char?.name === targetChar) && other.ws.readyState === WebSocket.OPEN) {
@@ -687,10 +1070,8 @@ function processSocial(ctx, message) {
           }
           return;
         }
-        if (!["doors", "market", "mine", "layout", "stations", "lease", "buy", "invite"].includes(op)) {
-          console.warn(`[WS HOME UNHANDLED OP] op='${op}' from ${char?.name || id}:`, JSON.stringify(message));
-        }
-        ws.send(JSON.stringify({ t: "home", ok: true, ...message }));
+        console.warn(`[WS HOME UNHANDLED OP] op='${op}' from ${char?.name || id}:`, JSON.stringify(message));
+        ws.send(JSON.stringify({ t: "home", op: "no", text: "That Home action is not available on this server yet." }));
         return;
       }
 }
