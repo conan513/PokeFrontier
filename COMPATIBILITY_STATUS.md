@@ -35,6 +35,7 @@
 - `/api/letters` and `/api/letter` player postal messaging with live push notifications
 - `/api/safety` privacy and social interaction safety rules
 - `/api/report` client crash and error reporting
+- `/api/leaders` cached proxy for the original site's public homepage leaderboards
 - `/api/match` Battle Tower and ranked duel matchmaking queue with automatic player pairing
 - `/api/cosmetics` and `/api/staff/cosmetics` custom cosmetics endpoints
 - WebSocket real-time live trading state machine (`trade` open, offer, lock, confirm, cancel, settled)

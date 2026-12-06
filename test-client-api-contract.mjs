@@ -47,7 +47,39 @@ try {
   assert.equal((await request("/api/email", "POST", { email: "contract@example.com" }, token)).status, 503);
   assert.equal((await request("/api/reset/request", "POST", { name: username })).status, 503);
 
-  assert.deepEqual((await request("/api/leaders")).body.groups, []);
+  const originalFetch = globalThis.fetch;
+  let leaderFetches = 0;
+  globalThis.fetch = async (url, options) => {
+    if (url !== "https://pokem.onl/api/leaders") return originalFetch(url, options);
+    assert.equal(url, "https://pokem.onl/api/leaders");
+    assert.ok(options.signal);
+    leaderFetches++;
+    return {
+      ok: true,
+      json: async () => ({
+        at: Date.now(),
+        groups: [{
+          id: "ranked",
+          name: "Ranked",
+          boards: [{
+            id: "open",
+            name: "Open Level 50",
+            unit: "rating",
+            rows: [{ name: "Contract Trainer", value: 1200, note: "1 games" }],
+          }],
+        }],
+      }),
+    };
+  };
+  try {
+    const leaders = await request("/api/leaders");
+    assert.equal(leaders.status, 200);
+    assert.equal(leaders.body.groups[0].boards[0].rows[0].name, "Contract Trainer");
+    assert.equal((await request("/api/leaders")).body.groups.length, 1);
+    assert.equal(leaderFetches, 1, "leaderboard endpoint should cache successful responses");
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
   assert.deepEqual((await request("/api/parties", "GET", undefined, token)).body.parties, []);
   assert.equal((await request("/api/patreon/link", "POST", {}, token)).status, 501);
 

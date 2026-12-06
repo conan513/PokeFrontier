@@ -9,6 +9,65 @@ import { canAccessLocalRomSource } from "../local-rom-access.js";
 import { upstreamAsset } from "../assets.js";
 
 let cachedBuildInfo = null;
+let cachedLeaders = null;
+const LEADERS_CACHE_MS = 5 * 60_000;
+
+function validateLeaderboards(value) {
+  if (!value || typeof value !== "object" || !Array.isArray(value.groups) || value.groups.length > 16) {
+    throw new Error("Invalid leaderboard response");
+  }
+  const groups = value.groups.map((group) => {
+    if (!group || typeof group.id !== "string" || typeof group.name !== "string" || !Array.isArray(group.boards) || group.boards.length > 32) {
+      throw new Error("Invalid leaderboard group");
+    }
+    return {
+      id: group.id.slice(0, 80),
+      name: group.name.slice(0, 100),
+      boards: group.boards.map((board) => {
+        if (!board || typeof board.id !== "string" || typeof board.name !== "string" || !Array.isArray(board.rows) || board.rows.length > 100) {
+          throw new Error("Invalid leaderboard board");
+        }
+        return {
+          id: board.id.slice(0, 80),
+          name: board.name.slice(0, 100),
+          unit: typeof board.unit === "string" ? board.unit.slice(0, 40) : "",
+          rows: board.rows.map((row) => {
+            if (!row || typeof row.name !== "string" || !Number.isFinite(row.value)) {
+              throw new Error("Invalid leaderboard row");
+            }
+            return {
+              name: row.name.slice(0, 100),
+              value: row.value,
+              ...(typeof row.note === "string" ? { note: row.note.slice(0, 120) } : {}),
+            };
+          }),
+        };
+      }),
+    };
+  });
+  return { ...(Number.isFinite(value.at) ? { at: value.at } : {}), groups };
+}
+
+async function getLeaderboards() {
+  if (cachedLeaders && Date.now() - cachedLeaders.at < LEADERS_CACHE_MS) return cachedLeaders.value;
+  try {
+    const response = await fetch("https://pokem.onl/api/leaders", {
+      headers: { "user-agent": "Mozilla/5.0" },
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!response.ok) throw new Error(`Upstream returned HTTP ${response.status}`);
+    const value = validateLeaderboards(await response.json());
+    cachedLeaders = { at: Date.now(), value };
+    return value;
+  } catch (error) {
+    if (cachedLeaders) {
+      console.warn("[LEADERS] Upstream unavailable; serving cached leaderboard data:", error.message);
+      return cachedLeaders.value;
+    }
+    throw error;
+  }
+}
+
 function getClientBuildInfo() {
   const file = path.join(root, "assets", "server-url.js");
   try {
@@ -105,7 +164,12 @@ export async function handleWorldRoutes(req, res, url, body) {
   }
 
   if (url.pathname === "/api/leaders" && req.method === "GET") {
-    json(res, 200, { groups: [] });
+    try {
+      json(res, 200, await getLeaderboards());
+    } catch (error) {
+      console.warn("[LEADERS] Could not load upstream leaderboard data:", error.message);
+      json(res, 502, { ok: false, error: "leaderboards_unavailable" });
+    }
     return;
   }
 
