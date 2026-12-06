@@ -1,4 +1,4 @@
-import { users, tokens, accountCreationAttempts, regionWeather, weatherFamilies, worldEvents } from "./state.js";
+import { users, tokens, accountCreationAttempts, regionWeather, weatherFamilies, worldEvents, staffLog, saveMap } from "./state.js";
 import { GAME_EPOCH, GAME_DAY_MS, GAME_SEASON_MS, GAME_SEASONS } from "./config.js";
 import { broadcastToRoom } from "./rooms.js";
 
@@ -39,6 +39,32 @@ export function readJson(req) {
   });
 }
 
+export function readRawBuffer(req, maxBytes = 2_000_000) {
+  return new Promise((resolve, reject) => {
+    const chunks = [];
+    let total = 0;
+    req.on("data", (chunk) => {
+      total += chunk.length;
+      if (total > maxBytes) {
+        reject(new Error("body too large"));
+        req.destroy();
+        return;
+      }
+      chunks.push(chunk);
+    });
+    req.on("end", () => resolve(Buffer.concat(chunks)));
+    req.on("error", reject);
+  });
+}
+
+export function extractWsToken(req) {
+  const proto = req.headers["sec-websocket-protocol"];
+  const key = Array.isArray(proto)
+    ? proto.find((x) => x.startsWith("key."))
+    : String(proto ?? "").split(",").map((x) => x.trim()).find((x) => x.startsWith("key."));
+  return key?.slice(4) ?? "";
+}
+
 export function auth(req) {
   const value = req.headers.authorization ?? "";
   const token = value.startsWith("Bearer ") ? value.slice(7) : "";
@@ -73,6 +99,20 @@ export function isStaff(usernameOrAccount) {
   if (!username) return false;
   const roles = getUserRoles(username);
   return roles.some(r => ["admin", "mod", "gm", "editor", "cm"].includes(r));
+}
+
+export function appendStaffLog(by, op, target, detail = "") {
+  const saved = staffLog.get("entries");
+  const entries = Array.isArray(saved) ? saved : [];
+  const entry = {
+    by: String(by || "staff"),
+    op: String(op || ""),
+    target: String(target || ""),
+    detail: String(detail || "").slice(0, 300),
+    at: Date.now(),
+  };
+  staffLog.set("entries", [entry, ...entries].slice(0, 500));
+  saveMap("staff-log", staffLog);
 }
 
 export function getStaffBadge(roles) {

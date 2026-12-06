@@ -152,6 +152,24 @@
       "find": "pokem.onl is completely free to play.",
       "replace": "Pokemon Forever is completely free to play.",
       "expected": 1
+    },
+    {
+      "asset": "game.js",
+      "find": "`pokem.onl Staff`",
+      "replace": "`Pokemon Forever Staff`",
+      "expected": 1
+    },
+    {
+      "asset": "game.js",
+      "find": "title:`pokem.onl`",
+      "replace": "title:`Pokemon Forever`",
+      "expected": 1
+    },
+    {
+      "asset": "staff-ui.js",
+      "find": "reason:`pokem.onl closing`",
+      "replace": "reason:`Pokemon Forever closing`",
+      "expected": 1
     }
   ]
 }

@@ -10,13 +10,18 @@ const previousCwd = process.cwd();
 process.chdir(tempDir);
 
 let server;
+let wss;
 try {
+  const { WebSocket, WebSocketServer } = await import("ws");
   const { requestListener } = await import(new URL("./server/routes/index.js", import.meta.url));
+  const { setupWebSocket } = await import(new URL("./server/ws/index.js", import.meta.url));
   const { mailQueue, rooms, sqlite, staffBoard, staffServerCaps, users, characters, saves, charQuests, charFactions, guilds } =
     await import(new URL("./server/state.js", import.meta.url));
   const { presenceSockets } = await import(new URL("./server/rooms.js", import.meta.url));
   const { handleWebSocketMessage } = await import(new URL("./server/ws/handlers.js", import.meta.url));
   server = http.createServer(requestListener);
+  wss = new WebSocketServer({ noServer: true });
+  setupWebSocket(server, wss);
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   const origin = `http://127.0.0.1:${server.address().port}`;
   const request = async (endpoint, method = "GET", body, token) => {
@@ -279,11 +284,139 @@ try {
   assert.equal(removed.status, 200);
   assert.equal((await request(`/api/characters/${charId}/restore`, "POST", {}, token)).status, 200);
 
-  await request("/api/world/edits?region=contract-region", "PUT", { region: "contract-region", rows: [["tile", 1]] });
+  await request("/api/world/edits?region=contract-region", "PUT", { region: "contract-region", rows: [["tile", 1]] }, token);
+  const stampsResp = await request("/api/world/edits?stamps");
+  assert.equal(stampsResp.status, 200);
+  assert.ok(stampsResp.body.stamps["contract-region"] > 0);
+  const regionsResp = await request("/api/world/edits");
+  assert.ok(regionsResp.body.regions.some((r) => r.region === "contract-region"));
   const backup = await request("/api/staff/map-backups", "POST", { source: "contract-region" }, token);
   assert.equal(backup.status, 200);
   assert.equal((await request("/api/staff/map-backups?source=contract-region", "GET", undefined, token)).body.backups.length, 1);
   assert.equal((await request("/api/staff/map-backups", "POST", { restore: backup.body.id }, token)).status, 200);
+
+  // WS edit & turf must not crash against object-shaped worldEdits
+  handleWebSocketMessage({ ...wsContext, charId, currentRegion: "contract-region" }, { t: "edit", region: "contract-region", at: Date.now() });
+  handleWebSocketMessage({ ...wsContext, charId, currentRegion: "contract-region" }, { t: "turf", op: "hold", site: "saffron" });
+
+  // Party card binary PNG upload & retrieval
+  const pngBytes = Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), Buffer.from("contract-png")]);
+  const cardUpload = await fetch(`${origin}/api/party-card`, {
+    method: "POST",
+    headers: { "content-type": "image/png", authorization: `Bearer ${token}` },
+    body: pngBytes,
+  });
+  assert.equal(cardUpload.status, 200);
+  const cardUploadJson = await cardUpload.json();
+  assert.match(cardUploadJson.id, /^[0-9a-f]{64}$/);
+  const cardImg = await fetch(`${origin}/api/party-card/${cardUploadJson.id}.png`);
+  assert.equal(cardImg.status, 200);
+  assert.equal(cardImg.headers.get("content-type"), "image/png");
+
+  // Account box real UI schemas (mons, take string, shift, rename, search.mons)
+  const boxGrid = await request("/api/account-box?box=0&grid", "GET", undefined, token);
+  assert.ok(Array.isArray(boxGrid.body.mons) && boxGrid.body.mons.length === 1);
+  assert.equal(boxGrid.body.counts.length, 200);
+  assert.equal((await request("/api/account-box", "POST", { box: 0, name: "Starters" }, token)).status, 200);
+  assert.equal((await request("/api/account-box", "POST", { shift: "contract-mon", to: 5 }, token)).status, 200);
+  assert.equal((await request("/api/account-box/search?dex=25", "GET", undefined, token)).body.mons[0].slot, 5);
+  const boxTake = await request("/api/account-box", "POST", { char: charId, rev: 1, take: "contract-mon" }, token);
+  assert.equal(boxTake.status, 200);
+  assert.equal(boxTake.body.why, "Account Box: taken out");
+
+  // Ladder, card?char=, silph fee, grace tickets, save slot & baseRev conflict
+  characters.set(charId, { ...characters.get(charId), ratings: { standard: { elo: 1350, wins: 2, losses: 1, streak: 1 } } });
+  const ladderFmt = await request(`/api/ladder?format=standard&char=${charId}`);
+  assert.equal(ladderFmt.body.top[0].games, 3);
+  assert.equal(ladderFmt.body.mine.rating, 1350);
+  const ladderSummary = await request(`/api/ladder?char=${charId}`);
+  assert.equal(ladderSummary.body.ratings.standard.games, 3);
+  assert.equal((await request(`/api/card?char=${charId}`)).body.user, registered.body.user);
+
+  const grace = await request(`/api/grace?char=${charId}`, "POST", {}, token);
+  assert.ok(Array.isArray(grace.body.tickets) && grace.body.tickets.length === 4);
+  assert.match(grace.body.tickets[0].seed, /^[0-9a-f]{32}$/);
+
+  const silphShort = await request("/api/silph", "POST", { char: charId, rev: 1, ref: { from: "party", i: 0 }, ball: "pokeBall" }, token);
+  assert.equal(silphShort.status, 400);
+  await request("/api/staff/give", "POST", { char: charId, money: 1000 }, token);
+  const silph = await request("/api/silph", "POST", { char: charId, rev: 1, ref: { from: "party", i: 0 }, ball: "pokeBall" }, token);
+  assert.equal(silph.status, 200);
+  assert.equal(silph.body.delta.money, -500);
+
+  const slotSave = await request(`/api/save?char=${charId}`, "PUT", { slot: "ALT", baseRev: 0, data: { progress: { money: 77 } } }, token);
+  assert.equal(slotSave.status, 200);
+  assert.equal((await request(`/api/save?char=${charId}&slot=ALT`, "GET", undefined, token)).body.data.progress.money, 77);
+  const conflictSave = await request(`/api/save?char=${charId}`, "PUT", { slot: "ALT", baseRev: 0, data: { progress: { money: 1 } } }, token);
+  assert.equal(conflictSave.status, 409);
+
+  // Plaza card, gift claim -> mailQueue, send -> sent count
+  assert.equal((await request("/api/plaza/card", "PUT", { card: { msg: "Hello", mon: 25 } }, token)).status, 200);
+  assert.equal((await request("/api/plaza/gift", "POST", { id: "gift_welcome_pack" }, token)).status, 200);
+  assert.equal((await request("/api/plaza/gift", "POST", { id: "gift_welcome_pack" }, token)).status, 400);
+  const plazaView = await request("/api/plaza", "GET", undefined, token);
+  assert.equal(plazaView.body.card.msg, "Hello");
+  assert.equal(plazaView.body.gifts[0].claimed, true);
+  assert.equal((await request("/api/plaza/send", "POST", { all: true }, token)).body.sent, 0);
+
+  // Staff schema parity: roles.changed, global economy, reach warn, staff/save, staff/mon, staff/flags, staff/log
+  const rolesResp = await request("/api/staff/roles", "POST", { accounts: [secondUsername], add: ["cm"] }, token);
+  assert.ok(Array.isArray(rolesResp.body.changed) && rolesResp.body.changed[0].roles.includes("cm"));
+  const econResp = await request("/api/staff/economy?earn=1.5&spend=0.8", "PUT", undefined, token);
+  assert.equal(econResp.status, 200);
+  assert.equal(econResp.body.economy.earn, 1.5);
+  assert.equal((await request("/api/staff/reach", "POST", { user: username, act: "warn", text: "Be kind" }, token)).status, 200);
+  const staffSave = await request(`/api/staff/save?char=${charId}`, "GET", undefined, token);
+  assert.equal(staffSave.body.char, charId);
+  assert.ok(Array.isArray(staffSave.body.party));
+  const staffMonEdit = await request("/api/staff/mon", "POST", { char: charId, ref: { from: "party", i: 0 }, mon: { national: 26, level: 22 } }, token);
+  assert.equal(staffMonEdit.status, 200);
+  assert.equal(saves.get(`${charId}:MAIN`).data.party[0].national, 26);
+  const flagsBody = (await request("/api/staff/flags", "GET", undefined, token)).body;
+  assert.equal(flagsBody.flags[0].target, registered.body.user);
+  assert.equal(flagsBody.flags[0].detail, "Contract flag");
+  const logBody = (await request("/api/staff/log", "GET", undefined, token)).body;
+  assert.ok(Array.isArray(logBody.log) && logBody.log.length > 0);
+
+  // WS /api/line queue & WS gameplay handlers (collector, mask, snag, cook, race)
+  await new Promise((resolve, reject) => {
+    const lineWs = new WebSocket(`${origin.replace(/^http/, "ws")}/api/line?server=local`, [`key.${token}`]);
+    lineWs.on("message", (raw) => {
+      try {
+        assert.deepEqual(JSON.parse(raw.toString()), { t: "go" });
+        lineWs.close();
+        resolve();
+      } catch (err) {
+        reject(err);
+      }
+    });
+    lineWs.on("error", reject);
+  });
+
+  const gpReplies = [];
+  const gpCtx = {
+    ws: { readyState: 1, send: (raw) => gpReplies.push(JSON.parse(raw)) },
+    room: new Map(),
+    char: { id: charId, name: "Contract Trainer", user: registered.body.user },
+    charId,
+    account: { username: registered.body.user },
+    currentRegion: "world-kanto",
+    id: 99,
+  };
+  handleWebSocketMessage(gpCtx, { t: "mask", op: "make", alias: "Shadow", look: { hat: 1 }, rev: 1 });
+  assert.ok(gpReplies.some((m) => m.t === "refused" && m.of === "mask"));
+  await request("/api/staff/give", "POST", { char: charId, money: 2000 }, token);
+  handleWebSocketMessage(gpCtx, { t: "mask", op: "make", alias: "Shadow", look: { hat: 1 }, rev: 1 });
+  assert.ok(gpReplies.some((m) => m.t === "mask" && m.op === "made" && m.kit.alias === "Shadow"));
+  handleWebSocketMessage(gpCtx, { t: "snag", op: "collect" });
+  assert.ok(gpReplies.some((m) => m.t === "snag" && m.op === "collected"));
+  handleWebSocketMessage(gpCtx, { t: "collector", op: "sell", ref: { from: "party", i: 0 }, price: 500, rev: 1 });
+  assert.ok(gpReplies.some((m) => m.t === "settled" && m.why === "collector" && m.delta?.money === 500));
+  handleWebSocketMessage(gpCtx, { t: "cook", op: "done", round: 1 });
+  assert.ok(gpReplies.some((m) => m.t === "settled" && m.why === "cook"));
+  handleWebSocketMessage(gpCtx, { t: "race", op: "finish", c: "kanto", ms: 4321 });
+  handleWebSocketMessage(gpCtx, { t: "race", op: "desk", c: "kanto" });
+  assert.equal(gpReplies.at(-1).rows[0].ms, 4321);
 
   await request("/api/mod/ban", "POST", { user: username, days: 1 }, token);
   assert.equal((await request("/api/mod/bans", "GET", undefined, token)).body.bans.length, 1);
@@ -293,6 +426,7 @@ try {
   assert.equal((await request("/api/unknown-client-route")).status, 404);
   console.log("Client HTTP API contract checks passed.");
 } finally {
+  if (wss) wss.close();
   if (server?.listening) await new Promise((resolve) => server.close(resolve));
   process.chdir(previousCwd);
   fs.rmSync(tempDir, { recursive: true, force: true });

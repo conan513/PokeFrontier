@@ -33,6 +33,8 @@ export function buildPokemonForeverMod(projectRoot = process.cwd()) {
   const accountLink = fs.existsSync(accountLinkPath) ? fs.readFileSync(accountLinkPath, "utf8") : "";
   const authoredWorld = fs.existsSync(authoredWorldPath) ? fs.readFileSync(authoredWorldPath, "utf8") : "";
   const statusBadge = fs.existsSync(statusBadgePath) ? fs.readFileSync(statusBadgePath, "utf8") : "";
+  const staffUiPath = path.join(assetsDir, "staff-ui.js");
+  const staffUi = fs.existsSync(staffUiPath) ? fs.readFileSync(staffUiPath, "utf8") : "";
 
   const titleDiscord = game.match(/\$\{`<a class="discord" href="\$\{[\w$]+\}" target="_blank" rel="noopener">\$\{[\w$]+\(`title\.joinDiscord`,`Join the Discord`\)\}<\/a>`\}/)?.[0];
   const titleCredits = game.match(/<a href="\$\{[\w$]+\}" data-panel="\$\{[\w$]+\([\w$]+\(`title\.panelCredits`,`Credits`\)\)\}">\$\{[\w$]+\(`title\.credits`,`Credits`\)\}<\/a>/)?.[0];
@@ -161,6 +163,24 @@ export function buildPokemonForeverMod(projectRoot = process.cwd()) {
         asset: "status-badge.js",
         find: "pokem.onl is completely free to play.",
         replace: "Pokemon Forever is completely free to play.",
+        expected: 1,
+      }] : []),
+      ...(game.includes("`pokem.onl Staff`") ? [{
+        asset: "game.js",
+        find: "`pokem.onl Staff`",
+        replace: "`Pokemon Forever Staff`",
+        expected: 1,
+      }] : []),
+      ...(game.includes("title:`pokem.onl`") ? [{
+        asset: "game.js",
+        find: "title:`pokem.onl`",
+        replace: "title:`Pokemon Forever`",
+        expected: 1,
+      }] : []),
+      ...(staffUi.includes("reason:`pokem.onl closing`") ? [{
+        asset: "staff-ui.js",
+        find: "reason:`pokem.onl closing`",
+        replace: "reason:`Pokemon Forever closing`",
         expected: 1,
       }] : []),
     ],

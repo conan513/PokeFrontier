@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import { sqlite, saves, quests, npcState, parties, battles, trades, friends, guilds, guildInvites, mounts, gymState, economy, accountBoxes, saveMap, characters, rooms, battleMoves } from "../state.js";
+import { sqlite, saves, quests, npcState, parties, battles, trades, friends, guilds, guildInvites, mounts, gymState, economy, accountBoxes, accountBoxNames, saveMap, characters, rooms, battleMoves } from "../state.js";
 import { json, auth } from "../utils.js";
 import { notifyPlayer } from "../rooms.js";
 
@@ -19,7 +19,7 @@ export async function handlePlayerRoutes(req, res, url, body) {
     const account = auth(req);
     if (!account) { json(res, 401, { reason: "login required" }); return; }
     const char = url.searchParams.get("char");
-    const slot = url.searchParams.get("slot") ?? "MAIN";
+    const slot = String(body?.slot || url.searchParams.get("slot") || "MAIN");
     if (!char || characters.get(char)?.user !== account.username) { json(res, 403, { reason: "wrong character" }); return; }
     const key = `${char}:${slot}`;
     if (req.method === "DELETE") {
@@ -30,10 +30,15 @@ export async function handlePlayerRoutes(req, res, url, body) {
     }
     if (req.method === "PUT") {
       const current = saves.get(key);
+      if (body?.baseRev !== undefined && current?.rev > 0 && Number(body.baseRev) < current.rev) {
+        json(res, 409, { error: "changed" });
+        return;
+      }
       const rev = (current?.rev ?? 0) + 1;
-      saves.set(key, { rev, data: body?.data, savedAt: Date.now(), slot });
+      const savedAt = Number(body?.savedAt) || Date.now();
+      saves.set(key, { rev, data: body?.data, savedAt, slot, ...(body?.version !== undefined ? { version: body.version } : {}) });
       saveMap("saves", saves);
-      json(res, 200, { rev, own: true });
+      json(res, 200, { rev, own: null, ...(body?.journal ? { journal: { ok: true } } : {}) });
       return;
     }
     const save = saves.get(key);
@@ -432,29 +437,109 @@ export async function handlePlayerRoutes(req, res, url, body) {
     }
   }
 
+  const ACCOUNT_BOX_COUNT = 200;
+  const getBoxEntries = (username) => {
+    const lowerKey = username.toLowerCase();
+    let entries = accountBoxes.get(lowerKey);
+    if (!entries && lowerKey !== username && accountBoxes.has(username)) {
+      entries = accountBoxes.get(username);
+      accountBoxes.set(lowerKey, entries);
+      accountBoxes.delete(username);
+      saveMap("account-boxes", accountBoxes);
+    }
+    entries = Array.isArray(entries) ? entries : [];
+    const usedSlots = new Set(entries.filter((e) => Number.isInteger(e?.slot) && e.slot >= 0).map((e) => e.slot));
+    let nextSlot = 0;
+    let changed = false;
+    const normalized = entries.map((entry) => {
+      if (Number.isInteger(entry?.slot) && entry.slot >= 0) return entry;
+      while (usedSlots.has(nextSlot)) nextSlot++;
+      usedSlots.add(nextSlot);
+      changed = true;
+      return { ...entry, slot: nextSlot };
+    });
+    if (changed) {
+      accountBoxes.set(lowerKey, normalized);
+      saveMap("account-boxes", accountBoxes);
+    }
+    return { lowerKey, entries: normalized };
+  };
+
   if (url.pathname === "/api/account-box") {
     const account = auth(req);
     if (!account) { json(res, 401, { reason: "login required" }); return; }
+    const { lowerKey, entries } = getBoxEntries(account.username);
     if (req.method === "GET") {
-      json(res, 200, { ok: true, list: accountBoxes.get(account.username) ?? [] });
+      const box = Math.max(0, Number.parseInt(url.searchParams.get("box") ?? "0", 10) || 0);
+      const counts = Array(ACCOUNT_BOX_COUNT).fill(0);
+      for (const entry of entries) {
+        const b = Math.floor(entry.slot / 30);
+        if (b >= 0 && b < counts.length) counts[b]++;
+      }
+      const mons = entries.filter((entry) => Math.floor(entry.slot / 30) === box);
+      const names = accountBoxNames.get(lowerKey) ?? {};
+      json(res, 200, { ok: true, box, open: ACCOUNT_BOX_COUNT, names, counts, mons, list: entries });
       return;
     }
     if (req.method === "POST") {
-      const current = accountBoxes.get(account.username) ?? [];
-      const rev = (body?.rev ?? 0) + 1;
+      const charId = String(body?.char ?? "");
+      const charSaveKey = charId ? `${charId}:MAIN` : "";
+      const charSave = charSaveKey ? saves.get(charSaveKey) : null;
+      const baseRev = Math.max(Number(body?.rev ?? 0), Number(charSave?.rev ?? 0));
+      const rev = baseRev + 1;
       const id = "acctbox_" + Date.now();
 
       if (body?.put) {
-        const mon = body.put.mon || body.put.rec;
+        const usedSlots = new Set(entries.map((entry) => entry.slot));
+        let targetSlot = Number.isInteger(body?.to) && body.to >= 0 ? body.to : null;
+        if (targetSlot !== null && usedSlots.has(targetSlot)) {
+          json(res, 409, { ok: false, text: "That Account Box slot already holds a Pokémon." });
+          return;
+        }
+        if (targetSlot === null) {
+          targetSlot = 0;
+          while (usedSlots.has(targetSlot)) targetSlot++;
+        }
+        const uid = body.put.uid || body.put.mon?.uid || body.put.rec?.uid || crypto.randomBytes(6).toString("hex");
+        let mon = body.put.mon || body.put.rec || null;
+        if (!mon && charSave?.data) {
+          const listKey = body.put.from === "party" ? "party" : "box";
+          const list = Array.isArray(charSave.data[listKey]) ? charSave.data[listKey] : [];
+          const idx = uid ? list.findIndex((m) => m?.uid === uid) : Number(body.put.i ?? -1);
+          const found = idx >= 0 ? list[idx] : list[Number(body.put.i ?? -1)];
+          if (found) mon = structuredClone(found);
+        }
+        if (!mon) {
+          mon = {
+            uid,
+            national: Number(body.put.national ?? 0),
+            level: Number(body.put.level ?? 1),
+          };
+        }
+        if (!mon.uid) mon = { ...mon, uid };
+        if (charSave?.data) {
+          const updatedData = structuredClone(charSave.data);
+          const listKey = body.put.from === "party" ? "party" : "box";
+          if (Array.isArray(updatedData[listKey])) {
+            const removeIdx = updatedData[listKey].findIndex((m) => m?.uid === uid);
+            if (removeIdx >= 0) updatedData[listKey].splice(removeIdx, 1);
+            else if (Number.isInteger(body.put.i) && body.put.i >= 0 && body.put.i < updatedData[listKey].length) {
+              updatedData[listKey].splice(body.put.i, 1);
+            }
+          }
+          saves.set(charSaveKey, { ...charSave, data: updatedData, rev, savedAt: Date.now() });
+          saveMap("saves", saves);
+        }
         const entry = {
-          uid: body.put.uid ?? (mon?.uid || crypto.randomBytes(6).toString("hex")),
-          mon: mon,
+          uid,
+          slot: targetSlot,
+          mon,
           by: account.username,
-          byChar: body.char ?? "",
+          byChar: charId,
           at: Date.now(),
         };
-        const next = [...current, entry];
-        accountBoxes.set(account.username, next);
+        const next = [...entries, entry];
+        accountBoxes.set(lowerKey, next);
         saveMap("account-boxes", accountBoxes);
         const delta = {
           take: [{ from: body.put.from ?? "box", uid: entry.uid, i: body.put.i ?? 0 }],
@@ -464,24 +549,62 @@ export async function handlePlayerRoutes(req, res, url, body) {
       }
 
       if (body?.take) {
-        const uid = body.take.uid;
-        const index = current.findIndex((x) => x.uid === uid || x.mon?.uid === uid);
+        const uid = typeof body.take === "string" ? body.take : body.take?.uid;
+        const index = entries.findIndex((x) => x.uid === uid || x.mon?.uid === uid);
         if (index === -1) {
           json(res, 400, { ok: false, why: "not found", text: "That Pokémon is no longer in the Account Box." });
           return;
         }
-        const mon = current[index].mon;
-        const next = current.filter((_, i) => i !== index);
-        accountBoxes.set(account.username, next);
+        const mon = entries[index].mon;
+        const next = entries.filter((_, i) => i !== index);
+        accountBoxes.set(lowerKey, next);
         saveMap("account-boxes", accountBoxes);
+        if (charSave?.data) {
+          const updatedData = structuredClone(charSave.data);
+          updatedData.party = Array.isArray(updatedData.party) ? updatedData.party : [];
+          updatedData.box = Array.isArray(updatedData.box) ? updatedData.box : [];
+          if (updatedData.party.length < 6 && body?.slot === undefined) updatedData.party.push(mon);
+          else updatedData.box.push(mon);
+          saves.set(charSaveKey, { ...charSave, data: updatedData, rev, savedAt: Date.now() });
+          saveMap("saves", saves);
+        }
         const delta = {
           give: [mon],
+          ...(Number.isInteger(body?.slot) ? { slot: body.slot } : {}),
         };
-        json(res, 200, { ok: true, id, why: "Account Box: take out", delta, rev });
+        json(res, 200, { ok: true, id, why: "Account Box: taken out", delta, rev });
         return;
       }
 
-      json(res, 200, { ok: true, list: current });
+      if (typeof body?.shift === "string" && Number.isInteger(body?.to) && body.to >= 0) {
+        const idx = entries.findIndex((x) => x.uid === body.shift || x.mon?.uid === body.shift);
+        if (idx === -1) {
+          json(res, 404, { ok: false, text: "That Pokémon is no longer in the Account Box." });
+          return;
+        }
+        const next = entries.map((entry) => ({ ...entry }));
+        const otherIdx = next.findIndex((x, i) => i !== idx && x.slot === body.to);
+        const oldSlot = next[idx].slot;
+        next[idx].slot = body.to;
+        if (otherIdx !== -1) next[otherIdx].slot = oldSlot;
+        accountBoxes.set(lowerKey, next);
+        saveMap("account-boxes", accountBoxes);
+        json(res, 200, { ok: true });
+        return;
+      }
+
+      if (Number.isInteger(body?.box) && body.box >= 0 && body.box < ACCOUNT_BOX_COUNT && typeof body?.name === "string") {
+        const names = { ...(accountBoxNames.get(lowerKey) ?? {}) };
+        const trimmed = body.name.trim().slice(0, 24);
+        if (trimmed) names[String(body.box)] = trimmed;
+        else delete names[String(body.box)];
+        accountBoxNames.set(lowerKey, names);
+        saveMap("account-box-names", accountBoxNames);
+        json(res, 200, { ok: true, names });
+        return;
+      }
+
+      json(res, 200, { ok: true, list: entries, mons: entries });
       return;
     }
   }
@@ -489,25 +612,28 @@ export async function handlePlayerRoutes(req, res, url, body) {
   if (url.pathname === "/api/account-box/search" && req.method === "GET") {
     const account = auth(req);
     if (!account) { json(res, 401, { reason: "login required" }); return; }
-    const dex = new Set((url.searchParams.get("dex") ?? "").split(",").map(Number).filter(Number.isFinite));
+    const { entries } = getBoxEntries(account.username);
+    const dex = new Set((url.searchParams.get("dex") ?? "").split(",").filter(Boolean).map(Number).filter(Number.isFinite));
     const nick = (url.searchParams.get("nick") ?? "").trim().toLowerCase();
     const shiny = url.searchParams.get("shiny");
     const minLevel = Number(url.searchParams.get("min") ?? 0);
     const maxLevel = Number(url.searchParams.get("max") ?? 999);
     const page = Math.max(0, Number.parseInt(url.searchParams.get("page") ?? "0", 10) || 0);
-    const matches = (accountBoxes.get(account.username) ?? []).filter((entry) => {
+    const matches = entries.filter((entry) => {
       const mon = entry.mon ?? entry;
       const national = Number(mon.national ?? mon.species ?? mon.dex);
       const level = Number(mon.level ?? mon.lv ?? 0);
       if (dex.size && !dex.has(national)) return false;
       if (nick && !String(mon.nick ?? "").toLowerCase().includes(nick)) return false;
-      if (shiny === "1" && !mon.shiny || shiny === "0" && mon.shiny) return false;
+      if (shiny === "1" && !mon.shiny) return false;
       return level >= minLevel && level <= maxLevel;
     });
-    const pageSize = 24;
+    const pageSize = 30;
+    const slice = matches.slice(page * pageSize, (page + 1) * pageSize);
     json(res, 200, {
       ok: true,
-      list: matches.slice(page * pageSize, (page + 1) * pageSize),
+      mons: slice,
+      list: slice,
       page,
       total: matches.length,
       more: (page + 1) * pageSize < matches.length,

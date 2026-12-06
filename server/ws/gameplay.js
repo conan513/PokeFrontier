@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
 import { WebSocket } from "ws";
-import { roomPiles, farmPlots, playerMarks, regionMarks, worldEdits, worldEvents, matchmakingQueue, charFactions, saves, daycareState, reports, safetyRules, activeParties, saveMap, characters, rooms, letters, users, guilds, harvestDrives, tourneys, mailQueue } from "../state.js";
+import { roomPiles, farmPlots, playerMarks, regionMarks, worldEdits, worldEvents, matchmakingQueue, charFactions, saves, daycareState, maskKits, snagState, boards, reports, safetyRules, activeParties, saveMap, characters, rooms, letters, users, guilds, harvestDrives, tourneys, mailQueue } from "../state.js";
 import { getRegionMarks, getPlayerInitialMarks, getActiveRegionPiles, getRegionFarmCrops, FARM_RIPE_MS, FARM_KEPT_MS } from "../dig.js";
 import { isStaff } from "../utils.js";
 import { broadcastToRoom, findActiveParty, broadcastPartyState } from "../rooms.js";
@@ -316,15 +316,34 @@ function processGameplay(ctx, message) {
         return;
       }
 
-      if (type === "edit" || type === "art" || type === "turf") {
+      if (type === "edit" || type === "art") {
         const regionKey = message.region || currentRegion;
-        const currentEdits = worldEdits.get(regionKey) ?? [];
-        const nextEdits = [...currentEdits, { type, by: char.name, at: Date.now(), data: message }];
-        worldEdits.set(regionKey, nextEdits);
-        saveMap("world-edits", worldEdits);
+        const current = worldEdits.get(regionKey);
+        const normalized = Array.isArray(current)
+          ? { at: Date.now(), rows: [] }
+          : (current && typeof current === "object" ? { at: Number(current.at) || 0, rows: Array.isArray(current.rows) ? current.rows : [] } : { at: 0, rows: [] });
+        const at = Number(message.at) || Date.now();
+        if (Array.isArray(message.rows) && message.rows.length) {
+          const merged = new Map(normalized.rows.map((row) => [`${row[0]}|${row[1]}`, row]));
+          for (const row of message.rows) {
+            if (Array.isArray(row) && row.length >= 2) merged.set(`${row[0]}|${row[1]}`, [row[0], row[1], row[2] ?? null, at]);
+          }
+          worldEdits.set(regionKey, { at: Math.max(normalized.at, at), rows: [...merged.values()] });
+          saveMap("world-edits", worldEdits);
+        }
         for (const [otherId, other] of room) {
           if (otherId !== id && other.ws.readyState === WebSocket.OPEN) {
-            other.ws.send(JSON.stringify({ t: type, id, ...message, by: char.name, at: Date.now() }));
+            other.ws.send(JSON.stringify({ t: type, id, ...message, by: char.name, at }));
+          }
+        }
+        return;
+      }
+
+      if (type === "turf") {
+        const at = Date.now();
+        for (const [otherId, other] of room) {
+          if (otherId !== id && other.ws.readyState === WebSocket.OPEN) {
+            other.ws.send(JSON.stringify({ t: "turf", id, ...message, by: char.name, at }));
           }
         }
         return;
@@ -461,13 +480,23 @@ function processGameplay(ctx, message) {
       }
 
       if (type === "care") {
+        const charCare = daycareState.get(charId) ?? { steps: 0, slots: [] };
         if (message.op === "walk") {
-          const charCare = daycareState.get(charId) || { steps: 0 };
           charCare.steps = (charCare.steps || 0) + (Number(message.n) || 1);
           daycareState.set(charId, charCare);
           saveMap("daycare-state", daycareState);
           ws.send(JSON.stringify({ t: "care", op: "walk", n: charCare.steps, ok: true }));
           return;
+        }
+        if (message.op === "leave" && message.uid) {
+          charCare.slots = Array.isArray(charCare.slots) ? charCare.slots : [];
+          if (!charCare.slots.includes(message.uid)) charCare.slots.push(message.uid);
+          daycareState.set(charId, charCare);
+          saveMap("daycare-state", daycareState);
+        } else if (message.op === "take" && message.uid) {
+          charCare.slots = (Array.isArray(charCare.slots) ? charCare.slots : []).filter((u) => u !== message.uid);
+          daycareState.set(charId, charCare);
+          saveMap("daycare-state", daycareState);
         }
         ws.send(JSON.stringify({ t: "care", ok: true, op: message.op || "answer", n: message.n ?? 0 }));
         return;
@@ -476,16 +505,35 @@ function processGameplay(ctx, message) {
       if (type === "table") {
         const roundId = message.round || Math.floor(Date.now() / 10000);
         if (message.op === "spin" || message.op === "bet") {
-          const seed = Math.floor(Math.random() * 1000000);
-          const landed = Math.floor(Math.random() * 37);
-          const stake = Number(message.stake || 10);
+          const seed = crypto.randomInt(0, 1_000_000);
+          const landed = crypto.randomInt(0, 37);
+          const stake = Math.max(1, Math.min(10000, Math.floor(Number(message.stake || 10))));
+          const saveKey = `${charId}:MAIN`;
+          const save = saves.get(saveKey);
+          const coins = Number(save?.data?.items?.coins ?? Infinity);
+          if (Number.isFinite(coins) && coins < stake) {
+            ws.send(JSON.stringify({ t: "refused", of: "table", why: "coins", text: "You do not have enough Coins." }));
+            return;
+          }
+          const picked = Number(message.number ?? message.side ?? -1);
+          const won = picked >= 0 && picked <= 36 ? picked === landed : (landed > 0 && landed % 2 === 0);
+          const payout = won ? stake * 2 : 0;
+          const net = payout - stake;
           const settleId = "st_table_" + crypto.randomBytes(6).toString("hex");
+          const rev = (save?.rev ?? 0) + 1;
+          if (save?.data) {
+            const nextData = structuredClone(save.data);
+            nextData.items = nextData.items && typeof nextData.items === "object" ? nextData.items : {};
+            nextData.items.coins = Math.max(0, Number(nextData.items.coins ?? 0) + net);
+            saves.set(saveKey, { ...save, data: nextData, rev, savedAt: Date.now() });
+            saveMap("saves", saves);
+          }
           ws.send(JSON.stringify({
             t: "settled",
             id: settleId,
             why: "roulette",
-            delta: { items: { coins: stake } },
-            rev: Date.now(),
+            delta: { items: { coins: net } },
+            rev: save ? rev : Date.now(),
             quiet: true,
           }));
           const spunPkt = JSON.stringify({
@@ -494,7 +542,7 @@ function processGameplay(ctx, message) {
             round: roundId,
             seed,
             at: landed,
-            wins: [{ name: char.name, me: true, net: stake * 2 }],
+            wins: won ? [{ name: char.name, me: true, net: payout }] : [],
           });
           ws.send(spunPkt);
           for (const [otherId, other] of room) {
@@ -505,7 +553,7 @@ function processGameplay(ctx, message) {
                 round: roundId,
                 seed,
                 at: landed,
-                wins: [{ name: char.name, me: false, net: stake * 2 }],
+                wins: won ? [{ name: char.name, me: false, net: payout }] : [],
               }));
             }
           }
@@ -692,6 +740,25 @@ function processGameplay(ctx, message) {
           return;
         }
         if (message.op === "done") {
+          const settleId = "st_cook_" + crypto.randomBytes(6).toString("hex");
+          const saveKey = `${charId}:MAIN`;
+          const save = saves.get(saveKey);
+          const rev = (save?.rev ?? 0) + 1;
+          if (save?.data) {
+            const nextData = structuredClone(save.data);
+            nextData.items = nextData.items && typeof nextData.items === "object" ? nextData.items : {};
+            nextData.items.gourmetSnack = Number(nextData.items.gourmetSnack ?? 0) + 1;
+            saves.set(saveKey, { ...save, data: nextData, rev, savedAt: Date.now() });
+            saveMap("saves", saves);
+          }
+          ws.send(JSON.stringify({
+            t: "settled",
+            id: settleId,
+            why: "cook",
+            delta: { items: { gourmetSnack: 1 } },
+            rev: save ? rev : Date.now(),
+            quiet: true,
+          }));
           const donePkt = JSON.stringify({
             t: "cook",
             op: "done",
@@ -731,22 +798,87 @@ function processGameplay(ctx, message) {
       }
 
       if (type === "mask") {
+        const record = maskKits.get(charId) ?? { list: [], worn: null, at: 0 };
         if (message.op === "kits") {
-          ws.send(JSON.stringify({ t: "mask", op: "kits", list: [], worn: null, at: 0 }));
+          ws.send(JSON.stringify({ t: "mask", op: "kits", list: record.list, worn: record.worn, at: record.at }));
           return;
         }
         if (message.op === "make") {
+          const kitCost = 1500;
+          const saveKey = `${charId}:MAIN`;
+          const save = saves.get(saveKey);
+          const money = Number(save?.data?.progress?.money ?? Infinity);
+          if (Number.isFinite(money) && money < kitCost) {
+            ws.send(JSON.stringify({ t: "refused", of: "mask", why: "money", text: "Not enough money for a disguise kit." }));
+            return;
+          }
+          const rev = (save?.rev ?? 0) + 1;
+          if (save?.data) {
+            const nextData = structuredClone(save.data);
+            nextData.progress = nextData.progress && typeof nextData.progress === "object" ? nextData.progress : {};
+            nextData.progress.money = money - kitCost;
+            saves.set(saveKey, { ...save, data: nextData, rev, savedAt: Date.now() });
+            saveMap("saves", saves);
+          }
           const kit = {
             id: crypto.randomBytes(6).toString("hex"),
-            alias: message.alias || "Agent",
+            alias: String(message.alias || "Agent").slice(0, 24),
             look: message.look || {},
-            by: message.counter || "salon",
+            by: message.shop || message.counter || "salon",
             burnt: false,
           };
+          record.list = [...record.list.slice(-7), kit];
+          record.at = Date.now();
+          maskKits.set(charId, record);
+          saveMap("mask-kits", maskKits);
+          ws.send(JSON.stringify({
+            t: "settled",
+            id: `mask_${Date.now()}`,
+            why: "mask:make",
+            delta: { money: -kitCost },
+            rev: save ? rev : Date.now(),
+            quiet: true,
+          }));
           ws.send(JSON.stringify({ t: "mask", op: "made", kit }));
           return;
         }
-        ws.send(JSON.stringify({ t: "mask", op: "change", ms: 0, worn: message.worn ?? null, ...message }));
+        if (message.op === "wear") {
+          const kit = record.list.find((k) => k.id === message.kit && !k.burnt);
+          if (!kit) {
+            ws.send(JSON.stringify({ t: "refused", of: "mask", why: "missing", text: "That disguise kit is not available." }));
+            return;
+          }
+          record.worn = kit.id;
+          record.at = Date.now();
+          maskKits.set(charId, record);
+          saveMap("mask-kits", maskKits);
+          const player = room.get(id);
+          if (player) player.look = kit.look;
+          for (const [otherId, other] of room) {
+            if (otherId !== id && other.ws.readyState === WebSocket.OPEN) {
+              other.ws.send(JSON.stringify({ t: "roster", upd: [{ id, name: kit.alias, look: kit.look, mask: 1 }] }));
+            }
+          }
+          ws.send(JSON.stringify({ t: "mask", op: "change", ms: 0, worn: kit.id, look: kit.look }));
+          return;
+        }
+        if (message.op === "off") {
+          record.worn = null;
+          record.at = Date.now();
+          maskKits.set(charId, record);
+          saveMap("mask-kits", maskKits);
+          const saveLook = saves.get(`${charId}:MAIN`)?.data?.look ?? char?.look ?? null;
+          const player = room.get(id);
+          if (player && saveLook) player.look = saveLook;
+          for (const [otherId, other] of room) {
+            if (otherId !== id && other.ws.readyState === WebSocket.OPEN) {
+              other.ws.send(JSON.stringify({ t: "roster", upd: [{ id, name: char.name, ...(saveLook ? { look: saveLook } : {}), mask: 0 }] }));
+            }
+          }
+          ws.send(JSON.stringify({ t: "mask", op: "change", ms: 0, worn: null, look: saveLook }));
+          return;
+        }
+        ws.send(JSON.stringify({ t: "mask", op: "change", ms: 0, worn: record.worn ?? null, ...message }));
         return;
       }
 
@@ -756,6 +888,43 @@ function processGameplay(ctx, message) {
       }
 
       if (type === "snag") {
+        const state = snagState.get(charId) ?? { back: [], held: [], hq: [], haul: 0 };
+        if (message.op === "collect") {
+          ws.send(JSON.stringify({ t: "snag", op: "collected", back: state.back, held: state.held, hq: state.hq }));
+          return;
+        }
+        if (message.op === "rescue" && message.uid) {
+          state.held = state.held.filter((entry) => entry?.uid !== message.uid);
+          snagState.set(charId, state);
+          saveMap("snag-state", snagState);
+          ws.send(JSON.stringify({ t: "snag", op: "rescued", uid: message.uid, ok: true, text: "Rescued!" }));
+          return;
+        }
+        if (message.op === "turnin" && message.uid) {
+          const sold = 1200;
+          state.haul = Number(state.haul ?? 0) + sold;
+          snagState.set(charId, state);
+          saveMap("snag-state", snagState);
+          const mailKey = charId;
+          const pending = mailQueue.get(mailKey) ?? [];
+          pending.push({
+            id: `snag_turnin_${Date.now()}`,
+            why: "Snag turn-in reward",
+            delta: { money: sold },
+          });
+          mailQueue.set(mailKey, pending);
+          saveMap("mail-queue", mailQueue);
+          ws.send(JSON.stringify({
+            t: "settled",
+            id: `st_snag_${Date.now()}`,
+            why: "snag:turnin",
+            delta: { take: [{ uid: message.uid }] },
+            rev: Math.max(Number(message.rev ?? 0), Number(saves.get(`${charId}:MAIN`)?.rev ?? 0)) + 1,
+            quiet: true,
+          }));
+          ws.send(JSON.stringify({ t: "snag", op: "turnedin", ok: true, uid: message.uid, sold, have: state.haul, need: 10000 }));
+          return;
+        }
         ws.send(JSON.stringify({
           t: "snag",
           op: "result",
@@ -767,19 +936,73 @@ function processGameplay(ctx, message) {
       }
 
       if (type === "bet") {
+        const stake = Math.max(1, Math.min(100000, Math.floor(Number(message.stake || 0))));
+        const saveKey = `${charId}:MAIN`;
+        const save = saves.get(saveKey);
+        const money = Number(save?.data?.progress?.money ?? Infinity);
+        if (!Number.isFinite(stake) || stake <= 0 || (Number.isFinite(money) && money < stake)) {
+          ws.send(JSON.stringify({ t: "refused", of: "bet", why: "money", text: "Invalid stake or insufficient funds." }));
+          return;
+        }
+        const rev = (save?.rev ?? 0) + 1;
+        if (save?.data) {
+          const nextData = structuredClone(save.data);
+          nextData.progress = nextData.progress && typeof nextData.progress === "object" ? nextData.progress : {};
+          nextData.progress.money = money - stake;
+          saves.set(saveKey, { ...save, data: nextData, rev, savedAt: Date.now() });
+          saveMap("saves", saves);
+        }
         ws.send(JSON.stringify({
-          t: "bet",
-          ok: true,
-          on: message.on,
-          side: message.side,
-          stake: message.stake || 100,
-          pays: (message.stake || 100) * 2,
+          t: "settled",
+          id: `st_bet_${Date.now()}`,
+          why: "bet",
+          delta: { money: -stake },
+          rev: save ? rev : Date.now(),
+          quiet: true,
         }));
         return;
       }
 
       if (type === "collector") {
-        ws.send(JSON.stringify({ t: "collector", ok: true, ...message }));
+        if (message.op === "sell" && message.ref) {
+          const ref = message.ref;
+          const saveKey = `${charId}:MAIN`;
+          const save = saves.get(saveKey);
+          const price = Math.max(0, Math.min(1_000_000, Math.floor(Number(message.price ?? 0))));
+          if (save?.data) {
+            const listKey = ref.from === "party" ? "party" : "box";
+            const nextData = structuredClone(save.data);
+            const list = Array.isArray(nextData[listKey]) ? nextData[listKey] : [];
+            const idx = ref.uid ? list.findIndex((m) => m?.uid === ref.uid) : (Number.isInteger(ref.i) ? ref.i : -1);
+            if (idx === -1 || (listKey === "party" && list.length <= 1)) {
+              ws.send(JSON.stringify({ t: "refused", of: "collector", why: "missing", text: "That Pokémon cannot be sold." }));
+              return;
+            }
+            list.splice(idx, 1);
+            nextData.progress = nextData.progress && typeof nextData.progress === "object" ? nextData.progress : {};
+            nextData.progress.money = Number(nextData.progress.money ?? 0) + price;
+            const rev = Math.max(Number(message.rev ?? 0), Number(save.rev ?? 0)) + 1;
+            saves.set(saveKey, { ...save, data: nextData, rev, savedAt: Date.now() });
+            saveMap("saves", saves);
+            ws.send(JSON.stringify({
+              t: "settled",
+              id: `st_collector_${Date.now()}`,
+              why: "collector",
+              delta: { take: [{ from: listKey, uid: ref.uid, i: idx }], money: price },
+              rev,
+            }));
+            return;
+          }
+          ws.send(JSON.stringify({
+            t: "settled",
+            id: `st_collector_${Date.now()}`,
+            why: "collector",
+            delta: { take: [ref], money: price },
+            rev: Number(message.rev ?? 0) + 1,
+          }));
+          return;
+        }
+        ws.send(JSON.stringify({ t: "refused", of: "collector", why: "unknown", text: "Unknown collector request." }));
         return;
       }
 
@@ -1428,9 +1651,19 @@ if (type === "road" || type === "exhibit") {
       }
 
       if (type === "race") {
+        const boardKey = `race:${String(message.c || currentRegion)}`;
         if (message.op === "desk") {
-          ws.send(JSON.stringify({ t: "race", op: "desk", c: message.c, rows: [] }));
+          const rows = Array.isArray(boards.get(boardKey)?.rows) ? boards.get(boardKey).rows : [];
+          ws.send(JSON.stringify({ t: "race", op: "desk", c: message.c, rows }));
           return;
+        }
+        if (message.op === "finish" && Number.isFinite(Number(message.ms))) {
+          const existing = Array.isArray(boards.get(boardKey)?.rows) ? boards.get(boardKey).rows : [];
+          const next = [...existing, { name: char?.name || "Trainer", user: account.username, ms: Number(message.ms), at: Date.now() }]
+            .sort((a, b) => a.ms - b.ms)
+            .slice(0, 20);
+          boards.set(boardKey, { rows: next, at: Date.now() });
+          saveMap("boards", boards);
         }
         for (const [otherId, other] of room) {
           if (otherId !== id && other.ws.readyState === WebSocket.OPEN) {

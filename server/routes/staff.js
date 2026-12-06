@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
-import { mutedUsers, cosmeticsDrafts, cosmetics, editDrafts, workshopDrafts, workshopSubmissions, mapBackups, rewardPoints, users, saves, characters, economy, reports, worldEdits, saveMap, rooms, mailQueue } from "../state.js";
-import { json, auth, isStaff } from "../utils.js";
+import { mutedUsers, cosmeticsDrafts, cosmetics, editDrafts, workshopDrafts, workshopSubmissions, mapBackups, rewardPoints, users, saves, characters, economy, reports, worldEdits, saveMap, rooms, mailQueue, staffLog } from "../state.js";
+import { json, auth, isStaff, getUserRoles, appendStaffLog } from "../utils.js";
 import { notifyPlayer, broadcastToRoom } from "../rooms.js";
 import { handleStaffExtensionRoutes } from "./staff-extensions.js";
 
@@ -23,8 +23,10 @@ export async function handleStaffRoutes(req, res, url, body) {
     delete target.banned;
     delete target.bannedUntil;
     delete target.banReason;
+    delete target.bannedBy;
     users.set(targetUser, target);
     saveMap("users", users);
+    appendStaffLog(account.username, "unban", target.username);
     json(res, 200, { ok: true });
     return;
   }
@@ -39,62 +41,120 @@ export async function handleStaffRoutes(req, res, url, body) {
   if (url.pathname === "/api/staff/players" && req.method === "GET") {
     const online = new Map();
     for (const [, room] of rooms) for (const player of room.values()) {
-      online.set(player.char?.id, { place: player.region, channel: player.channel ?? 0 });
+      online.set(player.char?.id, {
+        place: player.place || player.region,
+        region: player.region,
+        channel: player.channel ?? 1,
+        n: player.channel ?? 1,
+      });
     }
-    const players = [...characters.values()].map((char) => ({
-      id: char.id,
-      name: char.name,
-      user: char.user,
-      online: online.has(char.id),
-      ...(online.get(char.id) ?? {}),
-    }));
+    const players = [...characters.values()].map((char) => {
+      const live = online.get(char.id);
+      const roles = getUserRoles(char.user);
+      return {
+        id: char.id,
+        account: char.user.toLowerCase(),
+        name: char.name,
+        user: char.user,
+        roles,
+        online: Boolean(live),
+        n: live ? live.n : 0,
+        region: live?.region ?? "",
+        place: live?.place ?? "",
+        state: live ? "online" : "offline",
+        ...(live ?? {}),
+      };
+    });
     json(res, 200, { players });
     return;
   }
 
   if (url.pathname === "/api/staff/roles" && req.method === "POST") {
+    const caller = auth(req);
     const accounts = Array.isArray(body?.accounts) ? body.accounts : [];
     const roles = Array.isArray(body?.add) ? body.add : Array.isArray(body?.remove) ? body.remove : [];
-    if (roles.some((role) => !["player", "mod", "admin", "gm", "editor", "cm"].includes(role))) {
+    if (roles.some((role) => !["player", "mod", "admin", "gm", "editor", "cm", "supporter"].includes(role))) {
       json(res, 400, { error: "Unknown role." });
       return;
     }
+    const changed = [];
     for (const name of accounts) {
       const key = String(name).trim().toLowerCase();
       const user = users.get(key);
       if (!user) continue;
-      const current = new Set(Array.isArray(user.roles) ? user.roles : ["player"]);
+      const before = new Set(Array.isArray(user.roles) ? user.roles : ["player"]);
+      const current = new Set(before);
       for (const role of body?.add ?? []) current.add(role);
       for (const role of body?.remove ?? []) current.delete(role);
+      if (current.size === before.size && [...current].every((r) => before.has(r))) continue;
       user.roles = [...current];
       users.set(key, user);
+      changed.push({ account: key, user: user.username, roles: user.roles });
     }
-    saveMap("users", users);
-    json(res, 200, { ok: true });
+    if (changed.length) {
+      saveMap("users", users);
+      appendStaffLog(caller?.username, "roles", changed.map((c) => c.user).join(", "), roles.join(", "));
+    }
+    json(res, 200, { ok: true, changed });
     return;
   }
 
   if (url.pathname === "/api/staff/give" && req.method === "POST") {
+    const caller = auth(req);
     const charId = String(body?.char ?? "");
     const char = characters.get(charId);
     const key = `${charId}:MAIN`;
     const save = saves.get(key);
     if (!char || !save?.data) { json(res, 404, { error: "Character save not found." }); return; }
-    const data = structuredClone(save.data);
-    data.party = Array.isArray(data.party) ? data.party : [];
-    data.box = Array.isArray(data.box) ? data.box : [];
-    data.progress = data.progress && typeof data.progress === "object" ? data.progress : {};
-    if (Number.isFinite(Number(body?.money))) data.progress.money = Number(data.progress.money ?? 0) + Number(body.money);
-    for (const mon of Array.isArray(body?.mons) ? body.mons : []) (data.party.length < 6 ? data.party : data.box).push(mon);
-    const items = data.items && typeof data.items === "object" ? data.items : {};
-    for (const [item, quantity] of Object.entries(body?.items ?? {})) {
-      const next = Number(items[item] ?? 0) + Number(quantity);
-      if (Number.isFinite(next) && next > 0) items[item] = next;
+    const money = Number.isFinite(Number(body?.money)) ? Math.round(Number(body.money)) : 0;
+    const mons = Array.isArray(body?.mons) ? body.mons : [];
+    const items = body?.items && typeof body.items === "object" ? body.items : {};
+    const rev = (save.rev ?? 0) + 1;
+
+    let isOnline = false;
+    for (const room of rooms.values()) {
+      for (const p of room.values()) {
+        if (p.char?.id === charId) {
+          isOnline = true;
+          break;
+        }
+      }
+      if (isOnline) break;
     }
-    data.items = items;
-    saves.set(key, { ...save, data, rev: (save.rev ?? 0) + 1, savedAt: Date.now() });
-    saveMap("saves", saves);
-    json(res, 200, { ok: true, char: charId, rev: saves.get(key).rev });
+
+    if (isOnline) {
+      const delta = {
+        ...(money ? { money } : {}),
+        ...(mons.length ? { give: mons } : {}),
+        ...(Object.keys(items).length ? { items } : {}),
+      };
+      const pending = mailQueue.get(charId) ?? [];
+      pending.push({
+        id: `give_${Date.now()}_${crypto.randomBytes(4).toString("hex")}`,
+        why: String(body?.note || "Gift from staff"),
+        delta,
+      });
+      mailQueue.set(charId, pending);
+      saveMap("mail-queue", mailQueue);
+      notifyPlayer(charId, { t: "mail", char: charId, n: pending.length });
+    } else {
+      const data = structuredClone(save.data);
+      data.party = Array.isArray(data.party) ? data.party : [];
+      data.box = Array.isArray(data.box) ? data.box : [];
+      data.progress = data.progress && typeof data.progress === "object" ? data.progress : {};
+      if (money) data.progress.money = Number(data.progress.money ?? 0) + money;
+      for (const mon of mons) (data.party.length < 6 ? data.party : data.box).push(mon);
+      const savedItems = data.items && typeof data.items === "object" ? data.items : {};
+      for (const [item, quantity] of Object.entries(items)) {
+        const next = Number(savedItems[item] ?? 0) + Number(quantity);
+        if (Number.isFinite(next) && next > 0) savedItems[item] = next;
+      }
+      data.items = savedItems;
+      saves.set(key, { ...save, data, rev, savedAt: Date.now() });
+      saveMap("saves", saves);
+    }
+    appendStaffLog(caller?.username, "give", `${char.name} (@${char.user})`, String(body?.note || ""));
+    json(res, 200, { ok: true, char: charId, name: char.name, user: char.user, rev });
     return;
   }
 
@@ -104,33 +164,113 @@ export async function handleStaffRoutes(req, res, url, body) {
   }
 
   if (url.pathname === "/api/staff/log" && req.method === "GET") {
-    json(res, 200, { entries: [] });
+    const entries = Array.isArray(staffLog.get("entries")) ? staffLog.get("entries") : [];
+    json(res, 200, { ok: true, log: entries, entries });
     return;
   }
 
   if (url.pathname === "/api/staff/profile" && req.method === "GET") {
-    const targetName = String(url.searchParams.get("account") ?? url.searchParams.get("user") ?? "").trim().toLowerCase();
-    const target = users.get(targetName);
+    const rawQuery = String(url.searchParams.get("account") ?? url.searchParams.get("user") ?? "").trim().toLowerCase();
+    let targetName = rawQuery;
+    let target = users.get(targetName);
+    if (!target) {
+      const byChar = [...characters.values()].find((c) => c.id.toLowerCase() === rawQuery || c.name.toLowerCase() === rawQuery);
+      if (byChar) {
+        targetName = byChar.user.toLowerCase();
+        target = users.get(targetName);
+      }
+    }
     if (!target) { json(res, 404, { error: "Account not found." }); return; }
-    const chars = [...characters.values()].filter((char) => char.user.toLowerCase() === targetName);
-    const rp = rewardPoints.get(targetName) ?? { rp: 100, tiers: [] };
-    json(res, 200, { user: target.username, roles: target.roles ?? ["player"], banned: !!target.banned, bannedUntil: target.bannedUntil ?? null, characters: chars.map(({ user: _user, ...char }) => char), rp: rp.rp, tiers: rp.tiers ?? [] });
+    const chars = [...characters.values()].filter((char) => char.user.toLowerCase() === targetName).map((char) => {
+      const saveData = saves.get(`${char.id}:MAIN`)?.data ?? {};
+      const party = Array.isArray(saveData.party) ? saveData.party : [];
+      const maxLevel = party.reduce((m, mon) => Math.max(m, Number(mon?.level ?? mon?.[1] ?? 0)), 0);
+      const badges = Array.isArray(saveData.progress?.badges) ? saveData.progress.badges.length : 0;
+      const caught = Array.isArray(saveData.progress?.caught) ? saveData.progress.caught.length : 0;
+      const { user: _user, ...rest } = char;
+      return { ...rest, level: maxLevel || char.level || 1, badges, caught };
+    });
+    const rp = rewardPoints.get(targetName) ?? { rp: 100, tiers: [], referred: 0, earned: 0, playS: 0, earnedHere: 0 };
+    const isBanned = Boolean(target.banned || (target.bannedUntil && target.bannedUntil > Date.now()));
+    let live = null;
+    let where = null;
+    for (const room of rooms.values()) {
+      for (const player of room.values()) {
+        if (player.char?.user?.toLowerCase() === targetName) {
+          const party = Array.isArray(player.party) ? player.party : [];
+          live = {
+            name: player.char.name,
+            place: player.place || player.region,
+            x: player.lastA?.[0] ?? player.lastFrame?.a?.[0] ?? 0,
+            z: player.lastA?.[2] ?? player.lastA?.[1] ?? player.lastFrame?.a?.[2] ?? 0,
+            since: player.joinedAt ?? Date.now(),
+            party: party.map((mon) => Array.isArray(mon) ? mon : [Number(mon?.national ?? 0), Number(mon?.level ?? 1), mon?.nick ?? ""]),
+          };
+          where = { region: player.region, n: player.channel ?? 1, state: "online" };
+          break;
+        }
+      }
+      if (live) break;
+    }
+    json(res, 200, {
+      account: targetName,
+      user: target.username,
+      roles: getUserRoles(target.username),
+      createdAt: target.createdAt ?? chars[0]?.createdAt ?? Date.now(),
+      lastSeen: target.lastSeen ?? Date.now(),
+      ban: isBanned ? { until: target.bannedUntil ?? null, reason: target.banReason ?? "", by: target.bannedBy ?? "" } : null,
+      banned: isBanned,
+      bannedUntil: target.bannedUntil ?? null,
+      characters: chars,
+      rp: {
+        rp: Number(rp.rp ?? 100),
+        referrer: rp.referrer ?? rp.referredBy ?? null,
+        earned: Number(rp.earned ?? 0),
+        playS: Number(rp.playS ?? 0),
+        referred: Number(rp.referred ?? 0),
+        earnedHere: Number(rp.earnedHere ?? 0),
+      },
+      tiers: rp.tiers ?? [],
+      ...(live ? { live, where } : {}),
+    });
     return;
   }
 
   if (url.pathname === "/api/staff/economy" && req.method === "PUT") {
+    const caller = auth(req);
     const charId = String(url.searchParams.get("char") ?? body?.char ?? "");
-    if (!characters.has(charId)) { json(res, 404, { error: "Character not found." }); return; }
-    const current = economy.get(charId) ?? {};
-    const updated = { ...current, ...body, char: charId, updatedAt: Date.now() };
-    delete updated.op;
-    economy.set(charId, updated);
+    if (charId) {
+      if (!characters.has(charId)) { json(res, 404, { error: "Character not found." }); return; }
+      const current = economy.get(charId) ?? {};
+      const updated = { ...current, ...body, char: charId, updatedAt: Date.now() };
+      delete updated.op;
+      economy.set(charId, updated);
+      saveMap("economy", economy);
+      appendStaffLog(caller?.username, "economy", charId);
+      json(res, 200, { ok: true, economy: updated });
+      return;
+    }
+    const currentGlobal = economy.get("__global__") ?? { earn: 1, spend: 1 };
+    const earnRaw = url.searchParams.get("earn") ?? body?.earn;
+    const spendRaw = url.searchParams.get("spend") ?? body?.spend;
+    const clampMul = (val, fallback) => {
+      const num = Number(val);
+      return Number.isFinite(num) && num > 0 ? Math.max(0.1, Math.min(10, Math.round(num * 100) / 100)) : fallback;
+    };
+    const updated = {
+      earn: earnRaw !== null && earnRaw !== undefined ? clampMul(earnRaw, currentGlobal.earn ?? 1) : (currentGlobal.earn ?? 1),
+      spend: spendRaw !== null && spendRaw !== undefined ? clampMul(spendRaw, currentGlobal.spend ?? 1) : (currentGlobal.spend ?? 1),
+      updatedAt: Date.now(),
+    };
+    economy.set("__global__", updated);
     saveMap("economy", economy);
+    appendStaffLog(caller?.username, "economy", "global", `earn ×${updated.earn}, spend ×${updated.spend}`);
     json(res, 200, { ok: true, economy: updated });
     return;
   }
 
   if (url.pathname === "/api/staff/rp" && req.method === "POST") {
+    const caller = auth(req);
     const username = String(body?.account ?? body?.user ?? "").trim().toLowerCase();
     const target = users.get(username);
     if (!target) { json(res, 404, { error: "Account not found." }); return; }
@@ -140,6 +280,7 @@ export async function handleStaffRoutes(req, res, url, body) {
     current.rp = Math.max(0, Number(current.rp ?? 0) + delta);
     rewardPoints.set(username, current);
     saveMap("rp", rewardPoints);
+    appendStaffLog(caller?.username, "rp", target.username, `${delta >= 0 ? "+" : ""}${delta} RP ${body?.note ?? ""}`.trim());
     json(res, 200, { ok: true, rp: current.rp });
     return;
   }
@@ -148,7 +289,18 @@ export async function handleStaffRoutes(req, res, url, body) {
     const charId = String(url.searchParams.get("char") ?? "");
     const char = characters.get(charId);
     if (!char) { json(res, 404, { error: "Character not found." }); return; }
-    json(res, 200, { char: { id: char.id, name: char.name, user: char.user }, save: saves.get(`${charId}:MAIN`) ?? null });
+    const save = saves.get(`${charId}:MAIN`) ?? null;
+    const data = save?.data ?? {};
+    json(res, 200, {
+      char: charId,
+      name: char.name,
+      user: char.user,
+      tid: charId,
+      box: Array.isArray(data.box) ? data.box : [],
+      party: Array.isArray(data.party) ? data.party : [],
+      pcBoxes: Array.isArray(data.pcBoxes) ? data.pcBoxes : [],
+      save,
+    });
     return;
   }
 
@@ -195,8 +347,10 @@ export async function handleStaffRoutes(req, res, url, body) {
     u.banned = true;
     u.bannedUntil = days > 0 ? Date.now() + days * 86400000 : null;
     u.banReason = reason;
+    u.bannedBy = account.username;
     users.set(targetUser, u);
     saveMap("users", users);
+    appendStaffLog(account.username, "ban", u.username, `${days > 0 ? `${days}d ` : ""}${reason}`.trim());
 
     for (const [, r] of rooms) {
       for (const [, p] of r) {
@@ -217,7 +371,7 @@ export async function handleStaffRoutes(req, res, url, body) {
     if (!account) { json(res, 401, { reason: "login required" }); return; }
     if (!isStaff(account)) { json(res, 403, { reason: "staff required" }); return; }
     const act = String(body?.act ?? "");
-    const targetQuery = String(body?.account ?? "").trim().toLowerCase();
+    const targetQuery = String(body?.account ?? body?.user ?? "").trim().toLowerCase();
     const min = Number(body?.min ?? 10);
     const at = body?.at;
 
@@ -275,11 +429,32 @@ export async function handleStaffRoutes(req, res, url, body) {
       return;
     }
 
+    if (act === "warn") {
+      const warnText = String(body?.text ?? "").trim();
+      if (!warnText) { json(res, 400, { error: "Warning text is required." }); return; }
+      if (targetPlayer) {
+        targetPlayer.ws.send(JSON.stringify({ t: "notice", name: `Staff (@${account.username})`, text: warnText }));
+      }
+      appendStaffLog(account.username, "warn", targetQuery, warnText);
+      json(res, 200, { ok: true, text: `Warned @${targetQuery}.` });
+      return;
+    }
+
     if (act === "mute") {
+      if (!Number.isFinite(min) || min <= 0) {
+        mutedUsers.delete(targetQuery);
+        if (targetPlayer) {
+          targetPlayer.ws.send(JSON.stringify({ t: "sys", text: "You have been unmuted." }));
+        }
+        appendStaffLog(account.username, "unmute", targetQuery);
+        json(res, 200, { ok: true, text: `Unmuted @${targetQuery}.` });
+        return;
+      }
       mutedUsers.set(targetQuery, Date.now() + min * 60000);
       if (targetPlayer) {
         targetPlayer.ws.send(JSON.stringify({ t: "sys", text: `You have been muted by staff for ${min} minutes.` }));
       }
+      appendStaffLog(account.username, "mute", targetQuery, `${min}m`);
       json(res, 200, { ok: true, text: `Muted @${targetQuery} for ${min} minutes.` });
       return;
     }
@@ -289,6 +464,7 @@ export async function handleStaffRoutes(req, res, url, body) {
       if (targetPlayer) {
         targetPlayer.ws.send(JSON.stringify({ t: "sys", text: "You have been unmuted." }));
       }
+      appendStaffLog(account.username, "unmute", targetQuery);
       json(res, 200, { ok: true, text: `Unmuted @${targetQuery}.` });
       return;
     }
@@ -298,6 +474,7 @@ export async function handleStaffRoutes(req, res, url, body) {
         targetPlayer.ws.send(JSON.stringify({ t: "sys", text: "You have been kicked by staff." }));
         targetPlayer.ws.close();
       }
+      appendStaffLog(account.username, "kick", targetQuery);
       json(res, 200, { ok: true, text: `Kicked @${targetQuery}.` });
       return;
     }
@@ -306,6 +483,7 @@ export async function handleStaffRoutes(req, res, url, body) {
       if (targetPlayer) {
         targetPlayer.ws.send(JSON.stringify({ t: "staff", op: "heal" }));
       }
+      appendStaffLog(account.username, "heal", targetQuery);
       json(res, 200, { ok: true, text: `Healed ${targetPlayer ? targetPlayer.char.name : targetQuery}.` });
       return;
     }
@@ -319,9 +497,34 @@ export async function handleStaffRoutes(req, res, url, body) {
     if (!account) { json(res, 401, { reason: "login required" }); return; }
     if (!isStaff(account)) { json(res, 403, { reason: "staff required" }); return; }
     const charId = String(body?.char ?? "");
-    const ref = body?.ref;
+    const ref = body?.ref ?? {};
     const mon = body?.mon;
-    json(res, 200, { ok: true, char: charId, ref, mon });
+    const key = `${charId}:MAIN`;
+    const save = saves.get(key);
+    if (!save?.data || !mon || typeof mon !== "object") {
+      json(res, 404, { error: "Character save or Pokémon not found." });
+      return;
+    }
+    const data = structuredClone(save.data);
+    const listKey = ref?.from === "party" ? "party" : "box";
+    const list = Array.isArray(data[listKey]) ? data[listKey] : null;
+    if (!list) {
+      json(res, 404, { error: "Target storage list not found." });
+      return;
+    }
+    let idx = ref?.uid ? list.findIndex((entry) => entry?.uid === ref.uid) : -1;
+    if (idx === -1 && Number.isInteger(ref?.i) && ref.i >= 0 && ref.i < list.length) idx = ref.i;
+    if (idx === -1) {
+      json(res, 404, { error: "Target Pokémon not found." });
+      return;
+    }
+    list[idx] = mon;
+    data[listKey] = list;
+    const rev = (save.rev ?? 0) + 1;
+    saves.set(key, { ...save, data, rev, savedAt: Date.now() });
+    saveMap("saves", saves);
+    appendStaffLog(account.username, "edit-mon", charId, `${listKey}[${idx}]`);
+    json(res, 200, { ok: true, char: charId, ref, mon, rev });
     return;
   }
 

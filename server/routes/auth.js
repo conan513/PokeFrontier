@@ -306,6 +306,7 @@ export async function handleAuthRoutes(req, res, url, body) {
     const chars = [...characters.values()].filter((c) => c.user === account.username).map(buildPublicChar);
     json(res, 200, {
       user: account.username,
+      name: chars[0]?.name ?? account.username,
       characters: chars,
       deleted: listDeletedCharacters(account.username),
       mod: userRoles.includes("mod") || userRoles.includes("admin"),

@@ -3,8 +3,9 @@ import {
   mailQueue, rooms, saveMap, staffBoard, staffEventEntries, staffEventStock, staffFlags,
   staffPrizes, staffServerCaps, tokens, users, worldEvents,
 } from "../state.js";
-import { auth, getUserRoles, isStaff, json } from "../utils.js";
+import { auth, getUserRoles, isStaff, json, appendStaffLog } from "../utils.js";
 import { broadcastToAllRooms, presenceSockets } from "../rooms.js";
+import { advanceLineQueues } from "../ws/index.js";
 
 const STAFF_PATHS = new Set([
   "/api/staff/board",
@@ -279,21 +280,40 @@ export function handleStaffExtensionRoutes(req, res, url, body) {
   }
 
   if (url.pathname === "/api/staff/flags" && req.method === "GET") {
-    json(res, 200, { flags: [...staffFlags.values()].sort((a, b) => b.at - a.at) });
+    const flags = [...staffFlags.values()]
+      .map((flag) => ({
+        ...flag,
+        target: flag.target ?? flag.user ?? "",
+        user: flag.user ?? flag.target ?? "",
+        detail: flag.detail ?? flag.note ?? "",
+        note: flag.note ?? flag.detail ?? "",
+      }))
+      .sort((a, b) => b.at - a.at);
+    json(res, 200, { flags });
     return true;
   }
   if (url.pathname === "/api/staff/flag" && req.method === "POST") {
-    const user = String(body?.user ?? "").trim();
+    const user = String(body?.user ?? body?.target ?? "").trim();
     const target = users.get(user.toLowerCase());
-    const note = String(body?.note ?? "").trim().slice(0, 1000);
+    const note = String(body?.note ?? body?.detail ?? "").trim().slice(0, 1000);
     if (!target || !note) {
       json(res, 400, { error: "A known trainer and a reason are required." });
       return true;
     }
     const id = crypto.randomBytes(8).toString("hex");
-    const flag = { id, user: target.username, note, by: account.username, at: Date.now(), state: "open" };
+    const flag = {
+      id,
+      target: target.username,
+      user: target.username,
+      detail: note,
+      note,
+      by: account.username,
+      at: Date.now(),
+      state: "open",
+    };
     staffFlags.set(id, flag);
     saveMap("staff-flags", staffFlags);
+    appendStaffLog(account.username, "flag", target.username, note);
     json(res, 200, { ok: true, flag });
     return true;
   }
@@ -345,6 +365,7 @@ export function handleStaffExtensionRoutes(req, res, url, body) {
     }
     staffServerCaps.set(id, cap);
     saveMap("staff-server-caps", staffServerCaps);
+    advanceLineQueues(id);
     json(res, 200, { ok: true, servers: serverSummary() });
     return true;
   }

@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { root } from "../config.js";
-import { json, readJson } from "../utils.js";
+import { json, readJson, readRawBuffer } from "../utils.js";
 import { safeStatic, upstreamAsset } from "../assets.js";
 import { handleAuthRoutes } from "./auth.js";
 import { handlePlayerRoutes } from "./player.js";
@@ -10,10 +10,19 @@ import { handleStaffRoutes } from "./staff.js";
 import { handleProviderRoutes } from "./providers.js";
 
 export async function api(req, res, url) {
-  const body = ["POST", "PUT", "PATCH", "DELETE"].includes(req.method) ? await readJson(req).catch(() => null) : null;
-  if (body === null && ["POST", "PUT", "PATCH", "DELETE"].includes(req.method)) {
-    json(res, 400, { reason: "invalid JSON" });
-    return;
+  let body = null;
+  if (url.pathname === "/api/party-card" && req.method === "POST") {
+    body = await readRawBuffer(req, 2_000_000).catch(() => null);
+    if (!body) {
+      json(res, 400, { reason: "invalid image body" });
+      return;
+    }
+  } else if (["POST", "PUT", "PATCH", "DELETE"].includes(req.method)) {
+    body = await readJson(req).catch(() => null);
+    if (body === null) {
+      json(res, 400, { reason: "invalid JSON" });
+      return;
+    }
   }
 
   if (await handleAuthRoutes(req, res, url, body) || res.writableEnded) return;

@@ -1,19 +1,69 @@
 import crypto from "node:crypto";
 import { WebSocket } from "ws";
-import { tokens, users, characters, homeLeases, homeJobs, charQuests, activeTrades, activeDuels, activeParties, activeNpcLocks, formatQuestList, formatQuestUnlocks, rooms, friends } from "../state.js";
+import { tokens, users, characters, homeLeases, homeJobs, charQuests, activeTrades, activeDuels, activeParties, activeNpcLocks, staffServerCaps, formatQuestList, formatQuestUnlocks, rooms, friends } from "../state.js";
 import { roomFor, broadcastPartyState, findActiveTrade, findActiveDuel, findActiveParty, presenceSockets, notifyPlayer } from "../rooms.js";
-import { getUserRoles, getWeather } from "../utils.js";
+import { extractWsToken, getUserRoles, getWeather } from "../utils.js";
 import { getPlayerInitialMarks, getActiveDigSites, getActiveRegionPiles, getRegionFarmCrops } from "../dig.js";
 import { handleWebSocketMessage } from "./handlers.js";
 import { grantCompletedQuestRewards } from "./quest-rewards.js";
 import { handleChatSocket } from "./chat-socket.js";
 
 let nextPlayerId = 1;
+const lineQueues = new Map();
+
+function countOnlinePlayers() {
+  let total = 0;
+  for (const room of rooms.values()) total += room.size;
+  return total;
+}
+
+function activeServerId() {
+  return String(process.env.SERVER_ID ?? "local").slice(0, 40);
+}
+
+function isPriorityLane(username) {
+  const roles = getUserRoles(username);
+  return roles.some((role) => ["admin", "mod", "gm", "cm", "editor", "supporter"].includes(role));
+}
+
+function sendLinePositions(serverId) {
+  const queue = lineQueues.get(serverId);
+  if (!queue?.length) return;
+  for (let idx = 0; idx < queue.length; idx++) {
+    const entry = queue[idx];
+    if (entry.ws.readyState === WebSocket.OPEN) {
+      entry.ws.send(JSON.stringify({ pos: idx + 1, lane: entry.lane }));
+    }
+  }
+}
+
+export function advanceLineQueues(serverId = activeServerId()) {
+  const queue = lineQueues.get(serverId);
+  if (!queue?.length) return;
+  const cap = Number(staffServerCaps.get(serverId) ?? staffServerCaps.get("am") ?? 0);
+  let online = countOnlinePlayers();
+  while (queue.length > 0 && (cap <= 0 || online < cap)) {
+    const next = queue.shift();
+    if (!next || next.ws.readyState !== WebSocket.OPEN) continue;
+    next.ws.send(JSON.stringify({ t: "go" }));
+    online++;
+  }
+  sendLinePositions(serverId);
+  if (queue.length === 0) lineQueues.delete(serverId);
+}
 
 export function setupWebSocket(server, wss) {
   server.on("upgrade", (req, socket, head) => {
     const url = new URL(req.url, `http://${req.headers.host ?? "localhost"}`);
-    if (!url.pathname.startsWith("/ws") && url.pathname !== "/api/presence" && url.pathname !== "/api/chat/socket") { socket.destroy(); return; }
+    if (
+      !url.pathname.startsWith("/ws")
+      && url.pathname !== "/api/presence"
+      && url.pathname !== "/api/chat/socket"
+      && url.pathname !== "/api/line"
+    ) {
+      socket.destroy();
+      return;
+    }
     wss.handleUpgrade(req, socket, head, (ws) => wss.emit("connection", ws, req, url));
   });
 
@@ -22,11 +72,44 @@ export function setupWebSocket(server, wss) {
       handleChatSocket(ws, req, url);
       return;
     }
+    if (url.pathname === "/api/line") {
+      const token = extractWsToken(req);
+      const account = tokens.get(token);
+      if (!account) {
+        ws.close(4005, "SignedOut");
+        return;
+      }
+      const serverId = url.searchParams.get("server") || activeServerId();
+      const lane = isPriorityLane(account.username) ? "s" : "f";
+      const cap = Number(staffServerCaps.get(serverId) ?? staffServerCaps.get("am") ?? 0);
+      const queue = lineQueues.get(serverId) ?? [];
+      if (cap <= 0 || (countOnlinePlayers() < cap && queue.length === 0)) {
+        ws.send(JSON.stringify({ t: "go" }));
+        return;
+      }
+      const entry = { ws, user: account.username.toLowerCase(), lane };
+      if (lane === "s") {
+        const firstFree = queue.findIndex((item) => item.lane !== "s");
+        if (firstFree === -1) queue.push(entry);
+        else queue.splice(firstFree, 0, entry);
+      } else {
+        queue.push(entry);
+      }
+      lineQueues.set(serverId, queue);
+      sendLinePositions(serverId);
+      ws.on("close", () => {
+        const current = lineQueues.get(serverId);
+        if (!current) return;
+        const idx = current.indexOf(entry);
+        if (idx !== -1) current.splice(idx, 1);
+        if (current.length === 0) lineQueues.delete(serverId);
+        else sendLinePositions(serverId);
+      });
+      return;
+    }
     if (url.pathname === "/api/presence") {
       const pCharId = url.searchParams.get("c") ?? "";
-      const pProto = req.headers["sec-websocket-protocol"];
-      const pKey = Array.isArray(pProto) ? pProto.find((x) => x.startsWith("key.")) : String(pProto ?? "").split(",").map((x) => x.trim()).find((x) => x.startsWith("key."));
-      const pToken = pKey?.slice(4) ?? "";
+      const pToken = extractWsToken(req);
       const pAccount = tokens.get(pToken);
       const pChar = characters.get(pCharId);
       const entry = {
@@ -295,6 +378,7 @@ export function setupWebSocket(server, wss) {
         }
       }
       room.delete(id);
+      advanceLineQueues();
       for (const [, other] of room) {
         if (other.ws.readyState === WebSocket.OPEN) {
           other.ws.send(JSON.stringify({ t: "roster", del: [id], out: [id], o: [id] }));

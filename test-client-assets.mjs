@@ -108,6 +108,10 @@ assert.ok(!generatedGameText.includes("/w/0/health"));
 assert.match(generatedGameText, /measurePings\(\)\{return this\.pinging\?\?=\(async\(\)=>\{[\s\S]*?\/api\/ping/);
 assert.ok(!generatedGameText.includes("`keydown`,`focus`"));
 assert.ok(generatedGameText.includes("navigator.userActivation.hasBeenActive"));
+assert.ok(!generatedGameText.includes("pokem.onl Staff"));
+assert.ok(!generatedGameText.includes("title:`pokem.onl`"));
+const generatedStaffUiText = fs.readFileSync(new URL("./mods/_generated/assets/staff-ui.js", import.meta.url), "utf8");
+assert.ok(!generatedStaffUiText.includes("pokem.onl closing"));
 const generatedAwText = fs.readFileSync(new URL("./mods/_generated/assets/authoredworld.js", import.meta.url), "utf8");
 assert.ok(generatedAwText.includes("c=document.createElement(`canvas`).getContext(`2d`,{willReadFrequently:!0}),l=new Map"));
 for (const assetName of ["src.js", "sheet.worker.js", "build.worker.js", "quests.js", "status-badge.js", "server-url.js", "account-link.js", "landing-2.js", "authoredworld.js"]) {

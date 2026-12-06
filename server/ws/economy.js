@@ -353,6 +353,15 @@ function processEconomy(ctx, message) {
         }
         if (op === "mix") {
           const item = String(message.item || "redDye");
+          const settleId = "st_mix_" + crypto.randomBytes(6).toString("hex");
+          ws.send(JSON.stringify({
+            t: "settled",
+            id: settleId,
+            why: "wardrobe:mix",
+            delta: { items: { [item]: 1 } },
+            rev: Date.now(),
+            quiet: true,
+          }));
           ws.send(JSON.stringify({ t: "wardrobe", op: "mixed", item, ok: true }));
           return;
         }
@@ -400,6 +409,7 @@ function processEconomy(ctx, message) {
       if (type === "dig") {
         const op = message.op;
         const siteId = message.id || message.k || "site_default";
+        const hitKey = `${currentRegion}:${siteId}`;
         let regSites = regionDigSites.get(currentRegion);
         if (!regSites) {
           regSites = new Map();
@@ -408,7 +418,7 @@ function processEconomy(ctx, message) {
 
         if (op === "start") {
           regSites.set(siteId, { backAt: 0, by: id });
-          activeDigHits.set(siteId, { hits: 0, by: id });
+          activeDigHits.set(hitKey, { hits: 0, by: id });
           const sitePacket = JSON.stringify({
             t: "dig",
             op: "site",
@@ -430,9 +440,9 @@ function processEconomy(ctx, message) {
             ws.send(JSON.stringify({ t: "dig", op: "no", id: siteId, text: "That spot is depleted." }));
             return;
           }
-          const state = activeDigHits.get(siteId) || { hits: 0, by: id };
+          const state = activeDigHits.get(hitKey) || { hits: 0, by: id };
           state.hits++;
-          activeDigHits.set(siteId, state);
+          activeDigHits.set(hitKey, state);
           const totalHits = 3;
 
           const hitPacket = JSON.stringify({
@@ -484,7 +494,7 @@ function processEconomy(ctx, message) {
 
             const respawnMs = 300000;
             regSites.set(siteId, { backAt: Date.now() + respawnMs, by: null });
-            activeDigHits.delete(siteId);
+            activeDigHits.delete(hitKey);
 
             const crumblePacket = JSON.stringify({
               t: "dig",
@@ -503,7 +513,7 @@ function processEconomy(ctx, message) {
 
         if (op === "stop") {
           regSites.delete(siteId);
-          activeDigHits.delete(siteId);
+          activeDigHits.delete(hitKey);
           const stopPacket = JSON.stringify({
             t: "dig",
             op: "site",

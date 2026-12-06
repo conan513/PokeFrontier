@@ -1,6 +1,6 @@
 import { roomKeyFor } from "../rooms.js";
 import { WebSocket } from "ws";
-import { saves, daycareState, battles, activeNpcLocks, charQuests, battleMoves, saveMap, characters, quests, sqlite } from "../state.js";
+import { saves, daycareState, battles, activeNpcLocks, charQuests, battleMoves, saveMap, characters, quests, sqlite, npcState } from "../state.js";
 import { formatQuestList, formatQuestUnlocks } from "../state.js";
 import { grantQuestReward } from "./quest-rewards.js";
 
@@ -222,21 +222,111 @@ function processBattle(ctx, message) {
   const room = ctx.room;
   const currentRegion = ctx.currentRegion;
 
-      if (type === "pc" || type === "errand") {
-        if (type === "pc" && (message.op === "bank" || message.op === "unbank")) {
+      if (type === "pc") {
+        if (message.op === "bank" || message.op === "unbank") {
           processBank(ctx, message);
           return;
         }
+        const key = `${charId}:MAIN`;
+        const save = saves.get(key);
+        if (save?.data) {
+          const data = structuredClone(save.data);
+          let mutated = false;
+          const findMon = (uid) => {
+            for (const listKey of ["party", "box"]) {
+              const arr = Array.isArray(data[listKey]) ? data[listKey] : [];
+              const idx = arr.findIndex((m) => m?.uid === uid);
+              if (idx >= 0) return { listKey, arr, idx };
+            }
+            return null;
+          };
+          if (message.op === "hold" && message.uid) {
+            const found = findMon(message.uid);
+            if (found) {
+              if (message.item) found.arr[found.idx].item = String(message.item);
+              else delete found.arr[found.idx].item;
+              mutated = true;
+            }
+          } else if (message.op === "mark" && message.uid) {
+            const found = findMon(message.uid);
+            if (found) {
+              found.arr[found.idx].marks = message.marks;
+              mutated = true;
+            }
+          } else if (message.op === "lock" && message.uid) {
+            const found = findMon(message.uid);
+            if (found) {
+              found.arr[found.idx].locked = !!message.on;
+              mutated = true;
+            }
+          } else if (message.op === "stow" && message.item && Number(message.n) > 0) {
+            const n = Math.floor(Number(message.n));
+            data.items = data.items && typeof data.items === "object" ? data.items : {};
+            data.pcItems = data.pcItems && typeof data.pcItems === "object" ? data.pcItems : {};
+            const have = Number(data.items[message.item] ?? 0);
+            if (have >= n) {
+              data.items[message.item] = have - n;
+              if (data.items[message.item] <= 0) delete data.items[message.item];
+              data.pcItems[message.item] = Number(data.pcItems[message.item] ?? 0) + n;
+              mutated = true;
+            }
+          } else if (message.op === "unstow" && message.item && Number(message.n) > 0) {
+            const n = Math.floor(Number(message.n));
+            data.items = data.items && typeof data.items === "object" ? data.items : {};
+            data.pcItems = data.pcItems && typeof data.pcItems === "object" ? data.pcItems : {};
+            const have = Number(data.pcItems[message.item] ?? 0);
+            if (have >= n) {
+              data.pcItems[message.item] = have - n;
+              if (data.pcItems[message.item] <= 0) delete data.pcItems[message.item];
+              data.items[message.item] = Number(data.items[message.item] ?? 0) + n;
+              mutated = true;
+            }
+          } else if (message.op === "move" && Array.isArray(message.moves)) {
+            data.party = Array.isArray(data.party) ? data.party : [];
+            data.box = Array.isArray(data.box) ? data.box : [];
+            for (const mv of message.moves) {
+              if (!mv?.uid) continue;
+              const found = findMon(mv.uid);
+              if (!found) continue;
+              const [mon] = found.arr.splice(found.idx, 1);
+              if (mv.to === "party" && data.party.length < 6) data.party.push(mon);
+              else data.box.push(mon);
+              mutated = true;
+            }
+          }
+          if (mutated) {
+            saves.set(key, { ...save, data, savedAt: Date.now() });
+            saveMap("saves", saves);
+          }
+        }
         ws.send(JSON.stringify({
-          t: type,
+          t: "pc",
           ok: true,
           op: message.op,
-          ...(type === "errand" && message.op ? { of: message.op } : {}),
-          ...(message.quest !== undefined ? { quest: message.quest } : {}),
-          ...(message.step !== undefined ? { step: message.step } : {}),
-          rev: Date.now(),
+          rev: save?.rev ?? Date.now(),
           ...(message.box !== undefined ? { box: message.box } : {}),
           ...(message.slot !== undefined ? { slot: message.slot } : {}),
+        }));
+        return;
+      }
+
+      if (type === "errand") {
+        const now = Date.now();
+        const existing = npcState.get(charId) ?? {};
+        const errands = existing.errands && typeof existing.errands === "object" ? existing.errands : {};
+        if (message.quest) {
+          errands[String(message.quest)] = { op: message.op || "step", step: message.step ?? null, since: now };
+          npcState.set(charId, { ...existing, errands });
+          saveMap("npc-state", npcState);
+        }
+        ws.send(JSON.stringify({
+          t: "errand",
+          ok: true,
+          op: message.op,
+          of: message.op || "step",
+          ...(message.quest !== undefined ? { quest: message.quest, since: now } : {}),
+          ...(message.step !== undefined ? { step: message.step } : {}),
+          rev: now,
         }));
         return;
       }
