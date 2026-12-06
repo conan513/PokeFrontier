@@ -92,6 +92,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const ballWheelMatch = game.match(/if\(([\w$]+)&&([\w$]+)<0&&!\(e\.ctrlKey\|\|e\.metaKey\)\)\{let n=performance\.now\(\),r=n-([\w$]+)>([\w$]+);if\(\3=n,r\)\{([\w$]+)=0,([\w$]+)\(Math\.sign\(t\)\);return\}for\(\5\+=e\.deltaMode\?t\*33:t;Math\.abs\(\5\)>=([\w$]+);\)\{let e=Math\.sign\(\5\);\5-=e\*\7,\6\(e\)\}return\}/);
   const ballIconMatch = game.match(/\(e\?\.id\?\?``\)!==([\w$]+)\)\{let t=\1=e\?\.id\?\?``,n=e\?([\w$]+)\(e\.id\)\.hg\?\?\2\(e\.id\)\.icon:void 0;n\?([\w$]+)\(([\w$]+),n\)\.then\(e=>\{\1===t&&([\w$]+)\(e\)\}\):\5\(null\)\}/);
   const useItemMatch = game.match(/function [\w$]+\(e,t\)\{let n=[\w$]+\(e\);if\(([\w$]+)\(\)\)/);
+  const reviveUseGateMatch = game.match(/function [\w$]+\(e,t\)\{return!Pi\(e\)\|\|!KY\(\)\?!1:!G\.fights\.on\|\|/);
   const takeHeldMatch = game.match(/:\(([\w$]+)\.meansOnline\(\)\|\|([\w$]+)\.add\(t,1\),null\)/);
   const foragePartyMatch = game.match(/([\w$]+)\.forageServed=([\w$]+)\(\),\1\.partyServed=([\w$]+)\.fights\.on\|\|\3\.meansOnline\(\)/);
   const cookMatch = game.match(/new ([\w$]+)\(\{menus:([\w$]+),online:([\w$]+),away:([\w$]+),myId:\(\)=>([\w$]+)\.you/);
@@ -163,7 +164,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
     renderCallMatch, hpOverUpdateMatch, hpBarsSettingMatch, foeHpBarSettingMatch, foeHpBarRenderMatch, memoTimestampMatch, memoEvolutionEventMatch, memoHatchEventMatch, memoDateMatch,
     onlineGateMatch, realCareMatch, realPartiesMatch, realUnreachableMatch, realErrandsWaitMatch, realCounterMatch,
     duelReadyMatch, duelClassMatch, duelWhistleMatch, duelTrainerSetupMatch, duelClearMatch, duelBeginMatch,
-    spawnOfMatch, vecCamMatch, ballThrowMatch, ballWheelMatch, ballIconMatch, useItemMatch, takeHeldMatch,
+    spawnOfMatch, vecCamMatch, ballThrowMatch, ballWheelMatch, ballIconMatch, useItemMatch, reviveUseGateMatch, takeHeldMatch,
     foragePartyMatch, cookMatch, evolveWaitMatch, momSuppliesMatch, moveRemindMatch, tradeEvoMatch,
     supBtnMatch, wsAgainMatch, wsMarkWhereMatch,
     qmarkPalMatch, qmarkPlaceMatch, o1eMatch, npcLookupMatch, mapObjMatch, noticeFnMatch,
@@ -373,6 +374,12 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
         asset: "game.js",
         find: memoDateRowMatch,
         replace: `${memoDateRowMatch}${memoTimestampRows}`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: reviveUseGateMatch[0],
+        replace: reviveUseGateMatch[0].replace("?!1:!G.fights.on||", "||!G.fights.on?!1:"),
         expected: 1,
       },
       {

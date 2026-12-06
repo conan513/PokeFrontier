@@ -56,6 +56,7 @@ assert.ok(legacyGameAsset.includes("n.evolvedOn=Math.floor(t.evolvedOn)"));
 assert.match(legacyGameAsset, /toLocaleString\([\w$]+,\{year:`numeric`,month:`short`,day:`numeric`,hour:`numeric`,minute:`2-digit`\}\)/);
 assert.match(legacyGameAsset, /menus\.hatchedOn/);
 assert.match(legacyGameAsset, /menus\.evolvedOn/);
+assert.ok(legacyGameAsset.includes("!Pi(e)||!KY()||!G.fights.on?!1:"));
 assert.match(legacyGameAsset, /ready:\(e,t\)=>G\.sendDuel\(\{op:`ready`,id:e,team:t,mods:R\.skills\.mods\?\?\{\}\}\)/);
 assert.match(legacyGameAsset, /this\.foeMods=e\.mods\?\?null/);
 assert.match(legacyGameAsset, /r\.skills\.setOwnerMods\(this\.trainer,this\.foeMods\)/);

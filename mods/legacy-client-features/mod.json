@@ -113,6 +113,12 @@
 		},
 		{
 			"asset": "game.js",
+			"find": "function h7e(e,t){return!Pi(e)||!KY()?!1:!G.fights.on||",
+			"replace": "function h7e(e,t){return!Pi(e)||!KY()||!G.fights.on?!1:",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
 			"find": "sendHeld(e){this.inChannel()&&this.send({t:`held`,on:e})}",
 			"replace": "sendHeld(e){this.inChannel()&&this.send({t:`held-state`,on:e})}",
 			"expected": 1
