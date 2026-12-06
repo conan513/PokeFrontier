@@ -292,6 +292,11 @@ try {
     assert.match(genGame, /mirror:\(\)=>null,playsOnline:\(\)=>!1/);
     assert.match(genGame, /epics\.get\(`kanto-tower-rival`\)\?\.stage===`streak`/);
     assert.match(genGame, /let t=this\.host\.uids\(\),_xy=this\.d\?\.spec\?[\w$]+\(this\.d\.spec\):null;/);
+    assert.match(genGame, /siteNewer:\(\)=>fetch\(`\/api\/stats\?fresh=\$\{Date\.now\(\)\}`/);
+    assert.match(genGame, /@keyframes pf-stale-in/);
+    const genManifest = JSON.parse(fs.readFileSync(path.join(process.cwd(), "mods", "_generated", "build-manifest.json"), "utf8"));
+    assert.match(String(genManifest.version || ""), /\+[a-f0-9]{8}$/);
+    assert.match(String(genManifest.client || ""), /^[a-f0-9]{12}$/);
   }
   console.log("Stable client aliases and mod overlays passed.");
 } finally {

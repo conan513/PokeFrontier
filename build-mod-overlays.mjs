@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -98,11 +99,49 @@ export function composeModOverlays(projectRoot = process.cwd()) {
     }
   }
   fs.writeFileSync(path.join(generatedAssets, "client-entry.js"), `${imports.join("\n")}\n`);
+
+  const hasher = crypto.createHash("sha256");
+  const generatedFiles = fs.readdirSync(generatedAssets).filter((name) => name !== "server-url.js").sort();
+  for (const name of generatedFiles) {
+    const filePath = path.join(generatedAssets, name);
+    if (fs.statSync(filePath).isFile()) {
+      hasher.update(name).update("\0").update(fs.readFileSync(filePath));
+    }
+  }
+  for (const extraRel of ["index.html", path.join("assets", "main.js"), path.join("assets", "game.js"), path.join("assets", "server-url.js")]) {
+    const extraPath = path.join(projectRoot, extraRel);
+    if (fs.existsSync(extraPath) && fs.statSync(extraPath).isFile()) {
+      hasher.update(extraRel).update("\0").update(fs.readFileSync(extraPath));
+    }
+  }
+  const clientHash = hasher.digest("hex").slice(0, 12);
+  let baseVersion = "v2026.11.25.17";
+  const serverUrlSrcPath = path.join(assetsDir, "server-url.js");
+  const serverUrlBase = patchedAssets.get("server-url.js")
+    ?? (fs.existsSync(serverUrlSrcPath) ? fs.readFileSync(serverUrlSrcPath, "utf8") : null);
+  let buildVersion = `${baseVersion}+${clientHash.slice(0, 8)}`;
+  if (serverUrlBase) {
+    const verPairMatch = serverUrlBase.match(/([A-Za-z_$][\w$]*)=`(v\d+[^`]*)`,([A-Za-z_$][\w$]*)=`([a-f0-9]{8,})`/);
+    if (verPairMatch) {
+      baseVersion = verPairMatch[2].split("+")[0];
+      buildVersion = `${baseVersion}+${clientHash.slice(0, 8)}`;
+      const updatedServerUrl = serverUrlBase.replace(
+        verPairMatch[0],
+        `${verPairMatch[1]}=\`${buildVersion}\`,${verPairMatch[3]}=\`${clientHash}\``,
+      );
+      fs.writeFileSync(path.join(generatedAssets, "server-url.js"), updatedServerUrl);
+      if (!patchedAssets.has("server-url.js")) patchedAssets.set("server-url.js", updatedServerUrl);
+    }
+  }
+
   const manifest = {
     enabled,
     patchedAssets: [...patchedAssets.keys()],
     clientScripts: builtScripts,
-    generated: [...patchedAssets.keys(), ...builtScripts, "client-entry.js"],
+    generated: [...new Set([...patchedAssets.keys(), ...builtScripts, "client-entry.js"])],
+    version: buildVersion,
+    client: clientHash,
+    builtAt: new Date().toISOString(),
   };
   fs.writeFileSync(path.join(generatedDir, "build-manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
   return manifest;

@@ -8,9 +8,34 @@ import { handleWebSocketMessage } from "./handlers.js";
 import { grantCompletedQuestRewards } from "./quest-rewards.js";
 import { handleChatSocket } from "./chat-socket.js";
 import { releasePlayerGymLines } from "./gameplay.js";
+import { getClientBuildInfo } from "../routes/world.js";
 
 let nextPlayerId = 1;
 const lineQueues = new Map();
+let lastBroadcastBuildKey = null;
+let releaseWatcherStarted = false;
+
+function ensureReleaseWatcher() {
+  if (releaseWatcherStarted) return;
+  releaseWatcherStarted = true;
+  const initial = getClientBuildInfo();
+  lastBroadcastBuildKey = `${initial.version}:${initial.client}`;
+  const timer = setInterval(() => {
+    const current = getClientBuildInfo();
+    const nextKey = `${current.version}:${current.client}`;
+    if (nextKey === lastBroadcastBuildKey) return;
+    lastBroadcastBuildKey = nextKey;
+    const packet = JSON.stringify({ t: "release", v: current.version, c: current.client });
+    for (const room of rooms.values()) {
+      for (const player of room.values()) {
+        if (player?.ws?.readyState === WebSocket.OPEN) {
+          player.ws.send(packet);
+        }
+      }
+    }
+  }, 5000);
+  timer.unref?.();
+}
 
 function countOnlinePlayers() {
   let total = 0;
@@ -54,6 +79,7 @@ export function advanceLineQueues(serverId = activeServerId()) {
 }
 
 export function setupWebSocket(server, wss) {
+  ensureReleaseWatcher();
   server.on("upgrade", (req, socket, head) => {
     const url = new URL(req.url, `http://${req.headers.host ?? "localhost"}`);
     if (
@@ -272,6 +298,8 @@ export function setupWebSocket(server, wss) {
     }));
 
     ws.send(JSON.stringify({ t: "clock", now: Date.now() }));
+    const buildInfo = getClientBuildInfo();
+    ws.send(JSON.stringify({ t: "release", v: buildInfo.version, c: buildInfo.client }));
     ws.send(JSON.stringify({ t: "sky", sky: getWeather(currentRegion) }));
     ws.send(JSON.stringify({ t: "piles", place: currentRegion, list: getActiveRegionPiles(currentRegion) }));
     const initialDigSites = getActiveDigSites(currentRegion);

@@ -210,6 +210,8 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const towerWonMatch = game.match(/case ([\w$]+)\.Won:\{let r=e\.mult\?\?0,i=this\.mirrored\?([\w$]+)\(r\):([\w$]+)\(this\.h\.progress\(\),this\.at,r\),a=this\.species\(t\);([\w$]+)\(this\.h\.progress\(\),this\.at,r,a\),this\.keep\(t\),this\.h\.save\(\);/);
   const bossJoinMatch = game.match(/join\(e\)\{this\.leave\(\),this\.joined=e;let t=this\.host\.uids\(\);this\.host\.send\(\{op:`join`,id:e,\.\.\.t\.length\?\{u:t\}:\{\}\}\)/);
   const vleMatch = game.match(/this\.st\?\?\{x:([\w$]+)\(e\.spec\)\[0\],z:\1\(e\.spec\)\[1\]\}/);
+  const updaterSpreadMatch = game.match(/,([\w$]+)=6e4,([\w$]+)=8e3,([\w$]+)=class\{build;host;files;spreadMs;/);
+  const updaterSiteNewerMatch = game.match(/updater=new ([\w$]+)\(([\w$]+),\{siteNewer:\(\)=>([\w$]+)\(\),held:/);
 
   const realCareMatchFixed = realCareMatch?.[0]?.replace("this.meansOnline()", "this.realOnline()") ?? null;
   const realPartiesMatchFixed = realPartiesMatch?.[0]?.replace(`${realPartiesMatch[1]}.meansOnline()`, `${realPartiesMatch[1]}.realOnline()`) ?? null;
@@ -236,7 +238,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
     clashStepMatch, setWorldSpritesMatch, setWorldLoopClearMatch, clashAudioLoopMatch, clashQ4eGuardMatch, puffsNanGuardMatch,
     hzCapMatch, escFnMatch, frameWriteMatch, frameReadMatch, peekedMatch, phoneMapSpotMatch, campfireHealMatch, downHelpMatch,
     loadNewsMatch,
-    awCrowdAtlasHeightMatch, awJ9Match, aheadZoneMatch, fltEditsMatch, gameMjMatch, namesJpMatch, namesFileTextMatch, tcSkillsDetMatch, telemetryIntervalMatch, musicPrefetchMatch, epicWhereMatch, epicRoomPinMatch, epicRoomPinTailMatch, uxIndoorMatch, noteIndoorMatch, v0eBeaconsMatch, v0eStepGlintMatch, npcArrMatch, daFnMatch, epicPartRetryMatch, towerMirrorMatch, towerWonMatch, bossJoinMatch, vleMatch,
+    awCrowdAtlasHeightMatch, awJ9Match, aheadZoneMatch, fltEditsMatch, gameMjMatch, namesJpMatch, namesFileTextMatch, tcSkillsDetMatch, telemetryIntervalMatch, musicPrefetchMatch, epicWhereMatch, epicRoomPinMatch, epicRoomPinTailMatch, uxIndoorMatch, noteIndoorMatch, v0eBeaconsMatch, v0eStepGlintMatch, npcArrMatch, daFnMatch, epicPartRetryMatch, towerMirrorMatch, towerWonMatch, bossJoinMatch, vleMatch, updaterSpreadMatch, updaterSiteNewerMatch,
   }).filter(([, v]) => !v).map(([k]) => k);
   if (missingGame.length) {
     throw new Error(`Could not detect game.js anchors for legacy-client-features: ${missingGame.join(", ")}`);
@@ -310,7 +312,9 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
 #btn-ball .pball[data-ball="luxuryBall"]:not(.ds){background:linear-gradient(#222228 0 44%,#d8a72c 44% 56%,#222228 56%)}
 #btn-ball .pball[data-ball="snagBall"]:not(.ds){background:linear-gradient(#4b2c78 0 44%,#1c1c22 44% 56%,#8a6db8 56%)}
 #tc #tc-skills button[data-auto]{padding:0 8px;display:inline-flex;align-items:center;gap:4px}
-#tc #tc-skills button[data-auto].on{background:linear-gradient(#56c26e,#278a42 60%);color:#fff;box-shadow:inset 0 2px 0 #fff9,0 var(--dv-lip) 0 var(--dv-edge),0 0 8px #38d66480}\`;document.head.appendChild(s)})();` +
+#tc #tc-skills button[data-auto].on{background:linear-gradient(#56c26e,#278a42 60%);color:#fff;box-shadow:inset 0 2px 0 #fff9,0 var(--dv-lip) 0 var(--dv-edge),0 0 8px #38d66480}
+@keyframes pf-stale-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+#stale{animation:pf-stale-in .25s ease-out}\`;document.head.appendChild(s)})();` +
     dailyQuestHelper +
     `var __pfAutoBattle=!1,__pfAutoLast=0,__pfAutoPtr=-1,__pfAutoSlot=new Map,__pfAutoAt=new Map;` +
     `var legacyAutoBattleBtn=Object.assign(document.createElement(\`button\`),{type:\`button\`});` +
@@ -1190,6 +1194,18 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
         asset: "game.js",
         find: bossJoinMatch[0],
         replace: `join(e){this.leave(),this.joined=e;let t=this.host.uids(),_xy=this.d?.spec?${vleMatch[1]}(this.d.spec):null;this.host.send({op:\`join\`,id:e,..._xy?{x:_xy[0],z:_xy[1]}:{},...t.length?{u:t}:{}})`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: updaterSpreadMatch[0],
+        replace: `,${updaterSpreadMatch[1]}=1500,${updaterSpreadMatch[2]}=${updaterSpreadMatch[2] === "bOe" ? "8e3" : "8e3"},${updaterSpreadMatch[3]}=class{build;host;files;spreadMs;`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: updaterSiteNewerMatch[0],
+        replace: `updater=new ${updaterSiteNewerMatch[1]}(${updaterSiteNewerMatch[2]},{siteNewer:()=>fetch(\`/api/stats?fresh=\${Date.now()}\`,{cache:\`no-store\`}).then(r=>r.ok?r.json():null).then(d=>Boolean(d?.version&&d.version!==${updaterSiteNewerMatch[2]})).catch(()=>!1),held:`,
         expected: 1,
       },
       ...(audioListenersMatch ? [{
