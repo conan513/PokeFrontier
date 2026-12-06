@@ -83,6 +83,36 @@
 		},
 		{
 			"asset": "game.js",
+			"find": "typeof t.metOn==`number`&&Number.isFinite(t.metOn)&&t.metOn>0&&(n.metOn=Math.floor(t.metOn)),",
+			"replace": "typeof t.metOn==`number`&&Number.isFinite(t.metOn)&&t.metOn>0&&(n.metOn=Math.floor(t.metOn)),typeof t.hatchedOn==`number`&&Number.isFinite(t.hatchedOn)&&t.hatchedOn>0&&(n.hatchedOn=Math.floor(t.hatchedOn)),typeof t.evolvedOn==`number`&&Number.isFinite(t.evolvedOn)&&t.evolvedOn>0&&(n.evolvedOn=Math.floor(t.evolvedOn)),",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "R.party.includes(e.actor)&&jn.note({k:`evolve`,uid:M1.of(e.actor),to:t}),",
+			"replace": "R.party.includes(e.actor)&&(M1.memos.set(e.actor,{...M1.memo(e.actor),evolvedOn:Date.now()}),jn.note({k:`evolve`,uid:M1.of(e.actor),to:t})),",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "e.power===1&&e.actor!==void 0&&jn.note({k:`level`,uid:M1.of(e.actor),to:R.level[e.actor]})",
+			"replace": "e.power===1&&e.actor!==void 0&&(R.party.includes(e.actor)&&M1.memos.set(e.actor,{...M1.memo(e.actor),hatchedOn:Date.now()}),jn.note({k:`level`,uid:M1.of(e.actor),to:R.level[e.actor]}))",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "e.metOn?new Date(e.metOn).toLocaleDateString(bp,{year:`numeric`,month:`short`,day:`numeric`}):``",
+			"replace": "e.metOn?new Date(e.metOn).toLocaleString(bp,{year:`numeric`,month:`short`,day:`numeric`,hour:`numeric`,minute:`2-digit`}):``",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "${a?`<dt>${A(`menus.date`,`Date`)}</dt><dd>${a}</dd>`:``}",
+			"replace": "${a?`<dt>${A(`menus.date`,`Date`)}</dt><dd>${a}</dd>`:``}${e.hatchedOn?`<dt>${A(`menus.hatchedOn`,`Hatched`)}</dt><dd>${new Date(e.hatchedOn).toLocaleString(bp,{year:`numeric`,month:`short`,day:`numeric`,hour:`numeric`,minute:`2-digit`})}</dd>`:``}${e.evolvedOn?`<dt>${A(`menus.evolvedOn`,`Evolved`)}</dt><dd>${new Date(e.evolvedOn).toLocaleString(bp,{year:`numeric`,month:`short`,day:`numeric`,hour:`numeric`,minute:`2-digit`})}</dd>`:``}",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
 			"find": "sendHeld(e){this.inChannel()&&this.send({t:`held`,on:e})}",
 			"replace": "sendHeld(e){this.inChannel()&&this.send({t:`held-state`,on:e})}",
 			"expected": 1

@@ -3,7 +3,7 @@
 		{
 			"asset": "i18n.js",
 			"find": "\"./locales/zh-hant.json\":()=>m(()=>import(`./zh-hant-3.js`),[])})}catch{}",
-			"replace": "\"./locales/zh-hant.json\":()=>m(()=>import(`./zh-hant-3.js`),[]),\"./locales/hu.json\":()=>m(()=>import(`./hu.js`),[]),\"./locales/said/hu.json\":()=>m(()=>import(`./hu-2.js`),[]),\"./locales/words/hu.json\":()=>m(()=>import(`./hu-words.js`),[])})}catch{}",
+			"replace": "\"./locales/zh-hant.json\":()=>m(()=>import(`./zh-hant-3.js`),[]),\"./locales/hu.json\":()=>m(()=>import(`./hu-memo.js`),[]),\"./locales/said/hu.json\":()=>m(()=>import(`./hu-2.js`),[]),\"./locales/words/hu.json\":()=>m(()=>import(`./hu-words.js`),[])})}catch{}",
 			"expected": 1
 		},
 		{

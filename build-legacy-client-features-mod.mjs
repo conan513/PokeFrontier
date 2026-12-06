@@ -70,6 +70,13 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const hpBarsSettingMatch = aw.match(/hpBars:\{section:\`interface\`,label:[\w$]+\(\`settings\.hpBars\`,\`HP bars over heads\`\),kind:\`choice\`,def:\`[^\`]+\`,options:\[\[\`hurt\`,[\w$]+\(\`settings\.hpBars\.hurt\`,\`When hurt\`\)\],\[\`always\`,[\w$]+\(\`settings\.hpBars\.always\`,\`Always\`\)\],\[\`off\`,[\w$]+\(\`settings\.off\`,\`Off\`\)\]\],note:[\w$]+\(\`settings\.hpBars\.note\`,\`[^\`]*\`\)\},/);
   const foeHpBarSettingMatch = aw.match(/foeHpBar:\{section:\`interface\`,label:[\w$]+\(\`settings\.foeHpBar\`,\`HP bar over the foe\`\),kind:\`bool\`,def:!0,note:[\w$]+\(\`settings\.foeHpBar\.note\`,\`[^`]*\`\)\},/);
   const foeHpBarRenderMatch = game.match(/([\w$]+)\.get\(`foeHpBar`\)&&([\w$]+)\?([\w$]+):-1/);
+  const memoTimestampMatch = game.match(/typeof t\.metOn==`number`&&Number\.isFinite\(t\.metOn\)&&t\.metOn>0&&\(n\.metOn=Math\.floor\(t\.metOn\)\),/);
+  const memoEvolutionEventMatch = game.match(/([\w$]+)\.party\.includes\(([\w$]+)\.actor\)&&([\w$]+)\.note\(\{k:`evolve`,uid:([\w$]+)\.of\(\2\.actor\),to:([\w$]+)\}\),/);
+  const memoHatchEventMatch = game.match(/e\.power===1&&e\.actor!==void 0&&jn\.note\(\{k:`level`,uid:M1\.of\(e\.actor\),to:R\.level\[e\.actor\]\}\)/);
+  const memoDateMatch = "e.metOn?new Date(e.metOn).toLocaleDateString(bp,{year:`numeric`,month:`short`,day:`numeric`}):``";
+  const memoDateRowMatch = "${a?`<dt>${A(`menus.date`,`Date`)}</dt><dd>${a}</dd>`:``}";
+  const memoTimestampRows =
+    "${e.hatchedOn?`<dt>${A(`menus.hatchedOn`,`Hatched`)}</dt><dd>${new Date(e.hatchedOn).toLocaleString(bp,{year:`numeric`,month:`short`,day:`numeric`,hour:`numeric`,minute:`2-digit`})}</dd>`:``}${e.evolvedOn?`<dt>${A(`menus.evolvedOn`,`Evolved`)}</dt><dd>${new Date(e.evolvedOn).toLocaleString(bp,{year:`numeric`,month:`short`,day:`numeric`,hour:`numeric`,minute:`2-digit`})}</dd>`:``}";
 
   const onlineGateMatch = game.match(/playsOnline\(\)\{return this\.cloud&&!this\.touring\}touring=!1;soloTour\(e\)\{e!==this\.touring&&\(this\.touring=e,e\?this\.disconnect\(`offline`\):this\.retryAt=0\)\}get onTour\(\)\{return this\.touring\}meansOnline\(e=!1\)\{return this\.shared&&!!this\.session&&this\.retryAt!==1\/0&&\(e\|\|!this\.touring\)\}wildsDue\(e\)\{return this\.touring\?!0:this\.playsOnline\(\)\}/);
   const realCareMatch = game.match(/this\.playsOnline\(\)\?Promise\.resolve\(\{why:`away`,text:this\.meansOnline\(\)\?[\w$]+\(`main\.reconnecting`/);
@@ -153,7 +160,8 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const realCounterMatchFixed = realCounterMatch?.[0]?.replace(`${realCounterMatch[1]}.meansOnline()`, `${realCounterMatch[1]}.realOnline()`) ?? null;
 
   const missingGame = Object.entries({
-    renderCallMatch, hpOverUpdateMatch, hpBarsSettingMatch, foeHpBarSettingMatch, foeHpBarRenderMatch, onlineGateMatch, realCareMatch, realPartiesMatch, realUnreachableMatch, realErrandsWaitMatch, realCounterMatch,
+    renderCallMatch, hpOverUpdateMatch, hpBarsSettingMatch, foeHpBarSettingMatch, foeHpBarRenderMatch, memoTimestampMatch, memoEvolutionEventMatch, memoHatchEventMatch,
+    onlineGateMatch, realCareMatch, realPartiesMatch, realUnreachableMatch, realErrandsWaitMatch, realCounterMatch,
     duelReadyMatch, duelClassMatch, duelWhistleMatch, duelTrainerSetupMatch, duelClearMatch, duelBeginMatch,
     spawnOfMatch, vecCamMatch, ballThrowMatch, ballWheelMatch, ballIconMatch, useItemMatch, takeHeldMatch,
     foragePartyMatch, cookMatch, evolveWaitMatch, momSuppliesMatch, moveRemindMatch, tradeEvoMatch,
@@ -169,6 +177,9 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   }).filter(([, v]) => !v).map(([k]) => k);
   if (missingGame.length) {
     throw new Error(`Could not detect game.js anchors for legacy-client-features: ${missingGame.join(", ")}`);
+  }
+  if (!game.includes(memoDateMatch) || !game.includes(memoDateRowMatch)) {
+    throw new Error("Could not detect Trainer Memo timestamp anchors for legacy-client-features");
   }
 
   const worldStateVar = spawnOfMatch[1];
@@ -332,6 +343,39 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
         asset: "game.js",
         find: foeHpBarRenderMatch[0],
         replace: "-1",
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: memoTimestampMatch[0],
+        replace: `${memoTimestampMatch[0]}typeof t.hatchedOn==\`number\`&&Number.isFinite(t.hatchedOn)&&t.hatchedOn>0&&(n.hatchedOn=Math.floor(t.hatchedOn)),typeof t.evolvedOn==\`number\`&&Number.isFinite(t.evolvedOn)&&t.evolvedOn>0&&(n.evolvedOn=Math.floor(t.evolvedOn)),`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: memoEvolutionEventMatch[0],
+        replace: `${memoEvolutionEventMatch[1]}.party.includes(${memoEvolutionEventMatch[2]}.actor)&&(${memoEvolutionEventMatch[4]}.memos.set(${memoEvolutionEventMatch[2]}.actor,{...${memoEvolutionEventMatch[4]}.memo(${memoEvolutionEventMatch[2]}.actor),evolvedOn:Date.now()}),${memoEvolutionEventMatch[3]}.note({k:\`evolve\`,uid:${memoEvolutionEventMatch[4]}.of(${memoEvolutionEventMatch[2]}.actor),to:${memoEvolutionEventMatch[5]}})),`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: memoHatchEventMatch[0],
+        replace: memoHatchEventMatch[0].replace(
+          "e.power===1&&e.actor!==void 0&&jn.note(",
+          "e.power===1&&e.actor!==void 0&&(R.party.includes(e.actor)&&M1.memos.set(e.actor,{...M1.memo(e.actor),hatchedOn:Date.now()}),jn.note(",
+        ).replace("to:R.level[e.actor]})", "to:R.level[e.actor]}))"),
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: memoDateMatch,
+        replace: "e.metOn?new Date(e.metOn).toLocaleString(bp,{year:`numeric`,month:`short`,day:`numeric`,hour:`numeric`,minute:`2-digit`}):``",
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: memoDateRowMatch,
+        replace: `${memoDateRowMatch}${memoTimestampRows}`,
         expected: 1,
       },
       {

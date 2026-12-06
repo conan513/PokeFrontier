@@ -2,20 +2,26 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { applyModPatches } from "./build-mod-overlays.mjs";
+import { resolveModOverride } from "./server/mods.js";
 
 const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), "pokefrontier-hu-locale-"));
 const tempAssets = path.join(tempRoot, "assets");
 fs.mkdirSync(tempAssets, { recursive: true });
+const projectRoot = path.dirname(fileURLToPath(import.meta.url));
+assert.equal(
+  resolveModOverride("/assets/hu-memo.js", projectRoot),
+  path.join(projectRoot, "mods", "hungarian-locale", "assets", "hu-memo.js"),
+);
 const modManifest = JSON.parse(fs.readFileSync(new URL("./mods/hungarian-locale/mod.json", import.meta.url), "utf8"));
 const namesSource = fs.readFileSync(new URL("./assets/names.js", import.meta.url), "utf8");
 const localizedNamesSource = applyModPatches(namesSource, modManifest.patches, "hungarian-locale", "names.js");
 assert.ok(localizedNamesSource.includes('hu:[`9`]'), "Hungarian Pokémon names should fall back to PokeAPI's English names");
 const i18nSource = fs.readFileSync(new URL("./assets/i18n.js", import.meta.url), "utf8");
 fs.writeFileSync(path.join(tempAssets, "i18n.js"), applyModPatches(i18nSource, modManifest.patches, "hungarian-locale", "i18n.js"));
-for (const file of ["src.js", "webstore.js", "hu.js", "hu-2.js", "hu-3.js", "hu-words.js", "hu-said-overrides.js"]) {
-  const source = ["hu.js", "hu-2.js", "hu-3.js", "hu-words.js"].includes(file)
+for (const file of ["src.js", "webstore.js", "hu.js", "hu-memo.js", "hu-2.js", "hu-3.js", "hu-words.js", "hu-said-overrides.js"]) {
+  const source = ["hu.js", "hu-memo.js", "hu-2.js", "hu-3.js", "hu-words.js"].includes(file)
     ? new URL(`./mods/hungarian-locale/assets/${file}`, import.meta.url)
     : new URL(`./assets/${file}`, import.meta.url);
   fs.copyFileSync(source, path.join(tempAssets, file));
@@ -109,6 +115,9 @@ const uiTests = [
   ["uitext.bag", "Bag", "Táska"],
   ["hud.exp", "EXP", "XP"],
   ["menus.exp", "EXP", "XP"],
+  ["menus.date", "Date", "Dátum"],
+  ["menus.hatchedOn", "Hatched", "Kikelt"],
+  ["menus.evolvedOn", "Evolved", "Fejlődött"],
   ["uitext.orders", "Orders", "Parancsok"],
   ["uitext.dodge", "Dodge", "Kitérés"],
   ["uitext.ride", "Ride", "Lovaglás"],
