@@ -273,10 +273,10 @@ try {
     const genGame = fs.readFileSync(repoGeneratedGame, "utf8");
     const genAw = fs.readFileSync(repoGeneratedAw, "utf8");
     assert.match(genAw, /let _pfY=\(\)=>new Promise\(e=>setTimeout\(e,0\)\)/);
-    assert.match(genAw, /var rS=1024,/);
+    assert.match(genAw, /var [\w$]+=1024,/);
     assert.match(genGame, /\{near:200,far:380\},_pfAheadQ=Promise\.resolve\(\);/);
-    assert.match(genGame, /await zW\(\),!/);
-    assert.match(genGame, /setInterval\(\(\)=>\{Hnt\(\),Knt\(\)\},6e4\)/);
+    assert.match(genGame, /await new Promise\(e=>setTimeout\(e,0\)\),!/);
+    assert.match(genGame, /setInterval\(\(\)=>\{[\w$]+\(\),[\w$]+\(\)\},6e4\)/);
     assert.match(genGame, /await this\.ensure\(e,n\)\.catch\(\(\)=>\{\}\),await new Promise\(e=>setTimeout\(e,250\)\)/);
     assert.match(genGame, /\(\(i\.changes\?\?\[\]\)\.map\(e=>e\.title\),i\.version\|\|t\)/);
   }

@@ -1,36 +1,8 @@
 <!doctype html>
 <html lang="en">
-
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport"
-    content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no" />
-  <script>
-    (function () {
-      var gen = function () {
-        if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {
-          return ([1e7] + -1e3 + -4e3 + -8e3 + -1e11).replace(/[018]/g, function (c) {
-            return (c ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (c / 4)))).toString(16);
-          });
-        }
-        return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
-          var r = Math.random() * 16 | 0;
-          return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
-        });
-      };
-      try {
-        if (typeof crypto !== 'undefined') {
-          if (typeof crypto.randomUUID !== 'function') {
-            try { crypto.randomUUID = gen; } catch (e) { }
-            try { Object.defineProperty(crypto, 'randomUUID', { value: gen, configurable: true, writable: true }); } catch (e) { }
-          }
-        }
-        if (typeof Crypto !== 'undefined' && Crypto.prototype && typeof Crypto.prototype.randomUUID !== 'function') {
-          try { Crypto.prototype.randomUUID = gen; } catch (e) { }
-        }
-      } catch (e) { }
-    })();
-  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no" />
   <title>Pokemon Forever</title>
   <!-- launched from the Home Screen the game opens as its own app, no browser bars (iPhone Safari has no fullscreen for a page) -->
   <link rel="manifest" href="/manifest.webmanifest" />
@@ -39,8 +11,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Pokemon Forever" />
   <meta name="theme-color" content="#1b2850" />
-  <meta name="description"
-    content="An online Pokémon world to explore with friends: Kanto, Johto and the Sevii Islands, real-time battles, riding, gyms and the League." />
+  <meta name="description" content="An online Pokémon world to explore with friends: Kanto, Johto and the Sevii Islands, real-time battles, riding, gyms and the League." />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
@@ -56,9 +27,11 @@
        for the keys' heavy words, both self-hosted (public/fonts, style.css): the page asks no font server for anything -->
   <link rel="preload" href="/fonts/jk-maru-gothic-m.woff" as="font" type="font/woff" crossorigin />
   <link rel="preload" href="/fonts/mplus-rounded-latin-800.woff2" as="font" type="font/woff2" crossorigin />
+  <!-- the phone's icons: a ligature font, so until it arrives every icon is its own name in letters.
+       It is asked for here, at load, rather than the first time the phone opens (phone.css declares it).
+       It lives in src, not public, so the build names it by its contents: a new glyph reaches every player at once -->
   <script type="module" crossorigin src="/assets/client-entry.js"></script>
 </head>
-
 <body>
   <canvas id="game"></canvas>
   <div id="hud-stack"></div>
@@ -70,9 +43,7 @@
   </div>
   <div id="popups"></div>
   <div id="reticle"></div>
-  <div id="movetarget">
-    <div><i></i><i></i><i></i><i></i></div>
-  </div>
+  <div id="movetarget"><div><i></i><i></i><i></i><i></i></div></div>
   <div id="talk"></div>
   <div id="caption"></div>
   <button id="evo-stop" class="skin" type="button" hidden></button>
@@ -85,29 +56,9 @@
   <div id="creation"></div>
   <div id="dialog" class="speech"></div>
   <!-- the device (device.ts; style.css "the device"): the rail holds the menu, the orders (Ride and Teleport among them), the trainer's keys (Talk only with someone in reach, Cast only with a rod by the water) and the catch chamber; the deck holds Dodge, the selected Pokémon's moves and, on its top edge, a key for each of the trainer's active skills -->
-  <div id="rail"><button id="btn-menu" aria-expanded="false"><b>Menu</b></button>
-    <div id="quick"><button data-win="bag">Bag</button></div>
-    <div id="tc-orders"><button id="btn-all">All</button><button id="btn-follow">Follow</button><button
-        id="btn-hold">Hold</button><button id="btn-back">Back off</button><button id="btn-ride"
-        hidden>Ride</button><button id="btn-fly" hidden>Fly</button><button id="btn-tele"
-        hidden>Teleport</button><button id="btn-dig" hidden>Dig</button><button id="btn-out">Recall</button></div>
-    <div id="actions"><i class="dv-lens" aria-hidden="true"></i><button id="btn-talk" class="idle">Talk</button><button
-        id="btn-party">Party</button></div><button id="btn-ball"><span class="pball"></span><b>BALL</b><small
-        class="bn"></small></button>
-  </div>
-  <div id="tc">
-    <div id="tc-skills"></div><button id="btn-dodge">Dodge</button>
-    <div id="tc-moves"><button data-slot="0"></button><button data-slot="1"></button><button
-        data-slot="2"></button><button data-slot="3"></button></div>
-  </div>
-  <svg id="cmdline" aria-hidden="true">
-    <line />
-    <circle r="14" />
-  </svg><svg id="foelock" aria-hidden="true">
-    <line />
-  </svg>
-  <div id="cmdlabel"></div>
+  <div id="rail"><button id="btn-menu" aria-expanded="false"><b>Menu</b></button><div id="quick"><button data-win="bag">Bag</button></div><div id="tc-orders"><button id="btn-all">All</button><button id="btn-follow">Follow</button><button id="btn-hold">Hold</button><button id="btn-back">Back off</button><button id="btn-ride" hidden>Ride</button><button id="btn-fly" hidden>Fly</button><button id="btn-tele" hidden>Teleport</button><button id="btn-dig" hidden>Dig</button><button id="btn-out">Recall</button></div><div id="actions"><i class="dv-lens" aria-hidden="true"></i><button id="btn-talk" class="idle">Talk</button><button id="btn-party">Party</button></div><button id="btn-ball"><span class="pball"></span><b>BALL</b><small class="bn"></small></button></div>
+  <div id="tc"><div id="tc-skills"></div><button id="btn-dodge">Dodge</button><div id="tc-moves"><button data-slot="0"></button><button data-slot="1"></button><button data-slot="2"></button><button data-slot="3"></button></div></div>
+  <svg id="cmdline" aria-hidden="true"><line /><circle r="14" /></svg><svg id="foelock" aria-hidden="true"><line /></svg><div id="cmdlabel"></div>
   <!-- the landing page (landing.ts), small enough to show at once; the game (main.ts) is fetched when Play now is pressed -->
 </body>
-
 </html>

@@ -1,1 +1,1 @@
-export{i as authoredSpec}from"./authoredworld.js";
+import"./names.js";export{i as authoredSpec}from"./authoredworld.js";

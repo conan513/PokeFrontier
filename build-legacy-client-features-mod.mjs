@@ -113,7 +113,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const ballWheelMatch = game.match(/if\(([\w$]+)&&([\w$]+)<0&&!\(e\.ctrlKey\|\|e\.metaKey\)\)\{let n=performance\.now\(\),r=n-([\w$]+)>([\w$]+);if\(\3=n,r\)\{([\w$]+)=0,([\w$]+)\(Math\.sign\(t\)\);return\}for\(\5\+=e\.deltaMode\?t\*33:t;Math\.abs\(\5\)>=([\w$]+);\)\{let e=Math\.sign\(\5\);\5-=e\*\7,\6\(e\)\}return\}/);
   const ballIconMatch = game.match(/\(e\?\.id\?\?``\)!==([\w$]+)\)\{let t=\1=e\?\.id\?\?``,n=e\?([\w$]+)\(e\.id\)\.hg\?\?\2\(e\.id\)\.icon:void 0;n\?([\w$]+)\(([\w$]+),n\)\.then\(e=>\{\1===t&&([\w$]+)\(e\)\}\):\5\(null\)\}/);
   const useItemMatch = game.match(/function [\w$]+\(e,t\)\{let n=[\w$]+\(e\);if\(([\w$]+)\(\)\)/);
-  const reviveUseGateMatch = game.match(/function [\w$]+\(e,t\)\{return!Pi\(e\)\|\|!KY\(\)\?!1:!G\.fights\.on\|\|/);
+  const reviveUseGateMatch = game.match(/function [\w$]+\(e,t\)\{return![\w$]+\(e\)\|\|![\w$]+\(\)\?!1:!([\w$]+)\.fights\.on\|\|/);
   const takeHeldMatch = game.match(/:\(([\w$]+)\.meansOnline\(\)\|\|([\w$]+)\.add\(t,1\),null\)/);
   const foragePartyMatch = game.match(/([\w$]+)\.forageServed=([\w$]+)\(\),\1\.partyServed=([\w$]+)\.fights\.on\|\|\3\.meansOnline\(\)/);
   const cookMatch = game.match(/new ([\w$]+)\(\{menus:([\w$]+),online:([\w$]+),away:([\w$]+),myId:\(\)=>([\w$]+)\.you/);
@@ -186,13 +186,13 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const audioListenersMatch = game.match(/for\(let e of\[`pointerdown`,`pointerup`,`touchend`,`click`,`keydown`,`focus`\]\)addEventListener\(e,\(\)=>\{([\w$]+)\.unlock\(\),([\w$]+)\.unlock\(\1\.context\)\},\{capture:!0,passive:!0\}\);document\.addEventListener\(`visibilitychange`,\(\)=>\{document\.hidden\|\|\(\1\.unlock\(\),\2\.unlock\(\1\.context\)\)\}\);/);
   const audioVisMatch = game.match(/([\w$]+)\(\)&&document\.addEventListener\(`visibilitychange`,\(\)=>void\(document\.hidden\?e\.suspend\(\):e\.resume\(\)\)\.catch\(\(\)=>\{\}\)\)/);
   const awCanvasMatch = aw.match(/c=document\.createElement\(`canvas`\)\.getContext\(`2d`\),l=new Map,u=e=>\{let t=l\.get\(e\);if\(!t\)\{c\.clearRect\(0,0,1,1\),c\.fillStyle=e,c\.fillRect\(0,0,1,1\);let n=c\.getImageData\(0,0,1,1\)\.data;/);
-  const awCrowdAtlasHeightMatch = aw.match(/var rS=He\?1024:512,/);
-  const awJ9Match = aw.match(/async function J9\(e,t,n,r,i,a,o=null,s=o\?\.head\.trainers\)\{([\s\S]*?)console\.info\(`authored \$\{e\}: \$\{m\}² cells, \$\{p\.flora\.length\} trees and props, \$\{p\.houses\.length\} buildings, \$\{p\.wild\.length\} wilds in \$\{\(performance\.now\(\)-f\)\.toFixed\(0\)\}ms`\);let _=o\?o\.head\.into:await Promise\.all\(([\s\S]*?)\),y=await Zae\(\),b=wte\(p\),x=Fte\(p\),S=qt\(p\.bridges\),C=\(e,t\)=>\{([\s\S]*?)\},w=o\?o\.canopy\(Zi\(c\.places\)\):c\.underground\?null:oee\(p\.flora,c\.places,m,p\.cell,Ote\(p\.bridges,m\)\),T=qae\(c\),E=\{\.\.\.T\?\{wallBase:T,wall:Jae\(c,m,T\)\}:\{\},([\s\S]*?)npcs:d\?S4\(d,p\.houses,e,o\?o\.same\(\):iee\(m,p\.cell,p\.height\),Sa\(p\.wild\),s\):\[\],([\s\S]*?)areas:Y9\(c\.places\)\};return h\|\|\(await Kp\(e,E,o\),E\.npcs\.push\(\.\.\.await mS\(e,E\.walkable,o\?e=>o\.ready\(e\[0\],e\[1\],1\):void 0\)\)\),h&&g\?_oe\(E,h,g\):E\}/);
+  const awCrowdAtlasHeightMatch = aw.match(/var ([\w$]+)=([\w$]+)\?1024:512,/);
+  const awJ9Match = aw.match(/async function ([\w$]+)\(e,t,n,r,i,a,o=null,s=o\?\.head\.trainers\)\{([\s\S]*?)console\.info\(`authored \$\{e\}: \$\{m\}² cells, \$\{p\.flora\.length\} trees and props, \$\{p\.houses\.length\} buildings, \$\{p\.wild\.length\} wilds in \$\{\(performance\.now\(\)-f\)\.toFixed\(0\)\}ms`\);let _=o\?o\.head\.into:await Promise\.all\(([\s\S]*?)\),y=await ([\w$]+)\(\),b=([\w$]+\(p\)),x=([\w$]+\(p\)),S=([\w$]+\(p\.bridges\)),C=\(e,t\)=>\{([\s\S]*?)\},w=(o\?o\.canopy\([\w$]+\(c\.places\)\):c\.underground\?null:[\w$]+\(p\.flora,c\.places,m,p\.cell,[\w$]+\(p\.bridges,m\)\)),T=([\w$]+\(c\)),E=\{\.\.\.T\?\{wallBase:T,wall:([\w$]+\(c,m,T\))\}:\{\},([\s\S]*?)npcs:(d\?([\w$]+)\(d,p\.houses,e,o\?o\.same\(\):([\w$]+\(m,p\.cell,p\.height\)),([\w$]+\(p\.wild\)),s\):\[\]),([\s\S]*?)areas:[\w$]+\(c\.places\)\};return h\|\|\(await ([\w$]+)\(e,E,o\),E\.npcs\.push\(\.\.\.await ([\w$]+)\(e,E\.walkable,o\?e=>o\.ready\(e\[0\],e\[1\],1\):void 0\)\)\),h&&g\?([\w$]+)\(E,h,g\):E\}/);
   const aheadZoneMatch = game.match(/var ([\w$]+)=new Map,([\w$]+)=new ([\w$]+),([\w$]+)=new Map,([\w$]+)=\{near:400,far:600\};/);
-  const aheadLoadMatch = game.match(/function M0\(e\)\{let t=([\w$]+)\.get\(e\);if\(t\)return t;let n=([\w$]+)\.find\(t=>t\.wd\.key===e\)\?\.wd;if\(n\)return Promise\.resolve\(n\);let r=([\w$]+)\.get\(e\);if\(r\)return r\.then\(e=>e\?\.wd\?\?null\);let i=([\w$]+)\.run\(e,\(\)=>([\w$]+)\(e\.slice\(6\),([\w$]+),!1\)\.catch\(t=>\(console\.warn\(`ahead: \$\{e\}`,t\),null\)\)\)\.p\.then\(async t=>t\?\(await ([\w$]+)\(t\)\.catch\(t=>console\.warn\(`ahead: \$\{e\} edits`,t\)\),([\w$]+)\.get\(e\)===i&&([\w$]+)\.set\(e,t\),t\):\(([\w$]+)\.add\(e\),null\)\);return \1\.set\(e,i\),i\}/);
-  const fltEditsMatch = game.match(/async function Flt\(e\)\{let t=([\w$]+)\(e\);if\(!t\|\|!e\.cell\|\|!e\.walk\)return;if\(e\.stream\)\{await ([\w$]+)\(e\);return\}let n=await ([\w$]+)\.load\(t\)\.catch\(\(\)=>null\);n\?\.size&&!([\w$]+)\(e,n\)&&\(([\w$]+)\(e,n,\[\.\.\.n\.rows\.values\(\)\]\),([\w$]+)\.set\(e,\{e:n,n:n\.rows\.size\}\)\)\}/);
-  const telemetryIntervalMatch = game.match(/setInterval\(\(\)=>\{Hnt\(\),Knt\(\)\},1e4\)/);
-  const musicPrefetchMatch = game.match(/ahead=Promise\.resolve\(\);prefetch\(e,t\)\{ir\|\|\(this\.ahead=this\.ahead\.then\(async\(\)=>\{for\(let n of t\)\{let t=`\$\{e\}\/\$\{n\}`;!this\.buffers\.has\(t\)&&this\.songRetry\.wait\(t\)===0&&await this\.ensure\(e,n\)\.catch\(\(\)=>\{\}\)\}\}\)\)\}/);
+  const aheadLoadMatch = game.match(/function ([\w$]+)\(e\)\{let t=([\w$]+)\.get\(e\);if\(t\)return t;let n=([\w$]+)\.find\(t=>t\.wd\.key===e\)\?\.wd;if\(n\)return Promise\.resolve\(n\);let r=([\w$]+)\.get\(e\);if\(r\)return r\.then\(e=>e\?\.wd\?\?null\);let i=([\w$]+)\.run\(e,\(\)=>([\w$]+)\(e\.slice\(6\),([\w$]+),!1\)\.catch\(t=>\(console\.warn\(`ahead: \$\{e\}`,t\),null\)\)\)\.p\.then\(async t=>t\?\(await ([\w$]+)\(t\)\.catch\(t=>console\.warn\(`ahead: \$\{e\} edits`,t\)\),([\w$]+)\.get\(e\)===i&&([\w$]+)\.set\(e,t\),t\):\(([\w$]+)\.add\(e\),null\)\);return \2\.set\(e,i\),i\}/);
+  const fltEditsMatch = game.match(/async function ([\w$]+)\(e\)\{let t=([\w$]+)\(e\);if\(!t\|\|!e\.cell\|\|!e\.walk\)return;if\(e\.stream\)\{await ([\w$]+)\(e\);return\}let n=await ([\w$]+)\.load\(t\)\.catch\(\(\)=>null\);n\?\.size&&!([\w$]+)\(e,n\)&&\(([\w$]+)\(e,n,\[\.\.\.n\.rows\.values\(\)\]\),([\w$]+)\.set\(e,\{e:n,n:n\.rows\.size\}\)\)\}/);
+  const telemetryIntervalMatch = game.match(/setInterval\(\(\)=>\{([\w$]+)\(\),([\w$]+)\(\)\},1e4\),typeof PerformanceObserver/);
+  const musicPrefetchMatch = game.match(/ahead=Promise\.resolve\(\);prefetch\(e,t\)\{([\w$]+)\|\|\(this\.ahead=this\.ahead\.then\(async\(\)=>\{for\(let n of t\)\{let t=`\$\{e\}\/\$\{n\}`;!this\.buffers\.has\(t\)&&this\.songRetry\.wait\(t\)===0&&await this\.ensure\(e,n\)\.catch\(\(\)=>\{\}\)\}\}\)\)\}/);
 
   const realCareMatchFixed = realCareMatch?.[0]?.replace("this.meansOnline()", "this.realOnline()") ?? null;
   const realPartiesMatchFixed = realPartiesMatch?.[0]?.replace(`${realPartiesMatch[1]}.meansOnline()`, `${realPartiesMatch[1]}.realOnline()`) ?? null;
@@ -449,7 +449,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       {
         asset: "game.js",
         find: reviveUseGateMatch[0],
-        replace: reviveUseGateMatch[0].replace("?!1:!G.fights.on||", "||!G.fights.on?!1:"),
+        replace: reviveUseGateMatch[0].replace(`?!1:!${reviveUseGateMatch[1]}.fights.on||`, `||!${reviveUseGateMatch[1]}.fights.on?!1:`),
         expected: 1,
       },
       {
@@ -1016,7 +1016,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       {
         asset: "authoredworld.js",
         find: awCrowdAtlasHeightMatch[0],
-        replace: "var rS=1024,",
+        replace: `var ${awCrowdAtlasHeightMatch[1]}=1024,`,
         expected: 1,
       },
       {
@@ -1024,28 +1024,28 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
         find: awJ9Match[0],
         replace: awJ9Match[0]
           .replace(
-            "async function J9(e,t,n,r,i,a,o=null,s=o?.head.trainers){",
-            "async function J9(e,t,n,r,i,a,o=null,s=o?.head.trainers){let _pfY=()=>new Promise(e=>setTimeout(e,0));",
+            `async function ${awJ9Match[1]}(e,t,n,r,i,a,o=null,s=o?.head.trainers){`,
+            `async function ${awJ9Match[1]}(e,t,n,r,i,a,o=null,s=o?.head.trainers){let _pfY=()=>new Promise(e=>setTimeout(e,0));`,
           )
           .replace(
             "ms`);let _=o?o.head.into:",
             "ms`);await _pfY();let _=o?o.head.into:",
           )
           .replace(
-            ",y=await Zae(),b=wte(p),x=Fte(p),S=qt(p.bridges),C=",
-            ",y=await Zae();await _pfY();let b=wte(p),x=Fte(p),S=qt(p.bridges),C=",
+            `,y=await ${awJ9Match[4]}(),b=${awJ9Match[5]},x=${awJ9Match[6]},S=${awJ9Match[7]},C=`,
+            `,y=await ${awJ9Match[4]}();await _pfY();let b=${awJ9Match[5]},x=${awJ9Match[6]},S=${awJ9Match[7]},C=`,
           )
           .replace(
-            ",w=o?o.canopy(Zi(c.places)):c.underground?null:oee(p.flora,c.places,m,p.cell,Ote(p.bridges,m)),T=qae(c),E={...T?{wallBase:T,wall:Jae(c,m,T)}:{},",
-            ";await _pfY();let w=o?o.canopy(Zi(c.places)):c.underground?null:oee(p.flora,c.places,m,p.cell,Ote(p.bridges,m)),T=qae(c),_pfWl=T?(await _pfY(),Jae(c,m,T)):null,_pfSame=d?o?o.same():(await _pfY(),iee(m,p.cell,p.height)):null,_pfNpcs=d?(await _pfY(),S4(d,p.houses,e,_pfSame,Sa(p.wild),s)):[];let E={...T?{wallBase:T,wall:_pfWl}:{},",
+            `,w=${awJ9Match[9]},T=${awJ9Match[10]},E={...T?{wallBase:T,wall:${awJ9Match[11]}}:{},`,
+            `;await _pfY();let w=${awJ9Match[9]},T=${awJ9Match[10]},_pfWl=T?(await _pfY(),${awJ9Match[11]}):null,_pfSame=d?o?o.same():(await _pfY(),${awJ9Match[15]}):null,_pfNpcs=d?(await _pfY(),${awJ9Match[14]}(d,p.houses,e,_pfSame,${awJ9Match[16]},s)):[];let E={...T?{wallBase:T,wall:_pfWl}:{},`,
           )
           .replace(
-            "npcs:d?S4(d,p.houses,e,o?o.same():iee(m,p.cell,p.height),Sa(p.wild),s):[],",
+            `npcs:${awJ9Match[13]},`,
             "npcs:_pfNpcs,",
           )
           .replace(
-            "return h||(await Kp(e,E,o),E.npcs.push(...await mS(e,E.walkable,o?e=>o.ready(e[0],e[1],1):void 0))),h&&g?_oe(E,h,g):E}",
-            "return h||(await _pfY(),await Kp(e,E,o),await _pfY(),E.npcs.push(...await mS(e,E.walkable,o?e=>o.ready(e[0],e[1],1):void 0))),h&&g?(await _pfY(),_oe(E,h,g)):E}",
+            `return h||(await ${awJ9Match[18]}(e,E,o),E.npcs.push(...await ${awJ9Match[19]}(e,E.walkable,o?e=>o.ready(e[0],e[1],1):void 0))),h&&g?${awJ9Match[20]}(E,h,g):E}`,
+            `return h||(await _pfY(),await ${awJ9Match[18]}(e,E,o),await _pfY(),E.npcs.push(...await ${awJ9Match[19]}(e,E.walkable,o?e=>o.ready(e[0],e[1],1):void 0))),h&&g?(await _pfY(),${awJ9Match[20]}(E,h,g)):E}`,
           ),
         expected: 1,
       },
@@ -1058,25 +1058,25 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       {
         asset: "game.js",
         find: aheadLoadMatch[0],
-        replace: `function M0(e){let t=${aheadLoadMatch[1]}.get(e);if(t)return t;let n=${aheadLoadMatch[2]}.find(t=>t.wd.key===e)?.wd;if(n)return Promise.resolve(n);let r=${aheadLoadMatch[3]}.get(e);if(r)return r.then(e=>e?.wd??null);let i,o=_pfAheadQ.catch(()=>{}).then(async()=>{if(${aheadLoadMatch[1]}.get(e)!==i&&!${aheadLoadMatch[3]}.has(e))return null;await new Promise(e=>setTimeout(e,120));if(${aheadLoadMatch[1]}.get(e)!==i&&!${aheadLoadMatch[3]}.has(e))return null;return await ${aheadLoadMatch[4]}.run(e,()=>${aheadLoadMatch[5]}(e.slice(6),${aheadLoadMatch[6]},!1).catch(t=>(console.warn(\`ahead: \${e}\`,t),null))).p.then(async t=>t?(await ${aheadLoadMatch[7]}(t).catch(t=>console.warn(\`ahead: \${e} edits\`,t)),${aheadLoadMatch[8]}.get(e)===i&&${aheadLoadMatch[9]}.set(e,t),t):(${aheadLoadMatch[10]}.add(e),null))});return _pfAheadQ=o.catch(()=>null),i=o,${aheadLoadMatch[1]}.set(e,i),i}`,
+        replace: `function ${aheadLoadMatch[1]}(e){let t=${aheadLoadMatch[2]}.get(e);if(t)return t;let n=${aheadLoadMatch[3]}.find(t=>t.wd.key===e)?.wd;if(n)return Promise.resolve(n);let r=${aheadLoadMatch[4]}.get(e);if(r)return r.then(e=>e?.wd??null);let i,o=_pfAheadQ.catch(()=>{}).then(async()=>{if(${aheadLoadMatch[2]}.get(e)!==i&&!${aheadLoadMatch[4]}.has(e))return null;await new Promise(e=>setTimeout(e,120));if(${aheadLoadMatch[2]}.get(e)!==i&&!${aheadLoadMatch[4]}.has(e))return null;return await ${aheadLoadMatch[5]}.run(e,()=>${aheadLoadMatch[6]}(e.slice(6),${aheadLoadMatch[7]},!1).catch(t=>(console.warn(\`ahead: \${e}\`,t),null))).p.then(async t=>t?(await ${aheadLoadMatch[8]}(t).catch(t=>console.warn(\`ahead: \${e} edits\`,t)),${aheadLoadMatch[9]}.get(e)===i&&${aheadLoadMatch[10]}.set(e,t),t):(${aheadLoadMatch[11]}.add(e),null))});return _pfAheadQ=o.catch(()=>null),i=o,${aheadLoadMatch[2]}.set(e,i),i}`,
         expected: 1,
       },
       {
         asset: "game.js",
         find: fltEditsMatch[0],
-        replace: `async function Flt(e){let t=${fltEditsMatch[1]}(e);if(!t||!e.cell||!e.walk)return;if(e.stream){await ${fltEditsMatch[2]}(e);return}let n=await ${fltEditsMatch[3]}.load(t).catch(()=>null);n?.size&&!${fltEditsMatch[4]}(e,n)&&(await zW(),!${fltEditsMatch[4]}(e,n)&&(${fltEditsMatch[5]}(e,n,[...n.rows.values()]),${fltEditsMatch[6]}.set(e,{e:n,n:n.rows.size})))}`,
+        replace: `async function ${fltEditsMatch[1]}(e){let t=${fltEditsMatch[2]}(e);if(!t||!e.cell||!e.walk)return;if(e.stream){await ${fltEditsMatch[3]}(e);return}let n=await ${fltEditsMatch[4]}.load(t).catch(()=>null);n?.size&&!${fltEditsMatch[5]}(e,n)&&(await new Promise(e=>setTimeout(e,0)),!${fltEditsMatch[5]}(e,n)&&(${fltEditsMatch[6]}(e,n,[...n.rows.values()]),${fltEditsMatch[7]}.set(e,{e:n,n:n.rows.size})))}`,
         expected: 1,
       },
       {
         asset: "game.js",
         find: telemetryIntervalMatch[0],
-        replace: "setInterval(()=>{Hnt(),Knt()},6e4)",
+        replace: `setInterval(()=>{${telemetryIntervalMatch[1]}(),${telemetryIntervalMatch[2]}()},6e4),typeof PerformanceObserver`,
         expected: 1,
       },
       {
         asset: "game.js",
         find: musicPrefetchMatch[0],
-        replace: "ahead=Promise.resolve();prefetch(e,t){ir||(this.ahead=this.ahead.then(async()=>{for(let n of t){let t=`${e}/${n}`;!this.buffers.has(t)&&this.songRetry.wait(t)===0&&(await this.ensure(e,n).catch(()=>{}),await new Promise(e=>setTimeout(e,250)))}}))}",
+        replace: `ahead=Promise.resolve();prefetch(e,t){${musicPrefetchMatch[1]}||(this.ahead=this.ahead.then(async()=>{for(let n of t){let t=\`\${e}/\${n}\`;!this.buffers.has(t)&&this.songRetry.wait(t)===0&&(await this.ensure(e,n).catch(()=>{}),await new Promise(e=>setTimeout(e,250)))}}))}`,
         expected: 1,
       },
       ...(audioListenersMatch ? [{
