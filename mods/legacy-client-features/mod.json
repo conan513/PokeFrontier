@@ -732,13 +732,7 @@
 		{
 			"asset": "game.js",
 			"find": "var O0=new Map,Ort=new kNe,k0=new Map,A0={near:400,far:600};",
-			"replace": "var O0=new Map,Ort=new kNe,k0=new Map,A0={near:200,far:380},_pfAheadQ=Promise.resolve();",
-			"expected": 1
-		},
-		{
-			"asset": "game.js",
-			"find": "function j0(e){let t=O0.get(e);if(t)return t;let n=KU.find(t=>t.wd.key===e)?.wd;if(n)return Promise.resolve(n);let r=IW.get(e);if(r)return r.then(e=>e?.wd??null);let i=Ort.run(e,()=>Fd(e.slice(6),wd,!1).catch(t=>(console.warn(`ahead: ${e}`,t),null))).p.then(async t=>t?(await Ilt(t).catch(t=>console.warn(`ahead: ${e} edits`,t)),O0.get(e)===i&&k0.set(e,t),t):(N0.add(e),null));return O0.set(e,i),i}",
-			"replace": "function j0(e){let t=O0.get(e);if(t)return t;let n=KU.find(t=>t.wd.key===e)?.wd;if(n)return Promise.resolve(n);let r=IW.get(e);if(r)return r.then(e=>e?.wd??null);let i,o=_pfAheadQ.catch(()=>{}).then(async()=>{if(O0.get(e)!==i&&!IW.has(e))return null;await new Promise(e=>setTimeout(e,120));if(O0.get(e)!==i&&!IW.has(e))return null;return await Ort.run(e,()=>Fd(e.slice(6),wd,!1).catch(t=>(console.warn(`ahead: ${e}`,t),null))).p.then(async t=>t?(await Ilt(t).catch(t=>console.warn(`ahead: ${e} edits`,t)),O0.get(e)===i&&k0.set(e,t),t):(N0.add(e),null))});return _pfAheadQ=o.catch(()=>null),i=o,O0.set(e,i),i}",
+			"replace": "var O0=new Map,Ort=new kNe,k0=new Map,A0={near:320,far:520};",
 			"expected": 1
 		},
 		{
@@ -768,7 +762,7 @@
 		{
 			"asset": "game.js",
 			"find": "async function Ilt(e){let t=V8(e);if(!t||!e.cell||!e.walk)return;if(e.stream){await P0(e);return}let n=await _$.load(t).catch(()=>null);n?.size&&!Flt(e,n)&&(G8(e,n,[...n.rows.values()]),W8.set(e,{e:n,n:n.rows.size}))}",
-			"replace": "async function Ilt(e){let t=V8(e);if(!t||!e.cell||!e.walk)return;if(e.stream){await P0(e);return}let n=await _$.load(t).catch(()=>null);if(n?.size&&!Flt(e,n)){await new Promise(e=>setTimeout(e,0));if(Flt(e,n))return;if(e!==L&&n.size>25e3){let _b=[];for(let _r of n.rows.values()){_b.push(_r);if(_b.length>=25e3){if(Flt(e,n))return;G8(e,n,_b),_b=[];await new Promise(e=>setTimeout(e,0))}}if(_b.length&&!Flt(e,n))G8(e,n,_b)}else G8(e,n,[...n.rows.values()]);!Flt(e,n)&&W8.set(e,{e:n,n:n.rows.size})}}",
+			"replace": "async function Ilt(e){let t=V8(e);if(!t||!e.cell||!e.walk)return;if(e.stream){await P0(e);return}let n=await _$.load(t).catch(()=>null);if(n?.size&&!Flt(e,n)){let _rows=[...n.rows.values()];await new Promise(e=>setTimeout(e,0));!Flt(e,n)&&(G8(e,n,_rows),W8.set(e,{e:n,n:n.rows.size}))}}",
 			"expected": 1
 		},
 		{

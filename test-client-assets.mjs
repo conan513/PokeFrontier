@@ -274,8 +274,8 @@ try {
     const genAw = fs.readFileSync(repoGeneratedAw, "utf8");
     assert.match(genAw, /let _pfY=\(\)=>new Promise\(e=>setTimeout\(e,0\)\)/);
     assert.match(genAw, /var [\w$]+=1024,/);
-    assert.match(genGame, /\{near:200,far:380\},_pfAheadQ=Promise\.resolve\(\);/);
-    assert.match(genGame, /n\.size>25e3\)\{let _b=\[\];/);
+    assert.match(genGame, /\{near:320,far:520\};/);
+    assert.match(genGame, /let _rows=\[\.\.\.n\.rows\.values\(\)\];await new Promise\(e=>setTimeout\(e,0\)\);/);
     assert.match(genGame, /fileTextAsync\?await [\w$]+\.fileTextAsync/);
     assert.match(genGame, /legacyAutoBattleBtn/);
     assert.match(genGame, /let actors=[\w$]+\.who\(\)/);
