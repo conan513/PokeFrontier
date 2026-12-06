@@ -66,7 +66,7 @@ assert.ok(!legacyGameAsset.includes("else if(a.evolve)this.host.evolveAgain?.(Nu
 assert.match(legacyGameAsset, /toLocaleString\([\w$]+,\{year:`numeric`,month:`short`,day:`numeric`,hour:`numeric`,minute:`2-digit`\}\)/);
 assert.match(legacyGameAsset, /menus\.hatchedOn/);
 assert.match(legacyGameAsset, /menus\.evolvedOn/);
-assert.ok(legacyGameAsset.includes("!Pi(e)||!KY()||!G.fights.on?!1:"));
+assert.match(legacyGameAsset, /![\w$]+\(e\)\|\|![\w$]+\(\)\|\|![\w$]+\.fights\.on\?!1:/);
 assert.match(legacyGameAsset, /ready:\(e,t\)=>G\.sendDuel\(\{op:`ready`,id:e,team:t,mods:R\.skills\.mods\?\?\{\}\}\)/);
 assert.match(legacyGameAsset, /G\.commit\(\)\.then\(o=>o===null\?t\?\.\(A\(`works\.noSave`/);
 assert.match(legacyGameAsset, /sendPc\(\{op:`bank`,n:r,rev:o\}/);
@@ -210,16 +210,16 @@ try {
   }));
   fs.writeFileSync(path.join(root, "mods", "pokemon-forever", "mod.json"), JSON.stringify({
     clientScripts: ["brand.js"],
-      patches: [
-        { asset: "game.js", find: oldWordmark, replace: newWordmark, expected: 3 },
-        { asset: "landing-2.js", find: oldLandingWordmark, replace: newLandingWordmark, expected: 1 },
-        { asset: "landing-2.js", find: oldPhoneWordmark, replace: newPhoneWordmark, expected: 1 },
-        { asset: "landing.css", find: "#landing .splash{font:800 14cqw/1 var(--dv-font);", replace: "#landing .splash{font:800 12cqw/1 var(--dv-font);white-space:normal;", expected: 1 },
-        { asset: "landing.css", find: "justify-content:center;align-items:baseline;display:flex;position:absolute;top:22%;left:0;right:0", replace: "justify-content:center;align-items:center;flex-direction:column;display:flex;position:absolute;top:22%;left:50%;right:auto;transform:translateX(-50%);width:100%;box-sizing:border-box;text-align:center", expected: 1 },
-        { asset: "game.js", find: gateLegal, replace: gateLegal.replaceAll("pokem.onl", "Pokemon Forever"), expected: 1 },
-        { asset: "landing-2.js", find: landingLegal, replace: landingLegal.replaceAll("pokem.onl", "Pokemon Forever"), expected: 1 },
-        { asset: "landing-2.js", find: ownFiles, replace: ownFiles.replaceAll("pokem.onl", "Pokemon Forever"), expected: 1 },
-      ],
+    patches: [
+      { asset: "game.js", find: oldWordmark, replace: newWordmark, expected: 3 },
+      { asset: "landing-2.js", find: oldLandingWordmark, replace: newLandingWordmark, expected: 1 },
+      { asset: "landing-2.js", find: oldPhoneWordmark, replace: newPhoneWordmark, expected: 1 },
+      { asset: "landing.css", find: "#landing .splash{font:800 14cqw/1 var(--dv-font);", replace: "#landing .splash{font:800 12cqw/1 var(--dv-font);white-space:normal;", expected: 1 },
+      { asset: "landing.css", find: "justify-content:center;align-items:baseline;display:flex;position:absolute;top:22%;left:0;right:0", replace: "justify-content:center;align-items:center;flex-direction:column;display:flex;position:absolute;top:22%;left:50%;right:auto;transform:translateX(-50%);width:100%;box-sizing:border-box;text-align:center", expected: 1 },
+      { asset: "game.js", find: gateLegal, replace: gateLegal.replaceAll("pokem.onl", "Pokemon Forever"), expected: 1 },
+      { asset: "landing-2.js", find: landingLegal, replace: landingLegal.replaceAll("pokem.onl", "Pokemon Forever"), expected: 1 },
+      { asset: "landing-2.js", find: ownFiles, replace: ownFiles.replaceAll("pokem.onl", "Pokemon Forever"), expected: 1 },
+    ],
   }));
   fs.writeFileSync(path.join(tweakMod, "mod.json"), JSON.stringify({
     patches: [{ asset: "game.js", find: "firstHook()", replace: "firstHook(); secondHook()", expected: 1 }],

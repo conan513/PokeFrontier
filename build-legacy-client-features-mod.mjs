@@ -837,7 +837,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       {
         asset: "names.js",
         find: orderResetMatch[0],
-         replace: orderResetMatch[0],
+        replace: orderResetMatch[0],
         expected: 1,
       },
       {
