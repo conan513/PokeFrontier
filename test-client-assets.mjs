@@ -294,6 +294,7 @@ try {
     assert.match(genGame, /let t=this\.host\.uids\(\),_xy=this\.d\?\.spec\?[\w$]+\(this\.d\.spec\):null;/);
     assert.match(genGame, /siteNewer:\(\)=>fetch\(`\/api\/stats\?fresh=\$\{Date\.now\(\)\}`/);
     assert.match(genGame, /@keyframes pf-stale-in/);
+    assert.match(genGame, /#stale\{top:max\(12px,env\(safe-area-inset-top\)\);left:50%;right:auto;bottom:auto;transform:translateX\(-50%\)/);
     assert.match(genGame, /\{"world-mt-silver":\[\[682,735,679,730\]\]\}/);
     const genManifest = JSON.parse(fs.readFileSync(path.join(process.cwd(), "mods", "_generated", "build-manifest.json"), "utf8"));
     assert.match(String(genManifest.version || ""), /\+[a-f0-9]{8}$/);

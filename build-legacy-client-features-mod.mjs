@@ -369,8 +369,8 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
 #btn-ball .pball[data-ball="snagBall"]:not(.ds){background:linear-gradient(#4b2c78 0 44%,#1c1c22 44% 56%,#8a6db8 56%)}
 #tc #tc-skills button[data-auto]{padding:0 8px;display:inline-flex;align-items:center;gap:4px}
 #tc #tc-skills button[data-auto].on{background:linear-gradient(#56c26e,#278a42 60%);color:#fff;box-shadow:inset 0 2px 0 #fff9,0 var(--dv-lip) 0 var(--dv-edge),0 0 8px #38d66480}
-@keyframes pf-stale-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-#stale{animation:pf-stale-in .25s ease-out}\`;document.head.appendChild(s)})();` +
+@keyframes pf-stale-in{from{opacity:0;transform:translate(-50%,-18px)}to{opacity:1;transform:translate(-50%,0)}}
+#stale{top:max(12px,env(safe-area-inset-top));left:50%;right:auto;bottom:auto;transform:translateX(-50%);animation:pf-stale-in .28s ease-out}\`;document.head.appendChild(s)})();` +
     dailyQuestHelper +
     `var __pfAutoBattle=!1,__pfAutoLast=0,__pfAutoPtr=-1,__pfAutoSlot=new Map,__pfAutoAt=new Map;` +
     `var legacyAutoBattleBtn=Object.assign(document.createElement(\`button\`),{type:\`button\`});` +
