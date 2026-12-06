@@ -12,7 +12,10 @@ process.chdir(tempDir);
 let server;
 try {
   const { requestListener } = await import(new URL("./server/routes/index.js", import.meta.url));
-  const { users } = await import(new URL("./server/state.js", import.meta.url));
+  const { mailQueue, rooms, staffBoard, staffServerCaps, users } =
+    await import(new URL("./server/state.js", import.meta.url));
+  const { presenceSockets } = await import(new URL("./server/rooms.js", import.meta.url));
+  const { handleWebSocketMessage } = await import(new URL("./server/ws/handlers.js", import.meta.url));
   server = http.createServer(requestListener);
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   const origin = `http://127.0.0.1:${server.address().port}`;
@@ -41,6 +44,8 @@ try {
   assert.deepEqual(seat.body, { ok: true });
   assert.equal((await request("/api/seat", "POST", {}, token)).status, 400);
   users.set(username, { ...users.get(username), roles: ["admin"] });
+  assert.equal((await request("/api/email", "POST", { email: "contract@example.com" }, token)).status, 503);
+  assert.equal((await request("/api/reset/request", "POST", { name: username })).status, 503);
 
   assert.deepEqual((await request("/api/leaders")).body.groups, []);
   assert.deepEqual((await request("/api/parties", "GET", undefined, token)).body.parties, []);
@@ -80,7 +85,9 @@ try {
 
   const charResponse = await request("/api/characters", "POST", { name: "Contract Trainer" }, token);
   const charId = charResponse.body.id;
-  assert.equal((await request(`/api/save?char=${charId}`, "PUT", { data: { party: [], box: [], progress: { money: 10 } } }, token)).status, 200);
+  assert.equal((await request(`/api/save?char=${charId}`, "PUT", {
+    data: { party: [{ national: 25, level: 5 }, [133, 5]], box: [], progress: { money: 10 } },
+  }, token)).status, 200);
   assert.equal((await request("/api/staff/players", "GET", undefined, token)).body.players.length, 1);
   assert.equal((await request(`/api/staff/profile?account=${username}`, "GET", undefined, token)).body.characters[0].id, charId);
   assert.equal((await request(`/api/staff/save?char=${charId}`, "GET", undefined, token)).body.save.data.progress.money, 10);
@@ -89,6 +96,120 @@ try {
   assert.equal((await request("/api/staff/rp", "POST", { account: username, delta: 5 }, token)).body.rp, 105);
   assert.ok(Array.isArray((await request("/api/staff/reports", "GET", undefined, token)).body.reports));
   assert.ok(Array.isArray((await request("/api/staff/log", "GET", undefined, token)).body.entries));
+
+  const eventStart = Date.now() + 60_000;
+  const event = await request("/api/staff/events", "POST", {
+    name: "Contract event", rules: "Test rules", kind: "tag", place: "world-kanto",
+    starts: eventStart, ends: eventStart + 3_600_000,
+  }, token);
+  assert.equal(event.status, 201);
+  assert.equal(event.body.event.name, "Contract event");
+  assert.equal((await request("/api/staff/events/entries", "POST", {
+    id: event.body.event.id, user: username,
+  }, token)).status, 200);
+  assert.equal((await request("/api/staff/events/stock", "POST", {
+    id: event.body.event.id, cm: username, item: "pokeBall", n: 10,
+  }, token)).status, 200);
+  const notices = [];
+  rooms.set("contract:1", new Map([[1, {
+    ws: { readyState: 1, send: (raw) => notices.push(JSON.parse(raw)) },
+  }]]));
+  assert.equal((await request("/api/staff/events/announce", "POST", {
+    id: event.body.event.id,
+  }, token)).status, 200);
+  rooms.delete("contract:1");
+  assert.equal(notices[0].t, "notice");
+  const listedEvent = (await request("/api/staff/events", "GET", undefined, token)).body.events[0];
+  assert.equal(listedEvent.entries, 1);
+  assert.equal(listedEvent.stock[0].left, 10);
+  assert.equal((await request("/api/staff/events/winners", "POST", {
+    id: event.body.event.id, winners: [{ user: username, note: "Winner", item: "pokeBall", n: 1 }],
+  }, token)).status, 200);
+  const prizes = (await request("/api/staff/prizes", "GET", undefined, token)).body;
+  assert.equal(prizes.pending.length, 1);
+  const prizeId = prizes.pending[0].id;
+  assert.ok(Number.isSafeInteger(Number(prizeId)));
+  assert.equal((await request("/api/staff/prizes", "POST", { id: Number(prizeId), ok: true }, token)).status, 200);
+  assert.equal(mailQueue.get(`user:${username}`)?.length, 1);
+
+  const boardPost = await request("/api/staff/board/post", "POST", {
+    kind: "request", text: "Contract request", request: { kind: "bug", urgent: true },
+  }, token);
+  assert.equal(boardPost.status, 200);
+  assert.ok(boardPost.body.post.thread);
+  assert.equal((await request("/api/staff/board", "GET", undefined, token)).body.posts.length, 1);
+  assert.equal(staffBoard.get("posts")[0].extra.urgent, true);
+  assert.deepEqual((await request("/api/staff/board/snapshot", "GET", undefined, token)).body.rowData, {});
+
+  assert.equal((await request("/api/staff/flag", "POST", { user: username, note: "Contract flag" }, token)).status, 200);
+  assert.equal((await request("/api/staff/flags", "GET", undefined, token)).body.flags.length, 1);
+  assert.equal((await request("/api/staff/servers", "PUT", { server: "local", cap: 25 }, token)).status, 200);
+  assert.equal(staffServerCaps.get("local"), 25);
+  assert.equal((await request("/api/staff/cash", "GET", undefined, token)).status, 503);
+  for (const [endpoint, method] of [
+    ["/api/credits", "GET"],
+    ["/api/credits/pass", "POST"],
+    ["/api/credits/piece", "POST"],
+    ["/api/afdian/credits", "POST"],
+    ["/api/stripe/codes", "GET"],
+    ["/api/stripe/credits", "POST"],
+    ["/api/stripe/manage", "POST"],
+    ["/api/stripe/redeem", "POST"],
+  ]) {
+    assert.equal((await request(endpoint, method, method === "POST" ? {} : undefined, token)).status, 503, endpoint);
+  }
+
+  const secondUsername = `rst_${Date.now().toString().slice(-9)}`;
+  const secondAccount = await request("/api/register", "POST", {
+    username: secondUsername, password: "OldPassword123!",
+  });
+  const kickedSessions = [];
+  rooms.set("contract-reset:1", new Map([[2, {
+    char: { user: secondUsername },
+    ws: { close: (code, reason) => kickedSessions.push([code, reason]) },
+  }]]));
+  const presenceSession = {
+    user: secondUsername,
+    ws: { close: (code, reason) => kickedSessions.push([code, reason]) },
+  };
+  presenceSockets.add(presenceSession);
+  const reset = await request("/api/staff/password", "POST", { account: secondUsername }, token);
+  rooms.delete("contract-reset:1");
+  presenceSockets.delete(presenceSession);
+  assert.equal(reset.status, 200);
+  assert.deepEqual(kickedSessions, [[4005, "SignedOut"], [4005, "SignedOut"]]);
+  assert.equal((await request("/api/me", "GET", undefined, secondAccount.body.token)).status, 401);
+  const secondLogin = await request("/api/login", "POST", {
+    username: secondUsername, password: reset.body.password,
+  });
+  assert.equal(secondLogin.status, 200);
+  users.set(secondUsername.toLowerCase(), {
+    ...users.get(secondUsername.toLowerCase()), roles: ["mod"],
+  });
+  assert.equal((await request("/api/staff/password", "POST", { account: username }, secondLogin.body.token)).status, 403);
+
+  const translationReplies = [];
+  const peerMessages = [];
+  const wsContext = {
+    ws: { send: (raw) => translationReplies.push(JSON.parse(raw)) },
+    room: new Map([[2, { ws: { readyState: 1, send: (raw) => peerMessages.push(JSON.parse(raw)) } }]]),
+    char: { name: "Contract Trainer" },
+    account: { username },
+    id: 1,
+  };
+  handleWebSocketMessage({
+    ...wsContext,
+  }, { t: "tr", n: 42, text: "hello" });
+  assert.deepEqual(translationReplies, [{ t: "tr", n: 42, later: true }]);
+  handleWebSocketMessage(wsContext, { t: "arrived" });
+  handleWebSocketMessage(wsContext, { t: "polish" });
+  assert.deepEqual(peerMessages, []);
+
+  const currentMe = await request("/api/me", "GET", undefined, token);
+  assert.deepEqual(currentMe.body.characters[0].team, [25, 133]);
+  const removed = await request(`/api/characters/${charId}`, "DELETE", undefined, token);
+  assert.equal(removed.status, 200);
+  assert.equal((await request(`/api/characters/${charId}/restore`, "POST", {}, token)).status, 200);
 
   await request("/api/world/edits?region=contract-region", "PUT", { region: "contract-region", rows: [["tile", 1]] });
   const backup = await request("/api/staff/map-backups", "POST", { source: "contract-region" }, token);

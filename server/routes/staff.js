@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import { mutedUsers, cosmeticsDrafts, cosmetics, editDrafts, workshopDrafts, workshopSubmissions, mapBackups, rewardPoints, users, saves, characters, economy, reports, worldEdits, saveMap, rooms, mailQueue } from "../state.js";
 import { json, auth, isStaff } from "../utils.js";
 import { notifyPlayer, broadcastToRoom } from "../rooms.js";
+import { handleStaffExtensionRoutes } from "./staff-extensions.js";
 
 export async function handleStaffRoutes(req, res, url, body) {
   if (url.pathname === "/api/mod/bans" && req.method === "GET") {
@@ -32,6 +33,7 @@ export async function handleStaffRoutes(req, res, url, body) {
     const account = auth(req);
     if (!account) { json(res, 401, { reason: "login required" }); return; }
     if (!isStaff(account)) { json(res, 403, { reason: "staff required" }); return; }
+    if (handleStaffExtensionRoutes(req, res, url, body)) return;
   }
 
   if (url.pathname === "/api/staff/players" && req.method === "GET") {

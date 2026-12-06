@@ -1,6 +1,7 @@
 import WebSocket from "ws";
 
-const origin = "http://127.0.0.1:8082";
+const origin = process.env.TEST_SERVER_ORIGIN ?? "http://127.0.0.1:8082";
+const wsOrigin = origin.replace(/^http/, "ws");
 async function createTrainer(name) {
   const suffix = Math.random().toString(36).slice(2, 8);
   const registration = await fetch(`${origin}/api/register`, {
@@ -18,7 +19,7 @@ async function createTrainer(name) {
 }
 function connect(trainer) {
   return new Promise((resolve, reject) => {
-    const ws = new WebSocket(`ws://127.0.0.1:8082/ws?region=world-kanto&n=0&c=${trainer.char.id}`, ["pmp", `key.${trainer.session.token}`]);
+    const ws = new WebSocket(`${wsOrigin}/ws?region=world-kanto&n=0&c=${trainer.char.id}`, ["pmp", `key.${trainer.session.token}`]);
     const messages = [];
     ws.on("message", (data) => {
       try { messages.push(JSON.parse(data.toString())); } catch {}
@@ -40,6 +41,20 @@ const challenged = b.messages.find((m) => m.t === "duel" && m.op === "challenged
 if (!challenged) throw new Error("duel challenge was not delivered");
 b.ws.send(JSON.stringify({ t: "duel", op: "answer", id: challenged.id, ok: true }));
 await new Promise((resolve) => setTimeout(resolve, 50));
+
+const invalidMods = { leadDmg: "invalid" };
+a.ws.send(JSON.stringify({ t: "duel", op: "ready", id: challenged.id, team: [], mods: invalidMods }));
+await new Promise((resolve) => setTimeout(resolve, 50));
+const duelInvalidModsRejected = a.messages.some((m) => m.t === "duel" && m.op === "cancelled" && m.why === "invalid-modifiers");
+
+const modsA = { leadDmg: 0.25, typeDmg: 0.1 };
+const modsB = { superEff: 0.4, focusFire: 0.2 };
+a.ws.send(JSON.stringify({ t: "duel", op: "ready", id: challenged.id, team: [], mods: modsA }));
+b.ws.send(JSON.stringify({ t: "duel", op: "ready", id: challenged.id, team: [], mods: modsB }));
+await new Promise((resolve) => setTimeout(resolve, 100));
+const duelModsSynced =
+  JSON.stringify(a.messages.find((m) => m.t === "duel" && m.op === "whistle")?.mods) === JSON.stringify(modsB) &&
+  JSON.stringify(b.messages.find((m) => m.t === "duel" && m.op === "whistle")?.mods) === JSON.stringify(modsA);
 
 b.ws.send(JSON.stringify({ t: "party", op: "invite", to: aId }));
 await new Promise((resolve) => setTimeout(resolve, 50));
@@ -65,6 +80,8 @@ await new Promise((resolve) => setTimeout(resolve, 50));
 const result = {
   duelChallengeDelivered: Boolean(challenged),
   duelAccepted: a.messages.some((m) => m.t === "duel" && m.op === "answer" && m.ok === true),
+  duelModsSynced,
+  duelInvalidModsRejected,
   partyInviteDelivered: Boolean(partyInvite),
   partyStateA: a.messages.some((m) => m.t === "party" && m.op === "state"),
   partyStateB: b.messages.some((m) => m.t === "party" && m.op === "state"),

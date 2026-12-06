@@ -66,6 +66,13 @@
 - Staff Pokémon PC inspector and editor (`/api/staff/mon`)
 - Staff cosmetics drafts and persistence (`/api/staff/cosmetics/drafts`, `/api/staff/cosmetics`, `/api/cosmetics`)
 - Character rename endpoint (`PATCH /api/characters/:id`)
+- Character recovery endpoints (`GET /api/me` deleted list, `POST /api/characters/:id/restore`) with a 30-day recovery window
+- Character-select team summaries from saved Pokémon, including `national` IDs and legacy tuple saves
+- Email verification and password-reset flows, enabled only when the email delivery webhook is configured
+- Staff event creation, entries, stock tracking, prize approval, flags, board posts, server metadata, and admin password resets
+- Client translation requests (`tr`) receive an explicit `later` response instead of timing out or relaying to other players
+- Client arrival and badge-polish notifications are accepted as local/no-op hooks rather than logged as unknown and broadcast
+- Credit, Stripe/Afdian, cash-shop, refund, and renewal endpoints return explicit `503 payments_unavailable` responses until a payment provider is configured
 - Mailbox and claim reward systems (`/api/mail`, `/api/claim`)
 - Reward Point store and referral tracking (`/api/rp`, `/api/rp/buy`, `/api/rp/referrer`, `/api/rp/told`)
 - World map editor drafts and updates (`/api/world/edits`, `/api/edit/draft`, `/api/edit/drafts`)
@@ -178,4 +185,4 @@
 
 ## Current State
 
-The Pokéfrontier server now provides **100% complete protocol coverage** (all 67 client WebSocket send types and all 19 HTTP REST API endpoints are explicitly implemented and verified). All automated test suites (`test-refinements.mjs`, `test-heal-ack.mjs`, `test-phase6-features.mjs`, `test-missing-features.mjs`, `test-wild-and-motion.mjs`, `test-player-visibility.mjs`, `test-loot-dropped-balls.mjs`, etc.) pass cleanly.
+Client compatibility is tracked by the contract tests rather than a blanket coverage claim. The focused HTTP contract test covers character team summaries and recovery, representative staff workflows, provider-gated payment responses, and the WebSocket translation fallback. Email and payment functions still require their external providers; without configuration, the server reports that limitation explicitly rather than returning a success-shaped response.

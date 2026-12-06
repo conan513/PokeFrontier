@@ -71,19 +71,19 @@
     },
     {
       "asset": "game.js",
-      "find": "${`<a class=\"discord\" href=\"${exe}\" target=\"_blank\" rel=\"noopener\">${A(`title.joinDiscord`,`Join the Discord`)}</a>`}",
+      "find": "${`<a class=\"discord\" href=\"${uxe}\" target=\"_blank\" rel=\"noopener\">${A(`title.joinDiscord`,`Join the Discord`)}</a>`}",
       "replace": "",
       "expected": 1
     },
     {
       "asset": "game.js",
-      "find": "<a href=\"${oxe}\" data-panel=\"${j(A(`title.panelCredits`,`Credits`))}\">${A(`title.credits`,`Credits`)}</a>",
+      "find": "<a href=\"${gxe}\" data-panel=\"${j(A(`title.panelCredits`,`Credits`))}\">${A(`title.credits`,`Credits`)}</a>",
       "replace": "",
       "expected": 1
     },
     {
       "asset": "game.js",
-      "find": "<a href=\"${txe()}\" target=\"_blank\" rel=\"noopener\" data-panel=\"${j(A(`title.supportCreator`,`Support the creator`))}\">${A(`title.supportCreator`,`Support the creator`)}</a>",
+      "find": "<a href=\"${dxe()}\" target=\"_blank\" rel=\"noopener\" data-panel=\"${j(A(`title.supportCreator`,`Support the creator`))}\">${A(`title.supportCreator`,`Support the creator`)}</a>",
       "replace": "",
       "expected": 1
     },
@@ -107,8 +107,8 @@
     },
     {
       "asset": "game.js",
-      "find": "async function LS(e){",
-      "replace": "async function LS(e){return;",
+      "find": "async function XS(e){",
+      "replace": "async function XS(e){return;",
       "expected": 1
     },
     {

@@ -38636,6 +38636,15 @@
     "Mind the drop on the south side. It only goes one way."
    ],
    "kind": "tips"
+  },
+  {
+   "x": 491.5,
+   "z": 635.5,
+   "text": [
+    "Spire Ferry Berth",
+    "Sails once a day for Universe Spire Isle. Boarding by Spire Ticket only; the next sailing is on the board."
+   ],
+   "kind": "notice"
   }
  ],
  "items": [

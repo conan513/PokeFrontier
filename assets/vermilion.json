@@ -23570,6 +23570,15 @@
     "Seafoam Ferry. The timetable is posted here; the next departures are on the board."
    ],
    "kind": "notice"
+  },
+  {
+   "x": 474.5,
+   "z": 293.5,
+   "text": [
+    "Spire Ferry Berth",
+    "Sails once a day for Universe Spire Isle. Boarding by Spire Ticket only; the next sailing is on the board."
+   ],
+   "kind": "notice"
   }
  ],
  "items": [
@@ -24961,10 +24970,10 @@
   },
   {
    "at": [
-    350,
-    646
+    338,
+    645
    ],
-   "r": 14,
+   "r": 7,
    "groups": 1,
    "titan": true,
    "species": [

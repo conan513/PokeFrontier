@@ -2,8 +2,8 @@
 	"patches": [
 		{
 			"asset": "i18n.js",
-			"find": "\"./locales/zh-hant.json\":()=>h(()=>import(`./zh-hant-3.js`),[])})}catch{}",
-			"replace": "\"./locales/zh-hant.json\":()=>h(()=>import(`./zh-hant-3.js`),[]),\"./locales/hu.json\":()=>h(()=>import(`./hu.js`),[]),\"./locales/said/hu.json\":()=>h(()=>import(`./hu-2.js`),[]),\"./locales/words/hu.json\":()=>h(()=>import(`./hu-words.js`),[])})}catch{}",
+			"find": "\"./locales/zh-hant.json\":()=>m(()=>import(`./zh-hant-3.js`),[])})}catch{}",
+			"replace": "\"./locales/zh-hant.json\":()=>m(()=>import(`./zh-hant-3.js`),[]),\"./locales/hu.json\":()=>m(()=>import(`./hu.js`),[]),\"./locales/said/hu.json\":()=>m(()=>import(`./hu-2.js`),[]),\"./locales/words/hu.json\":()=>m(()=>import(`./hu-words.js`),[])})}catch{}",
 			"expected": 1
 		},
 		{
@@ -14,8 +14,8 @@
 		},
 		{
 			"asset": "names.js",
-			"find": "var VK={en:[`9`],ja:[`11`,`1`],\"zh-hans\":[`12`],\"zh-hant\":[`4`],ko:[`3`],fr:[`5`],de:[`6`],es:[`7`,`14`],it:[`8`],\"pt-br\":[`13`]};",
-			"replace": "var VK={en:[`9`],ja:[`11`,`1`],\"zh-hans\":[`12`],\"zh-hant\":[`4`],ko:[`3`],fr:[`5`],de:[`6`],es:[`7`,`14`],it:[`8`],\"pt-br\":[`13`],hu:[`9`]};",
+			"find": ",\"pt-br\":[`13`]};",
+			"replace": ",\"pt-br\":[`13`],hu:[`9`]};",
 			"expected": 1
 		}
 	]

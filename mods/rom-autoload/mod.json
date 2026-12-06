@@ -23,13 +23,13 @@
     },
     {
       "asset": "game.js",
-      "find": "jS()&&c.after($Pe()),LS(c),",
+      "find": "WS()&&c.after(vFe()),XS(c),",
       "replace": "",
       "expected": 1
     },
     {
       "asset": "game.js",
-      "find": "LMe(e=>G9(e));",
+      "find": "nNe(e=>K9(e));",
       "replace": "void 0;",
       "expected": 1
     },

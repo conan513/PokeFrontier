@@ -22,6 +22,8 @@ export function saveMap(name, map) {
 
 export const users = loadMap("users");
 export const characters = loadMap("characters");
+export const deletedCharacters = loadMap("deleted-characters");
+export const emailTokens = loadMap("email-tokens");
 export const saves = loadMap("saves");
 export const worldEdits = loadMap("world-edits");
 export const rooms = new Map();
@@ -60,6 +62,12 @@ export const workshopSubmissions = loadMap("workshop-submissions");
 export const mapBackups = loadMap("map-backups");
 export const rewardPoints = loadMap("rp");
 export const reports = loadMap("reports");
+export const staffBoard = loadMap("staff-board");
+export const staffFlags = loadMap("staff-flags");
+export const staffEventEntries = loadMap("staff-event-entries");
+export const staffEventStock = loadMap("staff-event-stock");
+export const staffPrizes = loadMap("staff-prizes");
+export const staffServerCaps = loadMap("staff-server-caps");
 export const letters = loadMap("letters");
 export const questRewardClaims = loadMap("quest-reward-claims");
 export const safetyRules = loadMap("safety");

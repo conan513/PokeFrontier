@@ -50,6 +50,11 @@ export function handleWebSocketMessage(ctx, message) {
   const type = message.t;
 
   if (type === "wild" || type === "wd" || type === "wilds") return;
+  if (type === "tr") {
+    ws.send(JSON.stringify({ t: "tr", n: message.n, later: true }));
+    return;
+  }
+  if (type === "arrived" || type === "polish") return;
 
   if (handleMovement(ctx, message)) return;
 

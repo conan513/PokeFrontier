@@ -989,7 +989,7 @@
       "talk": [
         "Welcome to Silph Co. ...I'm afraid the upper floors are closed today. For a meeting. A very long meeting.",
         "[sweat] Please don't go up there.",
-      "If it's Tomoe you want, our clerk, she works outside on the front steps, with a break in the square at noon. She is not in here."
+        "If it's Tomoe you want, our clerk, she works outside on the front steps, with a break in the square at noon. She is not in here."
       ]
     },
     {
@@ -1421,12 +1421,15 @@
       "look": "woman-pink-dress",
       "barter": {
         "give": {
-          "masterShard": 10
+          "masterCore": 1,
+          "masterShell": 1,
+          "masterLens": 1,
+          "masterClasp": 1
         },
         "get": "masterBall",
         "money": 100000,
-        "ask": "Ten Master Shards! That's enough shell for a whole ball. The core costs us ₽100,000 to cast. Shall I build you a Master Ball?",
-        "done": "There. A Master Ball, the real thing, cast from your shards. Save it for the one that won't stay in anything else."
+        "ask": "A Core, a Shell, a Lens and a Clasp, all four! Putting them together costs us ₽100,000. Shall I build you a Master Ball?",
+        "done": "There. A Master Ball, the real thing, built from parts no factory can make. Save it for the one that won't stay in anything else."
       },
       "home": [
         47,
@@ -1443,7 +1446,128 @@
         }
       ],
       "talk": [
-        "This floor's quiet. Too quiet. I'm staying right here."
+        "A Master Ball takes four parts: a Core, a Shell, a Lens and a Clasp. Each comes out of the rifts, where their keepers fall.",
+        "Short of a part? Bring Master Shards to my engineers here. Six of them fuse into any part you're missing."
+      ]
+    },
+    {
+      "id": "silph-co.10f-silph-worker-2",
+      "name": "Engineer's assistant Rei",
+      "look": "scientist",
+      "barter": {
+        "give": {
+          "masterShard": 6
+        },
+        "get": "masterCore",
+        "ask": "Six Master Shards? Fused hot, that violet shell sets into a Master Core. Shall I make you one?",
+        "done": "Done. One Master Core. Take it to Mina with the other three parts."
+      },
+      "home": [
+        50,
+        213
+      ],
+      "day": [
+        {
+          "at": 0,
+          "to": [
+            50,
+            213
+          ],
+          "face": "s"
+        }
+      ],
+      "talk": [
+        "I fuse Master Shards into a Master Core. Six shards make one."
+      ]
+    },
+    {
+      "id": "silph-co.10f-shard-shell",
+      "name": "Engineer Aoi",
+      "look": "scientist",
+      "barter": {
+        "give": {
+          "masterShard": 6
+        },
+        "get": "masterShell",
+        "ask": "Six Master Shards? Fused hot, that violet shell sets into a Master Shell. Shall I make you one?",
+        "done": "Done. One Master Shell. Take it to Mina with the other three parts."
+      },
+      "home": [
+        53,
+        213
+      ],
+      "day": [
+        {
+          "at": 0,
+          "to": [
+            53,
+            213
+          ],
+          "face": "s"
+        }
+      ],
+      "talk": [
+        "I fuse Master Shards into a Master Shell. Six shards make one."
+      ]
+    },
+    {
+      "id": "silph-co.10f-shard-lens",
+      "name": "Engineer Kaito",
+      "look": "scientist",
+      "barter": {
+        "give": {
+          "masterShard": 6
+        },
+        "get": "masterLens",
+        "ask": "Six Master Shards? Fused hot, that violet shell sets into a Master Lens. Shall I make you one?",
+        "done": "Done. One Master Lens. Take it to Mina with the other three parts."
+      },
+      "home": [
+        44,
+        213
+      ],
+      "day": [
+        {
+          "at": 0,
+          "to": [
+            44,
+            213
+          ],
+          "face": "s"
+        }
+      ],
+      "talk": [
+        "I fuse Master Shards into a Master Lens. Six shards make one."
+      ]
+    },
+    {
+      "id": "silph-co.10f-shard-clasp",
+      "name": "Engineer Yuna",
+      "look": "scientist",
+      "barter": {
+        "give": {
+          "masterShard": 6
+        },
+        "get": "masterClasp",
+        "ask": "Six Master Shards? Fused hot, that violet shell sets into a Master Clasp. Shall I make you one?",
+        "done": "Done. One Master Clasp. Take it to Mina with the other three parts."
+      },
+      "home": [
+        56,
+        213
+      ],
+      "day": [
+        {
+          "at": 0,
+          "to": [
+            56,
+            213
+          ],
+          "face": "s"
+        }
+      ],
+      "talk": [
+        "I fuse Master Shards into a Master Clasp. Six shards make one."
       ]
     },
     {

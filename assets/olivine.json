@@ -10118,6 +10118,15 @@
     "Anglers fish off the pier. Mind the lines."
    ],
    "kind": "notice"
+  },
+  {
+   "x": 176.5,
+   "z": 595.5,
+   "text": [
+    "Spire Ferry Berth",
+    "Sails once a day for Universe Spire Isle. Boarding by Spire Ticket only; the next sailing is on the board."
+   ],
+   "kind": "notice"
   }
  ],
  "items": [

@@ -19046,6 +19046,16 @@
    ],
    "r": 9,
    "blurb": "A crag above Charicific Valley. The wind comes straight up the slope and nearly takes your hat, and the whole valley lies below."
+  },
+  {
+   "id": "azalea-kurts-house",
+   "name": "Kurt's House",
+   "at": [
+    449.5,
+    489.5
+   ],
+   "r": 5,
+   "blurb": "Kurt carves Apricorn Balls in here, from the trees growing round the house."
   }
  ],
  "caves": [

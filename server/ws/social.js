@@ -3,6 +3,23 @@ import { WebSocket } from "ws";
 import { friends, activeDuels, pendingDuels, activeParties, pendingPartyInvites, pendingSocialInvites, activeTrades, saves, sbases, homeLeases, homeLayouts, homeStations, daycareState, saveMap, users, rooms, battles, trades } from "../state.js";
 import { findActiveDuel, findActiveParty, broadcastPartyState, findActiveTrade, broadcastToRoom } from "../rooms.js";
 
+function sanitizeDuelMods(value) {
+  if (value === undefined || value === null) return {};
+  if (typeof value !== "object" || Array.isArray(value)) return null;
+
+  const entries = Object.entries(value);
+  if (entries.length > 128) return null;
+
+  const mods = Object.create(null);
+  for (const [key, amount] of entries) {
+    if (!/^[A-Za-z][A-Za-z0-9_]{0,47}$/.test(key) || typeof amount !== "number" || !Number.isFinite(amount) || Math.abs(amount) > 1000) {
+      return null;
+    }
+    mods[key] = amount;
+  }
+  return mods;
+}
+
 function processSocial(ctx, message) {
 
   const type = message.t;
@@ -50,8 +67,8 @@ function processSocial(ctx, message) {
           const duelId = challengeId;
           const activeDuel = {
             id: duelId,
-            p1: { id: pending.from, ws: challenger.ws, char: challenger.char, ready: false, team: [] },
-            p2: { id, ws, char, ready: false, team: [] },
+            p1: { id: pending.from, ws: challenger.ws, char: challenger.char, ready: false, team: [], mods: {} },
+            p2: { id, ws, char, ready: false, team: [], mods: {} },
             rules: pending.rules,
             at: Date.now(),
           };
@@ -84,12 +101,22 @@ function processSocial(ctx, message) {
 
         if (message.op === "ready" && active) {
           const me = active.p1.id === id ? active.p1 : active.p2;
+          const mods = sanitizeDuelMods(message.mods);
+          if (!mods) {
+            console.warn(`[DUEL] Rejected invalid battle modifiers from ${char?.name || id}`);
+            ws.send(JSON.stringify({ t: "duel", op: "cancelled", id: active.id, why: "invalid-modifiers" }));
+            return;
+          }
           me.ready = true;
           me.team = Array.isArray(message.team) ? message.team : [];
+          me.mods = mods;
           if (active.p1.ready && active.p2.ready) {
-            const whistleMsg = JSON.stringify({ t: "duel", op: "whistle", id: active.id });
-            if (active.p1.ws.readyState === WebSocket.OPEN) active.p1.ws.send(whistleMsg);
-            if (active.p2.ws.readyState === WebSocket.OPEN) active.p2.ws.send(whistleMsg);
+            if (active.p1.ws.readyState === WebSocket.OPEN) {
+              active.p1.ws.send(JSON.stringify({ t: "duel", op: "whistle", id: active.id, mods: active.p2.mods ?? {} }));
+            }
+            if (active.p2.ws.readyState === WebSocket.OPEN) {
+              active.p2.ws.send(JSON.stringify({ t: "duel", op: "whistle", id: active.id, mods: active.p1.mods ?? {} }));
+            }
           }
           return;
         }

@@ -33,6 +33,12 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const awBasketRenderMatch = aw.match(/let d=t\?Math\.max\(0,this\.eyeY-r\):0,f=t\?d\*7:0,p=t\?2\*Math\.atan\(1\/[\w$]+\)\*180\/[\w$]+:90;this\.camB\.fov!==p&&\(this\.camB\.fov=p,this\.camB\.updateProjectionMatrix\(\)\),this\.camB\.position\.set\(i\.x,this\.eyeY\+f,i\.z\),this\.camB\.up\.set\(Math\.cos\(this\.eyeA\),0,Math\.sin\(this\.eyeA\)\),this\.camB\.lookAt\(i\.x,this\.eyeY-10,i\.z\),this\.h\.outside\(this\.below,this\.camB,a,i\.x,i\.z,this\.extra\)\}else this\.plan&&this\.throughPanes\(this\.plan,i\.x,l-([\w$]+),i\.z,u,d,a\);if\(this\.flip\+\+,this\.hasDeck\)/);
 
   const battleMatch = game.match(/function ([\w$]+)\(\)\{let e=!!([\w$]+)\.formal\?\.duel;/);
+  const duelReadyMatch = game.match(/ready:\(e,t\)=>G\.sendDuel\(\{op:`ready`,id:e,team:t\}\)/);
+  const duelClassMatch = game.match(/([\w$]+)=class\{host;d=null;w=null;trainer=-1;char=``;mons=new Map/);
+  const duelWhistleMatch = game.match(/let t=this\.host\.world\(\),n=this\.d,r=\(e\.team\?\?\[\]\)/);
+  const duelTrainerSetupMatch = game.match(/this\.char=i\.char\),this\.put\(this\.trainer,a\.a\[0\],a\.a\[1\],a\.a\[3\],a\.vx,a\.vz,e\)/);
+  const duelClearMatch = game.match(/this\.trainer>=0&&e\.playerOf\(this\.trainer\)===this\.char&&e\.despawn\(this\.trainer\);for\(let t of this\.mons\.values\(\)\)e\.playerOf\(t\.i\)===t\.char&&e\.despawn\(t\.i\)\}this\.trainer=-1,this\.mons\.clear\(\)/);
+  const duelBeginMatch = game.match(/this\.reset\(n\),this\.d=\{id:e\.id,foe:/);
   const showFpsMatch = aw.match(/showFps:\{section:`video`,label:([\w$]+)\(`settings\.showFpsPing`,`Show FPS and ping`\),kind:`bool`,def:!1\},cameraShake:/);
   const missingPre = Object.entries({
     ogMatch,
@@ -60,8 +66,8 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const battleStateVar = battleMatch[2];
   const labelFn = showFpsMatch[1];
   const renderCallMatch = game.match(new RegExp(`([\\w$]+\\(\\),${battleFn.replace(/\$/g, "\\$")}\\(\\),[\\w$]+\\(\\),[\\w$]+\\(\\),)`));
-  const hpOverUpdateMatch = game.match(/([\w$]+)\.update\(([\w$]+),(?:[\w$]+\.size\?\[\]:)?\[0,\.\.\.\2\.party\],e=>e===0\?[\w$]+\.[\w$]+\*\.95:[\w$]+\.drawnHeight\(\2\.kind\[e\]-2\),([\w$]+)\.get\(`hpBars`\)(?:,[\w$]+)*\)/);
-  const hpBarsSettingMatch = aw.match(/hpBars:\{section:\`interface\`,label:[\w$]+\(\`settings\.hpBars\`,\`HP bars over heads\`\),kind:\`choice\`,def:\`[^\`]+\`,options:\[\[\`hurt\`,[\w$]+\(\`settings\.hpBars\.hurt\`,\`When hurt\`\)\],\[\`always\`,[\w$]+\(\`settings\.hpBars\.always\`,\`Always\`\)\],\[\`off\`,[\w$]+\(\`settings\.off\`,\`Off\`\)\]\],note:[\w$]+\(\`settings\.hpBars\.note\`,\`[^\`]*\`\)\},battlePops:/);
+  const hpOverUpdateMatch = game.match(/([\w$]+)\.update\(([\w$]+),(?:[\w$]+\.size\?\[\]:)?\[0,\.\.\.\2\.party\],e=>e===0\?[\w$]+\.[\w$]+\*\.95:[\w$]+\.drawnHeight\(\2\.kind\[e\]-2\),([\w$]+)\.get\(`hpBars`\)/);
+  const hpBarsSettingMatch = aw.match(/hpBars:\{section:\`interface\`,label:[\w$]+\(\`settings\.hpBars\`,\`HP bars over heads\`\),kind:\`choice\`,def:\`[^\`]+\`,options:\[\[\`hurt\`,[\w$]+\(\`settings\.hpBars\.hurt\`,\`When hurt\`\)\],\[\`always\`,[\w$]+\(\`settings\.hpBars\.always\`,\`Always\`\)\],\[\`off\`,[\w$]+\(\`settings\.off\`,\`Off\`\)\]\],note:[\w$]+\(\`settings\.hpBars\.note\`,\`[^\`]*\`\)\},/);
 
   const onlineGateMatch = game.match(/playsOnline\(\)\{return this\.cloud&&!this\.touring\}touring=!1;soloTour\(e\)\{e!==this\.touring&&\(this\.touring=e,e\?this\.disconnect\(`offline`\):this\.retryAt=0\)\}get onTour\(\)\{return this\.touring\}meansOnline\(e=!1\)\{return this\.shared&&!!this\.session&&this\.retryAt!==1\/0&&\(e\|\|!this\.touring\)\}wildsDue\(e\)\{return this\.touring\?!0:this\.playsOnline\(\)\}/);
   const realCareMatch = game.match(/this\.playsOnline\(\)\?Promise\.resolve\(\{why:`away`,text:this\.meansOnline\(\)\?[\w$]+\(`main\.reconnecting`/);
@@ -73,7 +79,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const shopOnlineMatch = game.match(/online:\(\)=>e\.online\?\.\(\)\?\?!1,commit:\(\)=>e\.commit\?\.\(\)\?\?Promise\.resolve\(null\),sendMart:\(t,n\)=>e\.sendMart\?\.\(t,n\)/);
   const spawnOfMatch = game.match(/let n=([\w$]+),r=n\?\.spawnOf\.get/);
   const vecCamMatch = game.match(/([\w$]+)\.copy\(e\)\.project\(([\w$]+)\),\1\.z>1\?/);
-  const ballThrowMatch = game.match(/if\(([\w$]+)\(\)&&t\?\.id!==`snagBall`\)return ([\w$]+)\(\),null;/);
+  const ballThrowMatch = game.match(/if\(([\w$]+)\(\)&&([\w$]+)\?\.id!==`snagBall`\)return ([\w$]+)\(\),null;/);
   const ballWheelMatch = game.match(/if\(([\w$]+)&&([\w$]+)<0&&!\(e\.ctrlKey\|\|e\.metaKey\)\)\{let n=performance\.now\(\),r=n-([\w$]+)>([\w$]+);if\(\3=n,r\)\{([\w$]+)=0,([\w$]+)\(Math\.sign\(t\)\);return\}for\(\5\+=e\.deltaMode\?t\*33:t;Math\.abs\(\5\)>=([\w$]+);\)\{let e=Math\.sign\(\5\);\5-=e\*\7,\6\(e\)\}return\}/);
   const ballIconMatch = game.match(/\(e\?\.id\?\?``\)!==([\w$]+)\)\{let t=\1=e\?\.id\?\?``,n=e\?([\w$]+)\(e\.id\)\.hg\?\?\2\(e\.id\)\.icon:void 0;n\?([\w$]+)\(([\w$]+),n\)\.then\(e=>\{\1===t&&([\w$]+)\(e\)\}\):\5\(null\)\}/);
   const useItemMatch = game.match(/function [\w$]+\(e,t\)\{let n=[\w$]+\(e\);if\(([\w$]+)\(\)\)/);
@@ -92,7 +98,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const mapObjMatch = game.match(/([\w$]+)\.clearMarkers\(`quest`\)/);
   const noticeFnMatch = game.match(/function ([\w$]+)\(e\)\{if\(([\w$]+)\.active\)\{\2\.after\(\(\)=>\1\(e\)\);return\}let t=document\.getElementById\(`notice`\)/);
   const pcMoveMatch = game.match(/ask:e=>([\w$]+)\.inChannel\(\)\?([\w$]+)\.askPc\(\{op:`move`,moves:e\}\):null/);
-  const heldAskMatch = game.match(/,ask:\(e,t\)=>\{let n=[\w$]+\(\)\[[\w$]+\.party\.indexOf\(e\)\]\?\.uid;return [\w$]+\(\)\?n\?[\w$]+\(\)\?\([\w$]+\([\w$]+\(`main\.reconnecting`,`Reconnecting to the server… try again in a moment\.`\),2500\),!0\):\([\w$]+\.sendPc\(\{op:`hold`,uid:n,item:t\}\),!0\):\([\w$]+\([\w$]+\(`main\.heldWait`,`One moment: that Pokémon is still being saved\. Try again shortly\.`\),2500\),!0\):!1\}/);
+  const heldAskMatch = game.match(/,ask:\(e,t\)=>\{let n=[\w$]+\(\)\[[\w$]+\.party\.indexOf\(e\)\]\?\.uid;return [\s\S]*?\}(?=,popup:)/);
   const pcHoldBoxMatch = game.match(/(let a=[\w$]+\[t\];if\(!a\|\|a\.egg!==void 0\)return r;if\(\(a\.item\?\?``\)===n\)return null;)if\([\w$]+\(\)\)return a\.uid\?[\w$]+\(\)\|\|[\w$]+\.pcBusy\(\)\?[\w$]+\(\)\?\?[\w$]+\(`main\.moveOnItsWay`,`The last move is still settling: one moment\.`\):\([\w$]+\.sendPc\(\{op:`hold`,uid:a\.uid,item:n\}\),null\):[\w$]+\(`main\.heldWait`,`One moment: that Pokémon is still being saved\. Try again shortly\.`\);/);
   const pcMarkMatch = game.match(/(function [\w$]+\(e,t\)\{)if\([\w$]+\(\)\)return [\w$]+\(\)\|\|[\w$]+\.pcBusy\(\)\?[\w$]+\(\)\?\?[\w$]+\(`main\.moveOnItsWay`,`The last move is still settling: one moment\.`\):\([\w$]+\.sendPc\(\{op:`mark`,uid:e,marks:t\}\),null\);/);
   const pcLockMatch = game.match(/(function [\w$]+\(e,t\)\{)if\([\w$]+\(\)\)return [\w$]+\(\)\|\|[\w$]+\.pcBusy\(\)\?[\w$]+\(\)\?\?[\w$]+\(`main\.moveOnItsWay`,`The last move is still settling: one moment\.`\):\([\w$]+\.sendPc\(\{op:`lock`,uid:e,on:t\}\),null\);/);
@@ -131,7 +137,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const jqeGrassCapMatch = game.match(/function ([\w$]+)\(e,t,n=0\)\{let r=Math\.max\(([\w$]+)\.drawDistance\(\)\.floraRadius,n\),i=([\w$]+)\.size\?([\w$]+):null;([\w$]+)\.place\(([\w$]+),e,t,Math\.max\(Math\.min\(r,([\w$]+)\),n\),([\w$]+),i\),/);
   const escFnMatch = game.match(/data-panel="\$\{([\w$]+)\(/);
   const frameWriteMatch = names.match(/let o=e\.moveFx\.dome\(t\);o>=0&&([\w$]+)\(n,([\w$]+)\.MShield,e\.moveFx\.field\.move\[o\]\);let s=e\.moveFx\.rideOf\(t\);s&&\1\(n,\2\.MSurf,s\)/);
-  const frameReadMatch = game.match(/return r&&\(e\.hr\.counterUntil\[t\]=i\(([\w$]+)\.MFlags\)&([\w$]+)\.Counter\?e\.tick\+1:0\),!\(i\(\1\.MFlags\)&\2\.Burrowed\)\}/);
+  const frameReadMatch = game.match(/return r&&\(e\.hr\.counterUntil\[t\]=([\w$]+)\(([\w$]+)\.MFlags\)&([\w$]+)\.Counter\?e\.tick\+1:0\),!\(\1\(\2\.MFlags\)&\3\.Burrowed\)\}/);
   const peekedMatch = game.match(/peeked:e=>\{e\.rec\?([\w$]+)\.show\(\{\.\.\.e\.rec,national:Number\(e\.rec\.national\),level:Number\(e\.rec\.level\)\},\{owner:e\.owner,party:!0\}\):([\w$]+)\(null\)\}/);
   const phoneMapSpotMatch = game.match(/([\w$]+)\.clearMarkers\(`phone`\),\1\.addMarker\(`phone`,e\.x,e\.z,e\.label,\{region:e\.region,always:!0,rim:!0\}\),t&&\(\1\.setWaypoint\(e\.region,e\.x,e\.z\),([\w$]+)\.show\(`map`\)\)/);
   const campfireHealMatch = game.match(/for\(let ([\w$]+) of\[0,\.\.\.([\w$]+)\.party\]\)!\2\.alive\[\1\]\|\|\2\.inBall\[\1\]\|\|\2\.dying\[\1\]\|\|\2\.hp\[\1\]<=0\|\|\2\.hp\[\1\]>=\2\.maxHp\[\1\]\|\|!([\w$]+)\(\1\)\|\|\(\2\.hp\[\1\]=Math\.min\(\2\.maxHp\[\1\],\2\.hp\[\1\]\+([\w$]+)\(\2\.maxHp\[\1\]\)\)\)/);
@@ -146,6 +152,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
 
   const missingGame = Object.entries({
     renderCallMatch, hpOverUpdateMatch, hpBarsSettingMatch, onlineGateMatch, realCareMatch, realPartiesMatch, realUnreachableMatch, realErrandsWaitMatch, realCounterMatch,
+    duelReadyMatch, duelClassMatch, duelWhistleMatch, duelTrainerSetupMatch, duelClearMatch, duelBeginMatch,
     spawnOfMatch, vecCamMatch, ballThrowMatch, ballWheelMatch, ballIconMatch, useItemMatch, takeHeldMatch,
     foragePartyMatch, cookMatch, evolveWaitMatch, momSuppliesMatch, moveRemindMatch, tradeEvoMatch,
     supBtnMatch, wsAgainMatch, wsMarkWhereMatch,
@@ -238,7 +245,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       {
         asset: "authoredworld.js",
         find: hpBarsSettingMatch[0],
-        replace: "battlePops:",
+        replace: "",
         expected: 1,
       },
       {
@@ -257,6 +264,54 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
         asset: "game.js",
         find: renderCall,
         replace: `${renderCall}updateBattleHpOverlay(),`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: duelReadyMatch[0],
+        replace: duelReadyMatch[0].replace("team:t", "team:t,mods:R.skills.mods??{}"),
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: duelClassMatch[0],
+        replace: duelClassMatch[0].replace("char=``;", "char=``;foeMods=null;modsApplied=-1;"),
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: duelWhistleMatch[0],
+        replace: duelWhistleMatch[0].replace(
+          "let t=this.host.world(),n=this.d,r=",
+          "let t=this.host.world(),n=this.d;this.foeMods=e.mods??null,this.modsApplied=-1;let r=",
+        ),
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: duelTrainerSetupMatch[0],
+        replace: duelTrainerSetupMatch[0].replace(
+          "this.char=i.char),this.put(",
+          "this.char=i.char),this.trainer>=0&&this.modsApplied!==this.trainer&&(r.skills.setOwnerMods(this.trainer,this.foeMods),this.modsApplied=this.trainer),this.put(",
+        ),
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: duelClearMatch[0],
+        replace: duelClearMatch[0]
+          .replace(
+            "this.trainer>=0&&e.playerOf(",
+            "this.trainer>=0&&(e.skills.setOwnerMods(this.trainer,null),e.playerOf(",
+          )
+          .replace("e.despawn(this.trainer);for", "e.despawn(this.trainer));for")
+          .replace("this.trainer=-1,this.mons.clear()", "this.trainer=-1,this.modsApplied=-1,this.mons.clear()"),
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: duelBeginMatch[0],
+        replace: duelBeginMatch[0].replace("this.reset(n),this.d=", "this.foeMods=null,this.modsApplied=-1,this.reset(n),this.d="),
         expected: 1,
       },
       {
@@ -415,7 +470,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       {
         asset: "game.js",
         find: ballThrowMatch[0],
-        replace: `if(!1)return ${ballThrowMatch[2]}(),null;`,
+        replace: `if(!1)return ${ballThrowMatch[3]}(),null;`,
         expected: 1,
       },
       {
@@ -761,7 +816,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       {
         asset: "game.js",
         find: frameReadMatch[0],
-        replace: `return e.size[t]=i(33)?i(33)/100:1,e.tier[t]=i(34),r&&(e.hr.counterUntil[t]=i(${frameReadMatch[1]}.MFlags)&${frameReadMatch[2]}.Counter?e.tick+1:0),!(i(${frameReadMatch[1]}.MFlags)&${frameReadMatch[2]}.Burrowed)}`,
+        replace: `return e.size[t]=${frameReadMatch[1]}(33)?${frameReadMatch[1]}(33)/100:1,e.tier[t]=${frameReadMatch[1]}(34),r&&(e.hr.counterUntil[t]=${frameReadMatch[1]}(${frameReadMatch[2]}.MFlags)&${frameReadMatch[3]}.Counter?e.tick+1:0),!(${frameReadMatch[1]}(${frameReadMatch[2]}.MFlags)&${frameReadMatch[3]}.Burrowed)}`,
         expected: 1,
       },
       {

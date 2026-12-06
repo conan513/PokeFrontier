@@ -7,6 +7,7 @@ import { handleAuthRoutes } from "./auth.js";
 import { handlePlayerRoutes } from "./player.js";
 import { handleWorldRoutes } from "./world.js";
 import { handleStaffRoutes } from "./staff.js";
+import { handleProviderRoutes } from "./providers.js";
 
 export async function api(req, res, url) {
   const body = ["POST", "PUT", "PATCH", "DELETE"].includes(req.method) ? await readJson(req).catch(() => null) : null;
@@ -20,6 +21,8 @@ export async function api(req, res, url) {
   if (await handlePlayerRoutes(req, res, url, body) || res.writableEnded) return;
 
   if (await handleWorldRoutes(req, res, url, body) || res.writableEnded) return;
+
+  if (handleProviderRoutes(req, res, url) || res.writableEnded) return;
 
   if (await handleStaffRoutes(req, res, url, body) || res.writableEnded) return;
 

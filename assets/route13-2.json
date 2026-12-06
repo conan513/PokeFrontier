@@ -1775,8 +1775,7 @@
       "after": [
         "Fine! We'll find another garden. There's always another garden!"
       ],
-      "if": "quest.route13-flower-festival.active",
-      "until": "open.route13.rocket-crate"
+      "if": "quest.route13-flower-festival.guard"
     },
     {
       "class": "Camper",
