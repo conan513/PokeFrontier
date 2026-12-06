@@ -68,6 +68,8 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const renderCallMatch = game.match(new RegExp(`([\\w$]+\\(\\),${battleFn.replace(/\$/g, "\\$")}\\(\\),[\\w$]+\\(\\),[\\w$]+\\(\\),)`));
   const hpOverUpdateMatch = game.match(/([\w$]+)\.update\(([\w$]+),(?:[\w$]+\.size\?\[\]:)?\[0,\.\.\.\2\.party\],e=>e===0\?[\w$]+\.[\w$]+\*\.95:[\w$]+\.drawnHeight\(\2\.kind\[e\]-2\),([\w$]+)\.get\(`hpBars`\)/);
   const hpBarsSettingMatch = aw.match(/hpBars:\{section:\`interface\`,label:[\w$]+\(\`settings\.hpBars\`,\`HP bars over heads\`\),kind:\`choice\`,def:\`[^\`]+\`,options:\[\[\`hurt\`,[\w$]+\(\`settings\.hpBars\.hurt\`,\`When hurt\`\)\],\[\`always\`,[\w$]+\(\`settings\.hpBars\.always\`,\`Always\`\)\],\[\`off\`,[\w$]+\(\`settings\.off\`,\`Off\`\)\]\],note:[\w$]+\(\`settings\.hpBars\.note\`,\`[^\`]*\`\)\},/);
+  const foeHpBarSettingMatch = aw.match(/foeHpBar:\{section:\`interface\`,label:[\w$]+\(\`settings\.foeHpBar\`,\`HP bar over the foe\`\),kind:\`bool\`,def:!0,note:[\w$]+\(\`settings\.foeHpBar\.note\`,\`[^`]*\`\)\},/);
+  const foeHpBarRenderMatch = game.match(/([\w$]+)\.get\(`foeHpBar`\)&&([\w$]+)\?([\w$]+):-1/);
 
   const onlineGateMatch = game.match(/playsOnline\(\)\{return this\.cloud&&!this\.touring\}touring=!1;soloTour\(e\)\{e!==this\.touring&&\(this\.touring=e,e\?this\.disconnect\(`offline`\):this\.retryAt=0\)\}get onTour\(\)\{return this\.touring\}meansOnline\(e=!1\)\{return this\.shared&&!!this\.session&&this\.retryAt!==1\/0&&\(e\|\|!this\.touring\)\}wildsDue\(e\)\{return this\.touring\?!0:this\.playsOnline\(\)\}/);
   const realCareMatch = game.match(/this\.playsOnline\(\)\?Promise\.resolve\(\{why:`away`,text:this\.meansOnline\(\)\?[\w$]+\(`main\.reconnecting`/);
@@ -151,7 +153,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const realCounterMatchFixed = realCounterMatch?.[0]?.replace(`${realCounterMatch[1]}.meansOnline()`, `${realCounterMatch[1]}.realOnline()`) ?? null;
 
   const missingGame = Object.entries({
-    renderCallMatch, hpOverUpdateMatch, hpBarsSettingMatch, onlineGateMatch, realCareMatch, realPartiesMatch, realUnreachableMatch, realErrandsWaitMatch, realCounterMatch,
+    renderCallMatch, hpOverUpdateMatch, hpBarsSettingMatch, foeHpBarSettingMatch, foeHpBarRenderMatch, onlineGateMatch, realCareMatch, realPartiesMatch, realUnreachableMatch, realErrandsWaitMatch, realCounterMatch,
     duelReadyMatch, duelClassMatch, duelWhistleMatch, duelTrainerSetupMatch, duelClearMatch, duelBeginMatch,
     spawnOfMatch, vecCamMatch, ballThrowMatch, ballWheelMatch, ballIconMatch, useItemMatch, takeHeldMatch,
     foragePartyMatch, cookMatch, evolveWaitMatch, momSuppliesMatch, moveRemindMatch, tradeEvoMatch,
@@ -250,6 +252,12 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       },
       {
         asset: "authoredworld.js",
+        find: foeHpBarSettingMatch[0],
+        replace: "",
+        expected: 1,
+      },
+      {
+        asset: "authoredworld.js",
         find: showFpsMatch[0],
         replace: `showFps:{section:\`video\`,label:${labelFn}(\`settings.showFpsPing\`,\`Show FPS and ping\`),kind:\`bool\`,def:!1},battleHpBars:{section:\`interface\`,label:${labelFn}(\`settings.battleHpBars\`,\`Battle Pokémon HP bars\`),kind:\`bool\`,def:!0},cameraShake:`,
         expected: 1,
@@ -318,6 +326,12 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
         asset: "game.js",
         find: hpOverUpdateMatch[0],
         replace: hpOverUpdateMatch[0].replace(`${hpOverUpdateMatch[3]}.get(\`hpBars\`)`, "`off`"),
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: foeHpBarRenderMatch[0],
+        replace: "-1",
         expected: 1,
       },
       {

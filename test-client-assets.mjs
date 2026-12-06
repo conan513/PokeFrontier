@@ -53,7 +53,8 @@ assert.match(legacyGameAsset, /ready:\(e,t\)=>G\.sendDuel\(\{op:`ready`,id:e,tea
 assert.match(legacyGameAsset, /this\.foeMods=e\.mods\?\?null/);
 assert.match(legacyGameAsset, /r\.skills\.setOwnerMods\(this\.trainer,this\.foeMods\)/);
 assert.match(legacyGameAsset, /e\.skills\.setOwnerMods\(this\.trainer,null\)/);
-assert.match(legacyGameAsset, /\.update\([\w$]+,(?:[\w$]+\.size\?\[\]:)?\[0,\.\.\.[\w$]+\.party\],e=>e===0\?[\w$]+\.[\w$]+\*\.95:[\w$]+\.drawnHeight\([\w$]+\.kind\[e\]-2\),`off`,[\w$]+,[\w$]+\.get\(`foeHpBar`\)&&[\w$]+\?[\w$]+:-1\)/);
+assert.match(legacyGameAsset, /\.update\([\w$]+,(?:[\w$]+\.size\?\[\]:)?\[0,\.\.\.[\w$]+\.party\],e=>e===0\?[\w$]+\.[\w$]+\*\.95:[\w$]+\.drawnHeight\([\w$]+\.kind\[e\]-2\),`off`,[\w$]+,-1\)/);
+assert.ok(!legacyGameAsset.includes(".get(`foeHpBar`)"));
 assert.match(legacyGameAsset, /r\.fill\.style\.background=a/);
 const hpOverlayStart = legacyGameAsset.indexOf("function updateBattleHpOverlay");
 const hpOverlayEnd = legacyGameAsset.indexOf("function legacyDailyHash", hpOverlayStart);
@@ -75,6 +76,8 @@ assert.match(legacyGameAsset, /sendHeld\(e\)\{this\.inChannel\(\)&&this\.send\(\
 assert.ok(!legacyGameAsset.includes("sendPc({op:`hold`"));
 assert.match(legacyGameAsset, /signedIn:\(\)=>[\w$]+\.meansOnline\(\),[^}]*,ask:\(\)=>!1,/);
 assert.ok(!legacySettingsAsset.includes("hpBars"));
+assert.ok(!legacySettingsAsset.includes("foeHpBar"));
+assert.ok(legacySettingsAsset.includes("battleHpBars:{"));
 
 try {
   const assets = path.join(root, "assets");

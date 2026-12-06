@@ -11,6 +11,12 @@
 		},
 		{
 			"asset": "authoredworld.js",
+			"find": "foeHpBar:{section:`interface`,label:R(`settings.foeHpBar`,`HP bar over the foe`),kind:`bool`,def:!0,note:R(`settings.foeHpBar.note`,`A bar over the Pokémon you are aiming at or fighting, the same HP as its target card.`)},",
+			"replace": "",
+			"expected": 1
+		},
+		{
+			"asset": "authoredworld.js",
 			"find": "showFps:{section:`video`,label:R(`settings.showFpsPing`,`Show FPS and ping`),kind:`bool`,def:!1},cameraShake:",
 			"replace": "showFps:{section:`video`,label:R(`settings.showFpsPing`,`Show FPS and ping`),kind:`bool`,def:!1},battleHpBars:{section:`interface`,label:R(`settings.battleHpBars`,`Battle Pokémon HP bars`),kind:`bool`,def:!0},cameraShake:",
 			"expected": 1
@@ -67,6 +73,12 @@
 			"asset": "game.js",
 			"find": "l5e.update(R,lY.size?[]:[0,...R.party],e=>e===0?CY.h*.95:uB.drawnHeight(R.kind[e]-2),M.get(`hpBars`)",
 			"replace": "l5e.update(R,lY.size?[]:[0,...R.party],e=>e===0?CY.h*.95:uB.drawnHeight(R.kind[e]-2),`off`",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "M.get(`foeHpBar`)&&u9?r9:-1",
+			"replace": "-1",
 			"expected": 1
 		},
 		{
