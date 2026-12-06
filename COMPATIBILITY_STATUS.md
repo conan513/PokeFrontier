@@ -35,7 +35,7 @@
 - `/api/letters` and `/api/letter` player postal messaging with live push notifications
 - `/api/safety` privacy and social interaction safety rules
 - `/api/report` client crash and error reporting
-- `/api/leaders` local homepage leaderboards built from this server's saved Pokédex, trainer, ranked, tower, faction, and guild data
+- `/api/leaders` local homepage leaderboards built from this server's saved Pokédex, trainer/title, tower, faction-score, recorded ranked-match, and guild-membership data; unplayed default ratings are excluded, and ranked rows remain empty until local match results are persisted
 - `/api/match` Battle Tower and ranked duel matchmaking queue with automatic player pairing
 - `/api/cosmetics` and `/api/staff/cosmetics` custom cosmetics endpoints
 - WebSocket real-time live trading state machine (`trade` open, offer, lock, confirm, cancel, settled)

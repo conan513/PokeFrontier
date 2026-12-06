@@ -48,9 +48,14 @@ try {
   assert.equal((await request("/api/reset/request", "POST", { name: username })).status, 503);
 
   const leaderCharId = `leader-contract-${Date.now()}`;
+  const unplayedCharId = `${leaderCharId}-unplayed`;
   characters.set(leaderCharId, {
     id: leaderCharId, user: username, name: "Local Contract Trainer",
     ratings: { standard: { elo: 1425, wins: 3, losses: 1, streak: 2 } },
+  });
+  characters.set(unplayedCharId, {
+    id: unplayedCharId, user: username, name: "Unplayed Contract Trainer",
+    ratings: { standard: { elo: 1200, wins: 0, losses: 0, streak: 0 } },
   });
   saves.set(`${leaderCharId}:MAIN`, {
     data: {
@@ -59,12 +64,13 @@ try {
         hasDex: true,
         caught: [1, 25, 25],
         seen: { 1: ["Pallet Town"], 2: ["Route 1"], 25: ["Route 2"] },
+        factions: { league: 250, rocket: 375 },
         tower: { best: { "battle-tower": 7 } },
       },
     },
   });
-  charQuests.set(leaderCharId, { unlocks: ["title.pokedex_bearer", "dex"] });
-  charFactions.set(leaderCharId, { faction: "league", standing: 250 });
+  charQuests.set(leaderCharId, { unlocks: ["title.pokedex_bearer", "title.pokedex_bearer", "dex"] });
+  charFactions.set(leaderCharId, { faction: "league", standing: 999 });
   guilds.set(leaderCharId, { guild: "Contract Guild" });
   const originalFetch = globalThis.fetch;
   let externalLeaderFetches = 0;
@@ -84,17 +90,21 @@ try {
     assert.deepEqual(board("ranked", "standard").rows[0], {
       name: "Local Contract Trainer", value: 1425, note: "4 games",
     });
+    assert.equal(board("ranked", "standard").rows.length, 1, "unplayed default ratings must not rank");
     assert.equal(board("tower", "battle-tower").rows[0].value, 7);
     assert.equal(board("factions", "league").rows[0].value, 250);
+    assert.equal(board("factions", "rocket").rows[0].value, 375);
     assert.equal(board("trainers", "level").rows[0].value, 12);
     assert.equal(board("trainers", "titles").rows[0].value, 1);
     assert.equal(board("guilds", "members").rows[0].name, "Contract Guild");
+    assert.equal(board("guilds", "members").rows[0].value, 1);
     const card = await request(`/api/card?user=${encodeURIComponent(username)}`);
     assert.equal(card.body.card.seen, 3, "object-shaped seen species should be counted");
     assert.equal(externalLeaderFetches, 0, "leaderboard endpoint must not fetch upstream data");
   } finally {
     globalThis.fetch = originalFetch;
     characters.delete(leaderCharId);
+    characters.delete(unplayedCharId);
     saves.delete(`${leaderCharId}:MAIN`);
     charQuests.delete(leaderCharId);
     charFactions.delete(leaderCharId);

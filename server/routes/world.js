@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { root } from "../config.js";
-import { rooms, users, saves, worldEdits, safetyRules, letters, worldEvents, stalls, reports, matchmakingQueue, sbases, tales, boards, saveMap, worldWarmStatus, characters, inflightAssets, friends, guilds, economy, activeParties, tourneys, charFactions, charQuests } from "../state.js";
+import { rooms, users, saves, worldEdits, safetyRules, letters, worldEvents, stalls, reports, matchmakingQueue, sbases, tales, boards, saveMap, worldWarmStatus, characters, inflightAssets, friends, guilds, economy, activeParties, tourneys, charQuests } from "../state.js";
 import { json, auth, calendarEvents, setWeather, isStaff } from "../utils.js";
 import { notifyPlayer, broadcastToRoom } from "../rooms.js";
 import { canAccessLocalRomSource } from "../local-rom-access.js";
@@ -17,8 +17,10 @@ function uniqueProgressCount(value) {
       ? Object.keys(value)
       : [];
   return new Set(entries
-    .filter((entry) => entry !== null && entry !== undefined)
-    .map(String)).size;
+    .filter((entry) => (typeof entry === "number" || (typeof entry === "string" && /^\d+$/.test(entry)))
+      && Number.isSafeInteger(Number(entry))
+      && Number(entry) > 0)
+    .map(Number)).size;
 }
 
 function leaderboardRows(entries) {
@@ -53,44 +55,53 @@ function localLeaderboards() {
     if (caught > 0) dexCaught.push({ name: char.name, value: caught });
     if (seen > 0) dexSeen.push({ name: char.name, value: seen });
 
-    const level = Number(data.trainerLevel);
-    if (Number.isFinite(level) && level > 0) trainers.push({ name: char.name, value: level });
+    const level = data.trainerLevel;
+    if (Number.isSafeInteger(level) && level > 0) trainers.push({ name: char.name, value: level });
 
-    const unlockedTitles = Array.isArray(charQuests.get(charId)?.unlocks)
-      ? charQuests.get(charId).unlocks.filter((unlock) => typeof unlock === "string" && unlock.startsWith("title.")).length
+    const unlocks = charQuests.get(charId)?.unlocks;
+    const unlockedTitles = Array.isArray(unlocks)
+      ? new Set(unlocks.filter((unlock) => typeof unlock === "string" && unlock.startsWith("title."))).size
       : 0;
     if (unlockedTitles > 0) titleCounts.push({ name: char.name, value: unlockedTitles });
 
     const ratings = char.ratings && typeof char.ratings === "object" ? char.ratings : {};
     for (const [format, result] of Object.entries(ratings)) {
       if (!result || typeof result !== "object") continue;
-      const elo = Number(result.elo);
-      if (!Number.isFinite(elo)) continue;
-      const wins = Math.max(0, Number(result.wins) || 0);
-      const losses = Math.max(0, Number(result.losses) || 0);
-      const baseline = format === "standard" ? 1200 : 1000;
-      if (wins + losses === 0 && elo === baseline) continue;
+      const { elo, wins, losses } = result;
+      if (typeof elo !== "number"
+        || !Number.isFinite(elo)
+        || typeof wins !== "number"
+        || !Number.isSafeInteger(wins)
+        || typeof losses !== "number"
+        || !Number.isSafeInteger(losses)
+        || wins < 0
+        || losses < 0
+        || wins + losses === 0) continue;
       const rows = rankedByFormat.get(format) ?? [];
-      rows.push({ name: char.name, value: elo, ...(wins + losses > 0 ? { note: `${wins + losses} games` } : {}) });
+      rows.push({ name: char.name, value: elo, note: `${wins + losses} games` });
       rankedByFormat.set(format, rows);
     }
 
     const towerBest = progress.tower?.best;
     if (towerBest && typeof towerBest === "object" && !Array.isArray(towerBest)) {
       for (const [towerId, bestValue] of Object.entries(towerBest)) {
-        const value = Number(bestValue);
-        if (!Number.isFinite(value) || value <= 0) continue;
+        const value = bestValue;
+        if (!Number.isSafeInteger(value) || value <= 0) continue;
         const rows = towerById.get(towerId) ?? [];
         rows.push({ name: char.name, value });
         towerById.set(towerId, rows);
       }
     }
 
-    const faction = charFactions.get(charId);
-    if (typeof faction?.faction === "string" && faction.faction && Number.isFinite(Number(faction.standing))) {
-      const rows = factionById.get(faction.faction) ?? [];
-      rows.push({ name: char.name, value: Number(faction.standing) });
-      factionById.set(faction.faction, rows);
+    const factionScores = progress.factions;
+    if (factionScores && typeof factionScores === "object" && !Array.isArray(factionScores)) {
+      for (const [factionId, score] of Object.entries(factionScores)) {
+        if (!/^[a-z]{2,16}$/.test(factionId) || typeof score !== "number" || !Number.isFinite(score)) continue;
+        const value = score;
+        const rows = factionById.get(factionId) ?? [];
+        rows.push({ name: char.name, value: Math.floor(value) });
+        factionById.set(factionId, rows);
+      }
     }
 
     const guild = guilds.get(charId)?.guild;
@@ -122,10 +133,10 @@ function localLeaderboards() {
     unit: "streak",
     rows: leaderboardRows(towerById.get(towerId) ?? []),
   }));
-  const factionIds = new Set(["league", ...factionById.keys()]);
-  const factionBoards = [...factionIds].map((factionId) => ({
+  const factionIds = factionById.size ? [...factionById.keys()] : ["faction"];
+  const factionBoards = factionIds.map((factionId) => ({
     id: factionId,
-    name: factionId.replace(/[-_]/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase()),
+    name: factionId === "faction" ? "Faction standing" : factionId.replace(/[-_]/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase()),
     unit: "pts",
     rows: leaderboardRows(factionById.get(factionId) ?? []),
   }));

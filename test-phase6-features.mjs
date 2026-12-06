@@ -1,7 +1,10 @@
 import assert from "node:assert";
 import WebSocket from "ws";
 
-const BASE_URL = process.env.BASE_URL || "http://127.0.0.1:8082";
+const BASE_URL = process.env.BASE_URL;
+if (!BASE_URL) {
+  throw new Error("Set BASE_URL to an isolated test server; this test creates persistent accounts and characters.");
+}
 const WS_URL = BASE_URL.replace(/^http/, "ws");
 
 async function run() {
@@ -27,7 +30,7 @@ async function run() {
       "Content-Type": "application/json",
       Authorization: `Bearer ${tokenA}`,
     },
-    body: JSON.stringify({ name: "Hero", starter: "Bulbasaur" }),
+    body: JSON.stringify({ name: "Phase 6 Test Hero", starter: "Bulbasaur" }),
   });
   const charData = await charRes.json();
   assert.strictEqual(charRes.status, 200, "Character creation should succeed");
