@@ -930,13 +930,13 @@
 		{
 			"asset": "game.js",
 			"find": "t([`progress`],()=>Z.load(e.progress))",
-			"replace": "t([`progress`],()=>{Z.load(e.progress),ZU.me.badges=Z.progress.badges.length,globalThis.__pfCapBadges=ZU.me.badges,ZU.syncCap()})",
+			"replace": "t([`progress`],()=>{Z.load(e.progress),R?.me&&(R.me.badges=Z.progress.badges.length,globalThis.__pfCapBadges=R.me.badges,R.syncCap())})",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
 			"find": "await Mot(),K7(),DX=kX()",
-			"replace": "ZU.me.badges=Z.progress.badges.length,globalThis.__pfCapBadges=ZU.me.badges,ZU.syncCap(),await Mot(),K7(),DX=kX()",
+			"replace": "R?.me&&(R.me.badges=Z.progress.badges.length,globalThis.__pfCapBadges=R.me.badges,R.syncCap()),await Mot(),K7(),DX=kX()",
 			"expected": 1
 		},
 		{
@@ -1026,7 +1026,7 @@
 		{
 			"asset": "game.js",
 			"find": "var Ict={species:e=>W7(e),types:e=>",
-			"replace": "var Ict={gymCap:()=>ZU.gymCap(Z.progress.badges.length),nextGymCap:()=>ZU.gymCap(Z.progress.badges.length+1),species:e=>W7(e),types:e=>",
+			"replace": "var Ict={gymCap:()=>R.gymCap(Z.progress.badges.length),nextGymCap:()=>R.gymCap(Z.progress.badges.length+1),species:e=>W7(e),types:e=>",
 			"expected": 1
 		},
 		{

@@ -1384,13 +1384,13 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
       {
         asset: "game.js",
         find: loadRestoreMatch[0],
-        replace: `t([\`progress\`],()=>{${loadRestoreMatch[1]}.load(e.progress),${worldStateVar}.me.badges=${loadRestoreMatch[1]}.progress.badges.length,globalThis.__pfCapBadges=${worldStateVar}.me.badges,${worldStateVar}.syncCap()})`,
+        replace: `t([\`progress\`],()=>{${loadRestoreMatch[1]}.load(e.progress),${battleStateVar}?.me&&(${battleStateVar}.me.badges=${loadRestoreMatch[1]}.progress.badges.length,globalThis.__pfCapBadges=${battleStateVar}.me.badges,${battleStateVar}.syncCap())})`,
         expected: 1,
       },
       {
         asset: "game.js",
         find: loadFinishK7Match[0],
-        replace: `${worldStateVar}.me.badges=Z.progress.badges.length,globalThis.__pfCapBadges=${worldStateVar}.me.badges,${worldStateVar}.syncCap(),await Mot(),K7(),DX=kX()`,
+        replace: `${battleStateVar}?.me&&(${battleStateVar}.me.badges=Z.progress.badges.length,globalThis.__pfCapBadges=${battleStateVar}.me.badges,${battleStateVar}.syncCap()),await Mot(),K7(),DX=kX()`,
         expected: 1,
       },
       {
@@ -1480,7 +1480,7 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
       {
         asset: "game.js",
         find: pokeboxHostIctMatch[0],
-        replace: `var Ict={gymCap:()=>${worldStateVar}.gymCap(Z.progress.badges.length),nextGymCap:()=>${worldStateVar}.gymCap(Z.progress.badges.length+1),species:e=>W7(e),types:e=>`,
+        replace: `var Ict={gymCap:()=>${battleStateVar}.gymCap(Z.progress.badges.length),nextGymCap:()=>${battleStateVar}.gymCap(Z.progress.badges.length+1),species:e=>W7(e),types:e=>`,
         expected: 1,
       },
       {

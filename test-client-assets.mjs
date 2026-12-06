@@ -318,6 +318,8 @@ try {
     assert.match(genGame, /main\.gymCapUp/);
     assert.match(genGame, /lvStr\(e\)\{let t=this\.effLv\(e\);return e&&e\.egg===void 0&&e\.level>t\?`\$\{t\} \(\$\{e\.level\}\)`:\`\$\{t\}\`\}/);
     assert.match(genGame, /gymCap:\(\)=>[\w$]+\.gymCap\([\w$]+\.progress\.badges\.length\)/);
+    const regionZoneMatch = genGame.match(/let n=([\w$]+),r=n\?\.spawnOf\.get/);
+    assert.ok(regionZoneMatch && !new RegExp(`\\b${regionZoneMatch[1]}\\.(me|syncCap|gymCap|trueLevel|applyCap)\\b`).test(genGame), "Must bind World methods to World instance, never Region/Zone");
     assert.match(genGame, /menus\.capOverNote/);
     assert.match(genGame, /menus\.capAtNote/);
     assert.match(genAw, /hud\.capOverNote/);
