@@ -1560,8 +1560,8 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
       {
         asset: "game.js",
         find: artLiftBlockMatch[0],
-        replace: (() => {
-          const [, b0V, ileV, S0V, moveV, h0V, underV, qV, placeV, agV, wvV, bieV, pitV, ertV, trtV] = artLiftBlockMatch;
+        replace: (()=>{
+          const [ , b0V, ileV, S0V, moveV, h0V, underV, qV, placeV, agV, wvV, bieV, pitV, ertV, trtV ] = artLiftBlockMatch;
           return `let _lw=r.kind===\`lift\`&&!${qV}&&globalThis.__pfLiftWait===r;if(r.kind===\`lift\`&&!${qV}&&r.lifts?.length){let _lc=r.stop===void 0?${placeV}.key:r.toMap,_ls=${agV}(_lc,${wvV}()),_ln=r.stop??_ls.stop;(_ln<0||!${bieV}(_ls,_ln))&&(globalThis.__pfLiftWait=r,_lw=!0)}if(!(${b0V}(r)?!${ileV}(${S0V}(),r,e,t,${moveV}.moveX,${moveV}.moveY,${h0V})||!${h0V}&&${underV}:!${h0V}&&!o&&!_lw)){if(r.kind===\`lift\`){if(${qV}||!r.lifts?.length){${h0V}=!1,globalThis.__pfLiftWait=null;return}let e=r.stop===void 0?${placeV}.key:r.toMap,t=${agV}(e,${wvV}()),n=r.stop??t.stop,i=r.lifts[n];if(n>=0&&${bieV}(t,n)&&(${h0V}||o||globalThis.__pfLiftWait===r)){globalThis.__pfLiftWait=null;let t=r.stop===void 0?i?{...r,toMap:i.toMap,toX:i.toX,toZ:i.toZ}:null:r;t&&${pitV}({...t,kind:\`stairs\`}).then(()=>{r.stop!==void 0&&${placeV}.key===e&&${ertV}(e)});return}if(!${h0V})return;if(${h0V}=!1,r.stop===void 0){${ertV}(e);return}globalThis.__pfLiftWait=r,${trtV}(e,r.stop)`;
         })(),
         expected: 1,
