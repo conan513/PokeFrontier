@@ -213,6 +213,42 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
   const vleMatch = game.match(/this\.st\?\?\{x:([\w$]+)\(e\.spec\)\[0\],z:\1\(e\.spec\)\[1\]\}/);
   const updaterSpreadMatch = game.match(/,([\w$]+)=6e4,([\w$]+)=8e3,([\w$]+)=class\{build;host;files;spreadMs;/);
   const updaterSiteNewerMatch = game.match(/updater=new ([\w$]+)\(([\w$]+),\{siteNewer:\(\)=>([\w$]+)\(\),held:/);
+  // Gym Leader level cap & origLevel anchors
+  const namesI18nVarMatch = names.match(/from"\.\/src\.js";import\{[^}]*\bu as ([\w$]+)[^}]*\}from"\.\/i18n\.js"/);
+  const worldLevelFieldMatch = names.match(/maxHp=new Float32Array\(([\w$]+)\)\.fill\(100\);level=new Uint8Array\(\1\)\.fill\(5\);/);
+  const spawnResetOrigMatch = names.match(/this\.edges\.clear\(a\),this\.ownLevel\.delete\(a\),/);
+  const towerLevelOfMatch = names.match(/levelOf\(e\)\{return this\.levels\.get\(e\)\?\?this\.w\.ownLevel\.get\(e\)\?\?this\.w\.level\[e\]\}/);
+  const wildCatchPushMatch = names.match(/this\.lies\[n\]=0,this\.owner\[n\]=r\.actor,this\.ai\[n\]=5,r\.party\.push\(n\),this\.hp\[n\]=this\.maxHp\[n\],this\.stun\[n\]=0,this\.cure\(n\),/);
+  const candyFnMatch = names.match(/candy\(e\)\{return!this\.alive\[e\]\|\|this\.dying\[e\]\|\|this\.breed\.isEgg\(e\)\?!1:this\.level\[e\]>=100\?this\.evolveTo\[e\]\|\|!this\.evolutionNow\(e,!0\)\?!1:\(this\.serverDecides\|\|\(this\.evoStop\[e\]=0,this\.settleEvolution\(e\)\),!0\):\(this\.grant\(e,Math\.max\(1,([\w$]+)\(this\.level\[e\]\+1,this\.rateOf\(e\)\)-this\.exp\[e\]\)\),!0\)\}/);
+  const rareCandyMsgMatch = names.match(/if\(n===`rareCandy`\)return e\.candy\(t\)\?null:e\.fainted\(t\)\?([\w$]+)\.down:e\.level\[t\]>=100\?\1\.maxLevel:\1\.nothing;/);
+  const grantLoopMatch = names.match(/let r=this\.rateOf\(e\),i=this\.level\[e\],a=!1;for\(;this\.level\[e\]<100&&this\.exp\[e\]>=([\w$]+)\(this\.level\[e\]\+1,r\);/);
+  const grantEndMatch = names.match(/a\?this\.afterLevels\(e,i\):this\.level\[e\]>=100&&\(this\.evoStop\[e\]=0,this\.settleEvolution\(e\)\)/);
+  const moveSerializeLevelMatch = game.match(/national:([\w$]+)\.keptKind\(e\)-2,level:\1\.level\[e\],exp:\1\.exp\[e\],/);
+  const moveRestoreCondMatch = game.match(/([\w$]+)\.setCondition\(o,e\.cond\)\}\),([\w$]+\.bike\.owned=)/);
+  const loadRestoreMatch = game.match(/t\(\[`progress`\],\(\)=>([\w$]+)\.load\(e\.progress\)\)/);
+  const loadFinishK7Match = game.match(/await Mot\(\),K7\(\),DX=kX\(\)/);
+  const d6AttachMatch = game.match(/([\w$]+)\.owner\[n\]=0,\1\.inBall\[n\]=1,\1\.party\.splice\(Math\.min\(t,\1\.party\.length\),0,n\),([\w$]+)\.set\(n,e\.uid,e\.how,e\),/);
+  const wxAttachMatch = game.match(/([\w$]+)\.owner\[o\]=0,\1\.party\.push\(o\),\1\.inBall\[o\]=1,([\w$]+)\.set\(o,a\.uid,a\.how,a\),/);
+  const catchCameMatch = game.match(/([\w$]+)\.came\(e\.actor,`caught`,([\w$]+)\(([\w$]+)\.level\[e\.actor\],e\.ball\)\)/);
+  const tickBadgesMatch = game.match(/([\w$]+)\.me\.tid=([\w$]+)\(\),\1\.me\.badges=([\w$]+)\.progress\.badges\.length;/);
+  const partyExpFracMatch = game.match(/\[o,s\]=e\.expRange\(n\),c=s>o\?\(e\.exp\[n\]-o\)\/\(s-o\):1,/);
+  const partySummaryLvMatch = game.match(/\$\{([\w$]+)\(`menus\.lv`,`Lv \{n\}`,\{n:e\.level\[n\]\}\)\}/);
+  const partySummaryExpMatch = game.match(/\$\{e\.level\[n\]>=100\?([\w$]+)\(`menus\.max`,`max`\):\1\(`menus\.toNext`,`\{n\} to next`,\{n:Math\.ceil\(s-e\.exp\[n\]\)\}\)\}/);
+  const pokeboxClassHeadMatch = game.match(/statsOf\(e\)\{return this\.h\.stats\(e\.national,e\.level,([\w$]+)\(e\),([\w$]+)\(e\),([\w$]+)\(e\),([\w$]+)\(e\)\)\}/);
+  const pokeboxAvgLvMatch = game.match(/partyBanner\(e\)\{let t=e\.length\?Math\.round\(e\.reduce\(\(e,t\)=>e\+t\.level,0\)\/e\.length\):0,/);
+  const pokeboxCardLvMatch = game.match(/<span class="lv">\$\{j\(A\(`pokebox\.levelShort`,`Lv\. \{n\}`,\{n:e\.level\}\)\)\}<\/span>\s*<span class="pkb-hp">/);
+  const pokeboxGridLvMatch = game.match(/<span class="lv">\$\{j\(A\(`pokebox\.levelShort`,`Lv\. \{n\}`,\{n:e\.level\}\)\)\}<\/span>\s*<\/button>/);
+  const pokeboxDetailLvMatch = game.match(/<span class="pkb-ty" style="background:#e4e2dc;color:#1b1c18">\$\{j\(A\(`pokebox\.levelShort`,`Lv\. \{n\}`,\{n:e\.level\}\)\)\}<\/span>/);
+  const pokeboxSlotLvMatch = game.match(/A\(`pokebox\.slotLevel`,`Slot \{n\} · Lv\. \{level\}`,\{n:t\+1,level:e\.level\}\)/);
+  const pokeboxSwapLvMatch = game.match(/<small>\$\{j\(A\(`pokebox\.levelShort`,`Lv\. \{n\}`,\{n:e\.level\}\)\)\}\$\{typeof e\.item/);
+  const pokeboxHostIctMatch = game.match(/var Ict=\{species:e=>W7\(e\),types:e=>/);
+  const pokeboxViewerQctMatch = game.match(/Qct=new Nl\(\{\.\.\.Ict,menus:U,/);
+  const awHudLvMatch = aw.match(/<span class="lv"><small>\$\{R\(`hud\.lv`,`Lv`\)\}<\/small>\$\{t\.level\[n\]\}<\/span>/);
+  const awCardL8Match = aw.match(/function L8\(e,t\)\{let n=e\.world\(\),r=n\.kind\[t\]-2;return\{dex:r,name:e\.name\(t\),species:e\.species\?\.\(r\)\?\?e\.name\(t\),level:n\.level\[t\],/);
+  const awCardKreMatch = aw.match(/function Kre\(e,t,n,r\)\{let i=e\.world\(\),a=e\.species\?\.\(t\)\?\?``;return\{dex:t,name:r\.nick\|\|a,species:a,level:n,shiny:!!r\.shiny,\.\.\.r\.crystal\?\{crystal:!0\}:\{\},gender:r\.gender\?\?0,nature:([\w$]+)\[r\.nature\]\?\.name\?\?``,ability:i\.abil\.idFor\(t,r\.abil\?\?-1,r\.nature\),types:\[\.\.\.new Set\(i\.speciesTypes\.get\(t\)\?\?\[\]\)\],stats:([\w$]+)\(i,i\.speciesStats\(t\),n,/);
+  const awCardHeaderZ8Match = aw.match(/<span class="lv"><small>\$\{([\w$]+)\(`hud\.lv`,`Lv`\)\}<\/small>\$\{t\.level\}<\/span>/);
+  const awPopExpMatch = aw.match(/\[u,d\]=n\.expRange\(t\),f=d>u\?\(n\.exp\[t\]-u\)\/\(d-u\):1;/);
+  const awPopExpTextMatch = aw.match(/\$\{i>=100\?([\w$]+)\(`hud\.max`,`max`\):\1\(`hud\.toNext`,`\{n\} to next`,\{n:Math\.ceil\(d-n\.exp\[t\]\)\}\)\}/);
 
   // Detect any quest pickup items buried/cliffed by an older baked `world-<region>.json` overlay
   const staleWorldBoxes = { "world-mt-silver": [[682, 735, 679, 730]] };
@@ -300,6 +336,10 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
     hzCapMatch, escFnMatch, frameWriteMatch, frameReadMatch, peekedMatch, phoneMapSpotMatch, campfireHealMatch, downHelpMatch,
     loadNewsMatch,
     awCrowdAtlasHeightMatch, awJ9Match, aheadZoneMatch, fltEditsMatch, gameMjMatch, namesJpMatch, namesFileTextMatch, tcSkillsDetMatch, telemetryIntervalMatch, musicPrefetchMatch, epicWhereMatch, epicRoomPinMatch, epicRoomPinTailMatch, uxIndoorMatch, noteIndoorMatch, v0eBeaconsMatch, v0eStepGlintMatch, npcArrMatch, daFnMatch, epicPartRetryMatch, towerMirrorMatch, towerWonMatch, bossJoinMatch, vleMatch, updaterSpreadMatch, updaterSiteNewerMatch,
+    namesI18nVarMatch, worldLevelFieldMatch, spawnResetOrigMatch, towerLevelOfMatch, wildCatchPushMatch, candyFnMatch, rareCandyMsgMatch, grantLoopMatch, grantEndMatch,
+    moveSerializeLevelMatch, moveRestoreCondMatch, loadRestoreMatch, loadFinishK7Match, d6AttachMatch, wxAttachMatch, catchCameMatch, tickBadgesMatch,
+    partyExpFracMatch, partySummaryLvMatch, partySummaryExpMatch, pokeboxClassHeadMatch, pokeboxAvgLvMatch, pokeboxCardLvMatch, pokeboxGridLvMatch, pokeboxDetailLvMatch, pokeboxSlotLvMatch, pokeboxSwapLvMatch, pokeboxHostIctMatch, pokeboxViewerQctMatch,
+    awHudLvMatch, awCardL8Match, awCardKreMatch, awCardHeaderZ8Match, awPopExpMatch, awPopExpTextMatch,
   }).filter(([, v]) => !v).map(([k]) => k);
   if (missingGame.length) {
     throw new Error(`Could not detect game.js anchors for legacy-client-features: ${missingGame.join(", ")}`);
@@ -593,8 +633,57 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
       {
         asset: grantAsset,
         find: grantFind,
-        // Remove serverDecides gate so offline XP always flows.
-        replace: "grant(e,t){if(this.breed.isEgg(e))return;let n=Math.round(t*this.held.expMul(e));",
+        // Remove serverDecides gate so offline XP always flows and enforce Gym Leader level cap.
+        replace: `grant(e,t){if(this.breed.isEgg(e))return;let _cap=this.capForActor(e),_rt=this.rateOf(e);if(_cap<100){let _mx=Math.max(${candyFnMatch[1]}(_cap,_rt),${candyFnMatch[1]}(_cap+1,_rt)-1);if(this.origLevel[e]>_cap)return;if(this.level[e]>=_cap&&this.exp[e]>=_mx){this.exp[e]=_mx;return}}let n=Math.round(t*this.held.expMul(e));if(_cap<100&&!this.origLevel[e]){let _mx=Math.max(${candyFnMatch[1]}(_cap,_rt),${candyFnMatch[1]}(_cap+1,_rt)-1);if(this.exp[e]+n>_mx)n=Math.max(0,_mx-this.exp[e]);if(n<=0&&this.level[e]>=_cap)return}`,
+        expected: 1,
+      },
+      // Gym Leader level cap & original level tracking in World (names.js)
+      {
+        asset: "names.js",
+        find: worldLevelFieldMatch[0],
+        replace: `maxHp=new Float32Array(${worldLevelFieldMatch[1]}).fill(100);level=new Uint8Array(${worldLevelFieldMatch[1]}).fill(5);origLevel=new Uint8Array(${worldLevelFieldMatch[1]});gymCap(e=this.me?.badges??0){let t=Math.max(0,e|0);return t>=8?100:[10,15,28,34,40,47,53,59][t]}capForActor(e){return this.serverDecides||!this.me||e<0||this.owner[e]!==this.me.actor||!this.me.party.includes(e)||this.ownLevel.has(e)||this.me.dueling||this.tower?.holds?.(e)?100:this.gymCap(this.me.badges)}trueLevel(e){return this.origLevel[e]>0?this.origLevel[e]:(this.ownLevel.get(e)??this.level[e])}applyCap(e,t=this.gymCap(this.me?.badges??0)){if(e<0||!this.alive[e]||this.breed?.isEgg(e)||this.ownLevel.has(e)||this.me?.dueling||this.tower?.holds?.(e))return!1;let n=this.origLevel[e]>0?this.origLevel[e]:this.level[e];this.origLevel[e]=n>t?n:0;let r=Math.min(n,t);if(this.level[e]===r)return!1;let i=this.maxHp[e]>0?this.hp[e]/this.maxHp[e]:1;return this.level[e]=r,this.maxHp[e]=this.hpFor(e),this.hp[e]=this.fainted(e)?0:Math.max(1,Math.min(this.maxHp[e],Math.round(this.maxHp[e]*i))),!0}syncCap(e=this.me){if(!e||e!==this.me||this.serverDecides||e.dueling)return[];let t=this.gymCap(e.badges),n=[];for(let r of e.party)this.applyCap(r,t)&&n.push(r);return n}`,
+        expected: 1,
+      },
+      {
+        asset: "names.js",
+        find: spawnResetOrigMatch[0],
+        replace: `${spawnResetOrigMatch[0]}this.origLevel[a]=0,`,
+        expected: 1,
+      },
+      {
+        asset: "names.js",
+        find: towerLevelOfMatch[0],
+        replace: `levelOf(e){return this.w.origLevel[e]>0?this.w.origLevel[e]:(this.levels.get(e)??this.w.ownLevel.get(e)??this.w.level[e])}`,
+        expected: 1,
+      },
+      {
+        asset: "names.js",
+        find: wildCatchPushMatch[0],
+        replace: `${wildCatchPushMatch[0]}r===this.me&&this.applyCap(n),`,
+        expected: 1,
+      },
+      {
+        asset: "names.js",
+        find: candyFnMatch[0],
+        replace: `candy(e){let _c=this.capForActor(e);return!this.alive[e]||this.dying[e]||this.breed.isEgg(e)?!1:this.level[e]>=100?this.evolveTo[e]||!this.evolutionNow(e,!0)?!1:(this.serverDecides||(this.evoStop[e]=0,this.settleEvolution(e)),!0):this.level[e]>=_c?!1:(this.grant(e,Math.max(1,${candyFnMatch[1]}(this.level[e]+1,this.rateOf(e))-this.exp[e])),!0)}`,
+        expected: 1,
+      },
+      {
+        asset: "names.js",
+        find: rareCandyMsgMatch[0],
+        replace: `if(n===\`rareCandy\`)return e.candy(t)?null:e.fainted(t)?${rareCandyMsgMatch[1]}.down:e.level[t]>=100?${rareCandyMsgMatch[1]}.maxLevel:e.capForActor&&e.level[t]>=e.capForActor(t)?${namesI18nVarMatch[1]}(\`bag.gymCapReached\`,\`Can’t raise level above the Gym Leader cap (Lv {cap}).\`,{cap:e.capForActor(t)}):${rareCandyMsgMatch[1]}.nothing;`,
+        expected: 1,
+      },
+      {
+        asset: "names.js",
+        find: grantLoopMatch[0],
+        replace: `let r=this.rateOf(e),i=this.level[e],a=!1,_gCap=this.capForActor(e);for(;this.level[e]<_gCap&&this.exp[e]>=${grantLoopMatch[1]}(this.level[e]+1,r);`,
+        expected: 1,
+      },
+      {
+        asset: "names.js",
+        find: grantEndMatch[0],
+        replace: `_gCap<100&&this.level[e]>=_gCap&&!this.origLevel[e]&&(this.exp[e]=Math.min(this.exp[e],Math.max(${grantLoopMatch[1]}(_gCap,r),${grantLoopMatch[1]}(_gCap+1,r)-1))),a?this.afterLevels(e,i):this.level[e]>=100&&(this.evoStop[e]=0,this.settleEvolution(e))`,
         expected: 1,
       },
       {
@@ -1281,6 +1370,163 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
         replace: `${audioVisMatch[1]}()&&document.addEventListener(\`visibilitychange\`,()=>void(document.hidden?e.suspend():(!navigator.userActivation||navigator.userActivation.hasBeenActive)&&e.resume()).catch(()=>{}))`,
         expected: 1,
       }] : []),
+      // Gym cap persistence, badge-unlock restoration, and UI "(origLevel)" display
+      {
+        asset: "game.js",
+        find: moveSerializeLevelMatch[0],
+        replace: `national:${moveSerializeLevelMatch[1]}.keptKind(e)-2,level:${moveSerializeLevelMatch[1]}.trueLevel(e),exp:${moveSerializeLevelMatch[1]}.exp[e],`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: moveRestoreCondMatch[0],
+        replace: `${moveRestoreCondMatch[1]}.setCondition(o,e.cond)}),${moveRestoreCondMatch[1]}.me.badges=Z.progress.badges.length,globalThis.__pfCapBadges=${moveRestoreCondMatch[1]}.me.badges,${moveRestoreCondMatch[1]}.syncCap(),${moveRestoreCondMatch[2]}`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: loadRestoreMatch[0],
+        replace: `t([\`progress\`],()=>{${loadRestoreMatch[1]}.load(e.progress),${worldStateVar}.me.badges=${loadRestoreMatch[1]}.progress.badges.length,globalThis.__pfCapBadges=${worldStateVar}.me.badges,${worldStateVar}.syncCap()})`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: loadFinishK7Match[0],
+        replace: `${worldStateVar}.me.badges=Z.progress.badges.length,globalThis.__pfCapBadges=${worldStateVar}.me.badges,${worldStateVar}.syncCap(),await Mot(),K7(),DX=kX()`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: d6AttachMatch[0],
+        replace: `${d6AttachMatch[1]}.owner[n]=0,${d6AttachMatch[1]}.inBall[n]=1,${d6AttachMatch[1]}.party.splice(Math.min(t,${d6AttachMatch[1]}.party.length),0,n),${d6AttachMatch[1]}.me.badges=Z.progress.badges.length,${d6AttachMatch[1]}.applyCap(n),${d6AttachMatch[2]}.set(n,e.uid,e.how,e),`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: wxAttachMatch[0],
+        replace: `${wxAttachMatch[1]}.owner[o]=0,${wxAttachMatch[1]}.party.push(o),${wxAttachMatch[1]}.inBall[o]=1,${wxAttachMatch[1]}.me.badges=Z.progress.badges.length,${wxAttachMatch[1]}.applyCap(o),${wxAttachMatch[2]}.set(o,a.uid,a.how,a),`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: catchCameMatch[0],
+        replace: `${catchCameMatch[1]}.came(e.actor,\`caught\`,${catchCameMatch[2]}(${catchCameMatch[3]}.trueLevel(e.actor),e.ball))`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: tickBadgesMatch[0],
+        replace: `${tickBadgesMatch[1]}.me.tid=${tickBadgesMatch[2]}(),(()=>{let _b=${tickBadgesMatch[3]}.progress.badges.length;${tickBadgesMatch[1]}.me.badges=_b;if(globalThis.__pfCapBadges===void 0)globalThis.__pfCapBadges=_b;let _c=${tickBadgesMatch[1]}.syncCap();if(_b!==globalThis.__pfCapBadges){let _p=globalThis.__pfCapBadges;globalThis.__pfCapBadges=_b;let _cap=${tickBadgesMatch[1]}.gymCap(_b);if(_b>_p){K7(),${menusVar}.which&&${menusVar}.refresh(),${noticeFn}(${i18nFn}(_cap>=100?\`main.gymCapMax\`:\`main.gymCapUp\`,_cap>=100?\`All Gym caps cleared! Pokémon can now level up to Lv 100.\`:\`Gym cap raised to Lv {cap}! Party levels restored up to Lv {cap}.\`,{cap:_cap}))}else _c.length&&K7()}else _c.length&&K7()})();`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: partyExpFracMatch[0],
+        replace: `[o,s]=e.expRange(n),c=s>o?Math.min(1,Math.max(0,(e.exp[n]-o)/(s-o))):1,`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: partySummaryLvMatch[0],
+        replace: `\${${partySummaryLvMatch[1]}(\`menus.lv\`,\`Lv {n}\`,{n:e.origLevel?.[n]>e.level[n]?\`\${e.level[n]} (\${e.origLevel[n]})\`:e.level[n]})}`,
+        expected: 2,
+      },
+      {
+        asset: "game.js",
+        find: partySummaryExpMatch[0],
+        replace: `\${e.level[n]>=100?${partySummaryExpMatch[1]}(\`menus.max\`,\`max\`):e.origLevel?.[n]>e.level[n]||e.capForActor?.(n)<100&&e.level[n]>=e.capForActor(n)&&Math.ceil(s-e.exp[n])<=1?${partySummaryExpMatch[1]}(\`menus.cap\`,\`cap (Lv {n})\`,{n:e.capForActor(n)}):${partySummaryExpMatch[1]}(\`menus.toNext\`,\`{n} to next\`,{n:Math.ceil(s-e.exp[n])})}`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: pokeboxClassHeadMatch[0],
+        replace: `gymCap(){return this.h.gymCap?.()??100}effLv(e){return e&&e.egg===void 0?Math.min(e.level,this.gymCap()):e?.level??1}lvStr(e){let t=this.effLv(e);return e&&e.egg===void 0&&e.level>t?\`\${t} (\${e.level})\`:\`\${t}\`}statsOf(e){return this.h.stats(e.national,this.effLv(e),${pokeboxClassHeadMatch[1]}(e),${pokeboxClassHeadMatch[2]}(e),${pokeboxClassHeadMatch[3]}(e),${pokeboxClassHeadMatch[4]}(e))}`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: pokeboxAvgLvMatch[0],
+        replace: `partyBanner(e){let t=e.length?Math.round(e.reduce((e,t)=>e+this.effLv(t),0)/e.length):0,`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: pokeboxCardLvMatch[0],
+        replace: pokeboxCardLvMatch[0].replace("{n:e.level}", "{n:this.lvStr(e)}"),
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: pokeboxGridLvMatch[0],
+        replace: pokeboxGridLvMatch[0].replace("{n:e.level}", "{n:this.lvStr(e)}"),
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: pokeboxDetailLvMatch[0],
+        replace: pokeboxDetailLvMatch[0].replace("{n:e.level}", "{n:this.lvStr(e)}"),
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: pokeboxSlotLvMatch[0],
+        replace: `A(\`pokebox.slotLevel\`,\`Slot {n} · Lv. {level}\`,{n:t+1,level:this.lvStr(e)})`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: pokeboxSwapLvMatch[0],
+        replace: pokeboxSwapLvMatch[0].replace("{n:e.level}", "{n:this.lvStr(e)}"),
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: pokeboxHostIctMatch[0],
+        replace: `var Ict={gymCap:()=>${worldStateVar}.gymCap(Z.progress.badges.length),species:e=>W7(e),types:e=>`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: pokeboxViewerQctMatch[0],
+        replace: `${pokeboxViewerQctMatch[0]}gymCap:()=>100,`,
+        expected: 1,
+      },
+      {
+        asset: "authoredworld.js",
+        find: awHudLvMatch[0],
+        replace: `<span class="lv"><small>\${R(\`hud.lv\`,\`Lv\`)}</small>\${t.level[n]}\${t.origLevel?.[n]>t.level[n]?\` (\${t.origLevel[n]})\`:\`\`}</span>`,
+        expected: 1,
+      },
+      {
+        asset: "authoredworld.js",
+        find: awCardL8Match[0],
+        replace: `${awCardL8Match[0]}...n.origLevel?.[t]>n.level[t]?{origLevel:n.origLevel[t]}:{},`,
+        expected: 1,
+      },
+      {
+        asset: "authoredworld.js",
+        find: awCardKreMatch[0],
+        replace: `function Kre(e,t,n,r){let i=e.world(),a=e.species?.(t)??\`\`,_c=i?.gymCap?Math.min(n,i.gymCap(i.me?.badges??0)):n;return{dex:t,name:r.nick||a,species:a,level:_c,...n>_c?{origLevel:n}:{},shiny:!!r.shiny,...r.crystal?{crystal:!0}:{},gender:r.gender??0,nature:${awCardKreMatch[1]}[r.nature]?.name??\`\`,ability:i.abil.idFor(t,r.abil??-1,r.nature),types:[...new Set(i.speciesTypes.get(t)??[])],stats:${awCardKreMatch[2]}(i,i.speciesStats(t),_c,`,
+        expected: 1,
+      },
+      {
+        asset: "authoredworld.js",
+        find: awCardHeaderZ8Match[0],
+        replace: `<span class="lv"><small>\${${awCardHeaderZ8Match[1]}(\`hud.lv\`,\`Lv\`)}</small>\${t.level}\${t.origLevel>t.level?\` (\${t.origLevel})\`:\`\`}</span>`,
+        expected: 1,
+      },
+      {
+        asset: "authoredworld.js",
+        find: awPopExpMatch[0],
+        replace: `[u,d]=n.expRange(t),f=d>u?Math.min(1,Math.max(0,(n.exp[t]-u)/(d-u))):1;`,
+        expected: 1,
+      },
+      {
+        asset: "authoredworld.js",
+        find: awPopExpTextMatch[0],
+        replace: `\${i>=100?${awPopExpTextMatch[1]}(\`hud.max\`,\`max\`):n.origLevel?.[t]>i||n.capForActor?.(t)<100&&i>=n.capForActor(t)&&Math.ceil(d-n.exp[t])<=1?${awPopExpTextMatch[1]}(\`hud.cap\`,\`cap\`):${awPopExpTextMatch[1]}(\`hud.toNext\`,\`{n} to next\`,{n:Math.ceil(d-n.exp[t])})}`,
+        expected: 1,
+      },
     ],
   };
 

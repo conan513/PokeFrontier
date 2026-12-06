@@ -240,7 +240,55 @@
 		{
 			"asset": "names.js",
 			"find": "grant(e,t){if(this.serverDecides||this.breed.isEgg(e))return;let n=Math.round(t*this.held.expMul(e));",
-			"replace": "grant(e,t){if(this.breed.isEgg(e))return;let n=Math.round(t*this.held.expMul(e));",
+			"replace": "grant(e,t){if(this.breed.isEgg(e))return;let _cap=this.capForActor(e),_rt=this.rateOf(e);if(_cap<100){let _mx=Math.max(L8(_cap,_rt),L8(_cap+1,_rt)-1);if(this.origLevel[e]>_cap)return;if(this.level[e]>=_cap&&this.exp[e]>=_mx){this.exp[e]=_mx;return}}let n=Math.round(t*this.held.expMul(e));if(_cap<100&&!this.origLevel[e]){let _mx=Math.max(L8(_cap,_rt),L8(_cap+1,_rt)-1);if(this.exp[e]+n>_mx)n=Math.max(0,_mx-this.exp[e]);if(n<=0&&this.level[e]>=_cap)return}",
+			"expected": 1
+		},
+		{
+			"asset": "names.js",
+			"find": "maxHp=new Float32Array(Z).fill(100);level=new Uint8Array(Z).fill(5);",
+			"replace": "maxHp=new Float32Array(Z).fill(100);level=new Uint8Array(Z).fill(5);origLevel=new Uint8Array(Z);gymCap(e=this.me?.badges??0){let t=Math.max(0,e|0);return t>=8?100:[10,15,28,34,40,47,53,59][t]}capForActor(e){return this.serverDecides||!this.me||e<0||this.owner[e]!==this.me.actor||!this.me.party.includes(e)||this.ownLevel.has(e)||this.me.dueling||this.tower?.holds?.(e)?100:this.gymCap(this.me.badges)}trueLevel(e){return this.origLevel[e]>0?this.origLevel[e]:(this.ownLevel.get(e)??this.level[e])}applyCap(e,t=this.gymCap(this.me?.badges??0)){if(e<0||!this.alive[e]||this.breed?.isEgg(e)||this.ownLevel.has(e)||this.me?.dueling||this.tower?.holds?.(e))return!1;let n=this.origLevel[e]>0?this.origLevel[e]:this.level[e];this.origLevel[e]=n>t?n:0;let r=Math.min(n,t);if(this.level[e]===r)return!1;let i=this.maxHp[e]>0?this.hp[e]/this.maxHp[e]:1;return this.level[e]=r,this.maxHp[e]=this.hpFor(e),this.hp[e]=this.fainted(e)?0:Math.max(1,Math.min(this.maxHp[e],Math.round(this.maxHp[e]*i))),!0}syncCap(e=this.me){if(!e||e!==this.me||this.serverDecides||e.dueling)return[];let t=this.gymCap(e.badges),n=[];for(let r of e.party)this.applyCap(r,t)&&n.push(r);return n}",
+			"expected": 1
+		},
+		{
+			"asset": "names.js",
+			"find": "this.edges.clear(a),this.ownLevel.delete(a),",
+			"replace": "this.edges.clear(a),this.ownLevel.delete(a),this.origLevel[a]=0,",
+			"expected": 1
+		},
+		{
+			"asset": "names.js",
+			"find": "levelOf(e){return this.levels.get(e)??this.w.ownLevel.get(e)??this.w.level[e]}",
+			"replace": "levelOf(e){return this.w.origLevel[e]>0?this.w.origLevel[e]:(this.levels.get(e)??this.w.ownLevel.get(e)??this.w.level[e])}",
+			"expected": 1
+		},
+		{
+			"asset": "names.js",
+			"find": "this.lies[n]=0,this.owner[n]=r.actor,this.ai[n]=5,r.party.push(n),this.hp[n]=this.maxHp[n],this.stun[n]=0,this.cure(n),",
+			"replace": "this.lies[n]=0,this.owner[n]=r.actor,this.ai[n]=5,r.party.push(n),this.hp[n]=this.maxHp[n],this.stun[n]=0,this.cure(n),r===this.me&&this.applyCap(n),",
+			"expected": 1
+		},
+		{
+			"asset": "names.js",
+			"find": "candy(e){return!this.alive[e]||this.dying[e]||this.breed.isEgg(e)?!1:this.level[e]>=100?this.evolveTo[e]||!this.evolutionNow(e,!0)?!1:(this.serverDecides||(this.evoStop[e]=0,this.settleEvolution(e)),!0):(this.grant(e,Math.max(1,L8(this.level[e]+1,this.rateOf(e))-this.exp[e])),!0)}",
+			"replace": "candy(e){let _c=this.capForActor(e);return!this.alive[e]||this.dying[e]||this.breed.isEgg(e)?!1:this.level[e]>=100?this.evolveTo[e]||!this.evolutionNow(e,!0)?!1:(this.serverDecides||(this.evoStop[e]=0,this.settleEvolution(e)),!0):this.level[e]>=_c?!1:(this.grant(e,Math.max(1,L8(this.level[e]+1,this.rateOf(e))-this.exp[e])),!0)}",
+			"expected": 1
+		},
+		{
+			"asset": "names.js",
+			"find": "if(n===`rareCandy`)return e.candy(t)?null:e.fainted(t)?g8.down:e.level[t]>=100?g8.maxLevel:g8.nothing;",
+			"replace": "if(n===`rareCandy`)return e.candy(t)?null:e.fainted(t)?g8.down:e.level[t]>=100?g8.maxLevel:e.capForActor&&e.level[t]>=e.capForActor(t)?M(`bag.gymCapReached`,`Can’t raise level above the Gym Leader cap (Lv {cap}).`,{cap:e.capForActor(t)}):g8.nothing;",
+			"expected": 1
+		},
+		{
+			"asset": "names.js",
+			"find": "let r=this.rateOf(e),i=this.level[e],a=!1;for(;this.level[e]<100&&this.exp[e]>=L8(this.level[e]+1,r);",
+			"replace": "let r=this.rateOf(e),i=this.level[e],a=!1,_gCap=this.capForActor(e);for(;this.level[e]<_gCap&&this.exp[e]>=L8(this.level[e]+1,r);",
+			"expected": 1
+		},
+		{
+			"asset": "names.js",
+			"find": "a?this.afterLevels(e,i):this.level[e]>=100&&(this.evoStop[e]=0,this.settleEvolution(e))",
+			"replace": "_gCap<100&&this.level[e]>=_gCap&&!this.origLevel[e]&&(this.exp[e]=Math.min(this.exp[e],Math.max(L8(_gCap,r),L8(_gCap+1,r)-1))),a?this.afterLevels(e,i):this.level[e]>=100&&(this.evoStop[e]=0,this.settleEvolution(e))",
 			"expected": 1
 		},
 		{
@@ -865,6 +913,162 @@
 			"asset": "game.js",
 			"find": "LS()&&document.addEventListener(`visibilitychange`,()=>void(document.hidden?e.suspend():e.resume()).catch(()=>{}))",
 			"replace": "LS()&&document.addEventListener(`visibilitychange`,()=>void(document.hidden?e.suspend():(!navigator.userActivation||navigator.userActivation.hasBeenActive)&&e.resume()).catch(()=>{}))",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "national:R.keptKind(e)-2,level:R.level[e],exp:R.exp[e],",
+			"replace": "national:R.keptKind(e)-2,level:R.trueLevel(e),exp:R.exp[e],",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "R.setCondition(o,e.cond)}),R.bike.owned=",
+			"replace": "R.setCondition(o,e.cond)}),R.me.badges=Z.progress.badges.length,globalThis.__pfCapBadges=R.me.badges,R.syncCap(),R.bike.owned=",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "t([`progress`],()=>Z.load(e.progress))",
+			"replace": "t([`progress`],()=>{Z.load(e.progress),ZU.me.badges=Z.progress.badges.length,globalThis.__pfCapBadges=ZU.me.badges,ZU.syncCap()})",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "await Mot(),K7(),DX=kX()",
+			"replace": "ZU.me.badges=Z.progress.badges.length,globalThis.__pfCapBadges=ZU.me.badges,ZU.syncCap(),await Mot(),K7(),DX=kX()",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "R.owner[n]=0,R.inBall[n]=1,R.party.splice(Math.min(t,R.party.length),0,n),A1.set(n,e.uid,e.how,e),",
+			"replace": "R.owner[n]=0,R.inBall[n]=1,R.party.splice(Math.min(t,R.party.length),0,n),R.me.badges=Z.progress.badges.length,R.applyCap(n),A1.set(n,e.uid,e.how,e),",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "R.owner[o]=0,R.party.push(o),R.inBall[o]=1,A1.set(o,a.uid,a.how,a),",
+			"replace": "R.owner[o]=0,R.party.push(o),R.inBall[o]=1,R.me.badges=Z.progress.badges.length,R.applyCap(o),A1.set(o,a.uid,a.how,a),",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "A1.came(e.actor,`caught`,D4(R.level[e.actor],e.ball))",
+			"replace": "A1.came(e.actor,`caught`,D4(R.trueLevel(e.actor),e.ball))",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "R.me.tid=k1(),R.me.badges=Z.progress.badges.length;",
+			"replace": "R.me.tid=k1(),(()=>{let _b=Z.progress.badges.length;R.me.badges=_b;if(globalThis.__pfCapBadges===void 0)globalThis.__pfCapBadges=_b;let _c=R.syncCap();if(_b!==globalThis.__pfCapBadges){let _p=globalThis.__pfCapBadges;globalThis.__pfCapBadges=_b;let _cap=R.gymCap(_b);if(_b>_p){K7(),U.which&&U.refresh(),dG(A(_cap>=100?`main.gymCapMax`:`main.gymCapUp`,_cap>=100?`All Gym caps cleared! Pokémon can now level up to Lv 100.`:`Gym cap raised to Lv {cap}! Party levels restored up to Lv {cap}.`,{cap:_cap}))}else _c.length&&K7()}else _c.length&&K7()})();",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "[o,s]=e.expRange(n),c=s>o?(e.exp[n]-o)/(s-o):1,",
+			"replace": "[o,s]=e.expRange(n),c=s>o?Math.min(1,Math.max(0,(e.exp[n]-o)/(s-o))):1,",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "${A(`menus.lv`,`Lv {n}`,{n:e.level[n]})}",
+			"replace": "${A(`menus.lv`,`Lv {n}`,{n:e.origLevel?.[n]>e.level[n]?`${e.level[n]} (${e.origLevel[n]})`:e.level[n]})}",
+			"expected": 2
+		},
+		{
+			"asset": "game.js",
+			"find": "${e.level[n]>=100?A(`menus.max`,`max`):A(`menus.toNext`,`{n} to next`,{n:Math.ceil(s-e.exp[n])})}",
+			"replace": "${e.level[n]>=100?A(`menus.max`,`max`):e.origLevel?.[n]>e.level[n]||e.capForActor?.(n)<100&&e.level[n]>=e.capForActor(n)&&Math.ceil(s-e.exp[n])<=1?A(`menus.cap`,`cap (Lv {n})`,{n:e.capForActor(n)}):A(`menus.toNext`,`{n} to next`,{n:Math.ceil(s-e.exp[n])})}",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "statsOf(e){return this.h.stats(e.national,e.level,cWe(e),lWe(e),kk(e),uWe(e))}",
+			"replace": "gymCap(){return this.h.gymCap?.()??100}effLv(e){return e&&e.egg===void 0?Math.min(e.level,this.gymCap()):e?.level??1}lvStr(e){let t=this.effLv(e);return e&&e.egg===void 0&&e.level>t?`${t} (${e.level})`:`${t}`}statsOf(e){return this.h.stats(e.national,this.effLv(e),cWe(e),lWe(e),kk(e),uWe(e))}",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "partyBanner(e){let t=e.length?Math.round(e.reduce((e,t)=>e+t.level,0)/e.length):0,",
+			"replace": "partyBanner(e){let t=e.length?Math.round(e.reduce((e,t)=>e+this.effLv(t),0)/e.length):0,",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "<span class=\"lv\">${j(A(`pokebox.levelShort`,`Lv. {n}`,{n:e.level}))}</span>\n            <span class=\"pkb-hp\">",
+			"replace": "<span class=\"lv\">${j(A(`pokebox.levelShort`,`Lv. {n}`,{n:this.lvStr(e)}))}</span>\n            <span class=\"pkb-hp\">",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "<span class=\"lv\">${j(A(`pokebox.levelShort`,`Lv. {n}`,{n:e.level}))}</span>\n      </button>",
+			"replace": "<span class=\"lv\">${j(A(`pokebox.levelShort`,`Lv. {n}`,{n:this.lvStr(e)}))}</span>\n      </button>",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "<span class=\"pkb-ty\" style=\"background:#e4e2dc;color:#1b1c18\">${j(A(`pokebox.levelShort`,`Lv. {n}`,{n:e.level}))}</span>",
+			"replace": "<span class=\"pkb-ty\" style=\"background:#e4e2dc;color:#1b1c18\">${j(A(`pokebox.levelShort`,`Lv. {n}`,{n:this.lvStr(e)}))}</span>",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "A(`pokebox.slotLevel`,`Slot {n} · Lv. {level}`,{n:t+1,level:e.level})",
+			"replace": "A(`pokebox.slotLevel`,`Slot {n} · Lv. {level}`,{n:t+1,level:this.lvStr(e)})",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "<small>${j(A(`pokebox.levelShort`,`Lv. {n}`,{n:e.level}))}${typeof e.item",
+			"replace": "<small>${j(A(`pokebox.levelShort`,`Lv. {n}`,{n:this.lvStr(e)}))}${typeof e.item",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "var Ict={species:e=>W7(e),types:e=>",
+			"replace": "var Ict={gymCap:()=>ZU.gymCap(Z.progress.badges.length),species:e=>W7(e),types:e=>",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "Qct=new Nl({...Ict,menus:U,",
+			"replace": "Qct=new Nl({...Ict,menus:U,gymCap:()=>100,",
+			"expected": 1
+		},
+		{
+			"asset": "authoredworld.js",
+			"find": "<span class=\"lv\"><small>${R(`hud.lv`,`Lv`)}</small>${t.level[n]}</span>",
+			"replace": "<span class=\"lv\"><small>${R(`hud.lv`,`Lv`)}</small>${t.level[n]}${t.origLevel?.[n]>t.level[n]?` (${t.origLevel[n]})`:``}</span>",
+			"expected": 1
+		},
+		{
+			"asset": "authoredworld.js",
+			"find": "function L8(e,t){let n=e.world(),r=n.kind[t]-2;return{dex:r,name:e.name(t),species:e.species?.(r)??e.name(t),level:n.level[t],",
+			"replace": "function L8(e,t){let n=e.world(),r=n.kind[t]-2;return{dex:r,name:e.name(t),species:e.species?.(r)??e.name(t),level:n.level[t],...n.origLevel?.[t]>n.level[t]?{origLevel:n.origLevel[t]}:{},",
+			"expected": 1
+		},
+		{
+			"asset": "authoredworld.js",
+			"find": "function Kre(e,t,n,r){let i=e.world(),a=e.species?.(t)??``;return{dex:t,name:r.nick||a,species:a,level:n,shiny:!!r.shiny,...r.crystal?{crystal:!0}:{},gender:r.gender??0,nature:kn[r.nature]?.name??``,ability:i.abil.idFor(t,r.abil??-1,r.nature),types:[...new Set(i.speciesTypes.get(t)??[])],stats:N8(i,i.speciesStats(t),n,",
+			"replace": "function Kre(e,t,n,r){let i=e.world(),a=e.species?.(t)??``,_c=i?.gymCap?Math.min(n,i.gymCap(i.me?.badges??0)):n;return{dex:t,name:r.nick||a,species:a,level:_c,...n>_c?{origLevel:n}:{},shiny:!!r.shiny,...r.crystal?{crystal:!0}:{},gender:r.gender??0,nature:kn[r.nature]?.name??``,ability:i.abil.idFor(t,r.abil??-1,r.nature),types:[...new Set(i.speciesTypes.get(t)??[])],stats:N8(i,i.speciesStats(t),_c,",
+			"expected": 1
+		},
+		{
+			"asset": "authoredworld.js",
+			"find": "<span class=\"lv\"><small>${R(`hud.lv`,`Lv`)}</small>${t.level}</span>",
+			"replace": "<span class=\"lv\"><small>${R(`hud.lv`,`Lv`)}</small>${t.level}${t.origLevel>t.level?` (${t.origLevel})`:``}</span>",
+			"expected": 1
+		},
+		{
+			"asset": "authoredworld.js",
+			"find": "[u,d]=n.expRange(t),f=d>u?(n.exp[t]-u)/(d-u):1;",
+			"replace": "[u,d]=n.expRange(t),f=d>u?Math.min(1,Math.max(0,(n.exp[t]-u)/(d-u))):1;",
+			"expected": 1
+		},
+		{
+			"asset": "authoredworld.js",
+			"find": "${i>=100?R(`hud.max`,`max`):R(`hud.toNext`,`{n} to next`,{n:Math.ceil(d-n.exp[t])})}",
+			"replace": "${i>=100?R(`hud.max`,`max`):n.origLevel?.[t]>i||n.capForActor?.(t)<100&&i>=n.capForActor(t)&&Math.ceil(d-n.exp[t])<=1?R(`hud.cap`,`cap`):R(`hud.toNext`,`{n} to next`,{n:Math.ceil(d-n.exp[t])})}",
 			"expected": 1
 		}
 	]

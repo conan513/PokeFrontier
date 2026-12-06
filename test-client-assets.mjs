@@ -312,6 +312,66 @@ try {
     }
     const lavIdx = 12 * 1025 + 298;
     assert.ok(lavenderHeal.has(lavIdx) && lavenderHeal.get(lavIdx) <= 25, `Expected Lavender (298,12) healed <= 25, got ${lavenderHeal.get(lavIdx)}`);
+    // Gym Leader level cap & origLevel checks
+    const repoGeneratedNames = path.join(process.cwd(), "mods", "_generated", "assets", "names.js");
+    assert.ok(fs.existsSync(repoGeneratedNames));
+    const genNames = fs.readFileSync(repoGeneratedNames, "utf8");
+    assert.match(genNames, /origLevel=new Uint8Array\([\w$]+\);gymCap\(/);
+    assert.match(genNames, /trueLevel\(e\)\{return this\.origLevel\[e\]>0\?this\.origLevel\[e\]:\(this\.ownLevel\.get\(e\)\?\?this\.level\[e\]\)\}/);
+    assert.match(genNames, /r===this\.me&&this\.applyCap\(n\)/);
+    assert.match(genNames, /bag\.gymCapReached/);
+    assert.match(genAw, /\$\{t\.level\[n\]\}\$\{t\.origLevel\?\.\[n\]>t\.level\[n\]\?` \(\$\{t\.origLevel\[n\]\}\)`:\`\`\}/);
+    assert.match(genAw, /\$\{t\.level\}\$\{t\.origLevel>t\.level\?` \(\$\{t\.origLevel\}\)`:\`\`\}/);
+    assert.match(genGame, /level:[\w$]+\.trueLevel\(e\),exp:/);
+    assert.match(genGame, /main\.gymCapUp/);
+    assert.match(genGame, /lvStr\(e\)\{let t=this\.effLv\(e\);return e&&e\.egg===void 0&&e\.level>t\?`\$\{t\} \(\$\{e\.level\}\)`:\`\$\{t\}\`\}/);
+    assert.match(genGame, /gymCap:\(\)=>[\w$]+\.gymCap\([\w$]+\.progress\.badges\.length\)/);
+    // Extract and unit-test runtime gymCap / applyCap / syncCap / trueLevel logic directly
+    const capSnippetMatch = genNames.match(/gymCap\(e=this\.me\?\.badges\?\?0\)\{[\s\S]*?syncCap\(e=this\.me\)\{[\s\S]*?return n\}/);
+    assert.ok(capSnippetMatch, "Generated names.js should expose gymCap..syncCap methods");
+    const FakeWorld = new Function(`
+      return class FakeWorld {
+        constructor() {
+          this.me = { actor: 0, badges: 0, party: [1, 2], dueling: false };
+          this.owner = [0, 0, 0];
+          this.alive = [1, 1, 1];
+          this.level = new Uint8Array([0, 32, 8]);
+          this.origLevel = new Uint8Array(3);
+          this.maxHp = new Float32Array([100, 120, 40]);
+          this.hp = new Float32Array([60, 60, 40]);
+          this.ownLevel = new Map();
+          this.serverDecides = false;
+          this.breed = { isEgg: () => false };
+          this.tower = { holds: () => false };
+        }
+        hpFor(e) { return this.level[e] * 4; }
+        fainted(e) { return this.hp[e] <= 0; }
+        ${capSnippetMatch[0]}
+      };
+    `)();
+    const fw = new FakeWorld();
+    assert.deepEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((b) => fw.gymCap(b)), [10, 15, 28, 34, 40, 47, 53, 59, 100, 100]);
+    fw.syncCap();
+    assert.equal(fw.level[1], 10);
+    assert.equal(fw.origLevel[1], 32);
+    assert.equal(fw.trueLevel(1), 32);
+    assert.equal(fw.maxHp[1], 40);
+    assert.equal(fw.hp[1], 20);
+    assert.equal(fw.level[2], 8);
+    assert.equal(fw.origLevel[2], 0);
+    assert.equal(fw.trueLevel(2), 8);
+    fw.me.badges = 1;
+    fw.syncCap();
+    assert.equal(fw.level[1], 15);
+    assert.equal(fw.origLevel[1], 32);
+    fw.me.badges = 3;
+    fw.syncCap();
+    assert.equal(fw.level[1], 32);
+    assert.equal(fw.origLevel[1], 0);
+    assert.equal(fw.trueLevel(1), 32);
+    const huLocale = fs.readFileSync(path.join(process.cwd(), "mods", "hungarian-locale", "assets", "hu.js"), "utf8");
+    assert.match(huLocale, /"bag\.gymCapReached":/);
+    assert.match(huLocale, /"main\.gymCapUp":/);
     const genManifest = JSON.parse(fs.readFileSync(path.join(process.cwd(), "mods", "_generated", "build-manifest.json"), "utf8"));
     assert.match(String(genManifest.version || ""), /\+[a-f0-9]{8}$/);
     assert.match(String(genManifest.client || ""), /^[a-f0-9]{12}$/);
