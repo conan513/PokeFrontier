@@ -539,8 +539,8 @@
 		},
 		{
 			"asset": "game.js",
-			"find": "else if(a.stays){let e=Number(a.stays);this.host.stays?.(e,!this.host.world().stays[e]),this.render()}",
-			"replace": "else if(a.stays){let e=Number(a.stays);this.host.stays?.(e,!this.host.world().stays[e]),this.render()}else if(a.evolve){let _idx=Number(a.evolve),_w=this.host.world(),_to=_w.evolveTo[_idx]||_w.dueEvolutionOf?.(_idx)||0;if(_to){_w.evolveTo[_idx]=_to;dK.includes(_idx)||dK.push(_idx);this.close?.()}}",
+			"find": "else if(a.evolve)this.host.evolveAgain?.(Number(a.evolve)),this.render();",
+			"replace": "else if(a.evolve){let _idx=Number(a.evolve),_w=this.host.world(),_to=_w.evolveTo[_idx]||_w.dueEvolutionOf?.(_idx)||0;if(_to){_w.evolveTo[_idx]=_to;dK.includes(_idx)||dK.push(_idx);this.close?.()}}",
 			"expected": 1
 		},
 		{

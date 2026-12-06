@@ -61,6 +61,8 @@ assert.match(legacyGameAsset, /hatchedOn:Date\.now\(\)/);
 assert.match(legacyGameAsset, /evolvedOn:Date\.now\(\)/);
 assert.ok(legacyGameAsset.includes("n.hatchedOn=Math.floor(t.hatchedOn)"));
 assert.ok(legacyGameAsset.includes("n.evolvedOn=Math.floor(t.evolvedOn)"));
+assert.match(legacyGameAsset, /else if\(a\.evolve\)\{let _idx=Number\(a\.evolve\),_w=this\.host\.world\(\),_to=_w\.evolveTo\[_idx\]\|\|_w\.dueEvolutionOf\?\.\(_idx\)\|\|0;if\(_to\)\{_w\.evolveTo\[_idx\]=_to;[\w$]+\.includes\(_idx\)\|\|[\w$]+\.push\(_idx\);this\.close\?\.\(\)\}\}/);
+assert.ok(!legacyGameAsset.includes("else if(a.evolve)this.host.evolveAgain?.(Number(a.evolve)),this.render();"));
 assert.match(legacyGameAsset, /toLocaleString\([\w$]+,\{year:`numeric`,month:`short`,day:`numeric`,hour:`numeric`,minute:`2-digit`\}\)/);
 assert.match(legacyGameAsset, /menus\.hatchedOn/);
 assert.match(legacyGameAsset, /menus\.evolvedOn/);

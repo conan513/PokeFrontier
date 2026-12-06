@@ -155,7 +155,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
     ?? game.match(/for\(let e of p\)\{let t=([\w$]+)\.party\[e\];t!==void 0&&\1\.evolveTo\[t\]&&!([\w$]+)\.includes\(t\)&&\2\.push\(t\)\}/);
   const evoCaptionMatch = game.match(/([\w$]+)\(([\w$]+)\(`main\.evolutionStopped`,`Huh\? \{name\} stopped evolving!`,\{name:([\w$]+)\(n\)\}\),2500\)/);
   const partyActsMatch = game.match(/<div class="acts">\$\{([\w$]+)\(e,n\)\}/);
-  const partyStaysClickMatch = game.match(/else if\(a\.stays\)\{let e=Number\(a\.stays\);this\.host\.stays\?\.\(e,!this\.host\.world\(\)\.stays\[e\]\),this\.render\(\)\}/);
+  const partyEvolveClickMatch = game.match(/else if\(a\.evolve\)this\.host\.evolveAgain\?\.\(Number\(a\.evolve\)\),this\.render\(\);/);
   const loadNewsMatch = game.match(/async function ([\w$]+)\(e,t,n\)\{if\(!t\)return;let [ir]=null;try\{[ir]=(?:localStorage\.getItem\([\w$]+\)|[\w$]+\.get\([\w$]+\)),([\w$]+\.(?:setItem|set)\([\w$]+,t\))\}catch\{return\}if\([ir]&&[ir]!==t\)try\{let [ir]=await fetch\(`\/changelog\.json`,\{cache:`no-store`,signal:AbortSignal\.timeout\(8e3\)\}\);if\(!\3\.ok\)return;let a=([\w$]+)\([\w$]+\(\(await \3\.json\(\)\)\.versions\?\?\[\],[ir],t\),t\);if\(!a\)return;e\.innerHTML=a,n\.classList\.add\(`has-news`\)\}catch\{\}\}/);
   const orderResetMatch = names.match(/this\.ordT\[e\]=-1,this\.ordX\[e\]=NaN,this\.ordZ\[e\]=NaN,this\.ordMode\[e\]=0,this\.ordMove\[e\]=-1,this\.ordG\[e\]=-1,this\.calm\[e\]=0,this\.ordOb\[e\]=-1,/);
   const orderIdleMatch = names.match(/let f=this\.nearestFoe\(this\.px\[e\],this\.pz\[e\],2\.5,e\);if\(f>=0\)\{this\.partnerFight\(e,f,t,n\);return\}d>\.4\?this\.go\(e,s,c,Math\.min\(10,3\+d\*3\),n,t\):this\.steer\(e,0,0,0,r,t\);return\}/);
@@ -205,7 +205,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
     pcBankOutReplacement: pcBankOutReplacement && pcBankOutReplacement !== pcBankOutMatch?.[0],
     pcStowMatch, pcUnstowMatch,
     shopOnlineMatch, cartOnlineMatch, snackOnlineMatch, outbreakMatch, partySignHideMatch,
-    evoOfferMatch, evoLoadMatch, evoCaptionMatch, partyActsMatch, partyStaysClickMatch,
+    evoOfferMatch, evoLoadMatch, evoCaptionMatch, partyActsMatch, partyEvolveClickMatch,
     orderResetMatch, orderIdleMatch, hkItemToastMatch, ballBackMatch, pcSwapMatch,
     treeLitIdMatch, treeVFootMatch, treeBatchCullMatch,
     clashStepMatch, setWorldSpritesMatch, setWorldLoopClearMatch, clashAudioLoopMatch, clashQ4eGuardMatch, puffsNanGuardMatch,
@@ -810,8 +810,8 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       },
       {
         asset: "game.js",
-        find: partyStaysClickMatch[0],
-        replace: `${partyStaysClickMatch[0]}else if(a.evolve){let _idx=Number(a.evolve),_w=this.host.world(),_to=_w.evolveTo[_idx]||_w.dueEvolutionOf?.(_idx)||0;if(_to){_w.evolveTo[_idx]=_to;${evoOfferMatch[3]}.includes(_idx)||${evoOfferMatch[3]}.push(_idx);this.close?.()}}`,
+        find: partyEvolveClickMatch[0],
+        replace: `else if(a.evolve){let _idx=Number(a.evolve),_w=this.host.world(),_to=_w.evolveTo[_idx]||_w.dueEvolutionOf?.(_idx)||0;if(_to){_w.evolveTo[_idx]=_to;${evoOfferMatch[3]}.includes(_idx)||${evoOfferMatch[3]}.push(_idx);this.close?.()}}`,
         expected: 1,
       },
       // Loading screen news: always display the latest changelog entry
