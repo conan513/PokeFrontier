@@ -1026,13 +1026,25 @@
 		{
 			"asset": "game.js",
 			"find": "var Ict={species:e=>W7(e),types:e=>",
-			"replace": "var Ict={gymCap:()=>ZU.gymCap(Z.progress.badges.length),species:e=>W7(e),types:e=>",
+			"replace": "var Ict={gymCap:()=>ZU.gymCap(Z.progress.badges.length),nextGymCap:()=>ZU.gymCap(Z.progress.badges.length+1),species:e=>W7(e),types:e=>",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
 			"find": "Qct=new Nl({...Ict,menus:U,",
-			"replace": "Qct=new Nl({...Ict,menus:U,gymCap:()=>100,",
+			"replace": "Qct=new Nl({...Ict,menus:U,gymCap:()=>100,nextGymCap:()=>100,",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "${pte(e.kind[n]-2)&&!e.breed.isEgg(n)?`<p class=\"crownnote\">${j(The())}</p>`:``}",
+			"replace": "${!e.breed.isEgg(n)&&e.capForActor&&(e.origLevel?.[n]>e.level[n]||(e.capForActor(n)<100&&e.level[n]>=e.capForActor(n)))?`<p class=\"crownnote\">${j((()=>{let _c=e.capForActor(n),_nx=e.gymCap?.((e.me?.badges??0)+1)??100;return e.origLevel?.[n]>e.level[n]?A(`menus.capOverNote`,`Level capped at Lv {cap} (true: Lv {orig}) by your Gym badge limit. Defeat 1 more Gym Leader to unlock Lv {next} and restore its level.`,{cap:_c,orig:e.origLevel[n],next:_nx}):A(`menus.capAtNote`,`Reached your current Gym Leader level cap (Lv {cap}). Defeat 1 more Gym Leader to raise the cap to Lv {next}.`,{cap:_c,next:_nx})})())}</p>`:``}${pte(e.kind[n]-2)&&!e.breed.isEgg(n)?`<p class=\"crownnote\">${j(The())}</p>`:``}",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "<div class=\"held\"><i class=\"pki\">backpack</i>${j(i?A(`pokebox.held`,`Held: {item}`,{item:i}):A(`pokebox.nothingHeld`,`Nothing held`))}</div>",
+			"replace": "<div class=\"held\"><i class=\"pki\">backpack</i>${j(i?A(`pokebox.held`,`Held: {item}`,{item:i}):A(`pokebox.nothingHeld`,`Nothing held`))}</div>${e.egg===void 0&&this.gymCap()<100&&e.level>=this.gymCap()?`<div style=\"margin-top:6px;padding:5px 9px;border-radius:9px;background:#efe6cf;color:#4a3912;font-size:11.5px;line-height:1.35\">${j((()=>{let _c=this.gymCap(),_nx=this.h.nextGymCap?.()??100;return e.level>this.effLv(e)?A(`menus.capOverNote`,`Level capped at Lv {cap} (true: Lv {orig}) by your Gym badge limit. Defeat 1 more Gym Leader to unlock Lv {next} and restore its level.`,{cap:_c,orig:e.level,next:_nx}):A(`menus.capAtNote`,`Reached your current Gym Leader level cap (Lv {cap}). Defeat 1 more Gym Leader to raise the cap to Lv {next}.`,{cap:_c,next:_nx})})())}</div>`:``}",
 			"expected": 1
 		},
 		{
@@ -1069,6 +1081,12 @@
 			"asset": "authoredworld.js",
 			"find": "${i>=100?R(`hud.max`,`max`):R(`hud.toNext`,`{n} to next`,{n:Math.ceil(d-n.exp[t])})}",
 			"replace": "${i>=100?R(`hud.max`,`max`):n.origLevel?.[t]>i||n.capForActor?.(t)<100&&i>=n.capForActor(t)&&Math.ceil(d-n.exp[t])<=1?R(`hud.cap`,`cap`):R(`hud.toNext`,`{n} to next`,{n:Math.ceil(d-n.exp[t])})}",
+			"expected": 1
+		},
+		{
+			"asset": "authoredworld.js",
+			"find": "\n    <dl class=\"grades\">${F8(c.stats,c.focus)}</dl>",
+			"replace": "${!n.breed?.isEgg(t)&&n.capForActor&&(n.origLevel?.[t]>i||(n.capForActor(t)<100&&i>=n.capForActor(t)))?`<div class=\"pf-cap-hint\" style=\"margin:5px 0 2px;padding:5px 8px;border-radius:8px;background:rgba(217,165,32,.14);border:1px solid rgba(217,165,32,.32);font-size:11px;line-height:1.35\">${(()=>{let _c=n.capForActor(t),_nx=n.gymCap?.((n.me?.badges??0)+1)??100;return n.origLevel?.[t]>i?R(`hud.capOverNote`,`Gym badge cap: Lv {cap} (true Lv {orig}) · Beat 1 Gym Leader → Lv {next}`,{cap:_c,orig:n.origLevel[t],next:_nx}):R(`hud.capAtNote`,`At Gym cap (Lv {cap}) · Beat 1 Gym Leader to unlock Lv {next}`,{cap:_c,next:_nx})})()}</div>`:``}\n    <dl class=\"grades\">${F8(c.stats,c.focus)}</dl>",
 			"expected": 1
 		}
 	]

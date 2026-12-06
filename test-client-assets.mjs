@@ -318,6 +318,10 @@ try {
     assert.match(genGame, /main\.gymCapUp/);
     assert.match(genGame, /lvStr\(e\)\{let t=this\.effLv\(e\);return e&&e\.egg===void 0&&e\.level>t\?`\$\{t\} \(\$\{e\.level\}\)`:\`\$\{t\}\`\}/);
     assert.match(genGame, /gymCap:\(\)=>[\w$]+\.gymCap\([\w$]+\.progress\.badges\.length\)/);
+    assert.match(genGame, /menus\.capOverNote/);
+    assert.match(genGame, /menus\.capAtNote/);
+    assert.match(genAw, /hud\.capOverNote/);
+    assert.match(genAw, /hud\.capAtNote/);
     // Extract and unit-test runtime gymCap / applyCap / syncCap / trueLevel logic directly
     const capSnippetMatch = genNames.match(/gymCap\(e=this\.me\?\.badges\?\?0\)\{[\s\S]*?syncCap\(e=this\.me\)\{[\s\S]*?return n\}/);
     assert.ok(capSnippetMatch, "Generated names.js should expose gymCap..syncCap methods");
@@ -364,6 +368,8 @@ try {
     const huLocale = fs.readFileSync(path.join(process.cwd(), "mods", "hungarian-locale", "assets", "hu.js"), "utf8");
     assert.match(huLocale, /"bag\.gymCapReached":/);
     assert.match(huLocale, /"main\.gymCapUp":/);
+    assert.match(huLocale, /"menus\.capOverNote":/);
+    assert.match(huLocale, /"hud\.capAtNote":/);
     const genManifest = JSON.parse(fs.readFileSync(path.join(process.cwd(), "mods", "_generated", "build-manifest.json"), "utf8"));
     assert.match(String(genManifest.version || ""), /\+[a-f0-9]{8}$/);
     assert.match(String(genManifest.client || ""), /^[a-f0-9]{12}$/);

@@ -248,6 +248,9 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
   const awCardHeaderZ8Match = aw.match(/<span class="lv"><small>\$\{([\w$]+)\(`hud\.lv`,`Lv`\)\}<\/small>\$\{t\.level\}<\/span>/);
   const awPopExpMatch = aw.match(/\[u,d\]=n\.expRange\(t\),f=d>u\?\(n\.exp\[t\]-u\)\/\(d-u\):1;/);
   const awPopExpTextMatch = aw.match(/\$\{i>=100\?([\w$]+)\(`hud\.max`,`max`\):\1\(`hud\.toNext`,`\{n\} to next`,\{n:Math\.ceil\(d-n\.exp\[t\]\)\}\)\}/);
+  const partyCrownNoteMatch = game.match(/\$\{([\w$]+)\(e\.kind\[n\]-2\)&&!e\.breed\.isEgg\(n\)\?\`<p class="crownnote">\$\{([\w$]+)\(([\w$]+)\(\)\)\}<\/p>\`:``\}/);
+  const pokeboxHeldMatch = game.match(/<div class="held"><i class="pki">backpack<\/i>\$\{([\w$]+)\(i\?([\w$]+)\(`pokebox\.held`,`Held: \{item\}`,\{item:i\}\):\2\(`pokebox\.nothingHeld`,`Nothing held`\)\)\}<\/div>/);
+  const awGradesMatch = aw.match(/\s*<dl class="grades">\$\{([\w$]+)\(c\.stats,c\.focus\)\}<\/dl>/);
 
   // Detect any quest pickup items buried/cliffed by an older baked `world-<region>.json` overlay
   const staleWorldBoxes = { "world-mt-silver": [[682, 735, 679, 730]] };
@@ -334,7 +337,7 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
     namesI18nVarMatch, worldLevelFieldMatch, spawnResetOrigMatch, towerLevelOfMatch, wildCatchPushMatch, candyFnMatch, rareCandyMsgMatch, grantLoopMatch, grantEndMatch,
     moveSerializeLevelMatch, moveRestoreCondMatch, loadRestoreMatch, loadFinishK7Match, d6AttachMatch, wxAttachMatch, catchCameMatch, tickBadgesMatch,
     partyExpFracMatch, partySummaryLvMatch, partySummaryExpMatch, pokeboxClassHeadMatch, pokeboxAvgLvMatch, pokeboxCardLvMatch, pokeboxGridLvMatch, pokeboxDetailLvMatch, pokeboxSlotLvMatch, pokeboxSwapLvMatch, pokeboxHostIctMatch, pokeboxViewerQctMatch,
-    awHudLvMatch, awCardL8Match, awCardKreMatch, awCardHeaderZ8Match, awPopExpMatch, awPopExpTextMatch,
+    awHudLvMatch, awCardL8Match, awCardKreMatch, awCardHeaderZ8Match, awPopExpMatch, awPopExpTextMatch, partyCrownNoteMatch, pokeboxHeldMatch, awGradesMatch,
   }).filter(([, v]) => !v).map(([k]) => k);
   if (missingGame.length) {
     throw new Error(`Could not detect game.js anchors for legacy-client-features: ${missingGame.join(", ")}`);
@@ -1477,13 +1480,25 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
       {
         asset: "game.js",
         find: pokeboxHostIctMatch[0],
-        replace: `var Ict={gymCap:()=>${worldStateVar}.gymCap(Z.progress.badges.length),species:e=>W7(e),types:e=>`,
+        replace: `var Ict={gymCap:()=>${worldStateVar}.gymCap(Z.progress.badges.length),nextGymCap:()=>${worldStateVar}.gymCap(Z.progress.badges.length+1),species:e=>W7(e),types:e=>`,
         expected: 1,
       },
       {
         asset: "game.js",
         find: pokeboxViewerQctMatch[0],
-        replace: `${pokeboxViewerQctMatch[0]}gymCap:()=>100,`,
+        replace: `${pokeboxViewerQctMatch[0]}gymCap:()=>100,nextGymCap:()=>100,`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: partyCrownNoteMatch[0],
+        replace: `\${!e.breed.isEgg(n)&&e.capForActor&&(e.origLevel?.[n]>e.level[n]||(e.capForActor(n)<100&&e.level[n]>=e.capForActor(n)))?\`<p class="crownnote">\${${partyCrownNoteMatch[2]}((()=>{let _c=e.capForActor(n),_nx=e.gymCap?.((e.me?.badges??0)+1)??100;return e.origLevel?.[n]>e.level[n]?${partySummaryExpMatch[1]}(\`menus.capOverNote\`,\`Level capped at Lv {cap} (true: Lv {orig}) by your Gym badge limit. Defeat 1 more Gym Leader to unlock Lv {next} and restore its level.\`,{cap:_c,orig:e.origLevel[n],next:_nx}):${partySummaryExpMatch[1]}(\`menus.capAtNote\`,\`Reached your current Gym Leader level cap (Lv {cap}). Defeat 1 more Gym Leader to raise the cap to Lv {next}.\`,{cap:_c,next:_nx})})())}</p>\`:\`\`}${partyCrownNoteMatch[0]}`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: pokeboxHeldMatch[0],
+        replace: `${pokeboxHeldMatch[0]}\${e.egg===void 0&&this.gymCap()<100&&e.level>=this.gymCap()?\`<div style="margin-top:6px;padding:5px 9px;border-radius:9px;background:#efe6cf;color:#4a3912;font-size:11.5px;line-height:1.35">\${${pokeboxHeldMatch[1]}((()=>{let _c=this.gymCap(),_nx=this.h.nextGymCap?.()??100;return e.level>this.effLv(e)?${pokeboxHeldMatch[2]}(\`menus.capOverNote\`,\`Level capped at Lv {cap} (true: Lv {orig}) by your Gym badge limit. Defeat 1 more Gym Leader to unlock Lv {next} and restore its level.\`,{cap:_c,orig:e.level,next:_nx}):${pokeboxHeldMatch[2]}(\`menus.capAtNote\`,\`Reached your current Gym Leader level cap (Lv {cap}). Defeat 1 more Gym Leader to raise the cap to Lv {next}.\`,{cap:_c,next:_nx})})())}</div>\`:\`\`}`,
         expected: 1,
       },
       {
@@ -1520,6 +1535,12 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
         asset: "authoredworld.js",
         find: awPopExpTextMatch[0],
         replace: `\${i>=100?${awPopExpTextMatch[1]}(\`hud.max\`,\`max\`):n.origLevel?.[t]>i||n.capForActor?.(t)<100&&i>=n.capForActor(t)&&Math.ceil(d-n.exp[t])<=1?${awPopExpTextMatch[1]}(\`hud.cap\`,\`cap\`):${awPopExpTextMatch[1]}(\`hud.toNext\`,\`{n} to next\`,{n:Math.ceil(d-n.exp[t])})}`,
+        expected: 1,
+      },
+      {
+        asset: "authoredworld.js",
+        find: awGradesMatch[0],
+        replace: `\${!n.breed?.isEgg(t)&&n.capForActor&&(n.origLevel?.[t]>i||(n.capForActor(t)<100&&i>=n.capForActor(t)))?\`<div class="pf-cap-hint" style="margin:5px 0 2px;padding:5px 8px;border-radius:8px;background:rgba(217,165,32,.14);border:1px solid rgba(217,165,32,.32);font-size:11px;line-height:1.35">\${(()=>{let _c=n.capForActor(t),_nx=n.gymCap?.((n.me?.badges??0)+1)??100;return n.origLevel?.[t]>i?${awPopExpTextMatch[1]}(\`hud.capOverNote\`,\`Gym badge cap: Lv {cap} (true Lv {orig}) · Beat 1 Gym Leader → Lv {next}\`,{cap:_c,orig:n.origLevel[t],next:_nx}):${awPopExpTextMatch[1]}(\`hud.capAtNote\`,\`At Gym cap (Lv {cap}) · Beat 1 Gym Leader to unlock Lv {next}\`,{cap:_c,next:_nx})})()}</div>\`:\`\`}${awGradesMatch[0]}`,
         expected: 1,
       },
     ],
