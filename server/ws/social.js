@@ -3,6 +3,7 @@ import { WebSocket } from "ws";
 import { friends, activeDuels, pendingDuels, activeParties, pendingPartyInvites, pendingSocialInvites, activeTrades, saves, sbases, homeLeases, homeLayouts, homeStations, homeJobs, daycareState, saveMap, users, rooms, battles, trades, sqlite } from "../state.js";
 import { findActiveDuel, findActiveParty, broadcastPartyState, findActiveTrade, broadcastToRoom } from "../rooms.js";
 import { GAME_DAY_MS } from "../config.js";
+import { recordClassDuelOutcome } from "./battle.js";
 
 function homeLeaseForClient(homeId, lease) {
   return {
@@ -287,6 +288,7 @@ function processSocial(ctx, message) {
           if (loser.ws.readyState === WebSocket.OPEN) {
             loser.ws.send(JSON.stringify({ t: "duel", op: "over", id: active.id, result: "lost" }));
           }
+          recordClassDuelOutcome(ctx, winner.char?.id, loser.char?.id);
 
           const wager = Number(active.rules?.wager || 0);
           if (wager > 0) {

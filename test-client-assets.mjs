@@ -285,6 +285,9 @@ try {
     assert.match(genGame, /await this\.ensure\(e,n\)\.catch\(\(\)=>\{\}\),await new Promise\(e=>setTimeout\(e,250\)\)/);
     assert.match(genGame, /\(\(i\.changes\?\?\[\]\)\.map\(e=>e\.title\),i\.version\|\|t\)/);
     assert.match(genGame, /c\.place\?\.startsWith\(`room:`\)&&n\.key!==c\.place\?await [\w$]+\(c\.place,u\.at\)/);
+    assert.match(genGame, /t\.where\?[\w$]+\(t\.where\):``/);
+    assert.match(genGame, /e\.indoorAt\?\(e\.name\?/);
+    assert.match(genGame, /roomTarget\(\)\{let e=this\.h\.place\(\);/);
     assert.match(genGame, /epicPart\(e\.quest,e\.stage,e\.part\),[\w$]+\.book\.epicRetry\?\.\(\)/);
   }
   console.log("Stable client aliases and mod overlays passed.");

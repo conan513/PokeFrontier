@@ -695,6 +695,12 @@
 		},
 		{
 			"asset": "game.js",
+			"find": "${m?`<p class=\"qwhere\">${A(`journal.withCast`,`With {cast}`,{cast:m})}</p>`:``}",
+			"replace": "${m||t.where?`<p class=\"qwhere\">${[m?A(`journal.withCast`,`With {cast}`,{cast:m}):``,t.where?j(t.where):``].filter(Boolean).join(` · `)}</p>`:``} ",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
 			"find": "let c=e.dataset.drop;if(c)return this.arming===c?(this.arming=``,this.h.quests().drop(c),!0):(this.arming=c,this.h.progress().version++,!0);let l=e.dataset.track;",
 			"replace": "let d=e.dataset.epicDrop;if(d)return globalThis.__legacyEpicDropArming===`epic:${d}`?(globalThis.__legacyEpicDropArming=``,Z.book.epicDrop(d),G.inChannel()&&Z.book.onEpic?.({op:`drop`,quest:d}),this.h.progress().version++,!0):(globalThis.__legacyEpicDropArming=`epic:${d}`,this.h.progress().version++,!0);let c=e.dataset.drop;if(c)return this.arming===c?(this.arming=``,this.h.quests().drop(c),!0):(this.arming=c,this.h.progress().version++,!0);let l=e.dataset.track;",
 			"expected": 1
@@ -779,8 +785,38 @@
 		},
 		{
 			"asset": "game.js",
+			"find": "if(a)return Bx(t.key,[a.x,a.z]);",
+			"replace": "if(a){let _b=await Bx(t.key,[a.x,a.z]);return _b&&t.key.startsWith(`room:`)?{..._b,indoorAt:[a.x,a.z],name:a.name}:_b}",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "$Ne=e=>e.within&&!e.indoors?A(`questpin.noteWithin`,`The mark is the door of {building}: go inside.`,{building:e.within}):",
+			"replace": "$Ne=e=>e.indoorAt?(e.name?`${e.name} is inside this room.`:`Inside this room.`):e.within&&!e.indoors?A(`questpin.noteWithin`,`The mark is the door of {building}: go inside.`,{building:e.within}):",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
 			"find": "p=u?{region:Ic(c.place),at:u.at}:f?{region:Ic(c.place),at:f}:d?.at&&!d.building?{region:Ic(d.place),at:d.at}:d?.near&&!d.building?await QNe(d.place,d.near,n):await qx(s.do,e),m=!p&&l?await Ux(l,n,r):null;m&&(a=Wx(i,m));let h=p??m??(c?.at&&!c.building?await Bx(c.place,c.at):",
 			"replace": "p=u?c.place?.startsWith(`room:`)&&n.key!==c.place?await Bx(c.place,u.at):{region:Ic(c.place),at:u.at}:f?c.place?.startsWith(`room:`)&&n.key!==c.place?await Bx(c.place,f):{region:Ic(c.place),at:f}:d?.at&&!d.building?d.place?.startsWith(`room:`)&&n.key!==d.place?await Bx(d.place,d.at):{region:Ic(d.place),at:d.at}:d?.near&&!d.building?await QNe(d.place,d.near,n):await qx(s.do,e),m=!p&&l?await Ux(l,n,r):null;m&&(a=Wx(i,m));let h=p??m??(c?.at&&!c.building?await Bx(c.place,c.at):",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "return h?Gx(h.region,h.at,a,g??(p?null:m)):null",
+			"replace": "let _rn=c?.place?.startsWith(`room:`)&&h?(n.key!==c.place?(!m&&!g&&t.where?{...h,within:c?.building||t.where}:g):(m?.indoorAt?m:{indoorAt:p?.at||c.at,name:d?.name||m?.name||(s.do.type===`class`?`Your opponent`:void 0)})):(g??(p?null:m));return h?Gx(h.region,h.at,a,_rn):null",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "beacons(){let e=this.h.place(),t=[];for(let n of this.gathers.values())if(n.on&&n.place===e)for(let e of this.units(n))e.kind===`spot`&&e.at&&!n.done.includes(e.id)&&t.push(e.at);for(let e of this.cluesLeft(YF))t.push(e.at);return t}",
+			"replace": "roomTarget(){let e=this.h.place();if(!e.startsWith(`room:`))return null;let b=this.book(),tk=b.p?.tracked,q=(tk&&b.state(tk)!==`done`?tk:b.tracker?.()?.id)??``,ep=q?this.def(q):void 0,ids=[],fb=null;if(ep){let st=b.epics.get(q),sp=st?.stage?ep.steps.find(x=>x.id===st.stage):void 0;if(sp?.do?.type===`class`){let f=this.cls?.quest===q&&this.cls.stage===sp.id?this.foeOf(this.cls):void 0,tid=f===void 0||f===null?sp.do.teacher:!f.startsWith(`@`)?f:null;if(tid){ids.push(da(q,tid),tid);let tr=ep.trainers?.find(x=>x.id===tid);if(tr?.at&&tr.place===e)fb=tr.at}}else if(sp?.do?.type===`battle`){let tid=sp.do.trainer;ids.push(da(q,tid),tid);let tr=ep.trainers?.find(x=>x.id===tid);if(tr?.at&&tr.place===e)fb=tr.at}else if(sp?.do&&`to`in sp.do&&sp.do.to)ids.push(sp.do.to)}else if(q){let qp=b.p?.quests?.get(q),d=b.byId.get(q),sp=qp&&!qp.done?d?.steps?.[qp.step]:void 0,to=sp?.do&&`to`in sp.do?sp.do.to:null;if(to)ids.push(to)}if(!ids.length)return null;for(let i=1;i<R.count;i++)if(R.alive[i]&&ids.includes(z[i]?.id))return[R.px[i],R.pz[i]];if(fb)return fb;let np=L?.npcs?.find(x=>ids.includes(x.id));return np?[np.x,np.z]:null}beacons(){let e=this.h.place(),t=[];for(let n of this.gathers.values())if(n.on&&n.place===e)for(let e of this.units(n))e.kind===`spot`&&e.at&&!n.done.includes(e.id)&&t.push(e.at);for(let e of this.cluesLeft(YF))t.push(e.at);let _rt=this.roomTarget();return _rt&&t.push(_rt),t}",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "if(this.glintT-=e,this.glintT<=0){this.glintT=1.2;for(let e of this.cluesLeft(YF))this.h.glint(e.at[0],e.at[1])}",
+			"replace": "if(this.glintT-=e,this.glintT<=0){this.glintT=1.2;for(let e of this.cluesLeft(YF))this.h.glint(e.at[0],e.at[1]);let _rt=this.roomTarget();_rt&&this.h.glint(_rt[0],_rt[1])}",
 			"expected": 1
 		},
 		{

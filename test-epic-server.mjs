@@ -117,6 +117,48 @@ try {
   assert.ok(receivedB.some(message => message.op === "close" && message.g === groupId));
   assert.equal(receivedA.at(-1).op, "up", "closed groups should disappear from availability");
 
+  // Solo Epic Class match (`First Day`: Begin class -> Round 1..3 -> over: true -> graduation)
+  const classQuest = "kanto-first-day";
+  room.get("player-a").place = "room:kanto:21:0";
+  send(ctxA, "take", { quest: classQuest, stage: "class" });
+  charQuests.get(charA).list.find((e) => e.quest === classQuest).stage = "class";
+  receivedA.length = 0;
+
+  send(ctxA, "class", { quest: classQuest, stage: "class" });
+  const r0 = receivedA.findLast((m) => m.op === "class");
+  assert.ok(r0 && r0.c, "class packet must include a non-null session id c");
+  assert.equal(r0.round, 0);
+  assert.equal(r0.rounds, 3);
+  assert.ok(Array.isArray(r0.pairs) && Array.isArray(r0.teacher) && Array.isArray(r0.done) && Array.isArray(r0.names));
+  assert.ok(r0.pairs.some(([a, b]) => (a === `@${charA}` && b === "pupil-kenta") || (b === `@${charA}` && a === "pupil-kenta")), "round 1 pairs solo player with pupil-kenta");
+
+  // Quit should NOT advance the class bout
+  assert.equal(handleBattle(ctxA, { t: "npc", op: "free", k: "qt:kanto-first-day:pupil-kenta", r: "quit" }), true);
+  assert.equal(receivedA.filter((m) => m.op === "class").length, 1, "quitting should not advance class round");
+
+  // Finishing R1 moves to R2 vs pupil-mei
+  assert.equal(handleBattle(ctxA, { t: "npc", op: "free", k: "qt:kanto-first-day:pupil-kenta", r: "won" }), true);
+  const r1 = receivedA.findLast((m) => m.op === "class");
+  assert.equal(r1.c, r0.c);
+  assert.equal(r1.round, 1);
+  assert.ok(r1.pairs.some(([a, b]) => (a === `@${charA}` && b === "pupil-mei") || (b === `@${charA}` && a === "pupil-mei")), "round 2 pairs solo player with pupil-mei");
+
+  // Finishing R2 (even as lost - Win or lose) moves to R3 vs Ms. Hana (teacher)
+  assert.equal(handleBattle(ctxA, { t: "npc", op: "free", k: "qt:kanto-first-day:pupil-mei", r: "lost" }), true);
+  const r2 = receivedA.findLast((m) => m.op === "class");
+  assert.equal(r2.c, r0.c);
+  assert.equal(r2.round, 2);
+  assert.ok(r2.teacher.includes(`@${charA}`), "round 3 assigns solo player against teacher");
+
+  // Finishing R3 ends class (over: true) and credits stage -> graduation
+  assert.equal(handleBattle(ctxA, { t: "npc", op: "free", k: "qt:kanto-first-day:hana", r: "won" }), true);
+  const overPkt = receivedA.findLast((m) => m.op === "class");
+  const creditPkt = receivedA.findLast((m) => m.op === "credit");
+  assert.equal(overPkt.over, true);
+  assert.ok(creditPkt && creditPkt.quest === classQuest && creditPkt.stage === "class" && creditPkt.next === "graduation");
+  assert.equal(charQuests.get(charA).list.find((e) => e.quest === classQuest).stage, "graduation");
+  room.get("player-a").place = "world-kanto";
+
   console.log("Epic quest server protocol checks passed.");
 } finally {
   charQuests.delete(charA);

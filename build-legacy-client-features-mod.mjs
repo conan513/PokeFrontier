@@ -45,6 +45,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
     .filter((url) => content.includes(url))
     .map((url) => ({ asset, find: url, replace: serverApiOrigin, expected: 1 })));
   const epicCardMatch = game.match(/<\/p><h3>\$\{[\w$]+\(t\.title\)\}<\/h3>\$\{m\?/);
+  const epicWhereMatch = game.match(/(\$\{m\?`<p class="qwhere">\$\{([\w$]+)\(`journal\.withCast`,`With \{cast\}`,\{cast:m\}\)\}<\/p>`:``\})/);
   const awFacesMatch = aw.match(/faces=\[0,1,2,3\]\.map\(\(\)=>new ([\w$]+)\(512,512\)\)/);
   const awBelowMatch = aw.match(/below=new ([\w$]+)\(768,768\)/);
   const awFilterMatch = aw.match(/for\(let e of\[this\.pane\.texture,this\.below\.texture,\.\.\.this\.faces\.map\(e=>e\.texture\)\]\)e\.magFilter=([\w$]+)/);
@@ -197,6 +198,13 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const telemetryIntervalMatch = game.match(/setInterval\(\(\)=>\{([\w$]+)\(\),([\w$]+)\(\)\},1e4\),typeof PerformanceObserver/);
   const musicPrefetchMatch = game.match(/ahead=Promise\.resolve\(\);prefetch\(e,t\)\{([\w$]+)\|\|\(this\.ahead=this\.ahead\.then\(async\(\)=>\{for\(let n of t\)\{let t=`\$\{e\}\/\$\{n\}`;!this\.buffers\.has\(t\)&&this\.songRetry\.wait\(t\)===0&&await this\.ensure\(e,n\)\.catch\(\(\)=>\{\}\)\}\}\)\)\}/);
   const epicRoomPinMatch = game.match(/p=u\?\{region:([\w$]+)\(c\.place\),at:u\.at\}:f\?\{region:\1\(c\.place\),at:f\}:d\?\.at&&!d\.building\?\{region:\1\(d\.place\),at:d\.at\}:d\?\.near&&!d\.building\?await ([\w$]+)\(d\.place,d\.near,n\):await ([\w$]+)\(s\.do,e\),m=!p&&l\?await ([\w$]+)\(l,n,r\):null;m&&\(a=([\w$]+)\(i,m\)\);let h=p\?\?m\?\?\(c\?\.at&&!c\.building\?await ([\w$]+)\(c\.place,c\.at\):/);
+  const epicRoomPinTailMatch = game.match(/return h\?([\w$]+)\(h\.region,h\.at,a,g\?\?\(p\?null:m\)\):null/);
+  const uxIndoorMatch = game.match(/if\(a\)return ([\w$]+)\(t\.key,\[a\.x,a\.z\]\);/);
+  const noteIndoorMatch = game.match(/([\w$]+)=e=>e\.within&&!e\.indoors\?([\w$]+)\(`questpin\.noteWithin`,`The mark is the door of \{building\}: go inside\.`,\{building:e\.within\}\):/);
+  const v0eBeaconsMatch = game.match(/beacons\(\)\{let e=this\.h\.place\(\),t=\[\];for\(let n of this\.gathers\.values\(\)\)if\(n\.on&&n\.place===e\)for\(let e of this\.units\(n\)\)e\.kind===`spot`&&e\.at&&!n\.done\.includes\(e\.id\)&&t\.push\(e\.at\);for\(let e of this\.cluesLeft\(([\w$]+)\)\)t\.push\(e\.at\);return t\}/);
+  const v0eStepGlintMatch = game.match(/if\(this\.glintT-=e,this\.glintT<=0\)\{this\.glintT=1\.2;for\(let e of this\.cluesLeft\(([\w$]+)\)\)this\.h\.glint\(e\.at\[0\],e\.at\[1\]\)\}/);
+  const npcArrMatch = game.match(/for\(let t=1;t<([\w$]+)\.count;t\+\+\)\{if\(([\w$]+)\[t\]\?\.id!==e\)continue;/);
+  const daFnMatch = game.match(/classFoe\(e\)\{return this\.classTalk\(e\)===null&&\[\.\.\.this\.book\(\)\.epics\]\.some\(\(\[t,n\]\)=>\{let r=this\.def\(t\)\?\.steps\.find\(e=>e\.id===n\.stage\)\?\.do;return r\?\.type===`class`&&\[r\.teacher,\.\.\.r\.classmates\]\.some\(n=>([\w$]+)\(t,n\)===e\)\}\)\}/);
   const epicPartRetryMatch = game.match(/case`part`:([\w$]+)\.book\.epicPart\(e\.quest,e\.stage,e\.part\),e\.by!==([\w$]+)\(\)&&([\w$]+)\.ui\.system\(`\$\{e\.by\} found a clue\.`\);return;/);
 
   const realCareMatchFixed = realCareMatch?.[0]?.replace("this.meansOnline()", "this.realOnline()") ?? null;
@@ -224,7 +232,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
     clashStepMatch, setWorldSpritesMatch, setWorldLoopClearMatch, clashAudioLoopMatch, clashQ4eGuardMatch, puffsNanGuardMatch,
     hzCapMatch, escFnMatch, frameWriteMatch, frameReadMatch, peekedMatch, phoneMapSpotMatch, campfireHealMatch, downHelpMatch,
     loadNewsMatch,
-    awCrowdAtlasHeightMatch, awJ9Match, aheadZoneMatch, fltEditsMatch, gameMjMatch, namesJpMatch, namesFileTextMatch, tcSkillsDetMatch, telemetryIntervalMatch, musicPrefetchMatch, epicRoomPinMatch, epicPartRetryMatch,
+    awCrowdAtlasHeightMatch, awJ9Match, aheadZoneMatch, fltEditsMatch, gameMjMatch, namesJpMatch, namesFileTextMatch, tcSkillsDetMatch, telemetryIntervalMatch, musicPrefetchMatch, epicWhereMatch, epicRoomPinMatch, epicRoomPinTailMatch, uxIndoorMatch, noteIndoorMatch, v0eBeaconsMatch, v0eStepGlintMatch, npcArrMatch, daFnMatch, epicPartRetryMatch,
   }).filter(([, v]) => !v).map(([k]) => k);
   if (missingGame.length) {
     throw new Error(`Could not detect game.js anchors for legacy-client-features: ${missingGame.join(", ")}`);
@@ -1005,6 +1013,12 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       },
       {
         asset: "game.js",
+        find: epicWhereMatch[0],
+        replace: `\${m||t.where?\`<p class="qwhere">\${[m?${epicWhereMatch[2]}(\`journal.withCast\`,\`With {cast}\`,{cast:m}):\`\`,t.where?${escFn}(t.where):\`\`].filter(Boolean).join(\` · \`)}</p>\`:\`\`} `,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
         find: "let c=e.dataset.drop;if(c)return this.arming===c?(this.arming=``,this.h.quests().drop(c),!0):(this.arming=c,this.h.progress().version++,!0);let l=e.dataset.track;",
         replace: `let d=e.dataset.epicDrop;if(d)return globalThis.__legacyEpicDropArming===\`epic:\${d}\`?(globalThis.__legacyEpicDropArming=\`\`,${questHubVar}.book.epicDrop(d),${netVar}.inChannel()&&${questHubVar}.book.onEpic?.({op:\`drop\`,quest:d}),this.h.progress().version++,!0):(globalThis.__legacyEpicDropArming=\`epic:\${d}\`,this.h.progress().version++,!0);let c=e.dataset.drop;if(c)return this.arming===c?(this.arming=\`\`,this.h.quests().drop(c),!0):(this.arming=c,this.h.progress().version++,!0);let l=e.dataset.track;`,
         expected: 1,
@@ -1116,8 +1130,38 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       },
       {
         asset: "game.js",
+        find: uxIndoorMatch[0],
+        replace: `if(a){let _b=await ${uxIndoorMatch[1]}(t.key,[a.x,a.z]);return _b&&t.key.startsWith(\`room:\`)?{..._b,indoorAt:[a.x,a.z],name:a.name}:_b}`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: noteIndoorMatch[0],
+        replace: `${noteIndoorMatch[1]}=e=>e.indoorAt?(e.name?\`\${e.name} is inside this room.\`:\`Inside this room.\`):e.within&&!e.indoors?${noteIndoorMatch[2]}(\`questpin.noteWithin\`,\`The mark is the door of {building}: go inside.\`,{building:e.within}):`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
         find: epicRoomPinMatch[0],
         replace: `p=u?c.place?.startsWith(\`room:\`)&&n.key!==c.place?await ${epicRoomPinMatch[6]}(c.place,u.at):{region:${epicRoomPinMatch[1]}(c.place),at:u.at}:f?c.place?.startsWith(\`room:\`)&&n.key!==c.place?await ${epicRoomPinMatch[6]}(c.place,f):{region:${epicRoomPinMatch[1]}(c.place),at:f}:d?.at&&!d.building?d.place?.startsWith(\`room:\`)&&n.key!==d.place?await ${epicRoomPinMatch[6]}(d.place,d.at):{region:${epicRoomPinMatch[1]}(d.place),at:d.at}:d?.near&&!d\.building?await ${epicRoomPinMatch[2]}(d.place,d.near,n):await ${epicRoomPinMatch[3]}(s.do,e),m=!p&&l?await ${epicRoomPinMatch[4]}(l,n,r):null;m&&(a=${epicRoomPinMatch[5]}(i,m));let h=p??m??(c?.at&&!c.building?await ${epicRoomPinMatch[6]}(c.place,c.at):`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: epicRoomPinTailMatch[0],
+        replace: `let _rn=c?.place?.startsWith(\`room:\`)&&h?(n.key!==c.place?(!m&&!g&&t.where?{...h,within:c?.building||t.where}:g):(m?.indoorAt?m:{indoorAt:p?.at||c.at,name:d?.name||m?.name||(s.do.type===\`class\`?\`Your opponent\`:void 0)})):(g??(p?null:m));return h?${epicRoomPinTailMatch[1]}(h.region,h.at,a,_rn):null`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: v0eBeaconsMatch[0],
+        replace: `roomTarget(){let e=this.h.place();if(!e.startsWith(\`room:\`))return null;let b=this.book(),tk=b.p?.tracked,q=(tk&&b.state(tk)!==\`done\`?tk:b.tracker?.()?.id)??\`\`,ep=q?this.def(q):void 0,ids=[],fb=null;if(ep){let st=b.epics.get(q),sp=st?.stage?ep.steps.find(x=>x.id===st.stage):void 0;if(sp?.do?.type===\`class\`){let f=this.cls?.quest===q&&this.cls.stage===sp.id?this.foeOf(this.cls):void 0,tid=f===void 0||f===null?sp.do.teacher:!f.startsWith(\`@\`)?f:null;if(tid){ids.push(${daFnMatch[1]}(q,tid),tid);let tr=ep.trainers?.find(x=>x.id===tid);if(tr?.at&&tr.place===e)fb=tr.at}}else if(sp?.do?.type===\`battle\`){let tid=sp.do.trainer;ids.push(${daFnMatch[1]}(q,tid),tid);let tr=ep.trainers?.find(x=>x.id===tid);if(tr?.at&&tr.place===e)fb=tr.at}else if(sp?.do&&\`to\`in sp.do&&sp.do.to)ids.push(sp.do.to)}else if(q){let qp=b.p?.quests?.get(q),d=b.byId.get(q),sp=qp&&!qp.done?d?.steps?.[qp.step]:void 0,to=sp?.do&&\`to\`in sp.do?sp.do.to:null;if(to)ids.push(to)}if(!ids.length)return null;for(let i=1;i<${battleStateVar}.count;i++)if(${battleStateVar}.alive[i]&&ids.includes(${npcArrMatch[2]}[i]?.id))return[${battleStateVar}.px[i],${battleStateVar}.pz[i]];if(fb)return fb;let np=${placeVar}?.npcs?.find(x=>ids.includes(x.id));return np?[np.x,np.z]:null}beacons(){let e=this.h.place(),t=[];for(let n of this.gathers.values())if(n.on&&n.place===e)for(let e of this.units(n))e.kind===\`spot\`&&e.at&&!n.done.includes(e.id)&&t.push(e.at);for(let e of this.cluesLeft(${v0eBeaconsMatch[1]}))t.push(e.at);let _rt=this.roomTarget();return _rt&&t.push(_rt),t}`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: v0eStepGlintMatch[0],
+        replace: `if(this.glintT-=e,this.glintT<=0){this.glintT=1.2;for(let e of this.cluesLeft(${v0eStepGlintMatch[1]}))this.h.glint(e.at[0],e.at[1]);let _rt=this.roomTarget();_rt&&this.h.glint(_rt[0],_rt[1])}`,
         expected: 1,
       },
       {

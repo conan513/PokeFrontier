@@ -1,3 +1,6 @@
+import fs from "node:fs";
+import path from "node:path";
+import { root } from "../config.js";
 import { roomKeyFor } from "../rooms.js";
 import { WebSocket } from "ws";
 import { saves, daycareState, battles, activeNpcLocks, charQuests, battleMoves, saveMap, characters, quests, sqlite, npcState } from "../state.js";
@@ -5,6 +8,391 @@ import { formatQuestList, formatQuestUnlocks } from "../state.js";
 import { grantQuestReward } from "./quest-rewards.js";
 
 const epicGatherings = new Map();
+const epicClasses = new Map();
+
+const FALLBACK_CLASS_DEFS = new Map([
+  ["kanto-first-day:class", {
+    quest: "kanto-first-day",
+    stage: "class",
+    teacher: "hana",
+    classmates: ["pupil-kenta", "pupil-mei"],
+    names: { hana: "Teacher Hana", "pupil-kenta": "Pupil Kenta", "pupil-mei": "Pupil Mei" },
+    nextStage: "graduation",
+    lv: 5,
+  }],
+  ["kanto-founders-cup:bracket", {
+    quest: "kanto-founders-cup",
+    stage: "bracket",
+    teacher: "ingram",
+    classmates: ["reginald", "pip"],
+    names: { ingram: "Deputy Head Ingram", reginald: "Prefect Reginald", pip: "Scholar Pip" },
+    nextStage: "theft",
+    lv: 22,
+  }],
+]);
+
+let authoredClassDefCache = null;
+
+function epicTrainerTid(questId, trainerId) {
+  return `qt:${questId}:${trainerId}`.slice(0, 48);
+}
+
+function loadAuthoredClassDefs() {
+  if (authoredClassDefCache) return authoredClassDefCache;
+  authoredClassDefCache = new Map(FALLBACK_CLASS_DEFS);
+  try {
+    const file = path.join(root, "assets", "authoredworld.js");
+    if (!fs.existsSync(file)) return authoredClassDefCache;
+    const src = fs.readFileSync(file, "utf8");
+    const classMatches = [...src.matchAll(/do:\{type:`class`,teacher:`([^`]+)`,classmates:\[([^\]]*)\]\}/g)];
+    for (const match of classMatches) {
+      const idx = match.index;
+      const before = src.slice(Math.max(0, idx - 6000), idx);
+      const idMatches = [...before.matchAll(/\{id:`([^`]+)`,title:`/g)];
+      const questMatch = idMatches.at(-1);
+      if (!questMatch) continue;
+      const questId = questMatch[1];
+      const questBlock = src.slice(Math.max(0, idx - 6000) + questMatch.index, Math.min(src.length, idx + 800));
+      const stageMatch = [...before.matchAll(/\{id:`([^`]+)`,kind:`[^`]+`(?:,party:`[^`]+`)?,goal:`/g)].at(-1);
+      const stageId = stageMatch?.[1] || "class";
+      const teacher = match[1];
+      const classmates = [...match[2].matchAll(/`([^`]+)`/g)].map((m) => m[1]);
+      const lvMatch = questBlock.match(/band:\{floor:(\d+)/);
+      const lv = lvMatch ? Number(lvMatch[1]) : 5;
+      const names = {};
+      for (const tm of questBlock.matchAll(/\{id:`([^`]+)`,name:`([^`]+)`/g)) {
+        names[tm[1]] = tm[2];
+      }
+      const after = src.slice(idx + match[0].length, Math.min(src.length, idx + match[0].length + 600));
+      const nextStepMatch = after.match(/\},\{id:`([^`]+)`,/);
+      const nextStage = nextStepMatch ? nextStepMatch[1] : null;
+      authoredClassDefCache.set(`${questId}:${stageId}`, {
+        quest: questId,
+        stage: stageId,
+        teacher,
+        classmates,
+        names,
+        nextStage,
+        lv,
+      });
+    }
+  } catch {
+    // Keep fallbacks
+  }
+  return authoredClassDefCache;
+}
+
+function getEpicClassDef(questId, stageId) {
+  const catalog = loadAuthoredClassDefs();
+  return catalog.get(`${questId}:${stageId}`) || {
+    quest: questId,
+    stage: stageId,
+    teacher: "teacher",
+    classmates: [],
+    names: { teacher: "Teacher" },
+    nextStage: null,
+    lv: 5,
+  };
+}
+
+function classPairKey(a, b) {
+  return a < b ? `${a}|${b}` : `${b}|${a}`;
+}
+
+function buildClassRounds(playerKeys, classmates) {
+  const participants = [...playerKeys, ...classmates];
+  if (participants.length === 0) return [{ pairs: [], teacher: [], done: new Set() }];
+  const list = participants.length % 2 === 1 ? [...participants, "__TEACHER__"] : [...participants];
+  const totalRounds = Math.max(1, list.length - 1);
+  const fixed = list[0];
+  let rotated = list.slice(1);
+  const rounds = [];
+  for (let r = 0; r < totalRounds; r++) {
+    const ring = [fixed, ...rotated];
+    const pairs = [];
+    const teacher = [];
+    for (let i = 0; i < ring.length / 2; i++) {
+      const a = ring[i];
+      const b = ring[ring.length - 1 - i];
+      if (a === "__TEACHER__") teacher.push(b);
+      else if (b === "__TEACHER__") teacher.push(a);
+      else pairs.push([a, b]);
+    }
+    rounds.push({ pairs, teacher, done: new Set() });
+    rotated = [rotated[rotated.length - 1], ...rotated.slice(0, -1)];
+  }
+  if (playerKeys.length === 1 && list.includes("__TEACHER__")) {
+    rounds.reverse();
+  }
+  return rounds;
+}
+
+function epicClassKey(ctx, place, quest, stage) {
+  return `${ctx.channel || ""}:${place}:${quest}:${stage}`;
+}
+
+function buildClassPacket(session, over = false) {
+  const currentRound = session.roundsData[Math.min(session.round, session.roundsData.length - 1)] || { pairs: [], teacher: [], done: new Set() };
+  return {
+    t: "quest",
+    op: "class",
+    c: session.c,
+    quest: session.quest,
+    stage: session.stage,
+    round: Math.min(session.round, Math.max(0, session.roundsData.length - 1)),
+    rounds: session.roundsData.length,
+    pairs: over ? [] : currentRound.pairs,
+    teacher: over ? [] : currentRound.teacher,
+    done: over ? [] : [...currentRound.done],
+    names: [...session.names.entries()],
+    lv: session.lv,
+    ...(over ? { over: true } : {}),
+  };
+}
+
+function sendClassPacketToSession(session, ctx, payloadObj) {
+  const packet = JSON.stringify(payloadObj);
+  let sentCtx = false;
+  for (const member of session.players.values()) {
+    const live = ctx.room?.get?.(member.playerId);
+    const socket = live?.ws || member.ws;
+    if (socket?.readyState === WebSocket.OPEN) {
+      socket.send(packet);
+      if (socket === ctx.ws) sentCtx = true;
+    }
+  }
+  if (!sentCtx && ctx.ws?.readyState === WebSocket.OPEN && session.players.has(ctx.charId)) {
+    ctx.ws.send(packet);
+  }
+}
+
+function creditEpicStageCompletion(charId, ws, quest, stage, nextStage) {
+  const charQuestState = charQuests.get(charId) || { list: [], qp: 0, unlocks: [], wornTitle: null };
+  charQuestState.list = Array.isArray(charQuestState.list) ? charQuestState.list : [];
+  let entry = charQuestState.list.find((x) => x.quest === quest);
+  if (!entry) {
+    entry = { quest, stage, done: [], credited: [], epic: true, chose: {}, parts: [], level: 0 };
+    charQuestState.list.push(entry);
+  }
+  entry.epic = true;
+  entry.done = Array.isArray(entry.done) ? entry.done : [];
+  entry.credited = Array.isArray(entry.credited) ? entry.credited : [];
+  entry.chose = entry.chose && typeof entry.chose === "object" ? entry.chose : {};
+  const creditKey = `${stage}:`;
+  const newlyCredited = !entry.credited.includes(creditKey);
+  if (entry.stage === stage || !entry.stage) {
+    if (nextStage !== stage) entry.parts = [];
+    entry.stage = nextStage;
+  }
+  if (newlyCredited) {
+    entry.credited.push(creditKey);
+    charQuestState.qp = (charQuestState.qp || 0) + 10;
+  }
+  charQuests.set(charId, charQuestState);
+  saveMap("char-quests", charQuests);
+  if (ws?.readyState === WebSocket.OPEN) {
+    ws.send(JSON.stringify({
+      t: "quest",
+      op: "credit",
+      quest,
+      stage,
+      next: nextStage,
+      ...(entry.chose[stage] ? { pick: entry.chose[stage] } : {}),
+      qp: charQuestState.qp || 0,
+      unlocks: [],
+    }));
+  }
+}
+
+function isRoundHumanComplete(roundData) {
+  for (const id of roundData.teacher) {
+    if (id.startsWith("@") && !roundData.done.has(`|${id}`)) return false;
+  }
+  for (const [a, b] of roundData.pairs) {
+    if ((a.startsWith("@") || b.startsWith("@")) && !roundData.done.has(classPairKey(a, b))) return false;
+  }
+  return true;
+}
+
+function advanceClassSessionIfReady(session, ctx) {
+  while (session.round < session.roundsData.length) {
+    const roundData = session.roundsData[session.round];
+    if (!isRoundHumanComplete(roundData)) break;
+    // Complete remaining NPC-only bouts in this round automatically
+    for (const id of roundData.teacher) roundData.done.add(`|${id}`);
+    for (const [a, b] of roundData.pairs) roundData.done.add(classPairKey(a, b));
+    session.round++;
+  }
+
+  if (session.round < session.roundsData.length) {
+    sendClassPacketToSession(session, ctx, buildClassPacket(session, false));
+    return;
+  }
+
+  // Tournament finished
+  epicClasses.delete(session.key);
+  sendClassPacketToSession(session, ctx, buildClassPacket(session, true));
+  for (const member of session.players.values()) {
+    const live = ctx.room?.get?.(member.playerId);
+    const socket = live?.ws || member.ws;
+    creditEpicStageCompletion(member.charId, socket, session.quest, session.stage, session.nextStage);
+  }
+}
+
+function matchesClassTrainerKey(npcKey, questId, trainerId) {
+  if (!npcKey || !trainerId) return false;
+  const full = epicTrainerTid(questId, trainerId);
+  return npcKey === full || npcKey.startsWith(full) || npcKey.endsWith(`:${trainerId}`);
+}
+
+export function recordClassNpcOutcome(ctx, npcKey, result) {
+  if (!ctx?.charId || (result !== "won" && result !== "lost")) return false;
+  const meKey = `@${ctx.charId}`;
+  let matched = false;
+  for (const session of [...epicClasses.values()]) {
+    if (session.channel !== (ctx.channel || "") || !session.players.has(ctx.charId)) continue;
+    const roundData = session.roundsData[session.round];
+    if (!roundData) continue;
+    let roundUpdated = false;
+    if (roundData.teacher.includes(meKey) && matchesClassTrainerKey(npcKey, session.quest, session.teacherId)) {
+      roundData.done.add(`|${meKey}`);
+      roundUpdated = true;
+    } else {
+      const pair = roundData.pairs.find(([a, b]) => a === meKey || b === meKey);
+      if (pair) {
+        const foe = pair[0] === meKey ? pair[1] : pair[0];
+        if (!foe.startsWith("@") && matchesClassTrainerKey(npcKey, session.quest, foe)) {
+          roundData.done.add(classPairKey(pair[0], pair[1]));
+          roundUpdated = true;
+        }
+      }
+    }
+    if (roundUpdated) {
+      matched = true;
+      advanceClassSessionIfReady(session, ctx);
+    }
+  }
+  return matched;
+}
+
+export function recordClassDuelOutcome(ctx, charIdA, charIdB) {
+  if (!charIdA || !charIdB) return false;
+  const keyA = `@${charIdA}`;
+  const keyB = `@${charIdB}`;
+  let matched = false;
+  for (const session of [...epicClasses.values()]) {
+    if (session.channel !== (ctx?.channel || "")) continue;
+    const roundData = session.roundsData[session.round];
+    if (!roundData) continue;
+    const pair = roundData.pairs.find(([a, b]) => (a === keyA && b === keyB) || (a === keyB && b === keyA));
+    if (pair) {
+      roundData.done.add(classPairKey(keyA, keyB));
+      matched = true;
+      advanceClassSessionIfReady(session, ctx);
+    }
+  }
+  return matched;
+}
+
+function processEpicClass(ctx, message) {
+  const quest = String(message.quest || "");
+  const stage = String(message.stage || "");
+  if (!quest || quest.length > 120 || !stage || stage.length > 120) return true;
+
+  const senderPlace = ctx.room?.get?.(ctx.id)?.place ?? ctx.currentRegion;
+  const def = getEpicClassDef(quest, stage);
+  const key = epicClassKey(ctx, senderPlace, quest, stage);
+  let session = epicClasses.get(key);
+  const meKey = `@${ctx.charId}`;
+  const myName = ctx.char?.name || "Trainer";
+
+  if (!session) {
+    const names = new Map();
+    for (const [id, name] of Object.entries(def.names || {})) {
+      names.set(id, name);
+    }
+    for (const cm of def.classmates) {
+      if (!names.has(cm)) names.set(cm, cm);
+    }
+    if (!names.has(def.teacher)) names.set(def.teacher, def.teacher);
+
+    const players = new Map();
+    players.set(ctx.charId, { charId: ctx.charId, playerId: ctx.id, name: myName, ws: ctx.ws });
+    names.set(meKey, myName);
+
+    // Include other active players in the same place who are on the same quest+stage
+    if (ctx.room) {
+      for (const [otherId, player] of ctx.room) {
+        const otherCharId = player.char?.id;
+        if (!otherCharId || players.has(otherCharId)) continue;
+        if ((player.place ?? ctx.currentRegion) !== senderPlace) continue;
+        const otherState = charQuests.get(otherCharId);
+        const onSameStage = otherState?.list?.some((e) => e?.quest === quest && e?.stage === stage);
+        if (onSameStage) {
+          const otherName = player.char?.name || "Trainer";
+          players.set(otherCharId, { charId: otherCharId, playerId: otherId, name: otherName, ws: player.ws });
+          names.set(`@${otherCharId}`, otherName);
+        }
+      }
+    }
+
+    const roundsData = buildClassRounds([...players.keys()].map((id) => `@${id}`), def.classmates);
+    const charEntry = charQuests.get(ctx.charId)?.list?.find((e) => e?.quest === quest);
+    const lv = (charEntry?.level > 0 ? charEntry.level : 0) || def.lv || 5;
+
+    session = {
+      key,
+      c: `cls_${quest}_${stage}_${Date.now().toString(36)}`,
+      channel: ctx.channel || "",
+      place: senderPlace,
+      quest,
+      stage,
+      nextStage: def.nextStage ?? null,
+      teacherId: def.teacher,
+      classmates: [...def.classmates],
+      lv,
+      players,
+      names,
+      roundsData,
+      round: 0,
+    };
+    epicClasses.set(key, session);
+    sendClassPacketToSession(session, ctx, buildClassPacket(session, false));
+    return true;
+  }
+
+  // Update player's latest socket / name if returning or joining late
+  if (!session.players.has(ctx.charId)) {
+    session.players.set(ctx.charId, { charId: ctx.charId, playerId: ctx.id, name: myName, ws: ctx.ws });
+    session.names.set(meKey, myName);
+    if (session.round === 0 && session.roundsData[0]?.done.size === 0) {
+      session.roundsData = buildClassRounds([...session.players.keys()].map((id) => `@${id}`), session.classmates);
+    } else {
+      const cur = session.roundsData[session.round];
+      if (cur && !cur.teacher.includes(meKey) && !cur.pairs.some(([a, b]) => a === meKey || b === meKey)) {
+        cur.teacher.push(meKey);
+      }
+    }
+    sendClassPacketToSession(session, ctx, buildClassPacket(session, false));
+  } else {
+    const member = session.players.get(ctx.charId);
+    member.playerId = ctx.id;
+    member.ws = ctx.ws;
+    if (ctx.ws?.readyState === WebSocket.OPEN) {
+      ctx.ws.send(JSON.stringify(buildClassPacket(session, false)));
+    }
+  }
+  return true;
+}
+
+function removePlayerFromEpicClasses(charId, quest = null) {
+  for (const [key, session] of [...epicClasses.entries()]) {
+    if (quest && session.quest !== quest) continue;
+    if (session.players.delete(charId) && session.players.size === 0) {
+      epicClasses.delete(key);
+    }
+  }
+}
 
 function sendQuestState(ws, state) {
   ws.send(JSON.stringify({
@@ -417,12 +805,17 @@ function processBattle(ctx, message) {
           }));
           return;
         }
+        if (op === "class") {
+          processEpicClass(ctx, message);
+          return;
+        }
         if (["gather", "join", "start", "leave", "close", "act"].includes(op) && processEpicGroup(ctx, message)) {
           return;
         }
         if (op === "drop") {
           const q = String(message.quest || "");
           if (!q || q.length > 120) return;
+          removePlayerFromEpicClasses(charId, q);
           charQuestState.list = Array.isArray(charQuestState.list) ? charQuestState.list : [];
           const remaining = charQuestState.list.filter(entry => entry?.quest !== q);
           if (remaining.length !== charQuestState.list.length) {
@@ -704,6 +1097,7 @@ function processBattle(ctx, message) {
             ok: true,
             k: npcKey,
           }));
+          recordClassNpcOutcome(ctx, npcKey, result);
           return;
         }
 
