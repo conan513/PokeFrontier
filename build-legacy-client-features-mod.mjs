@@ -191,6 +191,11 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const aheadZoneMatch = game.match(/var ([\w$]+)=new Map,([\w$]+)=new ([\w$]+),([\w$]+)=new Map,([\w$]+)=\{near:400,far:600\};/);
   const aheadLoadMatch = game.match(/function ([\w$]+)\(e\)\{let t=([\w$]+)\.get\(e\);if\(t\)return t;let n=([\w$]+)\.find\(t=>t\.wd\.key===e\)\?\.wd;if\(n\)return Promise\.resolve\(n\);let r=([\w$]+)\.get\(e\);if\(r\)return r\.then\(e=>e\?\.wd\?\?null\);let i=([\w$]+)\.run\(e,\(\)=>([\w$]+)\(e\.slice\(6\),([\w$]+),!1\)\.catch\(t=>\(console\.warn\(`ahead: \$\{e\}`,t\),null\)\)\)\.p\.then\(async t=>t\?\(await ([\w$]+)\(t\)\.catch\(t=>console\.warn\(`ahead: \$\{e\} edits`,t\)\),([\w$]+)\.get\(e\)===i&&([\w$]+)\.set\(e,t\),t\):\(([\w$]+)\.add\(e\),null\)\);return \2\.set\(e,i\),i\}/);
   const fltEditsMatch = game.match(/async function ([\w$]+)\(e\)\{let t=([\w$]+)\(e\);if\(!t\|\|!e\.cell\|\|!e\.walk\)return;if\(e\.stream\)\{await ([\w$]+)\(e\);return\}let n=await ([\w$]+)\.load\(t\)\.catch\(\(\)=>null\);n\?\.size&&!([\w$]+)\(e,n\)&&\(([\w$]+)\(e,n,\[\.\.\.n\.rows\.values\(\)\]\),([\w$]+)\.set\(e,\{e:n,n:n\.rows\.size\}\)\)\}/);
+  const fltCurWorldMatch = game.match(/if\(e!==([\w$]+)\)return;[\w$]+\.reblock\(\);/);
+  const gameMjMatch = game.match(/([\w$]+)=async\(e,t,n\)=>\{let r=await ([\w$]+)\(e,!!n&&\[\.\.\.n\]\.every\(e=>`sfr`\.includes\(e\)\)\);return r&&([\w$]+)\.fileText\(r,t,n\),r!==null\}/);
+  const namesJpMatch = names.match(/function ([\w$]+)\(e,t,n,r=4096\)\{let i=([\w$]+)\(e,t\+1\),a=i,o=0;if\(e\.charCodeAt\(i\)!==93\)for\(;;\)\{i=\2\(e,([\w$]+)\(e,i\)\),o\+\+;let t=e\.charCodeAt\(i\);if\(t!==44&&t!==93\)throw SyntaxError\(`not a JSON array at \$\{i\}`\);if\(\(o===r\|\|t===93\)\&\&\(n\(JSON\.parse\(`\[\$\{e\.slice\(a,i\)\}\]\`\)\),o=0\),t===93\)return;i=\2\(e,i\+1\),o\|\|\(a=i\)\}\}/);
+  const namesFileTextMatch = names.match(/static fileText\(e,t,n\)\{let r=([\w$]+)\(e\),i=r\.get\(`at`\),a=([\w$]+)\(i\?JSON\.parse\(e\.slice\(i\[0\],i\[1\]\)\):0\);for\(let\[i,o,s\]of ([\w$]+)\)\{let c=r\.get\(i\);if\(!c\|\|e\.charCodeAt\(c\[0\]\)!==91\|\|n&&!n\.includes\(o\)\)continue;let l=0;([\w$]+)\(e,c\[0\],e=>\{let n=\[\];for\(let t of e\)\{let e=s\(t,l\+\+,a\);e&&n\.push\(e\)\}n\.length&&t\(n\)\}\)\}\}/);
+  const tcSkillsDetMatch = game.match(/let ([\w$]+)=([\w$]+)\(\);([\w$]+)\.replaceChildren\(\.\.\.\1\?\[([\w$]+)\]:\[\],\.\.\.r\.map\(([\s\S]*?)\),([\w$]+\.quit)\),document\.body\.classList\.toggle\(`tc-skilled`,r\.length>0\|\|\1\|\|!\6\.hidden\)/);
   const telemetryIntervalMatch = game.match(/setInterval\(\(\)=>\{([\w$]+)\(\),([\w$]+)\(\)\},1e4\),typeof PerformanceObserver/);
   const musicPrefetchMatch = game.match(/ahead=Promise\.resolve\(\);prefetch\(e,t\)\{([\w$]+)\|\|\(this\.ahead=this\.ahead\.then\(async\(\)=>\{for\(let n of t\)\{let t=`\$\{e\}\/\$\{n\}`;!this\.buffers\.has\(t\)&&this\.songRetry\.wait\(t\)===0&&await this\.ensure\(e,n\)\.catch\(\(\)=>\{\}\)\}\}\)\)\}/);
 
@@ -219,7 +224,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
     clashStepMatch, setWorldSpritesMatch, setWorldLoopClearMatch, clashAudioLoopMatch, clashQ4eGuardMatch, puffsNanGuardMatch,
     hzCapMatch, escFnMatch, frameWriteMatch, frameReadMatch, peekedMatch, phoneMapSpotMatch, campfireHealMatch, downHelpMatch,
     loadNewsMatch,
-    awCrowdAtlasHeightMatch, awJ9Match, aheadZoneMatch, aheadLoadMatch, fltEditsMatch, telemetryIntervalMatch, musicPrefetchMatch,
+    awCrowdAtlasHeightMatch, awJ9Match, aheadZoneMatch, aheadLoadMatch, fltEditsMatch, fltCurWorldMatch, gameMjMatch, namesJpMatch, namesFileTextMatch, tcSkillsDetMatch, telemetryIntervalMatch, musicPrefetchMatch,
   }).filter(([, v]) => !v).map(([k]) => k);
   if (missingGame.length) {
     throw new Error(`Could not detect game.js anchors for legacy-client-features: ${missingGame.join(", ")}`);
@@ -240,6 +245,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const sfxEnumVar = setWorldLoopClearMatch[3];
   const escFn = escFnMatch[1];
   const questHubVar = game.match(/([\w$]+)\.book\.byId\.values\(\)/)?.[1] ?? "Z";
+  const orderCtlVar = game.match(/([\w$]+)\.who\(\)\.every\(/)?.[1] ?? "W";
 
   // Find whichever stable JS file holds `grant(e,t){if(this.serverDecides||this.breed.isEgg(e))return;`
   let grantAsset = null;
@@ -290,8 +296,19 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
 #btn-ball .pball[data-ball="diveBall"]:not(.ds){background:linear-gradient(#4faee8 0 44%,#1b4f8c 44% 56%,#e8f6ff 56%)}
 #btn-ball .pball[data-ball="repeatBall"]:not(.ds){background:linear-gradient(#e86830 0 44%,#1c1c22 44% 56%,#f4f4f4 56%)}
 #btn-ball .pball[data-ball="luxuryBall"]:not(.ds){background:linear-gradient(#222228 0 44%,#d8a72c 44% 56%,#222228 56%)}
-#btn-ball .pball[data-ball="snagBall"]:not(.ds){background:linear-gradient(#4b2c78 0 44%,#1c1c22 44% 56%,#8a6db8 56%)}\`;document.head.appendChild(s)})();` +
-    dailyQuestHelper;
+#btn-ball .pball[data-ball="snagBall"]:not(.ds){background:linear-gradient(#4b2c78 0 44%,#1c1c22 44% 56%,#8a6db8 56%)}
+#tc #tc-skills button[data-auto]{padding:0 8px;display:inline-flex;align-items:center;gap:4px}
+#tc #tc-skills button[data-auto].on{background:linear-gradient(#56c26e,#278a42 60%);color:#fff;box-shadow:inset 0 2px 0 #fff9,0 var(--dv-lip) 0 var(--dv-edge),0 0 8px #38d66480}\`;document.head.appendChild(s)})();` +
+    dailyQuestHelper +
+    `var __pfAutoBattle=!1,__pfAutoLast=0,__pfAutoPtr=-1,__pfAutoSlot=new Map,__pfAutoAt=new Map;` +
+    `var legacyAutoBattleBtn=Object.assign(document.createElement(\`button\`),{type:\`button\`});` +
+    `legacyAutoBattleBtn.dataset.auto=\`1\`;` +
+    `function __pfSyncAutoBtn(){let hu=typeof ${i18nFn}===\`function\`&&${i18nFn}(\`journal.done\`,\`Done\`)===\`Kész\`;legacyAutoBattleBtn.textContent=__pfAutoBattle?(hu?\`⚡ Auto: BE\`:\`⚡ Auto: ON\`):\`⚡ Auto\`;legacyAutoBattleBtn.classList.toggle(\`on\`,__pfAutoBattle);legacyAutoBattleBtn.setAttribute(\`aria-pressed\`,String(__pfAutoBattle));legacyAutoBattleBtn.dataset.tipHead=hu?\`Automata harc\`:\`Auto Battle\`;legacyAutoBattleBtn.dataset.tipKind=hu?\`Harci mód\`:\`Combat mode\`;legacyAutoBattleBtn.dataset.tipBody=hu?\`Bekapcsolva automatikusan használja a Pokémonjaid elérhető képességeit harc közben, és cooldownon tartja őket.\`:\`When enabled, automatically casts your Pokémon's ready moves in combat to keep all skills on cooldown.\`}` +
+    `__pfSyncAutoBtn();` +
+    `legacyAutoBattleBtn.addEventListener(\`pointerdown\`,e=>{e.preventDefault();e.stopPropagation();__pfAutoPtr=e.pointerId;legacyAutoBattleBtn.setPointerCapture?.(e.pointerId)});` +
+    `legacyAutoBattleBtn.addEventListener(\`pointerup\`,e=>{if(e.pointerId!==__pfAutoPtr)return;__pfAutoPtr=-1;e.preventDefault();e.stopPropagation();__pfAutoBattle=!__pfAutoBattle;__pfSyncAutoBtn()});` +
+    `legacyAutoBattleBtn.addEventListener(\`pointercancel\`,()=>{__pfAutoPtr=-1});` +
+  `function updateLegacyAutoBattle(){if(!__pfAutoBattle)return;let now=performance.now();if(now-__pfAutoLast<110)return;__pfAutoLast=now;let _w=${battleStateVar};if(!_w||_w.staging||_w.formal?.done||document.querySelector(\`#dialog.open\`))return;let _inFight=a=>_w.inRealFight||_w.formal!==null||_w.battle>=0||_w.arena>=0||_w.nFoes>0||_w.beset(a)>=0||_w.chaser(a)>=0||(_w.ordT[a]>=0&&${orderCtlVar}.hostile(_w.ordT[a]));let _pickTarget=a=>{let f=_w.beset(a);if(f>=0&&${orderCtlVar}.hostile(f))return f;f=_w.chaser(a);if(f>=0&&${orderCtlVar}.hostile(f))return f;if(_w.ordT[a]>=0&&${orderCtlVar}.hostile(_w.ordT[a]))return _w.ordT[a];f=_w.nearestFoe(_w.px[a],_w.pz[a],_w.formal?60:20,a);if(f>=0)return f;for(let k=0;k<_w.nFoes;k++){let x=_w.foes[k];if(x>0&&_w.alive[x]&&!_w.inBall[x]&&!_w.dying[x])return x}return -1};if(_w.ride?.on&&_w.ride.mount>=0){let a=_w.ride.mount;if(!_inFight(a))return;let t=_pickTarget(a);if(t<0&&_w.formal===null&&_w.battle<0&&_w.arena<0&&!_w.nFoes)return;if(_w.action[a]===1&&!_w.inRecovery(a))return;if(_w.stun[a]||_w.ceasefire(a))return;let s=_w.ride.pick();if(s>=0&&_w.cooldown[a*4+s]<=0){let ang=t>=0?Math.atan2(_w.pz[t]-_w.pz[a],_w.px[t]-_w.px[a]):_w.facing[a];_w.ride.fire(s,ang)}return}if(_w.controlled>0){let a=_w.controlled;if(!_inFight(a))return;let t=_pickTarget(a);if(t<0&&_w.formal===null&&_w.battle<0&&_w.arena<0&&!_w.nFoes)return;if(_w.action[a]===1&&!_w.inRecovery(a))return;if(_w.stun[a]||_w.ceasefire(a))return;for(let c=0;c<4;c++){let m=_w.moves[a*4+c];if(!m||_w.cooldown[a*4+c]>0||!_w.canUse(a,c)||_w.tricks.blocked(a,c))continue;let ang=t>=0?Math.atan2(_w.pz[t]-_w.pz[a],_w.px[t]-_w.px[a]):_w.facing[a];if(!_w.fireNow(a,c,ang))return}return}let actors=${orderCtlVar}.who();if(!actors.length)actors=_w.party.filter(a=>_w.alive[a]&&!_w.inBall[a]&&!_w.dying[a]);for(let a of actors){if(!_w.alive[a]||_w.inBall[a]||_w.dying[a]||_w.stun[a]||_w.ceasefire(a))continue;if(_w.action[a]===1&&!_w.inRecovery(a))continue;let pend=_w.ordMove[a];if(pend>=0&&_w.moves[a*4+pend]&&_w.cooldown[a*4+pend]<=0&&_w.canUse(a,pend)&&(_w.ordT[a]<0||_w.alive[_w.ordT[a]]&&!_w.inBall[_w.ordT[a]]&&!_w.dying[_w.ordT[a]])&&now-(__pfAutoAt.get(a)??0)<2200)continue;let t=_pickTarget(a);if(!_inFight(a)||t<0&&!_w.nFoes&&_w.formal===null&&_w.battle<0&&_w.arena<0)continue;let dist=t>=0?Math.hypot(_w.px[t]-_w.px[a],_w.pz[t]-_w.pz[a]):0,last=__pfAutoSlot.get(a)??-1,cands=[];for(let c=0;c<4;c++){let m=_w.moves[a*4+c];if(!m||_w.cooldown[a*4+c]>0||!_w.canUse(a,c)||_w.tricks.blocked(a,c))continue;let intent=_w.intentOf(m),def=_w.moveDef(m);if(intent===3&&_w.hp[a]>=_w.maxHp[a]*.85)continue;let base=intent===3?(_w.hp[a]<_w.maxHp[a]*.65?1600:900):def?.power>0?1e3+def.power:intent===2||intent===4?550:350,inR=t<0||intent===2||intent===3||intent===4||_w.inReach(a,t,dist,_w.reachOf(m,a));cands.push({c,score:base+(inR?300:0),rr:(c-last+3)%4})}cands.sort((x,y)=>y.score-x.score||x.rr-y.rr);for(let{c}of cands){_w.calls.clear(a);let tgt=t>=0?{foe:t,x:_w.px[t],z:_w.pz[t]}:{foe:-1,x:_w.px[a],z:_w.pz[a]},res=_w.command(a,c,tgt);if(res&&res.did!==\`none\`&&res.did!==\`prime\`){__pfAutoSlot.set(a,c);__pfAutoAt.set(a,now);res.did===\`attack\`&&res.target>=0&&${orderCtlVar}.confirmAt(res.target,[a]);break}}}}`;
 
   const battleHpOverlayCode =
     `var legacyBattleHpRoot=document.createElement(\`div\`),legacyBattleHpTags=new Map;legacyBattleHpRoot.id=\`legacy-battle-hp-tags\`;legacyBattleHpRoot.style.cssText=\`position:fixed;inset:0;z-index:31;pointer-events:none;overflow:hidden\`;document.body.appendChild(legacyBattleHpRoot);` +
@@ -353,7 +370,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       {
         asset: "game.js",
         find: renderCall,
-        replace: `${renderCall}updateBattleHpOverlay(),`,
+        replace: `${renderCall}updateBattleHpOverlay(),updateLegacyAutoBattle(),`,
         expected: 1,
       },
       {
@@ -1062,9 +1079,33 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
         expected: 1,
       },
       {
+        asset: "names.js",
+        find: namesJpMatch[0],
+        replace: `${namesJpMatch[0]}async function _pfJpAsync(e,t,n,r=4096){let i=${namesJpMatch[2]}(e,t+1),a=i,o=0,_pt=performance.now();if(e.charCodeAt(i)!==93)for(;;){i=${namesJpMatch[2]}(e,${namesJpMatch[3]}(e,i)),o++;let t=e.charCodeAt(i);if(t!==44&&t!==93)throw SyntaxError(\`not a JSON array at \${i}\`);if((o===r||t===93)&&(n(JSON.parse(\`[\${e.slice(a,i)}]\`)),o=0,t!==93&&performance.now()-_pt>14&&(await new Promise(e=>setTimeout(e,0)),_pt=performance.now())),t===93)return;i=${namesJpMatch[2]}(e,i+1),o||(a=i)}}`,
+        expected: 1,
+      },
+      {
+        asset: "names.js",
+        find: namesFileTextMatch[0],
+        replace: `${namesFileTextMatch[0]}static async fileTextAsync(e,t,n){let r=${namesFileTextMatch[1]}(e),i=r.get(\`at\`),a=${namesFileTextMatch[2]}(i?JSON.parse(e.slice(i[0],i[1])):0);for(let[i,o,s]of ${namesFileTextMatch[3]}){let c=r.get(i);if(!c||e.charCodeAt(c[0])!==91||n&&!n.includes(o))continue;let l=0;await _pfJpAsync(e,c[0],e=>{let n=[];for(let t of e){let e=s(t,l++,a);e&&n.push(e)}n.length&&t(n)})}}`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: gameMjMatch[0],
+        replace: `${gameMjMatch[1]}=async(e,t,n)=>{let r=await ${gameMjMatch[2]}(e,!!n&&[...n].every(e=>\`sfr\`.includes(e)));return r&&(${gameMjMatch[3]}.fileTextAsync?await ${gameMjMatch[3]}.fileTextAsync(r,t,n):${gameMjMatch[3]}.fileText(r,t,n)),r!==null}`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: tcSkillsDetMatch[0],
+        replace: `let ${tcSkillsDetMatch[1]}=${tcSkillsDetMatch[2]}();${tcSkillsDetMatch[3]}.replaceChildren(...${tcSkillsDetMatch[1]}?[${tcSkillsDetMatch[4]}]:[],...r.map(${tcSkillsDetMatch[5]}),...${battleStateVar}.party.length>0?[legacyAutoBattleBtn]:[],${tcSkillsDetMatch[6]}),document.body.classList.toggle(\`tc-skilled\`,r.length>0||${tcSkillsDetMatch[1]}||!${tcSkillsDetMatch[6]}.hidden||${battleStateVar}.party.length>0)`,
+        expected: 1,
+      },
+      {
         asset: "game.js",
         find: fltEditsMatch[0],
-        replace: `async function ${fltEditsMatch[1]}(e){let t=${fltEditsMatch[2]}(e);if(!t||!e.cell||!e.walk)return;if(e.stream){await ${fltEditsMatch[3]}(e);return}let n=await ${fltEditsMatch[4]}.load(t).catch(()=>null);n?.size&&!${fltEditsMatch[5]}(e,n)&&(await new Promise(e=>setTimeout(e,0)),!${fltEditsMatch[5]}(e,n)&&(${fltEditsMatch[6]}(e,n,[...n.rows.values()]),${fltEditsMatch[7]}.set(e,{e:n,n:n.rows.size})))}`,
+        replace: `async function ${fltEditsMatch[1]}(e){let t=${fltEditsMatch[2]}(e);if(!t||!e.cell||!e.walk)return;if(e.stream){await ${fltEditsMatch[3]}(e);return}let n=await ${fltEditsMatch[4]}.load(t).catch(()=>null);if(n?.size&&!${fltEditsMatch[5]}(e,n)){await new Promise(e=>setTimeout(e,0));if(${fltEditsMatch[5]}(e,n))return;if(e!==${fltCurWorldMatch[1]}&&n.size>25e3){let _b=[];for(let _r of n.rows.values()){_b.push(_r);if(_b.length>=25e3){if(${fltEditsMatch[5]}(e,n))return;${fltEditsMatch[6]}(e,n,_b),_b=[];await new Promise(e=>setTimeout(e,0))}}if(_b.length&&!${fltEditsMatch[5]}(e,n))${fltEditsMatch[6]}(e,n,_b)}else ${fltEditsMatch[6]}(e,n,[...n.rows.values()]);!${fltEditsMatch[5]}(e,n)&&${fltEditsMatch[7]}.set(e,{e:n,n:n.rows.size})}}`,
         expected: 1,
       },
       {

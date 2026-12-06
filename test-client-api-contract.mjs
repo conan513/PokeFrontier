@@ -417,6 +417,8 @@ try {
   handleWebSocketMessage(gpCtx, { t: "race", op: "finish", c: "kanto", ms: 4321 });
   handleWebSocketMessage(gpCtx, { t: "race", op: "desk", c: "kanto" });
   assert.equal(gpReplies.at(-1).rows[0].ms, 4321);
+  handleWebSocketMessage(gpCtx, { t: "mv", op: "unstuck", n: 1 });
+  assert.deepEqual(gpReplies.at(-1), { t: "mv", op: "unstuck", own: true });
 
   // Cross-channel party invite (by id & by user), duel challenge, trade invite, and seam=1 non-eviction
   const p1Replies = [];

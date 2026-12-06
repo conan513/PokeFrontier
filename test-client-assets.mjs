@@ -275,7 +275,12 @@ try {
     assert.match(genAw, /let _pfY=\(\)=>new Promise\(e=>setTimeout\(e,0\)\)/);
     assert.match(genAw, /var [\w$]+=1024,/);
     assert.match(genGame, /\{near:200,far:380\},_pfAheadQ=Promise\.resolve\(\);/);
-    assert.match(genGame, /await new Promise\(e=>setTimeout\(e,0\)\),!/);
+    assert.match(genGame, /n\.size>25e3\)\{let _b=\[\];/);
+    assert.match(genGame, /fileTextAsync\?await [\w$]+\.fileTextAsync/);
+    assert.match(genGame, /legacyAutoBattleBtn/);
+    assert.match(genGame, /let actors=[\w$]+\.who\(\)/);
+    assert.ok(!genGame.includes("XU.who()"));
+    assert.match(genGame, /updateLegacyAutoBattle\(\)/);
     assert.match(genGame, /setInterval\(\(\)=>\{[\w$]+\(\),[\w$]+\(\)\},6e4\)/);
     assert.match(genGame, /await this\.ensure\(e,n\)\.catch\(\(\)=>\{\}\),await new Promise\(e=>setTimeout\(e,250\)\)/);
     assert.match(genGame, /\(\(i\.changes\?\?\[\]\)\.map\(e=>e\.title\),i\.version\|\|t\)/);

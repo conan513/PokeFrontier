@@ -237,6 +237,9 @@ export function handleMovement(ctx, message) {
       if (player) {
         player.mvOp = message.op;
       }
+      if (message.op === "unstuck" && ws.readyState === WebSocket.OPEN) {
+        ws.send(JSON.stringify({ t: "mv", op: "unstuck", own: true }));
+      }
 
     return true;
   }
