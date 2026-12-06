@@ -185,43 +185,40 @@ function localLeaderboards() {
   };
 }
 
-  export function getClientBuildInfo() {
-    const manifestFile = path.join(root, "mods", "_generated", "build-manifest.json");
-    const serverUrlFile = path.join(root, "assets", "server-url.js");
-    try {
-      const stat = fs.statSync(file);
-      const key = `${stat.mtimeMs}:${stat.size}`;
-      const manifestStat = fs.existsSync(manifestFile) ? fs.statSync(manifestFile) : null;
-      const urlStat = fs.existsSync(serverUrlFile) ? fs.statSync(serverUrlFile) : null;
-      const key = `${manifestStat ? `${manifestStat.mtimeMs}:${manifestStat.size}` : "0"}|${urlStat ? `${urlStat.mtimeMs}:${urlStat.size}` : "0"}`;
-      if (cachedBuildInfo?.key === key) return cachedBuildInfo;
-      const text = fs.readFileSync(file, "utf8");
+export function getClientBuildInfo() {
+  const manifestFile = path.join(root, "mods", "_generated", "build-manifest.json");
+  const serverUrlFile = path.join(root, "assets", "server-url.js");
+  try {
+    const manifestStat = fs.existsSync(manifestFile) ? fs.statSync(manifestFile) : null;
+    const urlStat = fs.existsSync(serverUrlFile) ? fs.statSync(serverUrlFile) : null;
+    const key = `${manifestStat ? `${manifestStat.mtimeMs}:${manifestStat.size}` : "0"}|${urlStat ? `${urlStat.mtimeMs}:${urlStat.size}` : "0"}`;
+    if (cachedBuildInfo?.key === key) return cachedBuildInfo;
 
-      if (manifestStat) {
-        const manifest = JSON.parse(fs.readFileSync(manifestFile, "utf8"));
-        if (manifest?.version && manifest?.client) {
-          cachedBuildInfo = {
-            key,
-            version: String(manifest.version),
-            client: String(manifest.client),
-          };
-          return cachedBuildInfo;
-        }
+    if (manifestStat) {
+      const manifest = JSON.parse(fs.readFileSync(manifestFile, "utf8"));
+      if (manifest?.version && manifest?.client) {
+        cachedBuildInfo = {
+          key,
+          version: String(manifest.version),
+          client: String(manifest.client),
+        };
+        return cachedBuildInfo;
       }
-
-      const text = fs.readFileSync(serverUrlFile, "utf8");
-      const verMatch = text.match(/\b[A-Za-z_$][\w$]*\s*=\s*[`'"](v\d+[^`'"]*)[`'"]/);
-      const clientMatch = text.match(/\b[A-Za-z_$][\w$]*\s*=\s*[`'"]([a-f0-9]{8,})[`'"]/);
-      cachedBuildInfo = {
-        key,
-        version: verMatch?.[1] ?? "v2026.11.25.17",
-        client: clientMatch?.[1] ?? "4c62feff8e8c",
-      };
-      return cachedBuildInfo;
-    } catch {
-      return { version: "v2026.11.25.17", client: "4c62feff8e8c" };
     }
+
+    const text = fs.readFileSync(serverUrlFile, "utf8");
+    const verMatch = text.match(/\b[A-Za-z_$][\w$]*\s*=\s*[`'"](v\d+[^`'"]*)[`'"]/);
+    const clientMatch = text.match(/\b[A-Za-z_$][\w$]*\s*=\s*[`'"]([a-f0-9]{8,})[`'"]/);
+    cachedBuildInfo = {
+      key,
+      version: verMatch?.[1] ?? "v2026.11.25.17",
+      client: clientMatch?.[1] ?? "4c62feff8e8c",
+    };
+    return cachedBuildInfo;
+  } catch {
+    return { version: "v2026.11.25.17", client: "4c62feff8e8c" };
   }
+}
 
   export async function handleWorldRoutes(req, res, url, body) {
     if (url.pathname === "/api/stats" && req.method === "GET") {

@@ -1,6 +1,7 @@
 from html import unescape
 import json
 import re
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -8,6 +9,11 @@ BASE = "https://pokem.onl/"
 HEADERS = {"User-Agent": "Mozilla/5.0"}
 root = Path("client-source/assets")
 root.mkdir(parents=True, exist_ok=True)
+meta_path = Path("client-source/.asset-meta.json")
+try:
+    asset_meta = json.loads(meta_path.read_text("utf-8"))
+except (OSError, json.JSONDecodeError):
+    asset_meta = {}
 legacy_root = Path("assets")
 try:
     known_sources = set(json.loads(Path("client-build.json").read_text("utf-8"))["files"])
@@ -22,6 +28,9 @@ def is_hashed_asset(name):
     if name in known_generated:
         return False
     if name in known_sources:
+        return True
+    num_match = re.search(r"-([A-Za-z0-9_-]{6,8})-\d+\.[^.]+$", name)
+    if num_match and re.search(r"[A-Z0-9_]", num_match.group(1)):
         return True
     if re.search(r"-\d+\.[^.]+$", name):
         return False
@@ -50,14 +59,46 @@ def fetch(path):
     name = path.rsplit("/", 1)[-1]
     out = root / name
     url = path if path.startswith("http") else BASE + path.lstrip("/")
+    hashed = bool(
+        re.search(r"-([A-Za-z0-9_-]{8})\.[^.]+$", name)
+        and re.search(r"[A-Z0-9_]", re.search(r"-([A-Za-z0-9_-]{8})\.[^.]+$", name).group(1))
+    )
     if not out.exists():
         try:
             request = urllib.request.Request(url, headers=HEADERS)
-            out.write_bytes(urllib.request.urlopen(request).read())
+            with urllib.request.urlopen(request) as resp:
+                out.write_bytes(resp.read())
+                if not hashed:
+                    asset_meta[name] = {
+                        "etag": resp.headers.get("ETag"),
+                        "last_modified": resp.headers.get("Last-Modified"),
+                    }
             print("download", name)
         except Exception as exc:
             print("error", url, exc)
             return False
+    elif not hashed:
+        # Refresh unhashed world/asset files whenever upstream changes (ETag / Last-Modified)
+        req_headers = dict(HEADERS)
+        prev_meta = asset_meta.get(name, {})
+        if prev_meta.get("etag"):
+            req_headers["If-None-Match"] = prev_meta["etag"]
+        if prev_meta.get("last_modified"):
+            req_headers["If-Modified-Since"] = prev_meta["last_modified"]
+        try:
+            request = urllib.request.Request(url, headers=req_headers)
+            with urllib.request.urlopen(request) as resp:
+                out.write_bytes(resp.read())
+                asset_meta[name] = {
+                    "etag": resp.headers.get("ETag"),
+                    "last_modified": resp.headers.get("Last-Modified"),
+                }
+                print("refresh", name)
+        except urllib.error.HTTPError as err:
+            if err.code != 304:
+                print("warn", url, err)
+        except Exception as exc:
+            print("warn", url, exc)
     if name.endswith(".js"):
         text = out.read_text("utf-8", errors="replace")
         imports = re.findall(r'["\'`](/assets/[A-Za-z0-9_.-]+\.(?:js|css|json))["\'`]', text)
@@ -105,6 +146,15 @@ manifest = {
     "files": completed,
 }
 Path("client-build.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+meta_path.write_text(json.dumps(asset_meta, indent=2) + "\n", encoding="utf-8")
+active_set = set(completed)
+pruned = 0
+for stale in root.iterdir():
+    if stale.is_file() and stale.name not in active_set:
+        stale.unlink(missing_ok=True)
+        pruned += 1
+if pruned:
+    print(f"Pruned {pruned} outdated source assets from client-source/assets/")
 print(f"Wrote client-build.json with {len(completed)} assets")
 
 def sync_index_html(upstream_html):

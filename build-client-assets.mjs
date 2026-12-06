@@ -11,6 +11,8 @@ function withoutHash(filename) {
 function isHashedFilename(filename, knownSources, knownGenerated) {
   if (knownGenerated.has(filename)) return false;
   if (knownSources.has(filename)) return true;
+  const numMatch = /-([A-Za-z0-9_-]{6,8})-\d+\.[^.]+$/.exec(filename);
+  if (numMatch && /[A-Z0-9_]/.test(numMatch[1])) return true;
   if (/-\d+\.[^.]+$/.test(filename)) return false;
   const match = /-([A-Za-z0-9_-]{8})\.[^.]+$/.exec(filename);
   return Boolean(match && /[A-Z0-9_]/.test(match[1]));

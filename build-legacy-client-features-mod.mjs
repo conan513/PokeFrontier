@@ -213,6 +213,62 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const updaterSpreadMatch = game.match(/,([\w$]+)=6e4,([\w$]+)=8e3,([\w$]+)=class\{build;host;files;spreadMs;/);
   const updaterSiteNewerMatch = game.match(/updater=new ([\w$]+)\(([\w$]+),\{siteNewer:\(\)=>([\w$]+)\(\),held:/);
 
+  // Detect any quest pickup items buried/cliffed by an older baked `world-<region>.json` overlay
+  const staleWorldBoxes = { "world-mt-silver": [[682, 735, 679, 730]] };
+  try {
+    const pip = (poly, x, z) => {
+      let inside = false;
+      for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+        const [xi, zi] = poly[i], [xj, zj] = poly[j];
+        if (((zi > z) !== (zj > z)) && (x < (xj - xi) * (z - zi) / (zj - zi) + xi)) inside = !inside;
+      }
+      return inside;
+    };
+    const plateauH = (raw, x, z) => {
+      let h = raw.base ?? 0;
+      for (const p of raw.plateaus || []) if (p.poly && pip(p.poly, x, z)) h = p.height;
+      return h;
+    };
+    const questPickups = new Set([...aw.matchAll(/type:`pickup`,item:`([^`]+)`/g)].map((m) => m[1]));
+    for (const file of fs.readdirSync(assetsDir)) {
+      if (!file.startsWith("world-") || !file.endsWith(".json") || file.endsWith(".spec.json")) continue;
+      const base = file.slice("world-".length);
+      const rawPath = path.join(assetsDir, base);
+      const bakedPath = path.join(assetsDir, file);
+      if (!fs.existsSync(rawPath)) continue;
+      if (fs.statSync(rawPath).mtimeMs - fs.statSync(bakedPath).mtimeMs <= 3600_000) continue;
+      const raw = JSON.parse(fs.readFileSync(rawPath, "utf8"));
+      const candidateItems = (raw.items || []).filter((it) => questPickups.has(it.id));
+      if (!candidateItems.length || !raw.size) continue;
+      const baked = JSON.parse(fs.readFileSync(bakedPath, "utf8"));
+      if (!Array.isArray(baked.h)) continue;
+      const sz = raw.size + 1;
+      const mapH = new Map(baked.h);
+      const worldKey = file.replace(/\.json$/, "");
+      for (const it of candidateItems) {
+        const rx = Math.round(it.x), rz = Math.round(it.z);
+        const bh = mapH.get(rz * sz + rx);
+        if (bh === undefined) continue;
+        const ph = plateauH(raw, it.x, it.z);
+        if (bh - ph < 4) continue;
+        let maxStep = 0;
+        for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1], [2, 0], [-2, 0], [0, 2], [0, -2]]) {
+          const nh = mapH.get((rz + dz) * sz + (rx + dx));
+          if (nh !== undefined) maxStep = Math.max(maxStep, Math.abs(nh - bh));
+        }
+        if (maxStep >= 4) {
+          const boxes = (staleWorldBoxes[worldKey] = staleWorldBoxes[worldKey] || []);
+          if (!boxes.some(([x0, x1, z0, z1]) => it.x >= x0 && it.x <= x1 && it.z >= z0 && it.z <= z1)) {
+            boxes.push([Math.max(0, Math.round(it.x - 24)), Math.min(raw.size, Math.round(it.x + 24)), Math.max(0, Math.round(it.z - 24)), Math.min(raw.size, Math.round(it.z + 24))]);
+          }
+        }
+      }
+    }
+  } catch {
+    // Keep baseline Silver Cirque box if dynamic scan fails
+  }
+  const staleWorldFilterJson = JSON.stringify(staleWorldBoxes);
+
   const realCareMatchFixed = realCareMatch?.[0]?.replace("this.meansOnline()", "this.realOnline()") ?? null;
   const realPartiesMatchFixed = realPartiesMatch?.[0]?.replace(`${realPartiesMatch[1]}.meansOnline()`, `${realPartiesMatch[1]}.realOnline()`) ?? null;
   const realUnreachableMatchFixed = realUnreachableMatch?.[0]?.replace(`${realUnreachableMatch[2]}.meansOnline()`, `${realUnreachableMatch[2]}.realOnline()`) ?? null;
@@ -1109,7 +1165,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       {
         asset: "game.js",
         find: gameMjMatch[0],
-        replace: `${gameMjMatch[1]}=async(e,t,n)=>{let r=await ${gameMjMatch[2]}(e,!!n&&[...n].every(e=>\`sfr\`.includes(e)));return r&&(${gameMjMatch[3]}.fileTextAsync?await ${gameMjMatch[3]}.fileTextAsync(r,t,n):${gameMjMatch[3]}.fileText(r,t,n)),r!==null}`,
+        replace: `${gameMjMatch[1]}=async(e,t,n)=>{let r=await ${gameMjMatch[2]}(e,!!n&&[...n].every(e=>\`sfr\`.includes(e))),_zb=(${staleWorldFilterJson})[e],_t=_zb?rows=>{let o=rows.filter(([k,i])=>{if(typeof i!==\`number\`)return!0;let s=k===\`h\`?1025:1024,x=i%s,z=(i-x)/s;return!_zb.some(([x0,x1,z0,z1])=>x>=x0&&x<=x1&&z>=z0&&z<=z1)});o.length&&t(o)}:t;return r&&(${gameMjMatch[3]}.fileTextAsync?await ${gameMjMatch[3]}.fileTextAsync(r,_t,n):${gameMjMatch[3]}.fileText(r,_t,n)),r!==null}`,
         expected: 1,
       },
       {
