@@ -178,6 +178,7 @@ export async function handleAuthRoutes(req, res, url, body) {
     saveMap("users", users);
     const token = crypto.randomBytes(24).toString("hex");
     tokens.set(token, { username });
+    saveMap("tokens", tokens);
     json(res, 200, { token, user: username, characters: [], deleted: [] });
     return;
   }
@@ -233,6 +234,7 @@ export async function handleAuthRoutes(req, res, url, body) {
 
     const newToken = crypto.randomBytes(24).toString("hex");
     tokens.set(newToken, { username });
+    saveMap("tokens", tokens);
     json(res, 200, {
       ok: true,
       token: newToken,
@@ -276,6 +278,7 @@ export async function handleAuthRoutes(req, res, url, body) {
     loginAttempts.delete(ip);
     const token = crypto.randomBytes(24).toString("hex");
     tokens.set(token, { username: user.username });
+    saveMap("tokens", tokens);
     const chars = [...characters.values()].filter((c) => c.user === user.username).map(buildPublicChar);
     json(res, 200, {
       token,
@@ -288,7 +291,9 @@ export async function handleAuthRoutes(req, res, url, body) {
 
   if (url.pathname === "/api/logout" && req.method === "POST") {
     const value = req.headers.authorization ?? "";
-    if (value.startsWith("Bearer ")) tokens.delete(value.slice(7));
+    if (value.startsWith("Bearer ") && tokens.delete(value.slice(7))) {
+      saveMap("tokens", tokens);
+    }
     json(res, 200, {});
     return;
   }
@@ -486,9 +491,14 @@ export async function handleAuthRoutes(req, res, url, body) {
     user.passwordHash = hashPassword(password);
     users.set(record.username.toLowerCase(), user);
     saveMap("users", users);
+    let revokedTokens = false;
     for (const [token, session] of tokens) {
-      if (session.username.toLowerCase() === record.username.toLowerCase()) tokens.delete(token);
+      if (session.username.toLowerCase() === record.username.toLowerCase()) {
+        tokens.delete(token);
+        revokedTokens = true;
+      }
     }
+    if (revokedTokens) saveMap("tokens", tokens);
     json(res, 200, { ok: true });
     return;
   }

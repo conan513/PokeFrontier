@@ -80,6 +80,20 @@ const SECURITY_HEADERS = {
   "Cross-Origin-Embedder-Policy": "require-corp",
   "Cross-Origin-Resource-Policy": "same-origin",
 };
+const MIME_TYPES = {
+  ".html": "text/html; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".json": "application/json",
+  ".png": "image/png",
+  ".webp": "image/webp",
+  ".svg": "image/svg+xml",
+  ".woff": "font/woff",
+  ".woff2": "font/woff2",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".webmanifest": "application/manifest+json",
+};
 const COMPRESSIBLE_TYPES = new Set([".html", ".js", ".css", ".json", ".svg", ".webmanifest"]);
 
 function assetCacheControl(pathname, ext) {
@@ -205,11 +219,10 @@ export function safeStatic(req, res) {
             return;
           }
           const ext = path.extname(pathname);
-          const types = { ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json", ".png": "image/png", ".webp": "image/webp", ".woff": "font/woff", ".svg": "image/svg+xml" };
           const gzip = acceptsGzip(req, ext);
           res.writeHead(200, {
             ...SECURITY_HEADERS,
-            "content-type": types[ext] ?? "application/octet-stream",
+            "content-type": MIME_TYPES[ext] ?? "application/octet-stream",
             "cache-control": assetCacheControl(pathname, ext),
             ...(COMPRESSIBLE_TYPES.has(ext) ? { vary: "Accept-Encoding" } : {}),
             ...(gzip ? { "content-encoding": "gzip" } : {}),
@@ -227,22 +240,9 @@ export function safeStatic(req, res) {
       return;
     }
     const ext = path.extname(file);
-    const types = {
-      ".html": "text/html; charset=utf-8",
-      ".js": "text/javascript; charset=utf-8",
-      ".css": "text/css; charset=utf-8",
-      ".json": "application/json",
-      ".png": "image/png",
-      ".webp": "image/webp",
-      ".svg": "image/svg+xml",
-      ".woff": "font/woff",
-      ".jpg": "image/jpeg",
-      ".jpeg": "image/jpeg",
-      ".webmanifest": "application/manifest+json",
-    };
     const size = stat.size;
     const range = req.headers.range;
-    const contentType = types[ext] ?? "application/octet-stream";
+    const contentType = MIME_TYPES[ext] ?? "application/octet-stream";
     if (range) {
       const match = /^bytes=(\d*)-(\d*)$/.exec(range);
       if (match) {

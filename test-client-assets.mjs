@@ -97,6 +97,21 @@ assert.match(legacyGameAsset, /signedIn:\(\)=>[\w$]+\.meansOnline\(\),[^}]*,ask:
 assert.ok(!legacySettingsAsset.includes("hpBars"));
 assert.ok(!legacySettingsAsset.includes("foeHpBar"));
 assert.ok(legacySettingsAsset.includes("battleHpBars:{"));
+const indexHtmlText = fs.readFileSync(new URL("./index.html", import.meta.url), "utf8");
+assert.ok(!/material-symbols-[A-Za-z0-9_-]+\.woff2/.test(indexHtmlText));
+assert.ok(!indexHtmlText.includes("pokem.onl"));
+assert.ok(indexHtmlText.includes("https://91.146.159.189:8090/"));
+const generatedGameText = fs.readFileSync(new URL("./mods/_generated/assets/game.js", import.meta.url), "utf8");
+assert.ok(!generatedGameText.includes("/w/0/health"));
+assert.match(generatedGameText, /measurePings\(\)\{return this\.pinging\?\?=\(async\(\)=>\{[\s\S]*?\/api\/ping/);
+assert.ok(!generatedGameText.includes("`keydown`,`focus`"));
+assert.ok(generatedGameText.includes("navigator.userActivation.hasBeenActive"));
+const generatedAwText = fs.readFileSync(new URL("./mods/_generated/assets/authoredworld.js", import.meta.url), "utf8");
+assert.ok(generatedAwText.includes("c=document.createElement(`canvas`).getContext(`2d`,{willReadFrequently:!0}),l=new Map"));
+for (const assetName of ["src.js", "sheet.worker.js", "build.worker.js", "quests.js", "status-badge.js", "server-url.js", "account-link.js", "landing-2.js", "authoredworld.js"]) {
+  const generatedText = fs.readFileSync(new URL(`./mods/_generated/assets/${assetName}`, import.meta.url), "utf8");
+  assert.ok(!/https?:\/\/[^"`\x27\s<>]*?pokem\.onl/i.test(generatedText), `${assetName} must not reference pokem.onl URLs`);
+}
 
 try {
   const assets = path.join(root, "assets");

@@ -9,7 +9,11 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const awPath = path.join(assetsDir, "authoredworld.js");
   const namesPath = path.join(assetsDir, "names.js");
   const serverUrlPath = path.join(assetsDir, "server-url.js");
+  const srcPath = path.join(assetsDir, "src.js");
   const src2Path = path.join(assetsDir, "src-2.js");
+  const sheetWorkerPath = path.join(assetsDir, "sheet.worker.js");
+  const buildWorkerPath = path.join(assetsDir, "build.worker.js");
+  const statusBadgePath = path.join(assetsDir, "status-badge.js");
   const modJsonPath = path.join(projectRoot, "mods", "legacy-client-features", "mod.json");
 
   const game = fs.readFileSync(gamePath, "utf8");
@@ -17,7 +21,11 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const aw = fs.readFileSync(awPath, "utf8");
   const names = fs.readFileSync(namesPath, "utf8");
   const serverUrl = fs.readFileSync(serverUrlPath, "utf8");
+  const src1 = fs.existsSync(srcPath) ? fs.readFileSync(srcPath, "utf8") : "";
   const src2 = fs.readFileSync(src2Path, "utf8");
+  const sheetWorker = fs.existsSync(sheetWorkerPath) ? fs.readFileSync(sheetWorkerPath, "utf8") : "";
+  const buildWorker = fs.existsSync(buildWorkerPath) ? fs.readFileSync(buildWorkerPath, "utf8") : "";
+  const statusBadge = fs.existsSync(statusBadgePath) ? fs.readFileSync(statusBadgePath, "utf8") : "";
   const serverApiOrigin = "https://91.146.159.189:8090";
 
   const ogMatch = quests.match(/function ([\w$]+)\(e,t,n,r=!1\)\{let i=\[\];if\(!n\)return i;for\(let\[a,o\]of Object\.entries\(n\.items\?\?\{\}\)\)([\w$]+)\(a\)&&o&&\(r\|\|t\.add\(a,o\),i\.push\(\{kind:`item`,item:a,n:o\}\),a===`pokedex`&&e\.set\(`item\.pokedex`\)\);if\(n\.money\)\{let t=([\w$]+)\(n\.money,([\w$]+)\);r\|\|e\.pay\(t\),i\.push\(\{kind:`money`,n:t\}\)\}/);
@@ -28,6 +36,14 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const epicReportMatch = quests.match(/this\.onEpic\(\{op:`step`,quest:e\.id,stage:t\.id\}\)/);
   const epicTakeMatch = quests.match(/return ([\w$]+)\(n\)\?\(this\.onEpic\?this\.onEpic\(\{op:`take`,quest:e\}\):r\.lines\.push\(([\w$]+)\(`quests\.epicsNeedServer`,/);
   const serverUrlApiMatch = serverUrl.match(/var t=`https:\/\/api\.pokem\.onl`,n=new Set\(/);
+  const serverUrlHostMatch = serverUrl.match(/\/\^https:\\\/\\\/\(www\\\.\)\?\(pokem\\\.onl\|pokemonl\\\.pages\\\.dev\)\$\/\.test\(([\w$]+)\)/);
+  const shardUrlPatches = [
+    ["src.js", src1],
+    ["sheet.worker.js", sheetWorker],
+    ["build.worker.js", buildWorker],
+  ].flatMap(([asset, content]) => ["https://world-na.pokem.onl", "https://world-eu.pokem.onl", "https://world-asia.pokem.onl"]
+    .filter((url) => content.includes(url))
+    .map((url) => ({ asset, find: url, replace: serverApiOrigin, expected: 1 })));
   const epicCardMatch = game.match(/<\/p><h3>\$\{[\w$]+\(t\.title\)\}<\/h3>\$\{m\?/);
   const awFacesMatch = aw.match(/faces=\[0,1,2,3\]\.map\(\(\)=>new ([\w$]+)\(512,512\)\)/);
   const awBelowMatch = aw.match(/below=new ([\w$]+)\(768,768\)/);
@@ -166,6 +182,9 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const campfireHealMatch = game.match(/for\(let ([\w$]+) of\[0,\.\.\.([\w$]+)\.party\]\)!\2\.alive\[\1\]\|\|\2\.inBall\[\1\]\|\|\2\.dying\[\1\]\|\|\2\.hp\[\1\]<=0\|\|\2\.hp\[\1\]>=\2\.maxHp\[\1\]\|\|!([\w$]+)\(\1\)\|\|\(\2\.hp\[\1\]=Math\.min\(\2\.maxHp\[\1\],\2\.hp\[\1\]\+([\w$]+)\(\2\.maxHp\[\1\]\)\)\)/);
   // Revive bar: fix downHelp returning -1 when >800ms stale (causes bar to jump to 0 between server ticks)
   const downHelpMatch = game.match(/downHelp\(e,t=performance\.now\(\)\)\{let n=this\.downs\.get\(e\);return n&&t-n\.helpAt<=800\?Math\.min\(1,\(n\.helped\+\(t-n\.helpAt\)\)\/([\w$]+)\):-1\}/);
+  const audioListenersMatch = game.match(/for\(let e of\[`pointerdown`,`pointerup`,`touchend`,`click`,`keydown`,`focus`\]\)addEventListener\(e,\(\)=>\{([\w$]+)\.unlock\(\),([\w$]+)\.unlock\(\1\.context\)\},\{capture:!0,passive:!0\}\);document\.addEventListener\(`visibilitychange`,\(\)=>\{document\.hidden\|\|\(\1\.unlock\(\),\2\.unlock\(\1\.context\)\)\}\);/);
+  const audioVisMatch = game.match(/([\w$]+)\(\)&&document\.addEventListener\(`visibilitychange`,\(\)=>void\(document\.hidden\?e\.suspend\(\):e\.resume\(\)\)\.catch\(\(\)=>\{\}\)\)/);
+  const awCanvasMatch = aw.match(/c=document\.createElement\(`canvas`\)\.getContext\(`2d`\),l=new Map,u=e=>\{let t=l\.get\(e\);if\(!t\)\{c\.clearRect\(0,0,1,1\),c\.fillStyle=e,c\.fillRect\(0,0,1,1\);let n=c\.getImageData\(0,0,1,1\)\.data;/);
 
   const realCareMatchFixed = realCareMatch?.[0]?.replace("this.meansOnline()", "this.realOnline()") ?? null;
   const realPartiesMatchFixed = realPartiesMatch?.[0]?.replace(`${realPartiesMatch[1]}.meansOnline()`, `${realPartiesMatch[1]}.realOnline()`) ?? null;
@@ -278,6 +297,25 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
         replace: "var t=`" + serverApiOrigin + "`,n=new Set(",
         expected: 1,
       },
+      ...(serverUrlHostMatch ? [{
+        asset: "server-url.js",
+        find: serverUrlHostMatch[0],
+        replace: "!1",
+        expected: 1,
+      }] : []),
+      ...shardUrlPatches,
+      ...(quests.includes("https://pokem.onl/api/party-card/") ? [{
+        asset: "quests.js",
+        find: "https://pokem.onl/api/party-card/",
+        replace: `${serverApiOrigin}/api/party-card/`,
+        expected: 1,
+      }] : []),
+      ...(statusBadge.includes("https://pokem.onl/?ref=") ? [{
+        asset: "status-badge.js",
+        find: "https://pokem.onl/?ref=",
+        replace: `${serverApiOrigin}/?ref=`,
+        expected: 1,
+      }] : []),
       {
         asset: "authoredworld.js",
         find: hpBarsSettingMatch[0],
@@ -954,6 +992,27 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
         replace: "this.onEpic({op:`step`,quest:e.id,stage:t.id,next:e.steps[e.steps.indexOf(t)+1]?.id??null})",
         expected: 1,
       },
+      ...(awCanvasMatch ? [{
+        asset: "authoredworld.js",
+        find: awCanvasMatch[0],
+        replace: awCanvasMatch[0].replace(
+          "document.createElement(`canvas`).getContext(`2d`)",
+          "document.createElement(`canvas`).getContext(`2d`,{willReadFrequently:!0})",
+        ),
+        expected: 1,
+      }] : []),
+      ...(audioListenersMatch ? [{
+        asset: "game.js",
+        find: audioListenersMatch[0],
+        replace: `for(let e of[\`pointerdown\`,\`pointerup\`,\`touchend\`,\`click\`,\`keydown\`])addEventListener(e,()=>{(!navigator.userActivation||navigator.userActivation.isActive||navigator.userActivation.hasBeenActive)&&(${audioListenersMatch[1]}.unlock(),${audioListenersMatch[2]}.unlock(${audioListenersMatch[1]}.context))},{capture:!0,passive:!0});document.addEventListener(\`visibilitychange\`,()=>{!document.hidden&&${audioListenersMatch[1]}.context&&(!navigator.userActivation||navigator.userActivation.hasBeenActive)&&(${audioListenersMatch[1]}.unlock(),${audioListenersMatch[2]}.unlock(${audioListenersMatch[1]}.context))});`,
+        expected: 1,
+      }] : []),
+      ...(audioVisMatch ? [{
+        asset: "game.js",
+        find: audioVisMatch[0],
+        replace: `${audioVisMatch[1]}()&&document.addEventListener(\`visibilitychange\`,()=>void(document.hidden?e.suspend():(!navigator.userActivation||navigator.userActivation.hasBeenActive)&&e.resume()).catch(()=>{}))`,
+        expected: 1,
+      }] : []),
     ],
   };
 

@@ -19,6 +19,9 @@ export function buildPokemonForeverMod(projectRoot = process.cwd()) {
   const coreEntry = path.join(assetsDir, "client-entry-core.js");
   const gamePath = path.join(assetsDir, "game.js");
   const landingPath = path.join(assetsDir, "landing-2.js");
+  const accountLinkPath = path.join(assetsDir, "account-link.js");
+  const authoredWorldPath = path.join(assetsDir, "authoredworld.js");
+  const statusBadgePath = path.join(assetsDir, "status-badge.js");
   const manifestPath = path.join(projectRoot, "manifest.webmanifest");
 
   if (!fs.existsSync(brandSource) || !fs.existsSync(coreEntry) || !fs.existsSync(gamePath) || !fs.existsSync(landingPath)) {
@@ -27,6 +30,9 @@ export function buildPokemonForeverMod(projectRoot = process.cwd()) {
 
   const game = fs.existsSync(gamePath) ? fs.readFileSync(gamePath, "utf8") : "";
   const landing = fs.existsSync(landingPath) ? fs.readFileSync(landingPath, "utf8") : "";
+  const accountLink = fs.existsSync(accountLinkPath) ? fs.readFileSync(accountLinkPath, "utf8") : "";
+  const authoredWorld = fs.existsSync(authoredWorldPath) ? fs.readFileSync(authoredWorldPath, "utf8") : "";
+  const statusBadge = fs.existsSync(statusBadgePath) ? fs.readFileSync(statusBadgePath, "utf8") : "";
 
   const titleDiscord = game.match(/\$\{`<a class="discord" href="\$\{[\w$]+\}" target="_blank" rel="noopener">\$\{[\w$]+\(`title\.joinDiscord`,`Join the Discord`\)\}<\/a>`\}/)?.[0];
   const titleCredits = game.match(/<a href="\$\{[\w$]+\}" data-panel="\$\{[\w$]+\([\w$]+\(`title\.panelCredits`,`Credits`\)\)\}">\$\{[\w$]+\(`title\.credits`,`Credits`\)\}<\/a>/)?.[0];
@@ -34,6 +40,8 @@ export function buildPokemonForeverMod(projectRoot = process.cwd()) {
   const launcherFnHead = game.match(/(async function [\w$]+\(e\)\{)let t=[\w$]+\(navigator\.userAgent,[\w$]+\(\)\);if\(!e\|\|!t\)return;/)?.[1];
   const srvPick = game.match(/<div class="srvpick"><span id="lbl-srv">\$\{[\w$]+\(`game-tab\.server`,`Server`\)\}<\/span><div class="seg" role="radiogroup" aria-labelledby="lbl-srv">\$\{[\w$]+\.map\(e=>`<button type="button" role="radio" aria-checked="false" data-srv="\$\{e\.id\}"><b>\$\{[\w$]+\(e\.id\)\}<\/b><small>…<\/small><\/button>`\)\.join\(``\)\}<\/div><\/div>/)?.[0]
     ?? game.match(/<label class="srvpick">\$\{[\w$]+\(`game-tab\.server`,`Server`\)\}<select data-server><\/select><\/label>/)?.[0];
+  const pingUrlFn = game.match(/await fetch\(([\w$]+)\(`\/api\/stats`\),\{signal:AbortSignal\.timeout\(([\w$]+)\)\}\)/)?.[1];
+  const measurePingsMatch = game.match(/measurePings\(\)\{return this\.pinging\?\?=Promise\.all\([\w$]+\.map\(async e=>\{let t=1\/0;for\(let n=0;n<3;n\+\+\)\{let n=performance\.now\(\);try\{await fetch\(`\$\{e\.machine\}\/w\/0\/health`,\{mode:`no-cors`,cache:`no-store`,signal:AbortSignal\.timeout\(([\w$]+)\)\}\),t=Math\.min\(t,performance\.now\(\)-n\)\}catch\{\}\}t<1\/0&&this\.pings\.set\(e\.id,Math\.round\(t\)\)\}\)\)\.then\(\(\)=>\{this\.pinging=null\}\)\}/);
 
   const i18nFn = landing.match(/([\w$]+)\(`landing\.journey`,/)?.[1];
   const trailerId = landing.match(/var [\w$]+=`([A-Za-z0-9_-]{11})`;function [\w$]+\(e\)\{let t=e\.querySelector\(`\.frame`\)/)?.[1];
@@ -119,6 +127,42 @@ export function buildPokemonForeverMod(projectRoot = process.cwd()) {
       { asset: "landing-2.js", find: landingDiscord, replace: "", expected: 2 },
       { asset: "game.js", find: launcherFnHead, replace: `${launcherFnHead}return;`, expected: 1 },
       { asset: "game.js", find: srvPick, replace: "", expected: 1 },
+      ...(pingUrlFn && measurePingsMatch ? [{
+        asset: "game.js",
+        find: measurePingsMatch[0],
+        replace: `measurePings(){return this.pinging??=(async()=>{let t=1/0,n=performance.now();try{await fetch(${pingUrlFn}(\`/api/ping\`),{cache:\`no-store\`,signal:AbortSignal.timeout(${measurePingsMatch[1]})}),t=performance.now()-n}catch{}this.pings.set(this.serverNow,t<1/0?Math.max(1,Math.round(t)):0),this.pinging=null})()}`,
+        expected: 1,
+      }] : []),
+      ...(landing.includes("The connection to pokem.onl dropped") ? [{
+        asset: "landing-2.js",
+        find: "The connection to pokem.onl dropped",
+        replace: "The connection to Pokemon Forever dropped",
+        expected: 1,
+      }] : []),
+      ...(landing.includes("`pokem.onl trailer`") ? [{
+        asset: "landing-2.js",
+        find: "`pokem.onl trailer`",
+        replace: "`Pokemon Forever trailer`",
+        expected: 1,
+      }] : []),
+      ...(accountLink.includes('<h1 class="mark" aria-label="pokem.onl"><span>p</span><i class="pokeball" aria-hidden="true"></i><span>kem</span><span class="tld">.onl</span></h1>') ? [{
+        asset: "account-link.js",
+        find: '<h1 class="mark" aria-label="pokem.onl"><span>p</span><i class="pokeball" aria-hidden="true"></i><span>kem</span><span class="tld">.onl</span></h1>',
+        replace: '<h1 class="mark" aria-label="Pokemon Forever"><span>Pokemon</span> <span class="tld">Forever</span></h1>',
+        expected: 1,
+      }] : []),
+      ...(authoredWorld.includes("trainers are playing pokem.onl right now") ? [{
+        asset: "authoredworld.js",
+        find: "trainers are playing pokem.onl right now",
+        replace: "trainers are playing Pokemon Forever right now",
+        expected: 1,
+      }] : []),
+      ...(statusBadge.includes("pokem.onl is completely free to play.") ? [{
+        asset: "status-badge.js",
+        find: "pokem.onl is completely free to play.",
+        replace: "Pokemon Forever is completely free to play.",
+        expected: 1,
+      }] : []),
     ],
   };
 

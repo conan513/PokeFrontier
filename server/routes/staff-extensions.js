@@ -365,9 +365,14 @@ export function handleStaffExtensionRoutes(req, res, url, body) {
     user.passwordHash = crypto.scryptSync(password, salt, 64).toString("hex") + `:${salt}`;
     users.set(username, user);
     saveMap("users", users);
+    let revokedTokens = false;
     for (const [token, session] of tokens) {
-      if (session.username.toLowerCase() === username) tokens.delete(token);
+      if (session.username.toLowerCase() === username) {
+        tokens.delete(token);
+        revokedTokens = true;
+      }
     }
+    if (revokedTokens) saveMap("tokens", tokens);
     for (const room of rooms.values()) {
       for (const player of room.values()) {
         if (player.char?.user?.toLowerCase() === username) player.ws.close(4005, "SignedOut");

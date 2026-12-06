@@ -12,7 +12,7 @@ process.chdir(tempDir);
 let server;
 try {
   const { requestListener } = await import(new URL("./server/routes/index.js", import.meta.url));
-  const { mailQueue, rooms, staffBoard, staffServerCaps, users, characters, saves, charQuests, charFactions, guilds } =
+  const { mailQueue, rooms, sqlite, staffBoard, staffServerCaps, users, characters, saves, charQuests, charFactions, guilds } =
     await import(new URL("./server/state.js", import.meta.url));
   const { presenceSockets } = await import(new URL("./server/rooms.js", import.meta.url));
   const { handleWebSocketMessage } = await import(new URL("./server/ws/handlers.js", import.meta.url));
@@ -37,6 +37,12 @@ try {
   });
   assert.equal(registered.status, 200);
   const token = registered.body.token;
+  assert.equal(sqlite.get("tokens")?.[token]?.username, registered.body.user);
+  fs.mkdirSync(path.join(tempDir, "assets"), { recursive: true });
+  fs.writeFileSync(path.join(tempDir, "assets", "test-font.woff2"), "wOF2");
+  const woff2Response = await fetch(`${origin}/assets/test-font.woff2`);
+  assert.equal(woff2Response.status, 200);
+  assert.equal(woff2Response.headers.get("content-type"), "font/woff2");
   const username = registered.body.user.toLowerCase();
   assert.equal((await request("/api/seat", "POST", { server: "am" })).status, 401);
   const seat = await request("/api/seat", "POST", { server: "am" }, token);

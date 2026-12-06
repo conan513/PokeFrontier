@@ -116,6 +116,42 @@
       "find": "<div class=\"srvpick\"><span id=\"lbl-srv\">${A(`game-tab.server`,`Server`)}</span><div class=\"seg\" role=\"radiogroup\" aria-labelledby=\"lbl-srv\">${Qe.map(e=>`<button type=\"button\" role=\"radio\" aria-checked=\"false\" data-srv=\"${e.id}\"><b>${xe(e.id)}</b><small>…</small></button>`).join(``)}</div></div>",
       "replace": "",
       "expected": 1
+    },
+    {
+      "asset": "game.js",
+      "find": "measurePings(){return this.pinging??=Promise.all(Qe.map(async e=>{let t=1/0;for(let n=0;n<3;n++){let n=performance.now();try{await fetch(`${e.machine}/w/0/health`,{mode:`no-cors`,cache:`no-store`,signal:AbortSignal.timeout(ey)}),t=Math.min(t,performance.now()-n)}catch{}}t<1/0&&this.pings.set(e.id,Math.round(t))})).then(()=>{this.pinging=null})}",
+      "replace": "measurePings(){return this.pinging??=(async()=>{let t=1/0,n=performance.now();try{await fetch(pp(`/api/ping`),{cache:`no-store`,signal:AbortSignal.timeout(ey)}),t=performance.now()-n}catch{}this.pings.set(this.serverNow,t<1/0?Math.max(1,Math.round(t)):0),this.pinging=null})()}",
+      "expected": 1
+    },
+    {
+      "asset": "landing-2.js",
+      "find": "The connection to pokem.onl dropped",
+      "replace": "The connection to Pokemon Forever dropped",
+      "expected": 1
+    },
+    {
+      "asset": "landing-2.js",
+      "find": "`pokem.onl trailer`",
+      "replace": "`Pokemon Forever trailer`",
+      "expected": 1
+    },
+    {
+      "asset": "account-link.js",
+      "find": "<h1 class=\"mark\" aria-label=\"pokem.onl\"><span>p</span><i class=\"pokeball\" aria-hidden=\"true\"></i><span>kem</span><span class=\"tld\">.onl</span></h1>",
+      "replace": "<h1 class=\"mark\" aria-label=\"Pokemon Forever\"><span>Pokemon</span> <span class=\"tld\">Forever</span></h1>",
+      "expected": 1
+    },
+    {
+      "asset": "authoredworld.js",
+      "find": "trainers are playing pokem.onl right now",
+      "replace": "trainers are playing Pokemon Forever right now",
+      "expected": 1
+    },
+    {
+      "asset": "status-badge.js",
+      "find": "pokem.onl is completely free to play.",
+      "replace": "Pokemon Forever is completely free to play.",
+      "expected": 1
     }
   ]
 }

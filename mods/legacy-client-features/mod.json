@@ -10,6 +10,78 @@
 			"expected": 1
 		},
 		{
+			"asset": "server-url.js",
+			"find": "/^https:\\/\\/(www\\.)?(pokem\\.onl|pokemonl\\.pages\\.dev)$/.test(a)",
+			"replace": "!1",
+			"expected": 1
+		},
+		{
+			"asset": "src.js",
+			"find": "https://world-na.pokem.onl",
+			"replace": "https://91.146.159.189:8090",
+			"expected": 1
+		},
+		{
+			"asset": "src.js",
+			"find": "https://world-eu.pokem.onl",
+			"replace": "https://91.146.159.189:8090",
+			"expected": 1
+		},
+		{
+			"asset": "src.js",
+			"find": "https://world-asia.pokem.onl",
+			"replace": "https://91.146.159.189:8090",
+			"expected": 1
+		},
+		{
+			"asset": "sheet.worker.js",
+			"find": "https://world-na.pokem.onl",
+			"replace": "https://91.146.159.189:8090",
+			"expected": 1
+		},
+		{
+			"asset": "sheet.worker.js",
+			"find": "https://world-eu.pokem.onl",
+			"replace": "https://91.146.159.189:8090",
+			"expected": 1
+		},
+		{
+			"asset": "sheet.worker.js",
+			"find": "https://world-asia.pokem.onl",
+			"replace": "https://91.146.159.189:8090",
+			"expected": 1
+		},
+		{
+			"asset": "build.worker.js",
+			"find": "https://world-na.pokem.onl",
+			"replace": "https://91.146.159.189:8090",
+			"expected": 1
+		},
+		{
+			"asset": "build.worker.js",
+			"find": "https://world-eu.pokem.onl",
+			"replace": "https://91.146.159.189:8090",
+			"expected": 1
+		},
+		{
+			"asset": "build.worker.js",
+			"find": "https://world-asia.pokem.onl",
+			"replace": "https://91.146.159.189:8090",
+			"expected": 1
+		},
+		{
+			"asset": "quests.js",
+			"find": "https://pokem.onl/api/party-card/",
+			"replace": "https://91.146.159.189:8090/api/party-card/",
+			"expected": 1
+		},
+		{
+			"asset": "status-badge.js",
+			"find": "https://pokem.onl/?ref=",
+			"replace": "https://91.146.159.189:8090/?ref=",
+			"expected": 1
+		},
+		{
 			"asset": "authoredworld.js",
 			"find": "hpBars:{section:`interface`,label:R(`settings.hpBars`,`HP bars over heads`),kind:`choice`,def:`hurt`,options:[[`hurt`,R(`settings.hpBars.hurt`,`When hurt`)],[`always`,R(`settings.hpBars.always`,`Always`)],[`off`,R(`settings.off`,`Off`)]],note:R(`settings.hpBars.note`,`Your trainer and your Pokémon out, green, yellow and red as their HP falls.`)},",
 			"replace": "",
@@ -631,6 +703,24 @@
 			"asset": "quests.js",
 			"find": "this.onEpic({op:`step`,quest:e.id,stage:t.id})",
 			"replace": "this.onEpic({op:`step`,quest:e.id,stage:t.id,next:e.steps[e.steps.indexOf(t)+1]?.id??null})",
+			"expected": 1
+		},
+		{
+			"asset": "authoredworld.js",
+			"find": "c=document.createElement(`canvas`).getContext(`2d`),l=new Map,u=e=>{let t=l.get(e);if(!t){c.clearRect(0,0,1,1),c.fillStyle=e,c.fillRect(0,0,1,1);let n=c.getImageData(0,0,1,1).data;",
+			"replace": "c=document.createElement(`canvas`).getContext(`2d`,{willReadFrequently:!0}),l=new Map,u=e=>{let t=l.get(e);if(!t){c.clearRect(0,0,1,1),c.fillStyle=e,c.fillRect(0,0,1,1);let n=c.getImageData(0,0,1,1).data;",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "for(let e of[`pointerdown`,`pointerup`,`touchend`,`click`,`keydown`,`focus`])addEventListener(e,()=>{jB.unlock(),P.unlock(jB.context)},{capture:!0,passive:!0});document.addEventListener(`visibilitychange`,()=>{document.hidden||(jB.unlock(),P.unlock(jB.context))});",
+			"replace": "for(let e of[`pointerdown`,`pointerup`,`touchend`,`click`,`keydown`])addEventListener(e,()=>{(!navigator.userActivation||navigator.userActivation.isActive||navigator.userActivation.hasBeenActive)&&(jB.unlock(),P.unlock(jB.context))},{capture:!0,passive:!0});document.addEventListener(`visibilitychange`,()=>{!document.hidden&&jB.context&&(!navigator.userActivation||navigator.userActivation.hasBeenActive)&&(jB.unlock(),P.unlock(jB.context))});",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "BS()&&document.addEventListener(`visibilitychange`,()=>void(document.hidden?e.suspend():e.resume()).catch(()=>{}))",
+			"replace": "BS()&&document.addEventListener(`visibilitychange`,()=>void(document.hidden?e.suspend():(!navigator.userActivation||navigator.userActivation.hasBeenActive)&&e.resume()).catch(()=>{}))",
 			"expected": 1
 		}
 	]

@@ -116,10 +116,11 @@ def sync_index_html(upstream_html):
     out = re.sub(r"<title>[^<]*</title>", "<title>Pokemon Forever</title>", out, count=1)
     out = re.sub(r'(<meta\s+name="apple-mobile-web-app-title"\s+content=")[^"]*(")', r'\1Pokemon Forever\2', out)
     out = re.sub(r'(<meta\s+property="og:title"\s+content=")[^"]*(")', r'\1Pokemon Forever\2', out)
+    out = out.replace("https://pokem.onl/", "https://91.146.159.189:8090/")
     if uuid_block and "randomUUID" not in out:
         out = re.sub(r'(<meta\s+name="viewport"[^>]*>)', r'\1' + uuid_block, out, count=1)
     out = re.sub(r'\s*<script[^>]+src="/assets/[^"]+"[^>]*>\s*</script>', "", out)
-    out = re.sub(r'\s*<link[^>]+href="/assets/[^"]+\.(?:css|js)"[^>]*>', "", out)
+    out = re.sub(r'\s*<link[^>]+href="/assets/[^"]+\.(?:css|js|woff2?)"[^>]*>', "", out)
     out = re.sub(r'\s*</head>', '\n  <script type="module" crossorigin src="/assets/client-entry.js"></script>\n</head>', out, count=1)
     Path("index.html").write_text(out, encoding="utf-8")
     print("Synced index.html from upstream")
