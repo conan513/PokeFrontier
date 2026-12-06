@@ -32,10 +32,15 @@ function sendEpicGroup(ctx, group, op = "gather", extra = {}) {
     on: group.on,
     ...extra,
   });
+  let sentSelf = false;
   for (const [playerId, player] of ctx.room) {
-    if (player.ws.readyState === WebSocket.OPEN && (player.place ?? ctx.currentRegion) === group.place) {
+    if (player.ws.readyState === WebSocket.OPEN && ((player.place ?? ctx.currentRegion) === group.place || group.members.has(playerId) || playerId === ctx.id)) {
       player.ws.send(packet);
+      if (player.ws === ctx.ws) sentSelf = true;
     }
+  }
+  if (!sentSelf && ctx.ws?.readyState === WebSocket.OPEN) {
+    ctx.ws.send(packet);
   }
 }
 
@@ -53,6 +58,7 @@ function sendEpicAvailability(ctx, place) {
 
 function processEpicGroup(ctx, message) {
   const op = message.op;
+  const senderPlace = ctx.room?.get?.(ctx.id)?.place ?? ctx.currentRegion;
   if (op === "gather") {
     const quest = String(message.quest || "");
     const stage = String(message.stage || "");
@@ -66,7 +72,7 @@ function processEpicGroup(ctx, message) {
         quest,
         stage,
         channel: ctx.channel,
-        place: ctx.currentRegion,
+        place: senderPlace,
         hostId: ctx.id,
         hostName: ctx.char?.name || "Trainer",
         members: new Map([[ctx.id, { id: ctx.id, name: ctx.char?.name || "Trainer" }]]),
@@ -84,7 +90,7 @@ function processEpicGroup(ctx, message) {
   if (!id) return false;
   const key = epicGroupKey(ctx, id);
   const group = epicGatherings.get(key);
-  if (!group || group.place !== ctx.currentRegion) return true;
+  if (!group || (group.place !== senderPlace && group.place !== ctx.currentRegion && !group.members.has(ctx.id))) return true;
 
   if (op === "join") {
     group.members.set(ctx.id, { id: ctx.id, name: ctx.char?.name || "Trainer" });
@@ -495,9 +501,13 @@ function processBattle(ctx, message) {
             charQuests.set(charId, charQuestState);
             saveMap("char-quests", charQuests);
           }
+          const senderPlace = room.get(id)?.place ?? currentRegion;
           const packet = JSON.stringify({ t: "quest", op: "part", quest: q, stage, part, by: char?.name || "Trainer" });
-          for (const [, player] of room) {
-            if (player.ws.readyState === WebSocket.OPEN && (player.place ?? currentRegion) === currentRegion) {
+          if (ws.readyState === WebSocket.OPEN) {
+            ws.send(packet);
+          }
+          for (const [playerId, player] of room) {
+            if (playerId !== id && player.ws.readyState === WebSocket.OPEN && (player.place ?? currentRegion) === senderPlace) {
               player.ws.send(packet);
             }
           }

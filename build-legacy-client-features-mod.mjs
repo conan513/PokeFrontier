@@ -196,6 +196,8 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const tcSkillsDetMatch = game.match(/let ([\w$]+)=([\w$]+)\(\);([\w$]+)\.replaceChildren\(\.\.\.\1\?\[([\w$]+)\]:\[\],\.\.\.r\.map\(([\s\S]*?)\),([\w$]+\.quit)\),document\.body\.classList\.toggle\(`tc-skilled`,r\.length>0\|\|\1\|\|!\6\.hidden\)/);
   const telemetryIntervalMatch = game.match(/setInterval\(\(\)=>\{([\w$]+)\(\),([\w$]+)\(\)\},1e4\),typeof PerformanceObserver/);
   const musicPrefetchMatch = game.match(/ahead=Promise\.resolve\(\);prefetch\(e,t\)\{([\w$]+)\|\|\(this\.ahead=this\.ahead\.then\(async\(\)=>\{for\(let n of t\)\{let t=`\$\{e\}\/\$\{n\}`;!this\.buffers\.has\(t\)&&this\.songRetry\.wait\(t\)===0&&await this\.ensure\(e,n\)\.catch\(\(\)=>\{\}\)\}\}\)\)\}/);
+  const epicRoomPinMatch = game.match(/p=u\?\{region:([\w$]+)\(c\.place\),at:u\.at\}:f\?\{region:\1\(c\.place\),at:f\}:d\?\.at&&!d\.building\?\{region:\1\(d\.place\),at:d\.at\}:d\?\.near&&!d\.building\?await ([\w$]+)\(d\.place,d\.near,n\):await ([\w$]+)\(s\.do,e\),m=!p&&l\?await ([\w$]+)\(l,n,r\):null;m&&\(a=([\w$]+)\(i,m\)\);let h=p\?\?m\?\?\(c\?\.at&&!c\.building\?await ([\w$]+)\(c\.place,c\.at\):/);
+  const epicPartRetryMatch = game.match(/case`part`:([\w$]+)\.book\.epicPart\(e\.quest,e\.stage,e\.part\),e\.by!==([\w$]+)\(\)&&([\w$]+)\.ui\.system\(`\$\{e\.by\} found a clue\.`\);return;/);
 
   const realCareMatchFixed = realCareMatch?.[0]?.replace("this.meansOnline()", "this.realOnline()") ?? null;
   const realPartiesMatchFixed = realPartiesMatch?.[0]?.replace(`${realPartiesMatch[1]}.meansOnline()`, `${realPartiesMatch[1]}.realOnline()`) ?? null;
@@ -222,7 +224,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
     clashStepMatch, setWorldSpritesMatch, setWorldLoopClearMatch, clashAudioLoopMatch, clashQ4eGuardMatch, puffsNanGuardMatch,
     hzCapMatch, escFnMatch, frameWriteMatch, frameReadMatch, peekedMatch, phoneMapSpotMatch, campfireHealMatch, downHelpMatch,
     loadNewsMatch,
-    awCrowdAtlasHeightMatch, awJ9Match, aheadZoneMatch, fltEditsMatch, gameMjMatch, namesJpMatch, namesFileTextMatch, tcSkillsDetMatch, telemetryIntervalMatch, musicPrefetchMatch,
+    awCrowdAtlasHeightMatch, awJ9Match, aheadZoneMatch, fltEditsMatch, gameMjMatch, namesJpMatch, namesFileTextMatch, tcSkillsDetMatch, telemetryIntervalMatch, musicPrefetchMatch, epicRoomPinMatch, epicPartRetryMatch,
   }).filter(([, v]) => !v).map(([k]) => k);
   if (missingGame.length) {
     throw new Error(`Could not detect game.js anchors for legacy-client-features: ${missingGame.join(", ")}`);
@@ -1110,6 +1112,18 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
         asset: "game.js",
         find: musicPrefetchMatch[0],
         replace: `ahead=Promise.resolve();prefetch(e,t){${musicPrefetchMatch[1]}||(this.ahead=this.ahead.then(async()=>{for(let n of t){let t=\`\${e}/\${n}\`;!this.buffers.has(t)&&this.songRetry.wait(t)===0&&(await this.ensure(e,n).catch(()=>{}),await new Promise(e=>setTimeout(e,250)))}}))}`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: epicRoomPinMatch[0],
+        replace: `p=u?c.place?.startsWith(\`room:\`)&&n.key!==c.place?await ${epicRoomPinMatch[6]}(c.place,u.at):{region:${epicRoomPinMatch[1]}(c.place),at:u.at}:f?c.place?.startsWith(\`room:\`)&&n.key!==c.place?await ${epicRoomPinMatch[6]}(c.place,f):{region:${epicRoomPinMatch[1]}(c.place),at:f}:d?.at&&!d.building?d.place?.startsWith(\`room:\`)&&n.key!==d.place?await ${epicRoomPinMatch[6]}(d.place,d.at):{region:${epicRoomPinMatch[1]}(d.place),at:d.at}:d?.near&&!d\.building?await ${epicRoomPinMatch[2]}(d.place,d.near,n):await ${epicRoomPinMatch[3]}(s.do,e),m=!p&&l?await ${epicRoomPinMatch[4]}(l,n,r):null;m&&(a=${epicRoomPinMatch[5]}(i,m));let h=p??m??(c?.at&&!c.building?await ${epicRoomPinMatch[6]}(c.place,c.at):`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: epicPartRetryMatch[0],
+        replace: `case\`part\`:${epicPartRetryMatch[1]}.book.epicPart(e.quest,e.stage,e.part),${epicPartRetryMatch[1]}.book.epicRetry?.(),e.by!==${epicPartRetryMatch[2]}()&&${epicPartRetryMatch[3]}.ui.system(\`\${e.by} found a clue.\`);return;`,
         expected: 1,
       },
       ...(audioListenersMatch ? [{

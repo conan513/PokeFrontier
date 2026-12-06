@@ -76,6 +76,16 @@ try {
   send(ctxA, "clue", { quest: questId, stage: "step_2", clue: "clue-b" });
   assert.equal(charQuests.get(charA).list[0].parts.filter(part => part === "clue-b").length, 1, "repeated clues should only count once");
 
+  // Interior room place mismatch (ctx.currentRegion is world-kanto, player.place is room:kanto:21:0)
+  room.get("player-a").place = "room:kanto:21:0";
+  room.get("player-b").place = "room:kanto:21:0";
+  send(ctxA, "clue", { quest: questId, stage: "step_2", clue: "clue-room" });
+  assert.equal(receivedA.at(-1).op, "part", "sender inside interior room should receive clue part ack");
+  assert.equal(receivedA.at(-1).part, "clue-room");
+  assert.equal(receivedB.at(-1).part, "clue-room", "peer in same interior room should receive clue part ack");
+  room.get("player-a").place = "world-kanto";
+  room.get("player-b").place = "world-kanto";
+
   send(ctxA, "step", { quest: questId, stage: "step_2", next: null, part: "final-clue" });
   assert.equal(receivedA.at(-1).next, null, "the final credit should mark the epic complete");
   assert.equal(charQuests.get(charA).list[0].stage, null, "completed epics should persist a null stage");

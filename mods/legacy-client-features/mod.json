@@ -779,6 +779,18 @@
 		},
 		{
 			"asset": "game.js",
+			"find": "p=u?{region:Ic(c.place),at:u.at}:f?{region:Ic(c.place),at:f}:d?.at&&!d.building?{region:Ic(d.place),at:d.at}:d?.near&&!d.building?await QNe(d.place,d.near,n):await qx(s.do,e),m=!p&&l?await Ux(l,n,r):null;m&&(a=Wx(i,m));let h=p??m??(c?.at&&!c.building?await Bx(c.place,c.at):",
+			"replace": "p=u?c.place?.startsWith(`room:`)&&n.key!==c.place?await Bx(c.place,u.at):{region:Ic(c.place),at:u.at}:f?c.place?.startsWith(`room:`)&&n.key!==c.place?await Bx(c.place,f):{region:Ic(c.place),at:f}:d?.at&&!d.building?d.place?.startsWith(`room:`)&&n.key!==d.place?await Bx(d.place,d.at):{region:Ic(d.place),at:d.at}:d?.near&&!d.building?await QNe(d.place,d.near,n):await qx(s.do,e),m=!p&&l?await Ux(l,n,r):null;m&&(a=Wx(i,m));let h=p??m??(c?.at&&!c.building?await Bx(c.place,c.at):",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "case`part`:Z.book.epicPart(e.quest,e.stage,e.part),e.by!==FY()&&G.ui.system(`${e.by} found a clue.`);return;",
+			"replace": "case`part`:Z.book.epicPart(e.quest,e.stage,e.part),Z.book.epicRetry?.(),e.by!==FY()&&G.ui.system(`${e.by} found a clue.`);return;",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
 			"find": "for(let e of[`pointerdown`,`pointerup`,`touchend`,`click`,`keydown`,`focus`])addEventListener(e,()=>{DB.unlock(),P.unlock(DB.context)},{capture:!0,passive:!0});document.addEventListener(`visibilitychange`,()=>{document.hidden||(DB.unlock(),P.unlock(DB.context))});",
 			"replace": "for(let e of[`pointerdown`,`pointerup`,`touchend`,`click`,`keydown`])addEventListener(e,()=>{(!navigator.userActivation||navigator.userActivation.isActive||navigator.userActivation.hasBeenActive)&&(DB.unlock(),P.unlock(DB.context))},{capture:!0,passive:!0});document.addEventListener(`visibilitychange`,()=>{!document.hidden&&DB.context&&(!navigator.userActivation||navigator.userActivation.hasBeenActive)&&(DB.unlock(),P.unlock(DB.context))});",
 			"expected": 1
