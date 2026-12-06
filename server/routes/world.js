@@ -7,6 +7,7 @@ import { json, auth, calendarEvents, setWeather, isStaff, extractBadgeIds } from
 import { notifyPlayer, broadcastToRoom } from "../rooms.js";
 import { canAccessLocalRomSource } from "../local-rom-access.js";
 import { upstreamAsset } from "../assets.js";
+import { getMaintenanceState } from "../maintenance-mode.js";
 import { creditRankedOutcome } from "../ws/battle.js";
 
 function findSocketForChar(charId) {
@@ -238,14 +239,16 @@ export function getClientBuildInfo() {
       });
       const now = Date.now();
       const build = getClientBuildInfo();
+      const maintenanceState = getMaintenanceState(root);
       let stallCount = 0;
       for (const list of stalls.values()) {
         if (Array.isArray(list)) stallCount += list.length;
       }
       json(res, 200, {
-        status: "on",
+        status: maintenanceState.active ? "maintenance" : "on",
         full: false,
-        closed: false,
+        closed: maintenanceState.active,
+        maintenance: maintenanceState.active ? maintenanceState : null,
         playing,
         peak: playing,
         trainers: characters.size,
@@ -259,9 +262,9 @@ export function getClientBuildInfo() {
         regions,
         servers: { [String(process.env.SERVER_ID ?? "local").slice(0, 40)]: playing, am: playing },
         services: [
-          { key: "server", label: "Game server", state: "up", at: now },
-          { key: "world", label: "Live world", state: "up", at: now },
-          { key: "realtime", label: "Channels and live play", state: "up", at: now },
+          { key: "server", label: "Game server", state: maintenanceState.active ? "maintenance" : "up", at: now },
+          { key: "world", label: "Live world", state: maintenanceState.active ? "maintenance" : "up", at: now },
+          { key: "realtime", label: "Channels and live play", state: maintenanceState.active ? "maintenance" : "up", at: now },
           { key: "database", label: "Cloud saves", state: "up", at: now },
           { key: "signin", label: "Sign-in and accounts", state: "up", at: now },
         ],

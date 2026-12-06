@@ -96,14 +96,21 @@ const MIME_TYPES = {
 };
 const COMPRESSIBLE_TYPES = new Set([".html", ".js", ".css", ".json", ".svg", ".webmanifest"]);
 
+function isContentHashedAsset(pathname) {
+  const base = path.basename(pathname);
+  if (/-\d+\.[^.]+$/.test(base)) return false;
+  const match = /-([A-Za-z0-9_-]{8,12})\.[^/]+$/.exec(base);
+  return Boolean(match && /[A-Z0-9_]/.test(match[1]));
+}
+
 function assetCacheControl(pathname, ext) {
   if (pathname === "/assets/main.js" || pathname === "/assets/game.js") {
     return "no-cache, no-store, must-revalidate";
   }
-  if (/\/[^/]+-[A-Za-z0-9_-]{8,}\.[^/]+$/.test(pathname)) {
+  if (isContentHashedAsset(pathname)) {
     return "public, max-age=31536000, immutable";
   }
-  return ext === ".html" || ext === ".js"
+  return ext === ".html" || ext === ".js" || ext === ".json"
     ? "no-cache, no-store, must-revalidate"
     : "public, max-age=3600";
 }

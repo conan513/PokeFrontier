@@ -48,6 +48,10 @@ try {
   const woff2Response = await fetch(`${origin}/assets/test-font.woff2`);
   assert.equal(woff2Response.status, 200);
   assert.equal(woff2Response.headers.get("content-type"), "font/woff2");
+  fs.writeFileSync(path.join(tempDir, "assets", "world-littleroot.json"), "{}");
+  const mapJsonResponse = await fetch(`${origin}/assets/world-littleroot.json`);
+  assert.equal(mapJsonResponse.status, 200);
+  assert.equal(mapJsonResponse.headers.get("cache-control"), "no-cache, no-store, must-revalidate");
   const username = registered.body.user.toLowerCase();
   assert.equal((await request("/api/seat", "POST", { server: "am" })).status, 401);
   const seat = await request("/api/seat", "POST", { server: "am" }, token);
@@ -510,6 +514,66 @@ try {
   assert.equal((await request("/api/mod/bans", "GET", undefined, token)).body.bans.length, 0);
 
   assert.equal((await request("/api/unknown-client-route")).status, 404);
+
+  // Maintenance mode page & 503 gate verification
+  fs.mkdirSync(path.join(tempDir, "maintenance"), { recursive: true });
+  fs.writeFileSync(path.join(tempDir, "maintenance", "workshop.jpg"), "fakejpg");
+  fs.writeFileSync(path.join(tempDir, "index.html"), "<html><body>OK</body></html>");
+  const previewRes = await fetch(`${origin}/maintenance`);
+  assert.equal(previewRes.status, 200);
+  const previewHtml = await previewRes.text();
+  assert.match(previewHtml, /Pokemon Forever/);
+  assert.match(previewHtml, /\/maintenance\/workshop\.jpg/);
+  assert.match(previewHtml, /fallback-svg/);
+
+  const maintEnable = await request("/api/maintenance", "POST", {
+    active: true,
+    step: "1/3 · Kliens frissítése...",
+    progress: 40,
+  }, token);
+  assert.equal(maintEnable.status, 200);
+  assert.equal(maintEnable.body.active, true);
+
+  const blockedRoot = await fetch(`${origin}/`, { headers: { accept: "text/html" } });
+  assert.equal(blockedRoot.status, 503);
+  assert.match(blockedRoot.headers.get("content-type") || "", /text\/html/);
+  assert.match(blockedRoot.headers.get("cache-control") || "", /no-store/);
+  const blockedRootHtml = await blockedRoot.text();
+  assert.match(blockedRootHtml, /1\/3 · Kliens frissítése\.\.\./);
+
+  const blockedAsset = await fetch(`${origin}/assets/game.js`);
+  assert.equal(blockedAsset.status, 503);
+  assert.equal((await blockedAsset.json()).error, "maintenance");
+
+  const allowedImg = await fetch(`${origin}/maintenance/workshop.jpg`);
+  assert.equal(allowedImg.status, 200);
+
+  const maintStats = await request("/api/stats");
+  assert.equal(maintStats.status, 200);
+  assert.equal(maintStats.body.status, "maintenance");
+  assert.equal(maintStats.body.closed, true);
+  assert.equal(maintStats.body.maintenance.active, true);
+
+  await new Promise((resolve) => {
+    const wsBlocked = new WebSocket(`${origin.replace(/^http/, "ws")}/ws?region=world-kanto&n=0`);
+    wsBlocked.on("unexpected-response", (_req, res) => {
+      assert.equal(res.statusCode, 503);
+      res.resume();
+      resolve();
+    });
+    wsBlocked.on("error", () => resolve());
+  });
+
+  const maintDisable = await request("/api/maintenance", "POST", { active: false }, token);
+  assert.equal(maintDisable.status, 200);
+  assert.equal(maintDisable.body.active, false);
+
+  const resumedRoot = await fetch(`${origin}/`, { headers: { accept: "text/html" } });
+  assert.equal(resumedRoot.status, 200);
+  const resumedStats = await request("/api/stats");
+  assert.equal(resumedStats.body.status, "on");
+  assert.equal(resumedStats.body.closed, false);
+
   console.log("Client HTTP API contract checks passed.");
 } finally {
   if (wss) wss.close();

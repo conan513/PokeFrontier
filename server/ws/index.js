@@ -9,6 +9,8 @@ import { grantCompletedQuestRewards } from "./quest-rewards.js";
 import { handleChatSocket } from "./chat-socket.js";
 import { releasePlayerGymLines } from "./gameplay.js";
 import { getClientBuildInfo } from "../routes/world.js";
+import { root } from "../config.js";
+import { isMaintenanceActive } from "../maintenance-mode.js";
 
 let nextPlayerId = 1;
 const lineQueues = new Map();
@@ -21,6 +23,7 @@ function ensureReleaseWatcher() {
   const initial = getClientBuildInfo();
   lastBroadcastBuildKey = `${initial.version}:${initial.client}`;
   const timer = setInterval(() => {
+    if (isMaintenanceActive(root)) return;
     const current = getClientBuildInfo();
     const nextKey = `${current.version}:${current.client}`;
     if (nextKey === lastBroadcastBuildKey) return;
@@ -81,6 +84,11 @@ export function advanceLineQueues(serverId = activeServerId()) {
 export function setupWebSocket(server, wss) {
   ensureReleaseWatcher();
   server.on("upgrade", (req, socket, head) => {
+    if (isMaintenanceActive(root)) {
+      socket.write("HTTP/1.1 503 Service Unavailable\r\nRetry-After: 10\r\nConnection: close\r\n\r\n");
+      socket.destroy();
+      return;
+    }
     const url = new URL(req.url, `http://${req.headers.host ?? "localhost"}`);
     if (
       !url.pathname.startsWith("/ws")

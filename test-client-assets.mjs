@@ -296,22 +296,14 @@ try {
     assert.match(genGame, /@keyframes pf-stale-in/);
     assert.match(genGame, /#stale\{top:max\(12px,env\(safe-area-inset-top\)\);left:50%;right:auto;bottom:auto;transform:translateX\(-50%\)/);
     assert.match(genGame, /\{"world-mt-silver":\[\[682,735,679,730\]\]\}/);
-    assert.match(genGame, /\/assets\/world-terrain-heals\.json\?v=[a-f0-9]{8}/);
-    const healsOverride = resolveModOverride("/assets/world-terrain-heals.json", process.cwd());
-    assert.ok(healsOverride && fs.existsSync(healsOverride));
-    const terrainHeals = JSON.parse(fs.readFileSync(healsOverride, "utf8"));
-    const pewterHeal = new Map();
-    for (let i = 0; i < (terrainHeals["world-pewter"] || []).length; i += 2) {
-      pewterHeal.set(terrainHeals["world-pewter"][i], terrainHeals["world-pewter"][i + 1]);
-    }
-    const vfIdx = 956 * 1025 + 730;
-    assert.ok(pewterHeal.has(vfIdx) && pewterHeal.get(vfIdx) <= 16, `Expected Pewter VF (730,956) healed <= 16, got ${pewterHeal.get(vfIdx)}`);
-    const lavenderHeal = new Map();
-    for (let i = 0; i < (terrainHeals["world-lavender"] || []).length; i += 2) {
-      lavenderHeal.set(terrainHeals["world-lavender"][i], terrainHeals["world-lavender"][i + 1]);
-    }
-    const lavIdx = 12 * 1025 + 298;
-    assert.ok(lavenderHeal.has(lavIdx) && lavenderHeal.get(lavIdx) <= 25, `Expected Lavender (298,12) healed <= 25, got ${lavenderHeal.get(lavIdx)}`);
+    assert.ok(!genGame.includes("world-terrain-heals.json"), "terrain heals fetch should be disabled");
+    assert.equal(resolveModOverride("/assets/world-terrain-heals.json", process.cwd()), null);
+    assert.equal(fs.existsSync(path.join(process.cwd(), "mods", "_generated", "assets", "world-terrain-heals.json")), false);
+    const repoClientAssets = JSON.parse(fs.readFileSync(path.join(process.cwd(), "assets", "client-assets.json"), "utf8"));
+    const aliasedJsonSet = new Set(Object.values(repoClientAssets.aliases));
+    const strayAssetJsons = fs.readdirSync(path.join(process.cwd(), "assets"))
+      .filter((name) => name.endsWith(".json") && name !== "client-assets.json" && !aliasedJsonSet.has(name));
+    assert.deepEqual(strayAssetJsons, [], "Expected no duplicate/stale map JSON files outside client-assets aliases");
     // Gym Leader level cap & origLevel checks
     const repoGeneratedNames = path.join(process.cwd(), "mods", "_generated", "assets", "names.js");
     assert.ok(fs.existsSync(repoGeneratedNames));

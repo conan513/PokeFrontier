@@ -1,7 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { buildTerrainHealsAsset } from "./build-terrain-heals.mjs";
 
 export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const assetsDir = path.join(projectRoot, "assets");
@@ -305,10 +304,6 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
     // Keep baseline Silver Cirque box if dynamic scan fails
   }
   const staleWorldFilterJson = JSON.stringify(staleWorldBoxes);
-  const terrainHeals = await buildTerrainHealsAsset(projectRoot);
-  const terrainHealsExpr = terrainHeals.regions > 0
-    ? `(globalThis.__pfTH??=fetch(\`/assets/world-terrain-heals.json?v=${terrainHeals.hash}\`).then(r=>r.ok?r.json():null).catch(()=>null))`
-    : "null";
 
   const realCareMatchFixed = realCareMatch?.[0]?.replace("this.meansOnline()", "this.realOnline()") ?? null;
   const realPartiesMatchFixed = realPartiesMatch?.[0]?.replace(`${realPartiesMatch[1]}.meansOnline()`, `${realPartiesMatch[1]}.realOnline()`) ?? null;
@@ -1259,7 +1254,7 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
       {
         asset: "game.js",
         find: gameMjMatch[0],
-        replace: `${gameMjMatch[1]}=async(e,t,n)=>{let _sfr=!!n&&[...n].every(c=>\`sfr\`.includes(c)),_needH=!_sfr,[r,_td]=await Promise.all([${gameMjMatch[2]}(e,_sfr),_needH?${terrainHealsExpr}:null]),_zb=(${staleWorldFilterJson})[e],_ta=_needH&&_td?.[e],_hm=null;if(_ta?.length){_hm=new Map;for(let i=0;i<_ta.length;i+=2)_hm.set(_ta[i],_ta[i+1])}let _t=(_zb||_hm)?rows=>{let o=_zb?rows.filter(([k,i])=>{if(typeof i!==\`number\`)return!0;let s=k===\`h\`?1025:1024,x=i%s,z=(i-x)/s;return!_zb.some(([x0,x1,z0,z1])=>x>=x0&&x<=x1&&z>=z0&&z<=z1)}):rows;if(_hm)for(let q of o)if(q[0]===\`h\`&&_hm.has(q[1]))q[2]=_hm.get(q[1]);o.length&&t(o)}:t;return r&&(${gameMjMatch[3]}.fileTextAsync?await ${gameMjMatch[3]}.fileTextAsync(r,_t,n):${gameMjMatch[3]}.fileText(r,_t,n)),r!==null}`,
+        replace: `${gameMjMatch[1]}=async(e,t,n)=>{let _sfr=!!n&&[...n].every(c=>\`sfr\`.includes(c)),r=await ${gameMjMatch[2]}(e,_sfr),_zb=(${staleWorldFilterJson})[e];let _t=_zb?rows=>{let o=rows.filter(([k,i])=>{if(typeof i!==\`number\`)return!0;let s=k===\`h\`?1025:1024,x=i%s,z=(i-x)/s;return!_zb.some(([x0,x1,z0,z1])=>x>=x0&&x<=x1&&z>=z0&&z<=z1)});o.length&&t(o)}:t;return r&&(${gameMjMatch[3]}.fileTextAsync?await ${gameMjMatch[3]}.fileTextAsync(r,_t,n):${gameMjMatch[3]}.fileText(r,_t,n)),r!==null}`,
         expected: 1,
       },
       {

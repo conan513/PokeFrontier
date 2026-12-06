@@ -1,8 +1,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import { root } from "../config.js";
-import { json, readJson, readRawBuffer } from "../utils.js";
+import { auth, isStaff, json, readJson, readRawBuffer } from "../utils.js";
 import { safeStatic, upstreamAsset } from "../assets.js";
+import { getMaintenanceState, setMaintenanceLock, clearMaintenanceLock } from "../maintenance-mode.js";
+import { canAccessLocalRomSource } from "../local-rom-access.js";
+import { renderMaintenancePage } from "../../maintenance/render.js";
 import { handleAuthRoutes } from "./auth.js";
 import { handlePlayerRoutes } from "./player.js";
 import { handleWorldRoutes } from "./world.js";
@@ -44,8 +47,102 @@ export async function api(req, res, url) {
   json(res, 404, { error: "not found" });
 }
 
+const MAINTENANCE_PASSTHROUGH_PATHS = new Set([
+  "/maintenance/workshop.jpg",
+  "/favicon.svg",
+  "/favicon-32.png",
+  "/apple-touch-icon.png",
+]);
+
+function sendMaintenanceHtml(res, method, state, statusCode = 503) {
+  const html = renderMaintenancePage(state, root);
+  res.writeHead(statusCode, {
+    "content-type": "text/html; charset=utf-8",
+    "cache-control": "no-store, no-cache, must-revalidate",
+    "retry-after": "10",
+  });
+  res.end(method === "HEAD" ? undefined : html);
+}
+
+function prefersHtml(req, pathname) {
+  if (pathname === "/" || pathname === "/index.html" || pathname === "/maintenance" || pathname === "/maintenance/") {
+    return true;
+  }
+  if (pathname.startsWith("/api/") || pathname.startsWith("/assets/") || pathname.startsWith("/fonts/") || pathname.startsWith("/mods/") || pathname.startsWith("/pokeapi/")) {
+    return false;
+  }
+  const accept = String(req.headers.accept ?? "").toLowerCase();
+  return accept.includes("text/html");
+}
+
 export const requestListener = (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host ?? "localhost"}`);
+
+  if (url.pathname === "/api/maintenance") {
+    if (req.method === "GET") {
+      res.setHeader("cache-control", "no-store");
+      json(res, 200, getMaintenanceState(root));
+      return;
+    }
+    if (req.method === "POST") {
+      const account = auth(req);
+      const isAuthorized = canAccessLocalRomSource(req) || (account && isStaff(account.username));
+      if (!isAuthorized) {
+        json(res, account ? 403 : 401, { reason: account ? "staff required" : "login required" });
+        return;
+      }
+      readJson(req).then((body) => {
+        if (body === null) {
+          json(res, 400, { reason: "invalid JSON" });
+          return;
+        }
+        if (body?.active === false) {
+          clearMaintenanceLock(root, { onlyAuto: false });
+        } else {
+          setMaintenanceLock(root, {
+            manual: true,
+            reason: typeof body?.reason === "string" ? body.reason : undefined,
+            reasonEn: typeof body?.reasonEn === "string" ? body.reasonEn : undefined,
+            step: typeof body?.step === "string" ? body.step : undefined,
+            progress: body?.progress,
+          });
+        }
+        json(res, 200, getMaintenanceState(root));
+      }).catch(() => json(res, 400, { reason: "invalid JSON" }));
+      return;
+    }
+  }
+
+  if ((url.pathname === "/maintenance" || url.pathname === "/maintenance/") && (req.method === "GET" || req.method === "HEAD")) {
+    const state = getMaintenanceState(root);
+    const statusCode = state.active && url.searchParams.get("preview") !== "1" ? 503 : 200;
+    sendMaintenanceHtml(res, req.method, state, statusCode);
+    return;
+  }
+
+  const maintenanceState = getMaintenanceState(root);
+  if (maintenanceState.active) {
+    const bypass = url.pathname === "/api/stats"
+      || MAINTENANCE_PASSTHROUGH_PATHS.has(url.pathname);
+    if (!bypass) {
+      if (prefersHtml(req, url.pathname) && (req.method === "GET" || req.method === "HEAD")) {
+        sendMaintenanceHtml(res, req.method, maintenanceState, 503);
+        return;
+      }
+      res.writeHead(503, {
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "no-store, no-cache, must-revalidate",
+        "retry-after": "10",
+      });
+      res.end(req.method === "HEAD" ? undefined : JSON.stringify({
+        error: "maintenance",
+        reason: maintenanceState.reason,
+        step: maintenanceState.step,
+      }));
+      return;
+    }
+  }
+
   if (url.pathname === "/changelog.json" && req.method === "GET") {
     const changelogFile = path.join(root, "changelog.json");
     if (fs.existsSync(changelogFile)) {
