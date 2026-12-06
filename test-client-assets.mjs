@@ -293,6 +293,7 @@ try {
     assert.match(genGame, /=9e5,[\w$]+=6e4,[\w$]+=6e4,[\w$]+=3e4,[\w$]+=15e3,/);
     assert.match(genGame, /setInterval\(\(\)=>this\.flushSaves\(!1\),3e4\)/);
     assert.match(genGame, /addEventListener\(`pagehide`,\(\)=>\{[\w$]+\(`full`\);for\(let _e of [\w$]+\.dirty\)/);
+    assert.ok(genGame.includes("_w.ride?.on||_w.ride?.behind)return;"), "Auto-battle should pause while riding a mount");
     assert.match(genGame, /epicPart\(e\.quest,e\.stage,e\.part\),[\w$]+\.book\.epicRetry\?\.\(\)/);
     assert.match(genGame, /mirror:\(\)=>null,playsOnline:\(\)=>!1/);
     assert.match(genGame, /epics\.get\(`kanto-tower-rival`\)\?\.stage===`streak`/);
