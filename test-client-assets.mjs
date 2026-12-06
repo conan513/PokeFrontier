@@ -287,7 +287,9 @@ try {
     assert.match(genGame, /c\.place\?\.startsWith\(`room:`\)&&n\.key!==c\.place\?await [\w$]+\(c\.place,u\.at\)/);
     assert.match(genGame, /t\.where\?[\w$]+\(t\.where\):``/);
     assert.match(genGame, /e\.indoorAt\?\(e\.name\?/);
-    assert.match(genGame, /roomTarget\(\)\{let e=this\.h\.place\(\);/);
+    assert.match(genGame, /roomTarget\(_forBeacon=!1\)\{let e=this\.h\.place\(\);/);
+    assert.ok(genGame.includes("let _rt=this.roomTarget(!0);return _rt&&t.push(_rt),t"));
+    assert.ok(genGame.includes("if(_forBeacon&&ids.some(x=>b.mark(x)))return null"));
     assert.match(genGame, /epicPart\(e\.quest,e\.stage,e\.part\),[\w$]+\.book\.epicRetry\?\.\(\)/);
     assert.match(genGame, /mirror:\(\)=>null,playsOnline:\(\)=>!1/);
     assert.match(genGame, /epics\.get\(`kanto-tower-rival`\)\?\.stage===`streak`/);

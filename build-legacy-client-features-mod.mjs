@@ -225,7 +225,7 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
   const moveSerializeLevelMatch = game.match(/national:([\w$]+)\.keptKind\(e\)-2,level:\1\.level\[e\],exp:\1\.exp\[e\],/);
   const moveRestoreCondMatch = game.match(/([\w$]+)\.setCondition\(o,e\.cond\)\}\),([\w$]+\.bike\.owned=)/);
   const loadRestoreMatch = game.match(/t\(\[`progress`\],\(\)=>([\w$]+)\.load\(e\.progress\)\)/);
-  const loadFinishK7Match = game.match(/await Mot\(\),K7\(\),DX=kX\(\)/);
+  const loadFinishK7Match = game.match(/await ([\w$]+)\(\),([\w$]+)\(\),([\w$]+)=([\w$]+)\(\)\}setInterval\(/);
   const d6AttachMatch = game.match(/([\w$]+)\.owner\[n\]=0,\1\.inBall\[n\]=1,\1\.party\.splice\(Math\.min\(t,\1\.party\.length\),0,n\),([\w$]+)\.set\(n,e\.uid,e\.how,e\),/);
   const wxAttachMatch = game.match(/([\w$]+)\.owner\[o\]=0,\1\.party\.push\(o\),\1\.inBall\[o\]=1,([\w$]+)\.set\(o,a\.uid,a\.how,a\),/);
   const catchCameMatch = game.match(/([\w$]+)\.came\(e\.actor,`caught`,([\w$]+)\(([\w$]+)\.level\[e\.actor\],e\.ball\)\)/);
@@ -235,16 +235,16 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
   const partySummaryExpMatch = game.match(/\$\{e\.level\[n\]>=100\?([\w$]+)\(`menus\.max`,`max`\):\1\(`menus\.toNext`,`\{n\} to next`,\{n:Math\.ceil\(s-e\.exp\[n\]\)\}\)\}/);
   const pokeboxClassHeadMatch = game.match(/statsOf\(e\)\{return this\.h\.stats\(e\.national,e\.level,([\w$]+)\(e\),([\w$]+)\(e\),([\w$]+)\(e\),([\w$]+)\(e\)\)\}/);
   const pokeboxAvgLvMatch = game.match(/partyBanner\(e\)\{let t=e\.length\?Math\.round\(e\.reduce\(\(e,t\)=>e\+t\.level,0\)\/e\.length\):0,/);
-  const pokeboxCardLvMatch = game.match(/<span class="lv">\$\{j\(A\(`pokebox\.levelShort`,`Lv\. \{n\}`,\{n:e\.level\}\)\)\}<\/span>\s*<span class="pkb-hp">/);
-  const pokeboxGridLvMatch = game.match(/<span class="lv">\$\{j\(A\(`pokebox\.levelShort`,`Lv\. \{n\}`,\{n:e\.level\}\)\)\}<\/span>\s*<\/button>/);
-  const pokeboxDetailLvMatch = game.match(/<span class="pkb-ty" style="background:#e4e2dc;color:#1b1c18">\$\{j\(A\(`pokebox\.levelShort`,`Lv\. \{n\}`,\{n:e\.level\}\)\)\}<\/span>/);
-  const pokeboxSlotLvMatch = game.match(/A\(`pokebox\.slotLevel`,`Slot \{n\} · Lv\. \{level\}`,\{n:t\+1,level:e\.level\}\)/);
-  const pokeboxSwapLvMatch = game.match(/<small>\$\{j\(A\(`pokebox\.levelShort`,`Lv\. \{n\}`,\{n:e\.level\}\)\)\}\$\{typeof e\.item/);
-  const pokeboxHostIctMatch = game.match(/var Ict=\{species:e=>W7\(e\),types:e=>/);
-  const pokeboxViewerQctMatch = game.match(/Qct=new Nl\(\{\.\.\.Ict,menus:U,/);
-  const awHudLvMatch = aw.match(/<span class="lv"><small>\$\{R\(`hud\.lv`,`Lv`\)\}<\/small>\$\{t\.level\[n\]\}<\/span>/);
-  const awCardL8Match = aw.match(/function L8\(e,t\)\{let n=e\.world\(\),r=n\.kind\[t\]-2;return\{dex:r,name:e\.name\(t\),species:e\.species\?\.\(r\)\?\?e\.name\(t\),level:n\.level\[t\],/);
-  const awCardKreMatch = aw.match(/function Kre\(e,t,n,r\)\{let i=e\.world\(\),a=e\.species\?\.\(t\)\?\?``;return\{dex:t,name:r\.nick\|\|a,species:a,level:n,shiny:!!r\.shiny,\.\.\.r\.crystal\?\{crystal:!0\}:\{\},gender:r\.gender\?\?0,nature:([\w$]+)\[r\.nature\]\?\.name\?\?``,ability:i\.abil\.idFor\(t,r\.abil\?\?-1,r\.nature\),types:\[\.\.\.new Set\(i\.speciesTypes\.get\(t\)\?\?\[\]\)\],stats:([\w$]+)\(i,i\.speciesStats\(t\),n,/);
+  const pokeboxCardLvMatch = game.match(/<span class="lv">\$\{[\w$]+\([\w$]+\(`pokebox\.levelShort`,`Lv\. \{n\}`,\{n:e\.level\}\)\)\}<\/span>\s*<span class="pkb-hp">/);
+  const pokeboxGridLvMatch = game.match(/<span class="lv">\$\{[\w$]+\([\w$]+\(`pokebox\.levelShort`,`Lv\. \{n\}`,\{n:e\.level\}\)\)\}<\/span>\s*<\/button>/);
+  const pokeboxDetailLvMatch = game.match(/<span class="pkb-ty" style="background:#e4e2dc;color:#1b1c18">\$\{[\w$]+\([\w$]+\(`pokebox\.levelShort`,`Lv\. \{n\}`,\{n:e\.level\}\)\)\}<\/span>/);
+  const pokeboxSlotLvMatch = game.match(/([\w$]+)\(`pokebox\.slotLevel`,`Slot \{n\} · Lv\. \{level\}`,\{n:t\+1,level:e\.level\}\)/);
+  const pokeboxSwapLvMatch = game.match(/<small>\$\{[\w$]+\([\w$]+\(`pokebox\.levelShort`,`Lv\. \{n\}`,\{n:e\.level\}\)\)\}\$\{typeof e\.item/);
+  const pokeboxHostIctMatch = game.match(/var ([\w$]+)=\{species:e=>([\w$]+)\(e\),types:e=>([\w$]+)\.types\.get\(e\)\?\?\[\],eggGroups:/);
+  const pokeboxViewerQctMatch = game.match(/([\w$]+)=new ([\w$]+)\(\{\.\.\.([\w$]+),menus:([\w$]+),/);
+  const awHudLvMatch = aw.match(/<span class="lv"><small>\$\{([\w$]+)\(`hud\.lv`,`Lv`\)\}<\/small>\$\{t\.level\[n\]\}<\/span>/);
+  const awCardL8Match = aw.match(/function ([\w$]+)\(e,t\)\{let n=e\.world\(\),r=n\.kind\[t\]-2;return\{dex:r,name:e\.name\(t\),species:e\.species\?\.\(r\)\?\?e\.name\(t\),level:n\.level\[t\],/);
+  const awCardKreMatch = aw.match(/function ([\w$]+)\(e,t,n,r\)\{let i=e\.world\(\),a=e\.species\?\.\(t\)\?\?``;return\{dex:t,name:r\.nick\|\|a,species:a,level:n,shiny:!!r\.shiny,\.\.\.r\.crystal\?\{crystal:!0\}:\{\},gender:r\.gender\?\?0,nature:([\w$]+)\[r\.nature\]\?\.name\?\?``,ability:i\.abil\.idFor\(t,r\.abil\?\?-1,r\.nature\),types:\[\.\.\.new Set\(i\.speciesTypes\.get\(t\)\?\?\[\]\)\],stats:([\w$]+)\(i,i\.speciesStats\(t\),n,/);
   const awCardHeaderZ8Match = aw.match(/<span class="lv"><small>\$\{([\w$]+)\(`hud\.lv`,`Lv`\)\}<\/small>\$\{t\.level\}<\/span>/);
   const awPopExpMatch = aw.match(/\[u,d\]=n\.expRange\(t\),f=d>u\?\(n\.exp\[t\]-u\)\/\(d-u\):1;/);
   const awPopExpTextMatch = aw.match(/\$\{i>=100\?([\w$]+)\(`hud\.max`,`max`\):\1\(`hud\.toNext`,`\{n\} to next`,\{n:Math\.ceil\(d-n\.exp\[t\]\)\}\)\}/);
@@ -1314,7 +1314,7 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
       {
         asset: "game.js",
         find: v0eBeaconsMatch[0],
-        replace: `roomTarget(){let e=this.h.place();if(!e.startsWith(\`room:\`))return null;let b=this.book(),tk=b.p?.tracked,q=(tk&&b.state(tk)!==\`done\`?tk:b.tracker?.()?.id)??\`\`,ep=q?this.def(q):void 0,ids=[],fb=null;if(ep){let st=b.epics.get(q),sp=st?.stage?ep.steps.find(x=>x.id===st.stage):void 0;if(sp?.do?.type===\`class\`){let f=this.cls?.quest===q&&this.cls.stage===sp.id?this.foeOf(this.cls):void 0,tid=f===void 0||f===null?sp.do.teacher:!f.startsWith(\`@\`)?f:null;if(tid){ids.push(${daFnMatch[1]}(q,tid),tid);let tr=ep.trainers?.find(x=>x.id===tid);if(tr?.at&&tr.place===e)fb=tr.at}}else if(sp?.do?.type===\`battle\`){let tid=sp.do.trainer;ids.push(${daFnMatch[1]}(q,tid),tid);let tr=ep.trainers?.find(x=>x.id===tid);if(tr?.at&&tr.place===e)fb=tr.at}else if(sp?.do&&\`to\`in sp.do&&sp.do.to)ids.push(sp.do.to)}else if(q){let qp=b.p?.quests?.get(q),d=b.byId.get(q),sp=qp&&!qp.done?d?.steps?.[qp.step]:void 0,to=sp?.do&&\`to\`in sp.do?sp.do.to:null;if(to)ids.push(to)}if(!ids.length)return null;for(let i=1;i<${battleStateVar}.count;i++)if(${battleStateVar}.alive[i]&&ids.includes(${npcArrMatch[2]}[i]?.id))return[${battleStateVar}.px[i],${battleStateVar}.pz[i]];if(fb)return fb;let np=${placeVar}?.npcs?.find(x=>ids.includes(x.id));return np?[np.x,np.z]:null}beacons(){let e=this.h.place(),t=[];for(let n of this.gathers.values())if(n.on&&n.place===e)for(let e of this.units(n))e.kind===\`spot\`&&e.at&&!n.done.includes(e.id)&&t.push(e.at);for(let e of this.cluesLeft(${v0eBeaconsMatch[1]}))t.push(e.at);let _rt=this.roomTarget();return _rt&&t.push(_rt),t}`,
+        replace: `roomTarget(_forBeacon=!1){let e=this.h.place();if(!e.startsWith(\`room:\`))return null;let b=this.book(),tk=b.p?.tracked,q=(tk&&b.state(tk)!==\`done\`?tk:b.tracker?.()?.id)??\`\`,ep=q?this.def(q):void 0,ids=[],fb=null;if(ep){let st=b.epics.get(q),sp=st?.stage?ep.steps.find(x=>x.id===st.stage):void 0;if(_forBeacon&&!(sp?.do?.type===\`class\`||sp?.do?.type===\`battle\`))return null;if(sp?.do?.type===\`class\`){let f=this.cls?.quest===q&&this.cls.stage===sp.id?this.foeOf(this.cls):void 0,tid=f===void 0||f===null?sp.do.teacher:!f.startsWith(\`@\`)?f:null;if(tid){ids.push(${daFnMatch[1]}(q,tid),tid);let tr=ep.trainers?.find(x=>x.id===tid);if(tr?.at&&tr.place===e)fb=tr.at}}else if(sp?.do?.type===\`battle\`){let tid=sp.do.trainer;ids.push(${daFnMatch[1]}(q,tid),tid);let tr=ep.trainers?.find(x=>x.id===tid);if(tr?.at&&tr.place===e)fb=tr.at}else if(sp?.do&&\`to\`in sp.do&&sp.do.to)ids.push(sp.do.to)}else if(q){if(_forBeacon)return null;let qp=b.p?.quests?.get(q),d=b.byId.get(q),sp=qp&&!qp.done?d?.steps?.[qp.step]:void 0,to=sp?.do&&\`to\`in sp.do?sp.do.to:null;if(to)ids.push(to)}if(!ids.length)return null;if(_forBeacon&&ids.some(x=>b.mark(x)))return null;for(let i=1;i<${battleStateVar}.count;i++)if(${battleStateVar}.alive[i]&&ids.includes(${npcArrMatch[2]}[i]?.id))return[${battleStateVar}.px[i],${battleStateVar}.pz[i]];if(fb)return fb;let np=${placeVar}?.npcs?.find(x=>ids.includes(x.id));return np?[np.x,np.z]:null}beacons(){let e=this.h.place(),t=[];for(let n of this.gathers.values())if(n.on&&n.place===e)for(let e of this.units(n))e.kind===\`spot\`&&e.at&&!n.done.includes(e.id)&&t.push(e.at);for(let e of this.cluesLeft(${v0eBeaconsMatch[1]}))t.push(e.at);let _rt=this.roomTarget(!0);return _rt&&t.push(_rt),t}`,
         expected: 1,
       },
       {
@@ -1381,7 +1381,7 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
       {
         asset: "game.js",
         find: moveRestoreCondMatch[0],
-        replace: `${moveRestoreCondMatch[1]}.setCondition(o,e.cond)}),${moveRestoreCondMatch[1]}.me.badges=Z.progress.badges.length,globalThis.__pfCapBadges=${moveRestoreCondMatch[1]}.me.badges,${moveRestoreCondMatch[1]}.syncCap(),${moveRestoreCondMatch[2]}`,
+        replace: `${moveRestoreCondMatch[1]}.setCondition(o,e.cond)}),${moveRestoreCondMatch[1]}.me.badges=${questHubVar}.progress.badges.length,globalThis.__pfCapBadges=${moveRestoreCondMatch[1]}.me.badges,${moveRestoreCondMatch[1]}.syncCap(),${moveRestoreCondMatch[2]}`,
         expected: 1,
       },
       {
@@ -1393,19 +1393,19 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
       {
         asset: "game.js",
         find: loadFinishK7Match[0],
-        replace: `${battleStateVar}?.me&&(${battleStateVar}.me.badges=Z.progress.badges.length,globalThis.__pfCapBadges=${battleStateVar}.me.badges,${battleStateVar}.syncCap()),await Mot(),K7(),DX=kX()`,
+        replace: `${battleStateVar}?.me&&(${battleStateVar}.me.badges=${questHubVar}.progress.badges.length,globalThis.__pfCapBadges=${battleStateVar}.me.badges,${battleStateVar}.syncCap()),await ${loadFinishK7Match[1]}(),${loadFinishK7Match[2]}(),${loadFinishK7Match[3]}=${loadFinishK7Match[4]}()}setInterval(`,
         expected: 1,
       },
       {
         asset: "game.js",
         find: d6AttachMatch[0],
-        replace: `${d6AttachMatch[1]}.owner[n]=0,${d6AttachMatch[1]}.inBall[n]=1,${d6AttachMatch[1]}.party.splice(Math.min(t,${d6AttachMatch[1]}.party.length),0,n),${d6AttachMatch[1]}.me.badges=Z.progress.badges.length,${d6AttachMatch[1]}.applyCap(n),${d6AttachMatch[2]}.set(n,e.uid,e.how,e),`,
+        replace: `${d6AttachMatch[1]}.owner[n]=0,${d6AttachMatch[1]}.inBall[n]=1,${d6AttachMatch[1]}.party.splice(Math.min(t,${d6AttachMatch[1]}.party.length),0,n),${d6AttachMatch[1]}.me.badges=${questHubVar}.progress.badges.length,${d6AttachMatch[1]}.applyCap(n),${d6AttachMatch[2]}.set(n,e.uid,e.how,e),`,
         expected: 1,
       },
       {
         asset: "game.js",
         find: wxAttachMatch[0],
-        replace: `${wxAttachMatch[1]}.owner[o]=0,${wxAttachMatch[1]}.party.push(o),${wxAttachMatch[1]}.inBall[o]=1,${wxAttachMatch[1]}.me.badges=Z.progress.badges.length,${wxAttachMatch[1]}.applyCap(o),${wxAttachMatch[2]}.set(o,a.uid,a.how,a),`,
+        replace: `${wxAttachMatch[1]}.owner[o]=0,${wxAttachMatch[1]}.party.push(o),${wxAttachMatch[1]}.inBall[o]=1,${wxAttachMatch[1]}.me.badges=${questHubVar}.progress.badges.length,${wxAttachMatch[1]}.applyCap(o),${wxAttachMatch[2]}.set(o,a.uid,a.how,a),`,
         expected: 1,
       },
       {
@@ -1417,7 +1417,7 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
       {
         asset: "game.js",
         find: tickBadgesMatch[0],
-        replace: `${tickBadgesMatch[1]}.me.tid=${tickBadgesMatch[2]}(),(()=>{let _b=${tickBadgesMatch[3]}.progress.badges.length;${tickBadgesMatch[1]}.me.badges=_b;if(globalThis.__pfCapBadges===void 0)globalThis.__pfCapBadges=_b;let _c=${tickBadgesMatch[1]}.syncCap();if(_b!==globalThis.__pfCapBadges){let _p=globalThis.__pfCapBadges;globalThis.__pfCapBadges=_b;let _cap=${tickBadgesMatch[1]}.gymCap(_b);if(_b>_p){K7(),${menusVar}.which&&${menusVar}.refresh(),${noticeFn}(${i18nFn}(_cap>=100?\`main.gymCapMax\`:\`main.gymCapUp\`,_cap>=100?\`All Gym caps cleared! Pokémon can now level up to Lv 100.\`:\`Gym cap raised to Lv {cap}! Party levels restored up to Lv {cap}.\`,{cap:_cap}))}else _c.length&&K7()}else _c.length&&K7()})();`,
+        replace: `${tickBadgesMatch[1]}.me.tid=${tickBadgesMatch[2]}(),(()=>{let _b=${tickBadgesMatch[3]}.progress.badges.length;${tickBadgesMatch[1]}.me.badges=_b;if(globalThis.__pfCapBadges===void 0)globalThis.__pfCapBadges=_b;let _c=${tickBadgesMatch[1]}.syncCap();if(_b!==globalThis.__pfCapBadges){let _p=globalThis.__pfCapBadges;globalThis.__pfCapBadges=_b;let _cap=${tickBadgesMatch[1]}.gymCap(_b);if(_b>_p){${loadFinishK7Match[2]}(),${menusVar}.which&&${menusVar}.refresh(),${noticeFn}(${i18nFn}(_cap>=100?\`main.gymCapMax\`:\`main.gymCapUp\`,_cap>=100?\`All Gym caps cleared! Pokémon can now level up to Lv 100.\`:\`Gym cap raised to Lv {cap}! Party levels restored up to Lv {cap}.\`,{cap:_cap}))}else _c.length&&${loadFinishK7Match[2]}()}else _c.length&&${loadFinishK7Match[2]}()})();`,
         expected: 1,
       },
       {
@@ -1471,7 +1471,7 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
       {
         asset: "game.js",
         find: pokeboxSlotLvMatch[0],
-        replace: `A(\`pokebox.slotLevel\`,\`Slot {n} · Lv. {level}\`,{n:t+1,level:this.lvStr(e)})`,
+        replace: `${pokeboxSlotLvMatch[1]}(\`pokebox.slotLevel\`,\`Slot {n} · Lv. {level}\`,{n:t+1,level:this.lvStr(e)})`,
         expected: 1,
       },
       {
@@ -1483,7 +1483,7 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
       {
         asset: "game.js",
         find: pokeboxHostIctMatch[0],
-        replace: `var Ict={gymCap:()=>${battleStateVar}.gymCap(Z.progress.badges.length),nextGymCap:()=>${battleStateVar}.gymCap(Z.progress.badges.length+1),species:e=>W7(e),types:e=>`,
+        replace: `var ${pokeboxHostIctMatch[1]}={gymCap:()=>${battleStateVar}.gymCap(${questHubVar}.progress.badges.length),nextGymCap:()=>${battleStateVar}.gymCap(${questHubVar}.progress.badges.length+1),species:e=>${pokeboxHostIctMatch[2]}(e),types:e=>${pokeboxHostIctMatch[3]}.types.get(e)??[],eggGroups:`,
         expected: 1,
       },
       {
@@ -1507,7 +1507,7 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
       {
         asset: "authoredworld.js",
         find: awHudLvMatch[0],
-        replace: `<span class="lv"><small>\${R(\`hud.lv\`,\`Lv\`)}</small>\${t.level[n]}\${t.origLevel?.[n]>t.level[n]?\` (\${t.origLevel[n]})\`:\`\`}</span>`,
+        replace: `<span class="lv"><small>\${${awHudLvMatch[1]}(\`hud.lv\`,\`Lv\`)}</small>\${t.level[n]}\${t.origLevel?.[n]>t.level[n]?\` (\${t.origLevel[n]})\`:\`\`}</span>`,
         expected: 1,
       },
       {
@@ -1519,7 +1519,7 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
       {
         asset: "authoredworld.js",
         find: awCardKreMatch[0],
-        replace: `function Kre(e,t,n,r){let i=e.world(),a=e.species?.(t)??\`\`,_c=i?.gymCap?Math.min(n,i.gymCap(i.me?.badges??0)):n;return{dex:t,name:r.nick||a,species:a,level:_c,...n>_c?{origLevel:n}:{},shiny:!!r.shiny,...r.crystal?{crystal:!0}:{},gender:r.gender??0,nature:${awCardKreMatch[1]}[r.nature]?.name??\`\`,ability:i.abil.idFor(t,r.abil??-1,r.nature),types:[...new Set(i.speciesTypes.get(t)??[])],stats:${awCardKreMatch[2]}(i,i.speciesStats(t),_c,`,
+        replace: `function ${awCardKreMatch[1]}(e,t,n,r){let i=e.world(),a=e.species?.(t)??\`\`,_c=i?.gymCap?Math.min(n,i.gymCap(i.me?.badges??0)):n;return{dex:t,name:r.nick||a,species:a,level:_c,...n>_c?{origLevel:n}:{},shiny:!!r.shiny,...r.crystal?{crystal:!0}:{},gender:r.gender??0,nature:${awCardKreMatch[2]}[r.nature]?.name??\`\`,ability:i.abil.idFor(t,r.abil??-1,r.nature),types:[...new Set(i.speciesTypes.get(t)??[])],stats:${awCardKreMatch[3]}(i,i.speciesStats(t),_c,`,
         expected: 1,
       },
       {
