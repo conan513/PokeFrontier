@@ -70,13 +70,16 @@ try {
   assert.equal(receivedA.at(-1).op, "credit", "retries should resend the progression acknowledgement");
   assert.equal(charQuests.get(charA).qp, 10, "replayed steps must not award points twice");
 
-  send(ctxA, "part", { quest: questId, stage: "step_2", part: "clue-b" });
+  send(ctxA, "clue", { quest: questId, stage: "step_2", clue: "clue-b" });
   assert.ok(charQuests.get(charA).list[0].parts.includes("clue-b"));
   assert.equal(receivedB.at(-1).op, "part", "epic clue updates should be broadcast to nearby clients");
+  send(ctxA, "clue", { quest: questId, stage: "step_2", clue: "clue-b" });
+  assert.equal(charQuests.get(charA).list[0].parts.filter(part => part === "clue-b").length, 1, "repeated clues should only count once");
 
   send(ctxA, "step", { quest: questId, stage: "step_2", next: null, part: "final-clue" });
   assert.equal(receivedA.at(-1).next, null, "the final credit should mark the epic complete");
   assert.equal(charQuests.get(charA).list[0].stage, null, "completed epics should persist a null stage");
+  assert.deepEqual(charQuests.get(charA).list[0].parts, [], "completed stages should clear their clue progress");
   assert.equal(formatQuestList(charQuests.get(charA).list)[0][1], null, "quest state should preserve completed epic stages");
 
   send(ctxA, "drop", { quest: questId });
@@ -96,6 +99,8 @@ try {
   assert.deepEqual(receivedA.at(-1).who, ["EpicLeader", "EpicMember"]);
   send(ctxA, "start", { g: groupId });
   assert.equal(receivedB.at(-1).on, true, "only the group host's start should begin the stage");
+  send(ctxA, "act", { g: groupId, unit: "classroom-board" });
+  assert.ok(receivedA.at(-1).done.includes("classroom-board"), "group spot actions should be broadcast as completed");
   send(ctxB, "leave", { g: groupId });
   assert.deepEqual(receivedA.at(-1).who, ["EpicLeader"]);
   send(ctxA, "close", { g: groupId, ok: true });

@@ -70,6 +70,7 @@ function processEpicGroup(ctx, message) {
         hostId: ctx.id,
         hostName: ctx.char?.name || "Trainer",
         members: new Map([[ctx.id, { id: ctx.id, name: ctx.char?.name || "Trainer" }]]),
+        done: [],
         on: false,
       };
       epicGatherings.set(key, group);
@@ -105,6 +106,15 @@ function processEpicGroup(ctx, message) {
     if (ctx.id === group.hostId && group.members.size > 0) {
       group.on = true;
       sendEpicGroup(ctx, group);
+    }
+    return true;
+  }
+  if (op === "act") {
+    const unit = typeof message.unit === "string" ? message.unit : "";
+    if (!group.on || !group.members.has(ctx.id) || !unit || unit.length > 120) return true;
+    if (!group.done.includes(unit)) {
+      group.done.push(unit);
+      sendEpicGroup(ctx, group, "gather", { done: group.done });
     }
     return true;
   }
@@ -200,7 +210,11 @@ function processBattle(ctx, message) {
           const creditKey = `${stage}:${part}`;
           const newlyCredited = !entry.credited.includes(creditKey);
           if (part && !entry.done.includes(part)) entry.done.push(part);
-          if (entry.stage === stage || !entry.stage) entry.stage = next === undefined ? stage : next;
+          if (entry.stage === stage || !entry.stage) {
+            const nextStage = next === undefined ? stage : next;
+            if (nextStage !== stage) entry.parts = [];
+            entry.stage = nextStage;
+          }
           if (newlyCredited) {
             entry.credited.push(creditKey);
             charQuestState.qp = (charQuestState.qp || 0) + 10;
@@ -219,7 +233,7 @@ function processBattle(ctx, message) {
           }));
           return;
         }
-        if (["gather", "join", "start", "leave", "close"].includes(op) && processEpicGroup(ctx, message)) {
+        if (["gather", "join", "start", "leave", "close", "act"].includes(op) && processEpicGroup(ctx, message)) {
           return;
         }
         if (op === "drop") {
@@ -288,11 +302,11 @@ function processBattle(ctx, message) {
           sendQuestState(ws, charQuestState);
           return;
         }
-        if (op === "part") {
+        if (op === "part" || op === "clue") {
           const q = String(message.quest || "");
           const stage = String(message.stage || "");
-          const part = String(message.part || "");
-          if (!q || q.length > 120 || !stage || stage.length > 120 || !part || part.length > 120) return;
+          const part = op === "clue" ? message.clue : message.part;
+          if (!q || q.length > 120 || !stage || stage.length > 120 || typeof part !== "string" || !part || part.length > 120) return;
           charQuestState.list = Array.isArray(charQuestState.list) ? charQuestState.list : [];
           const entry = charQuestState.list.find(item => item.quest === q && item.stage === stage && item.stage !== null);
           if (!entry) return;
