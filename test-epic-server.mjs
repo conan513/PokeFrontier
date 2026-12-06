@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { WebSocket } from "ws";
 import { charQuests, formatQuestList, saveMap } from "./server/state.js";
 import { handleBattle } from "./server/ws/battle.js";
+import { handleGameplay, releasePlayerGymLines } from "./server/ws/gameplay.js";
 
 const suffix = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
 const charA = `epic_test_a_${suffix}`;
@@ -158,6 +159,22 @@ try {
   assert.ok(creditPkt && creditPkt.quest === classQuest && creditPkt.stage === "class" && creditPkt.next === "graduation");
   assert.equal(charQuests.get(charA).list.find((e) => e.quest === classQuest).stage, "graduation");
   room.get("player-a").place = "world-kanto";
+
+  // Gym line queue & challenge flow (`pewter-gym`)
+  receivedA.length = 0;
+  receivedB.length = 0;
+  assert.equal(handleGameplay(ctxA, { t: "gym", op: "join", gym: "pewter-gym" }), true);
+  assert.equal(receivedA.at(-1).op, "queue");
+  assert.equal(receivedA.at(-1).up, true);
+  assert.equal(handleGameplay(ctxA, { t: "gym", op: "start", gym: "pewter-gym", lv: 12 }), true);
+  assert.equal(receivedB.at(-1).op, "battle");
+  assert.equal(receivedB.at(-1).on, true);
+  assert.equal(handleGameplay(ctxB, { t: "gym", op: "join", gym: "pewter-gym" }), true);
+  assert.equal(receivedB.at(-1).up, false);
+  assert.equal(handleGameplay(ctxA, { t: "gym", op: "done", gym: "pewter-gym", result: "won" }), true);
+  assert.ok(receivedB.some((m) => m.t === "gym" && m.op === "battle" && m.on === false && m.result === "won"));
+  assert.ok(receivedB.some((m) => m.t === "gym" && m.op === "queue" && m.up === true), "next challenger in gym line should be promoted");
+  releasePlayerGymLines("player-b", room);
 
   console.log("Epic quest server protocol checks passed.");
 } finally {

@@ -10,6 +10,154 @@ let nextFireId = 1;
 let nextSnackId = 1;
 const roomFires = new Map(); // place -> Map<fireId, fire>
 const roomSnacks = new Map(); // place -> Map<snackId, snack>
+const gymLines = new Map(); // `${channel}:${gym}` -> { key, channel, gym, active, queue }
+const GYM_TURN_MS = 180_000;
+
+function gymLineKey(channel, gym) {
+  return `${channel || ""}:${gym}`;
+}
+
+function pruneGymLine(line) {
+  line.queue = line.queue.filter((entry) => entry.ws?.readyState === WebSocket.OPEN);
+  if (line.active && line.active.ws?.readyState !== WebSocket.OPEN) {
+    line.active = null;
+  }
+}
+
+function broadcastGymRoom(room, payload) {
+  if (!room) return;
+  const raw = JSON.stringify(payload);
+  for (const [, player] of room) {
+    if (player.ws?.readyState === WebSocket.OPEN) {
+      player.ws.send(raw);
+    }
+  }
+}
+
+function syncGymQueueWaiters(line) {
+  pruneGymLine(line);
+  if (!line.active && line.queue.length > 0) {
+    const first = line.queue[0];
+    if (first.ws?.readyState === WebSocket.OPEN && !first.calledUp) {
+      first.calledUp = true;
+      first.ws.send(JSON.stringify({ t: "gym", gym: line.gym, op: "queue", up: true, ms: GYM_TURN_MS }));
+    }
+  }
+  const nowName = line.active?.name || line.queue[0]?.name || "";
+  for (let idx = 0; idx < line.queue.length; idx++) {
+    const entry = line.queue[idx];
+    if (idx === 0 && !line.active) continue;
+    if (entry.ws?.readyState === WebSocket.OPEN) {
+      entry.ws.send(JSON.stringify({
+        t: "gym",
+        gym: line.gym,
+        op: "queue",
+        up: false,
+        you: idx + 1,
+        size: line.queue.length,
+        now: nowName,
+      }));
+    }
+  }
+  if (!line.active && line.queue.length === 0) {
+    gymLines.delete(line.key);
+  }
+}
+
+export function releasePlayerGymLines(playerId, room = null) {
+  for (const [, line] of [...gymLines.entries()]) {
+    let changed = false;
+    const prevLen = line.queue.length;
+    line.queue = line.queue.filter((entry) => entry.id !== playerId);
+    if (line.queue.length !== prevLen) changed = true;
+    if (line.active?.id === playerId) {
+      const prev = line.active;
+      line.active = null;
+      changed = true;
+      broadcastGymRoom(room, { t: "gym", op: "battle", gym: line.gym, on: false, id: prev.id, name: prev.name, result: "quit" });
+    }
+    if (changed) syncGymQueueWaiters(line);
+  }
+}
+
+function handleGymMessage(ctx, message) {
+  const { ws, room, id, char, channel } = ctx;
+  const gym = String(message.gym || "");
+  const op = String(message.op || "");
+  if (!gym || gym.length > 80 || !op) return;
+
+  const key = gymLineKey(channel, gym);
+  let line = gymLines.get(key);
+  if (!line) {
+    line = { key, channel: channel || "", gym, active: null, queue: [] };
+    gymLines.set(key, line);
+  }
+  pruneGymLine(line);
+  const name = char?.name || "Trainer";
+
+  if (op === "join") {
+    // Leave any other gym queues before joining this one
+    for (const [, other] of [...gymLines.entries()]) {
+      if (other.key !== key) {
+        const idx = other.queue.findIndex((e) => e.id === id);
+        if (idx >= 0) {
+          other.queue.splice(idx, 1);
+          syncGymQueueWaiters(other);
+        }
+      }
+    }
+    let entry = line.queue.find((e) => e.id === id);
+    if (!entry) {
+      entry = { id, name, ws, calledUp: false };
+      line.queue.push(entry);
+    } else {
+      entry.ws = ws;
+      entry.name = name;
+    }
+    if (!line.active && line.queue[0]?.id === id) {
+      entry.calledUp = true;
+      if (ws.readyState === WebSocket.OPEN) {
+        ws.send(JSON.stringify({ t: "gym", gym, op: "queue", up: true, ms: GYM_TURN_MS }));
+      }
+    } else {
+      const pos = line.queue.findIndex((e) => e.id === id) + 1;
+      const nowName = line.active?.name || line.queue[0]?.name || "";
+      if (ws.readyState === WebSocket.OPEN) {
+        ws.send(JSON.stringify({ t: "gym", gym, op: "queue", up: false, you: pos, size: line.queue.length, now: nowName }));
+      }
+    }
+    return;
+  }
+
+  if (op === "start") {
+    const lv = Number.isFinite(Number(message.lv)) && Number(message.lv) > 0 ? Math.floor(Number(message.lv)) : 0;
+    line.queue = line.queue.filter((e) => e.id !== id);
+    line.active = { id, name, ws, lv };
+    broadcastGymRoom(room, { t: "gym", op: "battle", gym, on: true, id, name, ...(lv ? { lv } : {}) });
+    syncGymQueueWaiters(line);
+    return;
+  }
+
+  if (op === "done") {
+    const result = message.result === "won" || message.result === "lost" ? message.result : "quit";
+    line.queue = line.queue.filter((e) => e.id !== id);
+    if (line.active?.id === id) {
+      line.active = null;
+      broadcastGymRoom(room, { t: "gym", op: "battle", gym, on: false, id, name, result });
+    }
+    syncGymQueueWaiters(line);
+    return;
+  }
+
+  if (op === "leave") {
+    line.queue = line.queue.filter((e) => e.id !== id);
+    if (line.active?.id === id) {
+      line.active = null;
+      broadcastGymRoom(room, { t: "gym", op: "battle", gym, on: false, id, name, result: "quit" });
+    }
+    syncGymQueueWaiters(line);
+  }
+}
 
 // ----- Party Co-op Alpha Hunt -----
 // Map<huntId, {id, national, name, place, hp, maxHp, partyId, members: Set<charId>, loot, startedAt}>
@@ -366,12 +514,16 @@ function processGameplay(ctx, message) {
         }
         return;
       }
-      if (type === "fc" || type === "ct" || type === "gym") {
+      if (type === "fc" || type === "ct") {
         for (const [otherId, other] of room) {
           if (otherId !== id && other.ws.readyState === WebSocket.OPEN) {
             other.ws.send(JSON.stringify({ t: type, id, from: id, ...message }));
           }
         }
+        return;
+      }
+      if (type === "gym") {
+        handleGymMessage(ctx, message);
         return;
       }
 

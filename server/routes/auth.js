@@ -2,7 +2,7 @@ import crypto from "node:crypto";
 import {
   users, characters, deletedCharacters, emailTokens, saves, tokens, loginAttempts, saveMap, letters,
 } from "../state.js";
-import { json, auth, allowAccountCreation, getUserRoles } from "../utils.js";
+import { json, auth, allowAccountCreation, getUserRoles, extractBadgeIds } from "../utils.js";
 
 const DELETED_CHARACTER_TTL = 30 * 24 * 60 * 60_000;
 const EMAIL_TOKEN_TTL = 30 * 60_000;
@@ -139,7 +139,7 @@ function buildPublicChar(c) {
     })
     .filter((n) => Number.isFinite(n) && n > 0)
     .slice(0, 6);
-  const badges = Array.isArray(progress.badges) ? progress.badges.length : 0;
+  const badges = extractBadgeIds(progress).length;
   const caught = Array.isArray(progress.caught) ? progress.caught.length : 0;
   const level = Number(data.trainerLevel);
   return {

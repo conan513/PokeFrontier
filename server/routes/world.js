@@ -3,7 +3,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { root, dataDir } from "../config.js";
 import { rooms, users, saves, worldEdits, safetyRules, letters, worldEvents, stalls, reports, matchmakingQueue, sbases, plazaState, tales, boards, saveMap, worldWarmStatus, characters, inflightAssets, friends, guilds, economy, activeParties, tourneys, charQuests, mailQueue } from "../state.js";
-import { json, auth, calendarEvents, setWeather, isStaff } from "../utils.js";
+import { json, auth, calendarEvents, setWeather, isStaff, extractBadgeIds } from "../utils.js";
 import { notifyPlayer, broadcastToRoom } from "../rooms.js";
 import { canAccessLocalRomSource } from "../local-rom-access.js";
 import { upstreamAsset } from "../assets.js";
@@ -149,20 +149,26 @@ function localLeaderboards() {
   return {
     at: Date.now(),
     groups: [
-      { id: "dex", name: "Pokédex", boards: [
-        { id: "caught", name: "Species caught", unit: "species", rows: leaderboardRows(dexCaught) },
-        { id: "seen", name: "Species seen", unit: "species", rows: leaderboardRows(dexSeen) },
-      ] },
+      {
+        id: "dex", name: "Pokédex", boards: [
+          { id: "caught", name: "Species caught", unit: "species", rows: leaderboardRows(dexCaught) },
+          { id: "seen", name: "Species seen", unit: "species", rows: leaderboardRows(dexSeen) },
+        ]
+      },
       { id: "ranked", name: "Ranked", boards: rankedBoards },
       { id: "tower", name: "Tower", boards: towerBoards },
       { id: "factions", name: "Factions", boards: factionBoards },
-      { id: "trainers", name: "Trainers", boards: [
-        { id: "level", name: "Trainer level", unit: "Lv", rows: leaderboardRows(trainers) },
-        { id: "titles", name: "Titles owned", unit: "titles", rows: leaderboardRows(titleCounts) },
-      ] },
-      { id: "guilds", name: "Guilds", boards: [
-        { id: "members", name: "Members", unit: "members", rows: leaderboardRows(guildRows) },
-      ] },
+      {
+        id: "trainers", name: "Trainers", boards: [
+          { id: "level", name: "Trainer level", unit: "Lv", rows: leaderboardRows(trainers) },
+          { id: "titles", name: "Titles owned", unit: "titles", rows: leaderboardRows(titleCounts) },
+        ]
+      },
+      {
+        id: "guilds", name: "Guilds", boards: [
+          { id: "members", name: "Members", unit: "members", rows: leaderboardRows(guildRows) },
+        ]
+      },
     ],
   };
 }
@@ -244,7 +250,7 @@ export async function handleWorldRoutes(req, res, url, body) {
       if (fs.existsSync(upstreamFile)) {
         upstream = JSON.parse(fs.readFileSync(upstreamFile, "utf8"));
       }
-    } catch {}
+    } catch { }
     const localEvents = calendarEvents(now);
     const upstreamEvents = Array.isArray(upstream?.events)
       ? upstream.events.filter((e) => e && (!Number.isFinite(e.ends) || e.ends > now))
@@ -1061,9 +1067,8 @@ export async function handleWorldRoutes(req, res, url, body) {
     const saveData = saveRecord?.data ?? {};
     const progress = saveData.progress ?? {};
     const rawFlags = Array.isArray(progress.flags) ? progress.flags : [];
-    const rawBadges = Array.isArray(progress.badges) ? progress.badges : [];
     const cardFlags = rawFlags.filter((f) => typeof f === "string" && (f.startsWith("ribbon.") || f.startsWith("medal.") || f.startsWith("trophy."))).slice(0, 160);
-    const badges = rawBadges.filter((b) => typeof b === "string" && /^[a-z0-9_.-]+$/i.test(b)).slice(0, 160);
+    const badges = extractBadgeIds(progress);
     const towerBest = progress.tower?.best && typeof progress.tower.best === "object"
       ? Math.max(0, ...Object.values(progress.tower.best).map((v) => Number(v) || 0))
       : 0;

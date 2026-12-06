@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
 import { mutedUsers, cosmeticsDrafts, cosmetics, editDrafts, workshopDrafts, workshopSubmissions, mapBackups, rewardPoints, users, saves, characters, economy, reports, worldEdits, saveMap, rooms, mailQueue, staffLog } from "../state.js";
-import { json, auth, isStaff, getUserRoles, appendStaffLog } from "../utils.js";
+import { json, auth, isStaff, getUserRoles, appendStaffLog, extractBadgeIds } from "../utils.js";
 import { notifyPlayer, broadcastToRoom } from "../rooms.js";
 import { handleStaffExtensionRoutes } from "./staff-extensions.js";
 
@@ -185,7 +185,7 @@ export async function handleStaffRoutes(req, res, url, body) {
       const saveData = saves.get(`${char.id}:MAIN`)?.data ?? {};
       const party = Array.isArray(saveData.party) ? saveData.party : [];
       const maxLevel = party.reduce((m, mon) => Math.max(m, Number(mon?.level ?? mon?.[1] ?? 0)), 0);
-      const badges = Array.isArray(saveData.progress?.badges) ? saveData.progress.badges.length : 0;
+      const badges = extractBadgeIds(saveData.progress).length;
       const caught = Array.isArray(saveData.progress?.caught) ? saveData.progress.caught.length : 0;
       const { user: _user, ...rest } = char;
       return { ...rest, level: maxLevel || char.level || 1, badges, caught };

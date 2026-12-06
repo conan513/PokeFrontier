@@ -171,3 +171,21 @@ export function calendarEvents(now = Date.now()) {
     ...configured,
   ];
 }
+
+/** Extract unique earned badge IDs from both `progress.badges` and `progress.flags` (`badge.<id>`). */
+export function extractBadgeIds(progress) {
+  if (!progress || typeof progress !== "object") return [];
+  const rawBadges = Array.isArray(progress.badges) ? progress.badges : [];
+  const rawFlags = Array.isArray(progress.flags) ? progress.flags : [];
+  const result = new Set();
+  for (const b of rawBadges) {
+    if (typeof b === "string" && /^[a-z0-9_.-]+$/i.test(b)) result.add(b);
+  }
+  for (const f of rawFlags) {
+    if (typeof f === "string" && f.startsWith("badge.")) {
+      const id = f.slice(6);
+      if (/^[a-z0-9_.-]+$/i.test(id)) result.add(id);
+    }
+  }
+  return [...result].slice(0, 160);
+}

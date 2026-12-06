@@ -7,6 +7,7 @@ import { getPlayerInitialMarks, getActiveDigSites, getActiveRegionPiles, getRegi
 import { handleWebSocketMessage } from "./handlers.js";
 import { grantCompletedQuestRewards } from "./quest-rewards.js";
 import { handleChatSocket } from "./chat-socket.js";
+import { releasePlayerGymLines } from "./gameplay.js";
 
 let nextPlayerId = 1;
 const lineQueues = new Map();
@@ -410,6 +411,7 @@ export function setupWebSocket(server, wss) {
         }
       }
       room.delete(id);
+      releasePlayerGymLines(id, room);
       advanceLineQueues();
       for (const [rKey, rMap] of rooms) {
         if (!rKey.startsWith(`${currentRegion}:`)) continue;
