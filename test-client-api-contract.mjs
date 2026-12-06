@@ -56,8 +56,9 @@ try {
     data: {
       trainerLevel: 12,
       progress: {
+        hasDex: true,
         caught: [1, 25, 25],
-        seen: [1, 2, 25],
+        seen: { 1: ["Pallet Town"], 2: ["Route 1"], 25: ["Route 2"] },
         tower: { best: { "battle-tower": 7 } },
       },
     },
@@ -88,6 +89,8 @@ try {
     assert.equal(board("trainers", "level").rows[0].value, 12);
     assert.equal(board("trainers", "titles").rows[0].value, 1);
     assert.equal(board("guilds", "members").rows[0].name, "Contract Guild");
+    const card = await request(`/api/card?user=${encodeURIComponent(username)}`);
+    assert.equal(card.body.card.seen, 3, "object-shaped seen species should be counted");
     assert.equal(externalLeaderFetches, 0, "leaderboard endpoint must not fetch upstream data");
   } finally {
     globalThis.fetch = originalFetch;

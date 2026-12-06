@@ -10,6 +10,17 @@ import { upstreamAsset } from "../assets.js";
 
 let cachedBuildInfo = null;
 
+function uniqueProgressCount(value) {
+  const entries = Array.isArray(value)
+    ? value.map((entry) => entry && typeof entry === "object" ? entry.national ?? entry.id : entry)
+    : value && typeof value === "object"
+      ? Object.keys(value)
+      : [];
+  return new Set(entries
+    .filter((entry) => entry !== null && entry !== undefined)
+    .map(String)).size;
+}
+
 function leaderboardRows(entries) {
   return entries
     .filter((entry) => entry && typeof entry.name === "string" && entry.name && Number.isFinite(entry.value))
@@ -37,14 +48,8 @@ function localLeaderboards() {
     const save = saves.get(`${charId}:MAIN`) ?? saves.get(charId);
     const data = save?.data && typeof save.data === "object" ? save.data : {};
     const progress = data.progress && typeof data.progress === "object" ? data.progress : {};
-    const countUnique = (list) => Array.isArray(list)
-      ? new Set(list
-        .map((entry) => entry && typeof entry === "object" ? entry.national ?? entry.id : entry)
-        .filter((entry) => entry !== null && entry !== undefined)
-        .map(String)).size
-      : 0;
-    const caught = countUnique(progress.caught);
-    const seen = countUnique(progress.seen);
+    const caught = uniqueProgressCount(progress.caught);
+    const seen = uniqueProgressCount(progress.seen);
     if (caught > 0) dexCaught.push({ name: char.name, value: caught });
     if (seen > 0) dexSeen.push({ name: char.name, value: seen });
 
@@ -788,8 +793,6 @@ export async function handleWorldRoutes(req, res, url, body) {
     const rawBadges = Array.isArray(progress.badges) ? progress.badges : [];
     const cardFlags = rawFlags.filter((f) => typeof f === "string" && (f.startsWith("ribbon.") || f.startsWith("medal.") || f.startsWith("trophy."))).slice(0, 160);
     const badges = rawBadges.filter((b) => typeof b === "string" && /^[a-z0-9_.-]+$/i.test(b)).slice(0, 160);
-    const seenList = Array.isArray(progress.seen) ? progress.seen : [];
-    const caughtList = Array.isArray(progress.caught) ? progress.caught : [];
     const towerBest = progress.tower?.best && typeof progress.tower.best === "object"
       ? Math.max(0, ...Object.values(progress.tower.best).map((v) => Number(v) || 0))
       : 0;
@@ -799,8 +802,8 @@ export async function handleWorldRoutes(req, res, url, body) {
 
     const card = {
       money: Math.max(0, Math.min(1e9, Math.floor(Number(progress.money) || 0))),
-      seen: progress.hasDex ? Math.min(5000, seenList.length) : -1,
-      caught: Math.min(5000, caughtList.length),
+      seen: progress.hasDex ? Math.min(5000, uniqueProgressCount(progress.seen)) : -1,
+      caught: Math.min(5000, uniqueProgressCount(progress.caught)),
       badges,
       flags: cardFlags,
       quests: Math.min(100000, questsCount),
