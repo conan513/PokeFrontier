@@ -266,6 +266,19 @@ try {
   assert.equal(canAccessLocalRomSource({ socket: { remoteAddress: "192.168.1.25" } }), true);
   if (previousRemote === undefined) delete process.env.ROM_SOURCE_ALLOW_REMOTE;
   else process.env.ROM_SOURCE_ALLOW_REMOTE = previousRemote;
+
+  const repoGeneratedGame = path.join(process.cwd(), "mods", "_generated", "assets", "game.js");
+  const repoGeneratedAw = path.join(process.cwd(), "mods", "_generated", "assets", "authoredworld.js");
+  if (fs.existsSync(repoGeneratedGame) && fs.existsSync(repoGeneratedAw)) {
+    const genGame = fs.readFileSync(repoGeneratedGame, "utf8");
+    const genAw = fs.readFileSync(repoGeneratedAw, "utf8");
+    assert.match(genAw, /let _pfY=\(\)=>new Promise\(e=>setTimeout\(e,0\)\)/);
+    assert.match(genAw, /var rS=1024,/);
+    assert.match(genGame, /\{near:200,far:380\},_pfAheadQ=Promise\.resolve\(\);/);
+    assert.match(genGame, /await zW\(\),!/);
+    assert.match(genGame, /setInterval\(\(\)=>\{Hnt\(\),Knt\(\)\},6e4\)/);
+    assert.match(genGame, /await this\.ensure\(e,n\)\.catch\(\(\)=>\{\}\),await new Promise\(e=>setTimeout\(e,250\)\)/);
+  }
   console.log("Stable client aliases and mod overlays passed.");
 } finally {
   fs.rmSync(root, { recursive: true, force: true });
