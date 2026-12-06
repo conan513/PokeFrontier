@@ -5,6 +5,32 @@ import { getRegionMarks, getPlayerInitialMarks, getActiveRegionPiles, getRegionF
 import { isStaff } from "../utils.js";
 import { broadcastToRoom, findActiveParty, broadcastPartyState } from "../rooms.js";
 import { normalizeFrameTs } from "./movement.js";
+import { getMissionDef, setTrainerDefeatHook } from "./battle.js";
+import { handleContestMessage, handleRaidMessage, handleBossMessage, releaseHeldContest } from "./minigames.js";
+
+setTrainerDefeatHook((ctx, npcKey, result) => {
+  if (result === "won" && npcKey.includes("kanto-gardenia-debut:crash-grunt")) {
+    releaseHeldContest(ctx);
+  }
+});
+
+function getNormalizedFactionRec(charId) {
+  const raw = charFactions.get(charId);
+  const rec = {
+    factions: {},
+    codes: Array.isArray(raw?.codes) ? raw.codes : [],
+    left: Array.isArray(raw?.left) ? raw.left : [],
+    codename: typeof raw?.codename === "string" ? raw.codename : "",
+  };
+  if (raw?.factions && typeof raw.factions === "object") {
+    for (const [k, v] of Object.entries(raw.factions)) {
+      if (Number.isFinite(Number(v))) rec.factions[k] = Number(v);
+    }
+  } else if (raw?.faction) {
+    rec.factions[String(raw.faction)] = Number.isFinite(Number(raw.standing)) ? Number(raw.standing) : 100;
+  }
+  return rec;
+}
 
 let nextFireId = 1;
 let nextSnackId = 1;
@@ -514,12 +540,16 @@ function processGameplay(ctx, message) {
         }
         return;
       }
-      if (type === "fc" || type === "ct") {
+      if (type === "fc") {
         for (const [otherId, other] of room) {
           if (otherId !== id && other.ws.readyState === WebSocket.OPEN) {
             other.ws.send(JSON.stringify({ t: type, id, from: id, ...message }));
           }
         }
+        return;
+      }
+      if (type === "ct") {
+        handleContestMessage(ctx, message);
         return;
       }
       if (type === "gym") {
@@ -930,12 +960,90 @@ function processGameplay(ctx, message) {
       }
 
       if (type === "faction") {
-        const charFaction = charFactions.get(charId) || { faction: "league", standing: 100, codename: "" };
-        if (message.faction) charFaction.faction = String(message.faction);
-        if (message.standing !== undefined) charFaction.standing = Number(message.standing);
-        charFactions.set(charId, charFaction);
-        saveMap("char-factions", charFactions);
-        ws.send(JSON.stringify({ t: "faction", op: "standing", faction: charFaction.faction, standing: charFaction.standing, ...message }));
+        const rec = getNormalizedFactionRec(charId);
+        const op = message.op || "standing";
+
+        if (op === "done" && message.mission) {
+          const def = getMissionDef(String(message.mission));
+          const stepIdx = Number.isInteger(Number(message.step)) ? Number(message.step) : 0;
+          const stepDef = def?.steps?.[stepIdx];
+          const primaryFaction = def?.faction || String(message.faction || Object.keys(rec.factions)[0] || "rangers");
+          const standingMap = {};
+
+          const addStanding = (obj) => {
+            if (!obj || typeof obj !== "object") return;
+            for (const [team, pts] of Object.entries(obj)) {
+              const n = Math.floor(Number(pts) || 0);
+              if (n !== 0) standingMap[team] = (standingMap[team] || 0) + n;
+            }
+          };
+
+          if (stepDef?.do?.type === "choose" && message.pick && Array.isArray(stepDef.do.options)) {
+            const opt = stepDef.do.options.find((o) => o.id === message.pick);
+            addStanding(opt?.standing);
+          }
+          addStanding(stepDef?.standing);
+          addStanding(def?.reward?.standing);
+          if (Object.keys(standingMap).length === 0) {
+            standingMap[primaryFaction] = 40;
+          }
+
+          for (const [team, pts] of Object.entries(standingMap)) {
+            rec.factions[team] = (Number(rec.factions[team]) || 0) + pts;
+          }
+          charFactions.set(charId, rec);
+          saveMap("char-factions", charFactions);
+
+          const primaryPts = standingMap[primaryFaction] ?? Object.values(standingMap)[0] ?? 40;
+          ws.send(JSON.stringify({
+            t: "faction",
+            op: "credit",
+            faction: primaryFaction,
+            total: rec.factions[primaryFaction] ?? 0,
+            points: primaryPts,
+            mission: String(message.mission),
+          }));
+          for (const [team, pts] of Object.entries(standingMap)) {
+            if (team === primaryFaction) continue;
+            ws.send(JSON.stringify({
+              t: "faction",
+              op: "credit",
+              faction: team,
+              total: rec.factions[team] ?? 0,
+              points: pts,
+              why: def?.title || String(message.mission),
+            }));
+          }
+          return;
+        }
+
+        if (op === "join" || message.faction) {
+          const team = String(message.faction || "rangers");
+          if (message.standing !== undefined) {
+            rec.factions[team] = Number(message.standing);
+          } else if (rec.factions[team] === undefined) {
+            rec.factions[team] = 100;
+          }
+          charFactions.set(charId, rec);
+          saveMap("char-factions", charFactions);
+          if (op === "join") {
+            ws.send(JSON.stringify({ t: "faction", op: "back", faction: team, total: rec.factions[team] }));
+            return;
+          }
+        }
+
+        if (op === "intel") {
+          ws.send(JSON.stringify({ t: "faction", op: "intel", species: Number(message.species) || 0, wild: false }));
+          return;
+        }
+
+        ws.send(JSON.stringify({
+          t: "faction",
+          op: "standing",
+          list: Object.entries(rec.factions),
+          codes: rec.codes,
+          left: rec.left,
+        }));
         return;
       }
 
@@ -1448,24 +1556,12 @@ if (type === "road" || type === "exhibit") {
       }
 
       if (type === "boss") {
-        const relay = JSON.stringify({ t: "boss", from: id, ...message });
-        for (const [otherId, other] of room) {
-          if (otherId !== id && other.ws.readyState === WebSocket.OPEN) {
-            other.ws.send(relay);
-          }
-        }
-        ws.send(JSON.stringify({ t: "boss", ok: true, ...message }));
+        handleBossMessage(ctx, message);
         return;
       }
 
       if (type === "raid") {
-        const relay = JSON.stringify({ t: "raid", from: id, ...message });
-        for (const [otherId, other] of room) {
-          if (otherId !== id && other.ws.readyState === WebSocket.OPEN) {
-            other.ws.send(relay);
-          }
-        }
-        ws.send(JSON.stringify({ t: "raid", ok: true, active: true, ...message }));
+        handleRaidMessage(ctx, message);
         return;
       }
 

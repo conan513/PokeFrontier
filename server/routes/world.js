@@ -7,6 +7,18 @@ import { json, auth, calendarEvents, setWeather, isStaff, extractBadgeIds } from
 import { notifyPlayer, broadcastToRoom } from "../rooms.js";
 import { canAccessLocalRomSource } from "../local-rom-access.js";
 import { upstreamAsset } from "../assets.js";
+import { creditRankedOutcome } from "../ws/battle.js";
+
+function findSocketForChar(charId) {
+  for (const room of rooms.values()) {
+    for (const player of room.values()) {
+      if (player?.char?.id === charId && player.ws?.readyState === 1) {
+        return player.ws;
+      }
+    }
+  }
+  return null;
+}
 
 let cachedBuildInfo = null;
 
@@ -911,11 +923,14 @@ export async function handleWorldRoutes(req, res, url, body) {
         match: matchId,
         channel: matchedEntry.channel,
       });
+      creditRankedOutcome(charId, findSocketForChar(charId));
+      creditRankedOutcome(matchedEntry.char.id, findSocketForChar(matchedEntry.char.id));
       return;
     }
 
     const timer = setTimeout(() => {
       matchmakingQueue.delete(charId);
+      creditRankedOutcome(charId, findSocketForChar(charId));
       if (!res.writableEnded) {
         json(res, 200, { matched: null, text: "Nobody else is looking for a battle right now. Try again in a while!" });
       }

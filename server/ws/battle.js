@@ -1,11 +1,265 @@
 import fs from "node:fs";
 import path from "node:path";
+import vm from "node:vm";
 import { root } from "../config.js";
 import { roomKeyFor } from "../rooms.js";
 import { WebSocket } from "ws";
-import { saves, daycareState, battles, activeNpcLocks, charQuests, battleMoves, saveMap, characters, quests, sqlite, npcState } from "../state.js";
+import { saves, daycareState, battles, activeNpcLocks, charQuests, charFactions, battleMoves, saveMap, characters, quests, sqlite, npcState } from "../state.js";
 import { formatQuestList, formatQuestUnlocks } from "../state.js";
 import { grantQuestReward } from "./quest-rewards.js";
+
+let epicCatalogCache = null;
+let missionCatalogCache = null;
+
+function loadAuthoredCatalog() {
+  if (epicCatalogCache && missionCatalogCache) return;
+  epicCatalogCache = new Map();
+  missionCatalogCache = new Map();
+  try {
+    const file = path.join(root, "assets", "authoredworld.js");
+    if (!fs.existsSync(file)) return;
+    const src = fs.readFileSync(file, "utf8");
+    const parseBlocks = (regex, onDef) => {
+      for (const m of src.matchAll(regex)) {
+        const start = src.lastIndexOf("{id:`", m.index);
+        if (start < 0) continue;
+        let i = start;
+        let depth = 0;
+        let inStr = null;
+        for (; i < src.length; i++) {
+          const c = src[i];
+          if (inStr) {
+            if (c === "\\") { i++; continue; }
+            if (c === inStr) inStr = null;
+            continue;
+          }
+          if (c === "`" || c === "\"" || c === "'") { inStr = c; continue; }
+          if (c === "{") depth++;
+          else if (c === "}") { depth--; if (depth === 0) break; }
+        }
+        const block = src.slice(start, i + 1);
+        try {
+          const def = vm.runInNewContext(`(${block})`, Object.create(null), { timeout: 200 });
+          if (def && typeof def.id === "string") onDef(def);
+        } catch {
+          // Skip malformed block
+        }
+      }
+    };
+    parseBlocks(/tier:`epic`/g, (def) => {
+      if (Array.isArray(def.steps)) epicCatalogCache.set(def.id, def);
+    });
+    parseBlocks(/kind:`mission`/g, (def) => {
+      missionCatalogCache.set(def.id, def);
+    });
+  } catch {
+    // Keep empty cache if client bundle is unavailable
+  }
+}
+
+/** Load and cache all `tier: "epic"` quest definitions from `assets/authoredworld.js`. */
+export function getEpicCatalog() {
+  loadAuthoredCatalog();
+  return epicCatalogCache;
+}
+
+export function getMissionCatalog() {
+  loadAuthoredCatalog();
+  return missionCatalogCache;
+}
+
+export function getEpicDef(questId) {
+  return getEpicCatalog().get(String(questId || "")) || null;
+}
+
+export function getMissionDef(missionId) {
+  return getMissionCatalog().get(String(missionId || "")) || null;
+}
+
+let trainerDefeatHook = null;
+export function setTrainerDefeatHook(fn) {
+  trainerDefeatHook = typeof fn === "function" ? fn : null;
+}
+
+function resolveEpicTransition(questDef, stageId, pick = null, chose = {}) {
+  if (!questDef?.steps?.length) return undefined;
+  const idx = questDef.steps.findIndex((s) => s.id === stageId);
+  if (idx < 0) return undefined;
+  const step = questDef.steps[idx];
+  if (step.do?.type === "choose" && Array.isArray(step.do.options)) {
+    const chosenId = pick ?? chose?.[stageId];
+    const opt = step.do.options.find((o) => o.id === chosenId);
+    if (opt?.next !== undefined) return opt.next;
+  }
+  if (step.next !== undefined) return step.next;
+  return questDef.steps[idx + 1]?.id ?? null;
+}
+
+function activeCompanionsForList(list) {
+  const active = [];
+  for (const entry of Array.isArray(list) ? list : []) {
+    if (!entry || entry.stage === null) continue;
+    const def = getEpicDef(entry.quest);
+    if (!def?.companions?.length) continue;
+    const curIdx = def.steps.findIndex((s) => s.id === entry.stage);
+    if (curIdx < 0) continue;
+    for (const comp of def.companions) {
+      const joinIdx = def.steps.findIndex((s) => s.id === comp.join);
+      const leaveIdx = comp.leave == null ? def.steps.length : def.steps.findIndex((s) => s.id === comp.leave);
+      if (joinIdx >= 0 && curIdx >= joinIdx && (leaveIdx < 0 || curIdx < leaveIdx)) {
+        active.push(`${entry.quest}:${comp.id}`);
+      }
+    }
+  }
+  return active;
+}
+
+function sendCompanionsUpdate(ws, charQuestState) {
+  if (!ws || ws.readyState !== WebSocket.OPEN) return;
+  const list = activeCompanionsForList(charQuestState?.list);
+  ws.send(JSON.stringify({ t: "quest", op: "with", list }));
+}
+
+function collectRewardBundles(questDef, step, pick, nextStage) {
+  const bundles = [];
+  if (step?.reward) bundles.push(step.reward);
+  if (step?.do?.type === "choose" && pick && Array.isArray(step.do.options)) {
+    const opt = step.do.options.find((o) => o.id === pick);
+    if (opt?.reward) bundles.push(opt.reward);
+  }
+  if (step?.do?.type === "contest" && pick && Array.isArray(step.do.endings)) {
+    const end = step.do.endings.find((o) => o.id === pick);
+    if (end?.reward) bundles.push(end.reward);
+  }
+  if (nextStage === null && questDef?.reward) {
+    bundles.push(questDef.reward);
+  }
+  return bundles;
+}
+
+function applyEpicRewardBundles(charId, ws, questId, stageId, bundles, questTitle) {
+  const flags = [];
+  const unlocks = [];
+  let moneyGain = 0;
+  const itemGains = {};
+  const pokemonGains = [];
+  const standingGains = {};
+
+  for (const r of bundles) {
+    if (!r || typeof r !== "object") continue;
+    if (Number.isFinite(Number(r.money)) && Number(r.money) > 0) {
+      moneyGain += Math.floor(Number(r.money));
+    }
+    if (r.items && typeof r.items === "object") {
+      for (const [k, v] of Object.entries(r.items)) {
+        const qty = Math.floor(Number(v) || 0);
+        if (qty > 0) itemGains[k] = (itemGains[k] || 0) + qty;
+      }
+    }
+    if (Array.isArray(r.pokemon)) {
+      for (const mon of r.pokemon) {
+        if (mon && Number(mon.national) > 0) pokemonGains.push(mon);
+      }
+    }
+    if (Array.isArray(r.flags)) {
+      for (const fl of r.flags) {
+        if (typeof fl === "string" && fl && !flags.includes(fl)) flags.push(fl);
+      }
+    }
+    if (Array.isArray(r.unlocks)) {
+      for (const u of r.unlocks) {
+        if (u?.kind && u?.id) {
+          unlocks.push([String(u.kind), String(u.id)]);
+        }
+      }
+    }
+    if (r.standing && typeof r.standing === "object") {
+      for (const [team, pts] of Object.entries(r.standing)) {
+        const n = Math.floor(Number(pts) || 0);
+        if (n !== 0) standingGains[team] = (standingGains[team] || 0) + n;
+      }
+    }
+  }
+
+  for (const [team, pts] of Object.entries(standingGains)) {
+    const rec = charFactions.get(charId) || { factions: {}, codes: [], left: [] };
+    rec.factions = rec.factions && typeof rec.factions === "object" ? rec.factions : {};
+    const total = (Number(rec.factions[team]) || 0) + pts;
+    rec.factions[team] = total;
+    charFactions.set(charId, rec);
+    saveMap("char-factions", charFactions);
+    if (ws?.readyState === WebSocket.OPEN) {
+      ws.send(JSON.stringify({
+        t: "faction",
+        op: "credit",
+        faction: team,
+        total,
+        points: pts,
+        why: questTitle || questId,
+      }));
+    }
+  }
+
+  const hasSaveDelta = moneyGain > 0 || Object.keys(itemGains).length > 0 || pokemonGains.length > 0;
+  if (hasSaveDelta) {
+    const saveKey = `${charId}:MAIN`;
+    const save = saves.get(saveKey);
+    let rev = Date.now();
+    const settledDelta = {};
+    if (save?.data && typeof save.data === "object") {
+      const data = structuredClone(save.data);
+      data.progress = data.progress && typeof data.progress === "object" ? data.progress : {};
+      if (moneyGain > 0) {
+        data.progress.money = Math.max(0, Number(data.progress.money ?? 0)) + moneyGain;
+        settledDelta.money = moneyGain;
+      }
+      if (Object.keys(itemGains).length > 0) {
+        const inv = data.items && typeof data.items === "object" && !Array.isArray(data.items) ? data.items : {};
+        for (const [k, qty] of Object.entries(itemGains)) {
+          inv[k] = Math.max(0, Number(inv[k] ?? 0)) + qty;
+        }
+        data.items = inv;
+        settledDelta.items = itemGains;
+      }
+      if (pokemonGains.length > 0) {
+        data.box = Array.isArray(data.box) ? data.box : [];
+        const added = [];
+        for (const mon of pokemonGains) {
+          const rec = {
+            uid: `ep_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`,
+            national: Number(mon.national),
+            level: Math.max(1, Math.min(100, Number(mon.level) || 5)),
+            how: "gift",
+            metAt: questTitle || questId,
+            metOn: Date.now(),
+          };
+          data.box.push(rec);
+          added.push(rec);
+        }
+        settledDelta.pokemon = added;
+      }
+      rev = (save.rev ?? 0) + 1;
+      saves.set(saveKey, { ...save, data, rev, savedAt: Date.now() });
+      saveMap("saves", saves);
+    } else {
+      if (moneyGain > 0) settledDelta.money = moneyGain;
+      if (Object.keys(itemGains).length > 0) settledDelta.items = itemGains;
+    }
+
+    if (ws?.readyState === WebSocket.OPEN && Object.keys(settledDelta).length > 0) {
+      ws.send(JSON.stringify({
+        t: "settled",
+        id: `epic_${charId}_${questId}_${stageId}`,
+        why: questTitle || questId,
+        delta: settledDelta,
+        rev,
+        quiet: false,
+      }));
+    }
+  }
+
+  return { flags, unlocks };
+}
 
 const epicGatherings = new Map();
 const epicClasses = new Map();
@@ -166,9 +420,12 @@ function sendClassPacketToSession(session, ctx, payloadObj) {
   }
 }
 
-function creditEpicStageCompletion(charId, ws, quest, stage, nextStage) {
-  const charQuestState = charQuests.get(charId) || { list: [], qp: 0, unlocks: [], wornTitle: null };
+function creditEpicStageCompletion(charId, ws, quest, stage, requestedNext = undefined, pick = null, charQuestStateOverride = null) {
+  const charQuestState = charQuestStateOverride || charQuests.get(charId) || { list: [], qp: 0, unlocks: [], wornTitle: null };
   charQuestState.list = Array.isArray(charQuestState.list) ? charQuestState.list : [];
+  const questDef = getEpicDef(quest);
+  const stepDef = questDef?.steps?.find((s) => s.id === stage) || null;
+
   let entry = charQuestState.list.find((x) => x.quest === quest);
   if (!entry) {
     entry = { quest, stage, done: [], credited: [], epic: true, chose: {}, parts: [], level: 0 };
@@ -178,16 +435,38 @@ function creditEpicStageCompletion(charId, ws, quest, stage, nextStage) {
   entry.done = Array.isArray(entry.done) ? entry.done : [];
   entry.credited = Array.isArray(entry.credited) ? entry.credited : [];
   entry.chose = entry.chose && typeof entry.chose === "object" ? entry.chose : {};
-  const creditKey = `${stage}:`;
-  const newlyCredited = !entry.credited.includes(creditKey);
+  if (pick) entry.chose[stage] = pick;
+
+  const catalogNext = resolveEpicTransition(questDef, stage, pick, entry.chose);
+  const nextStage = catalogNext !== undefined ? catalogNext : (requestedNext !== undefined ? requestedNext : stage);
+
+  const creditKey = stage;
+  const newlyCredited = !entry.credited.some((k) => k === creditKey || k.startsWith(`${creditKey}:`));
   if (entry.stage === stage || !entry.stage) {
     if (nextStage !== stage) entry.parts = [];
     entry.stage = nextStage;
   }
+
+  let flags = [];
+  let unlocks = [];
   if (newlyCredited) {
     entry.credited.push(creditKey);
-    charQuestState.qp = (charQuestState.qp || 0) + 10;
+    const qpGain = nextStage === null && questDef?.qp ? Number(questDef.qp) : 10;
+    charQuestState.qp = (charQuestState.qp || 0) + (Number.isFinite(qpGain) ? qpGain : 10);
+    const bundles = collectRewardBundles(questDef, stepDef, pick, nextStage);
+    const applied = applyEpicRewardBundles(charId, ws, quest, stage, bundles, questDef?.title);
+    flags = applied.flags;
+    unlocks = applied.unlocks;
+    if (unlocks.length) {
+      charQuestState.unlocks = Array.isArray(charQuestState.unlocks) ? charQuestState.unlocks : [];
+      for (const u of unlocks) {
+        if (!charQuestState.unlocks.some((existing) => Array.isArray(existing) ? existing[0] === u[0] && existing[1] === u[1] : existing === `${u[0]}.${u[1]}`)) {
+          charQuestState.unlocks.push(u);
+        }
+      }
+    }
   }
+
   charQuests.set(charId, charQuestState);
   saveMap("char-quests", charQuests);
   if (ws?.readyState === WebSocket.OPEN) {
@@ -196,12 +475,61 @@ function creditEpicStageCompletion(charId, ws, quest, stage, nextStage) {
       op: "credit",
       quest,
       stage,
-      next: nextStage,
+      ...(nextStage !== undefined ? { next: nextStage } : {}),
       ...(entry.chose[stage] ? { pick: entry.chose[stage] } : {}),
+      ...(flags.length ? { flags } : {}),
       qp: charQuestState.qp || 0,
-      unlocks: [],
+      unlocks,
     }));
+    sendCompanionsUpdate(ws, charQuestState);
   }
+  return { entry, nextStage, charQuestState };
+}
+
+export function creditContestOutcome(ctx, quest, endingPick = "clean") {
+  if (!ctx?.charId || !quest) return false;
+  const charQuestState = charQuests.get(ctx.charId);
+  const entry = charQuestState?.list?.find((e) => e?.quest === quest && e.stage !== null);
+  if (!entry) return false;
+  const def = getEpicDef(quest);
+  const step = def?.steps?.find((s) => s.id === entry.stage);
+  if (!step || step.do?.type !== "contest") return false;
+  creditEpicStageCompletion(ctx.charId, ctx.ws, quest, entry.stage, undefined, endingPick, charQuestState);
+  return true;
+}
+
+export function creditRiftOutcome(ctx, altarId) {
+  if (!ctx?.charId || !altarId) return false;
+  const charQuestState = charQuests.get(ctx.charId);
+  if (!charQuestState?.list) return false;
+  let credited = false;
+  for (const entry of charQuestState.list) {
+    if (!entry || entry.stage === null) continue;
+    const def = getEpicDef(entry.quest);
+    const step = def?.steps?.find((s) => s.id === entry.stage);
+    if (step?.do?.type === "rift" && step.do.altar === altarId) {
+      creditEpicStageCompletion(ctx.charId, ctx.ws, entry.quest, entry.stage, undefined, null, charQuestState);
+      credited = true;
+    }
+  }
+  return credited;
+}
+
+export function creditRankedOutcome(charId, ws) {
+  if (!charId) return false;
+  const charQuestState = charQuests.get(charId);
+  if (!charQuestState?.list) return false;
+  let credited = false;
+  for (const entry of charQuestState.list) {
+    if (!entry || entry.stage === null) continue;
+    const def = getEpicDef(entry.quest);
+    const step = def?.steps?.find((s) => s.id === entry.stage);
+    if (step?.do?.type === "ranked") {
+      creditEpicStageCompletion(charId, ws, entry.quest, entry.stage, undefined, null, charQuestState);
+      credited = true;
+    }
+  }
+  return credited;
 }
 
 function isRoundHumanComplete(roundData) {
@@ -408,6 +736,28 @@ function epicGroupKey(ctx, groupId) {
   return `${ctx.channel || ""}:${groupId}`;
 }
 
+function epicGroupMeta(questId, stageId) {
+  const def = getEpicDef(questId);
+  const step = def?.steps?.find((s) => s.id === stageId);
+  const grp = step?.group;
+  const whereKey = grp?.where || step?.where || "";
+  const zone = whereKey ? def?.zones?.[whereKey] : null;
+  const units = Array.isArray(grp?.units) ? grp.units : [];
+  const goal = Math.max(1, units.length || Number(grp?.base) || 1);
+  return {
+    def,
+    step,
+    call: grp?.call || step?.goal || "Help needed!",
+    goal,
+    units,
+    r: Number(zone?.r) > 0 ? Number(zone.r) : 0,
+    at: Array.isArray(zone?.at) && zone.at.length >= 2 ? zone.at : [0, 0],
+    windowMs: Math.max(10, Number(grp?.window) || 30) * 1000,
+    timeMs: Math.max(30, Number(grp?.time) || 240) * 1000,
+    lv: Number(def?.band?.floor) || 5,
+  };
+}
+
 function sendEpicGroup(ctx, group, op = "gather", extra = {}) {
   const packet = JSON.stringify({
     t: "quest",
@@ -415,9 +765,16 @@ function sendEpicGroup(ctx, group, op = "gather", extra = {}) {
     g: group.id,
     quest: group.quest,
     stage: group.stage,
+    call: group.call,
+    goal: group.goal,
+    ends: group.ends,
+    r: group.r,
+    at: group.at,
+    lv: group.lv,
     who: [...group.members.values()].map(member => member.name),
     by: group.hostName,
     on: group.on,
+    done: group.done,
     ...extra,
   });
   let sentSelf = false;
@@ -433,15 +790,70 @@ function sendEpicGroup(ctx, group, op = "gather", extra = {}) {
 }
 
 function sendEpicAvailability(ctx, place) {
-  const list = [...epicGatherings.values()]
-    .filter(group => group.channel === ctx.channel && group.place === place)
-    .map(group => group.id);
+  const list = [];
+  for (const group of epicGatherings.values()) {
+    if (group.channel === ctx.channel && group.place === place) {
+      list.push([`qs:${group.quest}:${group.stage}`, group.lv || 5]);
+    }
+  }
   const packet = JSON.stringify({ t: "quest", op: "up", place, list });
   for (const [, player] of ctx.room) {
     if (player.ws.readyState === WebSocket.OPEN && (player.place ?? ctx.currentRegion) === place) {
       player.ws.send(packet);
     }
   }
+}
+
+function completeEpicGroup(ctx, group, key) {
+  epicGatherings.delete(key);
+  sendEpicGroup(ctx, group, "close", { ok: true, done: group.done });
+  sendEpicAvailability(ctx, group.place);
+  const meta = epicGroupMeta(group.quest, group.stage);
+  const isContestSideGroup = meta.step?.do?.type === "contest";
+  for (const member of group.members.values()) {
+    const memberCharId = member.charId;
+    if (!memberCharId) continue;
+    const livePlayer = ctx.room?.get?.(member.id);
+    const socket = livePlayer?.ws || member.ws;
+    if (isContestSideGroup) {
+      const st = charQuests.get(memberCharId);
+      const entry = st?.list?.find((e) => e?.quest === group.quest);
+      if (entry) {
+        entry.done = Array.isArray(entry.done) ? entry.done : [];
+        if (!entry.done.includes("contest-clean")) entry.done.push("contest-clean");
+        charQuests.set(memberCharId, st);
+        saveMap("char-quests", charQuests);
+      }
+      continue;
+    }
+    const charQuestState = charQuests.get(memberCharId) || { list: [], qp: 0, unlocks: [], wornTitle: null };
+    const entry = charQuestState.list?.find((e) => e?.quest === group.quest && e.stage === group.stage);
+    if (entry || !meta.def) {
+      creditEpicStageCompletion(memberCharId, socket, group.quest, group.stage, undefined, null, charQuestState);
+    }
+  }
+}
+
+export function recordGroupNpcOutcome(ctx, npcKey, result) {
+  if (!ctx?.id || result !== "won" || !npcKey) return false;
+  let updated = false;
+  for (const [key, group] of [...epicGatherings.entries()]) {
+    if (group.channel !== ctx.channel || !group.on || !group.members.has(ctx.id)) continue;
+    const meta = epicGroupMeta(group.quest, group.stage);
+    const matchingUnit = meta.units.find((u) => u?.kind === "trainer" && matchesClassTrainerKey(npcKey, group.quest, u.trainer) && !group.done.includes(u.id));
+    if (!matchingUnit) continue;
+    group.done.push(matchingUnit.id);
+    updated = true;
+    const allUnitsDone = meta.units.length > 0
+      ? meta.units.every((u) => group.done.includes(u.id))
+      : group.done.length >= group.goal;
+    if (allUnitsDone) {
+      completeEpicGroup(ctx, group, key);
+    } else {
+      sendEpicGroup(ctx, group, "gather", { done: group.done });
+    }
+  }
+  return updated;
 }
 
 function processEpicGroup(ctx, message) {
@@ -453,6 +865,7 @@ function processEpicGroup(ctx, message) {
     if (!quest || quest.length > 120 || !stage || stage.length > 120) return true;
     const id = `${quest}_${stage}`;
     const key = epicGroupKey(ctx, id);
+    const meta = epicGroupMeta(quest, stage);
     let group = epicGatherings.get(key);
     if (!group || group.hostId === ctx.id || group.on) {
       group = {
@@ -463,9 +876,16 @@ function processEpicGroup(ctx, message) {
         place: senderPlace,
         hostId: ctx.id,
         hostName: ctx.char?.name || "Trainer",
-        members: new Map([[ctx.id, { id: ctx.id, name: ctx.char?.name || "Trainer" }]]),
+        members: new Map([[ctx.id, { id: ctx.id, charId: ctx.charId, name: ctx.char?.name || "Trainer", ws: ctx.ws }]]),
         done: [],
         on: false,
+        call: meta.call,
+        goal: meta.goal,
+        ends: Date.now() + meta.windowMs,
+        r: meta.r,
+        at: meta.at,
+        lv: meta.lv,
+        timeMs: meta.timeMs,
       };
       epicGatherings.set(key, group);
     }
@@ -481,7 +901,7 @@ function processEpicGroup(ctx, message) {
   if (!group || (group.place !== senderPlace && group.place !== ctx.currentRegion && !group.members.has(ctx.id))) return true;
 
   if (op === "join") {
-    group.members.set(ctx.id, { id: ctx.id, name: ctx.char?.name || "Trainer" });
+    group.members.set(ctx.id, { id: ctx.id, charId: ctx.charId, name: ctx.char?.name || "Trainer", ws: ctx.ws });
     sendEpicGroup(ctx, group);
     return true;
   }
@@ -499,6 +919,7 @@ function processEpicGroup(ctx, message) {
   if (op === "start") {
     if (ctx.id === group.hostId && group.members.size > 0) {
       group.on = true;
+      group.ends = Date.now() + (group.timeMs || 240_000);
       sendEpicGroup(ctx, group);
     }
     return true;
@@ -508,15 +929,27 @@ function processEpicGroup(ctx, message) {
     if (!group.on || !group.members.has(ctx.id) || !unit || unit.length > 120) return true;
     if (!group.done.includes(unit)) {
       group.done.push(unit);
+    }
+    const meta = epicGroupMeta(group.quest, group.stage);
+    const allUnitsDone = meta.units.length > 0
+      ? meta.units.every((u) => group.done.includes(u.id))
+      : group.done.length >= group.goal;
+    if (allUnitsDone) {
+      completeEpicGroup(ctx, group, key);
+    } else {
       sendEpicGroup(ctx, group, "gather", { done: group.done });
     }
     return true;
   }
   if (op === "close") {
     if (ctx.id === group.hostId) {
-      epicGatherings.delete(key);
-      sendEpicGroup(ctx, group, "close", { ok: message.ok === true });
-      sendEpicAvailability(ctx, group.place);
+      if (message.ok === true) {
+        completeEpicGroup(ctx, group, key);
+      } else {
+        epicGatherings.delete(key);
+        sendEpicGroup(ctx, group, "close", { ok: false });
+        sendEpicAvailability(ctx, group.place);
+      }
     }
     return true;
   }
@@ -616,526 +1049,513 @@ function processBattle(ctx, message) {
   const room = ctx.room;
   const currentRegion = ctx.currentRegion;
 
-      if (type === "pc") {
-        if (message.op === "bank" || message.op === "unbank") {
-          processBank(ctx, message);
-          return;
+  if (type === "pc") {
+    if (message.op === "bank" || message.op === "unbank") {
+      processBank(ctx, message);
+      return;
+    }
+    const key = `${charId}:MAIN`;
+    const save = saves.get(key);
+    if (save?.data) {
+      const data = structuredClone(save.data);
+      let mutated = false;
+      const findMon = (uid) => {
+        for (const listKey of ["party", "box"]) {
+          const arr = Array.isArray(data[listKey]) ? data[listKey] : [];
+          const idx = arr.findIndex((m) => m?.uid === uid);
+          if (idx >= 0) return { listKey, arr, idx };
         }
-        const key = `${charId}:MAIN`;
-        const save = saves.get(key);
-        if (save?.data) {
-          const data = structuredClone(save.data);
-          let mutated = false;
-          const findMon = (uid) => {
-            for (const listKey of ["party", "box"]) {
-              const arr = Array.isArray(data[listKey]) ? data[listKey] : [];
-              const idx = arr.findIndex((m) => m?.uid === uid);
-              if (idx >= 0) return { listKey, arr, idx };
-            }
-            return null;
-          };
-          if (message.op === "hold" && message.uid) {
-            const found = findMon(message.uid);
-            if (found) {
-              if (message.item) found.arr[found.idx].item = String(message.item);
-              else delete found.arr[found.idx].item;
-              mutated = true;
-            }
-          } else if (message.op === "mark" && message.uid) {
-            const found = findMon(message.uid);
-            if (found) {
-              found.arr[found.idx].marks = message.marks;
-              mutated = true;
-            }
-          } else if (message.op === "lock" && message.uid) {
-            const found = findMon(message.uid);
-            if (found) {
-              found.arr[found.idx].locked = !!message.on;
-              mutated = true;
-            }
-          } else if (message.op === "stow" && message.item && Number(message.n) > 0) {
-            const n = Math.floor(Number(message.n));
-            data.items = data.items && typeof data.items === "object" ? data.items : {};
-            data.pcItems = data.pcItems && typeof data.pcItems === "object" ? data.pcItems : {};
-            const have = Number(data.items[message.item] ?? 0);
-            if (have >= n) {
-              data.items[message.item] = have - n;
-              if (data.items[message.item] <= 0) delete data.items[message.item];
-              data.pcItems[message.item] = Number(data.pcItems[message.item] ?? 0) + n;
-              mutated = true;
-            }
-          } else if (message.op === "unstow" && message.item && Number(message.n) > 0) {
-            const n = Math.floor(Number(message.n));
-            data.items = data.items && typeof data.items === "object" ? data.items : {};
-            data.pcItems = data.pcItems && typeof data.pcItems === "object" ? data.pcItems : {};
-            const have = Number(data.pcItems[message.item] ?? 0);
-            if (have >= n) {
-              data.pcItems[message.item] = have - n;
-              if (data.pcItems[message.item] <= 0) delete data.pcItems[message.item];
-              data.items[message.item] = Number(data.items[message.item] ?? 0) + n;
-              mutated = true;
-            }
-          } else if (message.op === "move" && Array.isArray(message.moves)) {
-            data.party = Array.isArray(data.party) ? data.party : [];
-            data.box = Array.isArray(data.box) ? data.box : [];
-            for (const mv of message.moves) {
-              if (!mv?.uid) continue;
-              const found = findMon(mv.uid);
-              if (!found) continue;
-              const [mon] = found.arr.splice(found.idx, 1);
-              if (mv.to === "party" && data.party.length < 6) data.party.push(mon);
-              else data.box.push(mon);
-              mutated = true;
-            }
-          }
-          if (mutated) {
-            saves.set(key, { ...save, data, savedAt: Date.now() });
-            saveMap("saves", saves);
-          }
+        return null;
+      };
+      if (message.op === "hold" && message.uid) {
+        const found = findMon(message.uid);
+        if (found) {
+          if (message.item) found.arr[found.idx].item = String(message.item);
+          else delete found.arr[found.idx].item;
+          mutated = true;
         }
+      } else if (message.op === "mark" && message.uid) {
+        const found = findMon(message.uid);
+        if (found) {
+          found.arr[found.idx].marks = message.marks;
+          mutated = true;
+        }
+      } else if (message.op === "lock" && message.uid) {
+        const found = findMon(message.uid);
+        if (found) {
+          found.arr[found.idx].locked = !!message.on;
+          mutated = true;
+        }
+      } else if (message.op === "stow" && message.item && Number(message.n) > 0) {
+        const n = Math.floor(Number(message.n));
+        data.items = data.items && typeof data.items === "object" ? data.items : {};
+        data.pcItems = data.pcItems && typeof data.pcItems === "object" ? data.pcItems : {};
+        const have = Number(data.items[message.item] ?? 0);
+        if (have >= n) {
+          data.items[message.item] = have - n;
+          if (data.items[message.item] <= 0) delete data.items[message.item];
+          data.pcItems[message.item] = Number(data.pcItems[message.item] ?? 0) + n;
+          mutated = true;
+        }
+      } else if (message.op === "unstow" && message.item && Number(message.n) > 0) {
+        const n = Math.floor(Number(message.n));
+        data.items = data.items && typeof data.items === "object" ? data.items : {};
+        data.pcItems = data.pcItems && typeof data.pcItems === "object" ? data.pcItems : {};
+        const have = Number(data.pcItems[message.item] ?? 0);
+        if (have >= n) {
+          data.pcItems[message.item] = have - n;
+          if (data.pcItems[message.item] <= 0) delete data.pcItems[message.item];
+          data.items[message.item] = Number(data.items[message.item] ?? 0) + n;
+          mutated = true;
+        }
+      } else if (message.op === "move" && Array.isArray(message.moves)) {
+        data.party = Array.isArray(data.party) ? data.party : [];
+        data.box = Array.isArray(data.box) ? data.box : [];
+        for (const mv of message.moves) {
+          if (!mv?.uid) continue;
+          const found = findMon(mv.uid);
+          if (!found) continue;
+          const [mon] = found.arr.splice(found.idx, 1);
+          if (mv.to === "party" && data.party.length < 6) data.party.push(mon);
+          else data.box.push(mon);
+          mutated = true;
+        }
+      }
+      if (mutated) {
+        saves.set(key, { ...save, data, savedAt: Date.now() });
+        saveMap("saves", saves);
+      }
+    }
+    ws.send(JSON.stringify({
+      t: "pc",
+      ok: true,
+      op: message.op,
+      rev: save?.rev ?? Date.now(),
+      ...(message.box !== undefined ? { box: message.box } : {}),
+      ...(message.slot !== undefined ? { slot: message.slot } : {}),
+    }));
+    return;
+  }
+
+  if (type === "errand") {
+    const now = Date.now();
+    const existing = npcState.get(charId) ?? {};
+    const errands = existing.errands && typeof existing.errands === "object" ? existing.errands : {};
+    if (message.quest) {
+      errands[String(message.quest)] = { op: message.op || "step", step: message.step ?? null, since: now };
+      npcState.set(charId, { ...existing, errands });
+      saveMap("npc-state", npcState);
+    }
+    ws.send(JSON.stringify({
+      t: "errand",
+      ok: true,
+      op: message.op,
+      of: message.op || "step",
+      ...(message.quest !== undefined ? { quest: message.quest, since: now } : {}),
+      ...(message.step !== undefined ? { step: message.step } : {}),
+      rev: now,
+    }));
+    return;
+  }
+
+  if (message.kind === "line" || ["hooked", "bite", "bob"].includes(type)) {
+    const linePkt = JSON.stringify({ ...message, id, from: id, t: message.t || "line" });
+    for (const [otherId, other] of room) {
+      if (otherId !== id && other.ws.readyState === WebSocket.OPEN) {
+        other.ws.send(linePkt);
+      }
+    }
+    return;
+  }
+
+
+  if (type === "quest") {
+    const charQuestState = charQuests.get(charId) || { list: [], qp: 0, unlocks: [], wornTitle: null };
+    const op = message.op;
+    if (op === "wear") {
+      charQuestState.wornTitle = message.title || null;
+      charQuests.set(charId, charQuestState);
+      saveMap("char-quests", charQuests);
+      ws.send(JSON.stringify({ t: "quest", op: "worn", title: charQuestState.wornTitle }));
+      const player = room.get(id);
+      const rosterUpdate = JSON.stringify({
+        t: "roster",
+        add: [{
+          id,
+          char: charId,
+          name: char?.name,
+          user: account.username,
+          place: player?.place ?? currentRegion,
+          look: player?.look ?? player?.state?.look ?? char?.look ?? null,
+          party: player?.party ?? player?.state?.party ?? null,
+          ti: charQuestState.wornTitle,
+        }],
+      });
+      for (const [otherId, other] of room) {
+        if (otherId !== id && other.ws.readyState === WebSocket.OPEN) other.ws.send(rosterUpdate);
+      }
+      return;
+    }
+    if (op === "step") {
+      const q = String(message.quest || "");
+      const stage = String(message.stage || "step_1");
+      const next = message.next;
+      if (!q || q.length > 120 || stage.length > 120 || next !== undefined && next !== null && (typeof next !== "string" || next.length > 120)) return;
+      charQuestState.list = Array.isArray(charQuestState.list) ? charQuestState.list : [];
+      let entry = charQuestState.list.find(x => x.quest === q);
+      if (!entry) {
+        entry = { quest: q, stage, done: [], credited: [], epic: true, chose: {}, parts: [], level: 0 };
+        charQuestState.list.push(entry);
+      }
+      const part = typeof message.part === "string" && message.part.length <= 120 ? message.part : "";
+      if (part && !entry.done.includes(part)) entry.done.push(part);
+      creditEpicStageCompletion(charId, ws, q, stage, next, null, charQuestState);
+      return;
+    }
+    if (op === "service") {
+      const service = String(message.service || "");
+      if (ws.readyState === WebSocket.OPEN) {
+        ws.send(JSON.stringify({ t: "quest", op: "served", service }));
+      }
+      return;
+    }
+    if (op === "class") {
+      processEpicClass(ctx, message);
+      return;
+    }
+    if (["gather", "join", "start", "leave", "close", "act"].includes(op) && processEpicGroup(ctx, message)) {
+      return;
+    }
+    if (op === "drop") {
+      const q = String(message.quest || "");
+      if (!q || q.length > 120) return;
+      removePlayerFromEpicClasses(charId, q);
+      charQuestState.list = Array.isArray(charQuestState.list) ? charQuestState.list : [];
+      const remaining = charQuestState.list.filter(entry => entry?.quest !== q);
+      if (remaining.length !== charQuestState.list.length) {
+        charQuestState.list = remaining;
+        charQuests.set(charId, charQuestState);
+        saveMap("char-quests", charQuests);
+      }
+      sendQuestState(ws, charQuestState);
+      sendCompanionsUpdate(ws, charQuestState);
+      return;
+    }
+    if (op === "state") {
+      charQuestState.list = Array.isArray(charQuestState.list) ? charQuestState.list : [];
+      sendQuestState(ws, charQuestState);
+      sendCompanionsUpdate(ws, charQuestState);
+      return;
+    }
+    if (op === "take") {
+      const q = String(message.quest || "");
+      const stage = String(message.stage || "step_1");
+      if (!q || q.length > 120 || stage.length > 120) return;
+      charQuestState.list = Array.isArray(charQuestState.list) ? charQuestState.list : [];
+      let entry = charQuestState.list.find(x => x.quest === q);
+      if (!entry) {
+        entry = {
+          quest: q,
+          stage,
+          chose: {},
+          parts: [],
+          done: [],
+          credited: [],
+          level: 0,
+          epic: true,
+        };
+        charQuestState.list.push(entry);
+      }
+      entry.epic = true;
+      entry.chose = entry.chose && typeof entry.chose === "object" ? entry.chose : {};
+      entry.parts = Array.isArray(entry.parts) ? entry.parts : [];
+      entry.done = Array.isArray(entry.done) ? entry.done : [];
+      entry.credited = Array.isArray(entry.credited) ? entry.credited : [];
+      if (!entry.stage || entry.stage === "step_1" && stage !== "step_1") entry.stage = stage;
+      charQuestState.qp = charQuestState.qp || 0;
+      charQuests.set(charId, charQuestState);
+      saveMap("char-quests", charQuests);
+      sendQuestState(ws, charQuestState);
+      sendCompanionsUpdate(ws, charQuestState);
+      return;
+    }
+    if (op === "choose") {
+      const q = String(message.quest || "");
+      const stage = String(message.stage || "");
+      const pick = String(message.pick || "");
+      if (!q || q.length > 120 || stage.length > 120 || pick.length > 120) return;
+      charQuestState.list = Array.isArray(charQuestState.list) ? charQuestState.list : [];
+      let entry = charQuestState.list.find(x => x.quest === q);
+      if (!entry) {
+        entry = { quest: q, stage, done: [], credited: [], epic: true, chose: {}, parts: [], level: 0 };
+        charQuestState.list.push(entry);
+      }
+      if (entry.stage !== null) {
+        creditEpicStageCompletion(charId, ws, q, stage, undefined, pick, charQuestState);
+        return;
+      }
+      sendQuestState(ws, charQuestState);
+      return;
+    }
+    if (op === "part" || op === "clue") {
+      const q = String(message.quest || "");
+      const stage = String(message.stage || "");
+      const part = op === "clue" ? message.clue : message.part;
+      if (!q || q.length > 120 || !stage || stage.length > 120 || typeof part !== "string" || !part || part.length > 120) return;
+      charQuestState.list = Array.isArray(charQuestState.list) ? charQuestState.list : [];
+      const entry = charQuestState.list.find(item => item.quest === q && item.stage === stage && item.stage !== null);
+      if (!entry) return;
+      entry.epic = true;
+      entry.parts = Array.isArray(entry.parts) ? entry.parts : [];
+      if (!entry.parts.includes(part)) {
+        entry.parts.push(part);
+        charQuests.set(charId, charQuestState);
+        saveMap("char-quests", charQuests);
+      }
+      const senderPlace = room.get(id)?.place ?? currentRegion;
+      const packet = JSON.stringify({ t: "quest", op: "part", quest: q, stage, part, by: char?.name || "Trainer" });
+      if (ws.readyState === WebSocket.OPEN) {
+        ws.send(packet);
+      }
+      for (const [playerId, player] of room) {
+        if (playerId !== id && player.ws.readyState === WebSocket.OPEN && (player.place ?? currentRegion) === senderPlace) {
+          player.ws.send(packet);
+        }
+      }
+      return;
+    }
+    ws.send(JSON.stringify({ t: "quest", ok: true, ...message }));
+    return;
+  }
+
+  if (type === "npc") {
+    const targetNpc = String(message.id || message.npc || message.k || "").toLowerCase();
+    const questKey = String(message.quest || "");
+    const op = String(message.op || "");
+
+    // Milestone Story Progression: Prof. Oak (visit-oak)
+    if (targetNpc === "oak" || targetNpc === "desk:oak" || questKey === "visit-oak") {
+      const charQuestState = charQuests.get(charId) || { list: [], qp: 0, unlocks: [], wornTitle: null };
+      charQuestState.list = Array.isArray(charQuestState.list) ? charQuestState.list : [];
+      charQuestState.unlocks = Array.isArray(charQuestState.unlocks) ? charQuestState.unlocks : [];
+      let entry = charQuestState.list.find(x => x.quest === "visit-oak");
+      const firstCompletion = entry?.stage !== "done";
+      if (!entry) {
+        entry = { quest: "visit-oak", stage: "done", done: ["dex", "starter-balls"] };
+        charQuestState.list.push(entry);
+      } else {
+        entry.stage = "done";
+      }
+      if (!charQuestState.unlocks.includes("title.pokedex_bearer")) {
+        charQuestState.unlocks.push("title.pokedex_bearer");
+      }
+      if (firstCompletion) charQuestState.qp = (charQuestState.qp || 0) + 50;
+      charQuests.set(charId, charQuestState);
+      saveMap("char-quests", charQuests);
+
+      char.hasDex = true;
+      characters.set(charId, char);
+      saveMap("characters", characters);
+
+      const oakPages = [
+        "Prof. Oak: Ah, welcome! You must be new to Pallet Town.",
+        "Prof. Oak: Here is your Pokédex! It automatically records data on Pokémon you've seen or caught.",
+        "Prof. Oak: Take these Pokéballs as well. Throw them at weakened wild Pokémon to catch them!",
+        "Prof. Oak: A grand adventure awaits you. Head north along Route 1 toward Viridian City!"
+      ];
+
+      ws.send(JSON.stringify({
+        t: "npc",
+        ok: true,
+        id: "oak",
+        quest: "visit-oak",
+        done: true,
+        ...(firstCompletion ? { reward: { dex: true, balls: 10, items: { pokeBall: 10, potion: 5, antidote: 3, repel: 2 } } } : {}),
+        pages: oakPages,
+      }));
+      ws.send(JSON.stringify({
+        t: "quest",
+        op: "credit",
+        quest: "visit-oak",
+        stage: "done",
+        unlocks: formatQuestUnlocks(["dex", "starter-balls", "title.pokedex_bearer"]),
+      }));
+      if (firstCompletion) grantQuestReward(ctx, "visit-oak");
+      return;
+    }
+
+    // Milestone Story Progression: Prof. Elm (visit-elm)
+    if (targetNpc === "elm" || targetNpc === "desk:elm" || questKey === "visit-elm") {
+      const charQuestState = charQuests.get(charId) || { list: [], qp: 0, unlocks: [], wornTitle: null };
+      charQuestState.list = Array.isArray(charQuestState.list) ? charQuestState.list : [];
+      charQuestState.unlocks = Array.isArray(charQuestState.unlocks) ? charQuestState.unlocks : [];
+      let entry = charQuestState.list.find(x => x.quest === "visit-elm");
+      const firstCompletion = entry?.stage !== "done";
+      if (!entry) {
+        entry = { quest: "visit-elm", stage: "done", done: ["dex", "starter-balls"] };
+        charQuestState.list.push(entry);
+      } else {
+        entry.stage = "done";
+      }
+      if (!charQuestState.unlocks.includes("title.egg_researcher")) {
+        charQuestState.unlocks.push("title.egg_researcher");
+      }
+      if (firstCompletion) charQuestState.qp = (charQuestState.qp || 0) + 50;
+      charQuests.set(charId, charQuestState);
+      saveMap("char-quests", charQuests);
+
+      char.hasDex = true;
+      characters.set(charId, char);
+      saveMap("characters", characters);
+
+      const elmPages = [
+        "Prof. Elm: Hello there! Welcome to my laboratory in New Bark Town.",
+        "Prof. Elm: I study Pokémon evolution and breeding. Here is your Pokédex to help my research!",
+        "Prof. Elm: And here are some Pokéballs. Always treat your Pokémon with love and care!"
+      ];
+
+      ws.send(JSON.stringify({
+        t: "npc",
+        ok: true,
+        id: "elm",
+        quest: "visit-elm",
+        done: true,
+        ...(firstCompletion ? { reward: { dex: true, balls: 10, items: { pokeBall: 10, potion: 5, antidote: 3, repel: 2 } } } : {}),
+        pages: elmPages,
+      }));
+      ws.send(JSON.stringify({
+        t: "quest",
+        op: "credit",
+        quest: "visit-elm",
+        stage: "done",
+        unlocks: formatQuestUnlocks(["dex", "starter-balls", "title.egg_researcher"]),
+      }));
+      if (firstCompletion) grantQuestReward(ctx, "visit-elm");
+      return;
+    }
+
+    // Scripted NPC / Trainer Battle & Dialogue locking state machine
+    if (op === "lock") {
+      const npcKey = String(message.k || message.id || "");
+      const isTalk = !!message.talk;
+      const existing = activeNpcLocks.get(npcKey);
+
+      if (existing && existing.id !== id && !isTalk && !existing.talk) {
+        // NPC is already locked in battle by another player
         ws.send(JSON.stringify({
-          t: "pc",
-          ok: true,
-          op: message.op,
-          rev: save?.rev ?? Date.now(),
-          ...(message.box !== undefined ? { box: message.box } : {}),
-          ...(message.slot !== undefined ? { slot: message.slot } : {}),
+          t: "npc",
+          op: "busy",
+          k: npcKey,
+          id: existing.id,
+          name: existing.name,
         }));
         return;
       }
 
-      if (type === "errand") {
-        const now = Date.now();
-        const existing = npcState.get(charId) ?? {};
-        const errands = existing.errands && typeof existing.errands === "object" ? existing.errands : {};
-        if (message.quest) {
-          errands[String(message.quest)] = { op: message.op || "step", step: message.step ?? null, since: now };
-          npcState.set(charId, { ...existing, errands });
-          saveMap("npc-state", npcState);
-        }
-        ws.send(JSON.stringify({
-          t: "errand",
-          ok: true,
-          op: message.op,
-          of: message.op || "step",
-          ...(message.quest !== undefined ? { quest: message.quest, since: now } : {}),
-          ...(message.step !== undefined ? { step: message.step } : {}),
-          rev: now,
-        }));
-        return;
-      }
+      // Lock acquired
+      activeNpcLocks.set(npcKey, {
+        charId,
+        id,
+        name: char?.name || charId,
+        talk: isTalk,
+        at: Date.now(),
+        roomKey: roomKeyFor(currentRegion, channel, eventId),
+      });
 
-      if (message.kind === "line" || ["hooked", "bite", "bob"].includes(type)) {
-        const linePkt = JSON.stringify({ ...message, id, from: id, t: message.t || "line" });
-        for (const [otherId, other] of room) {
-          if (otherId !== id && other.ws.readyState === WebSocket.OPEN) {
-            other.ws.send(linePkt);
-          }
-        }
-        return;
-      }
+      // Reply 'ok' to the requester so dialogue or battle commences immediately!
+      ws.send(JSON.stringify({
+        t: "npc",
+        op: "ok",
+        k: npcKey,
+      }));
 
-
-      if (type === "quest") {
-        const charQuestState = charQuests.get(charId) || { list: [], qp: 0, unlocks: [], wornTitle: null };
-        const op = message.op;
-        if (op === "wear") {
-          charQuestState.wornTitle = message.title || null;
-          charQuests.set(charId, charQuestState);
-          saveMap("char-quests", charQuests);
-          ws.send(JSON.stringify({ t: "quest", op: "worn", title: charQuestState.wornTitle }));
-          const player = room.get(id);
-          const rosterUpdate = JSON.stringify({
-            t: "roster",
-            add: [{
-              id,
-              char: charId,
-              name: char?.name,
-              user: account.username,
-              place: player?.place ?? currentRegion,
-              look: player?.look ?? player?.state?.look ?? char?.look ?? null,
-              party: player?.party ?? player?.state?.party ?? null,
-              ti: charQuestState.wornTitle,
-            }],
-          });
-          for (const [otherId, other] of room) {
-            if (otherId !== id && other.ws.readyState === WebSocket.OPEN) other.ws.send(rosterUpdate);
-          }
-          return;
-        }
-        if (op === "step") {
-          const q = String(message.quest || "");
-          const stage = String(message.stage || "step_1");
-          const next = message.next;
-          if (!q || q.length > 120 || stage.length > 120 || next !== undefined && next !== null && (typeof next !== "string" || next.length > 120)) return;
-          charQuestState.list = Array.isArray(charQuestState.list) ? charQuestState.list : [];
-          let entry = charQuestState.list.find(x => x.quest === q);
-          if (!entry) {
-            entry = { quest: q, stage, done: [], credited: [], epic: true };
-            charQuestState.list.push(entry);
-          }
-          entry.epic = true;
-          entry.done = Array.isArray(entry.done) ? entry.done : [];
-          entry.credited = Array.isArray(entry.credited) ? entry.credited : [];
-          entry.chose = entry.chose && typeof entry.chose === "object" ? entry.chose : {};
-          const part = typeof message.part === "string" && message.part.length <= 120 ? message.part : "";
-          const creditKey = `${stage}:${part}`;
-          const newlyCredited = !entry.credited.includes(creditKey);
-          if (part && !entry.done.includes(part)) entry.done.push(part);
-          if (entry.stage === stage || !entry.stage) {
-            const nextStage = next === undefined ? stage : next;
-            if (nextStage !== stage) entry.parts = [];
-            entry.stage = nextStage;
-          }
-          if (newlyCredited) {
-            entry.credited.push(creditKey);
-            charQuestState.qp = (charQuestState.qp || 0) + 10;
-          }
-          charQuests.set(charId, charQuestState);
-          saveMap("char-quests", charQuests);
-          ws.send(JSON.stringify({
-            t: "quest",
-            op: "credit",
-            quest: q,
-            stage,
-            ...(next !== undefined ? { next } : {}),
-            ...(entry.chose[stage] ? { pick: entry.chose[stage] } : {}),
-            qp: charQuestState.qp || 0,
-            unlocks: [],
-          }));
-          return;
-        }
-        if (op === "class") {
-          processEpicClass(ctx, message);
-          return;
-        }
-        if (["gather", "join", "start", "leave", "close", "act"].includes(op) && processEpicGroup(ctx, message)) {
-          return;
-        }
-        if (op === "drop") {
-          const q = String(message.quest || "");
-          if (!q || q.length > 120) return;
-          removePlayerFromEpicClasses(charId, q);
-          charQuestState.list = Array.isArray(charQuestState.list) ? charQuestState.list : [];
-          const remaining = charQuestState.list.filter(entry => entry?.quest !== q);
-          if (remaining.length !== charQuestState.list.length) {
-            charQuestState.list = remaining;
-            charQuests.set(charId, charQuestState);
-            saveMap("char-quests", charQuests);
-          }
-          sendQuestState(ws, charQuestState);
-          return;
-        }
-        if (op === "state") {
-          charQuestState.list = Array.isArray(charQuestState.list) ? charQuestState.list : [];
-          sendQuestState(ws, charQuestState);
-          return;
-        }
-        if (op === "take") {
-          const q = String(message.quest || "");
-          const stage = String(message.stage || "step_1");
-          if (!q || q.length > 120 || stage.length > 120) return;
-          charQuestState.list = Array.isArray(charQuestState.list) ? charQuestState.list : [];
-          let entry = charQuestState.list.find(x => x.quest === q);
-          if (!entry) {
-            entry = {
-              quest: q,
-              stage,
-              chose: {},
-              parts: [],
-              done: [],
-              credited: [],
-              level: 0,
-              epic: true,
-            };
-            charQuestState.list.push(entry);
-          }
-          entry.epic = true;
-          entry.chose = entry.chose && typeof entry.chose === "object" ? entry.chose : {};
-          entry.parts = Array.isArray(entry.parts) ? entry.parts : [];
-          entry.done = Array.isArray(entry.done) ? entry.done : [];
-          entry.credited = Array.isArray(entry.credited) ? entry.credited : [];
-          if (!entry.stage || entry.stage === "step_1" && stage !== "step_1") entry.stage = stage;
-          charQuestState.qp = charQuestState.qp || 0;
-          charQuests.set(charId, charQuestState);
-          saveMap("char-quests", charQuests);
-          sendQuestState(ws, charQuestState);
-          return;
-        }
-        if (op === "choose") {
-          const q = String(message.quest || "");
-          const stage = String(message.stage || "");
-          const pick = String(message.pick || "");
-          if (!q || q.length > 120 || stage.length > 120 || pick.length > 120) return;
-          let entry = charQuestState.list.find(x => x.quest === q);
-          if (entry && entry.stage !== null) {
-            entry.epic = true;
-            entry.chose = entry.chose && typeof entry.chose === "object" ? entry.chose : {};
-            entry.chose[stage] = pick;
-            entry.stage = stage;
-          }
-          charQuests.set(charId, charQuestState);
-          saveMap("char-quests", charQuests);
-          sendQuestState(ws, charQuestState);
-          return;
-        }
-        if (op === "part" || op === "clue") {
-          const q = String(message.quest || "");
-          const stage = String(message.stage || "");
-          const part = op === "clue" ? message.clue : message.part;
-          if (!q || q.length > 120 || !stage || stage.length > 120 || typeof part !== "string" || !part || part.length > 120) return;
-          charQuestState.list = Array.isArray(charQuestState.list) ? charQuestState.list : [];
-          const entry = charQuestState.list.find(item => item.quest === q && item.stage === stage && item.stage !== null);
-          if (!entry) return;
-          entry.epic = true;
-          entry.parts = Array.isArray(entry.parts) ? entry.parts : [];
-          if (!entry.parts.includes(part)) {
-            entry.parts.push(part);
-            charQuests.set(charId, charQuestState);
-            saveMap("char-quests", charQuests);
-          }
-          const senderPlace = room.get(id)?.place ?? currentRegion;
-          const packet = JSON.stringify({ t: "quest", op: "part", quest: q, stage, part, by: char?.name || "Trainer" });
-          if (ws.readyState === WebSocket.OPEN) {
-            ws.send(packet);
-          }
-          for (const [playerId, player] of room) {
-            if (playerId !== id && player.ws.readyState === WebSocket.OPEN && (player.place ?? currentRegion) === senderPlace) {
-              player.ws.send(packet);
-            }
-          }
-          return;
-        }
-        ws.send(JSON.stringify({ t: "quest", ok: true, ...message }));
-        return;
-      }
-
-      if (type === "npc") {
-        const targetNpc = String(message.id || message.npc || message.k || "").toLowerCase();
-        const questKey = String(message.quest || "");
-        const op = String(message.op || "");
-        
-        // Milestone Story Progression: Prof. Oak (visit-oak)
-        if (targetNpc === "oak" || targetNpc === "desk:oak" || questKey === "visit-oak") {
-          const charQuestState = charQuests.get(charId) || { list: [], qp: 0, unlocks: [], wornTitle: null };
-          charQuestState.list = Array.isArray(charQuestState.list) ? charQuestState.list : [];
-          charQuestState.unlocks = Array.isArray(charQuestState.unlocks) ? charQuestState.unlocks : [];
-          let entry = charQuestState.list.find(x => x.quest === "visit-oak");
-          const firstCompletion = entry?.stage !== "done";
-          if (!entry) {
-            entry = { quest: "visit-oak", stage: "done", done: ["dex", "starter-balls"] };
-            charQuestState.list.push(entry);
-          } else {
-            entry.stage = "done";
-          }
-          if (!charQuestState.unlocks.includes("title.pokedex_bearer")) {
-            charQuestState.unlocks.push("title.pokedex_bearer");
-          }
-          if (firstCompletion) charQuestState.qp = (charQuestState.qp || 0) + 50;
-          charQuests.set(charId, charQuestState);
-          saveMap("char-quests", charQuests);
-
-          char.hasDex = true;
-          characters.set(charId, char);
-          saveMap("characters", characters);
-
-          const oakPages = [
-            "Prof. Oak: Ah, welcome! You must be new to Pallet Town.",
-            "Prof. Oak: Here is your Pokédex! It automatically records data on Pokémon you've seen or caught.",
-            "Prof. Oak: Take these Pokéballs as well. Throw them at weakened wild Pokémon to catch them!",
-            "Prof. Oak: A grand adventure awaits you. Head north along Route 1 toward Viridian City!"
-          ];
-
-          ws.send(JSON.stringify({
+      // Broadcast 'on' to other players in the room
+      for (const [otherId, other] of room) {
+        if (otherId !== id && other.ws.readyState === WebSocket.OPEN) {
+          other.ws.send(JSON.stringify({
             t: "npc",
-            ok: true,
-            id: "oak",
-            quest: "visit-oak",
-            done: true,
-            ...(firstCompletion ? { reward: { dex: true, balls: 10, items: { pokeBall: 10, potion: 5, antidote: 3, repel: 2 } } } : {}),
-            pages: oakPages,
-          }));
-          ws.send(JSON.stringify({
-            t: "quest",
-            op: "credit",
-            quest: "visit-oak",
-            stage: "done",
-            unlocks: formatQuestUnlocks(["dex", "starter-balls", "title.pokedex_bearer"]),
-          }));
-          if (firstCompletion) grantQuestReward(ctx, "visit-oak");
-          return;
-        }
-
-        // Milestone Story Progression: Prof. Elm (visit-elm)
-        if (targetNpc === "elm" || targetNpc === "desk:elm" || questKey === "visit-elm") {
-          const charQuestState = charQuests.get(charId) || { list: [], qp: 0, unlocks: [], wornTitle: null };
-          charQuestState.list = Array.isArray(charQuestState.list) ? charQuestState.list : [];
-          charQuestState.unlocks = Array.isArray(charQuestState.unlocks) ? charQuestState.unlocks : [];
-          let entry = charQuestState.list.find(x => x.quest === "visit-elm");
-          const firstCompletion = entry?.stage !== "done";
-          if (!entry) {
-            entry = { quest: "visit-elm", stage: "done", done: ["dex", "starter-balls"] };
-            charQuestState.list.push(entry);
-          } else {
-            entry.stage = "done";
-          }
-          if (!charQuestState.unlocks.includes("title.egg_researcher")) {
-            charQuestState.unlocks.push("title.egg_researcher");
-          }
-          if (firstCompletion) charQuestState.qp = (charQuestState.qp || 0) + 50;
-          charQuests.set(charId, charQuestState);
-          saveMap("char-quests", charQuests);
-
-          char.hasDex = true;
-          characters.set(charId, char);
-          saveMap("characters", characters);
-
-          const elmPages = [
-            "Prof. Elm: Hello there! Welcome to my laboratory in New Bark Town.",
-            "Prof. Elm: I study Pokémon evolution and breeding. Here is your Pokédex to help my research!",
-            "Prof. Elm: And here are some Pokéballs. Always treat your Pokémon with love and care!"
-          ];
-
-          ws.send(JSON.stringify({
-            t: "npc",
-            ok: true,
-            id: "elm",
-            quest: "visit-elm",
-            done: true,
-            ...(firstCompletion ? { reward: { dex: true, balls: 10, items: { pokeBall: 10, potion: 5, antidote: 3, repel: 2 } } } : {}),
-            pages: elmPages,
-          }));
-          ws.send(JSON.stringify({
-            t: "quest",
-            op: "credit",
-            quest: "visit-elm",
-            stage: "done",
-            unlocks: formatQuestUnlocks(["dex", "starter-balls", "title.egg_researcher"]),
-          }));
-          if (firstCompletion) grantQuestReward(ctx, "visit-elm");
-          return;
-        }
-
-        // Scripted NPC / Trainer Battle & Dialogue locking state machine
-        if (op === "lock") {
-          const npcKey = String(message.k || message.id || "");
-          const isTalk = !!message.talk;
-          const existing = activeNpcLocks.get(npcKey);
-
-          if (existing && existing.id !== id && !isTalk && !existing.talk) {
-            // NPC is already locked in battle by another player
-            ws.send(JSON.stringify({
-              t: "npc",
-              op: "busy",
-              k: npcKey,
-              id: existing.id,
-              name: existing.name,
-            }));
-            return;
-          }
-
-          // Lock acquired
-          activeNpcLocks.set(npcKey, {
-            charId,
+            op: "on",
+            k: npcKey,
             id,
             name: char?.name || charId,
-            talk: isTalk,
-            at: Date.now(),
-            roomKey: roomKeyFor(currentRegion, channel, eventId),
-          });
-
-          // Reply 'ok' to the requester so dialogue or battle commences immediately!
-          ws.send(JSON.stringify({
-            t: "npc",
-            op: "ok",
-            k: npcKey,
+            talk: isTalk ? 1 : 0,
           }));
-
-          // Broadcast 'on' to other players in the room
-          for (const [otherId, other] of room) {
-            if (otherId !== id && other.ws.readyState === WebSocket.OPEN) {
-              other.ws.send(JSON.stringify({
-                t: "npc",
-                op: "on",
-                k: npcKey,
-                id,
-                name: char?.name || charId,
-                talk: isTalk ? 1 : 0,
-              }));
-            }
-          }
-          return;
         }
-
-        if (op === "free") {
-          const npcKey = String(message.k || message.id || "");
-          const existing = activeNpcLocks.get(npcKey);
-          if (existing && existing.id === id) {
-            activeNpcLocks.delete(npcKey);
-          }
-          const isTalk = !!message.talk;
-          const result = String(message.r || "quit");
-
-          // Broadcast 'off' to other players in the room
-          for (const [otherId, other] of room) {
-            if (otherId !== id && other.ws.readyState === WebSocket.OPEN) {
-              other.ws.send(JSON.stringify({
-                t: "npc",
-                op: "off",
-                k: npcKey,
-                id,
-                name: char?.name || charId,
-                r: result,
-                talk: isTalk ? 1 : 0,
-              }));
-            }
-          }
-
-          ws.send(JSON.stringify({
-            t: "npc",
-            op: "free",
-            ok: true,
-            k: npcKey,
-          }));
-          recordClassNpcOutcome(ctx, npcKey, result);
-          return;
-        }
-
-        if (op === "say") {
-          const npcKey = String(message.k || message.id || "");
-          for (const [otherId, other] of room) {
-            if (otherId !== id && other.ws.readyState === WebSocket.OPEN) {
-              other.ws.send(JSON.stringify({
-                t: "npc",
-                op: "say",
-                k: npcKey,
-                text: String(message.text || ""),
-                id,
-              }));
-            }
-          }
-          return;
-        }
-
-        if (op === "feel") {
-          const npcKey = String(message.k || message.id || "");
-          for (const [otherId, other] of room) {
-            if (otherId !== id && other.ws.readyState === WebSocket.OPEN) {
-              other.ws.send(JSON.stringify({
-                t: "npc",
-                op: "feel",
-                k: npcKey,
-                e: message.e,
-                id,
-              }));
-            }
-          }
-          return;
-        }
-
-        ws.send(JSON.stringify({ t: "npc", ok: true, ...message }));
-        return;
       }
+      return;
+    }
+
+    if (op === "free") {
+      const npcKey = String(message.k || message.id || "");
+      const existing = activeNpcLocks.get(npcKey);
+      if (existing && existing.id === id) {
+        activeNpcLocks.delete(npcKey);
+      }
+      const isTalk = !!message.talk;
+      const result = String(message.r || "quit");
+
+      // Broadcast 'off' to other players in the room
+      for (const [otherId, other] of room) {
+        if (otherId !== id && other.ws.readyState === WebSocket.OPEN) {
+          other.ws.send(JSON.stringify({
+            t: "npc",
+            op: "off",
+            k: npcKey,
+            id,
+            name: char?.name || charId,
+            r: result,
+            talk: isTalk ? 1 : 0,
+          }));
+        }
+      }
+
+      ws.send(JSON.stringify({
+        t: "npc",
+        op: "free",
+        ok: true,
+        k: npcKey,
+      }));
+      recordClassNpcOutcome(ctx, npcKey, result);
+      recordGroupNpcOutcome(ctx, npcKey, result);
+      trainerDefeatHook?.(ctx, npcKey, result);
+      return;
+    }
+
+    if (op === "say") {
+      const npcKey = String(message.k || message.id || "");
+      for (const [otherId, other] of room) {
+        if (otherId !== id && other.ws.readyState === WebSocket.OPEN) {
+          other.ws.send(JSON.stringify({
+            t: "npc",
+            op: "say",
+            k: npcKey,
+            text: String(message.text || ""),
+            id,
+          }));
+        }
+      }
+      return;
+    }
+
+    if (op === "feel") {
+      const npcKey = String(message.k || message.id || "");
+      for (const [otherId, other] of room) {
+        if (otherId !== id && other.ws.readyState === WebSocket.OPEN) {
+          other.ws.send(JSON.stringify({
+            t: "npc",
+            op: "feel",
+            k: npcKey,
+            e: message.e,
+            id,
+          }));
+        }
+      }
+      return;
+    }
+
+    ws.send(JSON.stringify({ t: "npc", ok: true, ...message }));
+    return;
+  }
 }
 
 export function handleBattle(ctx, message) {

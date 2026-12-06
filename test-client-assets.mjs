@@ -289,6 +289,9 @@ try {
     assert.match(genGame, /e\.indoorAt\?\(e\.name\?/);
     assert.match(genGame, /roomTarget\(\)\{let e=this\.h\.place\(\);/);
     assert.match(genGame, /epicPart\(e\.quest,e\.stage,e\.part\),[\w$]+\.book\.epicRetry\?\.\(\)/);
+    assert.match(genGame, /mirror:\(\)=>null,playsOnline:\(\)=>!1/);
+    assert.match(genGame, /epics\.get\(`kanto-tower-rival`\)\?\.stage===`streak`/);
+    assert.match(genGame, /let t=this\.host\.uids\(\),_xy=this\.d\?\.spec\?[\w$]+\(this\.d\.spec\):null;/);
   }
   console.log("Stable client aliases and mod overlays passed.");
 } finally {

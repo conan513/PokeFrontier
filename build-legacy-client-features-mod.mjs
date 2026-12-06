@@ -206,6 +206,10 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const npcArrMatch = game.match(/for\(let t=1;t<([\w$]+)\.count;t\+\+\)\{if\(([\w$]+)\[t\]\?\.id!==e\)continue;/);
   const daFnMatch = game.match(/classFoe\(e\)\{return this\.classTalk\(e\)===null&&\[\.\.\.this\.book\(\)\.epics\]\.some\(\(\[t,n\]\)=>\{let r=this\.def\(t\)\?\.steps\.find\(e=>e\.id===n\.stage\)\?\.do;return r\?\.type===`class`&&\[r\.teacher,\.\.\.r\.classmates\]\.some\(n=>([\w$]+)\(t,n\)===e\)\}\)\}/);
   const epicPartRetryMatch = game.match(/case`part`:([\w$]+)\.book\.epicPart\(e\.quest,e\.stage,e\.part\),e\.by!==([\w$]+)\(\)&&([\w$]+)\.ui\.system\(`\$\{e\.by\} found a clue\.`\);return;/);
+  const towerMirrorMatch = game.match(/mirror:\(\)=>([\w$]+)\.inChannel\(\)\?([\w$]+):null,playsOnline:\(\)=>\1\.playsOnline\(\)/);
+  const towerWonMatch = game.match(/case ([\w$]+)\.Won:\{let r=e\.mult\?\?0,i=this\.mirrored\?([\w$]+)\(r\):([\w$]+)\(this\.h\.progress\(\),this\.at,r\),a=this\.species\(t\);([\w$]+)\(this\.h\.progress\(\),this\.at,r,a\),this\.keep\(t\),this\.h\.save\(\);/);
+  const bossJoinMatch = game.match(/join\(e\)\{this\.leave\(\),this\.joined=e;let t=this\.host\.uids\(\);this\.host\.send\(\{op:`join`,id:e,\.\.\.t\.length\?\{u:t\}:\{\}\}\)/);
+  const vleMatch = game.match(/this\.st\?\?\{x:([\w$]+)\(e\.spec\)\[0\],z:\1\(e\.spec\)\[1\]\}/);
 
   const realCareMatchFixed = realCareMatch?.[0]?.replace("this.meansOnline()", "this.realOnline()") ?? null;
   const realPartiesMatchFixed = realPartiesMatch?.[0]?.replace(`${realPartiesMatch[1]}.meansOnline()`, `${realPartiesMatch[1]}.realOnline()`) ?? null;
@@ -232,7 +236,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
     clashStepMatch, setWorldSpritesMatch, setWorldLoopClearMatch, clashAudioLoopMatch, clashQ4eGuardMatch, puffsNanGuardMatch,
     hzCapMatch, escFnMatch, frameWriteMatch, frameReadMatch, peekedMatch, phoneMapSpotMatch, campfireHealMatch, downHelpMatch,
     loadNewsMatch,
-    awCrowdAtlasHeightMatch, awJ9Match, aheadZoneMatch, fltEditsMatch, gameMjMatch, namesJpMatch, namesFileTextMatch, tcSkillsDetMatch, telemetryIntervalMatch, musicPrefetchMatch, epicWhereMatch, epicRoomPinMatch, epicRoomPinTailMatch, uxIndoorMatch, noteIndoorMatch, v0eBeaconsMatch, v0eStepGlintMatch, npcArrMatch, daFnMatch, epicPartRetryMatch,
+    awCrowdAtlasHeightMatch, awJ9Match, aheadZoneMatch, fltEditsMatch, gameMjMatch, namesJpMatch, namesFileTextMatch, tcSkillsDetMatch, telemetryIntervalMatch, musicPrefetchMatch, epicWhereMatch, epicRoomPinMatch, epicRoomPinTailMatch, uxIndoorMatch, noteIndoorMatch, v0eBeaconsMatch, v0eStepGlintMatch, npcArrMatch, daFnMatch, epicPartRetryMatch, towerMirrorMatch, towerWonMatch, bossJoinMatch, vleMatch,
   }).filter(([, v]) => !v).map(([k]) => k);
   if (missingGame.length) {
     throw new Error(`Could not detect game.js anchors for legacy-client-features: ${missingGame.join(", ")}`);
@@ -1032,7 +1036,7 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
       {
         asset: "quests.js",
         find: epicReportMatch[0],
-        replace: "this.onEpic({op:`step`,quest:e.id,stage:t.id,next:e.steps[e.steps.indexOf(t)+1]?.id??null})",
+        replace: "this.onEpic({op:`step`,quest:e.id,stage:t.id,next:t.next!==void 0?t.next:(e.steps[e.steps.indexOf(t)+1]?.id??null)})",
         expected: 1,
       },
       ...(awCanvasMatch ? [{
@@ -1168,6 +1172,24 @@ export function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
         asset: "game.js",
         find: epicPartRetryMatch[0],
         replace: `case\`part\`:${epicPartRetryMatch[1]}.book.epicPart(e.quest,e.stage,e.part),${epicPartRetryMatch[1]}.book.epicRetry?.(),e.by!==${epicPartRetryMatch[2]}()&&${epicPartRetryMatch[3]}.ui.system(\`\${e.by} found a clue.\`);return;`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: towerMirrorMatch[0],
+        replace: "mirror:()=>null,playsOnline:()=>!1",
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: towerWonMatch[0],
+        replace: `case ${towerWonMatch[1]}.Won:{let r=e.mult??0,i=this.mirrored?${towerWonMatch[2]}(r):${towerWonMatch[3]}(this.h.progress(),this.at,r),a=this.species(t);${towerWonMatch[4]}(this.h.progress(),this.at,r,a),this.keep(t),this.h.save(),r>=3&&${questHubVar}.book.epics.get(\`kanto-tower-rival\`)?.stage===\`streak\`&&${questHubVar}.book.onEpic?.({op:\`step\`,quest:\`kanto-tower-rival\`,stage:\`streak\`});`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: bossJoinMatch[0],
+        replace: `join(e){this.leave(),this.joined=e;let t=this.host.uids(),_xy=this.d?.spec?${vleMatch[1]}(this.d.spec):null;this.host.send({op:\`join\`,id:e,..._xy?{x:_xy[0],z:_xy[1]}:{},...t.length?{u:t}:{}})`,
         expected: 1,
       },
       ...(audioListenersMatch ? [{

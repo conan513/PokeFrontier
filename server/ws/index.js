@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
 import { WebSocket } from "ws";
-import { tokens, users, characters, homeLeases, homeJobs, charQuests, activeTrades, activeDuels, activeParties, activeNpcLocks, staffServerCaps, formatQuestList, formatQuestUnlocks, rooms, friends } from "../state.js";
+import { tokens, users, characters, homeLeases, homeJobs, charQuests, charFactions, activeTrades, activeDuels, activeParties, activeNpcLocks, staffServerCaps, formatQuestList, formatQuestUnlocks, rooms, friends } from "../state.js";
 import { roomFor, broadcastPartyState, findActiveTrade, findActiveDuel, findActiveParty, presenceSockets, notifyPlayer } from "../rooms.js";
 import { extractWsToken, getUserRoles, getWeather } from "../utils.js";
 import { getPlayerInitialMarks, getActiveDigSites, getActiveRegionPiles, getRegionFarmCrops } from "../dig.js";
@@ -332,6 +332,17 @@ export function setupWebSocket(server, wss) {
       if (charQuestState.wornTitle) {
         ws.send(JSON.stringify({ t: "quest", op: "worn", title: charQuestState.wornTitle }));
       }
+    }
+
+    const factionRec = charFactions.get(charId);
+    if (factionRec?.factions && typeof factionRec.factions === "object") {
+      ws.send(JSON.stringify({
+        t: "faction",
+        op: "standing",
+        list: Object.entries(factionRec.factions),
+        codes: Array.isArray(factionRec.codes) ? factionRec.codes : [],
+        left: Array.isArray(factionRec.left) ? factionRec.left : [],
+      }));
     }
     grantCompletedQuestRewards(ctx);
 

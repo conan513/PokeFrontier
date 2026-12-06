@@ -3,6 +3,7 @@ import { friends, activeTrades, activeDuels, activeParties, rooms, charQuests } 
 import { findActiveParty, findActiveTrade, findActiveDuel, broadcastPartyState, roomFor } from "../rooms.js";
 import { getWeather } from "../utils.js";
 import { getRegionMarks, getActiveDigSites, getActiveRegionPiles, getRegionFarmCrops } from "../dig.js";
+import { processBossClaims } from "./minigames.js";
 
 function wornTitleFor(charId) {
   return charQuests.get(charId)?.wornTitle ?? null;
@@ -197,6 +198,9 @@ export function handleMovement(ctx, message) {
       };
       if (player) player.lastFrame = sFrame;
       broadcastToRegion(currentRegion, { t: "f", p: [sFrame] }, id);
+      if (Array.isArray(message.boss) && message.boss.length > 0) {
+        processBossClaims(ctx, message.boss);
+      }
 
       if (Array.isArray(message.a) && message.a.length >= 2) {
         const posX = Number(message.a[0]);
