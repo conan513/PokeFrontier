@@ -418,6 +418,90 @@ try {
   handleWebSocketMessage(gpCtx, { t: "race", op: "desk", c: "kanto" });
   assert.equal(gpReplies.at(-1).rows[0].ms, 4321);
 
+  // Cross-channel party invite (by id & by user), duel challenge, trade invite, and seam=1 non-eviction
+  const p1Replies = [];
+  const p2Replies = [];
+  const roomCh0 = new Map();
+  const roomCh1 = new Map();
+  const char2Id = `${charId}_peer`;
+  const p1Obj = {
+    id: 501,
+    ws: { readyState: 1, send: (raw) => p1Replies.push(JSON.parse(raw)), close: () => {} },
+    char: { id: charId, name: "PeerOne", user: registered.body.user },
+    place: "world-kanto",
+  };
+  const p2Obj = {
+    id: 502,
+    ws: { readyState: 1, send: (raw) => p2Replies.push(JSON.parse(raw)), close: () => {} },
+    char: { id: char2Id, name: "PeerTwo", user: secondUsername },
+    place: "world-kanto",
+  };
+  roomCh0.set(501, p1Obj);
+  roomCh1.set(502, p2Obj);
+  rooms.set("world-kanto:0", roomCh0);
+  rooms.set("world-kanto:1", roomCh1);
+  const p1Ctx = {
+    ws: p1Obj.ws,
+    room: roomCh0,
+    char: p1Obj.char,
+    charId,
+    account: { username: registered.body.user },
+    currentRegion: "world-kanto",
+    id: 501,
+  };
+  const p2Ctx = {
+    ws: p2Obj.ws,
+    room: roomCh1,
+    char: p2Obj.char,
+    charId: char2Id,
+    account: { username: secondUsername },
+    currentRegion: "world-kanto",
+    id: 502,
+  };
+  try {
+    // Party invite from Friends/Chat (to: 0, user) across channels
+    handleWebSocketMessage(p1Ctx, { t: "party", op: "invite", to: 0, user: secondUsername });
+    const partyInv = p2Replies.find((m) => m.t === "party" && m.op === "invite");
+    assert.ok(partyInv, "peer across channels should receive party invite by username");
+    handleWebSocketMessage(p2Ctx, { t: "party", op: "answer", id: partyInv.id, ok: true });
+    assert.ok(p1Replies.some((m) => m.t === "party" && m.op === "state" && m.members.length === 2));
+
+    // Duel challenge across channels
+    handleWebSocketMessage(p1Ctx, { t: "duel", op: "challenge", to: 502, rules: { team: 3 } });
+    const duelChal = p2Replies.find((m) => m.t === "duel" && m.op === "challenged");
+    assert.ok(duelChal, "peer across channels should receive duel challenge");
+    handleWebSocketMessage(p2Ctx, { t: "duel", op: "answer", id: duelChal.id, ok: true });
+    assert.ok(p1Replies.some((m) => m.t === "duel" && m.op === "start" && m.id === duelChal.id));
+
+    // Trade invite across channels (and with seam offset 2**40)
+    handleWebSocketMessage(p1Ctx, { t: "invite", to: 502 + 2 ** 40, kind: "trade" });
+    const tradeInv = p2Replies.find((m) => m.t === "invite" && m.kind === "trade");
+    assert.ok(tradeInv, "peer across channels/seam should receive trade invite");
+    handleWebSocketMessage(p2Ctx, { t: "answer", id: tradeInv.from ?? tradeInv.id, ok: true });
+    assert.ok(p1Replies.some((m) => m.t === "trade" && m.op === "open"));
+    assert.ok(p2Replies.some((m) => m.t === "trade" && m.op === "open"));
+
+    // seam=1 connection must not evict p1Obj main connection
+    await new Promise((resolve, reject) => {
+      const seamWs = new WebSocket(`${origin.replace(/^http/, "ws")}/ws?region=world-kanto&n=0&c=${charId}&seam=1`, ["pokem-onl", `key.${token}`]);
+      seamWs.on("message", (raw) => {
+        try {
+          const msg = JSON.parse(raw.toString());
+          assert.equal(msg.t, "sw");
+          assert.ok(roomCh0.has(501), "seam=1 must not evict active main player socket");
+          seamWs.close();
+          resolve();
+        } catch (err) {
+          reject(err);
+        }
+      });
+      seamWs.on("error", reject);
+    });
+  } finally {
+    rooms.delete("world-kanto:0");
+    rooms.delete("world-kanto:1");
+  }
+
   await request("/api/mod/ban", "POST", { user: username, days: 1 }, token);
   assert.equal((await request("/api/mod/bans", "GET", undefined, token)).body.bans.length, 1);
   assert.equal((await request(`/api/mod/ban?user=${username}`, "DELETE", undefined, token)).status, 200);

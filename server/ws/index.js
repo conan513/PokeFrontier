@@ -148,20 +148,52 @@ export function setupWebSocket(server, wss) {
       return;
     }
 
+    if (url.searchParams.get("seam") === "1") {
+      const seamRoom = roomFor(region, channel, eventId);
+      const add = [];
+      const p = [];
+      for (const [roomKey, regionRoom] of rooms) {
+        if (!roomKey.startsWith(`${region}:`)) continue;
+        for (const [playerId, player] of regionRoom) {
+          if (player.char?.id === charId) continue;
+          add.push({
+            id: playerId,
+            char: player.char?.id,
+            name: player.char?.name,
+            user: player.char?.user,
+            place: player.place || region,
+            look: player.look ?? player.state?.look ?? null,
+            party: player.party ?? player.state?.party ?? null,
+          });
+          if (player.lastFrame) p.push(player.lastFrame);
+          else if (player.lastA) p.push({ id: playerId, a: player.lastA, m: player.lastM ?? null });
+        }
+      }
+      ws.send(JSON.stringify({ t: "sw", add, p }));
+      ws.on("message", (raw) => {
+        if (raw.toString() === "ping") ws.send("pong");
+      });
+      return;
+    }
+
     let currentRegion = region;
     let room = roomFor(currentRegion, channel, eventId);
     const id = nextPlayerId++;
 
     // Evict any existing active connection for the same character so a player never
     // appears twice in roster / on the map after a reconnect or page refresh.
-    for (const [, existingRoom] of rooms) {
+    for (const [existingKey, existingRoom] of rooms) {
       for (const [oldId, oldPlayer] of existingRoom) {
         if (oldPlayer.char?.id === charId) {
           existingRoom.delete(oldId);
-          for (const [, other] of existingRoom) {
-            if (other.ws.readyState === WebSocket.OPEN) {
-              other.ws.send(JSON.stringify({ t: "roster", del: [oldId], out: [oldId], o: [oldId] }));
-              other.ws.send(JSON.stringify({ t: "f", o: [oldId] }));
+          const existingRegion = existingRoom.region || existingKey.split(":")[0];
+          for (const [rKey, rMap] of rooms) {
+            if (!rKey.startsWith(`${existingRegion}:`)) continue;
+            for (const [, other] of rMap) {
+              if (other.ws.readyState === WebSocket.OPEN) {
+                other.ws.send(JSON.stringify({ t: "roster", del: [oldId], out: [oldId], o: [oldId] }));
+                other.ws.send(JSON.stringify({ t: "f", o: [oldId] }));
+              }
             }
           }
           if (oldPlayer.ws.readyState === WebSocket.OPEN) {
@@ -379,10 +411,13 @@ export function setupWebSocket(server, wss) {
       }
       room.delete(id);
       advanceLineQueues();
-      for (const [, other] of room) {
-        if (other.ws.readyState === WebSocket.OPEN) {
-          other.ws.send(JSON.stringify({ t: "roster", del: [id], out: [id], o: [id] }));
-          other.ws.send(JSON.stringify({ t: "f", o: [id] }));
+      for (const [rKey, rMap] of rooms) {
+        if (!rKey.startsWith(`${currentRegion}:`)) continue;
+        for (const [, other] of rMap) {
+          if (other.ws.readyState === WebSocket.OPEN) {
+            other.ws.send(JSON.stringify({ t: "roster", del: [id], out: [id], o: [id] }));
+            other.ws.send(JSON.stringify({ t: "f", o: [id] }));
+          }
         }
       }
       const myFriendsOff = friends.get(account.username) ?? friends.get(account.username.toLowerCase()) ?? [];

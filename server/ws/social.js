@@ -101,6 +101,50 @@ function sanitizeDuelMods(value) {
   return mods;
 }
 
+const SEAM_ID_OFFSET = 2 ** 40;
+
+function findSocialTarget(ctxRoom, to, username = "") {
+  const userLower = String(username ?? "").trim().toLowerCase();
+  const rawNum = Number(to);
+  const normalizedNum = Number.isFinite(rawNum) && rawNum >= SEAM_ID_OFFSET ? rawNum - SEAM_ID_OFFSET : rawNum;
+  const targetStr = String(to ?? "").trim();
+
+  const matchInRoom = (candidateRoom) => {
+    if (!candidateRoom) return null;
+    if (Number.isFinite(normalizedNum) && normalizedNum > 0) {
+      const direct = candidateRoom.get(normalizedNum) ?? candidateRoom.get(String(normalizedNum));
+      if (direct) return direct;
+    }
+    if (targetStr) {
+      const byKey = candidateRoom.get(targetStr);
+      if (byKey) return byKey;
+    }
+    for (const [playerId, player] of candidateRoom) {
+      if (!player) continue;
+      if (Number.isFinite(normalizedNum) && normalizedNum > 0 && (playerId === normalizedNum || player.id === normalizedNum)) {
+        return player;
+      }
+      if (targetStr && (player.char?.id === targetStr || player.char?.name === targetStr)) {
+        return player;
+      }
+      if (userLower && player.char?.user?.toLowerCase() === userLower) {
+        return player;
+      }
+    }
+    return null;
+  };
+
+  const local = matchInRoom(ctxRoom);
+  if (local) return local;
+
+  for (const [, candidateRoom] of rooms) {
+    if (candidateRoom === ctxRoom) continue;
+    const found = matchInRoom(candidateRoom);
+    if (found) return found;
+  }
+  return null;
+}
+
 function processSocial(ctx, message) {
 
   const type = message.t;
@@ -121,8 +165,9 @@ function processSocial(ctx, message) {
 
 
       if (type === "duel" && message.op === "challenge") {
-        const target = room.get(message.to) ?? room.get(Number(message.to)) ?? room.get(String(message.to));
-        if (!target || target.ws.readyState !== WebSocket.OPEN) {
+        const target = findSocialTarget(room, message.to, message.user);
+        if (!target || target.ws.readyState !== WebSocket.OPEN || target.id === id) {
+          ws.send(JSON.stringify({ t: "duel", op: "answer", id: message.to ?? "", name: String(message.user ?? ""), ok: false }));
           ws.send(JSON.stringify({ t: "duel", op: "cancelled", why: "offline" }));
           return;
         }
@@ -140,7 +185,7 @@ function processSocial(ctx, message) {
           return;
         }
         pendingDuels.delete(challengeId);
-        const challenger = room.get(pending.from);
+        const challenger = findSocialTarget(room, pending.from);
         if (challenger?.ws.readyState === WebSocket.OPEN) {
           challenger.ws.send(JSON.stringify({ t: "duel", op: "answer", id: challengeId, from: id, name: char.name, ok: message.ok === true, rules: pending.rules }));
         }
@@ -256,9 +301,9 @@ function processSocial(ctx, message) {
         }
 
         if ((message.op === "confront" || message.op === "arrest") && message.to) {
-          const target = room.get(message.to);
+          const target = findSocialTarget(room, message.to, message.user);
           if (target?.ws.readyState === WebSocket.OPEN) {
-            target.ws.send(JSON.stringify({ t: "duel", op: message.op, from: id, to: message.to }));
+            target.ws.send(JSON.stringify({ t: "duel", op: message.op, from: id, to: target.id }));
           }
           return;
         }
@@ -268,7 +313,7 @@ function processSocial(ctx, message) {
           if (pending) {
             pendingDuels.delete(pending[0]);
             const otherId = pending[1].from === id ? pending[1].to : pending[1].from;
-            const other = room.get(otherId);
+            const other = findSocialTarget(room, otherId);
             if (other?.ws.readyState === WebSocket.OPEN) {
               other.ws.send(JSON.stringify({ t: "duel", op: "cancelled", id: pending[0], why: "cancelled" }));
             }
@@ -334,13 +379,13 @@ function processSocial(ctx, message) {
         }
         if (message.op === "invite") {
           const targetId = String(message.to ?? "");
-          const target = room.get(message.to) ?? room.get(Number(message.to)) ?? room.get(targetId) ?? [...room.values()].find(p => p.char?.id === targetId || p.char?.name === targetId);
-          if (!target || target.ws.readyState !== WebSocket.OPEN) {
-            ws.send(JSON.stringify({ t: "party", op: "answer", id: targetId, ok: false, name: "" }));
+          const target = findSocialTarget(room, message.to, message.user);
+          if (!target || target.ws.readyState !== WebSocket.OPEN || target.id === id) {
+            ws.send(JSON.stringify({ t: "party", op: "answer", id: targetId, ok: false, name: String(message.user ?? "") }));
             return;
           }
           const inviteId = crypto.randomBytes(8).toString("hex");
-          pendingPartyInvites.set(inviteId, { from: id, to: target.id, at: Date.now() });
+          pendingPartyInvites.set(inviteId, { from: id, to: target.id, at: Date.now(), ad: message.ad ?? null });
           target.ws.send(JSON.stringify({ t: "party", op: "invite", id: inviteId, from: id, name: char.name, user: account.username }));
           return;
         }
@@ -353,7 +398,7 @@ function processSocial(ctx, message) {
             return;
           }
           pendingPartyInvites.delete(inviteId);
-          const leader = room.get(invite.from);
+          const leader = findSocialTarget(room, invite.from);
           const accepted = message.ok === true && leader?.ws.readyState === WebSocket.OPEN;
           if (leader?.ws.readyState === WebSocket.OPEN) {
             leader.ws.send(JSON.stringify({ t: "party", op: "answer", id, from: id, name: char.name, ok: accepted }));
@@ -366,6 +411,7 @@ function processSocial(ctx, message) {
                 id: partyId,
                 leader: invite.from,
                 region: currentRegion,
+                ...(invite.ad ? { ad: invite.ad } : {}),
                 members: [
                   { id: invite.from, charId: leader.char.id, name: leader.char.name, user: leader.char.user, place: leader.place || currentRegion, ws: leader.ws },
                   { id, charId: char.id, name: char.name, user: account.username, place: currentRegion, ws },
@@ -449,10 +495,10 @@ function processSocial(ctx, message) {
         }
       }
       if (type === "invite") {
-        const target = room.get(message.to) ?? room.get(Number(message.to)) ?? room.get(String(message.to ?? ""));
+        const target = findSocialTarget(room, message.to, message.user);
         const kind = message.kind === "battle" ? "battle" : "trade";
-        if (!target || target.ws.readyState !== WebSocket.OPEN) {
-          ws.send(JSON.stringify({ t: "answer", id: message.to ?? "", name: "", kind, ok: false }));
+        if (!target || target.ws.readyState !== WebSocket.OPEN || target.id === id) {
+          ws.send(JSON.stringify({ t: "answer", id: message.to ?? "", name: String(message.user ?? ""), kind, ok: false }));
           return;
         }
         const inviteKey = `${id}:${target.id}:${kind}`;
@@ -467,7 +513,7 @@ function processSocial(ctx, message) {
         if (!entry) return;
         const [inviteKey, invite] = entry;
         pendingSocialInvites.delete(inviteKey);
-        const target = room.get(invite.from);
+        const target = findSocialTarget(room, invite.from);
         const accepted = message.ok === true && target?.ws.readyState === WebSocket.OPEN;
         const answer = { t: "answer", id, name: char.name, kind: invite.kind, ok: accepted };
         target?.ws.send(JSON.stringify(answer));
@@ -622,9 +668,9 @@ function processSocial(ctx, message) {
         }
 
         if ((message.op === "confront" || message.op === "arrest") && message.to) {
-          const target = room.get(message.to);
+          const target = findSocialTarget(room, message.to, message.user);
           if (target?.ws.readyState === WebSocket.OPEN) {
-            target.ws.send(JSON.stringify({ t: "duel", op: message.op, from: id, to: message.to }));
+            target.ws.send(JSON.stringify({ t: "duel", op: message.op, from: id, to: target.id }));
           }
           return;
         }
