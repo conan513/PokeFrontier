@@ -487,6 +487,15 @@ try {
     assert.ok(p1Replies.some((m) => m.t === "trade" && m.op === "open"));
     assert.ok(p2Replies.some((m) => m.t === "trade" && m.op === "open"));
 
+    // Elevator lift call should update server schedule and reply to BOTH caller and other rooms
+    p1Replies.length = 0;
+    p2Replies.length = 0;
+    handleWebSocketMessage(p1Ctx, { t: "lift", car: "room:kanto:12:1", stop: 3 });
+    const p1Lift = p1Replies.find((m) => m.t === "lift" && m.car === "room:kanto:12:1");
+    const p2Lift = p2Replies.find((m) => m.t === "lift" && m.car === "room:kanto:12:1");
+    assert.ok(p1Lift && Array.isArray(p1Lift.stops) && p1Lift.stops.includes(3) && Number.isFinite(p1Lift.from) && Number.isFinite(p1Lift.t0));
+    assert.ok(p2Lift && Array.isArray(p2Lift.stops) && p2Lift.stops.includes(3));
+
     // seam=1 connection must not evict p1Obj main connection
     await new Promise((resolve, reject) => {
       const seamWs = new WebSocket(`${origin.replace(/^http/, "ws")}/ws?region=world-kanto&n=0&c=${charId}&seam=1`, ["pokem-onl", `key.${token}`]);

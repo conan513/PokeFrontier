@@ -322,6 +322,7 @@ try {
     assert.ok(regionZoneMatch && !new RegExp(`\\b${regionZoneMatch[1]}\\.(me|syncCap|gymCap|trueLevel|applyCap)\\b`).test(genGame), "Must bind World methods to World instance, never Region/Zone");
     assert.match(genGame, /menus\.capOverNote/);
     assert.match(genGame, /menus\.capAtNote/);
+    assert.match(genGame, /__pfLiftWait/);
     assert.match(genAw, /hud\.capOverNote/);
     assert.match(genAw, /hud\.capAtNote/);
     // Extract and unit-test runtime gymCap / applyCap / syncCap / trueLevel logic directly

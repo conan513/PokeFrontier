@@ -27,6 +27,7 @@ export const emailTokens = loadMap("email-tokens");
 export const saves = loadMap("saves");
 export const worldEdits = loadMap("world-edits");
 export const rooms = new Map();
+export const liftStates = new Map();
 export const tokens = loadMap("tokens");
 export const pendingDuels = new Map();
 export const pendingPartyInvites = new Map();

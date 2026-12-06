@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
 import { WebSocket } from "ws";
-import { tokens, users, characters, homeLeases, homeJobs, charQuests, charFactions, activeTrades, activeDuels, activeParties, activeNpcLocks, staffServerCaps, formatQuestList, formatQuestUnlocks, rooms, friends } from "../state.js";
+import { tokens, users, characters, homeLeases, homeJobs, charQuests, charFactions, activeTrades, activeDuels, activeParties, activeNpcLocks, staffServerCaps, formatQuestList, formatQuestUnlocks, rooms, liftStates, friends } from "../state.js";
 import { roomFor, broadcastPartyState, findActiveTrade, findActiveDuel, findActiveParty, presenceSockets, notifyPlayer } from "../rooms.js";
 import { extractWsToken, getUserRoles, getWeather } from "../utils.js";
 import { getPlayerInitialMarks, getActiveDigSites, getActiveRegionPiles, getRegionFarmCrops } from "../dig.js";
@@ -330,6 +330,9 @@ export function setupWebSocket(server, wss) {
       doorsList.push([homeId, lease.name || lease.charName || "Trainer Home", lease.access || "open"]);
     }
     ws.send(JSON.stringify({ t: "home", op: "doors", list: doorsList }));
+    for (const [car, liftState] of liftStates) {
+      ws.send(JSON.stringify({ t: "lift", car, from: liftState.from, t0: liftState.t0, stops: liftState.stops }));
+    }
     ws.send(JSON.stringify({
       t: "home",
       op: "market",

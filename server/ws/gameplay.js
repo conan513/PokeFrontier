@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
 import { WebSocket } from "ws";
-import { roomPiles, farmPlots, playerMarks, regionMarks, worldEdits, worldEvents, matchmakingQueue, charFactions, saves, daycareState, maskKits, snagState, boards, reports, safetyRules, activeParties, saveMap, characters, rooms, letters, users, guilds, harvestDrives, tourneys, mailQueue } from "../state.js";
+import { roomPiles, farmPlots, playerMarks, regionMarks, worldEdits, worldEvents, matchmakingQueue, charFactions, saves, daycareState, maskKits, snagState, boards, reports, safetyRules, activeParties, saveMap, characters, rooms, liftStates, letters, users, guilds, harvestDrives, tourneys, mailQueue } from "../state.js";
 import { getRegionMarks, getPlayerInitialMarks, getActiveRegionPiles, getRegionFarmCrops, FARM_RIPE_MS, FARM_KEPT_MS } from "../dig.js";
 import { isStaff } from "../utils.js";
 import { broadcastToRoom, findActiveParty, broadcastPartyState } from "../rooms.js";
@@ -33,6 +33,72 @@ function getNormalizedFactionRec(charId) {
 }
 
 let nextFireId = 1;
+
+const LIFT_TRAVEL_MS = 2400;
+const LIFT_DWELL_MS = 4000;
+const LIFT_REOPEN_THRESHOLD_MS = 400;
+
+function computeLiftSchedule(state) {
+  let from = state?.from ?? 0;
+  let t0 = state?.t0 ?? 0;
+  return (Array.isArray(state?.stops) ? state.stops : []).map((stop) => {
+    const arrive = t0 + Math.abs(stop - from) * LIFT_TRAVEL_MS;
+    const leave = arrive + 1600 + LIFT_DWELL_MS;
+    from = stop;
+    t0 = leave;
+    return { stop, arrive, leave };
+  });
+}
+
+function liftPositionAt(state, now) {
+  let pos = state?.from ?? 0;
+  let departAt = state?.t0 ?? 0;
+  for (const seg of computeLiftSchedule(state)) {
+    if (now < seg.arrive) {
+      const dir = Math.sign(seg.stop - pos);
+      return now <= departAt ? pos : pos + dir * (now - departAt) / LIFT_TRAVEL_MS;
+    }
+    if (now < seg.leave) return seg.stop;
+    pos = seg.stop;
+    departAt = seg.leave;
+  }
+  return pos;
+}
+
+export function stepLiftState(curState, stop, now = Date.now()) {
+  const e = curState || { from: 0, t0: 0, stops: [] };
+  if (!Number.isInteger(stop) || stop < 0 || stop >= 32) return e;
+  const schedule = computeLiftSchedule(e);
+  const activeIdx = schedule.findIndex((seg) => seg.leave > now);
+  if (activeIdx < 0) {
+    return {
+      from: e.stops.length ? e.stops[e.stops.length - 1] : e.from,
+      t0: now,
+      stops: [stop],
+    };
+  }
+  const baseFrom = activeIdx > 0 ? schedule[activeIdx - 1].stop : e.from;
+  const baseT0 = activeIdx > 0 ? schedule[activeIdx - 1].leave : e.t0;
+  const tail = e.stops.slice(activeIdx);
+  const curSeg = schedule[activeIdx];
+  if (
+    (curSeg.stop === stop && (now < curSeg.arrive || now < curSeg.leave - 800 + LIFT_REOPEN_THRESHOLD_MS))
+    || tail.slice(1).includes(stop)
+  ) {
+    return e;
+  }
+  const pos = liftPositionAt(e, now);
+  const between = (a, b) => (stop - a) * (stop - b) < 0;
+  if (now < curSeg.arrive && between(pos, curSeg.stop) && Math.abs(stop - pos) >= 0.5) {
+    return { from: baseFrom, t0: baseT0, stops: [stop, ...tail] };
+  }
+  for (let idx = 1; idx < tail.length; idx++) {
+    if (between(tail[idx - 1], tail[idx])) {
+      return { from: baseFrom, t0: baseT0, stops: [...tail.slice(0, idx), stop, ...tail.slice(idx)] };
+    }
+  }
+  return { from: baseFrom, t0: baseT0, stops: [...tail, stop] };
+}
 let nextSnackId = 1;
 const roomFires = new Map(); // place -> Map<fireId, fire>
 const roomSnacks = new Map(); // place -> Map<snackId, snack>
@@ -475,9 +541,16 @@ function processGameplay(ctx, message) {
       }
 
       if (type === "lift") {
-        const liftPayload = JSON.stringify({ t: "lift", id, car: message.car, stop: message.stop, from: message.from, t0: Date.now() });
-        for (const [otherId, other] of room) {
-          if (otherId !== id && other.ws.readyState === WebSocket.OPEN) other.ws.send(liftPayload);
+        const car = typeof message.car === "string" ? message.car.slice(0, 128) : "";
+        const stop = Number(message.stop);
+        if (!car || !Number.isInteger(stop) || stop < 0 || stop >= 32) return;
+        const next = stepLiftState(liftStates.get(car), stop, Date.now());
+        liftStates.set(car, next);
+        const liftPayload = JSON.stringify({ t: "lift", id, car, stop, from: next.from, t0: next.t0, stops: next.stops });
+        for (const rMap of rooms.values()) {
+          for (const member of rMap.values()) {
+            if (member.ws.readyState === WebSocket.OPEN) member.ws.send(liftPayload);
+          }
         }
         return;
       }

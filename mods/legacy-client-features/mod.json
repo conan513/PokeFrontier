@@ -1088,6 +1088,18 @@
 			"find": "\n    <dl class=\"grades\">${F8(c.stats,c.focus)}</dl>",
 			"replace": "${!n.breed?.isEgg(t)&&n.capForActor&&(n.origLevel?.[t]>i||(n.capForActor(t)<100&&i>=n.capForActor(t)))?`<div class=\"pf-cap-hint\" style=\"margin:5px 0 2px;padding:5px 8px;border-radius:8px;background:rgba(217,165,32,.14);border:1px solid rgba(217,165,32,.32);font-size:11px;line-height:1.35\">${(()=>{let _c=n.capForActor(t),_nx=n.gymCap?.((n.me?.badges??0)+1)??100;return n.origLevel?.[t]>i?R(`hud.capOverNote`,`Gym badge cap: Lv {cap} (true Lv {orig}) · Beat 1 Gym Leader → Lv {next}`,{cap:_c,orig:n.origLevel[t],next:_nx}):R(`hud.capAtNote`,`At Gym cap (Lv {cap}) · Beat 1 Gym Leader to unlock Lv {next}`,{cap:_c,next:_nx})})()}</div>`:``}\n    <dl class=\"grades\">${F8(c.stats,c.focus)}</dl>",
 			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "let r=krt(e,t);if(!r){h0=!0,w0=null;return}",
+			"replace": "let r=krt(e,t);if(!r){h0=!0,w0=null,globalThis.__pfLiftWait=null;return}",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "if(!(b0(r)?!ile(S0(),r,e,t,V.moveX,V.moveY,h0)||!h0&&_0:!h0&&!o)){if(r.kind===`lift`){if(q||!r.lifts?.length){h0=!1;return}let e=r.stop===void 0?L.key:r.toMap,t=ag(e,wv()),n=r.stop??t.stop,i=r.lifts[n];if(n>=0&&bie(t,n)&&(h0||o)){let t=r.stop===void 0?i?{...r,toMap:i.toMap,toX:i.toX,toZ:i.toZ}:null:r;t&&pit({...t,kind:`stairs`}).then(()=>{r.stop!==void 0&&L.key===e&&Ert(e)});return}if(!h0)return;if(h0=!1,r.stop===void 0){Ert(e);return}Trt(e,r.stop)",
+			"replace": "let _lw=r.kind===`lift`&&!q&&globalThis.__pfLiftWait===r;if(r.kind===`lift`&&!q&&r.lifts?.length){let _lc=r.stop===void 0?L.key:r.toMap,_ls=ag(_lc,wv()),_ln=r.stop??_ls.stop;(_ln<0||!bie(_ls,_ln))&&(globalThis.__pfLiftWait=r,_lw=!0)}if(!(b0(r)?!ile(S0(),r,e,t,V.moveX,V.moveY,h0)||!h0&&_0:!h0&&!o&&!_lw)){if(r.kind===`lift`){if(q||!r.lifts?.length){h0=!1,globalThis.__pfLiftWait=null;return}let e=r.stop===void 0?L.key:r.toMap,t=ag(e,wv()),n=r.stop??t.stop,i=r.lifts[n];if(n>=0&&bie(t,n)&&(h0||o||globalThis.__pfLiftWait===r)){globalThis.__pfLiftWait=null;let t=r.stop===void 0?i?{...r,toMap:i.toMap,toX:i.toX,toZ:i.toZ}:null:r;t&&pit({...t,kind:`stairs`}).then(()=>{r.stop!==void 0&&L.key===e&&Ert(e)});return}if(!h0)return;if(h0=!1,r.stop===void 0){Ert(e);return}globalThis.__pfLiftWait=r,Trt(e,r.stop)",
+			"expected": 1
 		}
 	]
 }

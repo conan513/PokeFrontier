@@ -251,6 +251,8 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
   const partyCrownNoteMatch = game.match(/\$\{([\w$]+)\(e\.kind\[n\]-2\)&&!e\.breed\.isEgg\(n\)\?\`<p class="crownnote">\$\{([\w$]+)\(([\w$]+)\(\)\)\}<\/p>\`:``\}/);
   const pokeboxHeldMatch = game.match(/<div class="held"><i class="pki">backpack<\/i>\$\{([\w$]+)\(i\?([\w$]+)\(`pokebox\.held`,`Held: \{item\}`,\{item:i\}\):\2\(`pokebox\.nothingHeld`,`Nothing held`\)\)\}<\/div>/);
   const awGradesMatch = aw.match(/\s*<dl class="grades">\$\{([\w$]+)\(c\.stats,c\.focus\)\}<\/dl>/);
+  const artClearPortalMatch = game.match(/let r=([\w$]+)\(e,t\);if\(!r\)\{([\w$]+)=!0,([\w$]+)=null;return\}/);
+  const artLiftBlockMatch = game.match(/if\(!\(([\w$]+)\(r\)\?!([\w$]+)\(([\w$]+)\(\),r,e,t,([\w$]+)\.moveX,\4\.moveY,([\w$]+)\)\|\|!\5&&([\w$]+):!\5&&!o\)\)\{if\(r\.kind===`lift`\)\{if\(([\w$]+)\|\|!r\.lifts\?\.length\)\{\5=!1;return\}let e=r\.stop===void 0\?([\w$]+)\.key:r\.toMap,t=([\w$]+)\(e,([\w$]+)\(\)\),n=r\.stop\?\?t\.stop,i=r\.lifts\[n\];if\(n>=0&&([\w$]+)\(t,n\)&&\(\5\|\|o\)\)\{let t=r\.stop===void 0\?i\?\{\.\.\.r,toMap:i\.toMap,toX:i\.toX,toZ:i\.toZ\}:null:r;t&&([\w$]+)\(\{\.\.\.t,kind:`stairs`\}\)\.then\(\(\)=>\{r\.stop!==void 0&&\8\.key===e&&([\w$]+)\(e\)\}\);return\}if\(!\5\)return;if\(\5=!1,r\.stop===void 0\)\{\13\(e\);return\}([\w$]+)\(e,r\.stop\)/);
 
   // Detect any quest pickup items buried/cliffed by an older baked `world-<region>.json` overlay
   const staleWorldBoxes = { "world-mt-silver": [[682, 735, 679, 730]] };
@@ -338,6 +340,7 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
     moveSerializeLevelMatch, moveRestoreCondMatch, loadRestoreMatch, loadFinishK7Match, d6AttachMatch, wxAttachMatch, catchCameMatch, tickBadgesMatch,
     partyExpFracMatch, partySummaryLvMatch, partySummaryExpMatch, pokeboxClassHeadMatch, pokeboxAvgLvMatch, pokeboxCardLvMatch, pokeboxGridLvMatch, pokeboxDetailLvMatch, pokeboxSlotLvMatch, pokeboxSwapLvMatch, pokeboxHostIctMatch, pokeboxViewerQctMatch,
     awHudLvMatch, awCardL8Match, awCardKreMatch, awCardHeaderZ8Match, awPopExpMatch, awPopExpTextMatch, partyCrownNoteMatch, pokeboxHeldMatch, awGradesMatch,
+    artClearPortalMatch, artLiftBlockMatch,
   }).filter(([, v]) => !v).map(([k]) => k);
   if (missingGame.length) {
     throw new Error(`Could not detect game.js anchors for legacy-client-features: ${missingGame.join(", ")}`);
@@ -1541,6 +1544,21 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
         asset: "authoredworld.js",
         find: awGradesMatch[0],
         replace: `\${!n.breed?.isEgg(t)&&n.capForActor&&(n.origLevel?.[t]>i||(n.capForActor(t)<100&&i>=n.capForActor(t)))?\`<div class="pf-cap-hint" style="margin:5px 0 2px;padding:5px 8px;border-radius:8px;background:rgba(217,165,32,.14);border:1px solid rgba(217,165,32,.32);font-size:11px;line-height:1.35">\${(()=>{let _c=n.capForActor(t),_nx=n.gymCap?.((n.me?.badges??0)+1)??100;return n.origLevel?.[t]>i?${awPopExpTextMatch[1]}(\`hud.capOverNote\`,\`Gym badge cap: Lv {cap} (true Lv {orig}) · Beat 1 Gym Leader → Lv {next}\`,{cap:_c,orig:n.origLevel[t],next:_nx}):${awPopExpTextMatch[1]}(\`hud.capAtNote\`,\`At Gym cap (Lv {cap}) · Beat 1 Gym Leader to unlock Lv {next}\`,{cap:_c,next:_nx})})()}</div>\`:\`\`}${awGradesMatch[0]}`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: artClearPortalMatch[0],
+        replace: `let r=${artClearPortalMatch[1]}(e,t);if(!r){${artClearPortalMatch[2]}=!0,${artClearPortalMatch[3]}=null,globalThis.__pfLiftWait=null;return}`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: artLiftBlockMatch[0],
+        replace: (()=>{
+          const [ , b0V, ileV, S0V, moveV, h0V, underV, qV, placeV, agV, wvV, bieV, pitV, ertV, trtV ] = artLiftBlockMatch;
+          return `let _lw=r.kind===\`lift\`&&!${qV}&&globalThis.__pfLiftWait===r;if(r.kind===\`lift\`&&!${qV}&&r.lifts?.length){let _lc=r.stop===void 0?${placeV}.key:r.toMap,_ls=${agV}(_lc,${wvV}()),_ln=r.stop??_ls.stop;(_ln<0||!${bieV}(_ls,_ln))&&(globalThis.__pfLiftWait=r,_lw=!0)}if(!(${b0V}(r)?!${ileV}(${S0V}(),r,e,t,${moveV}.moveX,${moveV}.moveY,${h0V})||!${h0V}&&${underV}:!${h0V}&&!o&&!_lw)){if(r.kind===\`lift\`){if(${qV}||!r.lifts?.length){${h0V}=!1,globalThis.__pfLiftWait=null;return}let e=r.stop===void 0?${placeV}.key:r.toMap,t=${agV}(e,${wvV}()),n=r.stop??t.stop,i=r.lifts[n];if(n>=0&&${bieV}(t,n)&&(${h0V}||o||globalThis.__pfLiftWait===r)){globalThis.__pfLiftWait=null;let t=r.stop===void 0?i?{...r,toMap:i.toMap,toX:i.toX,toZ:i.toZ}:null:r;t&&${pitV}({...t,kind:\`stairs\`}).then(()=>{r.stop!==void 0&&${placeV}.key===e&&${ertV}(e)});return}if(!${h0V})return;if(${h0V}=!1,r.stop===void 0){${ertV}(e);return}globalThis.__pfLiftWait=r,${trtV}(e,r.stop)`;
+        })(),
         expected: 1,
       },
     ],
