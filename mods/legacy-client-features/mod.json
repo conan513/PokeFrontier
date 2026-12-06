@@ -756,7 +756,7 @@
 		{
 			"asset": "game.js",
 			"find": "Nj=async(e,t,n)=>{let r=await DYe(e,!!n&&[...n].every(e=>`sfr`.includes(e)));return r&&Hc.fileText(r,t,n),r!==null}",
-			"replace": "Nj=async(e,t,n)=>{let r=await DYe(e,!!n&&[...n].every(e=>`sfr`.includes(e))),_zb=({\"world-mt-silver\":[[682,735,679,730]]})[e],_t=_zb?rows=>{let o=rows.filter(([k,i])=>{if(typeof i!==`number`)return!0;let s=k===`h`?1025:1024,x=i%s,z=(i-x)/s;return!_zb.some(([x0,x1,z0,z1])=>x>=x0&&x<=x1&&z>=z0&&z<=z1)});o.length&&t(o)}:t;return r&&(Hc.fileTextAsync?await Hc.fileTextAsync(r,_t,n):Hc.fileText(r,_t,n)),r!==null}",
+			"replace": "Nj=async(e,t,n)=>{let _sfr=!!n&&[...n].every(c=>`sfr`.includes(c)),_needH=!_sfr,[r,_td]=await Promise.all([DYe(e,_sfr),_needH?(globalThis.__pfTH??=fetch(`/assets/world-terrain-heals.json?v=4e8d8a10`).then(r=>r.ok?r.json():null).catch(()=>null)):null]),_zb=({\"world-mt-silver\":[[682,735,679,730]]})[e],_ta=_needH&&_td?.[e],_hm=null;if(_ta?.length){_hm=new Map;for(let i=0;i<_ta.length;i+=2)_hm.set(_ta[i],_ta[i+1])}let _t=(_zb||_hm)?rows=>{let o=_zb?rows.filter(([k,i])=>{if(typeof i!==`number`)return!0;let s=k===`h`?1025:1024,x=i%s,z=(i-x)/s;return!_zb.some(([x0,x1,z0,z1])=>x>=x0&&x<=x1&&z>=z0&&z<=z1)}):rows;if(_hm)for(let q of o)if(q[0]===`h`&&_hm.has(q[1]))q[2]=_hm.get(q[1]);o.length&&t(o)}:t;return r&&(Hc.fileTextAsync?await Hc.fileTextAsync(r,_t,n):Hc.fileText(r,_t,n)),r!==null}",
 			"expected": 1
 		},
 		{

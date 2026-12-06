@@ -296,6 +296,22 @@ try {
     assert.match(genGame, /@keyframes pf-stale-in/);
     assert.match(genGame, /#stale\{top:max\(12px,env\(safe-area-inset-top\)\);left:50%;right:auto;bottom:auto;transform:translateX\(-50%\)/);
     assert.match(genGame, /\{"world-mt-silver":\[\[682,735,679,730\]\]\}/);
+    assert.match(genGame, /\/assets\/world-terrain-heals\.json\?v=[a-f0-9]{8}/);
+    const healsOverride = resolveModOverride("/assets/world-terrain-heals.json", process.cwd());
+    assert.ok(healsOverride && fs.existsSync(healsOverride));
+    const terrainHeals = JSON.parse(fs.readFileSync(healsOverride, "utf8"));
+    const pewterHeal = new Map();
+    for (let i = 0; i < (terrainHeals["world-pewter"] || []).length; i += 2) {
+      pewterHeal.set(terrainHeals["world-pewter"][i], terrainHeals["world-pewter"][i + 1]);
+    }
+    const vfIdx = 956 * 1025 + 730;
+    assert.ok(pewterHeal.has(vfIdx) && pewterHeal.get(vfIdx) <= 16, `Expected Pewter VF (730,956) healed <= 16, got ${pewterHeal.get(vfIdx)}`);
+    const lavenderHeal = new Map();
+    for (let i = 0; i < (terrainHeals["world-lavender"] || []).length; i += 2) {
+      lavenderHeal.set(terrainHeals["world-lavender"][i], terrainHeals["world-lavender"][i + 1]);
+    }
+    const lavIdx = 12 * 1025 + 298;
+    assert.ok(lavenderHeal.has(lavIdx) && lavenderHeal.get(lavIdx) <= 25, `Expected Lavender (298,12) healed <= 25, got ${lavenderHeal.get(lavIdx)}`);
     const genManifest = JSON.parse(fs.readFileSync(path.join(process.cwd(), "mods", "_generated", "build-manifest.json"), "utf8"));
     assert.match(String(genManifest.version || ""), /\+[a-f0-9]{8}$/);
     assert.match(String(genManifest.client || ""), /^[a-f0-9]{12}$/);
