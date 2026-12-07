@@ -451,9 +451,9 @@ try {
       const eetBody = eetSrc.match(new RegExp(`${kwVar}\\.length&&=\\(!([\\w$]+)&&!${wVar}\\.staging&&${kwVar}\\.some\\(e=>!${wVar}\\.alive\\[e\\]\\|\\|${wVar}\\.dying\\[e\\]\\|\\|${wVar}\\.hp\\[e\\]<=0\\)&&\\(([\\w$]+)=!0\\),0\\);let t=([\\w$]+)\\.fight,n=n=>([\\w$]+)\\(n\\)&&\\(!e\\|\\|!!t\\?\\.allowed\\(n\\)\\),r=\\[\\.\\.\\.([\\w$]+)\\.selected\\]\\[0\\],i=([\\w$]+)>=0&&n\\(\\6\\)&&${wVar}\\.inBall\\[\\6\\]\\?\\6:-1,[\\s\\S]*?let o=i>=0\\?[^;]+?:([\\w$]+)\\(\\);if\\(o===\`open\`\\|\\|o===null&&\\+\\+${dwVar}<40\\|\\|([\\w$]+)\\.is\\(\`throw\`\\)\\|\\|${wVar}\\.ballCd>8\\|\\|${wVar}\\.catchT>0\\|\\|${wVar}\\.balls\\.some\\(e=>e\\.carry>=0\\)\\)return;let s=\\1&&n\\(\\1\\.a\\)&&${wVar}\\.inBall\\[\\1\\.a\\]\\?\\1:null,c=\\1\\?\\{x:\\1\\.x,z:\\1\\.z\\}:void 0;${jwClearFn}\\(\\),i>=0\\?([\\w$]+)\\(i,c\\):r!==void 0&&n\\(r\\)&&${wVar}\\.inBall\\[r\\]\\?\\9\\(r,c\\):s\\?\\9\\(s\\.a,s\\):\\9\\(a\\)\\}$`));
       assert.ok(eetBody, "Expected patched recall fallback in battle auto-send function");
       const [, rwVar, awVar, netVar, qwFn, orderVar, pwVar, detFn, muVar, mwFn] = eetBody;
-      const eetKo = eetSrc.match(new RegExp(`if\\(!e&&a<0\\)\\{([\\w$]+)=([\\w$]+)\\(z\\[${wVar}\\.battle\\]\\),([\\w$]+)\\(([\\w$]+)\\(\`main\\.trainerWonNoMons\``));
+      const eetKo = eetSrc.match(new RegExp(`if\\(!e&&a<0\\)\\{([\\w$]+)=([\\w$]+)\\(([\\w$]+)\\[${wVar}\\.battle\\]\\),([\\w$]+)\\(([\\w$]+)\\(\`main\\.trainerWonNoMons\``));
       assert.ok(eetKo, "Expected KO handler identifiers in battle auto-send function");
-      const [, a1Var, ustFn, p1Fn, i18nFn] = eetKo;
+      const [, a1Var, ustFn, trainersVar, p1Fn, i18nFn] = eetKo;
 
       const zwRegex = new RegExp(`function ([\\w$]+)\\(e,t=!0\\)\\{e<0\\|\\|\\(${qwFn}\\(e\\)\\?\\(${orderVar}\\.selected\\.clear\\(\\),e>=0&&${orderVar}\\.selected\\.add\\(e\\),${jwFn}\\(e\\)&&([\\w$]+)\\(([\\w$]+)\\(e\\),${wVar}\\.px\\[e\\],${wVar}\\.py\\[e\\]\\+1\\.4,${wVar}\\.pz\\[e\\],\`weak\`\\),e>=0&&${jwFn}\\(e\\)&&([\\w$]+)\\(\\)&&!${wVar}\\.staging&&\\(${pwVar}=-1\\),e>=0&&${wVar}\\.leadOpen\\?\\(([\\w$]+)=${wVar}\\.inBall\\[e\\]\\?e:-1,([\\w$]+)&&([\\w$]+)\\(!1\\)\\):e>=0&&${wVar}\\.inBall\\[e\\]&&\\4\\(\\)&&!${wVar}\\.staging\\?\\(${wVar}\\.party\\.some\\(${jwFn}\\)\\?\\(\\(!${netVar}\\.fight\\|\\|${netVar}\\.fight\\.allowed\\(e\\)\\)&&\\(${pwVar}=e\\),([\\w$]+)\\(e\\)\\):${netVar}\\.fight&&!${netVar}\\.fight\\.allowed\\(e\\)\\?\\(([\\w$]+)\\(null\\),\\2\\(${i18nFn}\\(\`main\\.notInYourTeam\`,\`Not in your team for this duel\`\\),${wVar}\\.px\\[0\\],${wVar}\\.py\\[0\\]\\+${wVar}\\.air\\[0\\]\\+1\\.8,${wVar}\\.pz\\[0\\],\`weak\`\\)\\):\\(${pwVar}=e,\\6&&\\7\\(!1\\)\\)\\):e>=0&&${wVar}\\.inBall\\[e\\]\\?t&&!\\(\\6&&([\\w$]+)===e\\)\\?\\7\\(!0,e\\):!t&&\\6&&\\7\\(!1\\):\\6&&\\10>=0&&\\7\\(!1\\),([\\w$]+)>=0&&\\11!==e&&([\\w$]+)\\(-1\\),([\\w$]+)\\(\\),([\\w$]+)\\(\\),([\\w$]+)\\(\\),([\\w$]+)\\(\`pick\`\\)\\):\\(\\9\\(null\\),${wVar}\\.party\\.includes\\(e\\)&&\\2\\(${i18nFn}\\(\`main\\.cantBattleNow\`,\`\\{name\\} can't battle right now\`,\\{name:\\3\\(e\\)\\}\\),${wVar}\\.px\\[0\\],${wVar}\\.py\\[0\\]\\+${wVar}\\.air\\[0\\]\\+1\\.8,${wVar}\\.pz\\[0\\],\`weak\`\\)\\)\\)\\}`);
       const zwMatch = generatedGameText.match(zwRegex);
@@ -506,23 +506,23 @@ try {
         [iwVar]: -1,
         [muVar]: { is: () => false },
         [buFn]: (on, id = -1) => { ctx[cuVar] = on; ctx[fuVar] = on ? id : -1; },
-        [tetFn]: () => {},
+        [tetFn]: () => { },
         [detFn]: () => "open",
         [jwClearFn]: () => { ctx[rwVar] = null; ctx[awVar] = false; },
         [mwFn]: (mon, spot) => { sent.push({ mon, spot: spot ? { x: spot.x, z: spot.z } : null }); ctx[wVar].inBall[mon] = 0; },
         [qFn]: (id) => `Mon${id}`,
         [jFn]: (msg) => toasts.push(msg),
         [i18nFn]: (_k, def) => def,
-        [djFn]: () => {},
-        [awFn]: () => {},
-        [rgFn]: () => {},
-        [k7Fn]: () => {},
-        [b7Fn]: () => {},
-        [klFn]: () => {},
-        z: {},
+        [djFn]: () => { },
+        [awFn]: () => { },
+        [rgFn]: () => { },
+        [k7Fn]: () => { },
+        [b7Fn]: () => { },
+        [klFn]: () => { },
+        [trainersVar]: {},
         [a1Var]: null,
         [ustFn]: () => "",
-        [p1Fn]: () => {},
+        [p1Fn]: () => { },
       };
       vm.runInNewContext(`${eetSrc}\n${zwSrc}`, ctx);
 
