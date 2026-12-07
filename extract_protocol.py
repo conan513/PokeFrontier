@@ -7,9 +7,9 @@ text = src.read_text("utf-8", errors="replace")
 patterns = {
     "websocket": r"new WebSocket|wss?://|/ws\\?|/api/presence",
     "http_paths": r"/api/[A-Za-z0-9_.~?&={}`$%/:_-]+",
-    "sent_types": r"t:\s*`([a-z][A-Za-z0-9_-]*)`",
-    "recv_cases": r"case `([a-z][A-Za-z0-9_-]*)`:",
-    "message_checks": r"t === `([a-z][A-Za-z0-9_-]*)`",
+    "sent_types": r"(?:\bt\s*:\s*|send[A-Za-z]*\s*\([^)]*?\bt\s*:\s*)[`\"']([a-z][A-Za-z0-9_-]*)[`\"']",
+    "recv_cases": r"\bcase\s*[`\"']([a-z][A-Za-z0-9_-]*)[`\"']\s*:",
+    "message_checks": r"\b(?:[A-Za-z_$][\w$]*\.)?t\s*={2,3}\s*[`\"']([a-z][A-Za-z0-9_-]*)[`\"']",
 }
 
 for name, pattern in patterns.items():
