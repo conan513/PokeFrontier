@@ -15,7 +15,91 @@ const root = fs.mkdtempSync(path.join(os.tmpdir(), "pokefrontier-client-assets-"
 const brandSourceText = fs.readFileSync(new URL("./mods/pokemon-forever/src/brand.js", import.meta.url), "utf8");
 const romAutoloadSourceText = fs.readFileSync(new URL("./mods/rom-autoload/src/rom-autoload.js", import.meta.url), "utf8");
 const legacyManifest = JSON.parse(fs.readFileSync(new URL("./mods/legacy-client-features/mod.json", import.meta.url), "utf8"));
+const magnetTrainManifest = JSON.parse(fs.readFileSync(new URL("./mods/magnet-train-stations/mod.json", import.meta.url), "utf8"));
 const legacyFullscreenSource = fs.readFileSync(new URL("./mods/legacy-client-features/src/fullscreen.js", import.meta.url), "utf8");
+const magnetTrainAssets = new Map(
+  ["data.js", "build.worker.js", "world-goldenrod.spec.json"].map((asset) => [
+    asset,
+    applyModPatches(
+      fs.readFileSync(new URL(`./assets/${asset}`, import.meta.url), "utf8"),
+      magnetTrainManifest.patches,
+      "magnet-train-stations",
+      asset,
+    ),
+  ]),
+);
+
+function magnetTrainStop(source, id) {
+  const start = source.indexOf(`id:\`${id}\``);
+  assert.notEqual(start, -1, `Expected ${id} in the Magnet Train schedule`);
+  const match = /at:\[(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)\]/.exec(source.slice(start, start + 180));
+  assert.ok(match, `Expected coordinates for ${id}`);
+  return [Number(match[1]), Number(match[2])];
+}
+
+function segmentIntersectsRect(a, b, rect) {
+  let low = 0;
+  let high = 1;
+  for (const [origin, delta, min, max] of [
+    [a[0], b[0] - a[0], rect.minX, rect.maxX],
+    [a[1], b[1] - a[1], rect.minZ, rect.maxZ],
+  ]) {
+    if (delta === 0) {
+      if (origin < min || origin > max) return false;
+      continue;
+    }
+    let enter = (min - origin) / delta;
+    let exit = (max - origin) / delta;
+    if (enter > exit) [enter, exit] = [exit, enter];
+    low = Math.max(low, enter);
+    high = Math.min(high, exit);
+    if (low > high) return false;
+  }
+  return true;
+}
+
+const magnetTrainMapFiles = {
+  "goldenrod-station": "goldenrod.json",
+  "saffron-station": "saffron.json",
+};
+const patchedTrainData = magnetTrainAssets.get("data.js");
+const patchedTrainWorker = magnetTrainAssets.get("build.worker.js");
+for (const [station, mapFile] of Object.entries(magnetTrainMapFiles)) {
+  const map = JSON.parse(fs.readFileSync(new URL(`./assets/${mapFile}`, import.meta.url), "utf8"));
+  const stop = magnetTrainStop(patchedTrainData, station);
+  assert.deepEqual(magnetTrainStop(patchedTrainWorker, station), stop, `${station} must match in the worker schedule`);
+  assert.ok(map.paths.filter((path) => path.rail).some((rail) => {
+    const minDistance = Math.min(...rail.points.slice(1).map((point, index) => {
+      const start = rail.points[index];
+      const dx = point[0] - start[0];
+      const dz = point[1] - start[1];
+      const t = Math.max(0, Math.min(1, ((stop[0] - start[0]) * dx + (stop[1] - start[1]) * dz) / (dx * dx + dz * dz)));
+      return Math.hypot(stop[0] - (start[0] + t * dx), stop[1] - (start[1] + t * dz));
+    }));
+    return minDistance <= rail.width / 2;
+  }), `${station} must be on its walkable rail path`);
+}
+
+const goldenrodMap = JSON.parse(fs.readFileSync(new URL("./assets/goldenrod.json", import.meta.url), "utf8"));
+const goldenrodSpec = JSON.parse(magnetTrainAssets.get("world-goldenrod.spec.json"));
+const stationOverride = goldenrodSpec.s.find(([key]) => key === "buildings.11")?.[1];
+assert.ok(stationOverride, "Expected the saved Goldenrod Station override");
+const goldenrodStation = { ...goldenrodMap.buildings[11], ...stationOverride };
+const stationRect = {
+  minX: goldenrodStation.x,
+  maxX: goldenrodStation.x + goldenrodStation.w,
+  minZ: goldenrodStation.z,
+  maxZ: goldenrodStation.z + goldenrodStation.d,
+};
+assert.ok(goldenrodMap.paths.filter((path) => path.rail).every((rail) => rail.points.slice(1).every((point, index) =>
+  !segmentIntersectsRect(rail.points[index], point, {
+    minX: stationRect.minX - rail.width / 2,
+    maxX: stationRect.maxX + rail.width / 2,
+    minZ: stationRect.minZ - rail.width / 2,
+    maxZ: stationRect.maxZ + rail.width / 2,
+  })
+)), "Goldenrod Station's collision footprint must not cover the rail");
+
 const legacyGrantPatch = legacyManifest.patches.find((patch) => patch.find.includes("this.serverDecides"));
 assert.ok(legacyGrantPatch, "Expected grant patch in legacy-client-features");
 const legacyXpAsset = applyModPatches(
