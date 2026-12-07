@@ -238,6 +238,14 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
   const pokeboxCardLvMatch = game.match(/<span class="lv">\$\{[\w$]+\([\w$]+\(`pokebox\.levelShort`,`Lv\. \{n\}`,\{n:e\.level\}\)\)\}<\/span>\s*<span class="pkb-hp">/);
   const pokeboxGridLvMatch = game.match(/<span class="lv">\$\{[\w$]+\([\w$]+\(`pokebox\.levelShort`,`Lv\. \{n\}`,\{n:e\.level\}\)\)\}<\/span>\s*<\/button>/);
   const pokeboxDetailLvMatch = game.match(/<span class="pkb-ty" style="background:#e4e2dc;color:#1b1c18">\$\{[\w$]+\([\w$]+\(`pokebox\.levelShort`,`Lv\. \{n\}`,\{n:e\.level\}\)\)\}<\/span>/);
+  const pokeboxSpecialPicMatch = game.match(/pic\(e,t=``,n=!0\)\{return [\w$]+\(e\)\?`<div class="pkb-pic\$\{t\}">\$\{[\w$]+\(\)\}<\/div>`:`<div class="pkb-pic\$\{t\}"><canvas data-icon="\$\{e\.national\}"\$\{[\w$]+\(e\)\}><\/canvas>\$\{n&&e\.shiny\?`<span class="lv shiny" title="\$\{j\(A\(`pokebox\.shiny`,`Shiny`\)\)\}">✦<\/span>`:``\}<\/div>`\}name\(e\)\{/);
+  const pokeboxSpecialBadges = '${e.crystal?`<span class="lv crystal" style="left:0;right:auto;top:0;bottom:auto;background:#3186a8" title="${j(A(`pokebox.crystalBenefit`,`The Crystal mark gives a crystalline appearance but does not boost stats.`))}">${j(A(`pokebox.crystal`,`Crystal`))}</span>`:``}${AD(e)===1?`<span class="lv strong" style="left:0;right:auto;background:#6c5a35" title="${j(A(`pokebox.strongBenefit`,`Strong Pokémon can reach higher stat values than usual. Check the Pokémon details page for its current stats.`))}">${j(A(`pokebox.strong`,`Strong`))}</span>`:``}${AD(e)===2?`<span class="lv titan" style="left:0;right:auto;background:#8b5a2b" title="${j(A(`pokebox.titanBenefit`,`Titan Pokémon are 1.4x larger and can reach higher stat values than usual. Check the Pokémon details page for its current stats.`))}">${j(A(`pokebox.titan`,`Titan`))}</span>`:``}';
+  const pokeboxSpecialPicReplacement = pokeboxSpecialPicMatch?.[0]
+    .replace(
+      '`pokebox.shiny`,`Shiny`',
+      '`pokebox.shinyBenefit`,`The Shiny mark indicates a different colour but does not boost stats.`',
+    )
+    .replace(':``}</div>', ':``}' + pokeboxSpecialBadges + '</div>');
   const pokeboxSlotLvMatch = game.match(/([\w$]+)\(`pokebox\.slotLevel`,`Slot \{n\} · Lv\. \{level\}`,\{n:t\+1,level:e\.level\}\)/);
   const pokeboxSwapLvMatch = game.match(/<small>\$\{[\w$]+\([\w$]+\(`pokebox\.levelShort`,`Lv\. \{n\}`,\{n:e\.level\}\)\)\}\$\{typeof e\.item/);
   const pokeboxHostIctMatch = game.match(/var ([\w$]+)=\{species:e=>([\w$]+)\(e\),types:e=>([\w$]+)\.types\.get\(e\)\?\?\[\],eggGroups:/);
@@ -248,6 +256,16 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
   const awCardHeaderZ8Match = aw.match(/<span class="lv"><small>\$\{([\w$]+)\(`hud\.lv`,`Lv`\)\}<\/small>\$\{t\.level\}<\/span>/);
   const awPopExpMatch = aw.match(/\[u,d\]=n\.expRange\(t\),f=d>u\?\(n\.exp\[t\]-u\)\/\(d-u\):1;/);
   const awPopExpTextMatch = aw.match(/\$\{i>=100\?([\w$]+)\(`hud\.max`,`max`\):\1\(`hud\.toNext`,`\{n\} to next`,\{n:Math\.ceil\(d-n\.exp\[t\]\)\}\)\}/);
+  const awTierMarkMatch = aw.match(/var ([\w$]+)=e=>e===([\w$]+)\.Titan\?` <em class="mark titan">\$\{([\w$]+)\(`hud\.titan`,`Titan`\)\}<\/em>`:e===\2\.Strong\?` <em class="mark strong">\$\{\3\(`hud\.strong`,`Strong`\)\}<\/em>`:``,/);
+  const awTierMarkReplacement = awTierMarkMatch?.[0]
+    .replace(
+      '<em class="mark titan">',
+      '<em class="mark titan" title="${' + awTierMarkMatch?.[3] + '(`pokebox.titanBenefit`,`Titan Pokémon are 1.4x larger and can reach higher stat values than usual. Check the Pokémon details page for its current stats.`)}">',
+    )
+    .replace(
+      '<em class="mark strong">',
+      '<em class="mark strong" title="${' + awTierMarkMatch?.[3] + '(`pokebox.strongBenefit`,`Strong Pokémon can reach higher stat values than usual. Check the Pokémon details page for its current stats.`)}">',
+    );
   const partyCrownNoteMatch = game.match(/\$\{([\w$]+)\(e\.kind\[n\]-2\)&&!e\.breed\.isEgg\(n\)\?\`<p class="crownnote">\$\{([\w$]+)\(([\w$]+)\(\)\)\}<\/p>\`:``\}/);
   const pokeboxHeldMatch = game.match(/<div class="held"><i class="pki">backpack<\/i>\$\{([\w$]+)\(i\?([\w$]+)\(`pokebox\.held`,`Held: \{item\}`,\{item:i\}\):\2\(`pokebox\.nothingHeld`,`Nothing held`\)\)\}<\/div>/);
   const awGradesMatch = aw.match(/\s*<dl class="grades">\$\{([\w$]+)\(c\.stats,c\.focus\)\}<\/dl>/);
@@ -347,7 +365,8 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
     namesI18nVarMatch, worldLevelFieldMatch, spawnResetOrigMatch, towerLevelOfMatch, wildCatchPushMatch, candyFnMatch, rareCandyMsgMatch, grantLoopMatch, grantEndMatch,
     moveSerializeLevelMatch, moveRestoreCondMatch, loadRestoreMatch, loadFinishK7Match, d6AttachMatch, wxAttachMatch, catchCameMatch, tickBadgesMatch,
     partyExpFracMatch, partySummaryLvMatch, partySummaryExpMatch, pokeboxClassHeadMatch, pokeboxAvgLvMatch, pokeboxCardLvMatch, pokeboxGridLvMatch, pokeboxDetailLvMatch, pokeboxSlotLvMatch, pokeboxSwapLvMatch, pokeboxHostIctMatch, pokeboxViewerQctMatch,
-    awHudLvMatch, awCardL8Match, awCardKreMatch, awCardHeaderZ8Match, awPopExpMatch, awPopExpTextMatch, partyCrownNoteMatch, pokeboxHeldMatch, awGradesMatch,
+    pokeboxSpecialPicMatch: pokeboxSpecialPicReplacement && pokeboxSpecialPicReplacement !== pokeboxSpecialPicMatch?.[0],
+    awHudLvMatch, awCardL8Match, awCardKreMatch, awCardHeaderZ8Match, awPopExpMatch, awPopExpTextMatch, awTierMarkReplacement: awTierMarkReplacement && awTierMarkReplacement !== awTierMarkMatch?.[0], partyCrownNoteMatch, pokeboxHeldMatch, awGradesMatch,
     artClearPortalMatch, artLiftBlockMatch,
     saveCadenceMatch, flushIntervalMatch, saveSyncFlushMatch, pagehideSaveMatch,
     liftSpeedMatch, liftStateAckMatch, liftCallZ1Match, liftWaitBannerMatch,
@@ -1480,6 +1499,12 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
       },
       {
         asset: "game.js",
+        find: pokeboxSpecialPicMatch[0],
+        replace: pokeboxSpecialPicReplacement,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
         find: pokeboxSlotLvMatch[0],
         replace: `${pokeboxSlotLvMatch[1]}(\`pokebox.slotLevel\`,\`Slot {n} · Lv. {level}\`,{n:t+1,level:this.lvStr(e)})`,
         expected: 1,
@@ -1548,6 +1573,12 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
         asset: "authoredworld.js",
         find: awPopExpTextMatch[0],
         replace: `\${i>=100?${awPopExpTextMatch[1]}(\`hud.max\`,\`max\`):n.origLevel?.[t]>i||n.capForActor?.(t)<100&&i>=n.capForActor(t)&&Math.ceil(d-n.exp[t])<=1?${awPopExpTextMatch[1]}(\`hud.cap\`,\`cap\`):${awPopExpTextMatch[1]}(\`hud.toNext\`,\`{n} to next\`,{n:Math.ceil(d-n.exp[t])})}`,
+        expected: 1,
+      },
+      {
+        asset: "authoredworld.js",
+        find: awTierMarkMatch[0],
+        replace: awTierMarkReplacement,
         expected: 1,
       },
       {

@@ -2899,24 +2899,6 @@
   }
  ],
  "rooms": {
-  "Rustboro Flats No. 2": {
-   "residents": [
-    {
-     "id": "rustboro-quarry-hand-aya",
-     "name": "Quarry hand Aya",
-     "look": "woman-apron",
-     "talk": [
-      "Is it noon yet? I set the charges at the quarry face at noon, so the whole city knows to cover its ears.",
-      "My Geodude does the heavy lifting. Then it sits in the sun and pretends it didn't.",
-      "They were tunnelling through to Verdanturf, until the Whismur in there complained. Loudly. The digging stopped, and nobody argued."
-     ],
-     "pet": {
-      "national": 74,
-      "level": 24
-     }
-    }
-   ]
-  },
   "Rustboro Flats No. 1": {
    "residents": [
     {
@@ -2982,6 +2964,20 @@
       "Here for the tour? Sorry, the president's on the third floor, and that isn't on it.",
       "Have you got a PokéNav yet? It finds your friends and your way home. Sometimes a spy."
      ]
+    },
+    {
+     "id": "rustboro-quarry-hand-aya",
+     "name": "Quarry hand Aya",
+     "look": "woman-apron",
+     "talk": [
+      "Is it noon yet? I set the charges at the quarry face at noon, so the whole city knows to cover its ears.",
+      "My Geodude does the heavy lifting. Then it sits in the sun and pretends it didn't.",
+      "They were tunnelling through to Verdanturf, until the Whismur in there complained. Loudly. The digging stopped, and nobody argued."
+     ],
+     "pet": {
+      "national": 74,
+      "level": 24
+     }
     }
    ]
   },

@@ -252,6 +252,34 @@ import{t as e}from"./webstore.js";import{A as t,B as n,Ct as r,Dt as i,Et as a,H
   float lookGlint(vec2 p, float t, float rare) { float h = lookHash(p); return step(rare, h) * pow(max(0.0, sin(t * 3.3 + h * 80.0)), 14.0); }
   /* a star: the glint's pixel and a cross of its four neighbours, fainter */
   float lookStar(vec2 p, float t, float rare) { return lookGlint(p, t, rare) + 0.45 * max(max(lookGlint(p + vec2(1.0, 0.0), t, rare), lookGlint(p - vec2(1.0, 0.0), t, rare)), max(lookGlint(p + vec2(0.0, 1.0), t, rare), lookGlint(p - vec2(0.0, 1.0), t, rare))); }
+  /*
+   * A mirage (BillboardBatch ghost bit 8: the Universe Spire's legendaries, sim mirage.ts), an illusion made of light.
+   * Its rows waver whole texels like heat haze (mirageHaze, before the sprite is read); its body is see-through (an
+   * ordered dither that breathes) inside an outline kept solid; its colours go pale and cool, split a texel red to one side
+   * and blue to the other; a soft rainbow runs round its edge and a pale sweep climbs it. Six taps, one branch, no pass.
+   */
+  vec2 mirageHaze(vec2 uv) {
+    vec2 st = atlasTexel * (spriteHd > 0.5 ? 2.0 : 1.0);
+    float y = (uv.y - vRect.y) / max(vRect.w - vRect.y, 1e-6), t = wind.z;
+    float w = floor(sin(y * 23.0 - t * 4.2) * 1.1 + sin(y * 7.0 + t * 1.3) * 0.7 + 0.5); /* two slow waves: rows drift a texel or two, never smear */
+    vec2 at = uv + vec2(w * st.x, 0.0);
+    return at.x >= vRect.x && at.x < vRect.z ? at : uv; /* never into the next frame of the atlas */
+  }
+  vec3 mirageLook(inout vec3 col, vec2 uv, float up) {
+    float t = wind.z;
+    vec2 st = atlasTexel * (spriteHd > 0.5 ? 2.0 : 1.0), dx = vec2(st.x, 0.0), dy = vec2(0.0, st.y);
+    float rim = 1.0 - lookA(uv - dx) * lookA(uv + dx) * lookA(uv - dy) * lookA(uv + dy);
+    vec2 lp = (uv - vRect.xy) / max(vRect.zw - vRect.xy, vec2(1e-6));
+    if (up < 0.0) lp.y = 1.0 - lp.y;
+    if (rim < 0.5 && 0.6 + 0.14 * sin(t * 1.7 + lp.y * 5.0) < lookBayer(gl_FragCoord.xy)) discard; /* see-through, its outline whole */
+    vec4 cl = spriteAt(map, uv - dx), cr = spriteAt(map, uv + dx);
+    col.r = mix(col.r, cl.r * vTintGhost.r, step(0.5, cl.a) * 0.6); col.b = mix(col.b, cr.b * vTintGhost.b, step(0.5, cr.a) * 0.6); /* a chromatic split */
+    float Y = dot(col, vec3(0.299, 0.587, 0.114));
+    col = mix(col, vec3(Y) * vec3(0.86, 0.92, 1.12) + 0.1, 0.35); /* pale and cool */
+    vec3 hue = 0.5 + 0.5 * cos(6.2832 * (lp.y * 0.9 + lp.x * 0.3 - t * 0.22 + vec3(0.0, 0.33, 0.67)));
+    float b = fract(lp.y * 0.8 - lp.x * 0.25 - t * 0.35), sweep = smoothstep(0.0, 0.04, b) * (1.0 - smoothstep(0.04, 0.14, b));
+    return hue * rim * 0.75 + mix(vec3(0.82, 0.9, 1.0), hue, 0.5) * sweep * 0.35;
+  }
   /* A condition's colour laid over the body's own: the body's colours are multiplied by the tone, never swapped for a grey-scale one, so a shiny's hue (its whole look) shows through every condition, the same as a plain one's does. */
   vec3 washKeep(vec3 col, vec3 tone, float k) { return col * mix(vec3(1.0), tone, clamp(k, 0.0, 1.0)); }
   vec3 bodyLook(inout vec3 col, vec2 uv, float v, float up) {
@@ -538,6 +566,7 @@ varying vec3 vLitWorld; varying vec3 vLitRoot; varying vec2 vLitSnow;`).replace(
             if (c.a < 0.5) discard;
             c.a = 1.0;
           } else {
+            if (-vTintGhost.w > 7.5) uv = mirageHaze(uv); /* a mirage's rows waver (BODY_LOOK_GLSL mirageHaze) */
             c = spriteHd > 0.5 ? spriteSample(map, uv, vRect) : spriteAt(map, uv);
             if (c.a < 0.5) discard;
           }
@@ -553,9 +582,10 @@ varying vec3 vLitWorld; varying vec3 vLitRoot; varying vec2 vLitSnow;`).replace(
             if (fract(sin(dot(floor(gl_FragCoord.xy * 0.5) + vec2(ph * 7.0, ph * 13.0), vec2(12.9898, 78.233))) * 43758.5453) >= cover) discard;
           } else if (vTintGhost.w > 0.5 && mod(gl_FragCoord.x + gl_FragCoord.y, 2.0) < 1.0) discard; // the GBA's transparency: every other pixel
           vec3 body = wetLook > 0.5 ? wetTint(c.rgb * tint, wet) : c.rgb * tint, shine = vec3(0.0); /* a wet body (wetPool): standing on wet ground or out in the rain */
-          float mark = -vTintGhost.w; /* bits: 1 a crystal one, 2 a titan, 4 a shiny one (set: ghost) */
-          bool crystal = mod(mark, 2.0) > 0.5, titan = mod(floor(mark / 2.0), 2.0) > 0.5, shinyOne = mark > 3.5;
-          if (titan) shine = titanLook(body, uv, vUvLook.w); /* a titan's warm tint and red rim (BODY_LOOK_GLSL titanLook) */
+          float mark = -vTintGhost.w; /* bits: 1 a crystal one, 2 a titan, 4 a shiny one, 8 a mirage (set: ghost) */
+          bool crystal = mod(mark, 2.0) > 0.5, titan = mod(floor(mark / 2.0), 2.0) > 0.5, shinyOne = mod(floor(mark / 4.0), 2.0) > 0.5, mirage = mark > 7.5;
+          if (titan && !mirage) shine = titanLook(body, uv, vUvLook.w); /* a titan's warm tint and red rim (BODY_LOOK_GLSL titanLook) */
+          if (mirage) shine += mirageLook(body, uv, vUvLook.w); /* an illusion: haze, see-through, a rainbow edge (BODY_LOOK_GLSL mirageLook) */
           if (vUvLook.z > 0.5) shine += bodyLook(body, uv, vUvLook.z, vUvLook.w); /* a move's look over the whole body (BODY_LOOK_GLSL): one branch, for the few that wear one */
           gl_FragColor = vec4(mix(body, vFlashCol.rgb, vFlashCol.a) * darkAt(vFeet.xyz, gradeK) + shine * (1.0 - vFlashCol.a), 1.0);
           if (crystal) { /* a crystal one (its sheet already in the crystal look, apps/web crystal-look.ts): glints twinkling on its bright facets and a pale sheen sweeping over it */

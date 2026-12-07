@@ -2,20 +2,20 @@
   "patches": [
     {
       "asset": "game.js",
-      "find": "Sk=Uc.filter(e=>xk.some(t=>t.set===e.id))",
-      "replace": "Sk=Uc.filter(e=>e.id===`kanto`&&xk.some(t=>t.set===e.id))",
+      "find": "pA=Or.filter(e=>fA.some(t=>t.set===e.id))",
+      "replace": "pA=Or.filter(e=>e.id===`kanto`&&fA.some(t=>t.set===e.id))",
       "expected": 1
     },
     {
       "asset": "game.js",
-      "find": "let n=xk.filter(e=>e.set===t)",
-      "replace": "let n=xk.filter(e=>e.set===t&&e.town===`Pallet Town`)",
+      "find": "let n=fA.filter(e=>e.set===t)",
+      "replace": "let n=fA.filter(e=>e.set===t&&e.town===`Pallet Town`)",
       "expected": 1
     },
     {
       "asset": "game.js",
-      "find": "]:Sk.length<2?{pages:[r,A(`opening.whereHeaded`",
-      "replace": "]:Sk.length<1?{pages:[r,A(`opening.whereHeaded`",
+      "find": "]:pA.length<2?{pages:[r,A(`opening.whereHeaded`",
+      "replace": "]:pA.length<1?{pages:[r,A(`opening.whereHeaded`",
       "expected": 1
     },
     {
