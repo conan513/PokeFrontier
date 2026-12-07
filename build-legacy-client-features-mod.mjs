@@ -301,6 +301,7 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
   const battlePickSendMatch = game.match(/e>=0&&([\w$]+)\.inBall\[e\]&&([\w$]+)\(\)&&\1\.party\.some\(([\w$]+)\)\?\(\(!([\w$]+)\.fight\|\|\4\.fight\.allowed\(e\)\)&&\(([\w$]+)=e\),([\w$]+)\(e\)\):e>=0&&\1\.inBall\[e\]\?t&&!\(([\w$]+)&&([\w$]+)===e\)\?([\w$]+)\(!0,e\):!t&&\7&&\9\(!1\):\7&&\8>=0&&\9\(!1\)/);
   const battleDuelDeniedMatch = game.match(/if\(([\w$]+)\.fight&&!\1\.fight\.allowed\(e\)\)\{([\w$]+)\(null\),([\w$]+)\(([\w$]+)\(`main\.notInYourTeam`,`Not in your team for this duel`\),([\w$]+)\.px\[0\],\5\.py\[0\]\+\5\.air\[0\]\+1\.8,\5\.pz\[0\],`weak`\);return\}/);
   const battleRecallFallbackMatch = game.match(/let s=([\w$]+)&&n\(\1\.a\)&&([\w$]+)\.inBall\[\1\.a\]\?\1:null,c=\1\?\{x:\1\.x,z:\1\.z\}:void 0;([\w$]+)\(\),i>=0\?([\w$]+)\(i,c\):s\?\4\(s\.a,s\):\4\(a\)/);
+  const phoneBoatsGoMatch = game.match(/\(\(e===`bank`\|\|e===`daycare`\|\|e===`rent`\|\|e===`settings`\|\|e===`wallpaper`\|\|e===`worldchat`\|\|e===`weather`\)&&\(this\.screen=e,/);
 
   // Detect any quest pickup items buried/cliffed by an older baked `world-<region>.json` overlay
   const staleWorldBoxes = { "world-mt-silver": [[682, 735, 679, 730]] };
@@ -397,7 +398,7 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
     artClearPortalMatch, artLiftBlockMatch,
     saveCadenceMatch, flushIntervalMatch, saveSyncFlushMatch, pagehideSaveMatch,
     liftSpeedMatch, liftStateAckMatch, liftCallZ1Match, liftWaitBannerMatch,
-    battlePickSendMatch, battleDuelDeniedMatch, battleRecallFallbackMatch,
+    battlePickSendMatch, battleDuelDeniedMatch, battleRecallFallbackMatch, phoneBoatsGoMatch,
   }).filter(([, v]) => !v).map(([k]) => k);
   if (missingGame.length) {
     throw new Error(`Could not detect game.js anchors for legacy-client-features: ${missingGame.join(", ")}`);
@@ -1728,6 +1729,12 @@ em.mark[data-tip-head]{cursor:help}\`;document.head.appendChild(s)})();` +
         asset: "game.js",
         find: battleRecallFallbackMatch[0],
         replace: `let s=${battleRecallFallbackMatch[1]}&&n(${battleRecallFallbackMatch[1]}.a)&&${battleRecallFallbackMatch[2]}.inBall[${battleRecallFallbackMatch[1]}.a]?${battleRecallFallbackMatch[1]}:null,c=${battleRecallFallbackMatch[1]}?{x:${battleRecallFallbackMatch[1]}.x,z:${battleRecallFallbackMatch[1]}.z}:void 0;${battleRecallFallbackMatch[3]}(),i>=0?${battleRecallFallbackMatch[4]}(i,c):r!==void 0&&n(r)&&${battleRecallFallbackMatch[2]}.inBall[r]?${battleRecallFallbackMatch[4]}(r,c):s?${battleRecallFallbackMatch[4]}(s.a,s):${battleRecallFallbackMatch[4]}(a)`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: phoneBoatsGoMatch[0],
+        replace: `((e===\`bank\`||e===\`daycare\`||e===\`rent\`||e===\`settings\`||e===\`wallpaper\`||e===\`worldchat\`||e===\`weather\`||e===\`boats\`)&&(this.screen=e,`,
         expected: 1,
       },
     ],

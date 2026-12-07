@@ -1190,6 +1190,12 @@
 			"find": "let s=Nq&&n(Nq.a)&&R.inBall[Nq.a]?Nq:null,c=Nq?{x:Nq.x,z:Nq.z}:void 0;sJ(),i>=0?cJ(i,c):s?cJ(s.a,s):cJ(a)",
 			"replace": "let s=Nq&&n(Nq.a)&&R.inBall[Nq.a]?Nq:null,c=Nq?{x:Nq.x,z:Nq.z}:void 0;sJ(),i>=0?cJ(i,c):r!==void 0&&n(r)&&R.inBall[r]?cJ(r,c):s?cJ(s.a,s):cJ(a)",
 			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "((e===`bank`||e===`daycare`||e===`rent`||e===`settings`||e===`wallpaper`||e===`worldchat`||e===`weather`)&&(this.screen=e,",
+			"replace": "((e===`bank`||e===`daycare`||e===`rent`||e===`settings`||e===`wallpaper`||e===`worldchat`||e===`weather`||e===`boats`)&&(this.screen=e,",
+			"expected": 1
 		}
 	]
 }

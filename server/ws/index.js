@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
 import { WebSocket } from "ws";
-import { tokens, users, characters, homeLeases, homeJobs, charQuests, charFactions, activeTrades, activeDuels, activeParties, activeNpcLocks, staffServerCaps, formatQuestList, formatQuestUnlocks, rooms, liftStates, friends } from "../state.js";
+import { tokens, users, characters, charQuests, charFactions, activeTrades, activeDuels, activeParties, activeNpcLocks, staffServerCaps, formatQuestList, formatQuestUnlocks, rooms, liftStates, friends } from "../state.js";
 import { roomFor, broadcastPartyState, findActiveTrade, findActiveDuel, findActiveParty, presenceSockets, notifyPlayer } from "../rooms.js";
 import { extractWsToken, getUserRoles, getWeather } from "../utils.js";
 import { getPlayerInitialMarks, getActiveDigSites, getActiveRegionPiles, getRegionFarmCrops } from "../dig.js";
@@ -8,6 +8,7 @@ import { handleWebSocketMessage } from "./handlers.js";
 import { grantCompletedQuestRewards } from "./quest-rewards.js";
 import { handleChatSocket } from "./chat-socket.js";
 import { releasePlayerGymLines } from "./gameplay.js";
+import { buildHomeDoorsList, buildHomeMarketPacket, buildHomeMineLeases, sendHomeJobs, sendRoomHomeState } from "./homes.js";
 import { getClientBuildInfo } from "../routes/world.js";
 import { root } from "../config.js";
 import { isMaintenanceActive } from "../maintenance-mode.js";
@@ -325,39 +326,14 @@ export function setupWebSocket(server, wss) {
     }
 
     // Initial Housing & Quests synchronization
-    const doorsList = [];
-    for (const [homeId, lease] of homeLeases) {
-      doorsList.push([homeId, lease.name || lease.charName || "Trainer Home", lease.access || "open"]);
-    }
-    ws.send(JSON.stringify({ t: "home", op: "doors", list: doorsList }));
+    ws.send(JSON.stringify({ t: "home", op: "doors", list: buildHomeDoorsList() }));
     for (const [car, liftState] of liftStates) {
       ws.send(JSON.stringify({ t: "lift", car, from: liftState.from, t0: liftState.t0, stops: liftState.stops }));
     }
-    ws.send(JSON.stringify({
-      t: "home",
-      op: "market",
-      rates: [["kanto", 1000], ["johto", 1000], ["hoenn", 1200], ["sinnoh", 1200]],
-      cap: 3,
-    }));
-    const myLeases = [];
-    for (const [homeId, lease] of homeLeases) {
-      if (lease.charId === charId) {
-        myLeases.push({
-          home: homeId,
-          district: lease.district || "kanto",
-          rent: lease.rent || 100,
-          fund: Number.isSafeInteger(lease.fund) ? lease.fund : 0,
-          access: lease.access || "open",
-          guests: Array.isArray(lease.guests) ? lease.guests : [],
-        });
-      }
-    }
-    ws.send(JSON.stringify({ t: "home", op: "mine", leases: myLeases }));
-    ws.send(JSON.stringify({
-      t: "home",
-      op: "jobs",
-      list: [...homeJobs.values()].filter(job => job.charId === charId),
-    }));
+    ws.send(JSON.stringify(buildHomeMarketPacket()));
+    ws.send(JSON.stringify({ t: "home", op: "mine", leases: buildHomeMineLeases(charId) }));
+    sendHomeJobs(ws, charId);
+    sendRoomHomeState(ws, currentRegion);
 
     const charQuestState = charQuests.get(charId);
     if (charQuestState) {

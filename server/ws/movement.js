@@ -4,6 +4,7 @@ import { findActiveParty, findActiveTrade, findActiveDuel, broadcastPartyState, 
 import { getWeather } from "../utils.js";
 import { getRegionMarks, getActiveDigSites, getActiveRegionPiles, getRegionFarmCrops } from "../dig.js";
 import { processBossClaims } from "./minigames.js";
+import { sendRoomHomeState } from "./homes.js";
 
 function wornTitleFor(charId) {
   return charQuests.get(charId)?.wornTitle ?? null;
@@ -335,6 +336,7 @@ export function handleMovement(ctx, message) {
           if (currentRegMarks.length > 0) {
             ws.send(JSON.stringify({ t: "marks", add: currentRegMarks }));
           }
+          sendRoomHomeState(ws, currentRegion);
         }
         return true;
       }

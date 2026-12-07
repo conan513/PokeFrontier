@@ -832,66 +832,122 @@ export function getClientBuildInfo() {
       const account = auth(req);
       if (!account) { json(res, 401, { reason: "login required" }); return; }
       const charId = String(body?.char ?? "");
-      const saveKey = charId ? `${charId}:MAIN` : "";
-      const save = saveKey ? saves.get(saveKey) : null;
-      const ref = body?.ref ?? {};
-      const rev = Math.max(Number(body?.rev ?? 0), Number(save?.rev ?? 0)) + 1;
+      if (!charId || characters.get(charId)?.user !== account.username) {
+        json(res, 403, { ok: false, text: "Wrong character." });
+        return;
+      }
+      const saveKey = `${charId}:MAIN`;
+      const save = saves.get(saveKey);
+      if (!save?.data || typeof save.data !== "object") {
+        json(res, 404, { ok: false, text: "Character save not found." });
+        return;
+      }
+      const ref = body?.ref && typeof body.ref === "object" ? body.ref : {};
+      const rev = Math.max(Number(body?.rev ?? 0), Number(save.rev ?? 0)) + 1;
       const id = "silph_" + Date.now();
 
       let cost = 0;
       const patch = {};
+      let clearBeam = false;
+      let clearDura = false;
       const itemsDelta = {};
       if (body?.beam !== undefined) {
         const beam = String(body.beam ?? "");
-        cost = beam ? (SILPH_BEAM_COSTS[beam] ?? 6000) : 500;
-        patch.beam = beam;
+        if (beam && !Object.hasOwn(SILPH_BEAM_COSTS, beam)) {
+          json(res, 400, { ok: false, text: "Unknown beam." });
+          return;
+        }
+        cost = beam ? SILPH_BEAM_COSTS[beam] : 500;
+        if (beam) patch.beam = beam;
+        else clearBeam = true;
       } else {
         const ball = String(body?.ball ?? "pokeBall");
         if (body?.own) {
+          if (!/^[a-zA-Z0-9]{1,24}$/.test(ball)) {
+            json(res, 400, { ok: false, text: "Invalid ball." });
+            return;
+          }
           cost = 300;
           itemsDelta[ball] = -1;
         } else {
-          cost = SILPH_BALL_COSTS[ball] ?? 1000;
-        }
-        patch.ball = ball;
-      }
-
-      if (save?.data) {
-        const money = Number(save.data?.progress?.money ?? 0);
-        if (money < cost) {
-          json(res, 400, { ok: false, text: "Not enough money." });
-          return;
-        }
-        if (body?.own) {
-          const ballKey = patch.ball;
-          const bagCount = Number(save.data?.items?.[ballKey] ?? 0);
-          if (bagCount < 1) {
-            json(res, 400, { ok: false, text: "You do not have that ball in your Bag." });
+          if (!Object.hasOwn(SILPH_BALL_COSTS, ball)) {
+            json(res, 400, { ok: false, text: "Unknown ball." });
             return;
           }
+          cost = SILPH_BALL_COSTS[ball];
         }
-        const nextData = structuredClone(save.data);
-        nextData.progress = nextData.progress && typeof nextData.progress === "object" ? nextData.progress : {};
-        nextData.progress.money = money - cost;
-        if (body?.own && patch.ball) {
-          nextData.items = nextData.items && typeof nextData.items === "object" ? nextData.items : {};
-          nextData.items[patch.ball] = Math.max(0, Number(nextData.items[patch.ball] ?? 0) - 1);
-        }
-        const listKey = ref?.from === "party" ? "party" : "box";
-        const list = Array.isArray(nextData[listKey]) ? nextData[listKey] : [];
-        const idx = ref?.uid ? list.findIndex((m) => m?.uid === ref.uid) : (Number.isInteger(ref?.i) ? ref.i : -1);
-        if (idx >= 0 && list[idx]) {
-          Object.assign(list[idx], patch);
-        }
-        saves.set(saveKey, { ...save, data: nextData, rev, savedAt: Date.now() });
-        saveMap("saves", saves);
+        patch.ball = ball;
+        clearDura = true;
       }
 
+      const money = Number(save.data?.progress?.money ?? 0);
+      if (money < cost) {
+        json(res, 400, { ok: false, text: "Not enough money." });
+        return;
+      }
+
+      const nextData = structuredClone(save.data);
+      nextData.progress = nextData.progress && typeof nextData.progress === "object" ? nextData.progress : {};
+      nextData.progress.money = money - cost;
+
+      if (body?.own && patch.ball) {
+        const ballKey = patch.ball;
+        const bagObj = nextData.bag && typeof nextData.bag === "object" && !Array.isArray(nextData.bag) ? nextData.bag : null;
+        const itemsObj = nextData.items && typeof nextData.items === "object" && !Array.isArray(nextData.items) ? nextData.items : null;
+        const bagSource = bagObj && bagObj[ballKey] !== undefined
+          ? bagObj
+          : (itemsObj && itemsObj[ballKey] !== undefined ? itemsObj : (bagObj ?? itemsObj));
+        const bagCount = Number(bagSource?.[ballKey] ?? 0);
+        if (bagCount < 1) {
+          json(res, 400, { ok: false, text: "You do not have that ball in your Bag." });
+          return;
+        }
+        const remaining = bagCount - 1;
+        if (remaining > 0) bagSource[ballKey] = remaining;
+        else delete bagSource[ballKey];
+      }
+
+      const primaryKey = ref?.from === "box" ? "box" : "party";
+      const secondaryKey = primaryKey === "party" ? "box" : "party";
+      const findTarget = (key) => {
+        const list = Array.isArray(nextData[key]) ? nextData[key] : null;
+        if (!list) return null;
+        if (ref?.uid) {
+          const uidIdx = list.findIndex((m) => m && typeof m === "object" && !Array.isArray(m) && m.uid === ref.uid);
+          return uidIdx >= 0 ? { key, list, idx: uidIdx } : null;
+        }
+        if (key === primaryKey && Number.isInteger(ref?.i) && ref.i >= 0 && ref.i < list.length && list[ref.i]) {
+          return { key, list, idx: ref.i };
+        }
+        return null;
+      };
+      const target = findTarget(primaryKey) ?? (ref?.uid ? findTarget(secondaryKey) : null);
+      if (!target) {
+        json(res, 404, { ok: false, text: "That Pokémon was not found in your save." });
+        return;
+      }
+
+      const rawMon = target.list[target.idx];
+      const updatedMon = Array.isArray(rawMon)
+        ? { national: rawMon[0], level: rawMon[1], ...patch }
+        : { ...rawMon, ...patch };
+      if (clearBeam) delete updatedMon.beam;
+      if (clearDura) delete updatedMon.dura;
+      target.list[target.idx] = updatedMon;
+
+      saves.set(saveKey, { ...save, data: nextData, rev, savedAt: Date.now() });
+      saveMap("saves", saves);
+
+      const resolvedRef = {
+        ...ref,
+        from: target.key,
+        i: target.idx,
+        ...(updatedMon.uid ? { uid: updatedMon.uid } : {}),
+      };
       const delta = {
         money: -cost,
         ...(Object.keys(itemsDelta).length ? { items: itemsDelta } : {}),
-        edit: [{ ref, mon: patch }],
-        mons: [{ uid: ref.uid, ...patch }],
+        edit: [{ ref: resolvedRef, mon: updatedMon }],
       };
       json(res, 200, { ok: true, id, why: "Silph Co.: a new ball", delta, rev });
       return;

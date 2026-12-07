@@ -347,6 +347,67 @@ try {
   const silph = await request("/api/silph", "POST", { char: charId, rev: 1, ref: { from: "party", i: 0 }, ball: "pokeBall" }, token);
   assert.equal(silph.status, 200);
   assert.equal(silph.body.delta.money, -500);
+  assert.equal(silph.body.delta.edit[0].mon.national, 25);
+  assert.equal(silph.body.delta.edit[0].mon.level, 5);
+  assert.equal(silph.body.delta.edit[0].mon.ball, "pokeBall");
+
+  // Silph own ball from save.data.bag + clear broken dura + beam set/clear + missing target 404
+  const silphKey = `${charId}:MAIN`;
+  const silphPrevSave = structuredClone(saves.get(silphKey));
+  const silphBaseSave = structuredClone(silphPrevSave);
+  silphBaseSave.data.party[0] = { uid: "mon_silph_1", national: 25, level: 12, dura: 0, ball: "pokeBall", moves: [84, 98] };
+  silphBaseSave.data.bag = { masterBall: 1 };
+  silphBaseSave.data.progress.money = 10000;
+  saves.set(silphKey, silphBaseSave);
+
+  const silphOwn = await request("/api/silph", "POST", {
+    char: charId,
+    rev: silphBaseSave.rev,
+    ref: { from: "party", i: 0, uid: "mon_silph_1" },
+    ball: "masterBall",
+    own: true,
+  }, token);
+  assert.equal(silphOwn.status, 200);
+  assert.equal(silphOwn.body.delta.money, -300);
+  assert.deepEqual(silphOwn.body.delta.items, { masterBall: -1 });
+  assert.equal(silphOwn.body.delta.edit[0].mon.national, 25);
+  assert.equal(silphOwn.body.delta.edit[0].mon.level, 12);
+  assert.equal(silphOwn.body.delta.edit[0].mon.ball, "masterBall");
+  assert.equal(silphOwn.body.delta.edit[0].mon.dura, undefined);
+  assert.deepEqual(silphOwn.body.delta.edit[0].mon.moves, [84, 98]);
+  assert.equal(saves.get(silphKey).data.bag.masterBall, undefined);
+
+  const silphBeam = await request("/api/silph", "POST", {
+    char: charId,
+    rev: silphOwn.body.rev,
+    ref: { from: "party", i: 0, uid: "mon_silph_1" },
+    beam: "ember",
+  }, token);
+  assert.equal(silphBeam.status, 200);
+  assert.equal(silphBeam.body.delta.money, -6000);
+  assert.equal(silphBeam.body.delta.edit[0].mon.beam, "ember");
+  assert.equal(silphBeam.body.delta.edit[0].mon.national, 25);
+
+  const silphBeamClear = await request("/api/silph", "POST", {
+    char: charId,
+    rev: silphBeam.body.rev,
+    ref: { from: "party", i: 0, uid: "mon_silph_1" },
+    beam: "",
+  }, token);
+  assert.equal(silphBeamClear.status, 200);
+  assert.equal(silphBeamClear.body.delta.money, -500);
+  assert.equal("beam" in silphBeamClear.body.delta.edit[0].mon, false);
+  assert.equal("beam" in saves.get(silphKey).data.party[0], false);
+
+  const silphMissing = await request("/api/silph", "POST", {
+    char: charId,
+    rev: silphBeamClear.body.rev,
+    ref: { from: "party", i: 0, uid: "nonexistent_uid" },
+    ball: "ultraBall",
+  }, token);
+  assert.equal(silphMissing.status, 404);
+  assert.equal(saves.get(silphKey).data.progress.money, 3200);
+  saves.set(silphKey, silphPrevSave);
 
   const slotSave = await request(`/api/save?char=${charId}`, "PUT", { slot: "ALT", baseRev: 0, data: { progress: { money: 77 } } }, token);
   assert.equal(slotSave.status, 200);

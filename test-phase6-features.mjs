@@ -308,6 +308,113 @@ async function run() {
   })).json();
   assert.strictEqual(afterBusinessPayment.data.progress.money, 200 + spentDays * activeJob.price, "Training fees should be paid to the home owner");
   console.log("✓ Housing leasing, layouts, and stations verified");
+
+  // 5b. Test full Home client protocol: take, cross -> layout/stations, station actions, kick, leave
+  const takeHomeSave = await (await fetch(`${BASE_URL}/api/save?char=${charA}&slot=MAIN`, {
+    headers: { Authorization: `Bearer ${tokenA}` },
+  })).json();
+  const takeRes = await sendAndWait(
+    wsA,
+    { t: "home", op: "take", home: "eterna-condominiums.1", fund: 100, rev: takeHomeSave.rev },
+    m => m.t === "home" && m.op === "mine" && m.leases?.some(lease => lease.home === "eterna-condominiums.1" && lease.fund === 100),
+  );
+  assert.strictEqual(takeRes.leases.find(l => l.home === "eterna-condominiums.1")?.rent, 64, "op: take should calculate real catalog rent");
+
+  const [enterLayout, enterStations] = await Promise.all([
+    waitForMessage(receivedA, wsA, m => m.t === "home" && m.op === "layout" && m.home === "eterna-condominiums.1"),
+    sendAndWait(
+      wsA,
+      { t: "cross", to: "room:eterna:6:101" },
+      m => m.t === "home" && m.op === "stations" && m.home === "eterna-condominiums.1",
+    ),
+  ]);
+  assert.ok(Array.isArray(enterLayout.layout), "Entering a home room must send home layout packet");
+  assert.ok(Array.isArray(enterStations.s?.rig), "Entering a home room must send home stations packet");
+
+  await sendAndWait(
+    wsB,
+    { t: "cross", to: "room:eterna:6:101" },
+    m => m.t === "home" && m.op === "stations" && m.home === "eterna-condominiums.1",
+  );
+
+  const saveForTrain = await (await fetch(`${BASE_URL}/api/save?char=${charA}&slot=MAIN`, {
+    headers: { Authorization: `Bearer ${tokenA}` },
+  })).json();
+  const traineeIdx = saveForTrain.data.party.findIndex(m => m.uid === "home-trainee");
+  const trainSet = await sendAndWait(
+    wsA,
+    {
+      t: "home",
+      op: "station",
+      act: "train",
+      home: "eterna-condominiums.1",
+      mon: { from: "party", i: traineeIdx, uid: "home-trainee", national: 1 },
+      stat: 2,
+      rev: saveForTrain.rev,
+    },
+    m => m.t === "home" && m.op === "stations" && m.home === "eterna-condominiums.1" && m.s?.rig?.length === 1,
+  );
+  assert.strictEqual(trainSet.s.rig[0].uid, "home-trainee");
+
+  const saveForUntrain = await (await fetch(`${BASE_URL}/api/save?char=${charA}&slot=MAIN`, {
+    headers: { Authorization: `Bearer ${tokenA}` },
+  })).json();
+  await sendAndWait(
+    wsA,
+    { t: "home", op: "station", act: "untrain", home: "eterna-condominiums.1", i: 0, uid: "home-trainee", rev: saveForUntrain.rev },
+    m => m.t === "home" && m.op === "stations" && m.home === "eterna-condominiums.1" && m.s?.rig?.length === 0,
+  );
+
+  const saveForShow = await (await fetch(`${BASE_URL}/api/save?char=${charA}&slot=MAIN`, {
+    headers: { Authorization: `Bearer ${tokenA}` },
+  })).json();
+  const showIdx = saveForShow.data.party.findIndex(m => m.uid === "home-trainee");
+  await sendAndWait(
+    wsA,
+    { t: "home", op: "station", act: "show", home: "eterna-condominiums.1", mon: { from: "party", i: showIdx, uid: "home-trainee" }, rev: saveForShow.rev },
+    m => m.t === "home" && m.op === "stations" && m.home === "eterna-condominiums.1" && m.s?.stands?.length === 1,
+  );
+  await sendAndWait(
+    wsA,
+    { t: "home", op: "station", act: "price", home: "eterna-condominiums.1", i: 0, uid: "home-trainee", price: 25 },
+    m => m.t === "home" && m.op === "stations" && m.home === "eterna-condominiums.1" && m.s?.stands?.[0]?.price === 25,
+  );
+
+  const saveB = await (await fetch(`${BASE_URL}/api/save?char=${charB}&slot=MAIN`, {
+    headers: { Authorization: `Bearer ${tokenB}` },
+  })).json();
+  const afterBuy = await sendAndWait(
+    wsB,
+    { t: "home", op: "station", act: "buy", home: "eterna-condominiums.1", i: 0, uid: "home-trainee", price: 25, rev: saveB.rev },
+    m => m.t === "home" && m.op === "stations" && m.home === "eterna-condominiums.1" && m.s?.stands?.length === 0 && m.s?.till === 25,
+  );
+  assert.strictEqual(afterBuy.s.till, 25, "Buying from display stand should credit owner till");
+
+  const saveForTill = await (await fetch(`${BASE_URL}/api/save?char=${charA}&slot=MAIN`, {
+    headers: { Authorization: `Bearer ${tokenA}` },
+  })).json();
+  await sendAndWait(
+    wsA,
+    { t: "home", op: "station", act: "till", home: "eterna-condominiums.1", rev: saveForTill.rev },
+    m => m.t === "home" && m.op === "stations" && m.home === "eterna-condominiums.1" && !m.s?.till,
+  );
+
+  wsA.send(JSON.stringify({ t: "home", op: "kick", home: "eterna-condominiums.1", to: charB }));
+  const kickedOut = await waitForMessage(receivedB, wsB, m => m.t === "home" && m.op === "out" && m.home === "eterna-condominiums.1");
+  assert.strictEqual(kickedOut.home, "eterna-condominiums.1", "Host kick should send home out packet to guest");
+
+  await Promise.all([
+    sendAndWait(wsA, { t: "cross", to: region }, m => m.t === "sky"),
+    sendAndWait(wsB, { t: "cross", to: region }, m => m.t === "sky"),
+  ]);
+  const leaveRes = await sendAndWait(
+    wsA,
+    { t: "home", op: "leave", home: "eterna-condominiums.1" },
+    m => m.t === "home" && m.op === "mine" && !m.leases?.some(lease => lease.home === "eterna-condominiums.1"),
+  );
+  assert.ok(!leaveRes.leases.some(l => l.home === "eterna-condominiums.1"), "op: leave should remove the home lease");
+  console.log("✓ Home rent/leave, room layout/stations, rig/stand/till stations, and kick verified");
+
   if (process.env.PHONE_TESTS_ONLY === "1") {
     wsA.close();
     wsB.close();

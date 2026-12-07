@@ -434,6 +434,7 @@ try {
     const genManifest = JSON.parse(fs.readFileSync(path.join(process.cwd(), "mods", "_generated", "build-manifest.json"), "utf8"));
     assert.match(String(genManifest.version || ""), /\+[a-f0-9]{8}$/);
     assert.match(String(genManifest.client || ""), /^[a-f0-9]{12}$/);
+    assert.ok(generatedGameText.includes("e===`weather`||e===`boats`"), "Phone go() must handle boats screen");
 
     // Verify battle recall -> pick switch target does not re-throw the recalled Pokémon
     {
