@@ -7,6 +7,7 @@ import { buildClientAssets } from "./build-client-assets.mjs";
 import { applyModPatches, composeModOverlays } from "./build-mod-overlays.mjs";
 import { buildPokemonForeverMod } from "./build-pokemon-forever-mod.mjs";
 import { buildRomAutoloadMod } from "./build-rom-autoload-mod.mjs";
+import { buildTerrainHealsAsset } from "./build-terrain-heals.mjs";
 import { canAccessLocalRomSource } from "./server/local-rom-access.js";
 import { resolveModOverride } from "./server/mods.js";
 
@@ -145,6 +146,28 @@ try {
   const sourceAssets = path.join(root, "client-source", "assets");
   fs.mkdirSync(assets, { recursive: true });
   fs.mkdirSync(sourceAssets, { recursive: true });
+
+  const terrainRoot = path.join(root, "terrain-cache");
+  const terrainAssets = path.join(terrainRoot, "assets");
+  fs.mkdirSync(terrainAssets, { recursive: true });
+  fs.mkdirSync(path.join(terrainRoot, "mods", "legacy-client-features"), { recursive: true });
+  fs.writeFileSync(path.join(terrainAssets, "names.js"), "export {};");
+  fs.writeFileSync(path.join(terrainAssets, "test.json"), JSON.stringify({ size: 1 }));
+  const terrainMapPath = path.join(terrainAssets, "world-test.json");
+  fs.writeFileSync(terrainMapPath, JSON.stringify({ h: [] }));
+  await buildTerrainHealsAsset(terrainRoot);
+  const terrainCachePath = path.join(terrainRoot, "mods", "legacy-client-features", "terrain-heals-cache.json");
+  const initialTerrainCache = fs.readFileSync(terrainCachePath, "utf8");
+  const initialTerrainSignature = JSON.parse(initialTerrainCache).regions.test.sig;
+  fs.writeFileSync(path.join(terrainAssets, "names.js"), "throw new Error('cache hit must not load client bundle');");
+  fs.utimesSync(terrainMapPath, new Date("2000-01-01T00:00:00Z"), new Date("2000-01-01T00:00:00Z"));
+  await buildTerrainHealsAsset(terrainRoot);
+  assert.equal(fs.readFileSync(terrainCachePath, "utf8"), initialTerrainCache, "map mtime-only changes should reuse cached terrain heals");
+  fs.writeFileSync(terrainMapPath, JSON.stringify({ h: [], revision: 1 }));
+  await buildTerrainHealsAsset(terrainRoot);
+  const updatedTerrainSignature = JSON.parse(fs.readFileSync(terrainCachePath, "utf8")).regions.test.sig;
+  assert.notEqual(updatedTerrainSignature, initialTerrainSignature, "changed map contents should invalidate terrain-heal cache");
+
   const sources = {
     "main-ABCDEFGH.js": 'import("./feature-IJKLMNOP.js"); import("./feature-QRSTUVWX.js");',
     "main-style-QRSTUVWX.css": 'body { background: url("./icon-YZabcdef.png"); }',
@@ -324,9 +347,15 @@ try {
     assert.match(genGame, /@keyframes pf-stale-in/);
     assert.match(genGame, /#stale\{top:max\(12px,env\(safe-area-inset-top\)\);left:50%;right:auto;bottom:auto;transform:translateX\(-50%\)/);
     assert.match(genGame, /\{"world-mt-silver":\[\[682,735,679,730\]\]\}/);
-    assert.ok(!genGame.includes("world-terrain-heals.json"), "terrain heals fetch should be disabled");
-    assert.equal(resolveModOverride("/assets/world-terrain-heals.json", process.cwd()), null);
-    assert.equal(fs.existsSync(path.join(process.cwd(), "mods", "_generated", "assets", "world-terrain-heals.json")), false);
+    assert.ok(genGame.includes("world-terrain-heals.json"), "terrain heals should be fetched by the patched client");
+    const terrainHealOverride = resolveModOverride("/assets/world-terrain-heals.json", process.cwd());
+    assert.equal(terrainHealOverride, path.join(process.cwd(), "mods", "legacy-client-features", "assets", "world-terrain-heals.json"));
+    assert.ok(fs.existsSync(terrainHealOverride), "terrain-heal asset should be generated for the mod override");
+    const terrainHealData = JSON.parse(fs.readFileSync(terrainHealOverride, "utf8"));
+    for (const region of ["world-pewter", "world-lavender"]) {
+      assert.ok(Array.isArray(terrainHealData[region]) && terrainHealData[region].length > 0 && terrainHealData[region].length % 2 === 0,
+        `Expected terrain corrections for ${region}`);
+    }
     const repoClientAssets = JSON.parse(fs.readFileSync(path.join(process.cwd(), "assets", "client-assets.json"), "utf8"));
     const aliasedJsonSet = new Set(Object.values(repoClientAssets.aliases));
     const strayAssetJsons = fs.readdirSync(path.join(process.cwd(), "assets"))

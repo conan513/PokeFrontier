@@ -2,6 +2,7 @@ node_modules/
 roms-source/
 client-source/
 mods/_generated/
+mods/legacy-client-features/terrain-heals-cache.json
 
 # Local TLS certificates and private keys
 certs/*.pem

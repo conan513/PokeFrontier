@@ -5,13 +5,40 @@ import path from "node:path";
 import { execFile } from "node:child_process";
 import { pathToFileURL } from "node:url";
 
-const ALGO_VERSION = 1;
+const ALGO_VERSION = 2;
 const DIRS = [[1, 0], [0, 1], [1, 1], [1, -1]];
 const CARDINALS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 
 function fileSig(filePath) {
-  const st = fs.statSync(filePath);
-  return `${st.size}:${Math.trunc(st.mtimeMs)}`;
+  return crypto.createHash("sha256").update(fs.readFileSync(filePath)).digest("hex");
+}
+
+function terrainBuilderExport(source) {
+  const declaration = source.match(/function ([\w$]+)\(e,t,n=\[\],r=\[\],i,a\)\{let [\w$]+=[\w$]+\(e\),[\w$]+=[\w$]+\.size,[\w$]+=[\w$]+\+1,\{h:[\w$]+,lift:[\w$]+\}=/);
+  if (!declaration) {
+    throw new Error("Could not locate the client terrain builder in assets/names.js");
+  }
+
+  const localName = declaration[1];
+  for (const match of source.matchAll(/export\{([^}]*)\}/g)) {
+    for (const binding of match[1].split(",")) {
+      const parts = binding.trim().split(/\s+as\s+/);
+      if (parts[0] === localName) return parts[1] ?? localName;
+    }
+  }
+  throw new Error(`Client terrain builder ${localName} is not exported from assets/names.js`);
+}
+
+async function loadTerrainBuilder(assetsDir) {
+  const namesPath = path.join(assetsDir, "names.js");
+  const source = fs.readFileSync(namesPath, "utf8");
+  const exportName = terrainBuilderExport(source);
+  const module = await import(pathToFileURL(namesPath).href);
+  const builder = module[exportName];
+  if (typeof builder !== "function") {
+    throw new Error(`Client terrain builder export ${exportName} is not a function`);
+  }
+  return builder;
 }
 
 function buildPathCorridor(raw, n) {
@@ -124,7 +151,7 @@ function hasAnySharpRidge(h, hasBaked, pathCorridor, n, sea) {
 /**
  * Computes smoothed vertex overrides for narrow two-sided road viaduct ridges
  * and sharp needle spires where baked `world-<region>.json` diverges above
- * the authored terrain (`Uy`).
+ * client-authored terrain heights.
  */
 export function healRegionTerrain(raw, baked, authoredHeight) {
   const n = raw.size + 1;
@@ -277,7 +304,7 @@ export function healRegionTerrain(raw, baked, authoredHeight) {
   return out;
 }
 
-async function computeSingleRegionDeltas(assetsDir, reg, Uy) {
+async function computeSingleRegionDeltas(assetsDir, reg) {
   const rawPath = path.join(assetsDir, `${reg}.json`);
   const bakedPath = path.join(assetsDir, `world-${reg}.json`);
   const raw = JSON.parse(fs.readFileSync(rawPath, "utf8"));
@@ -300,7 +327,8 @@ async function computeSingleRegionDeltas(assetsDir, reg, Uy) {
     const nbPath = lk.to ? path.join(assetsDir, `${lk.to}.json`) : null;
     if (nbPath && fs.existsSync(nbPath)) nb[lk.edge] = JSON.parse(fs.readFileSync(nbPath, "utf8"));
   }
-  const ah = Uy(raw, [], [], [], undefined, nb).height;
+  const terrainBuilder = await loadTerrainBuilder(assetsDir);
+  const ah = terrainBuilder(raw, [], [], [], undefined, nb).height;
   return healRegionTerrain(raw, baked, ah);
 }
 
@@ -367,9 +395,8 @@ export async function buildTerrainHealsAsset(projectRoot = process.cwd()) {
   }
 
   if (pending.length === 1) {
-    const mod = await import(pathToFileURL(path.join(assetsDir, "names.js")).href);
     const { reg, sig } = pending[0];
-    const deltas = await computeSingleRegionDeltas(assetsDir, reg, mod.Uy);
+    const deltas = await computeSingleRegionDeltas(assetsDir, reg);
     cache.regions[reg] = { sig, deltas };
     cacheDirty = true;
     if (deltas.length) {
@@ -414,8 +441,7 @@ if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === imp
   if (process.argv[2] === "--worker") {
     const projectRoot = process.argv[3];
     const reg = process.argv[4];
-    const mod = await import(pathToFileURL(path.join(projectRoot, "assets", "names.js")).href);
-    const deltas = await computeSingleRegionDeltas(path.join(projectRoot, "assets"), reg, mod.Uy);
+    const deltas = await computeSingleRegionDeltas(path.join(projectRoot, "assets"), reg);
     process.stdout.write(JSON.stringify(deltas));
   } else {
     const res = await buildTerrainHealsAsset();
