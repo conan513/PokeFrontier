@@ -12,7 +12,7 @@ import{i as e,r as t}from"./webstore.js";import{E as n,N as r,T as i}from"./src.
       <div class="intro">
       <h1 class="mark" aria-label="pokem.onl"><span>p</span><i class="pokeball" aria-hidden="true"></i><span>kem</span><span class="tld">.onl</span></h1>
       <p class="tag">${f(`landing.tag`,`A Pokémon world that is always online.`)}</p>
-      <p class="sub">${f(`landing.sub`,`Explore Kanto, Johto and the Sevii Islands alongside everyone else playing: catch wild Pokémon in the tall grass, battle in real time, ride and fly, and take on the Gyms and the League. Free, in your browser.`)}</p>
+      <p class="sub">${f(`landing.sub`,`Explore Kanto, Johto and the Sevii Islands alongside everyone else playing: catch wild Pokémon in the tall grass, battle in real time, ride and fly, and take on the Gyms and the League. Free, in your browser.`)}<small class="early">${f(`landing.early`,`The game is young and still changing: balance, rewards and features will shift as we tune it, and the changelog says what changed.`)}</small></p>
       ${h()}
       <div class="cta"><button type="button" class="play" data-play>${U}<span>${f(`landing.playNow`,`Play now`)}</span></button><a class="ghost" href="#news">${f(`landing.seeWhatsNew`,`See what’s new`)}</a></div>
       </div>

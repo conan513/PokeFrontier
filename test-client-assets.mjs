@@ -55,6 +55,7 @@ assert.ok(legacyManifest.patches.some((patch) => patch.find.includes("this.serve
 assert.match(legacyFullscreenSource, /requestFullscreen/);
 assert.match(legacyFullscreenSource, /fullscreenchange/);
 assert.ok(!legacyXpAsset.includes("grant(e,t){if(this.serverDecides||this.breed.isEgg(e))return;"));
+assert.ok(legacyXpAsset.includes("Math.round(t*this.held.expMul(e))"), "grant patch should preserve held-item XP bonuses");
 assert.ok(!legacyServerUrlAsset.includes("api.pokem.onl"));
 assert.ok(legacyServerUrlAsset.includes("var t=`https://91.146.159.189:8090`"));
 assert.match(legacySettingsAsset, /<em class="mark titan" title="\$\{[\w$]+\(`pokebox\.titanBenefit`/);
@@ -73,6 +74,7 @@ assert.ok(legacyGameAsset.includes("pokebox.crystalBenefit"));
 assert.ok(legacyGameAsset.includes("pokebox.shinyBenefit"));
 assert.ok(legacyGameAsset.includes("pokebox.strongBenefit"));
 assert.ok(legacyGameAsset.includes("pokebox.titanBenefit"));
+assert.match(legacyGameAsset, /pokebox\.slotLevel.*level:this\.lvStr\([\w$]+\)/);
 assert.ok(legacyGameAsset.includes("Rare alternate colouration. Purely visual"));
 assert.ok(legacyGameAsset.includes("grants +15% Max HP"));
 assert.ok(legacyGameAsset.includes("grants +60% Max HP"));

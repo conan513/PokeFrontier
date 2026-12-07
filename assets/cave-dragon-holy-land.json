@@ -7252,7 +7252,8 @@
     {
      "national": 372,
      "min": 63,
-     "max": 66
+     "max": 66,
+     "rare": 2
     }
    ],
    "titan": true

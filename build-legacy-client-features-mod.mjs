@@ -260,7 +260,7 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
       `title="\${${escFn}(${trFn}(\`${bodyKey}\`,\`${bodyDef}\`))}" data-tip-head="\${${escFn}(${trFn}(\`${headKey}\`,\`${headDef}\`))}" data-tip-kind="\${${escFn}(${trFn}(\`pokebox.markKind\`,\`Special Trait\`))}" data-tip-body="\${${escFn}(${trFn}(\`${bodyKey}\`,\`${bodyDef}\`))}"`;
     return `\${(()=>{let t=${tierFn}(e),d=[];return e.crystal&&d.push(\`<span class="dot crystal" ${mkTip("pokebox.crystal", "Crystal", "pokebox.crystalBenefit", crystalBenefitEn)}></span>\`),t===1&&d.push(\`<span class="dot strong" ${mkTip("pokebox.strong", "Strong", "pokebox.strongBenefit", strongBenefitEn)}></span>\`),t===2&&d.push(\`<span class="dot titan" ${mkTip("pokebox.titan", "Titan", "pokebox.titanBenefit", titanBenefitEn)}></span>\`),d.length?\`<span class="pkb-cdots">\${d.join(\`\`)}</span>\`:\`\`})()}${pokeboxCellDotMatch[0]}`;
   })();
-  const pokeboxSlotLvMatch = game.match(/([\w$]+)\(`pokebox\.slotLevel`,`Slot \{n\} · Lv\. \{level\}`,\{n:t\+1,level:e\.level\}\)/);
+  const pokeboxSlotLvMatch = game.match(/[\w$]+\(`pokebox\.slotLevel`,`Slot \{n\} · Lv\. \{level\}`,\{n:[\w$]+\+1,level:[\w$]+\.level\}\)/);
   const pokeboxSwapLvMatch = game.match(/<small>\$\{[\w$]+\([\w$]+\(`pokebox\.levelShort`,`Lv\. \{n\}`,\{n:e\.level\}\)\)\}\$\{typeof e\.item/);
   const pokeboxHostIctMatch = game.match(/var ([\w$]+)=\{species:e=>([\w$]+)\(e\),types:e=>([\w$]+)\.types\.get\(e\)\?\?\[\],eggGroups:/);
   const pokeboxViewerQctMatch = game.match(/([\w$]+)=new ([\w$]+)\(\{\.\.\.([\w$]+),menus:([\w$]+),/);
@@ -421,17 +421,20 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
   // Find whichever stable JS file holds `grant(e,t){if(this.serverDecides||this.breed.isEgg(e))return;`
   let grantAsset = null;
   let grantContent = "";
-  const grantFind = "grant(e,t){if(this.serverDecides||this.breed.isEgg(e))return;let n=Math.round(t*this.held.expMul(e));";
+  let grantFind = null;
+  const grantPattern = /grant\(e,t\)\{if\(this\.serverDecides\|\|this\.breed\.isEgg\(e\)\)return;let n=Math\.round\(t(?:\*this\.held\.expMul\(e\))?\);/;
   for (const name of fs.readdirSync(assetsDir)) {
     if (!name.endsWith(".js") || name.startsWith("world-") || name.startsWith("cave-")) continue;
     const content = fs.readFileSync(path.join(assetsDir, name), "utf8");
-    if (content.includes(grantFind)) {
+    const match = content.match(grantPattern);
+    if (match) {
       grantAsset = name;
       grantContent = content;
+      grantFind = match[0];
       break;
     }
   }
-  if (!grantAsset) {
+  if (!grantAsset || !grantFind) {
     throw new Error("Could not find grant() anchor in any assets/*.js file");
   }
   const xpGrantMatch = grantContent.match(/this\.grant\(([\w$]+),Math\.round\(([\w$]+)\*([\w$]+)\.league\)\)/);
@@ -1520,7 +1523,7 @@ em.mark[data-tip-head]{cursor:help}\`;document.head.appendChild(s)})();` +
       {
         asset: "game.js",
         find: pokeboxSlotLvMatch[0],
-        replace: `${pokeboxSlotLvMatch[1]}(\`pokebox.slotLevel\`,\`Slot {n} · Lv. {level}\`,{n:t+1,level:this.lvStr(e)})`,
+        replace: pokeboxSlotLvMatch[0].replace(/level:([\w$]+)\.level/, "level:this.lvStr($1)"),
         expected: 1,
       },
       {
