@@ -3,6 +3,7 @@ import http from "node:http";
 import { WebSocket, WebSocketServer } from "ws";
 import { setupWebSocket } from "./server/ws/index.js";
 import { characters, tokens } from "./server/state.js";
+import { requestListener } from "./server/routes/index.js";
 
 const suffix = `${Date.now()}_${Math.random().toString(36).slice(2)}`;
 const tokenA = `chat_test_${suffix}_a`;
@@ -16,7 +17,7 @@ tokens.set(tokenB, { username: usernameB });
 characters.set(charA.id, charA);
 characters.set(charB.id, charB);
 
-const server = http.createServer();
+const server = http.createServer(requestListener);
 const wss = new WebSocketServer({ noServer: true });
 setupWebSocket(server, wss);
 await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
@@ -46,7 +47,39 @@ function nextMessage(ws, predicate) {
 
 let clientA;
 let clientB;
+let ticketClient;
+let reusedTicketClient;
 try {
+  const unauthorizedJoin = await fetch(`http://127.0.0.1:${address.port}/api/join?to=chat`, {
+    headers: { authorization: `Bearer invalid_${suffix}` },
+  });
+  assert.equal(unauthorizedJoin.status, 401);
+
+  const joinResponse = await fetch(`http://127.0.0.1:${address.port}/api/join?to=chat&langs=am%2Chu`, {
+    headers: { authorization: `Bearer ${tokenA}` },
+  });
+  assert.equal(joinResponse.status, 200);
+  const join = await joinResponse.json();
+  assert.equal(typeof join.at, "string");
+  assert.equal(typeof join.ticket, "string");
+  const ticketUrl = new URL(join.at);
+  ticketUrl.searchParams.set("ticket", join.ticket);
+  ticketClient = new WebSocket(ticketUrl.href.replace(/^http/, "ws"), ["pmp"]);
+  const ticketLogPromise = nextMessage(ticketClient, (message) => message.t === "chatlog");
+  await new Promise((resolve, reject) => {
+    ticketClient.once("open", resolve);
+    ticketClient.once("error", reject);
+  });
+  assert.deepEqual((await ticketLogPromise).lines, []);
+
+  reusedTicketClient = new WebSocket(ticketUrl.href.replace(/^http/, "ws"), ["pmp"]);
+  const reusedTicketClose = await new Promise((resolve, reject) => {
+    reusedTicketClient.once("close", (code, reason) => resolve({ code, reason: reason.toString() }));
+    reusedTicketClient.once("error", reject);
+  });
+  assert.equal(reusedTicketClose.code, 4005);
+  assert.equal(reusedTicketClose.reason, "SignedOut");
+
   clientA = connect(tokenA);
   const firstLogPromise = nextMessage(clientA, (message) => message.t === "chatlog");
   await new Promise((resolve, reject) => {
@@ -89,6 +122,8 @@ try {
 } finally {
   clientA?.close();
   clientB?.close();
+  ticketClient?.close();
+  reusedTicketClient?.close();
   await new Promise((resolve) => setTimeout(resolve, 20));
   tokens.delete(tokenA);
   tokens.delete(tokenB);

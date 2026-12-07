@@ -11,6 +11,7 @@ import { handlePlayerRoutes } from "./player.js";
 import { handleWorldRoutes } from "./world.js";
 import { handleStaffRoutes } from "./staff.js";
 import { handleProviderRoutes } from "./providers.js";
+import { handleJoinRoute } from "./join.js";
 
 export async function api(req, res, url) {
   let body = null;
@@ -29,6 +30,8 @@ export async function api(req, res, url) {
   }
 
   if (await handleAuthRoutes(req, res, url, body) || res.writableEnded) return;
+
+  if (handleJoinRoute(req, res, url) || res.writableEnded) return;
 
   if (await handlePlayerRoutes(req, res, url, body) || res.writableEnded) return;
 

@@ -12,6 +12,7 @@ import { buildHomeDoorsList, buildHomeMarketPacket, buildHomeMineLeases, sendHom
 import { getClientBuildInfo } from "../routes/world.js";
 import { root } from "../config.js";
 import { isMaintenanceActive } from "../maintenance-mode.js";
+import { consumeJoinTicket } from "../join-tickets.js";
 
 let nextPlayerId = 1;
 const lineQueues = new Map();
@@ -104,13 +105,14 @@ export function setupWebSocket(server, wss) {
   });
 
   wss.on("connection", (ws, req, url) => {
+    const ticketToken = consumeJoinTicket(url.searchParams.get("ticket"), url.pathname);
+    const joinToken = ticketToken ?? extractWsToken(req);
     if (url.pathname === "/api/chat/socket") {
-      handleChatSocket(ws, req, url);
+      handleChatSocket(ws, url, joinToken);
       return;
     }
     if (url.pathname === "/api/line") {
-      const token = extractWsToken(req);
-      const account = tokens.get(token);
+      const account = tokens.get(joinToken);
       if (!account) {
         ws.close(4005, "SignedOut");
         return;
@@ -145,8 +147,7 @@ export function setupWebSocket(server, wss) {
     }
     if (url.pathname === "/api/presence") {
       const pCharId = url.searchParams.get("c") ?? "";
-      const pToken = extractWsToken(req);
-      const pAccount = tokens.get(pToken);
+      const pAccount = tokens.get(joinToken);
       const pChar = characters.get(pCharId);
       const entry = {
         ws,

@@ -125,11 +125,8 @@ function handleMessage(client, message) {
   sendChatLine(client, text, null, badge ? { st: badge } : {});
 }
 
-export function handleChatSocket(ws, req, url) {
-  const protocols = req.headers["sec-websocket-protocol"];
-  const protocolList = Array.isArray(protocols) ? protocols : String(protocols ?? "").split(",").map((value) => value.trim());
-  const tokenProtocol = protocolList.find((value) => value.startsWith("key."));
-  const account = tokens.get(tokenProtocol?.slice(4) ?? "");
+export function handleChatSocket(ws, url, token) {
+  const account = tokens.get(token);
   if (!account?.username) {
     ws.close(4005, "SignedOut");
     return;

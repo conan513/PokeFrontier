@@ -75,6 +75,7 @@ The server exposes:
 - `GET /api/map/players`
 - `GET /api/events`
 - `GET /api/tourneys`, `GET /api/tourney`
+- `GET /api/join?to=chat|line|presence` (authenticated, single-use WebSocket tickets)
 - `POST /api/match`
 - `GET /api/mail`, `POST /api/claim`
 - `GET /api/rp`, `POST /api/rp/buy`, `POST /api/rp/referrer`, `POST /api/rp/told`
@@ -92,7 +93,7 @@ The server exposes:
 - `WS /api/presence?c=<character-id>`
 - `WS /api/chat/socket?langs=<comma-separated-channels>`
 
-The WebSocket subprotocol is `pmp` plus `key.<token>`. The full client-derived URL and message-type inventories are in [protocol-http_paths.txt](protocol-http_paths.txt) and [protocol-manifest.json](protocol-manifest.json); these include candidate URL templates extracted from the minified client.
+Direct WebSocket connections use the `pmp` plus `key.<token>` subprotocol. `/api/join` provides short-lived, single-use tickets for chat, line, and presence connections. The full client-derived URL and message-type inventories are in [protocol-http_paths.txt](protocol-http_paths.txt) and [protocol-manifest.json](protocol-manifest.json); these include candidate URL templates extracted from the minified client.
 
 ## Current scope
 
