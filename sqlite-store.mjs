@@ -27,5 +27,9 @@ export class SqliteStore {
       .run(name, JSON.stringify(value));
   }
 
+  backup(destination) {
+    return this.db.backup(destination);
+  }
+
   close() { this.db.close(); }
 }

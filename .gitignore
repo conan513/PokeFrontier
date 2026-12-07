@@ -10,6 +10,7 @@ certs/*.pem
 # Runtime database and mutable local game state
 data/*.sqlite
 data/*.sqlite-*
+data/backups/
 data/*.json
 !data/gamecorner-prizes.json
 !data/item-sale.json
