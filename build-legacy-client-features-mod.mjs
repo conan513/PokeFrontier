@@ -31,7 +31,6 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
 
   const ogMatch = quests.match(/function ([\w$]+)\(e,t,n,r=!1\)\{let i=\[\];if\(!n\)return i;for\(let\[a,o\]of Object\.entries\(n\.items\?\?\{\}\)\)([\w$]+)\(a\)&&o&&\(r\|\|t\.add\(a,o\),i\.push\(\{kind:`item`,item:a,n:o\}\),a===`pokedex`&&e\.set\(`item\.pokedex`\)\);if\(n\.money\)\{let t=([\w$]+)\(n\.money,([\w$]+)\);r\|\|e\.pay\(t\),i\.push\(\{kind:`money`,n:t\}\)\}/);
   const questGiveMatch = quests.match(/n\.kind===`pokemon`&&!o&&this\.give\(\{national:n\.national,level:n\.level\}\)/);
-  const wsAgainMatch = quests.match(/again\(e,t\)\{let n=this\.byId\.get\(e\)\?\.repeat,r=Math\.floor\(Date\.now\(\)\/864e5\);return!n\|\|n===`once`\|\|t\.real===void 0\?!1:n===`daily`\?t\.real<r:Math\.floor\(\(t\.real\+3\)\/7\)<Math\.floor\(\(r\+3\)\/7\)\}/);
   const wsMarkWhereMatch = quests.match(/for\(let\{d:t\}of this\.offersFor\(e,!0\)\)if\(!([\w$]+)\(t\)\|\|!this\.needs\(t\)\.some\(e=>!e\.ok\)\)return\{kind:`!`,epic:\1\(t\)\};return null/);
   const wsBagAddMatch = quests.match(/add\(e,t=1\)\{t>0&&\(this\.counts\.set\(e,this\.real\(e\)\+t\),([\w$]+)\.note\(\{k:`item`,id:e,d:t,why:`game`\}\)\)\}/);
   const epicReportMatch = quests.match(/this\.onEpic\(\{op:`step`,quest:e\.id,stage:t\.id\}\)/);
@@ -65,7 +64,6 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
   const missingPre = Object.entries({
     ogMatch,
     questGiveMatch,
-    wsAgainMatch,
     wsMarkWhereMatch,
     wsBagAddMatch,
     epicReportMatch,
@@ -124,11 +122,6 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
   const moveRemindMatch = game.match(/remind:\(e,t,n,r\)=>([\w$]+)\(\)\?`away`:([\w$]+)\.fights\.on\?\(\2\.fights\.remind\(e,t,n,r\),!0\):!1/);
   const tradeEvoMatch = game.match(/ask:\(e,t(?:,n)?\)=>([\w$]+)\(\)\?`away`:([\w$]+)\.fights\.on\?\(\2\.fights\.trade\(e,t(?:,e=>\{e!==null&&n\(e\)\})?\),!0\):!1/);
   const supTabMatch = game.match(/,([\w$]+)\.addTab\(`supporter`,\(\)=>[\w$]+\(`supporter\.title`,`Supporter`\),e=>\{[\w$]+\?\.\(\),[\w$]+=[\w$]+\(e,[\w$]+,[\w$]+,\(\)=>[\w$]+\([\w$]+,`card`\)\)\},\(\)=>\{[\w$]+\?\.\(\),[\w$]+=null\}\)/);
-  const qmarkPalMatch = game.match(/([\w$]+)=\{gold:\{k:`#2b2433`,h:`#fff4b8`,f:`#ffd23c`,s:`#d8901c`\},epic:\{k:`#2a1018`,h:`#ffc08a`,f:`#ff6a2a`,s:`#b02a1a`\}\},([\w$]+)=new Map;function ([\w$]+)\(e,t\)\{let n=`\$\{e\}\$\{t\?`e`:`g`\}`/);
-  const qmarkPlaceMatch = game.match(/if\(!a\|\|a\.kind!==t\.kind\|\|a\.epic!==t\.epic\)\{a\?\.el\.remove\(\);let n=document\.createElement\(`div`\);n\.className=`qmark\$\{t\.epic\?` epic`:``\}`,n\.style\.backgroundImage=`url\(\$\{([\w$]+)\(t\.kind,t\.epic\)\}\)\$\{t\.epic\?`, radial-gradient\(closest-side, rgba\(255, 96, 32, 0\.6\), rgba\(255, 96, 32, 0\)\)`:``\}`,n\.style\.width=`\$\{([\w$]+)\[t\.kind\]\[0\]\.length\*([\w$]+)\}px`,n\.style\.height=`\$\{\(\2\[t\.kind\]\.length\+1\)\*\3\}px`,this\.layer\.appendChild\(n\),this\.shown\.set\(e,a=\{el:n,kind:t\.kind,epic:t\.epic,/);
-  const o1eMatch = game.match(/function ([\w$]+)\(\)\{((?:[\w$]+\(\),)+)([\w$]+)\.ensureFamily\(([\w$]+)\.party\.length>0\)/);
-  const npcLookupMatch = game.match(/(?:await ([\w$]+)\(n\)|\(await ([\w$]+)\(\)\)\.get\(n\)),i=r\?void 0:\(await ([\w$]+)\(\)\)\.get\(n\),a=r\?\.region\?\?i\?\.region,o=a\?await ([\w$]+)\(a\):null,s=i&&o\?\.buildings\?\.find\(e=>e\.name===i\.house\),c=s&&([\w$]+)\(s\)/);
-  const mapObjMatch = game.match(/([\w$]+)\.clearMarkers\(`quest`\)/);
   const noticeFnMatch = game.match(/function ([\w$]+)\(e\)\{if\(([\w$]+)\.active\)\{\2\.after\(\(\)=>\1\(e\)\);return\}let t=document\.getElementById\(`notice`\)/);
   const pcMoveMatch = game.match(/ask:e=>([\w$]+)\.inChannel\(\)\?([\w$]+)\.askPc\(\{op:`move`,moves:e\}\):null/);
   const heldAskMatch = game.match(/,ask:\(e,t\)=>\{let n=[\w$]+\(\)\[[\w$]+\.party\.indexOf\(e\)\]\?\.uid;return [\s\S]*?\}(?=,popup:)/);
@@ -375,8 +368,7 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
     duelReadyMatch, duelClassMatch, duelWhistleMatch, duelTrainerSetupMatch, duelClearMatch, duelBeginMatch,
     spawnOfMatch, vecCamMatch, ballThrowMatch, ballWheelMatch, ballIconMatch, useItemMatch, reviveUseGateMatch, takeHeldMatch,
     foragePartyMatch, cookMatch, evolveWaitMatch, momSuppliesMatch, moveRemindMatch, tradeEvoMatch,
-    supBtnMatch, wsAgainMatch, wsMarkWhereMatch,
-    qmarkPalMatch, qmarkPlaceMatch, o1eMatch, npcLookupMatch, mapObjMatch, noticeFnMatch,
+    supBtnMatch, wsMarkWhereMatch, noticeFnMatch,
     pcMoveMatch, heldAskMatch, pcHoldBoxMatch, pcMarkMatch, pcLockMatch, partyRenameMatch, pcBankInMatch, pcBankOutMatch,
     pcBankInReplacement: pcBankInReplacement && pcBankInReplacement !== pcBankInMatch?.[0],
     pcBankOutReplacement: pcBankOutReplacement && pcBankOutReplacement !== pcBankOutMatch?.[0],
@@ -442,17 +434,8 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
     throw new Error(`Could not find XP grant anchor in ${grantAsset}`);
   }
 
-  const dxFn = npcLookupMatch[1] ?? npcLookupMatch[2];
-  const dxTakesId = Boolean(npcLookupMatch[1]);
-  const [, , , fxFn, uxFn, yiFn] = npcLookupMatch;
-  const mapObjVar = mapObjMatch[1];
-  const [, noticeFn, modalObj] = noticeFnMatch;
-
+  const [, noticeFn] = noticeFnMatch;
   const i18nFn = evoCaptionMatch[2];
-  const dailyQuestHelper =
-    `var legacyDailyNpcCache=null,legacyDailyLastKey=\`\`,legacyDailyNotifiedDay=-1,legacyDailyBusy=!1;` +
-    `function legacyDailyHash(s){let h=2166136261;for(let i=0;i<s.length;i++)h=(h^s.charCodeAt(i))*16777619>>>0;return h}` +
-    `async function syncLegacyDailySideQuests(){if(legacyDailyBusy||typeof ${questHubVar}===\`undefined\`||!${questHubVar}?.book||!${questHubVar}?.progress||typeof ${mapObjVar}===\`undefined\`)return;let b=${questHubVar}.book,p=${questHubVar}.progress,k=\`\${b.day}:\${p.version}\`;if(k===legacyDailyLastKey)return;legacyDailyBusy=!0;try{if(!legacyDailyNpcCache){let f=await ${fxFn}(),d=${dxTakesId ? "new Map" : `await ${dxFn}()`};legacyDailyNpcCache={d,f}}let{d,f}=legacyDailyNpcCache,byReg=new Map;for(let q of b.defs){if(q.kind!==\`side\`||q.folded||q.board||!q.giver)continue;let st=p.quests.get(q.id);if(!st?.done||(st.at??-1)>=b.day)continue;${dxTakesId ? `let npc=d.get(q.giver);if(npc===void 0&&!f.has(q.giver)){npc=(await ${dxFn}(q.giver))??null;d.set(q.giver,npc)}let inHouse=!npc;npc??=f.get(q.giver);` : `let npc=d.get(q.giver)??f.get(q.giver),inHouse=!d.has(q.giver);`}let reg=npc?.region;if(!reg)continue;if(!byReg.has(reg))byReg.set(reg,[]);byReg.get(reg).push({q,npc,inHouse})}let next=new Set,picks=[];for(let[reg,list]of byReg){list.sort((a,c)=>a.q.id.localeCompare(c.q.id));let idx=(legacyDailyHash(\`\${b.day}:\${reg}\`)>>>0)%list.length;let pick=list[idx];next.add(pick.q.id);picks.push({reg,...pick})}let prev=b.dailyRepeats;let changed=!prev||prev.size!==next.size||[...next].some(x=>!prev.has(x));b.dailyRepeats=next;if(changed)b.freshMarks();${mapObjVar}.clearMarkers(\`duty\`);let regCache=new Map;for(let it of picks){let x=it.npc.at?.[0],z0=it.npc.at?.[1];if(it.inHouse){let wd=regCache.get(it.reg)??await ${uxFn}(it.reg).catch(()=>null);regCache.set(it.reg,wd);let bd=wd?.buildings?.find(e=>e.name===it.npc.house),pt=bd&&${yiFn}(bd);x=pt?pt.x:bd?.x;z0=pt?pt.z:bd?.z}if(typeof x===\`number\`&&typeof z0===\`number\`)${mapObjVar}.addMarker(\`duty\`,x,z0,it.q.title,{region:it.reg,always:!0,rim:!0})}if(picks.length&&legacyDailyNotifiedDay!==b.day&&typeof ${modalObj}!==\`undefined\`&&!${modalObj}.active){legacyDailyNotifiedDay=b.day;let cur=${placeVar}?.region,local=picks.find(x=>x.reg===cur)??picks[0],hu=${i18nFn}(\`journal.done\`,\`Done\`)===\`Kész\`;${noticeFn}(hu?\`Napi segítségkérés: \${local.q.title} — kék ! jelzi a térképen!\`:\`Daily help request: \${local.q.title} — marked with a blue ! on the map!\`)}legacyDailyLastKey=k}catch{}finally{legacyDailyBusy=!1}}`;
 
   const helperCode =
     `(()=>{let s=document.createElement("style");s.textContent=
@@ -491,7 +474,6 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
 .pk .pkb-cell .dot.titan{background:#d89614;box-shadow:0 0 0 1.5px #fff3cf}
 em.mark.crystal{color:#2f8fcc;font-style:normal}
 em.mark[data-tip-head]{cursor:help}\`;document.head.appendChild(s)})();` +
-    dailyQuestHelper +
     `var __pfAutoBattle=!1,__pfAutoLast=0,__pfAutoPtr=-1,__pfAutoSlot=new Map,__pfAutoAt=new Map;` +
     `var legacyAutoBattleBtn=Object.assign(document.createElement(\`button\`),{type:\`button\`});` +
     `legacyAutoBattleBtn.dataset.auto=\`1\`;` +
@@ -783,42 +765,6 @@ em.mark[data-tip-head]{cursor:help}\`;document.head.appendChild(s)})();` +
         asset: "quests.js",
         find: questGiveMatch[0],
         replace: "n.kind===`pokemon`&&this.give({national:n.national,level:n.level})",
-        expected: 1,
-      },
-      {
-        asset: "quests.js",
-        find: wsAgainMatch[0],
-        replace: `again(e,t){if(this.dailyRepeats?.has(e)&&(t.at??-1)<this.day)return!0;let n=this.byId.get(e)?.repeat,r=Math\.floor(Date\.now()/864e5);return!n||n===\`once\`||t\.real===void 0?!1:n===\`daily\`?t\.real<r:Math\.floor\(\(t\.real\+3\)\/7\)<Math\.floor\(\(r\+3\)\/7\)\}`,
-        expected: 1,
-      },
-      {
-        asset: "quests.js",
-        find: wsMarkWhereMatch[0],
-        replace: `let _dm=null;for(let{d:t}of this.offersFor\(e,!0\))if(!${wsMarkWhereMatch[1]}(t)||!this.needs(t).some(e=>!e.ok)){let _m={kind:\`!\`,epic:${wsMarkWhereMatch[1]}(t),daily:!!this.dailyRepeats?.has(t.id)};if(!_m.daily)return _m;_dm??=_m}return _dm`,
-        expected: 1,
-      },
-      {
-        asset: "game.js",
-        find: qmarkPalMatch[0],
-        replace: `${qmarkPalMatch[1]}={gold:{k:\`#2b2433\`,h:\`#fff4b8\`,f:\`#ffd23c\`,s:\`#d8901c\`},epic:{k:\`#2a1018\`,h:\`#ffc08a\`,f:\`#ff6a2a\`,s:\`#b02a1a\`},daily:{k:\`#0a1c38\`,h:\`#b8ebff\`,f:\`#38a8ff\`,s:\`#1464b8\`}},${qmarkPalMatch[2]}=new Map;function ${qmarkPalMatch[3]}(e,t,d=!1){let n=\`\${e}\${t?\`e\`:d?\`daily\`:\`g\`}\``,
-        expected: 1,
-      },
-      {
-        asset: "game.js",
-        find: `a=${qmarkPalMatch[1]}[t?\`epic\`:\`gold\`]`,
-        replace: `a=${qmarkPalMatch[1]}[t?\`epic\`:d?\`daily\`:\`gold\`]`,
-        expected: 1,
-      },
-      {
-        asset: "game.js",
-        find: qmarkPlaceMatch[0],
-        replace: `if(!a||a.kind!==t.kind||a.epic!==t.epic||a.daily!==!!t.daily){a?.el.remove();let n=document.createElement(\`div\`);n.className=\`qmark\${t.epic?\` epic\`:\`\`}\${t.daily?\` daily\`:\`\`}\`,n.style.backgroundImage=\`url(\${${qmarkPlaceMatch[1]}(t.kind,t.epic,!!t.daily)})\${t.epic?\`, radial-gradient(closest-side, rgba(255, 96, 32, 0.6), rgba(255, 96, 32, 0))\`:t.daily?\`, radial-gradient(closest-side, rgba(56, 168, 255, 0.55), rgba(56, 168, 255, 0))\`:\`\`}\`,n.style.width=\`\${${qmarkPlaceMatch[2]}[t.kind][0].length*${qmarkPlaceMatch[3]}}px\`,n.style.height=\`\${(${qmarkPlaceMatch[2]}[t.kind].length+1)*${qmarkPlaceMatch[3]}}px\`,this.layer.appendChild(n),this.shown.set(e,a={el:n,kind:t.kind,epic:t.epic,daily:!!t.daily,`,
-        expected: 1,
-      },
-      {
-        asset: "game.js",
-        find: o1eMatch[0],
-        replace: `function ${o1eMatch[1]}(){${o1eMatch[2]}syncLegacyDailySideQuests(),${o1eMatch[3]}.ensureFamily(${o1eMatch[4]}.party.length>0)`,
         expected: 1,
       },
       {

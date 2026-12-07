@@ -100,7 +100,7 @@ assert.match(legacyGameAsset, /\.update\([\w$]+,(?:[\w$]+\.size\?\[\]:)?\[0,\.\.
 assert.ok(!legacyGameAsset.includes(".get(`foeHpBar`)"));
 assert.match(legacyGameAsset, /r\.fill\.style\.background=a/);
 const hpOverlayStart = legacyGameAsset.indexOf("function updateBattleHpOverlay");
-const hpOverlayEnd = legacyGameAsset.indexOf("function legacyDailyHash", hpOverlayStart);
+const hpOverlayEnd = legacyGameAsset.indexOf("var __pfAutoBattle", hpOverlayStart);
 const hpOverlay = legacyGameAsset.slice(hpOverlayStart, hpOverlayEnd);
 assert.match(hpOverlay, /#ef5350/);
 assert.match(hpOverlay, /#4da3ff/);
@@ -109,7 +109,9 @@ assert.ok(!hpOverlay.includes("#50c878"));
 assert.ok(!hpOverlay.includes("#f5c542"));
 assert.match(legacyGameAsset, /function [\w$]+\(e,t\)\{let n=[\w$]+\(e\);if\(!1\)/);
 assert.ok(legacyGameAsset.includes('#btn-ball .pball[data-ball="greatBall"]'));
-assert.ok(legacyGameAsset.includes("syncLegacyDailySideQuests"));
+assert.ok(!legacyGameAsset.includes("syncLegacyDailySideQuests"));
+assert.ok(!legacyGameAsset.includes("legacyDailyHash"));
+assert.ok(!legacyGameAsset.includes("dailyRepeats"));
 assert.ok(!legacyGameAsset.includes("syncLegacyBattleWilds"));
 assert.ok(!legacyGameAsset.includes("syncLegacyPartyWilds"));
 assert.ok(!legacyGameAsset.includes("legacyPartyWildIds"));
@@ -504,23 +506,23 @@ try {
         [iwVar]: -1,
         [muVar]: { is: () => false },
         [buFn]: (on, id = -1) => { ctx[cuVar] = on; ctx[fuVar] = on ? id : -1; },
-        [tetFn]: () => {},
+        [tetFn]: () => { },
         [detFn]: () => "open",
         [jwClearFn]: () => { ctx[rwVar] = null; ctx[awVar] = false; },
         [mwFn]: (mon, spot) => { sent.push({ mon, spot: spot ? { x: spot.x, z: spot.z } : null }); ctx[wVar].inBall[mon] = 0; },
         [qFn]: (id) => `Mon${id}`,
         [jFn]: (msg) => toasts.push(msg),
         [i18nFn]: (_k, def) => def,
-        [djFn]: () => {},
-        [awFn]: () => {},
-        [rgFn]: () => {},
-        [k7Fn]: () => {},
-        [b7Fn]: () => {},
-        [klFn]: () => {},
+        [djFn]: () => { },
+        [awFn]: () => { },
+        [rgFn]: () => { },
+        [k7Fn]: () => { },
+        [b7Fn]: () => { },
+        [klFn]: () => { },
         z: {},
         [a1Var]: null,
         [ustFn]: () => "",
-        [p1Fn]: () => {},
+        [p1Fn]: () => { },
       };
       vm.runInNewContext(`${eetSrc}\n${zwSrc}`, ctx);
 
