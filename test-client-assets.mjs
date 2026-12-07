@@ -89,8 +89,8 @@ assert.match(legacyGameAsset, /toLocaleString\([\w$]+,\{year:`numeric`,month:`sh
 assert.match(legacyGameAsset, /menus\.hatchedOn/);
 assert.match(legacyGameAsset, /menus\.evolvedOn/);
 assert.match(legacyGameAsset, /![\w$]+\(e\)\|\|![\w$]+\(\)\|\|![\w$]+\.fights\.on\?!1:/);
-assert.match(legacyGameAsset, /ready:\(e,t\)=>G\.sendDuel\(\{op:`ready`,id:e,team:t,mods:R\.skills\.mods\?\?\{\}\}\)/);
-assert.match(legacyGameAsset, /G\.commit\(\)\.then\(o=>o===null\?t\?\.\(A\(`works\.noSave`/);
+assert.match(legacyGameAsset, /ready:\(e,t\)=>[\w$]+\.sendDuel\(\{op:`ready`,id:e,team:t,mods:[\w$]+\.skills\.mods\?\?\{\}\}\)/);
+assert.match(legacyGameAsset, /[\w$]+\.commit\(\)\.then\(o=>o===null\?t\?\.\([\w$]+\(`works\.noSave`/);
 assert.match(legacyGameAsset, /sendPc\(\{op:`bank`,n:r,rev:o\}/);
 assert.match(legacyGameAsset, /sendPc\(\{op:`unbank`,n:r,rev:o\}/);
 assert.match(legacyGameAsset, /this\.foeMods=e\.mods\?\?null/);

@@ -1089,8 +1089,7 @@
    "day": [
     {
      "at": 0,
-     "to": "sunny-rt37",
-     "in": true
+     "to": "sunny-rt37"
     },
     {
      "at": 8,
@@ -1102,12 +1101,12 @@
     },
     {
      "at": 19,
-     "to": "sunny-rt37",
-     "in": true
+     "to": "sunny-rt37"
     }
    ],
    "talk": [
-    "Sunday! That's me, Sunny. Did you meet all my brothers and sisters? Monica, Tuscany, Wesley, Arthur, Frieda and Santos?", "[happy] If you found all of them, you're a better finder than Mum. She always loses Arthur."
+    "Sunday! That's me, Sunny. Did you meet all my brothers and sisters? Monica, Tuscany, Wesley, Arthur, Frieda and Santos?",
+    "[happy] If you found all of them, you're a better finder than Mum. She always loses Arthur."
    ],
    "say": [
     "Sunday again. My favourite."
@@ -1157,7 +1156,10 @@
   {
    "name": "Baker Mei",
    "look": "woman-apron",
-   "home": "th5-door",
+   "home": [
+    510.1,
+    502.8
+   ],
    "day": [
     {
      "at": 6,
@@ -1313,7 +1315,10 @@
   {
    "name": "Milkman Gen",
    "look": "man-orange-shirt",
-   "home": "th14-door",
+   "home": [
+    510.1,
+    502.8
+   ],
    "day": [
     {
      "at": 5,
@@ -1349,7 +1354,10 @@
   {
    "name": "Jogger Saki",
    "look": "woman-grey-orange",
-   "home": "th27-door",
+   "home": [
+    553.1,
+    568.3
+   ],
    "day": [
     {
      "at": 6,
@@ -1390,7 +1398,10 @@
   {
    "name": "Tourist Mr. Haga",
    "look": "man-brown-suit",
-   "home": "th10-door",
+   "home": [
+    425.6,
+    567.8
+   ],
    "day": [
     {
      "at": 9,
@@ -1540,7 +1551,10 @@
   {
    "name": "Mother Tsuru",
    "look": "woman-brown",
-   "home": "bc4-door",
+   "home": [
+    261.3,
+    669.5
+   ],
    "day": [
     {
      "at": 8,
@@ -1576,7 +1590,10 @@
   {
    "name": "Fishmonger Ryu",
    "look": "man-red-vest",
-   "home": "bc2-door",
+   "home": [
+    149.5,
+    619.4
+   ],
    "day": [
     {
      "at": 6,
@@ -1884,8 +1901,8 @@
    "id": "goldenrod-yuki-barber",
    "look": "girl-ponytail",
    "home": [
-    406,
-    594
+    425.6,
+    567.8
    ],
    "day": [
     {
@@ -1926,8 +1943,8 @@
    "id": "goldenrod-ise-lucky",
    "look": "man-brown-suit",
    "home": [
-    477.5,
-    485
+    510.1,
+    502.8
    ],
    "day": [
     {
@@ -1968,8 +1985,8 @@
    "id": "goldenrod-kouta-trains",
    "look": "boy-blond",
    "home": [
-    625,
-    485
+    630.6,
+    506.8
    ],
    "day": [
     {
@@ -2010,8 +2027,8 @@
    "id": "goldenrod-mana-cyclist",
    "look": "woman-blue-ponytail",
    "home": [
-    395,
-    485
+    422.2,
+    452.8
    ],
    "day": [
     {
@@ -2115,7 +2132,10 @@
     },
     {
      "at": 20,
-     "to": "home"
+     "to": [
+      631,
+      635
+     ]
     }
    ],
    "talk": [
@@ -2136,8 +2156,8 @@
    "id": "goldenrod-hoshino-prizes",
    "look": "man-dark-suit",
    "home": [
-    427,
-    485
+    422.2,
+    452.8
    ],
    "day": [
     {
@@ -2178,8 +2198,8 @@
    "id": "goldenrod-momoko-gym",
    "look": "woman-pink-dress",
    "home": [
-    452,
-    485
+    422.2,
+    452.8
    ],
    "day": [
     {
@@ -2220,8 +2240,8 @@
    "id": "goldenrod-nakano",
    "look": "old-woman",
    "home": [
-    504,
-    485
+    510.1,
+    502.8
    ],
    "day": [
     {
@@ -2304,8 +2324,8 @@
    "id": "goldenrod-joji-busker",
    "look": "man-green-jacket",
    "home": [
-    379,
-    594
+    425.6,
+    567.8
    ],
    "day": [
     {
@@ -2360,7 +2380,10 @@
     },
     {
      "at": 21,
-     "to": "home"
+     "to": [
+      205.5,
+      193.5
+     ]
     }
    ],
    "talk": [
@@ -2393,7 +2416,10 @@
     },
     {
      "at": 21,
-     "to": "home"
+     "to": [
+      983.5,
+      300.5
+     ]
     }
    ],
    "talk": [

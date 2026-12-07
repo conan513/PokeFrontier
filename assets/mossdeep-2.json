@@ -521,7 +521,10 @@
    "name": "Camp cook Gonzo",
    "id": "muscle-cook-gonzo",
    "look": "man-orange-shirt",
-   "home": "camp-door",
+   "home": [
+    243.9,
+    168
+   ],
    "day": [
     {
      "at": 6,
@@ -996,7 +999,10 @@
     },
     {
      "at": 20,
-     "to": "home"
+     "to": [
+      435.1,
+      213.4
+     ]
     }
    ],
    "talk": [
@@ -1941,8 +1947,8 @@
    "id": "larousse-kenta",
    "look": "boy-blueshirt",
    "home": [
-    611,
-    175
+    619.1,
+    209.5
    ],
    "day": [
     {

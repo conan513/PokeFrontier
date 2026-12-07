@@ -54,7 +54,7 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
   const awBasketRenderMatch = aw.match(/let d=t\?Math\.max\(0,this\.eyeY-r\):0,f=t\?d\*7:0,p=t\?2\*Math\.atan\(1\/[\w$]+\)\*180\/[\w$]+:90;this\.camB\.fov!==p&&\(this\.camB\.fov=p,this\.camB\.updateProjectionMatrix\(\)\),this\.camB\.position\.set\(i\.x,this\.eyeY\+f,i\.z\),this\.camB\.up\.set\(Math\.cos\(this\.eyeA\),0,Math\.sin\(this\.eyeA\)\),this\.camB\.lookAt\(i\.x,this\.eyeY-10,i\.z\),this\.h\.outside\(this\.below,this\.camB,a,i\.x,i\.z,this\.extra\)\}else this\.plan&&this\.throughPanes\(this\.plan,i\.x,l-([\w$]+),i\.z,u,d,a\);if\(this\.flip\+\+,this\.hasDeck\)/);
 
   const battleMatch = game.match(/function ([\w$]+)\(\)\{let e=!!([\w$]+)\.formal\?\.duel;/);
-  const duelReadyMatch = game.match(/ready:\(e,t\)=>G\.sendDuel\(\{op:`ready`,id:e,team:t\}\)/);
+  const duelReadyMatch = game.match(/ready:\(e,t\)=>([\w$]+)\.sendDuel\(\{op:`ready`,id:e,team:t\}\)/);
   const duelClassMatch = game.match(/([\w$]+)=class\{host;d=null;w=null;trainer=-1;char=``;mons=new Map/);
   const duelWhistleMatch = game.match(/let t=this\.host\.world\(\),n=this\.d,r=\(e\.team\?\?\[\]\)/);
   const duelTrainerSetupMatch = game.match(/this\.char=i\.char\),this\.put\(this\.trainer,a\.a\[0\],a\.a\[1\],a\.a\[3\],a\.vx,a\.vz,e\)/);
@@ -95,9 +95,10 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
   const memoEvolutionEventMatch = game.match(/([\w$]+)\.party\.includes\(([\w$]+)\.actor\)&&([\w$]+)\.note\(\{k:`evolve`,uid:([\w$]+)\.of\(\2\.actor\),to:([\w$]+)\}\),/);
   const memoHatchEventMatch = game.match(/e\.power===1&&e\.actor!==void 0&&([\w$]+)\.note\(\{k:`level`,uid:([\w$]+)\.of\(e\.actor\),to:([\w$]+)\.level\[e\.actor\]\}\)/);
   const memoDateMatch = game.match(/e\.metOn\?new Date\(e\.metOn\)\.toLocaleDateString\(([\w$]+),\{year:`numeric`,month:`short`,day:`numeric`\}\):``/);
-  const memoDateRowMatch = "${a?`<dt>${A(`menus.date`,`Date`)}</dt><dd>${a}</dd>`:``}";
-  const memoTimestampRows = "${e.hatchedOn?`<dt>${A(`menus.hatchedOn`,`Hatched`)}</dt><dd>${new Date(e.hatchedOn).toLocaleString(MEMO_LOCALE,{year:`numeric`,month:`short`,day:`numeric`,hour:`numeric`,minute:`2-digit`})}</dd>`:``}${e.evolvedOn?`<dt>${A(`menus.evolvedOn`,`Evolved`)}</dt><dd>${new Date(e.evolvedOn).toLocaleString(MEMO_LOCALE,{year:`numeric`,month:`short`,day:`numeric`,hour:`numeric`,minute:`2-digit`})}</dd>`:``}"
-    .replaceAll("MEMO_LOCALE", memoDateMatch?.[1] ?? "undefined");
+  const memoDateRowMatch = game.match(/\$\{([\w$]+)\?`<dt>\$\{([\w$]+)\(`menus\.date`,`Date`\)\}<\/dt><dd>\$\{\1\}<\/dd>`:``\}/);
+  const memoTimestampRows = "${e.hatchedOn?`<dt>${MEMO_I18N(`menus.hatchedOn`,`Hatched`)}</dt><dd>${new Date(e.hatchedOn).toLocaleString(MEMO_LOCALE,{year:`numeric`,month:`short`,day:`numeric`,hour:`numeric`,minute:`2-digit`})}</dd>`:``}${e.evolvedOn?`<dt>${MEMO_I18N(`menus.evolvedOn`,`Evolved`)}</dt><dd>${new Date(e.evolvedOn).toLocaleString(MEMO_LOCALE,{year:`numeric`,month:`short`,day:`numeric`,hour:`numeric`,minute:`2-digit`})}</dd>`:``}"
+    .replaceAll("MEMO_LOCALE", memoDateMatch?.[1] ?? "undefined")
+    .replaceAll("MEMO_I18N", memoDateRowMatch?.[2] ?? "A");
 
   const onlineGateMatch = game.match(/playsOnline\(\)\{return this\.cloud&&!this\.touring\}touring=!1;soloTour\(e\)\{e!==this\.touring&&\(this\.touring=e,e\?this\.disconnect\(`offline`\):this\.retryAt=0\)\}get onTour\(\)\{return this\.touring\}meansOnline\(e=!1\)\{return this\.shared&&!!this\.session&&this\.retryAt!==1\/0&&\(e\|\|!this\.touring\)\}wildsDue\(e\)\{return this\.touring\?!0:this\.playsOnline\(\)\}/);
   const realCareMatch = game.match(/this\.playsOnline\(\)\?Promise\.resolve\(\{why:`away`,text:this\.meansOnline\(\)\?[\w$]+\(`main\.reconnecting`/);
@@ -131,13 +132,14 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
   const partyRenameMatch = game.match(/return [\w$]+\(\)\?[\w$]+\([\w$]+\.of\(e\),r\):\((r\?[\w$]+\.nick\.set\(e,r\):[\w$]+\.nick\.delete\(e\),[\w$]+\(\),[\w$]+\(\),null)\)/);
   const pcBankInMatch = game.match(/if\(([\w$]+)\.inChannel\(\)\)return \1\.pcBusy\(\)\?\(t\?\.\([\w$]+\(`main\.moveOnItsWay`,`The last move is still settling: one moment\.`\),0\),0\):\(\1\.sendPc\(\{op:`bank`,n:r\},e=>t\?\.\(e,e\?0:r\)\),r\);(let a=n\.bankIn\(r\))/);
   const pcBankOutMatch = game.match(/if\(([\w$]+)\.inChannel\(\)\)return \1\.pcBusy\(\)\?\(t\?\.\([\w$]+\(`main\.moveOnItsWay`,`The last move is still settling: one moment\.`\),0\),0\):\(\1\.sendPc\(\{op:`unbank`,n:r\},e=>t\?\.\(e,e\?0:r\)\),r\);(let a=n\.bankOut\(r\))/);
+  const memoI18nFn = memoDateRowMatch?.[2] ?? "A";
   const pcBankInReplacement = pcBankInMatch?.[0].replace(
     `${pcBankInMatch[1]}.sendPc({op:\`bank\`,n:r},e=>t?.(e,e?0:r))`,
-    `${pcBankInMatch[1]}.commit().then(o=>o===null?t?.(A(\`works.noSave\`,\`Your game could not save just now: try again.\`),0):${pcBankInMatch[1]}.sendPc({op:\`bank\`,n:r,rev:o},e=>t?.(e,e?0:r)))`,
+    `${pcBankInMatch[1]}.commit().then(o=>o===null?t?.(${memoI18nFn}(\`works.noSave\`,\`Your game could not save just now: try again.\`),0):${pcBankInMatch[1]}.sendPc({op:\`bank\`,n:r,rev:o},e=>t?.(e,e?0:r)))`,
   );
   const pcBankOutReplacement = pcBankOutMatch?.[0].replace(
     `${pcBankOutMatch[1]}.sendPc({op:\`unbank\`,n:r},e=>t?.(e,e?0:r))`,
-    `${pcBankOutMatch[1]}.commit().then(o=>o===null?t?.(A(\`works.noSave\`,\`Your game could not save just now: try again.\`),0):${pcBankOutMatch[1]}.sendPc({op:\`unbank\`,n:r,rev:o},e=>t?.(e,e?0:r)))`,
+    `${pcBankOutMatch[1]}.commit().then(o=>o===null?t?.(${memoI18nFn}(\`works.noSave\`,\`Your game could not save just now: try again.\`),0):${pcBankOutMatch[1]}.sendPc({op:\`unbank\`,n:r,rev:o},e=>t?.(e,e?0:r)))`,
   );
   const pcStowMatch = game.match(/([\w$]+\(\)\?!1:)n>0&&([\w$]+)\.inChannel\(\)\?!\2\.pcBusy\(\)&&\(\2\.sendPc\(\{op:`stow`,item:e,n\}\),!0\):(n<=0\|\|![\w$]+\.stow\(e,n\)\?!1:)/);
   const pcUnstowMatch = game.match(/([\w$]+\(\)\?!1:)([\w$]+)\.inChannel\(\)\?!\2\.pcBusy\(\)&&\(\2\.sendPc\(\{op:`unstow`,item:e,n:r\}\),!0\):/);
@@ -395,7 +397,7 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
   if (missingGame.length) {
     throw new Error(`Could not detect game.js anchors for legacy-client-features: ${missingGame.join(", ")}`);
   }
-  if (!game.includes(memoDateRowMatch)) {
+  if (!memoDateRowMatch) {
     throw new Error("Could not detect Trainer Memo timestamp anchors for legacy-client-features");
   }
 
@@ -550,7 +552,7 @@ em.mark[data-tip-head]{cursor:help}\`;document.head.appendChild(s)})();` +
       {
         asset: "game.js",
         find: duelReadyMatch[0],
-        replace: duelReadyMatch[0].replace("team:t", "team:t,mods:R.skills.mods??{}"),
+        replace: duelReadyMatch[0].replace("team:t", `team:t,mods:${worldStateVar}.skills.mods??{}`),
         expected: 1,
       },
       {
@@ -633,8 +635,8 @@ em.mark[data-tip-head]{cursor:help}\`;document.head.appendChild(s)})();` +
       },
       {
         asset: "game.js",
-        find: memoDateRowMatch,
-        replace: `${memoDateRowMatch}${memoTimestampRows}`,
+        find: memoDateRowMatch[0],
+        replace: `${memoDateRowMatch[0]}${memoTimestampRows}`,
         expected: 1,
       },
       {

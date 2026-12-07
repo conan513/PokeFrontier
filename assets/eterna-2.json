@@ -127,7 +127,10 @@
    "name": "Cynthia",
    "id": "eterna-cynthia",
    "look": "woman-blonde",
-   "home": "pc-door",
+   "home": [
+    407.3,
+    292.3
+   ],
    "speed": 2.2,
    "day": [
     {
@@ -454,7 +457,10 @@
     },
     {
      "at": 19,
-     "to": "home"
+     "to": [
+      476,
+      262.9
+     ]
     }
    ],
    "talk": [
@@ -654,7 +660,10 @@
     },
     {
      "at": 20,
-     "to": "home"
+     "to": [
+      476,
+      262.9
+     ]
     }
    ],
    "talk": [

@@ -440,7 +440,10 @@
    "look": "scientist",
    "home": "door:Rustboro Flat North",
    "id": "devon-researcher-hale",
-   "pet": {"national": 81, "level": 20},
+   "pet": {
+    "national": 81,
+    "level": 20
+   },
    "day": [
     {
      "at": 8,
@@ -459,7 +462,10 @@
     },
     {
      "at": 19,
-     "to": "home"
+     "to": [
+      273.1,
+      227.4
+     ]
     }
    ],
    "talk": [
@@ -499,7 +505,10 @@
     },
     {
      "at": 20,
-     "to": "home"
+     "to": [
+      303.1,
+      227.4
+     ]
     }
    ],
    "talk": [
@@ -598,7 +607,10 @@
    "look": "boy-redcap",
    "home": "door:Rustboro Flat Plaza",
    "id": "rustboro-student-pip",
-   "pet": {"national": 270, "level": 8},
+   "pet": {
+    "national": 270,
+    "level": 8
+   },
    "day": [
     {
      "at": 8,
@@ -612,7 +624,10 @@
     },
     {
      "at": 18,
-     "to": "home"
+     "to": [
+      229.1,
+      265.4
+     ]
     }
    ],
    "talk": [
@@ -923,7 +938,10 @@
     },
     {
      "at": 19,
-     "to": "home"
+     "to": [
+      455.1,
+      575.4
+     ]
     }
    ],
    "talk": [
@@ -1958,7 +1976,10 @@
     },
     {
      "at": 19,
-     "to": "home"
+     "to": [
+      255.9,
+      271.6
+     ]
     }
    ],
    "talk": [
@@ -1997,7 +2018,10 @@
     },
     {
      "at": 18,
-     "to": "home"
+     "to": [
+      303.9,
+      271.6
+     ]
     }
    ],
    "talk": [
@@ -2036,7 +2060,10 @@
     },
     {
      "at": 19,
-     "to": "home"
+     "to": [
+      127.1,
+      201.4
+     ]
     }
    ],
    "talk": [
@@ -2056,7 +2083,10 @@
    "name": "Old Kaito",
    "id": "rustboro-kaito",
    "look": "old-man",
-   "home": "door:Rustboro Flat Seaside",
+   "home": [
+    165.1,
+    263.5
+   ],
    "day": [
     {
      "at": 6,
@@ -2114,7 +2144,10 @@
     },
     {
      "at": 19,
-     "to": "home"
+     "to": [
+      289.1,
+      265.4
+     ]
     }
    ],
    "talk": [
@@ -2177,8 +2210,8 @@
    "id": "rustboro-yui",
    "look": "girl-ponytail",
    "home": [
-    288,
-    223.5
+    287.5,
+    224.5
    ],
    "day": [
     {
@@ -2198,7 +2231,10 @@
     },
     {
      "at": 18,
-     "to": "home"
+     "to": [
+      287.5,
+      224.5
+     ]
     }
    ],
    "talk": [
@@ -2240,7 +2276,10 @@
     },
     {
      "at": 18,
-     "to": "home"
+     "to": [
+      315,
+      225
+     ]
     }
    ],
    "talk": [
@@ -2303,8 +2342,8 @@
    "id": "rustboro-seki",
    "look": "old-woman-purple",
    "home": [
-    319,
-    260.5
+    318.5,
+    261.5
    ],
    "day": [
     {
@@ -2324,7 +2363,10 @@
     },
     {
      "at": 18,
-     "to": "home"
+     "to": [
+      318.5,
+      261.5
+     ]
     }
    ],
    "talk": [
