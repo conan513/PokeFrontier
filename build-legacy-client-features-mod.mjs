@@ -238,14 +238,32 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
   const pokeboxCardLvMatch = game.match(/<span class="lv">\$\{[\w$]+\([\w$]+\(`pokebox\.levelShort`,`Lv\. \{n\}`,\{n:e\.level\}\)\)\}<\/span>\s*<span class="pkb-hp">/);
   const pokeboxGridLvMatch = game.match(/<span class="lv">\$\{[\w$]+\([\w$]+\(`pokebox\.levelShort`,`Lv\. \{n\}`,\{n:e\.level\}\)\)\}<\/span>\s*<\/button>/);
   const pokeboxDetailLvMatch = game.match(/<span class="pkb-ty" style="background:#e4e2dc;color:#1b1c18">\$\{[\w$]+\([\w$]+\(`pokebox\.levelShort`,`Lv\. \{n\}`,\{n:e\.level\}\)\)\}<\/span>/);
-  const pokeboxSpecialPicMatch = game.match(/pic\(e,t=``,n=!0\)\{return [\w$]+\(e\)\?`<div class="pkb-pic\$\{t\}">\$\{[\w$]+\(\)\}<\/div>`:`<div class="pkb-pic\$\{t\}"><canvas data-icon="\$\{e\.national\}"\$\{[\w$]+\(e\)\}><\/canvas>\$\{n&&e\.shiny\?`<span class="lv shiny" title="\$\{j\(A\(`pokebox\.shiny`,`Shiny`\)\)\}">✦<\/span>`:``\}<\/div>`\}name\(e\)\{/);
-  const pokeboxSpecialBadges = '${e.crystal?`<span class="lv crystal" style="left:0;right:auto;top:0;bottom:auto;background:#3186a8" title="${j(A(`pokebox.crystalBenefit`,`The Crystal mark gives a crystalline appearance but does not boost stats.`))}">${j(A(`pokebox.crystal`,`Crystal`))}</span>`:``}${AD(e)===1?`<span class="lv strong" style="left:0;right:auto;background:#6c5a35" title="${j(A(`pokebox.strongBenefit`,`Strong Pokémon can reach higher stat values than usual. Check the Pokémon details page for its current stats.`))}">${j(A(`pokebox.strong`,`Strong`))}</span>`:``}${AD(e)===2?`<span class="lv titan" style="left:0;right:auto;background:#8b5a2b" title="${j(A(`pokebox.titanBenefit`,`Titan Pokémon are 1.4x larger and can reach higher stat values than usual. Check the Pokémon details page for its current stats.`))}">${j(A(`pokebox.titan`,`Titan`))}</span>`:``}';
-  const pokeboxSpecialPicReplacement = pokeboxSpecialPicMatch?.[0]
-    .replace(
-      '`pokebox.shiny`,`Shiny`',
-      '`pokebox.shinyBenefit`,`The Shiny mark indicates a different colour but does not boost stats.`',
-    )
-    .replace(':``}</div>', ':``}' + pokeboxSpecialBadges + '</div>');
+  const pokeboxSpecialPicMatch = game.match(/pic\(e,t=``,n=!0\)\{return ([\w$]+)\(e\)\?`<div class="pkb-pic\$\{t\}">\$\{([\w$]+)\(\)\}<\/div>`:`<div class="pkb-pic\$\{t\}"><canvas data-icon="\$\{e\.national\}"\$\{([\w$]+)\(e\)\}><\/canvas>\$\{n&&e\.shiny\?`<span class="lv shiny" title="\$\{([\w$]+)\(([\w$]+)\(`pokebox\.shiny`,`Shiny`\)\)\}">✦<\/span>`:``\}<\/div>`\}name\(e\)\{/);
+  const pokeboxPartyTagsMatch = game.match(/<div class="pkb-tags">\$\{\[\.\.\.new Set\(this\.h\.types\(e\.national\)\)\]\.map\(e=>this\.typePill\(e\)\)\.join\(``\)\}/);
+  const pokeboxInspectorSubMatch = game.match(/<\/span> · \$\{\[\.\.\.new Set\(this\.h\.types\(e\.national\)\)\]\.map\(e=>[\w$]+\(this\.h\.typeName\(e\)\)\)\.join\(` \/ `\)\}<\/div>/);
+  const pokeboxCellDotMatch = game.match(/\$\{e\.shiny\?`<span class="dot shiny"><\/span>`:typeof e\.item==`string`&&e\.item\?`<span class="dot"><\/span>`:``\}/);
+  const crystalBenefitEn = "Rare crystalline form. Purely visual — does not boost stats.";
+  const shinyBenefitEn = "Rare alternate colouration. Purely visual — does not boost stats.";
+  const strongBenefitEn = "Strong tier grants +15% Max HP and tends to roll higher base stat grades than normal.";
+  const titanBenefitEn = "Titan tier grants +60% Max HP, larger size (1.5× weight), and tends to roll higher base stat grades.";
+  const pokeboxSpecialPicReplacement = (() => {
+    if (!pokeboxSpecialPicMatch || !pokeboxClassHeadMatch) return null;
+    const [, eggFn, eggSvgFn, dataAttrFn, escFn, trFn] = pokeboxSpecialPicMatch;
+    const tierFn = pokeboxClassHeadMatch[3];
+    const mkTip = (headKey, headDef, bodyKey, bodyDef) =>
+      `title="\${${escFn}(${trFn}(\`${bodyKey}\`,\`${bodyDef}\`))}" data-tip-head="\${${escFn}(${trFn}(\`${headKey}\`,\`${headDef}\`))}" data-tip-kind="\${${escFn}(${trFn}(\`pokebox.markKind\`,\`Special Trait\`))}" data-tip-body="\${${escFn}(${trFn}(\`${bodyKey}\`,\`${bodyDef}\`))}"`;
+    const shinyBadge = `<span class="lv shiny" ${mkTip("pokebox.shiny", "Shiny", "pokebox.shinyBenefit", shinyBenefitEn)}>✦</span>`;
+    const marksMethod = `specialMarks(e){if(!e||${eggFn}(e))return\`\`;let t=${tierFn}(e),m=[];return e.shiny&&m.push(\`<span class="pkb-mark shiny" ${mkTip("pokebox.shiny", "Shiny", "pokebox.shinyBenefit", shinyBenefitEn)}>✦ \${${escFn}(${trFn}(\`pokebox.shiny\`,\`Shiny\`))}</span>\`),e.crystal&&m.push(\`<span class="pkb-mark crystal" ${mkTip("pokebox.crystal", "Crystal", "pokebox.crystalBenefit", crystalBenefitEn)}>❖ \${${escFn}(${trFn}(\`pokebox.crystal\`,\`Crystal\`))}</span>\`),t===1&&m.push(\`<span class="pkb-mark strong" ${mkTip("pokebox.strong", "Strong", "pokebox.strongBenefit", strongBenefitEn)}>\${${escFn}(${trFn}(\`pokebox.strong\`,\`Strong\`))}</span>\`),t===2&&m.push(\`<span class="pkb-mark titan" ${mkTip("pokebox.titan", "Titan", "pokebox.titanBenefit", titanBenefitEn)}>\${${escFn}(${trFn}(\`pokebox.titan\`,\`Titan\`))}</span>\`),m.join(\`\`)}`;
+    return `pic(e,t=\`\`,n=!0){if(${eggFn}(e))return\`<div class="pkb-pic\${t}">\${${eggSvgFn}()}</div>\`;let _tr=${tierFn}(e),_cls=t+(e.crystal?\` is-crystal\`:\`\`)+(_tr===2?\` is-titan\`:_tr===1?\` is-strong\`:\`\`);return\`<div class="pkb-pic\${_cls}"><canvas data-icon="\${e.national}"\${${dataAttrFn}(e)}></canvas>\${n&&e.shiny?\`${shinyBadge}\`:\`\`}</div>\`}${marksMethod}name(e){`;
+  })();
+  const pokeboxCellDotReplacement = (() => {
+    if (!pokeboxSpecialPicMatch || !pokeboxClassHeadMatch || !pokeboxCellDotMatch) return null;
+    const [, , , , escFn, trFn] = pokeboxSpecialPicMatch;
+    const tierFn = pokeboxClassHeadMatch[3];
+    const mkTip = (headKey, headDef, bodyKey, bodyDef) =>
+      `title="\${${escFn}(${trFn}(\`${bodyKey}\`,\`${bodyDef}\`))}" data-tip-head="\${${escFn}(${trFn}(\`${headKey}\`,\`${headDef}\`))}" data-tip-kind="\${${escFn}(${trFn}(\`pokebox.markKind\`,\`Special Trait\`))}" data-tip-body="\${${escFn}(${trFn}(\`${bodyKey}\`,\`${bodyDef}\`))}"`;
+    return `\${(()=>{let t=${tierFn}(e),d=[];return e.crystal&&d.push(\`<span class="dot crystal" ${mkTip("pokebox.crystal", "Crystal", "pokebox.crystalBenefit", crystalBenefitEn)}></span>\`),t===1&&d.push(\`<span class="dot strong" ${mkTip("pokebox.strong", "Strong", "pokebox.strongBenefit", strongBenefitEn)}></span>\`),t===2&&d.push(\`<span class="dot titan" ${mkTip("pokebox.titan", "Titan", "pokebox.titanBenefit", titanBenefitEn)}></span>\`),d.length?\`<span class="pkb-cdots">\${d.join(\`\`)}</span>\`:\`\`})()}${pokeboxCellDotMatch[0]}`;
+  })();
   const pokeboxSlotLvMatch = game.match(/([\w$]+)\(`pokebox\.slotLevel`,`Slot \{n\} · Lv\. \{level\}`,\{n:t\+1,level:e\.level\}\)/);
   const pokeboxSwapLvMatch = game.match(/<small>\$\{[\w$]+\([\w$]+\(`pokebox\.levelShort`,`Lv\. \{n\}`,\{n:e\.level\}\)\)\}\$\{typeof e\.item/);
   const pokeboxHostIctMatch = game.match(/var ([\w$]+)=\{species:e=>([\w$]+)\(e\),types:e=>([\w$]+)\.types\.get\(e\)\?\?\[\],eggGroups:/);
@@ -256,16 +274,16 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
   const awCardHeaderZ8Match = aw.match(/<span class="lv"><small>\$\{([\w$]+)\(`hud\.lv`,`Lv`\)\}<\/small>\$\{t\.level\}<\/span>/);
   const awPopExpMatch = aw.match(/\[u,d\]=n\.expRange\(t\),f=d>u\?\(n\.exp\[t\]-u\)\/\(d-u\):1;/);
   const awPopExpTextMatch = aw.match(/\$\{i>=100\?([\w$]+)\(`hud\.max`,`max`\):\1\(`hud\.toNext`,`\{n\} to next`,\{n:Math\.ceil\(d-n\.exp\[t\]\)\}\)\}/);
-  const awTierMarkMatch = aw.match(/var ([\w$]+)=e=>e===([\w$]+)\.Titan\?` <em class="mark titan">\$\{([\w$]+)\(`hud\.titan`,`Titan`\)\}<\/em>`:e===\2\.Strong\?` <em class="mark strong">\$\{\3\(`hud\.strong`,`Strong`\)\}<\/em>`:``,/);
-  const awTierMarkReplacement = awTierMarkMatch?.[0]
-    .replace(
-      '<em class="mark titan">',
-      '<em class="mark titan" title="${' + awTierMarkMatch?.[3] + '(`pokebox.titanBenefit`,`Titan Pokémon are 1.4x larger and can reach higher stat values than usual. Check the Pokémon details page for its current stats.`)}">',
-    )
-    .replace(
-      '<em class="mark strong">',
-      '<em class="mark strong" title="${' + awTierMarkMatch?.[3] + '(`pokebox.strongBenefit`,`Strong Pokémon can reach higher stat values than usual. Check the Pokémon details page for its current stats.`)}">',
-    );
+  const awTipFnMatch = aw.match(/<span class="ab" \$\{([\w$]+)\(a,[\w$]+\(`hud\.ability`,`Ability`\),[\w$]+\(t\.ability\)\)\}>/);
+  const awTierMarkMatch = aw.match(/var ([\w$]+)=e=>e===([\w$]+)\.Titan\?` <em class="mark titan">\$\{([\w$]+)\(`hud\.titan`,`Titan`\)\}<\/em>`:e===\2\.Strong\?` <em class="mark strong">\$\{\3\(`hud\.strong`,`Strong`\)\}<\/em>`:``,([\w$]+)=\(\)=>` <em class="mark shiny" title="\$\{\3\(`hud\.shiny`,`Shiny`\)\}">★<\/em>`;function ([\w$]+)\(e,t,n=([\w$]+)\(t\.gender\)\+\1\(t\.tier\?\?0\)\+\(t\.shiny\?\4\(\):``\)/);
+  const awTierMarkReplacement = (() => {
+    if (!awTierMarkMatch || !awTipFnMatch) return null;
+    const [, r8Var, prVar, lblFn, wreVar, z8Var, h8Var] = awTierMarkMatch;
+    const tipFn = awTipFnMatch[1];
+    const mkAttr = (headExpr, bodyKey, bodyDef) =>
+      `title="\${${lblFn}(\`${bodyKey}\`,\`${bodyDef}\`)}" \${${tipFn}(${headExpr},${lblFn}(\`pokebox.markKind\`,\`Special Trait\`),${lblFn}(\`${bodyKey}\`,\`${bodyDef}\`))}`;
+    return `var ${r8Var}=e=>e===${prVar}.Titan?\` <em class="mark titan" ${mkAttr(`${lblFn}(\`hud.titan\`,\`Titan\`)`, "pokebox.titanBenefit", titanBenefitEn)}>\${${lblFn}(\`hud.titan\`,\`Titan\`)}</em>\`:e===${prVar}.Strong?\` <em class="mark strong" ${mkAttr(`${lblFn}(\`hud.strong\`,\`Strong\`)`, "pokebox.strongBenefit", strongBenefitEn)}>\${${lblFn}(\`hud.strong\`,\`Strong\`)}</em>\`:\`\`,${wreVar}=()=>\` <em class="mark shiny" ${mkAttr(`${lblFn}(\`pokebox.shiny\`,\`Shiny\`)`, "pokebox.shinyBenefit", shinyBenefitEn)}>★</em>\`,__pfCrystalMark=()=>\` <em class="mark crystal" ${mkAttr(`${lblFn}(\`pokebox.crystal\`,\`Crystal\`)`, "pokebox.crystalBenefit", crystalBenefitEn)}>❖</em>\`;function ${z8Var}(e,t,n=${h8Var}(t.gender)+${r8Var}(t.tier??0)+(t.shiny?${wreVar}():\`\`)+(t.crystal?__pfCrystalMark():\`\`)`;
+  })();
   const partyCrownNoteMatch = game.match(/\$\{([\w$]+)\(e\.kind\[n\]-2\)&&!e\.breed\.isEgg\(n\)\?\`<p class="crownnote">\$\{([\w$]+)\(([\w$]+)\(\)\)\}<\/p>\`:``\}/);
   const pokeboxHeldMatch = game.match(/<div class="held"><i class="pki">backpack<\/i>\$\{([\w$]+)\(i\?([\w$]+)\(`pokebox\.held`,`Held: \{item\}`,\{item:i\}\):\2\(`pokebox\.nothingHeld`,`Nothing held`\)\)\}<\/div>/);
   const awGradesMatch = aw.match(/\s*<dl class="grades">\$\{([\w$]+)\(c\.stats,c\.focus\)\}<\/dl>/);
@@ -366,7 +384,8 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
     moveSerializeLevelMatch, moveRestoreCondMatch, loadRestoreMatch, loadFinishK7Match, d6AttachMatch, wxAttachMatch, catchCameMatch, tickBadgesMatch,
     partyExpFracMatch, partySummaryLvMatch, partySummaryExpMatch, pokeboxClassHeadMatch, pokeboxAvgLvMatch, pokeboxCardLvMatch, pokeboxGridLvMatch, pokeboxDetailLvMatch, pokeboxSlotLvMatch, pokeboxSwapLvMatch, pokeboxHostIctMatch, pokeboxViewerQctMatch,
     pokeboxSpecialPicMatch: pokeboxSpecialPicReplacement && pokeboxSpecialPicReplacement !== pokeboxSpecialPicMatch?.[0],
-    awHudLvMatch, awCardL8Match, awCardKreMatch, awCardHeaderZ8Match, awPopExpMatch, awPopExpTextMatch, awTierMarkReplacement: awTierMarkReplacement && awTierMarkReplacement !== awTierMarkMatch?.[0], partyCrownNoteMatch, pokeboxHeldMatch, awGradesMatch,
+    pokeboxPartyTagsMatch, pokeboxInspectorSubMatch, pokeboxCellDotReplacement,
+    awHudLvMatch, awCardL8Match, awCardKreMatch, awCardHeaderZ8Match, awPopExpMatch, awPopExpTextMatch, awTipFnMatch, awTierMarkReplacement: awTierMarkReplacement && awTierMarkReplacement !== awTierMarkMatch?.[0], partyCrownNoteMatch, pokeboxHeldMatch, awGradesMatch,
     artClearPortalMatch, artLiftBlockMatch,
     saveCadenceMatch, flushIntervalMatch, saveSyncFlushMatch, pagehideSaveMatch,
     liftSpeedMatch, liftStateAckMatch, liftCallZ1Match, liftWaitBannerMatch,
@@ -445,7 +464,23 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
 #tc #tc-skills button[data-auto]{padding:0 8px;display:inline-flex;align-items:center;gap:4px}
 #tc #tc-skills button[data-auto].on{background:linear-gradient(#56c26e,#278a42 60%);color:#fff;box-shadow:inset 0 2px 0 #fff9,0 var(--dv-lip) 0 var(--dv-edge),0 0 8px #38d66480}
 @keyframes pf-stale-in{from{opacity:0;transform:translate(-50%,-18px)}to{opacity:1;transform:translate(-50%,0)}}
-#stale{top:max(12px,env(safe-area-inset-top));left:50%;right:auto;bottom:auto;transform:translateX(-50%);animation:pf-stale-in .28s ease-out}\`;document.head.appendChild(s)})();` +
+#stale{top:max(12px,env(safe-area-inset-top));left:50%;right:auto;bottom:auto;transform:translateX(-50%);animation:pf-stale-in .28s ease-out}
+.pkb-mark{display:inline-flex;align-items:center;gap:3px;padding:1px 7px;border-radius:9999px;font:700 9px/14px Space Grotesk,system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;cursor:help;white-space:nowrap}
+.pkb-mark.shiny{background:#fdf3c7;color:#785800;box-shadow:inset 0 0 0 1px #e5be3b}
+.pkb-mark.crystal{background:linear-gradient(135deg,#e4f5ff,#d0ebff);color:#155a85;box-shadow:inset 0 0 0 1px #8bc8ee}
+.pkb-mark.strong{background:#faece5;color:#9a3619;box-shadow:inset 0 0 0 1px #e2a48c}
+.pkb-mark.titan{background:linear-gradient(135deg,#d89614,#b9710b);color:#fff;box-shadow:0 1px 2px #0000001f}
+.pkb-pic.is-crystal{box-shadow:inset 0 0 0 1.5px #7ec3ee,0 0 0 1px #bde4fa}
+.pkb-pic.is-strong{box-shadow:inset 0 0 0 1.5px #d4896a}
+.pkb-pic.is-titan{box-shadow:inset 0 0 0 1.5px #d89614,0 0 0 1px #f3d285}
+.pkb-pic .lv.shiny{cursor:help}
+.pk .pkb-cell .pkb-cdots{position:absolute;top:5px;left:5px;display:flex;gap:3px;z-index:2}
+.pk .pkb-cell .pkb-cdots .dot{position:static;width:5px;height:5px;border-radius:9999px}
+.pk .pkb-cell .dot.crystal{background:#39a0d8;box-shadow:0 0 0 1.5px #dcf2ff}
+.pk .pkb-cell .dot.strong{background:#c45c38;box-shadow:0 0 0 1.5px #fdeae2}
+.pk .pkb-cell .dot.titan{background:#d89614;box-shadow:0 0 0 1.5px #fff3cf}
+em.mark.crystal{color:#2f8fcc;font-style:normal}
+em.mark[data-tip-head]{cursor:help}\`;document.head.appendChild(s)})();` +
     dailyQuestHelper +
     `var __pfAutoBattle=!1,__pfAutoLast=0,__pfAutoPtr=-1,__pfAutoSlot=new Map,__pfAutoAt=new Map;` +
     `var legacyAutoBattleBtn=Object.assign(document.createElement(\`button\`),{type:\`button\`});` +
@@ -1505,6 +1540,24 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
       },
       {
         asset: "game.js",
+        find: pokeboxPartyTagsMatch[0],
+        replace: pokeboxPartyTagsMatch[0] + '${this.specialMarks(e)}',
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: pokeboxInspectorSubMatch[0],
+        replace: pokeboxInspectorSubMatch[0] + '${(()=>{let _m=this.specialMarks(e);return _m?`<div class="pkb-tags" style="margin-top:3px">${_m}</div>`:``})()}',
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: pokeboxCellDotMatch[0],
+        replace: pokeboxCellDotReplacement,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
         find: pokeboxSlotLvMatch[0],
         replace: `${pokeboxSlotLvMatch[1]}(\`pokebox.slotLevel\`,\`Slot {n} · Lv. {level}\`,{n:t+1,level:this.lvStr(e)})`,
         expected: 1,
@@ -1596,8 +1649,8 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
       {
         asset: "game.js",
         find: artLiftBlockMatch[0],
-        replace: (()=>{
-          const [ , b0V, ileV, S0V, moveV, h0V, underV, qV, placeV, agV, wvV, bieV, pitV, ertV, trtV ] = artLiftBlockMatch;
+        replace: (() => {
+          const [, b0V, ileV, S0V, moveV, h0V, underV, qV, placeV, agV, wvV, bieV, pitV, ertV, trtV] = artLiftBlockMatch;
           return `let _lw=r.kind===\`lift\`&&!${qV}&&globalThis.__pfLiftWait===r;if(r.kind===\`lift\`&&!${qV}&&r.lifts?.length){let _lc=r.stop===void 0?${placeV}.key:r.toMap,_ls=${agV}(_lc,${wvV}()),_ln=r.stop??_ls.stop;(_ln<0||!${bieV}(_ls,_ln))&&(globalThis.__pfLiftWait=r,_lw=!0)}if(!(${b0V}(r)?!${ileV}(${S0V}(),r,e,t,${moveV}.moveX,${moveV}.moveY,${h0V})||!${h0V}&&${underV}:!${h0V}&&!o&&!_lw)){if(r.kind===\`lift\`){if(${qV}||!r.lifts?.length){${h0V}=!1,globalThis.__pfLiftWait=null;return}let e=r.stop===void 0?${placeV}.key:r.toMap,t=${agV}(e,${wvV}()),n=r.stop??t.stop,i=r.lifts[n];if(n>=0&&${bieV}(t,n)&&(${h0V}||o||globalThis.__pfLiftWait===r)){globalThis.__pfLiftWait=null;let t=r.stop===void 0?i?{...r,toMap:i.toMap,toX:i.toX,toZ:i.toZ}:null:r;t&&${pitV}({...t,kind:\`stairs\`}).then(()=>{r.stop!==void 0&&${placeV}.key===e&&${ertV}(e)});return}if(!${h0V})return;if(${h0V}=!1,r.stop===void 0){${ertV}(e);return}globalThis.__pfLiftWait=r,${trtV}(e,r.stop)`;
         })(),
         expected: 1,
