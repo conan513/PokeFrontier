@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import vm from "node:vm";
 import { buildClientAssets } from "./build-client-assets.mjs";
 import { applyModPatches, composeModOverlays } from "./build-mod-overlays.mjs";
 import { buildPokemonForeverMod } from "./build-pokemon-forever-mod.mjs";
@@ -54,7 +55,7 @@ assert.match(legacyFullscreenSource, /requestFullscreen/);
 assert.match(legacyFullscreenSource, /fullscreenchange/);
 assert.ok(!legacyXpAsset.includes("grant(e,t){if(this.serverDecides||this.breed.isEgg(e))return;"));
 assert.ok(!legacyServerUrlAsset.includes("api.pokem.onl"));
-assert.ok(legacyServerUrlAsset.includes("var t=`https://91.146.159.189:8090`,n=new Set("));
+assert.ok(legacyServerUrlAsset.includes("var t=`https://91.146.159.189:8090`"));
 assert.match(legacySettingsAsset, /<em class="mark titan" title="\$\{[\w$]+\(`pokebox\.titanBenefit`/);
 assert.match(legacySettingsAsset, /<em class="mark strong" title="\$\{[\w$]+\(`pokebox\.strongBenefit`/);
 assert.match(legacySettingsAsset, /<em class="mark shiny" title="\$\{[\w$]+\(`pokebox\.shinyBenefit`/);
@@ -404,6 +405,138 @@ try {
     const genManifest = JSON.parse(fs.readFileSync(path.join(process.cwd(), "mods", "_generated", "build-manifest.json"), "utf8"));
     assert.match(String(genManifest.version || ""), /\+[a-f0-9]{8}$/);
     assert.match(String(genManifest.client || ""), /^[a-f0-9]{12}$/);
+
+    // Verify battle recall -> pick switch target does not re-throw the recalled Pokémon
+    {
+      const eetStart = generatedGameText.search(/function [\w$]+\(\)\{let e=!![\w$]+\.formal\?\.duel;/);
+      assert.ok(eetStart >= 0, "Expected battle auto-send function in generated game.js");
+      const eetEnd = generatedGameText.indexOf("var ", eetStart);
+      assert.ok(eetEnd > eetStart, "Expected end of battle auto-send function in generated game.js");
+      const eetSrc = generatedGameText.slice(eetStart, eetEnd);
+      const eetHeader = eetSrc.match(/^function ([\w$]+)\(\)\{let e=!!([\w$]+)\.formal\?\.duel;if\(!e&&\(([\w$]+)\.ending\|\|\2\.leaving\)\)\{([\w$]+)=0;return\}if\(e\?\2\.staging\|\|([\w$]+)>0\|\|([\w$]+)\(\):\2\.battle<0\|\|\5>0\|\|\2\.hp\[0\]<=0\|\|\6\(\)\|\|([\w$]+)>=0\|\|\2\.walker>=0\|\|\2\.staging\)\{\4=0,\(!\2\.formal\|\|\2\.staging\)&&\(([\w$]+)\(\),([\w$]+)\.length=0\);return\}if\(\2\.party\.some\(([\w$]+)\)\)/);
+      assert.ok(eetHeader, "Expected Eet header identifiers");
+      const [, eetFn, wVar, endObjVar, dwVar, koVar, r2Fn, c4Var, jwClearFn, kwVar, jwFn] = eetHeader;
+      const eetBody = eetSrc.match(new RegExp(`${kwVar}\\.length&&=\\(!([\\w$]+)&&!${wVar}\\.staging&&${kwVar}\\.some\\(e=>!${wVar}\\.alive\\[e\\]\\|\\|${wVar}\\.dying\\[e\\]\\|\\|${wVar}\\.hp\\[e\\]<=0\\)&&\\(([\\w$]+)=!0\\),0\\);let t=([\\w$]+)\\.fight,n=n=>([\\w$]+)\\(n\\)&&\\(!e\\|\\|!!t\\?\\.allowed\\(n\\)\\),r=\\[\\.\\.\\.([\\w$]+)\\.selected\\]\\[0\\],i=([\\w$]+)>=0&&n\\(\\6\\)&&${wVar}\\.inBall\\[\\6\\]\\?\\6:-1,[\\s\\S]*?let o=i>=0\\?[^;]+?:([\\w$]+)\\(\\);if\\(o===\`open\`\\|\\|o===null&&\\+\\+${dwVar}<40\\|\\|([\\w$]+)\\.is\\(\`throw\`\\)\\|\\|${wVar}\\.ballCd>8\\|\\|${wVar}\\.catchT>0\\|\\|${wVar}\\.balls\\.some\\(e=>e\\.carry>=0\\)\\)return;let s=\\1&&n\\(\\1\\.a\\)&&${wVar}\\.inBall\\[\\1\\.a\\]\\?\\1:null,c=\\1\\?\\{x:\\1\\.x,z:\\1\\.z\\}:void 0;${jwClearFn}\\(\\),i>=0\\?([\\w$]+)\\(i,c\\):r!==void 0&&n\\(r\\)&&${wVar}\\.inBall\\[r\\]\\?\\9\\(r,c\\):s\\?\\9\\(s\\.a,s\\):\\9\\(a\\)\\}$`));
+      assert.ok(eetBody, "Expected patched recall fallback in battle auto-send function");
+      const [, rwVar, awVar, netVar, qwFn, orderVar, pwVar, detFn, muVar, mwFn] = eetBody;
+      const eetKo = eetSrc.match(new RegExp(`if\\(!e&&a<0\\)\\{([\\w$]+)=([\\w$]+)\\(z\\[${wVar}\\.battle\\]\\),([\\w$]+)\\(([\\w$]+)\\(\`main\\.trainerWonNoMons\``));
+      assert.ok(eetKo, "Expected KO handler identifiers in battle auto-send function");
+      const [, a1Var, ustFn, p1Fn, i18nFn] = eetKo;
+
+      const zwRegex = new RegExp(`function ([\\w$]+)\\(e,t=!0\\)\\{e<0\\|\\|\\(${qwFn}\\(e\\)\\?\\(${orderVar}\\.selected\\.clear\\(\\),e>=0&&${orderVar}\\.selected\\.add\\(e\\),${jwFn}\\(e\\)&&([\\w$]+)\\(([\\w$]+)\\(e\\),${wVar}\\.px\\[e\\],${wVar}\\.py\\[e\\]\\+1\\.4,${wVar}\\.pz\\[e\\],\`weak\`\\),e>=0&&${jwFn}\\(e\\)&&([\\w$]+)\\(\\)&&!${wVar}\\.staging&&\\(${pwVar}=-1\\),e>=0&&${wVar}\\.leadOpen\\?\\(([\\w$]+)=${wVar}\\.inBall\\[e\\]\\?e:-1,([\\w$]+)&&([\\w$]+)\\(!1\\)\\):e>=0&&${wVar}\\.inBall\\[e\\]&&\\4\\(\\)&&!${wVar}\\.staging\\?\\(${wVar}\\.party\\.some\\(${jwFn}\\)\\?\\(\\(!${netVar}\\.fight\\|\\|${netVar}\\.fight\\.allowed\\(e\\)\\)&&\\(${pwVar}=e\\),([\\w$]+)\\(e\\)\\):${netVar}\\.fight&&!${netVar}\\.fight\\.allowed\\(e\\)\\?\\(([\\w$]+)\\(null\\),\\2\\(${i18nFn}\\(\`main\\.notInYourTeam\`,\`Not in your team for this duel\`\\),${wVar}\\.px\\[0\\],${wVar}\\.py\\[0\\]\\+${wVar}\\.air\\[0\\]\\+1\\.8,${wVar}\\.pz\\[0\\],\`weak\`\\)\\):\\(${pwVar}=e,\\6&&\\7\\(!1\\)\\)\\):e>=0&&${wVar}\\.inBall\\[e\\]\\?t&&!\\(\\6&&([\\w$]+)===e\\)\\?\\7\\(!0,e\\):!t&&\\6&&\\7\\(!1\\):\\6&&\\10>=0&&\\7\\(!1\\),([\\w$]+)>=0&&\\11!==e&&([\\w$]+)\\(-1\\),([\\w$]+)\\(\\),([\\w$]+)\\(\\),([\\w$]+)\\(\\),([\\w$]+)\\(\`pick\`\\)\\):\\(\\9\\(null\\),${wVar}\\.party\\.includes\\(e\\)&&\\2\\(${i18nFn}\\(\`main\\.cantBattleNow\`,\`\\{name\\} can't battle right now\`,\\{name:\\3\\(e\\)\\}\\),${wVar}\\.px\\[0\\],${wVar}\\.py\\[0\\]\\+${wVar}\\.air\\[0\\]\\+1\\.8,${wVar}\\.pz\\[0\\],\`weak\`\\)\\)\\)\\}`);
+      const zwMatch = generatedGameText.match(zwRegex);
+      assert.ok(zwMatch, "Expected patched party selection function in generated game.js");
+      const [
+        zwSrc, zwFn, jFn, qFn, xwFn, iwVar, cuVar, buFn, tetFn, djFn, fuVar, zuVar, awFn, rgFn, k7Fn, b7Fn, klFn,
+      ] = zwMatch;
+      const sent = [];
+      const toasts = [];
+      const ctx = {
+        [wVar]: {
+          formal: { duel: false },
+          staging: false,
+          battle: 5,
+          leaving: false,
+          hp: { 0: 100, 1: 50, 2: 50 },
+          px: { 0: 0, 1: 10, 2: 0 },
+          py: { 0: 0, 1: 0, 2: 0 },
+          pz: { 0: 0, 1: 20, 2: 0 },
+          air: { 0: 0, 1: 0, 2: 0 },
+          party: [1, 2],
+          inBall: { 1: 1, 2: 1 },
+          alive: { 1: 1, 2: 1 },
+          dying: { 1: 0, 2: 0 },
+          walker: -1,
+          ballCd: 0,
+          catchT: 0,
+          balls: [],
+          mirrored: false,
+          leadOpen: false,
+          koCause: () => "ko",
+        },
+        [endObjVar]: { ending: false },
+        [koVar]: 0,
+        [c4Var]: -1,
+        [r2Fn]: () => false,
+        [jwFn]: (id) => ctx[wVar].alive[id] && !ctx[wVar].dying[id] && !ctx[wVar].inBall[id],
+        [qwFn]: (id) => id === 1 || id === 2,
+        [xwFn]: () => ctx[wVar].battle >= 0 || !!ctx[wVar].formal?.duel,
+        [orderVar]: { selected: new Set([1]) },
+        [netVar]: { fight: null },
+        [pwVar]: -1,
+        [dwVar]: 0,
+        [rwVar]: { a: 1, x: 10, z: 20 },
+        [kwVar]: [],
+        [awVar]: false,
+        [cuVar]: false,
+        [fuVar]: -1,
+        [zuVar]: -1,
+        [iwVar]: -1,
+        [muVar]: { is: () => false },
+        [buFn]: (on, id = -1) => { ctx[cuVar] = on; ctx[fuVar] = on ? id : -1; },
+        [tetFn]: () => {},
+        [detFn]: () => "open",
+        [jwClearFn]: () => { ctx[rwVar] = null; ctx[awVar] = false; },
+        [mwFn]: (mon, spot) => { sent.push({ mon, spot: spot ? { x: spot.x, z: spot.z } : null }); ctx[wVar].inBall[mon] = 0; },
+        [qFn]: (id) => `Mon${id}`,
+        [jFn]: (msg) => toasts.push(msg),
+        [i18nFn]: (_k, def) => def,
+        [djFn]: () => {},
+        [awFn]: () => {},
+        [rgFn]: () => {},
+        [k7Fn]: () => {},
+        [b7Fn]: () => {},
+        [klFn]: () => {},
+        z: {},
+        [a1Var]: null,
+        [ustFn]: () => "",
+        [p1Fn]: () => {},
+      };
+      vm.runInNewContext(`${eetSrc}\n${zwSrc}`, ctx);
+
+      // 1) Recall mon 1 -> pick mon 2 -> Eet() immediately sends mon 2 to mon 1's spot
+      ctx[eetFn]();
+      assert.equal(sent.length, 0);
+      ctx[zwFn](2);
+      assert.equal(ctx[pwVar], 2);
+      assert.equal(ctx[cuVar], false);
+      ctx[eetFn]();
+      assert.deepEqual(sent, [{ mon: 2, spot: { x: 10, z: 20 } }]);
+
+      // 2) Timeout with no pick -> re-sends recalled mon 1
+      sent.length = 0;
+      ctx[wVar].inBall[1] = 1;
+      ctx[wVar].inBall[2] = 1;
+      ctx[pwVar] = -1;
+      ctx[orderVar].selected = new Set([1]);
+      ctx[rwVar] = { a: 1, x: 10, z: 20 };
+      ctx[detFn] = () => "due";
+      ctx[eetFn]();
+      assert.deepEqual(sent, [{ mon: 1, spot: { x: 10, z: 20 } }]);
+
+      // 3) Defensive fallback: if W.selected is 2 even when PW=-1 on due, sends 2 (not 1)
+      sent.length = 0;
+      ctx[wVar].inBall[1] = 1;
+      ctx[wVar].inBall[2] = 1;
+      ctx[pwVar] = -1;
+      ctx[orderVar].selected = new Set([2]);
+      ctx[rwVar] = { a: 1, x: 10, z: 20 };
+      ctx[eetFn]();
+      assert.deepEqual(sent, [{ mon: 2, spot: { x: 10, z: 20 } }]);
+
+      // 4) Duel team restriction blocks disallowed pick
+      sent.length = 0;
+      toasts.length = 0;
+      ctx[wVar].inBall[1] = 1;
+      ctx[wVar].inBall[2] = 1;
+      ctx[pwVar] = -1;
+      ctx[orderVar].selected = new Set([1]);
+      ctx[rwVar] = { a: 1, x: 10, z: 20 };
+      ctx[netVar].fight = { allowed: (id) => id === 1 };
+      ctx[zwFn](2);
+      assert.equal(ctx[pwVar], -1);
+      assert.ok(toasts.includes("Not in your team for this duel"));
+    }
   }
   console.log("Stable client aliases and mod overlays passed.");
 } finally {

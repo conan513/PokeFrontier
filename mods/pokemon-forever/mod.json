@@ -47,7 +47,7 @@
     },
     {
       "asset": "landing-2.js",
-      "find": "<section class=\"files\">\n    <div class=\"side\"><h2 data-reveal=\"left\">${d(`landing.bringGames`,`Bring your own games`)}</h2><p data-reveal=\"left\">${d(`landing.bringGamesText`,`pokem.onl draws its world, music and Pokémon from the games themselves, read from copies you own. You choose the files once in each browser; they are read on your device and never uploaded.`)}</p></div>",
+      "find": "<section class=\"files\">\n    <div class=\"side\"><h2 data-reveal=\"left\">${f(`landing.bringGames`,`Bring your own games`)}</h2><p data-reveal=\"left\">${f(`landing.bringGamesText`,`pokem.onl draws its world, music and Pokémon from the games themselves, read from copies you own. You choose the files once in each browser; they are read on your device and never uploaded.`)}</p></div>",
       "replace": "<section class=\"files\" hidden>",
       "expected": 1
     },
@@ -60,7 +60,7 @@
     {
       "asset": "landing-2.js",
       "find": "</ol>\n  </section>\n  <section class=\"mobile\">",
-      "replace": "</ol>\n  </section>\n  <section class=\"content-overview\" id=\"world-content\">\n    <header class=\"co-head\">\n      <small data-reveal=\"left\">${d(`landing.contentEyebrow`,`By the numbers`)}</small>\n      <h2 data-reveal=\"left\">${d(`landing.contentTitle`,`A massive world, <em>packed with detail.</em>`)}</h2>\n      <p data-reveal=\"left\">${d(`landing.contentLead`,`Every generation, classic region, rare variant and side activity — all live in one persistent world.`)}</p>\n    </header>\n    <div class=\"co-stats\" data-reveal-stagger>\n      <div data-reveal><b>1,025</b><span>${d(`landing.statPokedex`,`National Pokédex species (Gen 1–9)`)}</span></div>\n      <div data-reveal><b>92</b><span>${d(`landing.statForms`,`Mega & regional forms`)}</span></div>\n      <div data-reveal><b>228</b><span>${d(`landing.statZones`,`Maps, caves & 28 Gyms`)}</span></div>\n      <div data-reveal><b>454</b><span>${d(`landing.statItems`,`Items & 24+ Pokéball types`)}</span></div>\n    </div>\n    <div class=\"co-grid\" data-reveal-stagger>\n      <article data-reveal><h3>${d(`landing.cardPokemon`,`Pokémon & Forms`)}</h3><p>${d(`landing.cardPokemonText`,`National Dex 1–1025 with 356 wild zone species plus events and raids. Includes 38 Mega Evolutions, 18 Alola, 16 Hisui, 15 Galar & 4 Paldea forms, 6 stat grades and 0.6×–1.7× size scaling.`)}</p></article>\n      <article data-reveal><h3>${d(`landing.cardVariants`,`Variants & Rarities`)}</h3><p>${d(`landing.cardVariantsText`,`Hunt Shiny (chain & skill-boosted), Crystal, Titan, Strong, Armor and Shadow Pokémon (catchable with Snag Balls). Four wild rarity tiers: Common, Local, Seasonal and Rare (plus Roamers & Outbreaks).`)}</p></article>\n      <article data-reveal><h3>${d(`landing.cardRegions`,`Regions & Exploration`)}</h3><p>${d(`landing.cardRegionsText`,`198 connected world nodes across Kanto, Johto, Hoenn, Sinnoh and the Sevii Islands — featuring 43+ towns, 151 caves & dungeons, 28 Gyms, dynamic day/night cycles, weather, mounts and ferries.`)}</p></article>\n      <article data-reveal><h3>${d(`landing.cardSkills`,`Skills & Wardrobe`)}</h3><p>${d(`landing.cardSkillsText`,`Choose your Origin & Backstory bonuses and master 21 Trainer Skill Trees (Ace, Type Ace, Breeder, Researcher, Medic, Rider and more). Customize with 203 wardrobe pieces, 24 hats, 28 dyes and disguise masks.`)}</p></article>\n      <article data-reveal><h3>${d(`landing.cardActivities`,`Gathering & Minigames`)}</h3><p>${d(`landing.cardActivitiesText`,`Mine & excavate 4 loot tiers (including 17 Arceus Plates & Tier 1–3 fossils), chop trees, fish, grow berries, cook at campfires, or play Slots, Voltorb Flip and live multiplayer Roulette at the Game Corner.`)}</p></article>\n      <article data-reveal><h3>${d(`landing.cardSocial`,`Housing, PvP & Factions`)}</h3><p>${d(`landing.cardSocialText`,`Rent houses or carve Secret Bases, breed at the Daycare, trade or run market stalls, climb the Battle Tower & Frontier, fight World Bosses, or join Team Rocket, Silph Co., the League or Police Duty.`)}</p></article>\n    </div>\n  </section>\n  <section class=\"mobile\">",
+      "replace": "</ol>\n  </section>\n  <section class=\"content-overview\" id=\"world-content\">\n    <header class=\"co-head\">\n      <small data-reveal=\"left\">${f(`landing.contentEyebrow`,`By the numbers`)}</small>\n      <h2 data-reveal=\"left\">${f(`landing.contentTitle`,`A massive world, <em>packed with detail.</em>`)}</h2>\n      <p data-reveal=\"left\">${f(`landing.contentLead`,`Every generation, classic region, rare variant and side activity — all live in one persistent world.`)}</p>\n    </header>\n    <div class=\"co-stats\" data-reveal-stagger>\n      <div data-reveal><b>1,025</b><span>${f(`landing.statPokedex`,`National Pokédex species (Gen 1–9)`)}</span></div>\n      <div data-reveal><b>92</b><span>${f(`landing.statForms`,`Mega & regional forms`)}</span></div>\n      <div data-reveal><b>228</b><span>${f(`landing.statZones`,`Maps, caves & 28 Gyms`)}</span></div>\n      <div data-reveal><b>454</b><span>${f(`landing.statItems`,`Items & 24+ Pokéball types`)}</span></div>\n    </div>\n    <div class=\"co-grid\" data-reveal-stagger>\n      <article data-reveal><h3>${f(`landing.cardPokemon`,`Pokémon & Forms`)}</h3><p>${f(`landing.cardPokemonText`,`National Dex 1–1025 with 356 wild zone species plus events and raids. Includes 38 Mega Evolutions, 18 Alola, 16 Hisui, 15 Galar & 4 Paldea forms, 6 stat grades and 0.6×–1.7× size scaling.`)}</p></article>\n      <article data-reveal><h3>${f(`landing.cardVariants`,`Variants & Rarities`)}</h3><p>${f(`landing.cardVariantsText`,`Hunt Shiny (chain & skill-boosted), Crystal, Titan, Strong, Armor and Shadow Pokémon (catchable with Snag Balls). Four wild rarity tiers: Common, Local, Seasonal and Rare (plus Roamers & Outbreaks).`)}</p></article>\n      <article data-reveal><h3>${f(`landing.cardRegions`,`Regions & Exploration`)}</h3><p>${f(`landing.cardRegionsText`,`198 connected world nodes across Kanto, Johto, Hoenn, Sinnoh and the Sevii Islands — featuring 43+ towns, 151 caves & dungeons, 28 Gyms, dynamic day/night cycles, weather, mounts and ferries.`)}</p></article>\n      <article data-reveal><h3>${f(`landing.cardSkills`,`Skills & Wardrobe`)}</h3><p>${f(`landing.cardSkillsText`,`Choose your Origin & Backstory bonuses and master 21 Trainer Skill Trees (Ace, Type Ace, Breeder, Researcher, Medic, Rider and more). Customize with 203 wardrobe pieces, 24 hats, 28 dyes and disguise masks.`)}</p></article>\n      <article data-reveal><h3>${f(`landing.cardActivities`,`Gathering & Minigames`)}</h3><p>${f(`landing.cardActivitiesText`,`Mine & excavate 4 loot tiers (including 17 Arceus Plates & Tier 1–3 fossils), chop trees, fish, grow berries, cook at campfires, or play Slots, Voltorb Flip and live multiplayer Roulette at the Game Corner.`)}</p></article>\n      <article data-reveal><h3>${f(`landing.cardSocial`,`Housing, PvP & Factions`)}</h3><p>${f(`landing.cardSocialText`,`Rent houses or carve Secret Bases, breed at the Daycare, trade or run market stalls, climb the Battle Tower & Frontier, fight World Bosses, or join Team Rocket, Silph Co., the League or Police Duty.`)}</p></article>\n    </div>\n  </section>\n  <section class=\"mobile\">",
       "expected": 1
     },
     {
@@ -71,56 +71,56 @@
     },
     {
       "asset": "game.js",
-      "find": "${`<a class=\"discord\" href=\"${Em}\" target=\"_blank\" rel=\"noopener\">${A(`title.joinDiscord`,`Join the Discord`)}</a>`}",
+      "find": "${`<a class=\"discord\" href=\"${zxe}\" target=\"_blank\" rel=\"noopener\">${A(`title.joinDiscord`,`Join the Discord`)}</a>`}",
       "replace": "",
       "expected": 1
     },
     {
       "asset": "game.js",
-      "find": "<a href=\"${Mxe}\" data-panel=\"${j(A(`title.panelCredits`,`Credits`))}\">${A(`title.credits`,`Credits`)}</a>",
+      "find": "<a href=\"${Gxe}\" data-panel=\"${j(A(`title.panelCredits`,`Credits`))}\">${A(`title.credits`,`Credits`)}</a>",
       "replace": "",
       "expected": 1
     },
     {
       "asset": "game.js",
-      "find": "<a href=\"${Dxe()}\" target=\"_blank\" rel=\"noopener\" data-panel=\"${j(A(`title.supportCreator`,`Support the creator`))}\">${A(`title.supportCreator`,`Support the creator`)}</a>",
+      "find": "<a href=\"${Bxe()}\" target=\"_blank\" rel=\"noopener\" data-panel=\"${j(A(`title.supportCreator`,`Support the creator`))}\">${A(`title.supportCreator`,`Support the creator`)}</a>",
       "replace": "",
       "expected": 1
     },
     {
       "asset": "landing-2.js",
-      "find": "${n(y,d(`landing.credits`,`Credits`))}",
+      "find": "${n(b,f(`landing.credits`,`Credits`))}",
       "replace": "",
       "expected": 1
     },
     {
       "asset": "landing-2.js",
-      "find": "<a href=\"${g()}\" target=\"_blank\" rel=\"noopener\" data-panel=\"${d(`title.supportCreator`,`Support the creator`)}\">${d(`title.supportCreator`,`Support the creator`)}</a>",
+      "find": "<a href=\"${_()}\" target=\"_blank\" rel=\"noopener\" data-panel=\"${f(`title.supportCreator`,`Support the creator`)}\">${f(`title.supportCreator`,`Support the creator`)}</a>",
       "replace": "",
       "expected": 2
     },
     {
       "asset": "landing-2.js",
-      "find": "${`<a href=\"${h}\" target=\"_blank\" rel=\"noopener\">Discord</a>`}",
+      "find": "${`<a href=\"${g}\" target=\"_blank\" rel=\"noopener\">Discord</a>`}",
       "replace": "",
       "expected": 2
     },
     {
       "asset": "game.js",
-      "find": "async function iS(e){",
-      "replace": "async function iS(e){return;",
+      "find": "async function Ey(e){",
+      "replace": "async function Ey(e){return;",
       "expected": 1
     },
     {
       "asset": "game.js",
-      "find": "<div class=\"srvpick\"><span id=\"lbl-srv\">${A(`game-tab.server`,`Server`)}</span><div class=\"seg\" role=\"radiogroup\" aria-labelledby=\"lbl-srv\">${Xe.map(e=>`<button type=\"button\" role=\"radio\" aria-checked=\"false\" data-srv=\"${e.id}\"><b>${xe(e.id)}</b><small>…</small></button>`).join(``)}</div></div>",
+      "find": "<div class=\"srvpick\"><span id=\"lbl-srv\">${A(`game-tab.server`,`Server`)}</span><div class=\"seg\" role=\"radiogroup\" aria-labelledby=\"lbl-srv\">${Ze.map(e=>`<button type=\"button\" role=\"radio\" aria-checked=\"false\" data-srv=\"${e.id}\"><b>${xe(e.id)}</b><small>…</small></button>`).join(``)}</div></div>",
       "replace": "",
       "expected": 1
     },
     {
       "asset": "game.js",
-      "find": "measurePings(){return this.pinging??=Promise.all(Xe.map(async e=>{let t=1/0;for(let n=0;n<3;n++){let n=performance.now();try{await fetch(`${e.machine}/w/0/health`,{mode:`no-cors`,cache:`no-store`,signal:AbortSignal.timeout(ty)}),t=Math.min(t,performance.now()-n)}catch{}}t<1/0&&this.pings.set(e.id,Math.round(t))})).then(()=>{this.pinging=null})}",
-      "replace": "measurePings(){return this.pinging??=(async()=>{let t=1/0,n=performance.now();try{await fetch(Sf(`/api/ping`),{cache:`no-store`,signal:AbortSignal.timeout(ty)}),t=performance.now()-n}catch{}this.pings.set(this.serverNow,t<1/0?Math.max(1,Math.round(t)):0),this.pinging=null})()}",
+      "find": "measurePings(){return this.pinging??=Promise.all(Ze.map(async e=>{let t=1/0;for(let n=0;n<3;n++){let n=performance.now();try{await fetch(`${e.machine}/w/0/health`,{mode:`no-cors`,cache:`no-store`,signal:AbortSignal.timeout(HM)}),t=Math.min(t,performance.now()-n)}catch{}}t<1/0&&this.pings.set(e.id,Math.round(t))})).then(()=>{this.pinging=null})}",
+      "replace": "measurePings(){return this.pinging??=(async()=>{let t=1/0,n=performance.now();try{await fetch(ep(`/api/ping`),{cache:`no-store`,signal:AbortSignal.timeout(HM)}),t=performance.now()-n}catch{}this.pings.set(this.serverNow,t<1/0?Math.max(1,Math.round(t)):0),this.pinging=null})()}",
       "expected": 1
     },
     {

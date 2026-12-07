@@ -35,7 +35,7 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
   const wsBagAddMatch = quests.match(/add\(e,t=1\)\{t>0&&\(this\.counts\.set\(e,this\.real\(e\)\+t\),([\w$]+)\.note\(\{k:`item`,id:e,d:t,why:`game`\}\)\)\}/);
   const epicReportMatch = quests.match(/this\.onEpic\(\{op:`step`,quest:e\.id,stage:t\.id\}\)/);
   const epicTakeMatch = quests.match(/return ([\w$]+)\(n\)\?\(this\.onEpic\?this\.onEpic\(\{op:`take`,quest:e\}\):r\.lines\.push\(([\w$]+)\(`quests\.epicsNeedServer`,/);
-  const serverUrlApiMatch = serverUrl.match(/var t=`https:\/\/api\.pokem\.onl`,n=new Set\(/);
+  const serverUrlApiMatch = serverUrl.match(/var ([\w$]+)=`https:\/\/api\.pokem\.onl`/);
   const serverUrlHostMatch = serverUrl.match(/\/\^https:\\\/\\\/\(www\\\.\)\?\(pokem\\\.onl\|pokemonl\\\.pages\\\.dev\)\$\/\.test\(([\w$]+)\)/);
   const shardUrlPatches = [
     ["src.js", src1],
@@ -215,7 +215,7 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
   // Gym Leader level cap & origLevel anchors
   const namesI18nVarMatch = names.match(/from"\.\/src\.js";import\{[^}]*\bu as ([\w$]+)[^}]*\}from"\.\/i18n\.js"/);
   const worldLevelFieldMatch = names.match(/maxHp=new Float32Array\(([\w$]+)\)\.fill\(100\);level=new Uint8Array\(\1\)\.fill\(5\);/);
-  const spawnResetOrigMatch = names.match(/this\.edges\.clear\(a\),this\.ownLevel\.delete\(a\),/);
+  const spawnResetOrigMatch = names.match(/this\.edges\.clear\(([\w$]+)\),this\.ownLevel\.delete\(\1\),/);
   const towerLevelOfMatch = names.match(/levelOf\(e\)\{return this\.levels\.get\(e\)\?\?this\.w\.ownLevel\.get\(e\)\?\?this\.w\.level\[e\]\}/);
   const wildCatchPushMatch = names.match(/this\.lies\[n\]=0,this\.owner\[n\]=r\.actor,this\.ai\[n\]=5,r\.party\.push\(n\),this\.hp\[n\]=this\.maxHp\[n\],this\.stun\[n\]=0,this\.cure\(n\),/);
   const candyFnMatch = names.match(/candy\(e\)\{return!this\.alive\[e\]\|\|this\.dying\[e\]\|\|this\.breed\.isEgg\(e\)\?!1:this\.level\[e\]>=100\?this\.evolveTo\[e\]\|\|!this\.evolutionNow\(e,!0\)\?!1:\(this\.serverDecides\|\|\(this\.evoStop\[e\]=0,this\.settleEvolution\(e\)\),!0\):\(this\.grant\(e,Math\.max\(1,([\w$]+)\(this\.level\[e\]\+1,this\.rateOf\(e\)\)-this\.exp\[e\]\)\),!0\)\}/);
@@ -297,6 +297,9 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
   const liftStateAckMatch = game.match(/([\w$]+)=new Map,([\w$]+)=\(e,t\)=>\{\1\.set\(e,t\)\},([\w$]+)=\(e,t,n\)=>\{\1\.set\(e,([\w$]+)\(\1\.get\(e\)\?\?([\w$]+),t,n\)\)\}/);
   const liftCallZ1Match = game.match(/function ([\w$]+)\(e,t\)\{([\w$]+)\.liftCall\(e,t\)\|\|([\w$]+)\(e,t,([\w$]+)\(\)\)\}/);
   const liftWaitBannerMatch = game.match(/r\.stop!==void 0\)\{let e=a\.stop===r\.stop\?a\.doors:0;this\.nearest\(r\)\?\.set\(e\),o&&e>0&&!\(o\.stop===r\.stop&&o\.doors>0\)&&\(this\.host\.play\(([\w$]+)\.chime,\{x:r\.x,z:r\.z\}\),this\.host\.play\(\1\.doors,\{x:r\.x,z:r\.z\}\)\);continue\}/);
+  const battlePickSendMatch = game.match(/e>=0&&([\w$]+)\.inBall\[e\]&&([\w$]+)\(\)&&\1\.party\.some\(([\w$]+)\)\?\(\(!([\w$]+)\.fight\|\|\4\.fight\.allowed\(e\)\)&&\(([\w$]+)=e\),([\w$]+)\(e\)\):e>=0&&\1\.inBall\[e\]\?t&&!\(([\w$]+)&&([\w$]+)===e\)\?([\w$]+)\(!0,e\):!t&&\7&&\9\(!1\):\7&&\8>=0&&\9\(!1\)/);
+  const battleDuelDeniedMatch = game.match(/if\(([\w$]+)\.fight&&!\1\.fight\.allowed\(e\)\)\{([\w$]+)\(null\),([\w$]+)\(([\w$]+)\(`main\.notInYourTeam`,`Not in your team for this duel`\),([\w$]+)\.px\[0\],\5\.py\[0\]\+\5\.air\[0\]\+1\.8,\5\.pz\[0\],`weak`\);return\}/);
+  const battleRecallFallbackMatch = game.match(/let s=([\w$]+)&&n\(\1\.a\)&&([\w$]+)\.inBall\[\1\.a\]\?\1:null,c=\1\?\{x:\1\.x,z:\1\.z\}:void 0;([\w$]+)\(\),i>=0\?([\w$]+)\(i,c\):s\?\4\(s\.a,s\):\4\(a\)/);
 
   // Detect any quest pickup items buried/cliffed by an older baked `world-<region>.json` overlay
   const staleWorldBoxes = { "world-mt-silver": [[682, 735, 679, 730]] };
@@ -389,6 +392,7 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
     artClearPortalMatch, artLiftBlockMatch,
     saveCadenceMatch, flushIntervalMatch, saveSyncFlushMatch, pagehideSaveMatch,
     liftSpeedMatch, liftStateAckMatch, liftCallZ1Match, liftWaitBannerMatch,
+    battlePickSendMatch, battleDuelDeniedMatch, battleRecallFallbackMatch,
   }).filter(([, v]) => !v).map(([k]) => k);
   if (missingGame.length) {
     throw new Error(`Could not detect game.js anchors for legacy-client-features: ${missingGame.join(", ")}`);
@@ -503,7 +507,7 @@ em.mark[data-tip-head]{cursor:help}\`;document.head.appendChild(s)})();` +
       {
         asset: "server-url.js",
         find: serverUrlApiMatch[0],
-        replace: "var t=`" + serverApiOrigin + "`,n=new Set(",
+        replace: `var ${serverUrlApiMatch[1]}=\`${serverApiOrigin}\``,
         expected: 1,
       },
       ...(serverUrlHostMatch ? [{
@@ -712,7 +716,7 @@ em.mark[data-tip-head]{cursor:help}\`;document.head.appendChild(s)})();` +
       {
         asset: "names.js",
         find: spawnResetOrigMatch[0],
-        replace: `${spawnResetOrigMatch[0]}this.origLevel[a]=0,`,
+        replace: `${spawnResetOrigMatch[0]}this.origLevel[${spawnResetOrigMatch[1]}]=0,`,
         expected: 1,
       },
       {
@@ -1703,6 +1707,22 @@ em.mark[data-tip-head]{cursor:help}\`;document.head.appendChild(s)})();` +
         asset: "game.js",
         find: liftWaitBannerMatch[0],
         replace: `r.stop!==void 0){let e=a.stop===r.stop?a.doors:0;this.nearest(r)?.set(e),o&&e>0&&!(o.stop===r.stop&&o.doors>0)&&(this.host.play(${liftWaitBannerMatch[1]}.chime,{x:r.x,z:r.z}),this.host.play(${liftWaitBannerMatch[1]}.doors,{x:r.x,z:r.z}));if(globalThis.__pfLiftWait===r&&a.moving){let s=Math.max(0,Math.min(r.lifts.length-1,Math.round(a.pos)));n=\`Elevator · \${r.lifts[s].label.split(\` \`)[0]}\${a.dir>0?\` ▲\`:\` ▼\`} → \${r.lifts[r.stop]?.label.split(\` \`)[0]??\`\`}\`}continue}`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: battlePickSendMatch[0],
+        replace: (() => {
+          const [, wVar, xwFn, jwFn, netVar, pwVar, tetFn, cuVar, fuVar, buFn] = battlePickSendMatch;
+          const [, , djFn, jFn, aFn] = battleDuelDeniedMatch;
+          return `e>=0&&${wVar}.inBall[e]&&${xwFn}()&&!${wVar}.staging?(${wVar}.party.some(${jwFn})?((!${netVar}.fight||${netVar}.fight.allowed(e))&&(${pwVar}=e),${tetFn}(e)):${netVar}.fight&&!${netVar}.fight.allowed(e)?(${djFn}(null),${jFn}(${aFn}(\`main.notInYourTeam\`,\`Not in your team for this duel\`),${wVar}.px[0],${wVar}.py[0]+${wVar}.air[0]+1.8,${wVar}.pz[0],\`weak\`)):(${pwVar}=e,${cuVar}&&${buFn}(!1))):e>=0&&${wVar}.inBall[e]?t&&!(${cuVar}&&${fuVar}===e)?${buFn}(!0,e):!t&&${cuVar}&&${buFn}(!1):${cuVar}&&${fuVar}>=0&&${buFn}(!1)`;
+        })(),
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: battleRecallFallbackMatch[0],
+        replace: `let s=${battleRecallFallbackMatch[1]}&&n(${battleRecallFallbackMatch[1]}.a)&&${battleRecallFallbackMatch[2]}.inBall[${battleRecallFallbackMatch[1]}.a]?${battleRecallFallbackMatch[1]}:null,c=${battleRecallFallbackMatch[1]}?{x:${battleRecallFallbackMatch[1]}.x,z:${battleRecallFallbackMatch[1]}.z}:void 0;${battleRecallFallbackMatch[3]}(),i>=0?${battleRecallFallbackMatch[4]}(i,c):r!==void 0&&n(r)&&${battleRecallFallbackMatch[2]}.inBall[r]?${battleRecallFallbackMatch[4]}(r,c):s?${battleRecallFallbackMatch[4]}(s.a,s):${battleRecallFallbackMatch[4]}(a)`,
         expected: 1,
       },
     ],
