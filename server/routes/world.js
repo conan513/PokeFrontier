@@ -221,1005 +221,1027 @@ export function getClientBuildInfo() {
   }
 }
 
-  export async function handleWorldRoutes(req, res, url, body) {
-    if (url.pathname === "/api/stats" && req.method === "GET") {
-      let playing = 0;
-      const regionCounts = new Map();
-      for (const [key, room] of rooms.entries()) {
-        playing += room.size;
-        if (room.size > 0) {
-          const reg = String(room.region || key.split(":")[0] || "elsewhere").replace(/^world:/, "");
-          regionCounts.set(reg, (regionCounts.get(reg) ?? 0) + room.size);
-        }
+export async function handleWorldRoutes(req, res, url, body) {
+  if (url.pathname === "/api/stats" && req.method === "GET") {
+    let playing = 0;
+    const regionCounts = new Map();
+    for (const [key, room] of rooms.entries()) {
+      playing += room.size;
+      if (room.size > 0) {
+        const reg = String(room.region || key.split(":")[0] || "elsewhere").replace(/^world:/, "");
+        regionCounts.set(reg, (regionCounts.get(reg) ?? 0) + room.size);
       }
-      const formatName = (s) => s.split(/[-_]/).filter(Boolean).map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ") || "Elsewhere";
-      const regions = [...regionCounts.entries()].map(([region, players]) => {
-        const label = formatName(region);
-        return { region, label, land: label, players };
-      });
-      const now = Date.now();
-      const build = getClientBuildInfo();
-      const maintenanceState = getMaintenanceState(root);
-      let stallCount = 0;
-      for (const list of stalls.values()) {
-        if (Array.isArray(list)) stallCount += list.length;
+    }
+    const formatName = (s) => s.split(/[-_]/).filter(Boolean).map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ") || "Elsewhere";
+    const regions = [...regionCounts.entries()].map(([region, players]) => {
+      const label = formatName(region);
+      return { region, label, land: label, players };
+    });
+    const now = Date.now();
+    const build = getClientBuildInfo();
+    const maintenanceState = getMaintenanceState(root);
+    let stallCount = 0;
+    for (const list of stalls.values()) {
+      if (Array.isArray(list)) stallCount += list.length;
+    }
+    json(res, 200, {
+      status: maintenanceState.active ? "maintenance" : "on",
+      full: false,
+      closed: maintenanceState.active,
+      maintenance: maintenanceState.active ? maintenanceState : null,
+      playing,
+      peak: playing,
+      trainers: characters.size,
+      accounts: users.size,
+      pokemon: saves.size,
+      stalls: stallCount,
+      version: build.version,
+      client: build.client,
+      protocol: 1,
+      at: now,
+      regions,
+      servers: { [String(process.env.SERVER_ID ?? "local").slice(0, 40)]: playing, am: playing },
+      services: [
+        { key: "server", label: "Game server", state: maintenanceState.active ? "maintenance" : "up", at: now },
+        { key: "world", label: "Live world", state: maintenanceState.active ? "maintenance" : "up", at: now },
+        { key: "realtime", label: "Channels and live play", state: maintenanceState.active ? "maintenance" : "up", at: now },
+        { key: "database", label: "Cloud saves", state: "up", at: now },
+        { key: "signin", label: "Sign-in and accounts", state: "up", at: now },
+      ],
+      stream: null,
+    });
+    return;
+  }
+  if (url.pathname === "/api/events" && req.method === "GET") {
+    const now = Date.now();
+    const upstreamFile = path.join(root, "data", "upstream-events.json");
+    let upstream = null;
+    try {
+      if (fs.existsSync(upstreamFile)) {
+        upstream = JSON.parse(fs.readFileSync(upstreamFile, "utf8"));
       }
-      json(res, 200, {
-        status: maintenanceState.active ? "maintenance" : "on",
-        full: false,
-        closed: maintenanceState.active,
-        maintenance: maintenanceState.active ? maintenanceState : null,
-        playing,
-        peak: playing,
-        trainers: characters.size,
-        accounts: users.size,
-        pokemon: saves.size,
-        stalls: stallCount,
-        version: build.version,
-        client: build.client,
-        protocol: 1,
-        at: now,
-        regions,
-        servers: { [String(process.env.SERVER_ID ?? "local").slice(0, 40)]: playing, am: playing },
-        services: [
-          { key: "server", label: "Game server", state: maintenanceState.active ? "maintenance" : "up", at: now },
-          { key: "world", label: "Live world", state: maintenanceState.active ? "maintenance" : "up", at: now },
-          { key: "realtime", label: "Channels and live play", state: maintenanceState.active ? "maintenance" : "up", at: now },
-          { key: "database", label: "Cloud saves", state: "up", at: now },
-          { key: "signin", label: "Sign-in and accounts", state: "up", at: now },
-        ],
-        stream: null,
-      });
-      return;
-    }
-    if (url.pathname === "/api/events" && req.method === "GET") {
-      const now = Date.now();
-      const upstreamFile = path.join(root, "data", "upstream-events.json");
-      let upstream = null;
-      try {
-        if (fs.existsSync(upstreamFile)) {
-          upstream = JSON.parse(fs.readFileSync(upstreamFile, "utf8"));
-        }
-      } catch { }
-      const localEvents = calendarEvents(now);
-      const upstreamEvents = Array.isArray(upstream?.events)
-        ? upstream.events.filter((e) => e && (!Number.isFinite(e.ends) || e.ends > now))
-        : [];
-      const seenIds = new Set(upstreamEvents.map((e) => e.id));
-      const mergedEvents = [
-        ...upstreamEvents,
-        ...localEvents.filter((e) => !seenIds.has(e.id)),
-      ];
-      json(res, 200, {
-        economy: upstream?.economy && typeof upstream.economy === "object" ? upstream.economy : {},
-        wares: Array.isArray(upstream?.wares) ? upstream.wares : [],
-        drives: Array.isArray(upstream?.drives) ? upstream.drives : [],
-        events: mergedEvents,
-      });
-      return;
-    }
-
-    if (url.pathname === "/api/leaders" && req.method === "GET") {
-      json(res, 200, localLeaderboards());
-      return;
-    }
-
-    if (url.pathname === "/api/parties" && req.method === "GET") {
-      const validKinds = new Set(["any", "quest", "raid", "hunt", "battle", "trade", "explore"]);
-      const parties = [...activeParties.values()]
-        .filter((party) => party.ad && party.members.length)
-        .map((party) => {
-          const leaderMember = party.members.find((member) => member.id === party.leader) ?? party.members[0];
-          const ad = party.ad;
-          const kind = validKinds.has(ad?.k) ? ad.k : "any";
-          return {
-            n: String(ad?.n || `${leaderMember?.name || "Trainer"}'s party`).slice(0, 24),
-            g: String(ad?.g || "").slice(0, 60),
-            k: kind,
-            size: party.members.length,
-            lead: String(leaderMember?.name || ""),
-            user: String(leaderMember?.user || ""),
-            region: String(party.region || "kanto"),
-            ch: Number.isFinite(Number(party.ch)) ? Number(party.ch) : 1,
-            place: String(leaderMember?.place || `world:${party.region || "kanto"}`),
-            ...(ad?.pw ? { lock: 1 } : {}),
-          };
-        });
-      json(res, 200, { ok: true, parties });
-      return;
-    }
-
-    if (url.pathname === "/api/patreon/link" && (req.method === "POST" || req.method === "DELETE")) {
-      if (!auth(req)) { json(res, 401, { reason: "login required" }); return; }
-      if (req.method === "DELETE") {
-        json(res, 200, { ok: true });
-        return;
-      }
-      json(res, 501, {
-        text: "Patreon linking is not configured on this server.",
-        error: "Patreon linking is not configured on this server.",
-      });
-      return;
-    }
-
-    const PLAZA_GIFTS = [
-      {
-        id: "gift_welcome_pack",
-        code: "WELCOME",
-        title: "Adventurer's Wonder Card",
-        text: "A special Mystery Gift care package for trainers in the region!",
-        ends: Date.UTC(2030, 0, 1),
-        color: "#3d7dca",
-        delta: {
-          money: 5000,
-          items: { ultraBall: 10, maxPotion: 5, revive: 5, rareCandy: 3 },
-        },
-      },
+    } catch { }
+    const localEvents = calendarEvents(now);
+    const upstreamEvents = Array.isArray(upstream?.events)
+      ? upstream.events.filter((e) => e && (!Number.isFinite(e.ends) || e.ends > now))
+      : [];
+    const seenIds = new Set(upstreamEvents.map((e) => e.id));
+    const mergedEvents = [
+      ...upstreamEvents,
+      ...localEvents.filter((e) => !seenIds.has(e.id)),
     ];
+    json(res, 200, {
+      economy: upstream?.economy && typeof upstream.economy === "object" ? upstream.economy : {},
+      wares: Array.isArray(upstream?.wares) ? upstream.wares : [],
+      drives: Array.isArray(upstream?.drives) ? upstream.drives : [],
+      events: mergedEvents,
+    });
+    return;
+  }
 
-    const getUserPlaza = (username) => {
-      const key = username.toLowerCase();
-      const today = new Date().toISOString().slice(0, 10);
-      const saved = plazaState.get(key) ?? {};
-      const daily = saved.dailySend?.day === today
-        ? saved.dailySend
-        : { day: today, sentTo: [], rewarded: 0 };
-      return {
-        key,
-        record: {
-          card: saved.card ?? null,
-          claimed: Array.isArray(saved.claimed) ? saved.claimed : [],
-          meets: Array.isArray(saved.meets) ? saved.meets : [],
-          pieces: saved.pieces && typeof saved.pieces === "object" ? saved.pieces : {},
-          dailySend: daily,
-        },
-      };
-    };
+  if (url.pathname === "/api/leaders" && req.method === "GET") {
+    json(res, 200, localLeaderboards());
+    return;
+  }
 
-    if (url.pathname === "/api/plaza" && req.method === "GET") {
-      const account = auth(req);
-      if (!account) { json(res, 401, { reason: "login required" }); return; }
-      const now = Date.now();
-      const { record } = getUserPlaza(account.username);
-      const claimedSet = new Set(record.claimed);
-      const sentSet = new Set(record.dailySend.sentTo.map((u) => u.toLowerCase()));
-      const userFriends = friends.get(account.username) ?? friends.get(account.username.toLowerCase()) ?? [];
-      const friendCards = userFriends
-        .filter((f) => f && f.state === "friend" && f.user)
-        .map((f) => {
-          const fPlaza = getUserPlaza(f.user).record;
-          const fChars = [...characters.values()].filter((c) => c.user.toLowerCase() === f.user.toLowerCase());
-          return {
-            user: f.user,
-            name: fChars[0]?.name || f.user,
-            card: fPlaza.card,
-            sent: sentSet.has(f.user.toLowerCase()),
-          };
-        });
-      const friendUsers = new Set(friendCards.map((f) => f.user.toLowerCase()));
-      const meets = record.meets.map((m) => ({
-        ...m,
-        friend: friendUsers.has(String(m.user || "").toLowerCase()),
-        card: getUserPlaza(m.user || "").record.card ?? m.card ?? null,
-      }));
-      const gifts = PLAZA_GIFTS.map(({ code: _code, ...g }) => ({ ...g, claimed: claimedSet.has(g.id) }));
-      json(res, 200, {
-        ok: true,
-        now,
-        events: calendarEvents(now),
-        card: record.card,
-        cards: meets.map((m) => m.card).filter(Boolean),
-        gifts,
-        meets,
-        today: { rewarded: record.dailySend.sentTo.length, cap: 10 },
-        pieces: record.pieces,
-        friends: friendCards,
+  if (url.pathname === "/api/parties" && req.method === "GET") {
+    const validKinds = new Set(["any", "quest", "raid", "hunt", "battle", "trade", "explore"]);
+    const parties = [...activeParties.values()]
+      .filter((party) => party.ad && party.members.length)
+      .map((party) => {
+        const leaderMember = party.members.find((member) => member.id === party.leader) ?? party.members[0];
+        const ad = party.ad;
+        const kind = validKinds.has(ad?.k) ? ad.k : "any";
+        return {
+          n: String(ad?.n || `${leaderMember?.name || "Trainer"}'s party`).slice(0, 24),
+          g: String(ad?.g || "").slice(0, 60),
+          k: kind,
+          size: party.members.length,
+          lead: String(leaderMember?.name || ""),
+          user: String(leaderMember?.user || ""),
+          region: String(party.region || "kanto"),
+          ch: Number.isFinite(Number(party.ch)) ? Number(party.ch) : 1,
+          place: String(leaderMember?.place || `world:${party.region || "kanto"}`),
+          ...(ad?.pw ? { lock: 1 } : {}),
+        };
       });
+    json(res, 200, { ok: true, parties });
+    return;
+  }
+
+  if (url.pathname === "/api/patreon/link" && (req.method === "POST" || req.method === "DELETE")) {
+    if (!auth(req)) { json(res, 401, { reason: "login required" }); return; }
+    if (req.method === "DELETE") {
+      json(res, 200, { ok: true });
       return;
     }
+    json(res, 501, {
+      text: "Patreon linking is not configured on this server.",
+      error: "Patreon linking is not configured on this server.",
+    });
+    return;
+  }
 
-    if (url.pathname === "/api/plaza/card" && req.method === "PUT") {
-      const account = auth(req);
-      if (!account) { json(res, 401, { reason: "login required" }); return; }
-      const { key, record } = getUserPlaza(account.username);
-      const rawCard = body?.card && typeof body.card === "object" ? body.card : {};
-      const card = {
-        msg: String(rawCard.msg ?? "").trim().slice(0, 120),
-        mon: Number.isInteger(Number(rawCard.mon)) && Number(rawCard.mon) >= 0 ? Number(rawCard.mon) : 0,
-        updatedAt: Date.now(),
-      };
-      plazaState.set(key, { ...record, card });
-      saveMap("plaza-state", plazaState);
-      json(res, 200, { ok: true, card });
+  const PLAZA_GIFTS = [
+    {
+      id: "gift_welcome_pack",
+      code: "WELCOME",
+      title: "Adventurer's Wonder Card",
+      text: "A special Mystery Gift care package for trainers in the region!",
+      ends: Date.UTC(2030, 0, 1),
+      color: "#3d7dca",
+      delta: {
+        money: 5000,
+        items: { ultraBall: 10, maxPotion: 5, revive: 5, rareCandy: 3 },
+      },
+    },
+  ];
+
+  const getUserPlaza = (username) => {
+    const key = username.toLowerCase();
+    const today = new Date().toISOString().slice(0, 10);
+    const saved = plazaState.get(key) ?? {};
+    const daily = saved.dailySend?.day === today
+      ? saved.dailySend
+      : { day: today, sentTo: [], rewarded: 0 };
+    return {
+      key,
+      record: {
+        card: saved.card ?? null,
+        claimed: Array.isArray(saved.claimed) ? saved.claimed : [],
+        meets: Array.isArray(saved.meets) ? saved.meets : [],
+        pieces: saved.pieces && typeof saved.pieces === "object" ? saved.pieces : {},
+        dailySend: daily,
+      },
+    };
+  };
+
+  if (url.pathname === "/api/plaza" && req.method === "GET") {
+    const account = auth(req);
+    if (!account) { json(res, 401, { reason: "login required" }); return; }
+    const now = Date.now();
+    const { record } = getUserPlaza(account.username);
+    const claimedSet = new Set(record.claimed);
+    const sentSet = new Set(record.dailySend.sentTo.map((u) => u.toLowerCase()));
+    const userFriends = friends.get(account.username) ?? friends.get(account.username.toLowerCase()) ?? [];
+    const friendCards = userFriends
+      .filter((f) => f && f.state === "friend" && f.user)
+      .map((f) => {
+        const fPlaza = getUserPlaza(f.user).record;
+        const fChars = [...characters.values()].filter((c) => c.user.toLowerCase() === f.user.toLowerCase());
+        return {
+          user: f.user,
+          name: fChars[0]?.name || f.user,
+          card: fPlaza.card,
+          sent: sentSet.has(f.user.toLowerCase()),
+        };
+      });
+    const friendUsers = new Set(friendCards.map((f) => f.user.toLowerCase()));
+    const meets = record.meets.map((m) => ({
+      ...m,
+      friend: friendUsers.has(String(m.user || "").toLowerCase()),
+      card: getUserPlaza(m.user || "").record.card ?? m.card ?? null,
+    }));
+    const gifts = PLAZA_GIFTS.map(({ code: _code, ...g }) => ({ ...g, claimed: claimedSet.has(g.id) }));
+    json(res, 200, {
+      ok: true,
+      now,
+      events: calendarEvents(now),
+      card: record.card,
+      cards: meets.map((m) => m.card).filter(Boolean),
+      gifts,
+      meets,
+      today: { rewarded: record.dailySend.sentTo.length, cap: 10 },
+      pieces: record.pieces,
+      friends: friendCards,
+    });
+    return;
+  }
+
+  if (url.pathname === "/api/plaza/card" && req.method === "PUT") {
+    const account = auth(req);
+    if (!account) { json(res, 401, { reason: "login required" }); return; }
+    const { key, record } = getUserPlaza(account.username);
+    const rawCard = body?.card && typeof body.card === "object" ? body.card : {};
+    const card = {
+      msg: String(rawCard.msg ?? "").trim().slice(0, 120),
+      mon: Number.isInteger(Number(rawCard.mon)) && Number(rawCard.mon) >= 0 ? Number(rawCard.mon) : 0,
+      updatedAt: Date.now(),
+    };
+    plazaState.set(key, { ...record, card });
+    saveMap("plaza-state", plazaState);
+    json(res, 200, { ok: true, card });
+    return;
+  }
+
+  if (url.pathname === "/api/plaza/gift" && req.method === "POST") {
+    const account = auth(req);
+    if (!account) { json(res, 401, { reason: "login required" }); return; }
+    const { key, record } = getUserPlaza(account.username);
+    const giftId = String(body?.id ?? "").trim();
+    const giftCode = String(body?.code ?? "").trim().toUpperCase();
+    const gift = PLAZA_GIFTS.find((g) => (giftId && g.id === giftId) || (giftCode && g.code === giftCode))
+      ?? (giftId || giftCode ? null : PLAZA_GIFTS[0]);
+    if (!gift) {
+      json(res, 404, { ok: false, why: "Gift code not found." });
       return;
     }
+    if (record.claimed.includes(gift.id)) {
+      json(res, 400, { ok: false, why: "You have already claimed this Mystery Gift." });
+      return;
+    }
+    record.claimed.push(gift.id);
+    plazaState.set(key, record);
+    saveMap("plaza-state", plazaState);
+    const mailKey = `user:${key}`;
+    const pending = mailQueue.get(mailKey) ?? [];
+    pending.push({
+      id: `plaza_${gift.id}_${Date.now()}`,
+      why: `Mystery Gift: ${gift.title}`,
+      delta: gift.delta,
+    });
+    mailQueue.set(mailKey, pending);
+    saveMap("mail-queue", mailQueue);
+    notifyPlayer(account.username, { t: "mail", n: pending.length });
+    json(res, 200, { ok: true, id: gift.id, title: gift.title, gift: gift.delta });
+    return;
+  }
 
-    if (url.pathname === "/api/plaza/gift" && req.method === "POST") {
-      const account = auth(req);
-      if (!account) { json(res, 401, { reason: "login required" }); return; }
-      const { key, record } = getUserPlaza(account.username);
-      const giftId = String(body?.id ?? "").trim();
-      const giftCode = String(body?.code ?? "").trim().toUpperCase();
-      const gift = PLAZA_GIFTS.find((g) => (giftId && g.id === giftId) || (giftCode && g.code === giftCode))
-        ?? (giftId || giftCode ? null : PLAZA_GIFTS[0]);
-      if (!gift) {
-        json(res, 404, { ok: false, why: "Gift code not found." });
-        return;
-      }
-      if (record.claimed.includes(gift.id)) {
-        json(res, 400, { ok: false, why: "You have already claimed this Mystery Gift." });
-        return;
-      }
-      record.claimed.push(gift.id);
-      plazaState.set(key, record);
-      saveMap("plaza-state", plazaState);
-      const mailKey = `user:${key}`;
+  if (url.pathname === "/api/plaza/send" && req.method === "POST") {
+    const account = auth(req);
+    if (!account) { json(res, 401, { reason: "login required" }); return; }
+    const { key, record } = getUserPlaza(account.username);
+    const dailyCap = 10;
+    const sentSet = new Set(record.dailySend.sentTo.map((u) => u.toLowerCase()));
+    const userFriends = (friends.get(account.username) ?? friends.get(key) ?? [])
+      .filter((f) => f && f.state === "friend" && f.user);
+    const targets = body?.all
+      ? userFriends.map((f) => f.user).filter((u) => !sentSet.has(u.toLowerCase()))
+      : (body?.user ? [String(body.user).trim()] : []);
+    if (!targets.length) {
+      json(res, 200, { ok: true, gift: { items: { oranBerry: 1 } }, sent: 0 });
+      return;
+    }
+    let sent = 0;
+    const giftDelta = { items: { oranBerry: 1 } };
+    for (const targetUser of targets) {
+      if (record.dailySend.sentTo.length >= dailyCap) break;
+      const lowerTarget = targetUser.toLowerCase();
+      if (sentSet.has(lowerTarget) || !users.has(lowerTarget)) continue;
+      sentSet.add(lowerTarget);
+      record.dailySend.sentTo.push(targetUser);
+      const mailKey = `user:${lowerTarget}`;
       const pending = mailQueue.get(mailKey) ?? [];
       pending.push({
-        id: `plaza_${gift.id}_${Date.now()}`,
-        why: `Mystery Gift: ${gift.title}`,
-        delta: gift.delta,
+        id: `plaza_send_${Date.now()}_${crypto.randomBytes(4).toString("hex")}`,
+        why: `Plaza gift from @${account.username}`,
+        delta: giftDelta,
       });
       mailQueue.set(mailKey, pending);
+      notifyPlayer(targetUser, { t: "mail", n: pending.length });
+      sent++;
+    }
+    if (sent > 0) {
+      plazaState.set(key, record);
+      saveMap("plaza-state", plazaState);
       saveMap("mail-queue", mailQueue);
-      notifyPlayer(account.username, { t: "mail", n: pending.length });
-      json(res, 200, { ok: true, id: gift.id, title: gift.title, gift: gift.delta });
+    }
+    json(res, 200, { ok: true, gift: giftDelta, sent });
+    return;
+  }
+  if (url.pathname === "/api/status" && req.method === "GET") {
+    json(res, 200, { status: "on", full: false, closed: false });
+    return;
+  }
+  if (url.pathname === "/api/channels" && req.method === "GET") {
+    const region = url.searchParams.get("region") ?? "";
+    const channelMap = new Map();
+    for (const [key, r] of rooms.entries()) {
+      if (region && r.region !== region && !key.startsWith(`${region}:`)) continue;
+      if (key.includes(":ev:")) continue;
+      const parts = key.split(":");
+      const chNum = Number(parts.at(-1));
+      if (!Number.isFinite(chNum) || chNum < 1) continue;
+      channelMap.set(chNum, (channelMap.get(chNum) ?? 0) + r.size);
+    }
+    if (!channelMap.has(1)) channelMap.set(1, 0);
+    const channels = [...channelMap.entries()]
+      .sort((a, b) => a[0] - b[0])
+      .map(([n, count]) => ({ n, count, fights: false }));
+    json(res, 200, { channels, share: null, budget: 0, full: false });
+    return;
+  }
+
+  if (url.pathname === "/api/local-roms" && req.method === "GET") {
+    if (!canAccessLocalRomSource(req)) {
+      json(res, 403, { error: "local ROM source is only available to localhost" });
       return;
     }
+    const dir = path.join(root, "roms-source");
+    const supported = new Set([".nds", ".gba", ".gbc", ".gb", ".z64", ".n64", ".ciso", ".iso"]);
+    const files = fs.existsSync(dir)
+      ? fs.readdirSync(dir, { withFileTypes: true }).filter((entry) => entry.isFile() && supported.has(path.extname(entry.name).toLowerCase())).map(({ name }) => ({
+        name,
+        url: `/roms-source/${encodeURIComponent(name)}`,
+        size: fs.statSync(path.join(dir, name)).size,
+      }))
+      : [];
+    json(res, 200, { files });
+    return;
+  }
 
-    if (url.pathname === "/api/plaza/send" && req.method === "POST") {
+  if (url.pathname === "/api/local-cache-status" && req.method === "GET") {
+    const assetsDir = path.join(root, "assets");
+    json(res, 200, {
+      ...worldWarmStatus,
+      inflight: inflightAssets.size,
+      cachedWorldChunks: fs.existsSync(assetsDir)
+        ? fs.readdirSync(assetsDir).filter((name) => /^world-.*\.js$/.test(name)).length
+        : 0,
+    });
+    return;
+  }
+
+  const normalizeRegionEdits = (raw) => {
+    if (Array.isArray(raw)) return { at: 0, rows: [] };
+    if (raw && typeof raw === "object") {
+      return { at: Number(raw.at) || 0, rows: Array.isArray(raw.rows) ? raw.rows : [] };
+    }
+    return { at: 0, rows: [] };
+  };
+
+  if (url.pathname === "/api/world/edits") {
+    const region = url.searchParams.get("region") ?? "";
+    if (req.method === "GET") {
+      if (url.searchParams.has("stamps")) {
+        const stamps = {};
+        for (const [reg, raw] of worldEdits.entries()) {
+          stamps[reg] = normalizeRegionEdits(raw).at;
+        }
+        json(res, 200, { ok: true, stamps });
+        return;
+      }
+      if (!region) {
+        const regions = [...worldEdits.keys()].map((reg) => ({ region: reg }));
+        json(res, 200, { ok: true, regions });
+        return;
+      }
+      const { at, rows: allRows } = normalizeRegionEdits(worldEdits.get(region));
+      const since = Number(url.searchParams.get("since") ?? 0);
+      const rows = Number.isFinite(since) && since > 0
+        ? allRows.filter((row) => Array.isArray(row) && Number(row[3] ?? at) > since)
+        : allRows;
+      res.writeHead(200, { "content-type": "application/x-ndjson", "cache-control": "no-store" });
+      res.end(`${JSON.stringify({ at, finished: true, region, rows })}\n`);
+      return;
+    }
+    if (req.method === "PUT") {
       const account = auth(req);
-      if (!account) { json(res, 401, { reason: "login required" }); return; }
-      const { key, record } = getUserPlaza(account.username);
-      const dailyCap = 10;
-      const sentSet = new Set(record.dailySend.sentTo.map((u) => u.toLowerCase()));
-      const userFriends = (friends.get(account.username) ?? friends.get(key) ?? [])
-        .filter((f) => f && f.state === "friend" && f.user);
-      const targets = body?.all
-        ? userFriends.map((f) => f.user).filter((u) => !sentSet.has(u.toLowerCase()))
-        : (body?.user ? [String(body.user).trim()] : []);
-      if (!targets.length) {
-        json(res, 200, { ok: true, gift: { items: { oranBerry: 1 } }, sent: 0 });
-        return;
+      if (!account) { json(res, 401, { error: "login required" }); return; }
+      if (!isStaff(account)) { json(res, 403, { error: "editor required" }); return; }
+      const targetRegion = String(body?.region ?? region).trim();
+      const incoming = Array.isArray(body?.rows) ? body.rows : [];
+      if (!targetRegion) { json(res, 400, { error: "region required", reason: "region required" }); return; }
+      const at = Date.now();
+      const existing = normalizeRegionEdits(worldEdits.get(targetRegion));
+      const merged = new Map(existing.rows.map((row) => [`${row[0]}|${row[1]}`, row]));
+      for (const row of incoming) {
+        if (Array.isArray(row) && row.length >= 2) {
+          merged.set(`${row[0]}|${row[1]}`, [row[0], row[1], row[2] ?? null, at]);
+        }
       }
-      let sent = 0;
-      const giftDelta = { items: { oranBerry: 1 } };
-      for (const targetUser of targets) {
-        if (record.dailySend.sentTo.length >= dailyCap) break;
-        const lowerTarget = targetUser.toLowerCase();
-        if (sentSet.has(lowerTarget) || !users.has(lowerTarget)) continue;
-        sentSet.add(lowerTarget);
-        record.dailySend.sentTo.push(targetUser);
-        const mailKey = `user:${lowerTarget}`;
-        const pending = mailQueue.get(mailKey) ?? [];
-        pending.push({
-          id: `plaza_send_${Date.now()}_${crypto.randomBytes(4).toString("hex")}`,
-          why: `Plaza gift from @${account.username}`,
-          delta: giftDelta,
-        });
-        mailQueue.set(mailKey, pending);
-        notifyPlayer(targetUser, { t: "mail", n: pending.length });
-        sent++;
-      }
-      if (sent > 0) {
-        plazaState.set(key, record);
-        saveMap("plaza-state", plazaState);
-        saveMap("mail-queue", mailQueue);
-      }
-      json(res, 200, { ok: true, gift: giftDelta, sent });
+      worldEdits.set(targetRegion, { at, rows: [...merged.values()] });
+      saveMap("world-edits", worldEdits);
+      json(res, 200, { ok: true, at, regions: [{ region: targetRegion }] });
       return;
     }
-    if (url.pathname === "/api/status" && req.method === "GET") {
-      json(res, 200, { status: "on", full: false, closed: false });
-      return;
-    }
-    if (url.pathname === "/api/channels" && req.method === "GET") {
-      const region = url.searchParams.get("region") ?? "";
-      const channelMap = new Map();
-      for (const [key, r] of rooms.entries()) {
-        if (region && r.region !== region && !key.startsWith(`${region}:`)) continue;
-        if (key.includes(":ev:")) continue;
-        const parts = key.split(":");
-        const chNum = Number(parts.at(-1));
-        if (!Number.isFinite(chNum) || chNum < 1) continue;
-        channelMap.set(chNum, (channelMap.get(chNum) ?? 0) + r.size);
-      }
-      if (!channelMap.has(1)) channelMap.set(1, 0);
-      const channels = [...channelMap.entries()]
-        .sort((a, b) => a[0] - b[0])
-        .map(([n, count]) => ({ n, count, fights: false }));
-      json(res, 200, { channels, share: null, budget: 0, full: false });
-      return;
-    }
+  }
 
-    if (url.pathname === "/api/local-roms" && req.method === "GET") {
-      if (!canAccessLocalRomSource(req)) {
-        json(res, 403, { error: "local ROM source is only available to localhost" });
-        return;
-      }
-      const dir = path.join(root, "roms-source");
-      const supported = new Set([".nds", ".gba", ".gbc", ".gb", ".z64", ".n64", ".ciso", ".iso"]);
-      const files = fs.existsSync(dir)
-        ? fs.readdirSync(dir, { withFileTypes: true }).filter((entry) => entry.isFile() && supported.has(path.extname(entry.name).toLowerCase())).map(({ name }) => ({
-          name,
-          url: `/roms-source/${encodeURIComponent(name)}`,
-          size: fs.statSync(path.join(dir, name)).size,
-        }))
-        : [];
-      json(res, 200, { files });
+  if (url.pathname === "/api/safety") {
+    const account = auth(req);
+    if (!account) { json(res, 401, { reason: "login required" }); return; }
+    if (req.method === "GET") {
+      json(res, 200, { ok: true, rules: safetyRules.get(account.username) ?? {}, locked: false });
       return;
     }
-
-    if (url.pathname === "/api/local-cache-status" && req.method === "GET") {
-      const assetsDir = path.join(root, "assets");
-      json(res, 200, {
-        ...worldWarmStatus,
-        inflight: inflightAssets.size,
-        cachedWorldChunks: fs.existsSync(assetsDir)
-          ? fs.readdirSync(assetsDir).filter((name) => /^world-.*\.js$/.test(name)).length
-          : 0,
-      });
+    if (req.method === "PUT") {
+      safetyRules.set(account.username, body?.rules ?? body ?? {});
+      saveMap("safety", safetyRules);
+      json(res, 200, { ok: true, locked: false });
       return;
     }
+  }
 
-    const normalizeRegionEdits = (raw) => {
-      if (Array.isArray(raw)) return { at: 0, rows: [] };
-      if (raw && typeof raw === "object") {
-        return { at: Number(raw.at) || 0, rows: Array.isArray(raw.rows) ? raw.rows : [] };
-      }
-      return { at: 0, rows: [] };
-    };
+  if (url.pathname === "/api/letters") {
+    const account = auth(req);
+    if (!account) { json(res, 401, { reason: "login required" }); return; }
+    const lower = account.username.toLowerCase();
+    const userLetters = lower === account.username
+      ? [...(letters.get(lower) ?? [])]
+      : [...(letters.get(lower) ?? []), ...(letters.get(account.username) ?? [])];
+    if (userLetters.length > 0) {
+      letters.delete(lower);
+      if (lower !== account.username) letters.delete(account.username);
+      saveMap("letters", letters);
+    }
+    json(res, 200, { ok: true, letters: userLetters });
+    return;
+  }
 
-    if (url.pathname === "/api/world/edits") {
-      const region = url.searchParams.get("region") ?? "";
-      if (req.method === "GET") {
-        if (url.searchParams.has("stamps")) {
-          const stamps = {};
-          for (const [reg, raw] of worldEdits.entries()) {
-            stamps[reg] = normalizeRegionEdits(raw).at;
+  if (url.pathname === "/api/letter") {
+    const account = auth(req);
+    if (!account) { json(res, 401, { reason: "login required" }); return; }
+    if (req.method === "POST") {
+      const senderLower = account.username.toLowerCase();
+      const resolveRecipient = (raw) => {
+        let value = String(raw ?? "").trim();
+        const parenMatch = value.match(/\(@([^)]+)\)\s*$/);
+        if (parenMatch) value = parenMatch[1];
+        const cleaned = value.replace(/^@/, "").trim().toLowerCase();
+        if (!cleaned) return null;
+        if (users.has(cleaned)) return cleaned;
+        for (const charRecord of characters.values()) {
+          if (charRecord?.name?.toLowerCase() === cleaned && charRecord.user) {
+            return String(charRecord.user).toLowerCase();
           }
-          json(res, 200, { ok: true, stamps });
-          return;
         }
-        if (!region) {
-          const regions = [...worldEdits.keys()].map((reg) => ({ region: reg }));
-          json(res, 200, { ok: true, regions });
-          return;
-        }
-        const { at, rows: allRows } = normalizeRegionEdits(worldEdits.get(region));
-        const since = Number(url.searchParams.get("since") ?? 0);
-        const rows = Number.isFinite(since) && since > 0
-          ? allRows.filter((row) => Array.isArray(row) && Number(row[3] ?? at) > since)
-          : allRows;
-        res.writeHead(200, { "content-type": "application/x-ndjson", "cache-control": "no-store" });
-        res.end(`${JSON.stringify({ at, finished: true, region, rows })}\n`);
-        return;
-      }
-      if (req.method === "PUT") {
-        const account = auth(req);
-        if (!account) { json(res, 401, { error: "login required" }); return; }
-        if (!isStaff(account)) { json(res, 403, { error: "editor required" }); return; }
-        const targetRegion = String(body?.region ?? region).trim();
-        const incoming = Array.isArray(body?.rows) ? body.rows : [];
-        if (!targetRegion) { json(res, 400, { error: "region required", reason: "region required" }); return; }
-        const at = Date.now();
-        const existing = normalizeRegionEdits(worldEdits.get(targetRegion));
-        const merged = new Map(existing.rows.map((row) => [`${row[0]}|${row[1]}`, row]));
-        for (const row of incoming) {
-          if (Array.isArray(row) && row.length >= 2) {
-            merged.set(`${row[0]}|${row[1]}`, [row[0], row[1], row[2] ?? null, at]);
-          }
-        }
-        worldEdits.set(targetRegion, { at, rows: [...merged.values()] });
-        saveMap("world-edits", worldEdits);
-        json(res, 200, { ok: true, at, regions: [{ region: targetRegion }] });
-        return;
-      }
-    }
+        return cleaned;
+      };
 
-    if (url.pathname === "/api/safety") {
-      const account = auth(req);
-      if (!account) { json(res, 401, { reason: "login required" }); return; }
-      if (req.method === "GET") {
-        json(res, 200, { ok: true, rules: safetyRules.get(account.username) ?? {}, locked: false });
+      const isGroup = Array.isArray(body?.to);
+      const rawRecipients = isGroup ? body.to : [body?.to];
+      const recipients = [...new Set(rawRecipients.map(resolveRecipient).filter(Boolean))]
+        .filter((rec) => !isGroup || rec !== senderLower);
+      if (recipients.length === 0) {
+        json(res, 400, { ok: false, text: "No valid recipients." });
         return;
       }
-      if (req.method === "PUT") {
-        safetyRules.set(account.username, body?.rules ?? body ?? {});
-        saveMap("safety", safetyRules);
-        json(res, 200, { ok: true, locked: false });
+
+      const text = typeof body?.text === "string" ? body.text.slice(0, 1000) : "";
+      const react = typeof body?.react === "string" && body.react ? body.react.slice(0, 32) : null;
+      if (!text.trim() && !react) {
+        json(res, 400, { ok: false, text: "Message text is required." });
         return;
       }
-    }
 
-    if (url.pathname === "/api/letters") {
-      const account = auth(req);
-      if (!account) { json(res, 401, { reason: "login required" }); return; }
-      const lower = account.username.toLowerCase();
-      const userLetters = lower === account.username
-        ? (letters.get(lower) ?? [])
-        : [...(letters.get(lower) ?? []), ...(letters.get(account.username) ?? [])];
-      json(res, 200, { ok: true, letters: userLetters });
-      return;
-    }
-
-    if (url.pathname === "/api/letter") {
-      const account = auth(req);
-      if (!account) { json(res, 401, { reason: "login required" }); return; }
-      if (req.method === "POST") {
-        const recipient = (body?.to ?? "").replace(/^@/, "").toLowerCase();
-        const senderChar = characters.get(body?.char ?? "");
+      const rawSenderChar = characters.get(body?.char ?? "");
+      const senderChar = rawSenderChar && rawSenderChar.user?.toLowerCase() === senderLower ? rawSenderChar : null;
+      const grp = isGroup
+        ? [...new Set([senderLower, ...recipients])]
+        : (Array.isArray(body?.grp) ? body.grp : null);
+      const now = Date.now();
+      for (const recipient of recipients) {
         const newLetter = {
           id: crypto.randomBytes(8).toString("hex"),
           user: account.username,
           name: senderChar?.name ?? account.username,
-          text: body?.text ?? "",
-          react: body?.react ?? null,
-          at: Date.now(),
-          grp: null,
+          text,
+          react,
+          at: now,
+          grp,
         };
         const current = letters.get(recipient) ?? [];
         letters.set(recipient, [...current, newLetter]);
-        saveMap("letters", letters);
+      }
+      saveMap("letters", letters);
 
+      for (const recipient of recipients) {
         notifyPlayer(recipient, { t: "letter" });
         notifyPlayer(recipient, { t: "mail", n: 1, char: recipient });
-        json(res, 200, { ok: true });
-        return;
       }
-    }
-
-    if (url.pathname === "/api/world-events") {
-      if (req.method === "GET") { json(res, 200, { events: [...worldEvents.values()] }); return; }
-      if (req.method === "PUT") {
-        const id = String(body?.id ?? crypto.randomBytes(8).toString("hex"));
-        const previous = worldEvents.get(id) ?? {};
-        const event = {
-          ...previous,
-          id,
-          type: body?.type ?? previous.type ?? "event",
-          region: body?.region ?? previous.region ?? "",
-          state: body?.state ?? previous.state ?? "active",
-          updatedAt: Date.now(),
-        };
-        if (typeof body?.title === "string") event.title = body.title.slice(0, 120);
-        if (typeof body?.text === "string") event.text = body.text.slice(0, 1000);
-        const starts = Number(body?.starts);
-        const ends = Number(body?.ends);
-        if (Number.isFinite(starts) && Number.isFinite(ends) && ends > starts) {
-          event.starts = starts;
-          event.ends = ends;
-        }
-        worldEvents.set(id, event);
-        saveMap("world-events", worldEvents);
-        json(res, 200, { ok: true, event: worldEvents.get(id) }); return;
-      }
-    }
-
-    if (url.pathname === "/api/grace") {
-      const account = auth(req);
-      if (!account) { json(res, 401, { reason: "login required" }); return; }
-      const charId = String(url.searchParams.get("char") ?? body?.char ?? "").trim();
-      if (!charId || characters.get(charId)?.user !== account.username) {
-        json(res, 200, { ok: true, tickets: [] });
-        return;
-      }
-      const issued = Date.now();
-      const tickets = Array.from({ length: 4 }, () => ({
-        id: crypto.randomBytes(12).toString("hex"),
-        char: charId,
-        seed: crypto.randomBytes(16).toString("hex"),
-        issued,
-      }));
-      json(res, 200, { ok: true, tickets });
-      return;
-    }
-
-    if (url.pathname === "/api/stalls") {
-      const place = url.searchParams.get("place") ?? "";
-      json(res, 200, { ok: true, place, list: stalls.get(place) ?? [] });
-      return;
-    }
-
-    if (url.pathname === "/api/stall") {
-      const account = auth(req);
-      if (!account) { json(res, 401, { reason: "login required" }); return; }
-      const op = body?.op ?? "open";
-      const place = body?.place ?? "world-kanto";
-      const current = stalls.get(place) ?? [];
-      const rev = (body?.rev ?? 0) + 1;
-
-      if (op === "open") {
-        const stall = {
-          id: body?.id ?? crypto.randomBytes(6).toString("hex"),
-          char: body?.char ?? "",
-          title: body?.title ?? "Player Stall",
-          place,
-          x: body?.x ?? 0,
-          z: body?.z ?? 0,
-          f: body?.f ?? 0,
-          keeper: body?.keeper ?? null,
-          lots: body?.lots ?? [],
-          till: 0,
-          updatedAt: Date.now(),
-        };
-        const next = [...current.filter((x) => x.char !== stall.char), stall];
-        stalls.set(place, next);
-        saveMap("stalls", stalls);
-        broadcastToRoom(place, { t: "stalls", place, list: next });
-        json(res, 200, { ok: true, id: stall.id, why: "stall opened", delta: {}, rev, place, list: next });
-        return;
-      }
-
-      if (op === "close") {
-        const charId = body?.char ?? "";
-        const stall = current.find((x) => x.char === charId || x.id === body?.id);
-        const next = current.filter((x) => x.char !== charId && x.id !== body?.id);
-        stalls.set(place, next);
-        saveMap("stalls", stalls);
-        broadcastToRoom(place, { t: "stalls", place, list: next });
-        json(res, 200, { ok: true, id: stall?.id ?? "closed", why: "stall closed", delta: {}, rev, place, list: next });
-        return;
-      }
-
-      if (op === "till") {
-        const charId = body?.char ?? "";
-        const stall = current.find((x) => x.char === charId || x.id === body?.id);
-        const tillAmount = stall?.till ?? 0;
-        if (stall) stall.till = 0;
-        stalls.set(place, current);
-        saveMap("stalls", stalls);
-        json(res, 200, { ok: true, id: stall?.id ?? "till", why: "till emptied", delta: { money: tillAmount }, rev, place, list: current });
-        return;
-      }
-
-      if (op === "buy") {
-        const stall = current.find((x) => x.id === body?.id);
-        if (!stall) {
-          json(res, 400, { ok: false, why: "Stall no longer open.", text: "This stall is no longer open." });
-          return;
-        }
-        const lotIndex = Number(body?.lot);
-        const lot = stall.lots?.[lotIndex];
-        if (!lot) {
-          json(res, 400, { ok: false, why: "Sold out", text: "That item has already been sold." });
-          return;
-        }
-        const qty = Math.max(1, Math.min(Number(lot.n ?? 1), Number(body?.n ?? 1)));
-        const totalPrice = (lot.price ?? 0) * qty;
-
-        let delta;
-        if (lot.mon) {
-          delta = { money: -totalPrice, give: [lot.mon] };
-          stall.lots.splice(lotIndex, 1);
-        } else {
-          delta = { money: -totalPrice, items: { [lot.item]: qty } };
-          lot.n = (lot.n ?? 1) - qty;
-          if (lot.n <= 0) stall.lots.splice(lotIndex, 1);
-        }
-        stall.till = (stall.till ?? 0) + totalPrice;
-        stalls.set(place, current);
-        saveMap("stalls", stalls);
-
-        const buyerChar = characters.get(body?.char ?? "");
-        const whatName = lot.mon ? (lot.mon.nick || "Pokémon") : (lot.item || "item");
-        notifyPlayer(stall.char, {
-          t: "sold",
-          by: buyerChar?.name ?? "A customer",
-          what: whatName,
-          n: qty,
-          price: totalPrice,
-        });
-
-        broadcastToRoom(place, { t: "stalls", place, list: current });
-        json(res, 200, { ok: true, id: stall.id, why: "bought", delta, rev, place, list: current });
-        return;
-      }
-
-      json(res, 200, { ok: true, place, list: current });
-      return;
-    }
-
-    const SILPH_BALL_COSTS = {
-      pokeBall: 500, premierBall: 800, greatBall: 1200, netBall: 2000, diveBall: 2000,
-      nestBall: 2000, repeatBall: 2000, timerBall: 2000, ultraBall: 2500, luxuryBall: 3000,
-    };
-    const SILPH_BEAM_COSTS = {
-      ember: 6000, frost: 6000, verdant: 6000, aurora: 9000, shadow: 9000, starlight: 15000,
-    };
-
-    if (url.pathname === "/api/silph") {
-      const account = auth(req);
-      if (!account) { json(res, 401, { reason: "login required" }); return; }
-      const charId = String(body?.char ?? "");
-      if (!charId || characters.get(charId)?.user !== account.username) {
-        json(res, 403, { ok: false, text: "Wrong character." });
-        return;
-      }
-      const saveKey = `${charId}:MAIN`;
-      const save = saves.get(saveKey);
-      if (!save?.data || typeof save.data !== "object") {
-        json(res, 404, { ok: false, text: "Character save not found." });
-        return;
-      }
-      const ref = body?.ref && typeof body.ref === "object" ? body.ref : {};
-      const rev = Math.max(Number(body?.rev ?? 0), Number(save.rev ?? 0)) + 1;
-      const id = "silph_" + Date.now();
-
-      let cost = 0;
-      const patch = {};
-      let clearBeam = false;
-      let clearDura = false;
-      const itemsDelta = {};
-      if (body?.beam !== undefined) {
-        const beam = String(body.beam ?? "");
-        if (beam && !Object.hasOwn(SILPH_BEAM_COSTS, beam)) {
-          json(res, 400, { ok: false, text: "Unknown beam." });
-          return;
-        }
-        cost = beam ? SILPH_BEAM_COSTS[beam] : 500;
-        if (beam) patch.beam = beam;
-        else clearBeam = true;
-      } else {
-        const ball = String(body?.ball ?? "pokeBall");
-        if (body?.own) {
-          if (!/^[a-zA-Z0-9]{1,24}$/.test(ball)) {
-            json(res, 400, { ok: false, text: "Invalid ball." });
-            return;
-          }
-          cost = 300;
-          itemsDelta[ball] = -1;
-        } else {
-          if (!Object.hasOwn(SILPH_BALL_COSTS, ball)) {
-            json(res, 400, { ok: false, text: "Unknown ball." });
-            return;
-          }
-          cost = SILPH_BALL_COSTS[ball];
-        }
-        patch.ball = ball;
-        clearDura = true;
-      }
-
-      const money = Number(save.data?.progress?.money ?? 0);
-      if (money < cost) {
-        json(res, 400, { ok: false, text: "Not enough money." });
-        return;
-      }
-
-      const nextData = structuredClone(save.data);
-      nextData.progress = nextData.progress && typeof nextData.progress === "object" ? nextData.progress : {};
-      nextData.progress.money = money - cost;
-
-      if (body?.own && patch.ball) {
-        const ballKey = patch.ball;
-        const bagObj = nextData.bag && typeof nextData.bag === "object" && !Array.isArray(nextData.bag) ? nextData.bag : null;
-        const itemsObj = nextData.items && typeof nextData.items === "object" && !Array.isArray(nextData.items) ? nextData.items : null;
-        const bagSource = bagObj && bagObj[ballKey] !== undefined
-          ? bagObj
-          : (itemsObj && itemsObj[ballKey] !== undefined ? itemsObj : (bagObj ?? itemsObj));
-        const bagCount = Number(bagSource?.[ballKey] ?? 0);
-        if (bagCount < 1) {
-          json(res, 400, { ok: false, text: "You do not have that ball in your Bag." });
-          return;
-        }
-        const remaining = bagCount - 1;
-        if (remaining > 0) bagSource[ballKey] = remaining;
-        else delete bagSource[ballKey];
-      }
-
-      const primaryKey = ref?.from === "box" ? "box" : "party";
-      const secondaryKey = primaryKey === "party" ? "box" : "party";
-      const findTarget = (key) => {
-        const list = Array.isArray(nextData[key]) ? nextData[key] : null;
-        if (!list) return null;
-        if (ref?.uid) {
-          const uidIdx = list.findIndex((m) => m && typeof m === "object" && !Array.isArray(m) && m.uid === ref.uid);
-          return uidIdx >= 0 ? { key, list, idx: uidIdx } : null;
-        }
-        if (key === primaryKey && Number.isInteger(ref?.i) && ref.i >= 0 && ref.i < list.length && list[ref.i]) {
-          return { key, list, idx: ref.i };
-        }
-        return null;
-      };
-      const target = findTarget(primaryKey) ?? (ref?.uid ? findTarget(secondaryKey) : null);
-      if (!target) {
-        json(res, 404, { ok: false, text: "That Pokémon was not found in your save." });
-        return;
-      }
-
-      const rawMon = target.list[target.idx];
-      const updatedMon = Array.isArray(rawMon)
-        ? { national: rawMon[0], level: rawMon[1], ...patch }
-        : { ...rawMon, ...patch };
-      if (clearBeam) delete updatedMon.beam;
-      if (clearDura) delete updatedMon.dura;
-      target.list[target.idx] = updatedMon;
-
-      saves.set(saveKey, { ...save, data: nextData, rev, savedAt: Date.now() });
-      saveMap("saves", saves);
-
-      const resolvedRef = {
-        ...ref,
-        from: target.key,
-        i: target.idx,
-        ...(updatedMon.uid ? { uid: updatedMon.uid } : {}),
-      };
-      const delta = {
-        money: -cost,
-        ...(Object.keys(itemsDelta).length ? { items: itemsDelta } : {}),
-        edit: [{ ref: resolvedRef, mon: updatedMon }],
-      };
-      json(res, 200, { ok: true, id, why: "Silph Co.: a new ball", delta, rev });
-      return;
-    }
-
-    if (url.pathname === "/api/report") {
-      const reportId = crypto.randomBytes(6).toString("hex");
-      reports.set(reportId, { body, at: Date.now() });
-      saveMap("reports", reports);
-      json(res, 200, { ok: true, id: reportId });
-      return;
-    }
-
-    if (url.pathname === "/api/match" && req.method === "POST") {
-      const account = auth(req);
-      if (!account) { json(res, 401, { reason: "login required" }); return; }
-      const charId = String(body?.char ?? "");
-      const char = characters.get(charId);
-      if (!char) { json(res, 400, { reason: "character not found" }); return; }
-      const place = String(body?.place ?? "");
-      const format = String(body?.format ?? "open");
-      const channel = Number(body?.channel ?? 1);
-
-      let matchedEntry = null;
-      for (const [otherCharId, entry] of matchmakingQueue) {
-        if (otherCharId !== charId && entry.format === format) {
-          matchedEntry = entry;
-          break;
-        }
-      }
-
-      if (matchedEntry) {
-        matchmakingQueue.delete(matchedEntry.char.id);
-        clearTimeout(matchedEntry.timer);
-        const matchId = "m_" + crypto.randomBytes(6).toString("hex");
-
-        json(res, 200, {
-          matched: { user: matchedEntry.account.username, name: matchedEntry.char.name, char: matchedEntry.char.id },
-          challenger: account.username,
-          match: matchId,
-          channel: matchedEntry.channel,
-        });
-
-        json(matchedEntry.res, 200, {
-          matched: { user: account.username, name: char.name, char: char.id },
-          challenger: account.username,
-          match: matchId,
-          channel: matchedEntry.channel,
-        });
-        creditRankedOutcome(charId, findSocketForChar(charId));
-        creditRankedOutcome(matchedEntry.char.id, findSocketForChar(matchedEntry.char.id));
-        return;
-      }
-
-      const timer = setTimeout(() => {
-        matchmakingQueue.delete(charId);
-        creditRankedOutcome(charId, findSocketForChar(charId));
-        if (!res.writableEnded) {
-          json(res, 200, { matched: null, text: "Nobody else is looking for a battle right now. Try again in a while!" });
-        }
-      }, 10_000);
-
-      req.on("close", () => {
-        if (matchmakingQueue.has(charId)) {
-          clearTimeout(timer);
-          matchmakingQueue.delete(charId);
-        }
-      });
-
-      matchmakingQueue.set(charId, { account, char, place, format, channel, res, timer });
-      return true;
-    }
-
-    if (url.pathname === "/api/tale" && req.method === "POST") {
-      const account = auth(req);
-      if (!account) { json(res, 401, { reason: "login required" }); return; }
-      const charId = String(body?.char ?? "");
-      const tid = String(body?.tid ?? "");
-      const current = tales.get(charId) ?? [];
-      current.push({ tid, mon: body?.mon, level: body?.level, won: body?.won, at: Date.now() });
-      tales.set(charId, current);
-      saveMap("tales", tales);
       json(res, 200, { ok: true });
       return;
     }
+  }
 
-    if (url.pathname === "/api/tales" && req.method === "GET") {
+  if (url.pathname === "/api/world-events") {
+    if (req.method === "GET") { json(res, 200, { events: [...worldEvents.values()] }); return; }
+    if (req.method === "PUT") {
+      const id = String(body?.id ?? crypto.randomBytes(8).toString("hex"));
+      const previous = worldEvents.get(id) ?? {};
+      const event = {
+        ...previous,
+        id,
+        type: body?.type ?? previous.type ?? "event",
+        region: body?.region ?? previous.region ?? "",
+        state: body?.state ?? previous.state ?? "active",
+        updatedAt: Date.now(),
+      };
+      if (typeof body?.title === "string") event.title = body.title.slice(0, 120);
+      if (typeof body?.text === "string") event.text = body.text.slice(0, 1000);
+      const starts = Number(body?.starts);
+      const ends = Number(body?.ends);
+      if (Number.isFinite(starts) && Number.isFinite(ends) && ends > starts) {
+        event.starts = starts;
+        event.ends = ends;
+      }
+      worldEvents.set(id, event);
+      saveMap("world-events", worldEvents);
+      json(res, 200, { ok: true, event: worldEvents.get(id) }); return;
+    }
+  }
+
+  if (url.pathname === "/api/grace") {
+    const account = auth(req);
+    if (!account) { json(res, 401, { reason: "login required" }); return; }
+    const charId = String(url.searchParams.get("char") ?? body?.char ?? "").trim();
+    if (!charId || characters.get(charId)?.user !== account.username) {
+      json(res, 200, { ok: true, tickets: [] });
+      return;
+    }
+    const issued = Date.now();
+    const tickets = Array.from({ length: 4 }, () => ({
+      id: crypto.randomBytes(12).toString("hex"),
+      char: charId,
+      seed: crypto.randomBytes(16).toString("hex"),
+      issued,
+    }));
+    json(res, 200, { ok: true, tickets });
+    return;
+  }
+
+  if (url.pathname === "/api/stalls") {
+    const place = url.searchParams.get("place") ?? "";
+    json(res, 200, { ok: true, place, list: stalls.get(place) ?? [] });
+    return;
+  }
+
+  if (url.pathname === "/api/stall") {
+    const account = auth(req);
+    if (!account) { json(res, 401, { reason: "login required" }); return; }
+    const op = body?.op ?? "open";
+    const place = body?.place ?? "world-kanto";
+    const current = stalls.get(place) ?? [];
+    const rev = (body?.rev ?? 0) + 1;
+
+    if (op === "open") {
+      const stall = {
+        id: body?.id ?? crypto.randomBytes(6).toString("hex"),
+        char: body?.char ?? "",
+        title: body?.title ?? "Player Stall",
+        place,
+        x: body?.x ?? 0,
+        z: body?.z ?? 0,
+        f: body?.f ?? 0,
+        keeper: body?.keeper ?? null,
+        lots: body?.lots ?? [],
+        till: 0,
+        updatedAt: Date.now(),
+      };
+      const next = [...current.filter((x) => x.char !== stall.char), stall];
+      stalls.set(place, next);
+      saveMap("stalls", stalls);
+      broadcastToRoom(place, { t: "stalls", place, list: next });
+      json(res, 200, { ok: true, id: stall.id, why: "stall opened", delta: {}, rev, place, list: next });
+      return;
+    }
+
+    if (op === "close") {
+      const charId = body?.char ?? "";
+      const stall = current.find((x) => x.char === charId || x.id === body?.id);
+      const next = current.filter((x) => x.char !== charId && x.id !== body?.id);
+      stalls.set(place, next);
+      saveMap("stalls", stalls);
+      broadcastToRoom(place, { t: "stalls", place, list: next });
+      json(res, 200, { ok: true, id: stall?.id ?? "closed", why: "stall closed", delta: {}, rev, place, list: next });
+      return;
+    }
+
+    if (op === "till") {
+      const charId = body?.char ?? "";
+      const stall = current.find((x) => x.char === charId || x.id === body?.id);
+      const tillAmount = stall?.till ?? 0;
+      if (stall) stall.till = 0;
+      stalls.set(place, current);
+      saveMap("stalls", stalls);
+      json(res, 200, { ok: true, id: stall?.id ?? "till", why: "till emptied", delta: { money: tillAmount }, rev, place, list: current });
+      return;
+    }
+
+    if (op === "buy") {
+      const stall = current.find((x) => x.id === body?.id);
+      if (!stall) {
+        json(res, 400, { ok: false, why: "Stall no longer open.", text: "This stall is no longer open." });
+        return;
+      }
+      const lotIndex = Number(body?.lot);
+      const lot = stall.lots?.[lotIndex];
+      if (!lot) {
+        json(res, 400, { ok: false, why: "Sold out", text: "That item has already been sold." });
+        return;
+      }
+      const qty = Math.max(1, Math.min(Number(lot.n ?? 1), Number(body?.n ?? 1)));
+      const totalPrice = (lot.price ?? 0) * qty;
+
+      let delta;
+      if (lot.mon) {
+        delta = { money: -totalPrice, give: [lot.mon] };
+        stall.lots.splice(lotIndex, 1);
+      } else {
+        delta = { money: -totalPrice, items: { [lot.item]: qty } };
+        lot.n = (lot.n ?? 1) - qty;
+        if (lot.n <= 0) stall.lots.splice(lotIndex, 1);
+      }
+      stall.till = (stall.till ?? 0) + totalPrice;
+      stalls.set(place, current);
+      saveMap("stalls", stalls);
+
+      const buyerChar = characters.get(body?.char ?? "");
+      const whatName = lot.mon ? (lot.mon.nick || "Pokémon") : (lot.item || "item");
+      notifyPlayer(stall.char, {
+        t: "sold",
+        by: buyerChar?.name ?? "A customer",
+        what: whatName,
+        n: qty,
+        price: totalPrice,
+      });
+
+      broadcastToRoom(place, { t: "stalls", place, list: current });
+      json(res, 200, { ok: true, id: stall.id, why: "bought", delta, rev, place, list: current });
+      return;
+    }
+
+    json(res, 200, { ok: true, place, list: current });
+    return;
+  }
+
+  const SILPH_BALL_COSTS = {
+    pokeBall: 500, premierBall: 800, greatBall: 1200, netBall: 2000, diveBall: 2000,
+    nestBall: 2000, repeatBall: 2000, timerBall: 2000, ultraBall: 2500, luxuryBall: 3000,
+  };
+  const SILPH_BEAM_COSTS = {
+    ember: 6000, frost: 6000, verdant: 6000, aurora: 9000, shadow: 9000, starlight: 15000,
+  };
+
+  if (url.pathname === "/api/silph") {
+    const account = auth(req);
+    if (!account) { json(res, 401, { reason: "login required" }); return; }
+    const charId = String(body?.char ?? "");
+    if (!charId || characters.get(charId)?.user !== account.username) {
+      json(res, 403, { ok: false, text: "Wrong character." });
+      return;
+    }
+    const saveKey = `${charId}:MAIN`;
+    const save = saves.get(saveKey);
+    if (!save?.data || typeof save.data !== "object") {
+      json(res, 404, { ok: false, text: "Character save not found." });
+      return;
+    }
+    const ref = body?.ref && typeof body.ref === "object" ? body.ref : {};
+    const rev = Math.max(Number(body?.rev ?? 0), Number(save.rev ?? 0)) + 1;
+    const id = "silph_" + Date.now();
+
+    let cost = 0;
+    const patch = {};
+    let clearBeam = false;
+    let clearDura = false;
+    const itemsDelta = {};
+    if (body?.beam !== undefined) {
+      const beam = String(body.beam ?? "");
+      if (beam && !Object.hasOwn(SILPH_BEAM_COSTS, beam)) {
+        json(res, 400, { ok: false, text: "Unknown beam." });
+        return;
+      }
+      cost = beam ? SILPH_BEAM_COSTS[beam] : 500;
+      if (beam) patch.beam = beam;
+      else clearBeam = true;
+    } else {
+      const ball = String(body?.ball ?? "pokeBall");
+      if (body?.own) {
+        if (!/^[a-zA-Z0-9]{1,24}$/.test(ball)) {
+          json(res, 400, { ok: false, text: "Invalid ball." });
+          return;
+        }
+        cost = 300;
+        itemsDelta[ball] = -1;
+      } else {
+        if (!Object.hasOwn(SILPH_BALL_COSTS, ball)) {
+          json(res, 400, { ok: false, text: "Unknown ball." });
+          return;
+        }
+        cost = SILPH_BALL_COSTS[ball];
+      }
+      patch.ball = ball;
+      clearDura = true;
+    }
+
+    const money = Number(save.data?.progress?.money ?? 0);
+    if (money < cost) {
+      json(res, 400, { ok: false, text: "Not enough money." });
+      return;
+    }
+
+    const nextData = structuredClone(save.data);
+    nextData.progress = nextData.progress && typeof nextData.progress === "object" ? nextData.progress : {};
+    nextData.progress.money = money - cost;
+
+    if (body?.own && patch.ball) {
+      const ballKey = patch.ball;
+      const bagObj = nextData.bag && typeof nextData.bag === "object" && !Array.isArray(nextData.bag) ? nextData.bag : null;
+      const itemsObj = nextData.items && typeof nextData.items === "object" && !Array.isArray(nextData.items) ? nextData.items : null;
+      const bagSource = bagObj && bagObj[ballKey] !== undefined
+        ? bagObj
+        : (itemsObj && itemsObj[ballKey] !== undefined ? itemsObj : (bagObj ?? itemsObj));
+      const bagCount = Number(bagSource?.[ballKey] ?? 0);
+      if (bagCount < 1) {
+        json(res, 400, { ok: false, text: "You do not have that ball in your Bag." });
+        return;
+      }
+      const remaining = bagCount - 1;
+      if (remaining > 0) bagSource[ballKey] = remaining;
+      else delete bagSource[ballKey];
+    }
+
+    const primaryKey = ref?.from === "box" ? "box" : "party";
+    const secondaryKey = primaryKey === "party" ? "box" : "party";
+    const findTarget = (key) => {
+      const list = Array.isArray(nextData[key]) ? nextData[key] : null;
+      if (!list) return null;
+      if (ref?.uid) {
+        const uidIdx = list.findIndex((m) => m && typeof m === "object" && !Array.isArray(m) && m.uid === ref.uid);
+        return uidIdx >= 0 ? { key, list, idx: uidIdx } : null;
+      }
+      if (key === primaryKey && Number.isInteger(ref?.i) && ref.i >= 0 && ref.i < list.length && list[ref.i]) {
+        return { key, list, idx: ref.i };
+      }
+      return null;
+    };
+    const target = findTarget(primaryKey) ?? (ref?.uid ? findTarget(secondaryKey) : null);
+    if (!target) {
+      json(res, 404, { ok: false, text: "That Pokémon was not found in your save." });
+      return;
+    }
+
+    const rawMon = target.list[target.idx];
+    const updatedMon = Array.isArray(rawMon)
+      ? { national: rawMon[0], level: rawMon[1], ...patch }
+      : { ...rawMon, ...patch };
+    if (clearBeam) delete updatedMon.beam;
+    if (clearDura) delete updatedMon.dura;
+    target.list[target.idx] = updatedMon;
+
+    saves.set(saveKey, { ...save, data: nextData, rev, savedAt: Date.now() });
+    saveMap("saves", saves);
+
+    const resolvedRef = {
+      ...ref,
+      from: target.key,
+      i: target.idx,
+      ...(updatedMon.uid ? { uid: updatedMon.uid } : {}),
+    };
+    const delta = {
+      money: -cost,
+      ...(Object.keys(itemsDelta).length ? { items: itemsDelta } : {}),
+      edit: [{ ref: resolvedRef, mon: updatedMon }],
+    };
+    json(res, 200, { ok: true, id, why: "Silph Co.: a new ball", delta, rev });
+    return;
+  }
+
+  if (url.pathname === "/api/report") {
+    const reportId = crypto.randomBytes(6).toString("hex");
+    reports.set(reportId, { body, at: Date.now() });
+    saveMap("reports", reports);
+    json(res, 200, { ok: true, id: reportId });
+    return;
+  }
+
+  if (url.pathname === "/api/match" && req.method === "POST") {
+    const account = auth(req);
+    if (!account) { json(res, 401, { reason: "login required" }); return; }
+    const charId = String(body?.char ?? "");
+    const char = characters.get(charId);
+    if (!char) { json(res, 400, { reason: "character not found" }); return; }
+    const place = String(body?.place ?? "");
+    const format = String(body?.format ?? "open");
+    const channel = Number(body?.channel ?? 1);
+
+    let matchedEntry = null;
+    for (const [otherCharId, entry] of matchmakingQueue) {
+      if (otherCharId !== charId && entry.format === format) {
+        matchedEntry = entry;
+        break;
+      }
+    }
+
+    if (matchedEntry) {
+      matchmakingQueue.delete(matchedEntry.char.id);
+      clearTimeout(matchedEntry.timer);
+      const matchId = "m_" + crypto.randomBytes(6).toString("hex");
+
+      json(res, 200, {
+        matched: { user: matchedEntry.account.username, name: matchedEntry.char.name, char: matchedEntry.char.id },
+        challenger: account.username,
+        match: matchId,
+        channel: matchedEntry.channel,
+      });
+
+      json(matchedEntry.res, 200, {
+        matched: { user: account.username, name: char.name, char: char.id },
+        challenger: account.username,
+        match: matchId,
+        channel: matchedEntry.channel,
+      });
+      creditRankedOutcome(charId, findSocketForChar(charId));
+      creditRankedOutcome(matchedEntry.char.id, findSocketForChar(matchedEntry.char.id));
+      return;
+    }
+
+    const timer = setTimeout(() => {
+      matchmakingQueue.delete(charId);
+      creditRankedOutcome(charId, findSocketForChar(charId));
+      if (!res.writableEnded) {
+        json(res, 200, { matched: null, text: "Nobody else is looking for a battle right now. Try again in a while!" });
+      }
+    }, 10_000);
+
+    req.on("close", () => {
+      if (matchmakingQueue.has(charId)) {
+        clearTimeout(timer);
+        matchmakingQueue.delete(charId);
+      }
+    });
+
+    matchmakingQueue.set(charId, { account, char, place, format, channel, res, timer });
+    return true;
+  }
+
+  if (url.pathname === "/api/tale" && req.method === "POST") {
+    const account = auth(req);
+    if (!account) { json(res, 401, { reason: "login required" }); return; }
+    const charId = String(body?.char ?? "");
+    const tid = String(body?.tid ?? "");
+    const current = tales.get(charId) ?? [];
+    current.push({ tid, mon: body?.mon, level: body?.level, won: body?.won, at: Date.now() });
+    tales.set(charId, current);
+    saveMap("tales", tales);
+    json(res, 200, { ok: true });
+    return;
+  }
+
+  if (url.pathname === "/api/tales" && req.method === "GET") {
+    const account = auth(req);
+    if (!account) { json(res, 401, { reason: "login required" }); return; }
+    const charId = url.searchParams.get("char") ?? "";
+    const tids = (url.searchParams.get("tids") ?? "").split(",").filter(Boolean);
+    const userTales = tales.get(charId) ?? [];
+    const result = {};
+    for (const tid of tids) {
+      result[tid] = userTales.filter(t => t.tid === tid);
+    }
+    json(res, 200, { ok: true, tales: result });
+    return;
+  }
+
+  if (url.pathname === "/api/board") {
+    if (req.method === "POST") {
       const account = auth(req);
       if (!account) { json(res, 401, { reason: "login required" }); return; }
-      const charId = url.searchParams.get("char") ?? "";
-      const tids = (url.searchParams.get("tids") ?? "").split(",").filter(Boolean);
-      const userTales = tales.get(charId) ?? [];
-      const result = {};
-      for (const tid of tids) {
-        result[tid] = userTales.filter(t => t.tid === tid);
-      }
-      json(res, 200, { ok: true, tales: result });
+      const boardId = String(body?.board ?? body?.id ?? "hall");
+      boards.set(boardId, { ...body, at: Date.now() });
+      saveMap("boards", boards);
+      json(res, 200, { ok: true });
       return;
     }
-
-    if (url.pathname === "/api/board") {
-      if (req.method === "POST") {
-        const account = auth(req);
-        if (!account) { json(res, 401, { reason: "login required" }); return; }
-        const boardId = String(body?.board ?? body?.id ?? "hall");
-        boards.set(boardId, { ...body, at: Date.now() });
-        saveMap("boards", boards);
-        json(res, 200, { ok: true });
-        return;
-      }
-      if (req.method === "GET") {
-        const boardId = url.searchParams.get("id") ?? "hall";
-        json(res, 200, { ok: true, ...(boards.get(boardId) ?? {}) });
-        return;
-      }
+    if (req.method === "GET") {
+      const boardId = url.searchParams.get("id") ?? "hall";
+      json(res, 200, { ok: true, ...(boards.get(boardId) ?? {}) });
+      return;
     }
+  }
 
-    if (url.pathname === "/api/ladder" && req.method === "GET") {
-      const charId = url.searchParams.get("char") ?? "";
-      const format = url.searchParams.get("format") ?? "";
+  if (url.pathname === "/api/ladder" && req.method === "GET") {
+    const charId = url.searchParams.get("char") ?? "";
+    const format = url.searchParams.get("format") ?? "";
 
-      const enrichRating = (entry, fallbackElo = 1000) => {
-        const rating = Number(entry?.rating ?? entry?.elo ?? fallbackElo);
-        const wins = Number(entry?.wins ?? 0);
-        const losses = Number(entry?.losses ?? 0);
-        const games = Number(entry?.games ?? (wins + losses));
-        const peak = Number(entry?.peak ?? rating);
-        const streak = Number(entry?.streak ?? 0);
-        return { elo: rating, rating, wins, losses, games, peak, streak };
+    const enrichRating = (entry, fallbackElo = 1000) => {
+      const rating = Number(entry?.rating ?? entry?.elo ?? fallbackElo);
+      const wins = Number(entry?.wins ?? 0);
+      const losses = Number(entry?.losses ?? 0);
+      const games = Number(entry?.games ?? (wins + losses));
+      const peak = Number(entry?.peak ?? rating);
+      const streak = Number(entry?.streak ?? 0);
+      return { elo: rating, rating, wins, losses, games, peak, streak };
+    };
+
+    if (charId && !format) {
+      const ratings = {
+        standard: enrichRating(null, 1200),
+        singles: enrichRating(null, 1000),
+        doubles: enrichRating(null, 1000),
+        triples: enrichRating(null, 1000),
+        tower: enrichRating(null, 1000),
+        frontier: enrichRating(null, 1000),
       };
-
-      if (charId && !format) {
-        const ratings = {
-          standard: enrichRating(null, 1200),
-          singles: enrichRating(null, 1000),
-          doubles: enrichRating(null, 1000),
-          triples: enrichRating(null, 1000),
-          tower: enrichRating(null, 1000),
-          frontier: enrichRating(null, 1000),
-        };
-        const char = characters.get(charId);
-        if (char?.ratings) {
-          for (const [fmt, val] of Object.entries(char.ratings)) {
-            ratings[fmt] = enrichRating(val, 1000);
-          }
+      const char = characters.get(charId);
+      if (char?.ratings) {
+        for (const [fmt, val] of Object.entries(char.ratings)) {
+          ratings[fmt] = enrichRating(val, 1000);
         }
-        json(res, 200, { ok: true, ratings });
-        return;
       }
-
-      if (format) {
-        const ranked = [];
-        for (const [cId, c] of characters.entries()) {
-          const stats = enrichRating(c?.ratings?.[format], 1000);
-          if (stats.games <= 0) continue;
-          const accountRec = users.get(String(c.user || "").toLowerCase());
-          ranked.push({
-            rank: 0,
-            id: cId,
-            user: c.user,
-            name: c.name,
-            rating: stats.rating,
-            games: stats.games,
-            peak: stats.peak,
-            streak: stats.streak,
-            ...(accountRec?.flair ? { fl: accountRec.flair } : {}),
-            ...(accountRec?.country ? { cc: accountRec.country } : {}),
-          });
-        }
-        ranked.sort((a, b) => b.rating - a.rating || b.games - a.games || a.name.localeCompare(b.name));
-        ranked.forEach((item, idx) => { item.rank = idx + 1; });
-        const top = ranked.slice(0, 50);
-        let mine = null;
-        if (charId) {
-          const found = ranked.find((x) => x.id === charId);
-          if (found) {
-            mine = { rating: found.rating, rank: found.rank, games: found.games, peak: found.peak, streak: found.streak };
-          } else {
-            const ownStats = enrichRating(characters.get(charId)?.ratings?.[format], 1000);
-            mine = { rating: ownStats.rating, rank: 0, games: ownStats.games, peak: ownStats.peak, streak: ownStats.streak };
-          }
-        }
-        json(res, 200, { ok: true, format, top, mine, ladder: top, you: mine });
-        return;
-      }
-
-      json(res, 200, { ok: true, top: [], mine: null, ladder: [], you: null });
+      json(res, 200, { ok: true, ratings });
       return;
     }
 
-    if (url.pathname === "/api/card" && req.method === "GET") {
-      const targetCharId = (url.searchParams.get("char") ?? "").trim();
-      const targetUserParam = (url.searchParams.get("user") ?? "").trim();
-      let leadChar = targetCharId ? characters.get(targetCharId) : null;
-      const targetUser = (leadChar?.user || targetUserParam).trim();
-      if (!targetUser) {
-        json(res, 400, { reason: "user or char parameter required" });
-        return;
+    if (format) {
+      const ranked = [];
+      for (const [cId, c] of characters.entries()) {
+        const stats = enrichRating(c?.ratings?.[format], 1000);
+        if (stats.games <= 0) continue;
+        const accountRec = users.get(String(c.user || "").toLowerCase());
+        ranked.push({
+          rank: 0,
+          id: cId,
+          user: c.user,
+          name: c.name,
+          rating: stats.rating,
+          games: stats.games,
+          peak: stats.peak,
+          streak: stats.streak,
+          ...(accountRec?.flair ? { fl: accountRec.flair } : {}),
+          ...(accountRec?.country ? { cc: accountRec.country } : {}),
+        });
       }
-      if (!leadChar) {
-        const charList = [...characters.values()].filter((c) => c.user.toLowerCase() === targetUser.toLowerCase());
-        leadChar = charList[0] ?? null;
+      ranked.sort((a, b) => b.rating - a.rating || b.games - a.games || a.name.localeCompare(b.name));
+      ranked.forEach((item, idx) => { item.rank = idx + 1; });
+      const top = ranked.slice(0, 50);
+      let mine = null;
+      if (charId) {
+        const found = ranked.find((x) => x.id === charId);
+        if (found) {
+          mine = { rating: found.rating, rank: found.rank, games: found.games, peak: found.peak, streak: found.streak };
+        } else {
+          const ownStats = enrichRating(characters.get(charId)?.ratings?.[format], 1000);
+          mine = { rating: ownStats.rating, rank: 0, games: ownStats.games, peak: ownStats.peak, streak: ownStats.streak };
+        }
       }
-      const accountRec = users.get(targetUser.toLowerCase());
-      const saveRecord = leadChar ? (saves.get(`${leadChar.id}:MAIN`) ?? saves.get(leadChar.id)) : null;
-      const saveData = saveRecord?.data ?? {};
-      const progress = saveData.progress ?? {};
-      const rawFlags = Array.isArray(progress.flags) ? progress.flags : [];
-      const cardFlags = rawFlags.filter((f) => typeof f === "string" && (f.startsWith("ribbon.") || f.startsWith("medal.") || f.startsWith("trophy."))).slice(0, 160);
-      const badges = extractBadgeIds(progress);
-      const towerBest = progress.tower?.best && typeof progress.tower.best === "object"
-        ? Math.max(0, ...Object.values(progress.tower.best).map((v) => Number(v) || 0))
-        : 0;
-      const questsCount = Array.isArray(saveData.quests?.done) ? saveData.quests.done.length : 0;
-      const placesCount = rawFlags.filter((f) => typeof f === "string" && f.startsWith("discover.")).length;
-      const joinedAt = Number(leadChar?.createdAt);
-      const wornTitle = leadChar ? charQuests.get(leadChar.id)?.wornTitle : null;
-
-      const card = {
-        money: Math.max(0, Math.min(1e9, Math.floor(Number(progress.money) || 0))),
-        seen: progress.hasDex ? Math.min(5000, uniqueProgressCount(progress.seen)) : -1,
-        caught: Math.min(5000, uniqueProgressCount(progress.caught)),
-        badges,
-        flags: cardFlags,
-        quests: Math.min(100000, questsCount),
-        places: Math.min(100000, placesCount),
-        tower: Math.min(1000000, towerBest),
-        bp: Math.max(0, Math.min(1e9, Math.floor(Number(progress.tower?.points) || 0))),
-        ...(Number.isFinite(joinedAt) && joinedAt >= 17e11 && joinedAt <= 4e12 ? { joined: joinedAt } : {}),
-      };
-
-      json(res, 200, {
-        ok: true,
-        name: leadChar?.name || targetUser,
-        user: targetUser,
-        card,
-        ...(typeof wornTitle === "string" && wornTitle ? { ti: wornTitle } : {}),
-        ...(accountRec?.country ? { cc: accountRec.country } : {}),
-        ...(accountRec?.flair ? { fl: accountRec.flair } : {}),
-        ...(saveData.look ? { look: saveData.look } : {}),
-      });
+      json(res, 200, { ok: true, format, top, mine, ladder: top, you: mine });
       return;
     }
 
-    if (url.pathname === "/api/tourneys" && req.method === "GET") {
-      const charId = url.searchParams.get("char") ?? "";
-      const list = [...tourneys.values()].map((t) => {
-        const entries = Array.isArray(t.entries) ? t.entries : [];
-        return {
-          id: t.id,
-          cup: t.cup || "poke",
-          format: t.format || "singles",
-          state: t.state || "open",
-          start: t.start || Date.now() + 3600000,
-          entries: entries.length,
-          mine: Boolean(charId && entries.includes(charId)),
-        };
-      });
-      json(res, 200, { list });
+    json(res, 200, { ok: true, top: [], mine: null, ladder: [], you: null });
+    return;
+  }
+
+  if (url.pathname === "/api/card" && req.method === "GET") {
+    const targetCharId = (url.searchParams.get("char") ?? "").trim();
+    const targetUserParam = (url.searchParams.get("user") ?? "").trim();
+    let leadChar = targetCharId ? characters.get(targetCharId) : null;
+    const targetUser = (leadChar?.user || targetUserParam).trim();
+    if (!targetUser) {
+      json(res, 400, { reason: "user or char parameter required" });
       return;
     }
+    if (!leadChar) {
+      const charList = [...characters.values()].filter((c) => c.user.toLowerCase() === targetUser.toLowerCase());
+      leadChar = charList[0] ?? null;
+    }
+    const accountRec = users.get(targetUser.toLowerCase());
+    const saveRecord = leadChar ? (saves.get(`${leadChar.id}:MAIN`) ?? saves.get(leadChar.id)) : null;
+    const saveData = saveRecord?.data ?? {};
+    const progress = saveData.progress ?? {};
+    const rawFlags = Array.isArray(progress.flags) ? progress.flags : [];
+    const cardFlags = rawFlags.filter((f) => typeof f === "string" && (f.startsWith("ribbon.") || f.startsWith("medal.") || f.startsWith("trophy."))).slice(0, 160);
+    const badges = extractBadgeIds(progress);
+    const towerBest = progress.tower?.best && typeof progress.tower.best === "object"
+      ? Math.max(0, ...Object.values(progress.tower.best).map((v) => Number(v) || 0))
+      : 0;
+    const questsCount = Array.isArray(saveData.quests?.done) ? saveData.quests.done.length : 0;
+    const placesCount = rawFlags.filter((f) => typeof f === "string" && f.startsWith("discover.")).length;
+    const joinedAt = Number(leadChar?.createdAt);
+    const wornTitle = leadChar ? charQuests.get(leadChar.id)?.wornTitle : null;
 
-    if (url.pathname === "/api/tourney" && req.method === "GET") {
-      const id = url.searchParams.get("id") ?? "";
-      const charId = url.searchParams.get("char") ?? "";
-      const t = tourneys.get(id);
-      if (!t) {
-        json(res, 404, { reason: "tourney not found" });
-        return;
-      }
+    const card = {
+      money: Math.max(0, Math.min(1e9, Math.floor(Number(progress.money) || 0))),
+      seen: progress.hasDex ? Math.min(5000, uniqueProgressCount(progress.seen)) : -1,
+      caught: Math.min(5000, uniqueProgressCount(progress.caught)),
+      badges,
+      flags: cardFlags,
+      quests: Math.min(100000, questsCount),
+      places: Math.min(100000, placesCount),
+      tower: Math.min(1000000, towerBest),
+      bp: Math.max(0, Math.min(1e9, Math.floor(Number(progress.tower?.points) || 0))),
+      ...(Number.isFinite(joinedAt) && joinedAt >= 17e11 && joinedAt <= 4e12 ? { joined: joinedAt } : {}),
+    };
+
+    json(res, 200, {
+      ok: true,
+      name: leadChar?.name || targetUser,
+      user: targetUser,
+      card,
+      ...(typeof wornTitle === "string" && wornTitle ? { ti: wornTitle } : {}),
+      ...(accountRec?.country ? { cc: accountRec.country } : {}),
+      ...(accountRec?.flair ? { fl: accountRec.flair } : {}),
+      ...(saveData.look ? { look: saveData.look } : {}),
+    });
+    return;
+  }
+
+  if (url.pathname === "/api/tourneys" && req.method === "GET") {
+    const charId = url.searchParams.get("char") ?? "";
+    const list = [...tourneys.values()].map((t) => {
       const entries = Array.isArray(t.entries) ? t.entries : [];
-      json(res, 200, {
+      return {
         id: t.id,
         cup: t.cup || "poke",
         format: t.format || "singles",
@@ -1227,104 +1249,127 @@ export function getClientBuildInfo() {
         start: t.start || Date.now() + 3600000,
         entries: entries.length,
         mine: Boolean(charId && entries.includes(charId)),
-        rounds: Array.isArray(t.rounds) ? t.rounds : [],
-        winner: t.winner ?? null,
-      });
+      };
+    });
+    json(res, 200, { list });
+    return;
+  }
+
+  if (url.pathname === "/api/tourney" && req.method === "GET") {
+    const id = url.searchParams.get("id") ?? "";
+    const charId = url.searchParams.get("char") ?? "";
+    const t = tourneys.get(id);
+    if (!t) {
+      json(res, 404, { reason: "tourney not found" });
       return;
     }
+    const entries = Array.isArray(t.entries) ? t.entries : [];
+    json(res, 200, {
+      id: t.id,
+      cup: t.cup || "poke",
+      format: t.format || "singles",
+      state: t.state || "open",
+      start: t.start || Date.now() + 3600000,
+      entries: entries.length,
+      mine: Boolean(charId && entries.includes(charId)),
+      rounds: Array.isArray(t.rounds) ? t.rounds : [],
+      winner: t.winner ?? null,
+    });
+    return;
+  }
 
-    if (url.pathname === "/api/ping" && req.method === "GET") {
-      json(res, 200, { ok: true, server: url.searchParams.get("server") ?? "local", now: Date.now() });
-      return;
-    }
+  if (url.pathname === "/api/ping" && req.method === "GET") {
+    json(res, 200, { ok: true, server: url.searchParams.get("server") ?? "local", now: Date.now() });
+    return;
+  }
 
-    if (url.pathname === "/api/map/players" && req.method === "GET") {
-      const account = auth(req);
-      if (!account) { json(res, 401, { reason: "login required" }); return; }
-      const spots = [];
-      for (const [, room] of rooms) {
-        for (const [, player] of room) {
-          if (player.hidden || player.tg) continue;
-          if (player.char?.user === account.username) continue;
-          const pos = player.lastA ?? player.state?.a ?? player.join?.a;
-          const place = player.place || player.state?.place || player.join?.place || room.region;
-          if (typeof place === "string" && place && Array.isArray(pos) && Number.isFinite(Number(pos[0])) && Number.isFinite(Number(pos[1]))) {
-            spots.push([place, Number(pos[0]), Number(pos[1])]);
-          }
+  if (url.pathname === "/api/map/players" && req.method === "GET") {
+    const account = auth(req);
+    if (!account) { json(res, 401, { reason: "login required" }); return; }
+    const spots = [];
+    for (const [, room] of rooms) {
+      for (const [, player] of room) {
+        if (player.hidden || player.tg) continue;
+        if (player.char?.user === account.username) continue;
+        const pos = player.lastA ?? player.state?.a ?? player.join?.a;
+        const place = player.place || player.state?.place || player.join?.place || room.region;
+        if (typeof place === "string" && place && Array.isArray(pos) && Number.isFinite(Number(pos[0])) && Number.isFinite(Number(pos[1]))) {
+          spots.push([place, Number(pos[0]), Number(pos[1])]);
         }
       }
-      json(res, 200, { spots });
-      return;
     }
+    json(res, 200, { spots });
+    return;
+  }
 
-    if ((url.pathname === "/api/test-server/ticket" || url.pathname === "/api/test-server/enter") && req.method === "POST") {
-      json(res, 501, { error: "not_configured", text: "Test server is not configured on this local server." });
-      return;
-    }
+  if ((url.pathname === "/api/test-server/ticket" || url.pathname === "/api/test-server/enter") && req.method === "POST") {
+    json(res, 501, { error: "not_configured", text: "Test server is not configured on this local server." });
+    return;
+  }
 
-    const spriteMatch = url.pathname.match(/^\/api\/sprites\/(\d+)(?:\/(shiny))?$/);
-    if (spriteMatch && req.method === "GET") {
-      const dexId = spriteMatch[1];
-      const isShiny = spriteMatch[2] === "shiny";
-      const cacheFile = path.join(root, "data", "sprites-cache", isShiny ? `${dexId}-shiny.bin` : `${dexId}.bin`);
-      try {
-        let buf = fs.existsSync(cacheFile) ? fs.readFileSync(cacheFile) : null;
-        if (!buf) {
-          buf = await upstreamAsset(url.pathname, cacheFile);
-        }
-        if (!buf) {
-          json(res, 404, { error: "sprite bundle not found" });
-          return;
-        }
-        res.writeHead(200, {
-          "Content-Type": "application/octet-stream",
-          "Content-Length": buf.length,
-          "Cache-Control": "public, max-age=86400",
-          "Cross-Origin-Resource-Policy": "same-origin",
-        });
-        res.end(buf);
-        return;
-      } catch {
-        json(res, 404, { error: "sprite bundle unavailable" });
+  const spriteMatch = url.pathname.match(/^\/api\/sprites\/(\d+)(?:\/(shiny))?$/);
+  if (spriteMatch && req.method === "GET") {
+    const dexId = spriteMatch[1];
+    const isShiny = spriteMatch[2] === "shiny";
+    const cacheFile = path.join(root, "data", "sprites-cache", isShiny ? `${dexId}-shiny.bin` : `${dexId}.bin`);
+    try {
+      let buf = fs.existsSync(cacheFile) ? fs.readFileSync(cacheFile) : null;
+      if (!buf) {
+        buf = await upstreamAsset(url.pathname, cacheFile);
+      }
+      if (!buf) {
+        json(res, 404, { error: "sprite bundle not found" });
         return;
       }
-    }
-
-
-    if (url.pathname === "/api/party-card" && req.method === "POST") {
-      const account = auth(req);
-      if (!account) { json(res, 401, { reason: "login required" }); return; }
-      const pngSignature = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
-      if (!Buffer.isBuffer(body) || body.length < 8 || !body.subarray(0, 8).equals(pngSignature)) {
-        json(res, 400, { reason: "valid PNG required" });
-        return;
-      }
-      const id = crypto.createHash("sha256").update(body).digest("hex");
-      const cardsDir = path.join(dataDir, "party-cards");
-      fs.mkdirSync(cardsDir, { recursive: true });
-      const file = path.join(cardsDir, `${id}.png`);
-      if (!fs.existsSync(file)) fs.writeFileSync(file, body);
-      json(res, 200, { ok: true, id });
-      return;
-    }
-
-    const partyCardMatch = url.pathname.match(/^\/api\/party-card\/([0-9a-f]{64})\.png$/);
-    if (partyCardMatch && req.method === "GET") {
-      const file = path.join(dataDir, "party-cards", `${partyCardMatch[1]}.png`);
-      if (!fs.existsSync(file)) {
-        json(res, 404, { error: "party card not found" });
-        return;
-      }
-      const buf = fs.readFileSync(file);
       res.writeHead(200, {
-        "Content-Type": "image/png",
+        "Content-Type": "application/octet-stream",
         "Content-Length": buf.length,
-        "Cache-Control": "public, max-age=31536000, immutable",
+        "Cache-Control": "public, max-age=86400",
         "Cross-Origin-Resource-Policy": "same-origin",
       });
       res.end(buf);
       return;
+    } catch {
+      json(res, 404, { error: "sprite bundle unavailable" });
+      return;
     }
-
-    return res.writableEnded;
   }
+
+
+  if (url.pathname === "/api/party-card" && req.method === "POST") {
+    const account = auth(req);
+    if (!account) { json(res, 401, { reason: "login required" }); return; }
+    const pngSignature = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+    if (!Buffer.isBuffer(body) || body.length < 8 || !body.subarray(0, 8).equals(pngSignature)) {
+      json(res, 400, { reason: "valid PNG required" });
+      return;
+    }
+    const id = crypto.createHash("sha256").update(body).digest("hex");
+    const cardsDir = path.join(dataDir, "party-cards");
+    fs.mkdirSync(cardsDir, { recursive: true });
+    const file = path.join(cardsDir, `${id}.png`);
+    if (!fs.existsSync(file)) fs.writeFileSync(file, body);
+    json(res, 200, { ok: true, id });
+    return;
+  }
+
+  const partyCardMatch = url.pathname.match(/^\/api\/party-card\/([0-9a-f]{64})\.png$/);
+  if (partyCardMatch && req.method === "GET") {
+    const file = path.join(dataDir, "party-cards", `${partyCardMatch[1]}.png`);
+    if (!fs.existsSync(file)) {
+      json(res, 404, { error: "party card not found" });
+      return;
+    }
+    const buf = fs.readFileSync(file);
+    res.writeHead(200, {
+      "Content-Type": "image/png",
+      "Content-Length": buf.length,
+      "Cache-Control": "public, max-age=31536000, immutable",
+      "Cross-Origin-Resource-Policy": "same-origin",
+    });
+    res.end(buf);
+    return;
+  }
+
+  return res.writableEnded;
+}

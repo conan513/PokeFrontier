@@ -585,6 +585,68 @@ try {
 
   assert.equal((await request("/api/unknown-client-route")).status, 404);
 
+  // Phone player letters: realtime push on presence + WS, drain-on-read, group array, char-name resolution, and claim isolation
+  {
+    const letterRegB = await request("/api/register", "POST", {
+      username: `letter_b_${Date.now()}`,
+      password: "Password123!",
+    });
+    assert.equal(letterRegB.status, 200);
+    const letterTokenB = letterRegB.body.token;
+    const letterUserB = letterRegB.body.user;
+    const letterCharB = await request("/api/characters", "POST", { name: "LetterBuddy", starter: "Charmander" }, letterTokenB);
+    assert.equal(letterCharB.status, 200);
+
+    const wsUrl = origin.replace(/^http/, "ws");
+    const presB = new WebSocket(`${wsUrl}/api/presence?c=${letterCharB.body.id}`, ["pmp.v1", `key.${letterTokenB}`]);
+    const gameWsB = new WebSocket(`${wsUrl}/ws?region=world-kanto&n=1&c=${letterCharB.body.id}`, ["pmp.v1", `key.${letterTokenB}`]);
+    const presMsgs = [];
+    const gameMsgs = [];
+    presB.on("message", (d) => { try { presMsgs.push(JSON.parse(d.toString())); } catch {} });
+    gameWsB.on("message", (d) => { try { gameMsgs.push(JSON.parse(d.toString())); } catch {} });
+    await Promise.all([
+      new Promise((r) => presB.once("open", r)),
+      new Promise((r) => gameWsB.once("open", r)),
+    ]);
+
+    const sendSingle = await request("/api/letter", "POST", { to: `@${letterUserB}`, text: "Realtime hello!" }, token);
+    assert.equal(sendSingle.status, 200);
+    assert.equal(sendSingle.body.ok, true);
+    await new Promise((r) => setTimeout(r, 150));
+    assert.ok(presMsgs.some((m) => m.t === "letter"), "Presence socket should receive realtime letter push");
+    assert.ok(gameMsgs.some((m) => m.t === "letter"), "World WS should also receive realtime letter push");
+
+    const beforeClaimLen = gameMsgs.length;
+    gameWsB.send(JSON.stringify({ t: "claim", rev: 1 }));
+    await new Promise((r) => setTimeout(r, 150));
+    assert.ok(gameMsgs.slice(beforeClaimLen).some((m) => m.t === "settled" && m.why === "claim"));
+    assert.equal(gameMsgs.slice(beforeClaimLen).filter((m) => m.t === "letter" || m.t === "mail").length, 0);
+
+    const fetched1 = await request("/api/letters", "GET", undefined, letterTokenB);
+    assert.equal(fetched1.status, 200);
+    assert.equal(fetched1.body.letters.length, 1);
+    assert.equal(fetched1.body.letters[0].text, "Realtime hello!");
+
+    const fetched2 = await request("/api/letters", "GET", undefined, letterTokenB);
+    assert.equal(fetched2.status, 200);
+    assert.equal(fetched2.body.letters.length, 0, "Fetched letters must be drained so login/poll never re-notifies");
+
+    const sendGroup = await request("/api/letter", "POST", { to: [letterUserB], text: "Group hello!" }, token);
+    assert.equal(sendGroup.status, 200);
+    const fetchedGroup = await request("/api/letters", "GET", undefined, letterTokenB);
+    assert.equal(fetchedGroup.body.letters.length, 1);
+    assert.ok(Array.isArray(fetchedGroup.body.letters[0].grp) && fetchedGroup.body.letters[0].grp.includes(letterUserB.toLowerCase()));
+
+    const sendByChar = await request("/api/letter", "POST", { to: "LetterBuddy", text: "Char lookup hello!" }, token);
+    assert.equal(sendByChar.status, 200);
+    const fetchedByChar = await request("/api/letters", "GET", undefined, letterTokenB);
+    assert.equal(fetchedByChar.body.letters.length, 1);
+    assert.equal(fetchedByChar.body.letters[0].text, "Char lookup hello!");
+
+    presB.close();
+    gameWsB.close();
+  }
+
   // Maintenance mode page & 503 gate verification
   fs.mkdirSync(path.join(tempDir, "maintenance"), { recursive: true });
   fs.writeFileSync(path.join(tempDir, "maintenance", "workshop.jpg"), "fakejpg");

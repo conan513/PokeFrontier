@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
 import { WebSocket } from "ws";
-import { roomPiles, farmPlots, playerMarks, regionMarks, worldEdits, worldEvents, matchmakingQueue, charFactions, saves, daycareState, maskKits, snagState, boards, reports, safetyRules, activeParties, saveMap, characters, rooms, liftStates, letters, users, guilds, harvestDrives, tourneys, mailQueue } from "../state.js";
+import { roomPiles, farmPlots, playerMarks, regionMarks, worldEdits, worldEvents, matchmakingQueue, charFactions, saves, daycareState, maskKits, snagState, boards, reports, safetyRules, activeParties, saveMap, characters, rooms, liftStates, users, guilds, harvestDrives, tourneys, mailQueue } from "../state.js";
 import { getRegionMarks, getPlayerInitialMarks, getActiveRegionPiles, getRegionFarmCrops, FARM_RIPE_MS, FARM_KEPT_MS } from "../dig.js";
 import { isStaff } from "../utils.js";
 import { broadcastToRoom, findActiveParty, broadcastPartyState } from "../rooms.js";
@@ -1501,14 +1501,6 @@ if (type === "road" || type === "exhibit") {
       }
 
       if (type === "claim") {
-        const userLetters = letters.get(account.username) ?? letters.get(charId) ?? [];
-        const unreadCount = userLetters.filter(l => !l.read).length;
-        if (unreadCount > 0) {
-          ws.send(JSON.stringify({ t: "mail", n: unreadCount, char: charId }));
-          for (const letMsg of userLetters) {
-            ws.send(JSON.stringify({ t: "letter", ...letMsg }));
-          }
-        }
         const userKey = account.username.toLowerCase();
         const charMsgs = mailQueue.get(charId) ?? [];
         const userMsgs = mailQueue.get(`user:${userKey}`) ?? [];

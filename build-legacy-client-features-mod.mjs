@@ -297,6 +297,9 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
   const battleDuelDeniedMatch = game.match(/if\(([\w$]+)\.fight&&!\1\.fight\.allowed\(e\)\)\{([\w$]+)\(null\),([\w$]+)\(([\w$]+)\(`main\.notInYourTeam`,`Not in your team for this duel`\),([\w$]+)\.px\[0\],\5\.py\[0\]\+\5\.air\[0\]\+1\.8,\5\.pz\[0\],`weak`\);return\}/);
   const battleRecallFallbackMatch = game.match(/let s=([\w$]+)&&n\(\1\.a\)&&([\w$]+)\.inBall\[\1\.a\]\?\1:null,c=\1\?\{x:\1\.x,z:\1\.z\}:void 0;([\w$]+)\(\),i>=0\?([\w$]+)\(i,c\):s\?\4\(s\.a,s\):\4\(a\)/);
   const phoneBoatsGoMatch = game.match(/\(\(e===`bank`\|\|e===`daycare`\|\|e===`rent`\|\|e===`settings`\|\|e===`wallpaper`\|\|e===`worldchat`\|\|e===`weather`\)&&\(this\.screen=e,/);
+  const worldLetterCaseMatch = game.match(/case`mail`:this\.claim\(e\.n\);return;/);
+  const fetchLettersReadyMatch = game.match(/async fetchLetters\(\)\{if\(!this\.session\)return;/);
+  const phoneLetterDedupMatch = game.match(/else this\.write\(\{who:c,t:this\.h\.time\(\),irl:o,text:n,k:`chat`,\.\.\.s&&!r\?\{tr:s\}:\{\},\.\.\.i\?\.length&&!r\?\{from:t\|\|`@\$\{e\}`,fu:e\}:\{\},\.\.\.r\?\{me:!0,read:!0\}:\{\}\},!r&&!l\.muted&&!this\.h\.dnd\(`social`\)\)/);
 
   // Detect any quest pickup items buried/cliffed by an older baked `world-<region>.json` overlay
   const staleWorldBoxes = { "world-mt-silver": [[682, 735, 679, 730]] };
@@ -392,7 +395,7 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
     artClearPortalMatch, artLiftBlockMatch,
     saveCadenceMatch, flushIntervalMatch, saveSyncFlushMatch, pagehideSaveMatch,
     liftSpeedMatch, liftStateAckMatch, liftCallZ1Match, liftWaitBannerMatch,
-    battlePickSendMatch, battleDuelDeniedMatch, battleRecallFallbackMatch, phoneBoatsGoMatch,
+    battlePickSendMatch, battleDuelDeniedMatch, battleRecallFallbackMatch, phoneBoatsGoMatch, worldLetterCaseMatch, fetchLettersReadyMatch, phoneLetterDedupMatch,
   }).filter(([, v]) => !v).map(([k]) => k);
   if (missingGame.length) {
     throw new Error(`Could not detect game.js anchors for legacy-client-features: ${missingGame.join(", ")}`);
@@ -1683,6 +1686,24 @@ em.mark[data-tip-head]{cursor:help}\`;document.head.appendChild(s)})();` +
         asset: "game.js",
         find: phoneBoatsGoMatch[0],
         replace: `((e===\`bank\`||e===\`daycare\`||e===\`rent\`||e===\`settings\`||e===\`wallpaper\`||e===\`worldchat\`||e===\`weather\`||e===\`boats\`)&&(this.screen=e,`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: worldLetterCaseMatch[0],
+        replace: `case\`mail\`:this.claim(e.n);return;case\`letter\`:e.tr?this.host.translated?.(e.tr):this.fetchLetters();return;`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: fetchLettersReadyMatch[0],
+        replace: `async fetchLetters(){if(!this.session||!this.host.ready())return;`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: phoneLetterDedupMatch[0],
+        replace: phoneLetterDedupMatch[0].replace("else this.write(", "else if(r||!this.log.some(x=>!x.me&&x.who===c&&x.text===n&&x.irl===o))this.write("),
         expected: 1,
       },
     ],

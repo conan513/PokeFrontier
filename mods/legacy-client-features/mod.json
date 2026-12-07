@@ -1154,6 +1154,24 @@
 			"find": "((e===`bank`||e===`daycare`||e===`rent`||e===`settings`||e===`wallpaper`||e===`worldchat`||e===`weather`)&&(this.screen=e,",
 			"replace": "((e===`bank`||e===`daycare`||e===`rent`||e===`settings`||e===`wallpaper`||e===`worldchat`||e===`weather`||e===`boats`)&&(this.screen=e,",
 			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "case`mail`:this.claim(e.n);return;",
+			"replace": "case`mail`:this.claim(e.n);return;case`letter`:e.tr?this.host.translated?.(e.tr):this.fetchLetters();return;",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "async fetchLetters(){if(!this.session)return;",
+			"replace": "async fetchLetters(){if(!this.session||!this.host.ready())return;",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
+			"find": "else this.write({who:c,t:this.h.time(),irl:o,text:n,k:`chat`,...s&&!r?{tr:s}:{},...i?.length&&!r?{from:t||`@${e}`,fu:e}:{},...r?{me:!0,read:!0}:{}},!r&&!l.muted&&!this.h.dnd(`social`))",
+			"replace": "else if(r||!this.log.some(x=>!x.me&&x.who===c&&x.text===n&&x.irl===o))this.write({who:c,t:this.h.time(),irl:o,text:n,k:`chat`,...s&&!r?{tr:s}:{},...i?.length&&!r?{from:t||`@${e}`,fu:e}:{},...r?{me:!0,read:!0}:{}},!r&&!l.muted&&!this.h.dnd(`social`))",
+			"expected": 1
 		}
 	]
 }

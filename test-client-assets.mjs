@@ -437,6 +437,9 @@ try {
     assert.match(String(genManifest.version || ""), /\+[a-f0-9]{8}$/);
     assert.match(String(genManifest.client || ""), /^[a-f0-9]{12}$/);
     assert.ok(generatedGameText.includes("e===`weather`||e===`boats`"), "Phone go() must handle boats screen");
+    assert.ok(generatedGameText.includes("case`mail`:this.claim(e.n);return;case`letter`:e.tr?this.host.translated?.(e.tr):this.fetchLetters();return;"), "World WS must handle live letter notifications");
+    assert.ok(generatedGameText.includes("async fetchLetters(){if(!this.session||!this.host.ready())return;"), "fetchLetters must wait for host readiness");
+    assert.ok(generatedGameText.includes("!this.log.some(x=>!x.me&&x.who===c&&x.text===n&&x.irl===o)"), "Phone letter handler must deduplicate delivered messages");
 
     // Verify battle recall -> pick switch target does not re-throw the recalled Pokémon
     {
