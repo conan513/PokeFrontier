@@ -16,6 +16,7 @@ const brandSourceText = fs.readFileSync(new URL("./mods/pokemon-forever/src/bran
 const romAutoloadSourceText = fs.readFileSync(new URL("./mods/rom-autoload/src/rom-autoload.js", import.meta.url), "utf8");
 const wikiMenuManifest = JSON.parse(fs.readFileSync(new URL("./mods/wiki-menu/mod.json", import.meta.url), "utf8"));
 const connectionRecoveryManifest = JSON.parse(fs.readFileSync(new URL("./mods/connection-recovery/mod.json", import.meta.url), "utf8"));
+const onlineCountManifest = JSON.parse(fs.readFileSync(new URL("./mods/online-count-refresh/mod.json", import.meta.url), "utf8"));
 const enabledMods = JSON.parse(fs.readFileSync(new URL("./mods/enabled.json", import.meta.url), "utf8")).enabled;
 const legacyManifest = JSON.parse(fs.readFileSync(new URL("./mods/legacy-client-features/mod.json", import.meta.url), "utf8"));
 const magnetTrainManifest = JSON.parse(fs.readFileSync(new URL("./mods/magnet-train-stations/mod.json", import.meta.url), "utf8"));
@@ -243,6 +244,10 @@ assert.ok(!/material-symbols-[A-Za-z0-9_-]+\.woff2/.test(indexHtmlText));
 assert.ok(!indexHtmlText.includes("pokem.onl"));
 assert.ok(indexHtmlText.includes("https://91.146.159.189:8090/"));
 const generatedGameText = fs.readFileSync(new URL("./mods/_generated/assets/game.js", import.meta.url), "utf8");
+const generatedStatusBadgeText = fs.readFileSync(new URL("./mods/_generated/assets/status-badge.js", import.meta.url), "utf8");
+const statsCachePatch = onlineCountManifest.patches.find((patch) => patch.asset === "status-badge.js");
+assert.ok(statsCachePatch, "Online-count refresh should shorten the shared server-stats cache");
+assert.ok(generatedStatusBadgeText.includes(statsCachePatch.replace), "The shared stats cache should expire before the next online-count poll");
 assert.ok(!generatedGameText.includes("/w/0/health"));
 assert.match(generatedGameText, /measurePings\(\)\{return this\.pinging\?\?=\(async\(\)=>\{[\s\S]*?\/api\/ping/);
 assert.ok(!generatedGameText.includes("`keydown`,`focus`"));

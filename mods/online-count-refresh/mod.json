@@ -5,6 +5,12 @@
       "find": "tdt=18e4",
       "replace": "tdt=30e3",
       "expected": 1
+    },
+    {
+      "asset": "status-badge.js",
+      "find": "Y=null,X=3e5",
+      "replace": "Y=null,X=10e3",
+      "expected": 1
     }
   ]
 }

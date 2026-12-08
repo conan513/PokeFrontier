@@ -141,6 +141,10 @@ try {
   socket = first.ws;
   assert.equal(first.welcome.user, session.user);
   assert.equal(first.welcome.char, character.id);
+  const liveStatsResponse = await fetch(`${origin}/api/stats`);
+  assert.equal(liveStatsResponse.status, 200);
+  const liveStats = await liveStatsResponse.json();
+  assert.equal(liveStats.playing, 1, "the live-player count should include the connected world player");
 
   const closePromise = new Promise((resolve, reject) => {
     const timeout = setTimeout(() => reject(new Error("Server restart did not close the connected client")), 5000);

@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)));
 const gameJs = fs.readFileSync(path.join(root, "assets", "game.js"), "utf8");
+const statusBadgeJs = fs.readFileSync(path.join(root, "assets", "status-badge.js"), "utf8");
 
 // Match the polling timer only when its hidden-tab callback updates the online counter.
 // This is the online-count polling interval (default 180s → we change to 30s)
@@ -18,6 +19,17 @@ if (!intervalMatch) {
   console.error(
     "Could not detect online-count polling interval variable in assets/game.js.\n" +
     "Expected an 18e4 timer whose hidden-tab callback calls setOnline()."
+  );
+  process.exit(1);
+}
+
+const cacheMatch = statusBadgeJs.match(
+  /var ([A-Za-z_$][A-Za-z0-9_$]*)=null,([A-Za-z_$][A-Za-z0-9_$]*)=3e5;async function [A-Za-z_$][A-Za-z0-9_$]*\(\)\{let [A-Za-z_$][A-Za-z0-9_$]*=await [A-Za-z_$][A-Za-z0-9_$]*\(\);if\(![A-Za-z_$][A-Za-z0-9_$]*\)return null;let [A-Za-z_$][A-Za-z0-9_$]*=[A-Za-z_$][A-Za-z0-9_$]*\.playing\?\?[A-Za-z_$][A-Za-z0-9_$]*\.online/
+);
+if (!cacheMatch) {
+  console.error(
+    "Could not detect the cached /api/stats interval in assets/status-badge.js.\n" +
+    "Expected the stats getter to use a 3e5 cache TTL."
   );
   process.exit(1);
 }
@@ -41,6 +53,12 @@ const manifest = {
       asset: "game.js",
       find: `${intervalVar}=18e4`,
       replace: `${intervalVar}=30e3`,
+      expected: 1,
+    },
+    {
+      asset: "status-badge.js",
+      find: `${cacheMatch[1]}=null,${cacheMatch[2]}=3e5`,
+      replace: `${cacheMatch[1]}=null,${cacheMatch[2]}=10e3`,
       expected: 1,
     },
   ],
