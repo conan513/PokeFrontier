@@ -161,6 +161,9 @@ try {
   const pendingStatsResponse = await fetch(`${origin}/api/stats`);
   assert.equal(pendingStatsResponse.status, 200);
   assert.equal((await pendingStatsResponse.json()).playing, 0, "a socket awaiting its world join must not count as a playing trainer");
+  const pendingChannelsResponse = await fetch(`${origin}/api/channels?region=world-kanto`);
+  assert.equal(pendingChannelsResponse.status, 200);
+  assert.deepEqual((await pendingChannelsResponse.json()).channels, [{ n: 1, count: 0, fights: false }]);
   socket.send(JSON.stringify({ t: "join", place: "world-kanto" }));
   let liveStats;
   const joinDeadline = Date.now() + 5000;
@@ -173,6 +176,9 @@ try {
   }
   assert.equal(liveStats.playing, 1, "the live-player count should include a trainer after the world join");
   assert.equal(liveStats.servers.eu, 1, "the Europe server count should include a trainer after the world join");
+  const liveChannelsResponse = await fetch(`${origin}/api/channels?region=world-kanto`);
+  assert.equal(liveChannelsResponse.status, 200);
+  assert.deepEqual((await liveChannelsResponse.json()).channels, [{ n: 1, count: 1, fights: false }]);
 
   const closePromise = new Promise((resolve, reject) => {
     const timeout = setTimeout(() => reject(new Error("Server restart did not close the connected client")), 5000);

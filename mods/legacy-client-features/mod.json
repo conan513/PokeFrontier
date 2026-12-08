@@ -40,6 +40,12 @@
 			"expected": 1
 		},
 		{
+			"asset": "game.js",
+			"find": "async read(){let e=++this.asked,t=await this.h.list().catch(()=>null);e===this.asked&&(this.list=t&&t.length?t:null,this.state=this.list?`ready`:`none`,this.h.menus.openWin===`channels`&&this.h.menus.refresh())}",
+			"replace": "async read(){let e=++this.asked,t,n;try{t=await this.h.list()}catch(r){n=r}e===this.asked&&(t&&t.length?this.list=t:(console.warn(`Channel list unavailable; using Europe channel 1`,n),this.list=[{n:1,count:0,fights:!1}]),this.state=`ready`,this.h.menus.openWin===`channels`&&this.h.menus.refresh())}",
+			"expected": 1
+		},
+		{
 			"asset": "sheet.worker.js",
 			"find": "https://world-na.pokem.onl",
 			"replace": "https://91.146.159.189:8090",

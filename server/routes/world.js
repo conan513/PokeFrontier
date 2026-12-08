@@ -516,20 +516,18 @@ export function getClientBuildInfo() {
     }
     if (url.pathname === "/api/channels" && req.method === "GET") {
       const region = url.searchParams.get("region") ?? "";
-      const channelMap = new Map();
+      let players = 0;
       for (const [key, r] of rooms.entries()) {
         if (region && r.region !== region && !key.startsWith(`${region}:`)) continue;
         if (key.includes(":ev:")) continue;
         const parts = key.split(":");
         const chNum = Number(parts.at(-1));
-        if (!Number.isFinite(chNum) || chNum < 1) continue;
-        channelMap.set(chNum, (channelMap.get(chNum) ?? 0) + r.size);
+        if (chNum !== 1) continue;
+        for (const player of r.values()) {
+          if (player?.joined && player.ws?.readyState === 1) players++;
+        }
       }
-      if (!channelMap.has(1)) channelMap.set(1, 0);
-      const channels = [...channelMap.entries()]
-        .sort((a, b) => a[0] - b[0])
-        .map(([n, count]) => ({ n, count, fights: false }));
-      json(res, 200, { channels, share: null, budget: 0, full: false });
+      json(res, 200, { channels: [{ n: 1, count: players, fights: false }], share: null, budget: 0, full: false });
       return;
     }
 

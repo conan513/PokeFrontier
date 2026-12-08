@@ -204,6 +204,11 @@ assert.ok(legacyGameAsset.includes("pokebox.crystalBenefit"));
 assert.ok(legacyGameAsset.includes("pokebox.shinyBenefit"));
 assert.ok(legacyGameAsset.includes("pokebox.strongBenefit"));
 assert.ok(legacyGameAsset.includes("pokebox.titanBenefit"));
+assert.ok(
+  legacyGameAsset.includes("Channel list unavailable; using Europe channel 1"),
+  "The single Europe channel should remain selectable if its list request fails",
+);
+assert.ok(legacyGameAsset.includes("this.list=[{n:1,count:0,fights:!1}]"));
 assert.match(legacyGameAsset, /pokebox\.slotLevel.*level:this\.lvStr\([\w$]+\)/);
 assert.ok(legacyGameAsset.includes("Rare alternate colouration. Purely visual"));
 assert.ok(legacyGameAsset.includes("grants +15% Max HP"));
