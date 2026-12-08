@@ -1,4 +1,5 @@
 import { WebSocket } from "ws";
+import { decodeWireMessage, createWireMemory } from "./wire.js";
 import { characters, mutedUsers, rooms, tokens } from "../state.js";
 import { getStaffBadge, getUserRoles } from "../utils.js";
 
@@ -145,6 +146,7 @@ export function handleChatSocket(ws, url, token) {
     rateWindowAt: Date.now(),
     rateCount: 0,
   };
+  const chatWireMemory = createWireMemory();
   chatClients.add(client);
   send(ws, { t: "chatlog", of: "room", lines: chatLogFor(client) });
 
@@ -159,10 +161,16 @@ export function handleChatSocket(ws, url, token) {
     const text = raw.toString();
     if (text === "ping") return;
     if (Buffer.byteLength(text) > 8192) return;
-    try {
-      handleMessage(client, JSON.parse(text));
-    } catch (error) {
-      console.warn(`[CHAT WS] Invalid message from ${client.username}: ${error.message}`);
+    if (text.startsWith("{") || text === "[") {
+      try {
+        handleMessage(client, JSON.parse(text));
+      } catch (error) {
+        console.warn(`[CHAT WS] Invalid message from ${client.username}: ${error.message}`);
+      }
+    } else {
+      const message = decodeWireMessage(raw, chatWireMemory);
+      if (message) handleMessage(client, message);
+      else console.warn(`[CHAT WS] Invalid binary message from ${client.username}`);
     }
   });
   ws.on("close", () => chatClients.delete(client));

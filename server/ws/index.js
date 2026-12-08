@@ -5,6 +5,7 @@ import { roomFor, broadcastPartyState, findActiveTrade, findActiveDuel, findActi
 import { extractWsToken, getUserRoles, getWeather } from "../utils.js";
 import { getPlayerInitialMarks, getActiveDigSites, getActiveRegionPiles, getRegionFarmCrops } from "../dig.js";
 import { handleWebSocketMessage } from "./handlers.js";
+import { decodeWireMessage, createWireMemory } from "./wire.js";
 import { grantCompletedQuestRewards } from "./quest-rewards.js";
 import { handleChatSocket } from "./chat-socket.js";
 import { releasePlayerGymLines } from "./gameplay.js";
@@ -149,6 +150,7 @@ export function setupWebSocket(server, wss) {
       const pCharId = url.searchParams.get("c") ?? "";
       const pAccount = tokens.get(joinToken);
       const pChar = characters.get(pCharId);
+      const pWireMemory = createWireMemory();
       const entry = {
         ws,
         charId: pCharId,
@@ -158,7 +160,8 @@ export function setupWebSocket(server, wss) {
       ws.on("message", (raw) => {
         const text = raw.toString();
         try {
-          const message = JSON.parse(text);
+          const message = text !== "ping" ? (text.startsWith("{") ? JSON.parse(text) : decodeWireMessage(raw, pWireMemory)) : null;
+          if (!message) return;
           if (message.t === "state") ws.send(JSON.stringify({ t: "presence-ok" }));
         } catch { }
       });
@@ -189,6 +192,7 @@ export function setupWebSocket(server, wss) {
       const seamRoom = roomFor(region, channel, eventId);
       const add = [];
       const p = [];
+      const seamWireMemory = createWireMemory();
       for (const [roomKey, regionRoom] of rooms) {
         if (!roomKey.startsWith(`${region}:`)) continue;
         for (const [playerId, player] of regionRoom) {
@@ -209,6 +213,7 @@ export function setupWebSocket(server, wss) {
       ws.send(JSON.stringify({ t: "sw", add, p }));
       ws.on("message", (raw) => {
         if (raw.toString() === "ping") ws.send("pong");
+        else decodeWireMessage(raw, seamWireMemory);
       });
       return;
     }
@@ -244,6 +249,7 @@ export function setupWebSocket(server, wss) {
     }
 
     room.set(id, { id, ws, char, state: null });
+    const worldWireMemory = createWireMemory();
 
     // Notify friends that this trainer came online
     const myFriends = friends.get(account.username) ?? friends.get(account.username.toLowerCase()) ?? [];
@@ -383,11 +389,20 @@ export function setupWebSocket(server, wss) {
       const text = raw.toString();
       if (text === "ping") { ws.send("pong"); return; }
       let message;
-      try {
-        message = JSON.parse(text);
-      } catch (err) {
-        console.warn(`[WS PARSE ERROR] Invalid JSON from ${char?.name || account.username || id}:`, text.slice(0, 120));
-        return;
+      if (text.startsWith("{") || text === "[") {
+        try {
+          message = JSON.parse(text);
+        } catch (err) {
+          console.warn(`[WS PARSE ERROR] Invalid JSON from ${char?.name || account.username || id}:`, text.slice(0, 120));
+          return;
+        }
+      } else {
+        if (!worldWireMemory) return;
+        message = decodeWireMessage(raw, worldWireMemory);
+        if (!message) {
+          console.warn(`[WS PARSE ERROR] Invalid binary frame from ${char?.name || account.username || id}`);
+          return;
+        }
       }
 
       handleWebSocketMessage(ctx, message);

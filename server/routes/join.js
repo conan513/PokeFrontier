@@ -9,7 +9,12 @@ const TARGETS = new Map([
 
 function targetQuery(to, url) {
   const params = new URLSearchParams();
-  if (to === "chat") {
+  if (to === "world") {
+    for (const name of ["region", "n", "c", "ev", "watch", "seam"]) {
+      const value = url.searchParams.get(name);
+      if (value !== null) params.set(name, value);
+    }
+  } else if (to === "chat") {
     const langs = (url.searchParams.get("langs") ?? "")
       .split(",")
       .filter((language) => /^[a-z]{2}(?:-[a-z]{2,8})?$/i.test(language))
@@ -35,8 +40,9 @@ export function handleJoinRoute(req, res, url) {
     return true;
   }
 
-  const to = url.searchParams.get("to") ?? "";
-  const pathname = TARGETS.get(to);
+  let to = url.searchParams.get("to") ?? "";
+  if (!to && url.searchParams.has("region") && url.searchParams.has("c")) to = "world";
+  const pathname = TARGETS.get(to) ?? (to === "world" ? "/ws" : null);
   const params = pathname && targetQuery(to, url);
   if (!pathname || !params) {
     json(res, 400, { reason: "invalid join target" });
