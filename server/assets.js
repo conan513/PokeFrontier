@@ -126,7 +126,8 @@ function acceptsGzip(req, ext) {
 export function safeStatic(req, res) {
   const url = new URL(req.url, `http://${req.headers.host ?? "localhost"}`);
   let pathname = decodeURIComponent(url.pathname);
-  if (pathname === "/") pathname = "/index.html";
+  if (pathname === "/" || pathname.endsWith("/")) pathname += "index.html";
+  else if (pathname === "/wiki") pathname = "/wiki/index.html";
   if (pathname.startsWith("/pokeapi/")) {
     if (req.method !== "GET" && req.method !== "HEAD") {
       res.writeHead(405, { allow: "GET, HEAD" });

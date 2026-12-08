@@ -1,6 +1,7 @@
 node_modules/
 roms-source/
 client-source/
+wiki/
 mods/_generated/
 mods/legacy-client-features/terrain-heals-cache.json
 

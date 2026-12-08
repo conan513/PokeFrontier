@@ -492,6 +492,44 @@
  },
  "people": [
   {
+   "id": "ryoma-fancier",
+   "name": "Ryoma",
+   "look": "man-brown-suit",
+   "home": [606, 450],
+   "day": [
+    {
+     "at": 0,
+     "to": [606, 450],
+     "in": true
+    },
+    {
+     "at": 7,
+     "to": "azalea-pokemon-center-front",
+     "roam": 3,
+     "days": [
+      4
+     ]
+    },
+    {
+     "at": 19,
+     "to": [606, 450],
+     "in": true
+    }
+   ],
+   "collector": true,
+   "talk": [
+    "Ryoma, dragon fancier. Today I'm buying in Azalea. I take the rare ones, if they were caught fair and square in the wild.",
+    "[idea] I keep to a round: Blackthorn on Sundays, then Mahogany, Ecruteak, Goldenrod, Azalea, Olivine and Cianwood, a town a day."
+   ],
+   "say": [
+    "A Dratini with real promise...",
+    "Show me something rare."
+   ],
+   "emotes": [
+    "question"
+   ]
+  },
+  {
    "name": "Kurt",
    "look": "old-man-bald",
    "home": "kurts-house-front",

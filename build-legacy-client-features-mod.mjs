@@ -35,6 +35,7 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
   const wsBagAddMatch = quests.match(/add\(e,t=1\)\{t>0&&\(this\.counts\.set\(e,this\.real\(e\)\+t\),([\w$]+)\.note\(\{k:`item`,id:e,d:t,why:`game`\}\)\)\}/);
   const epicReportMatch = quests.match(/this\.onEpic\(\{op:`step`,quest:e\.id,stage:t\.id\}\)/);
   const epicTakeMatch = quests.match(/return ([\w$]+)\(n\)\?\(this\.onEpic\?this\.onEpic\(\{op:`take`,quest:e\}\):r\.lines\.push\(([\w$]+)\(`quests\.epicsNeedServer`,/);
+  const epicDropClickMatch = game.match(/let ([\w$]+)=e\.dataset\.drop;if\(\1\)return this\.arming===\1\?\(this\.arming=``,this\.h\.quests\(\)\.drop\(\1\),!0\):\(this\.arming=\1,this\.h\.progress\(\)\.version\+\+,!0\);let ([\w$]+)=e\.dataset\.track;/);
   const serverUrlApiMatch = serverUrl.match(/var ([\w$]+)=`https:\/\/api\.pokem\.onl`/);
   const serverUrlHostMatch = serverUrl.match(/\/\^https:\\\/\\\/\(www\\\.\)\?\(pokem\\\.onl\|pokemonl\\\.pages\\\.dev\)\$\/\.test\(([\w$]+)\)/);
   const shardUrlPatches = [
@@ -68,6 +69,7 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
     wsBagAddMatch,
     epicReportMatch,
     epicTakeMatch, epicCardMatch,
+    epicDropClickMatch,
     serverUrlApiMatch,
     awFacesMatch,
     awBelowMatch,
@@ -1206,8 +1208,8 @@ em.mark[data-tip-head]{cursor:help}\`;document.head.appendChild(s)})();` +
       },
       {
         asset: "game.js",
-        find: "let c=e.dataset.drop;if(c)return this.arming===c?(this.arming=``,this.h.quests().drop(c),!0):(this.arming=c,this.h.progress().version++,!0);let l=e.dataset.track;",
-        replace: `let d=e.dataset.epicDrop;if(d)return globalThis.__legacyEpicDropArming===\`epic:\${d}\`?(globalThis.__legacyEpicDropArming=\`\`,${questHubVar}.book.epicDrop(d),${netVar}.inChannel()&&${questHubVar}.book.onEpic?.({op:\`drop\`,quest:d}),this.h.progress().version++,!0):(globalThis.__legacyEpicDropArming=\`epic:\${d}\`,this.h.progress().version++,!0);let c=e.dataset.drop;if(c)return this.arming===c?(this.arming=\`\`,this.h.quests().drop(c),!0):(this.arming=c,this.h.progress().version++,!0);let l=e.dataset.track;`,
+        find: epicDropClickMatch[0],
+        replace: `let epicDrop=e.dataset.epicDrop;if(epicDrop)return globalThis.__legacyEpicDropArming===\`epic:\${epicDrop}\`?(globalThis.__legacyEpicDropArming=\`\`,${questHubVar}.book.epicDrop(epicDrop),${netVar}.inChannel()&&${questHubVar}.book.onEpic?.({op:\`drop\`,quest:epicDrop}),this.h.progress().version++,!0):(globalThis.__legacyEpicDropArming=\`epic:\${epicDrop}\`,this.h.progress().version++,!0);${epicDropClickMatch[0]}`,
         expected: 1,
       },
       {

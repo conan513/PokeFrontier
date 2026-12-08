@@ -4,7 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import vm from "node:vm";
 import { buildClientAssets } from "./build-client-assets.mjs";
-import { applyModPatches, composeModOverlays } from "./build-mod-overlays.mjs";
+import { applyModPatches, applyWikiPatches, composeModOverlays } from "./build-mod-overlays.mjs";
 import { buildPokemonForeverMod } from "./build-pokemon-forever-mod.mjs";
 import { buildRomAutoloadMod } from "./build-rom-autoload-mod.mjs";
 import { buildTerrainHealsAsset } from "./build-terrain-heals.mjs";
@@ -308,6 +308,24 @@ try {
   fs.writeFileSync(enabledPath, JSON.stringify({ enabled: ["mod-b"] }));
   assert.equal(resolveModOverride("/assets/main.js", root), path.join(root, "mods", "mod-b", "assets", "main.js"));
 
+  const wikiRoot = path.join(root, "wiki");
+  fs.mkdirSync(path.join(wikiRoot, "assets"), { recursive: true });
+  fs.mkdirSync(path.join(wikiRoot, "hu"), { recursive: true });
+  fs.writeFileSync(path.join(wikiRoot, "index.html"), "<title>pokem.onl wiki</title>");
+  fs.writeFileSync(path.join(wikiRoot, "hu", "index.html"), "<title>pokem.onl wiki</title>");
+  fs.writeFileSync(path.join(wikiRoot, "assets", "wiki.js"), "P(`The pokem.onl wiki`);");
+  const wikiBrandPatch = {
+    paths: ["index.html", "hu/index.html"],
+    find: "pokem.onl wiki",
+    replace: "Pokémon Forever Wiki",
+    expected: 1,
+  };
+  assert.equal(
+    applyWikiPatches("<title>pokem.onl wiki</title>", [wikiBrandPatch], "test-mod", "index.html"),
+    "<title>Pokémon Forever Wiki</title>",
+  );
+  assert.throws(() => applyWikiPatches("upstream changed", [wikiBrandPatch], "test-mod", "index.html"), /expected 1 match/);
+
   const romModSource = path.join(root, "mods", "rom-autoload", "src");
   const foreverModSource = path.join(root, "mods", "pokemon-forever", "src");
   const tweakMod = path.join(root, "mods", "test-tweak");
@@ -342,6 +360,15 @@ try {
   }));
   fs.writeFileSync(path.join(root, "mods", "pokemon-forever", "mod.json"), JSON.stringify({
     clientScripts: ["brand.js"],
+    wikiPatches: [
+      wikiBrandPatch,
+      {
+        path: "assets/wiki.js",
+        find: "The pokem.onl wiki",
+        replace: "The Pokémon Forever Wiki",
+        expected: 1,
+      },
+    ],
     patches: [
       { asset: "game.js", find: oldWordmark, replace: newWordmark, expected: 3 },
       { asset: "landing-2.js", find: oldLandingWordmark, replace: newLandingWordmark, expected: 1 },
@@ -389,6 +416,20 @@ try {
   assert.ok(composedEntry.indexOf("mod-pokemon-forever-brand.js") < composedEntry.indexOf("mod-rom-autoload-rom-autoload.js"));
   assert.equal(fs.existsSync(path.join(foreverAssets, "game.js")), false);
   assert.equal(fs.existsSync(path.join(romModSource, "..", "assets", "game.js")), false);
+  assert.equal(composed.patchedWiki.length, 3);
+  assert.equal(
+    resolveModOverride("/wiki/index.html", root),
+    path.join(root, "mods", "_generated", "wiki", "index.html"),
+  );
+  assert.equal(
+    resolveModOverride("/wiki/hu/index.html", root),
+    path.join(root, "mods", "_generated", "wiki", "hu", "index.html"),
+  );
+  assert.equal(
+    fs.readFileSync(path.join(root, "mods", "_generated", "wiki", "assets", "wiki.js"), "utf8"),
+    "P(`The Pokémon Forever Wiki`);",
+  );
+  assert.equal(resolveModOverride("/wiki/../../secret", root), null);
 
   const previousRemote = process.env.ROM_SOURCE_ALLOW_REMOTE;
   delete process.env.ROM_SOURCE_ALLOW_REMOTE;

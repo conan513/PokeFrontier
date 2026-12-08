@@ -489,19 +489,32 @@
    "home": "scale-front",
    "day": [
     {
+     "at": 0,
+     "to": [735, 394],
+     "in": true
+    },
+    {
      "at": 7,
      "to": "den-rim",
      "roam": 3,
-     "face": "e"
+     "face": "e",
+     "days": [
+      0
+     ]
     },
     {
      "at": 19,
-     "to": "home"
+     "to": "home",
+     "in": true,
+     "days": [
+      0
+     ]
     }
    ],
    "collector": true,
    "talk": [
-    "Dragon fancier. I buy the rare ones, if they were caught fair and square in the wild.", "[?] Have you seen a Dratini in the wild? Tell me where and I'll tell you if you're lucky or dreaming."
+    "Dragon fancier. Sundays I'm home and buying: the rare ones, if they were caught fair and square in the wild.", "[?] Have you seen a Dratini in the wild? Tell me where and I'll tell you if you're lucky or dreaming.",
+    "[idea] I keep to a round: Blackthorn on Sundays, then Mahogany, Ecruteak, Goldenrod, Azalea, Olivine and Cianwood, a town a day."
    ],
    "say": [
     "A Dratini with real promise...",
@@ -576,7 +589,8 @@
    ],
    "talk": [
     "[sweat] I carry the Elder's tea up the stairs every morning. The stones are wet and my knees know it.",
-    "Is that a Dragonair on your belt? No? Good. I never know where to look when one stares at me."
+    "Is that a Dragonair on your belt? No? Good. I never know where to look when one stares at me.",
+    "Looking for Ryoma? He's only home on Sundays. The rest of the week he's out buying in another Johto town."
    ],
    "say": [
     "Mind the stairs.",

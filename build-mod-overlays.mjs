@@ -19,31 +19,43 @@ function readJson(file, fallback) {
   }
 }
 
-export function applyModPatches(source, patches, modId, asset) {
+function applyLiteralPatches(source, patches, modId, target, targetKey, targetKind) {
   let output = source;
   for (const [index, patch] of patches.entries()) {
-    if (patch.asset !== asset) continue;
+    const matchesTarget = patch[targetKey] === target
+      || (targetKey === "path" && Array.isArray(patch.paths) && patch.paths.includes(target));
+    if (!matchesTarget) continue;
     if (typeof patch.find !== "string" || !patch.find.length || typeof patch.replace !== "string") {
-      throw new Error(`${modId} patch ${index + 1} for ${asset} needs non-empty find and string replace values.`);
+      throw new Error(`${modId} patch ${index + 1} for ${targetKind} ${target} needs non-empty find and string replace values.`);
     }
     const expected = patch.expected ?? 1;
     if (!Number.isInteger(expected) || expected < 1) {
-      throw new Error(`${modId} patch ${index + 1} for ${asset} has an invalid expected match count.`);
+      throw new Error(`${modId} patch ${index + 1} for ${targetKind} ${target} has an invalid expected match count.`);
     }
     const actual = output.split(patch.find).length - 1;
     if (actual !== expected) {
-      throw new Error(`${modId} patch ${index + 1} for ${asset} expected ${expected} match(es), found ${actual}. The client changed or another mod conflicts.`);
+      throw new Error(`${modId} patch ${index + 1} for ${targetKind} ${target} expected ${expected} match(es), found ${actual}. The upstream file changed or another mod conflicts.`);
     }
     output = output.split(patch.find).join(patch.replace);
   }
   return output;
 }
 
+export function applyModPatches(source, patches, modId, asset) {
+  return applyLiteralPatches(source, patches, modId, asset, "asset", "client asset");
+}
+
+export function applyWikiPatches(source, patches, modId, wikiPath) {
+  return applyLiteralPatches(source, patches, modId, wikiPath, "path", "wiki file");
+}
+
 export function composeModOverlays(projectRoot = process.cwd()) {
   const assetsDir = path.join(projectRoot, "assets");
+  const wikiDir = path.join(projectRoot, "wiki");
   const modsDir = path.join(projectRoot, "mods");
   const generatedDir = path.join(modsDir, "_generated");
   const generatedAssets = path.join(generatedDir, "assets");
+  const generatedWiki = path.join(generatedDir, "wiki");
   const config = readJson(path.join(modsDir, "enabled.json"), { enabled: [] });
   const enabled = Array.isArray(config.enabled)
     ? config.enabled.filter((id) => typeof id === "string" && /^[A-Za-z0-9][A-Za-z0-9_-]*$/.test(id))
@@ -52,6 +64,7 @@ export function composeModOverlays(projectRoot = process.cwd()) {
     const manifest = readJson(path.join(modsDir, id, "mod.json"), {});
     const clientScripts = Array.isArray(manifest.clientScripts) ? manifest.clientScripts : [];
     const patches = Array.isArray(manifest.patches) ? manifest.patches : [];
+    const wikiPatches = Array.isArray(manifest.wikiPatches) ? manifest.wikiPatches : [];
     for (const script of clientScripts) {
       if (!safeRelativePath(script) || !script.endsWith(".js")) {
         throw new Error(`${id} has an invalid clientScripts path: ${script}`);
@@ -63,7 +76,13 @@ export function composeModOverlays(projectRoot = process.cwd()) {
     for (const patch of patches) {
       if (!safeRelativePath(patch.asset)) throw new Error(`${id} has an invalid patch asset path.`);
     }
-    return { id, clientScripts, patches };
+    for (const patch of wikiPatches) {
+      const wikiPaths = Array.isArray(patch.paths) ? patch.paths : [patch.path];
+      if (!wikiPaths.length || wikiPaths.some((wikiPath) => !safeRelativePath(wikiPath))) {
+        throw new Error(`${id} has an invalid wiki patch path.`);
+      }
+    }
+    return { id, clientScripts, patches, wikiPatches };
   });
 
   const patchedAssets = new Map();
@@ -81,10 +100,34 @@ export function composeModOverlays(projectRoot = process.cwd()) {
     }
   }
 
+  const patchedWiki = new Map();
+  for (const { id, wikiPatches } of modConfigs) {
+    for (const patch of wikiPatches) {
+      const wikiPaths = Array.isArray(patch.paths) ? patch.paths : [patch.path];
+      for (const wikiPath of wikiPaths) {
+        if (patchedWiki.has(wikiPath)) continue;
+        const base = path.join(wikiDir, wikiPath);
+        if (!fs.existsSync(base) || !fs.statSync(base).isFile()) {
+          throw new Error(`${id} patch target is missing from wiki/: ${wikiPath}`);
+        }
+        patchedWiki.set(wikiPath, fs.readFileSync(base, "utf8"));
+      }
+    }
+    for (const wikiPath of patchedWiki.keys()) {
+      patchedWiki.set(wikiPath, applyWikiPatches(patchedWiki.get(wikiPath), wikiPatches, id, wikiPath));
+    }
+  }
+
   fs.rmSync(generatedDir, { recursive: true, force: true });
   fs.mkdirSync(generatedAssets, { recursive: true });
+  fs.mkdirSync(generatedWiki, { recursive: true });
   for (const [asset, content] of patchedAssets) {
     fs.writeFileSync(path.join(generatedAssets, asset), content);
+  }
+  for (const [wikiPath, content] of patchedWiki) {
+    const output = path.join(generatedWiki, wikiPath);
+    fs.mkdirSync(path.dirname(output), { recursive: true });
+    fs.writeFileSync(output, content);
   }
 
   const imports = ['import "/assets/client-entry-core.js";'];
@@ -137,8 +180,10 @@ export function composeModOverlays(projectRoot = process.cwd()) {
   const manifest = {
     enabled,
     patchedAssets: [...patchedAssets.keys()],
+    patchedWiki: [...patchedWiki.keys()],
     clientScripts: builtScripts,
     generated: [...new Set([...patchedAssets.keys(), ...builtScripts, "client-entry.js"])],
+    generatedWiki: [...patchedWiki.keys()],
     version: buildVersion,
     client: clientHash,
     builtAt: new Date().toISOString(),
@@ -149,5 +194,5 @@ export function composeModOverlays(projectRoot = process.cwd()) {
 
 if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url) {
   const result = composeModOverlays();
-  console.log(`Composed ${result.patchedAssets.length} asset(s) and ${result.clientScripts.length} client mod script(s): ${result.enabled.join(", ") || "no mods enabled"}.`);
+  console.log(`Composed ${result.patchedAssets.length} asset(s), ${result.patchedWiki.length} wiki file(s), and ${result.clientScripts.length} client mod script(s): ${result.enabled.join(", ") || "no mods enabled"}.`);
 }

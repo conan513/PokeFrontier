@@ -2,8 +2,8 @@
   "patches": [
     {
       "asset": "game.js",
-      "find": "Tlt=18e4",
-      "replace": "Tlt=30e3",
+      "find": "Jlt=18e4",
+      "replace": "Jlt=30e3",
       "expected": 1
     }
   ]

@@ -372,6 +372,44 @@
  },
  "people": [
   {
+   "id": "ryoma-fancier",
+   "name": "Ryoma",
+   "look": "man-brown-suit",
+   "home": [260, 239],
+   "day": [
+    {
+     "at": 0,
+     "to": [260, 239],
+     "in": true
+    },
+    {
+     "at": 7,
+     "to": "plaza",
+     "roam": 3,
+     "days": [
+      6
+     ]
+    },
+    {
+     "at": 19,
+     "to": [260, 239],
+     "in": true
+    }
+   ],
+   "collector": true,
+   "talk": [
+    "Ryoma, dragon fancier. Today I'm buying in Cianwood. I take the rare ones, if they were caught fair and square in the wild.",
+    "[idea] I keep to a round: Blackthorn on Sundays, then Mahogany, Ecruteak, Goldenrod, Azalea, Olivine and Cianwood, a town a day."
+   ],
+   "say": [
+    "A Dratini with real promise...",
+    "Show me something rare."
+   ],
+   "emotes": [
+    "question"
+   ]
+  },
+  {
    "name": "Old Hashi",
    "look": "old-man-bald",
    "id": "hashi-fisher",

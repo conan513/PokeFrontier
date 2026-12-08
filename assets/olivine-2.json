@@ -292,6 +292,44 @@
  },
  "people": [
   {
+   "id": "ryoma-fancier",
+   "name": "Ryoma",
+   "look": "man-brown-suit",
+   "home": [435, 481],
+   "day": [
+    {
+     "at": 0,
+     "to": [435, 481],
+     "in": true
+    },
+    {
+     "at": 7,
+     "to": "plaza",
+     "roam": 3,
+     "days": [
+      5
+     ]
+    },
+    {
+     "at": 19,
+     "to": [435, 481],
+     "in": true
+    }
+   ],
+   "collector": true,
+   "talk": [
+    "Ryoma, dragon fancier. Today I'm buying in Olivine. I take the rare ones, if they were caught fair and square in the wild.",
+    "[idea] I keep to a round: Blackthorn on Sundays, then Mahogany, Ecruteak, Goldenrod, Azalea, Olivine and Cianwood, a town a day."
+   ],
+   "say": [
+    "A Dratini with real promise...",
+    "Show me something rare."
+   ],
+   "emotes": [
+    "question"
+   ]
+  },
+  {
    "name": "Professor Ivy",
    "look": "scientist-woman",
    "home": "quay",

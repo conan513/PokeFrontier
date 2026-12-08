@@ -23,7 +23,7 @@ function enabledMods(projectRoot) {
 }
 
 export function resolveModOverride(pathname, projectRoot) {
-  if (!pathname.startsWith("/assets/")) return null;
+  if (!pathname.startsWith("/assets/") && !pathname.startsWith("/wiki/")) return null;
   const relative = pathname.slice(1).split("/");
   if (relative.some((part) => !part || part === "." || part === "..")) return null;
   const modsRoot = path.resolve(projectRoot, "mods");

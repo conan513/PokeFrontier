@@ -15,6 +15,9 @@ export function buildPokemonForeverMod(projectRoot = process.cwd()) {
   const modDir = path.join(projectRoot, "mods", "pokemon-forever");
   const modAssets = path.join(modDir, "assets");
   const modJsonPath = path.join(modDir, "mod.json");
+  const existingWikiPatches = fs.existsSync(modJsonPath)
+    ? JSON.parse(fs.readFileSync(modJsonPath, "utf8")).wikiPatches
+    : undefined;
   const brandSource = path.join(modDir, "src", "brand.js");
   const coreEntry = path.join(assetsDir, "client-entry-core.js");
   const gamePath = path.join(assetsDir, "game.js");
@@ -54,6 +57,7 @@ export function buildPokemonForeverMod(projectRoot = process.cwd()) {
   if (titleDiscord && titleCredits && titleSupport && launcherFnHead && srvPick && i18nFn && trailerId && landingCredits && landingSupport && landingDiscord) {
     const modManifest = {
     clientScripts: ["brand.js"],
+    ...(Array.isArray(existingWikiPatches) ? { wikiPatches: existingWikiPatches } : {}),
     patches: [
       {
         asset: "game.js",
