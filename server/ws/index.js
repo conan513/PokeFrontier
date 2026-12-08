@@ -181,7 +181,7 @@ export function setupWebSocket(server, wss) {
     const char = characters.get(charId);
 
     if (!account || !char || char.user !== account.username) {
-      console.warn("SignedOut", { hasAccount: !!account, hasChar: !!char, charUser: char?.user, accountUser: account?.username, protocol });
+      console.warn("SignedOut", { hasAccount: !!account, hasChar: !!char, charUser: char?.user, accountUser: account?.username });
       ws.close(4005, "SignedOut");
       return;
     }

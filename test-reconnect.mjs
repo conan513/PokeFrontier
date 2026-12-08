@@ -115,6 +115,20 @@ async function connectWithJoinTicket(origin, token, charId) {
   return { ws, welcome: await welcome };
 }
 
+async function connectWithInvalidToken(origin, charId) {
+  const address = new URL(`/ws?region=world-kanto&n=1&c=${encodeURIComponent(charId)}`, origin);
+  const ws = new WebSocket(address.href.replace(/^http:/, "ws:"), ["pmp", "key.invalid"]);
+  const close = new Promise((resolve, reject) => {
+    const timeout = setTimeout(() => reject(new Error("Invalid world session was not rejected")), 5000);
+    ws.once("close", (code, reason) => {
+      clearTimeout(timeout);
+      resolve({ code, reason: reason.toString() });
+    });
+    ws.once("error", reject);
+  });
+  return await close;
+}
+
 const port = await freePort();
 const origin = `http://127.0.0.1:${port}`;
 let child;
@@ -136,6 +150,9 @@ try {
   });
   assert.equal(characterResponse.status, 200);
   const character = await characterResponse.json();
+
+  const rejected = await connectWithInvalidToken(origin, character.id);
+  assert.deepEqual(rejected, { code: 4005, reason: "SignedOut" });
 
   const first = await connectWithJoinTicket(origin, session.token, character.id);
   socket = first.ws;
