@@ -40,7 +40,11 @@ function currentServer() {
 function serverSummary() {
   const id = currentServer();
   let playing = 0;
-  for (const room of rooms.values()) playing += room.size;
+  for (const room of rooms.values()) {
+    for (const player of room.values()) {
+      if (player.joined && player.ws?.readyState === 1) playing++;
+    }
+  }
   return [{
     id,
     playing,

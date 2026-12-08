@@ -45,7 +45,11 @@ function ensureReleaseWatcher() {
 
 function countOnlinePlayers() {
   let total = 0;
-  for (const room of rooms.values()) total += room.size;
+  for (const room of rooms.values()) {
+    for (const player of room.values()) {
+      if (player.joined && player.ws.readyState === WebSocket.OPEN) total++;
+    }
+  }
   return total;
 }
 

@@ -158,10 +158,20 @@ try {
   socket = first.ws;
   assert.equal(first.welcome.user, session.user);
   assert.equal(first.welcome.char, character.id);
-  const liveStatsResponse = await fetch(`${origin}/api/stats`);
-  assert.equal(liveStatsResponse.status, 200);
-  const liveStats = await liveStatsResponse.json();
-  assert.equal(liveStats.playing, 1, "the live-player count should include the connected world player");
+  const pendingStatsResponse = await fetch(`${origin}/api/stats`);
+  assert.equal(pendingStatsResponse.status, 200);
+  assert.equal((await pendingStatsResponse.json()).playing, 0, "a socket awaiting its world join must not count as a playing trainer");
+  socket.send(JSON.stringify({ t: "join", place: "world-kanto" }));
+  let liveStats;
+  const joinDeadline = Date.now() + 5000;
+  while (Date.now() < joinDeadline) {
+    const liveStatsResponse = await fetch(`${origin}/api/stats`);
+    assert.equal(liveStatsResponse.status, 200);
+    liveStats = await liveStatsResponse.json();
+    if (liveStats.playing === 1) break;
+    await delay(25);
+  }
+  assert.equal(liveStats.playing, 1, "the live-player count should include a trainer after the world join");
 
   const closePromise = new Promise((resolve, reject) => {
     const timeout = setTimeout(() => reject(new Error("Server restart did not close the connected client")), 5000);
@@ -188,6 +198,7 @@ try {
   socket = second.ws;
   assert.equal(second.welcome.user, session.user);
   assert.equal(second.welcome.char, character.id);
+  socket.send(JSON.stringify({ t: "join", place: "world-kanto" }));
   console.log("Account identity and world connection survived a server restart.");
 } finally {
   if (socket && socket.readyState !== WebSocket.CLOSED) socket.terminate();

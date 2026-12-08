@@ -226,10 +226,11 @@ export function getClientBuildInfo() {
       let playing = 0;
       const regionCounts = new Map();
       for (const [key, room] of rooms.entries()) {
-        playing += room.size;
-        if (room.size > 0) {
+        const roomPlayers = [...room.values()].filter((player) => player.joined && player.ws?.readyState === 1).length;
+        playing += roomPlayers;
+        if (roomPlayers > 0) {
           const reg = String(room.region || key.split(":")[0] || "elsewhere").replace(/^world:/, "");
-          regionCounts.set(reg, (regionCounts.get(reg) ?? 0) + room.size);
+          regionCounts.set(reg, (regionCounts.get(reg) ?? 0) + roomPlayers);
         }
       }
       const formatName = (s) => s.split(/[-_]/).filter(Boolean).map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ") || "Elsewhere";
