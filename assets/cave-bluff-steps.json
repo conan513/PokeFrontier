@@ -1163,8 +1163,8 @@
   },
   {
    "id": "bluff-steps-f2-i0",
-   "x": 228.5,
-   "z": 74.5,
+   "x": 230.5,
+   "z": 76.5,
    "item": "hyperPotion",
    "hidden": true
   },
@@ -1192,7 +1192,7 @@
    "item": "pearl",
    "hidden": true,
    "x": 105.5,
-   "z": 78.5
+   "z": 75.5
   },
   {
    "id": "steps-potion",

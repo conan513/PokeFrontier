@@ -4947,7 +4947,7 @@
   {
    "id": "seafoam-f3-i0",
    "x": 409.5,
-   "z": 139.5,
+   "z": 141.5,
    "item": "pearl",
    "hidden": true
   },
@@ -5057,7 +5057,7 @@
    "id": "seafoam-f3-hall-potion",
    "item": "superPotion",
    "x": 438.5,
-   "z": 117.5
+   "z": 120.5
   }
  ],
  "signs": [

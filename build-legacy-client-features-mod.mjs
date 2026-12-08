@@ -121,7 +121,8 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
   const foragePartyMatch = game.match(/([\w$]+)\.forageServed=([\w$]+)\(\),\1\.partyServed=([\w$]+)\.fights\.on\|\|\3\.meansOnline\(\)/);
   const cookMatch = game.match(/new ([\w$]+)\(\{menus:([\w$]+),online:([\w$]+),away:([\w$]+),myId:\(\)=>([\w$]+)\.you/);
   const evolveWaitMatch = game.match(/else if\(!\(t\.t>=5\.5&&([\w$]+)\(\)\)&&t\.t>=5\.5\)/);
-  const momSuppliesMatch = game.match(/async function [\w$]+\(e,t\)\{let n=Object\.entries\(([\w$]+)\(e\)\);if\(([\w$]+)\.meansOnline\(\)\|\|([\w$]+)\(\)\)/);
+  const momSuppliesMatch = game.match(/async function [\w$]+\(e,t\)\{let n=Object\.entries\(([\w$]+)\(e\)\);if\(([\w$]+)\.meansOnline\(\)\|\|([\w$]+)\(\)\)/)
+    ?? game.match(/async function [\w$]+\(e,t\)\{if\(!([\w$]+)\(\)\)for\(let\[t,n\]of Object\.entries\(([\w$]+)\(e\)\)\)/);
   const moveRemindMatch = game.match(/remind:\(e,t,n,r\)=>([\w$]+)\(\)\?`away`:([\w$]+)\.fights\.on\?\(\2\.fights\.remind\(e,t,n,r\),!0\):!1/);
   const tradeEvoMatch = game.match(/ask:\(e,t(?:,n)?\)=>([\w$]+)\(\)\?`away`:([\w$]+)\.fights\.on\?\(\2\.fights\.trade\(e,t(?:,e=>\{e!==null&&n\(e\)\})?\),!0\):!1/);
   const supTabMatch = game.match(/,([\w$]+)\.addTab\(`supporter`,\(\)=>[\w$]+\(`supporter\.title`,`Supporter`\),e=>\{[\w$]+\?\.\(\),[\w$]+=[\w$]+\(e,[\w$]+,[\w$]+,\(\)=>[\w$]+\([\w$]+,`card`\)\)\},\(\)=>\{[\w$]+\?\.\(\),[\w$]+=null\}\)/);
@@ -150,8 +151,8 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
   const outbreakMatch = game.match(/function ([\w$]+)\(([\w$]+),([\w$]+),([\w$]+),([\w$]+)\)\{return \2\?\3\?\4\.filter\(e=>\{let n=\5\(e\.area\);return \3\.ob\.some\(\(\[t,r,i\]\)=>t===e\.national&&Math\.hypot\(r-n\.x,i-n\.z\)<=[\w$]+\)\}\):\[\]:\[\.\.\.\4\]\}/);
   const partySignHideMatch = game.match(/case`hide`:return this\.draft\.hide\?delete this\.draft\.hide:this\.draft\.hide=1,!0;/);
   const evoOfferMatch = game.match(/function ([\w$]+)\(e\)\{([\w$]+)\?\.a!==e&&!([\w$]+)\.includes\(e\)&&\3\.push\(e\)\}/);
-  const evoLoadMatch = game.match(/for\(let e of p\)\{let t=([\w$]+)\.party\[e\];t!==void 0&&\(\1\.evolveTo\[t\]\|\|[\w$]+\.has\(t\)\)&&!([\w$]+)\.includes\(t\)&&\2\.push\(t\)\}/)
-    ?? game.match(/for\(let e of p\)\{let t=([\w$]+)\.party\[e\];t!==void 0&&\1\.evolveTo\[t\]&&!([\w$]+)\.includes\(t\)&&\2\.push\(t\)\}/);
+  const evoLoadMatch = game.match(/for\(let e of ([\w$]+)\)\{let t=([\w$]+)\.party\[e\];t!==void 0&&\(\2\.evolveTo\[t\]\|\|[\w$]+\.has\(t\)\)&&!([\w$]+)\.includes\(t\)&&\3\.push\(t\)\}/)
+    ?? game.match(/for\(let e of ([\w$]+)\)\{let t=([\w$]+)\.party\[e\];t!==void 0&&\2\.evolveTo\[t\]&&!([\w$]+)\.includes\(t\)&&\3\.push\(t\)\}/);
   const evoCaptionMatch = game.match(/([\w$]+)\(([\w$]+)\(`main\.evolutionStopped`,`Huh\? \{name\} stopped evolving!`,\{name:([\w$]+)\(n\)\}\),2500\)/);
   const partyActsMatch = game.match(/<div class="acts">\$\{([\w$]+)\(e,n\)\}/);
   const partyEvolveClickMatch = game.match(/else if\(a\.evolve\)this\.host\.evolveAgain\?\.\(Number\(a\.evolve\)\),this\.render\(\);/);
@@ -177,7 +178,7 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
   const escFnMatch = game.match(/data-panel="\$\{([\w$]+)\(/);
   const frameWriteMatch = names.match(/let o=e\.moveFx\.dome\(t\);o>=0&&([\w$]+)\(n,([\w$]+)\.MShield,e\.moveFx\.field\.move\[o\]\);let s=e\.moveFx\.rideOf\(t\);s&&\1\(n,\2\.MSurf,s\)/);
   const frameReadMatch = game.match(/return r&&\(e\.hr\.counterUntil\[t\]=([\w$]+)\(([\w$]+)\.MFlags\)&([\w$]+)\.Counter\?e\.tick\+1:0\),!\(\1\(\2\.MFlags\)&\3\.Burrowed\)\}/);
-  const peekedMatch = game.match(/peeked:e=>\{e\.rec\?([\w$]+)\.show\(\{\.\.\.e\.rec,national:Number\(e\.rec\.national\),level:Number\(e\.rec\.level\)\},\{owner:e\.owner,party:!0\}\):([\w$]+)\(null\)\}/);
+  const peekedMatch = game.match(/peeked:e=>\{e\.rec\?([\w$]+)\.show\(\{\.\.\.e\.rec,national:Number\(e\.rec\.national\),level:Number\(e\.rec\.level\)\},([\s\S]*?)\):([\w$]+)\(null\)\}/);
   const phoneMapSpotMatch = game.match(/([\w$]+)\.clearMarkers\(`phone`\),\1\.addMarker\(`phone`,e\.x,e\.z,e\.label,\{region:e\.region,always:!0,rim:!0\}\),t&&\(\1\.setWaypoint\(e\.region,e\.x,e\.z\),([\w$]+)\.show\(`map`\)\)/);
   const campfireHealMatch = game.match(/for\(let ([\w$]+) of\[0,\.\.\.([\w$]+)\.party\]\)!\2\.alive\[\1\]\|\|\2\.inBall\[\1\]\|\|\2\.dying\[\1\]\|\|\2\.hp\[\1\]<=0\|\|\2\.hp\[\1\]>=\2\.maxHp\[\1\]\|\|!([\w$]+)\(\1\)\|\|\(\2\.hp\[\1\]=Math\.min\(\2\.maxHp\[\1\],\2\.hp\[\1\]\+([\w$]+)\(\2\.maxHp\[\1\]\)\)\)/);
   // Revive bar: fix downHelp returning -1 when >800ms stale (causes bar to jump to 0 between server ticks)
@@ -864,7 +865,12 @@ em.mark[data-tip-head]{cursor:help}\`;document.head.appendChild(s)})();` +
       {
         asset: "game.js",
         find: momSuppliesMatch[0],
-        replace: momSuppliesMatch[0].replace(`if(${momSuppliesMatch[2]}.meansOnline()||${momSuppliesMatch[3]}())`, "if(!1)"),
+        replace: momSuppliesMatch[0].replace(
+          momSuppliesMatch[0].includes(".meansOnline()")
+            ? `if(${momSuppliesMatch[2]}.meansOnline()||${momSuppliesMatch[3]}())`
+            : `if(!${momSuppliesMatch[1]}())`,
+          "if(!1)",
+        ),
         expected: 1,
       },
       {
@@ -1022,7 +1028,7 @@ em.mark[data-tip-head]{cursor:help}\`;document.head.appendChild(s)})();` +
       {
         asset: "game.js",
         find: evoLoadMatch[0],
-        replace: "for(let e of p){}",
+        replace: `for(let e of ${evoLoadMatch[1]}){}`,
         expected: 1,
       },
       // Party UI: show prominent Evolve button when ready, or disabled button if species can evolve later
@@ -1170,7 +1176,7 @@ em.mark[data-tip-head]{cursor:help}\`;document.head.appendChild(s)})();` +
       {
         asset: "game.js",
         find: peekedMatch[0],
-        replace: `peeked:e=>{e.rec?${peekedMatch[1]}.show({...e.rec,national:Number(e.rec.national),level:Number(e.rec.level),tier:Number(e.rec.tier??0),size:Number(e.rec.size??1)},e.owner):${peekedMatch[2]}(null)}`,
+        replace: `peeked:e=>{e.rec?${peekedMatch[1]}.show({...e.rec,national:Number(e.rec.national),level:Number(e.rec.level),tier:Number(e.rec.tier??0),size:Number(e.rec.size??1)},${peekedMatch[2]}):${peekedMatch[3]}(null)}`,
         expected: 1,
       },
       {

@@ -130,7 +130,7 @@
    "home": "elder-front",
    "day": [
     {
-     "at": 0,
+     "at": 7,
      "to": "elder-front",
      "roam": 5,
      "face": "s"
@@ -159,7 +159,7 @@
    "home": "mart-front",
    "day": [
     {
-     "at": 0,
+     "at": 7,
      "to": "gym-plaza",
      "roam": 6,
      "face": "n"
@@ -195,7 +195,7 @@
    "home": "pc-front",
    "day": [
     {
-     "at": 0,
+     "at": 7,
      "to": "main-street",
      "roam": 6
     },
@@ -232,7 +232,7 @@
    "home": "elder-front",
    "day": [
     {
-     "at": 0,
+     "at": 7,
      "to": "overlook",
      "roam": 4,
      "face": "e"
@@ -334,7 +334,7 @@
    "home": "ostler-front",
    "day": [
     {
-     "at": 0,
+     "at": 7,
      "to": "ostler-front",
      "roam": 6
     },
@@ -402,7 +402,7 @@
    "home": "tanner-front",
    "day": [
     {
-     "at": 0,
+     "at": 7,
      "to": "den-rim",
      "roam": 4,
      "face": "w"
@@ -431,7 +431,7 @@
    "home": "brewer-front",
    "day": [
     {
-     "at": 0,
+     "at": 7,
      "to": "shrine-steps",
      "roam": 4,
      "face": "n"
@@ -461,7 +461,7 @@
    "home": "pc-front",
    "day": [
     {
-     "at": 0,
+     "at": 7,
      "to": "pc-front",
      "roam": 5,
      "face": "s"

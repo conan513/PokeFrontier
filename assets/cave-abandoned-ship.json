@@ -1113,7 +1113,7 @@
   {
    "id": "ship-hold-deepsea",
    "x": 72.5,
-   "z": 104.5,
+   "z": 95.5,
    "item": "deepSeaScale",
    "hidden": true
   },

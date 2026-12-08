@@ -133,19 +133,19 @@
     },
     {
       "asset": "game.js",
-      "find": "${`<a class=\"discord\" href=\"${rSe}\" target=\"_blank\" rel=\"noopener\">${j(`title.joinDiscord`,`Join the Discord`)}</a>`}",
+      "find": "${`<a class=\"discord\" href=\"${eh}\" target=\"_blank\" rel=\"noopener\">${j(`title.joinDiscord`,`Join the Discord`)}</a>`}",
       "replace": "",
       "expected": 1
     },
     {
       "asset": "game.js",
-      "find": "<a href=\"${lSe}\" data-panel=\"${M(j(`title.panelCredits`,`Credits`))}\">${j(`title.credits`,`Credits`)}</a>",
+      "find": "<a href=\"${tSe}\" data-panel=\"${M(j(`title.panelCredits`,`Credits`))}\">${j(`title.credits`,`Credits`)}</a>",
       "replace": "",
       "expected": 1
     },
     {
       "asset": "game.js",
-      "find": "<a href=\"${iSe()}\" target=\"_blank\" rel=\"noopener\" data-panel=\"${M(j(`title.supportCreator`,`Support the creator`))}\">${j(`title.supportCreator`,`Support the creator`)}</a>",
+      "find": "<a href=\"${Xxe()}\" target=\"_blank\" rel=\"noopener\" data-panel=\"${M(j(`title.supportCreator`,`Support the creator`))}\">${j(`title.supportCreator`,`Support the creator`)}</a>",
       "replace": "",
       "expected": 1
     },
@@ -169,20 +169,20 @@
     },
     {
       "asset": "game.js",
-      "find": "async function Ty(e){",
-      "replace": "async function Ty(e){return;",
+      "find": "async function db(e){",
+      "replace": "async function db(e){return;",
       "expected": 1
     },
     {
       "asset": "game.js",
-      "find": "<div class=\"srvpick\"><span id=\"lbl-srv\">${j(`game-tab.server`,`Server`)}</span><div class=\"seg\" role=\"radiogroup\" aria-labelledby=\"lbl-srv\">${lt.map(e=>`<button type=\"button\" role=\"radio\" aria-checked=\"false\" data-srv=\"${e.id}\"><b>${xe(e.id)}</b><small>…</small></button>`).join(``)}</div></div>",
+      "find": "<div class=\"srvpick\"><span id=\"lbl-srv\">${j(`game-tab.server`,`Server`)}</span><div class=\"seg\" role=\"radiogroup\" aria-labelledby=\"lbl-srv\">${Ze.map(e=>`<button type=\"button\" role=\"radio\" aria-checked=\"false\" data-srv=\"${e.id}\"><b>${be(e.id)}</b><small>…</small></button>`).join(``)}</div></div>",
       "replace": "",
       "expected": 1
     },
     {
       "asset": "game.js",
-      "find": "measurePings(){return this.pinging??=Promise.all(lt.map(async e=>{let t=1/0;for(let n=0;n<3;n++){let n=performance.now();try{await fetch(`${e.machine}/w/0/health`,{mode:`no-cors`,cache:`no-store`,signal:AbortSignal.timeout(UM)}),t=Math.min(t,performance.now()-n)}catch{}}t<1/0&&this.pings.set(e.id,Math.round(t))})).then(()=>{this.pinging=null})}",
-      "replace": "measurePings(){return this.pinging??=(async()=>{let t=1/0,n=performance.now();try{await fetch(Jf(`/api/ping`),{cache:`no-store`,signal:AbortSignal.timeout(UM)}),t=performance.now()-n}catch{}this.pings.set(this.serverNow,t<1/0?Math.max(1,Math.round(t)):0),this.pinging=null})()}",
+      "find": "measurePings(){return this.pinging??=Promise.all(Ze.map(async e=>{let t=1/0;for(let n=0;n<3;n++){let n=performance.now();try{await fetch(`${e.machine}/w/0/health`,{mode:`no-cors`,cache:`no-store`,signal:AbortSignal.timeout(Uj)}),t=Math.min(t,performance.now()-n)}catch{}}t<1/0&&this.pings.set(e.id,Math.round(t))})).then(()=>{this.pinging=null})}",
+      "replace": "measurePings(){return this.pinging??=(async()=>{let t=1/0,n=performance.now();try{await fetch(Xf(`/api/ping`),{cache:`no-store`,signal:AbortSignal.timeout(Uj)}),t=performance.now()-n}catch{}this.pings.set(this.serverNow,t<1/0?Math.max(1,Math.round(t)):0),this.pinging=null})()}",
       "expected": 1
     },
     {

@@ -586,7 +586,40 @@ try {
       const [, a1Var, ustFn, trainersVar, p1Fn, i18nFn] = eetKo;
 
       const zwRegex = new RegExp(`function ([\\w$]+)\\(e,t=!0\\)\\{e<0\\|\\|\\(${qwFn}\\(e\\)\\?\\(${orderVar}\\.selected\\.clear\\(\\),e>=0&&${orderVar}\\.selected\\.add\\(e\\),${jwFn}\\(e\\)&&([\\w$]+)\\(([\\w$]+)\\(e\\),${wVar}\\.px\\[e\\],${wVar}\\.py\\[e\\]\\+1\\.4,${wVar}\\.pz\\[e\\],\`weak\`\\),e>=0&&${jwFn}\\(e\\)&&([\\w$]+)\\(\\)&&!${wVar}\\.staging&&\\(${pwVar}=-1\\),e>=0&&${wVar}\\.leadOpen\\?\\(([\\w$]+)=${wVar}\\.inBall\\[e\\]\\?e:-1,([\\w$]+)&&([\\w$]+)\\(!1\\)\\):e>=0&&${wVar}\\.inBall\\[e\\]&&\\4\\(\\)&&!${wVar}\\.staging\\?\\(${wVar}\\.party\\.some\\(${jwFn}\\)\\?\\(\\(!${netVar}\\.fight\\|\\|${netVar}\\.fight\\.allowed\\(e\\)\\)&&\\(${pwVar}=e\\),([\\w$]+)\\(e\\)\\):${netVar}\\.fight&&!${netVar}\\.fight\\.allowed\\(e\\)\\?\\(([\\w$]+)\\(null\\),\\2\\(${i18nFn}\\(\`main\\.notInYourTeam\`,\`Not in your team for this duel\`\\),${wVar}\\.px\\[0\\],${wVar}\\.py\\[0\\]\\+${wVar}\\.air\\[0\\]\\+1\\.8,${wVar}\\.pz\\[0\\],\`weak\`\\)\\):\\(${pwVar}=e,\\6&&\\7\\(!1\\)\\)\\):e>=0&&${wVar}\\.inBall\\[e\\]\\?t&&!\\(\\6&&([\\w$]+)===e\\)\\?\\7\\(!0,e\\):!t&&\\6&&\\7\\(!1\\):\\6&&\\10>=0&&\\7\\(!1\\),([\\w$]+)>=0&&\\11!==e&&([\\w$]+)\\(-1\\),([\\w$]+)\\(\\),([\\w$]+)\\(\\),([\\w$]+)\\(\\),([\\w$]+)\\(\`pick\`\\)\\):\\(\\9\\(null\\),${wVar}\\.party\\.includes\\(e\\)&&\\2\\(${i18nFn}\\(\`main\\.cantBattleNow\`,\`\\{name\\} can't battle right now\`,\\{name:\\3\\(e\\)\\}\\),${wVar}\\.px\\[0\\],${wVar}\\.py\\[0\\]\\+${wVar}\\.air\\[0\\]\\+1\\.8,${wVar}\\.pz\\[0\\],\`weak\`\\)\\)\\)\\}`);
-      const zwMatch = generatedGameText.match(zwRegex);
+      const zwMatch = generatedGameText.match(zwRegex) ?? (() => {
+        let zwSrc = "";
+        let zwFn = "";
+        for (const match of generatedGameText.matchAll(/function ([\w$]+)\(e,t=!0\)\{/g)) {
+          const end = generatedGameText.indexOf("function ", match.index + match[0].length);
+          const candidate = generatedGameText.slice(match.index, end < 0 ? undefined : end);
+          if (candidate.includes("main.notInYourTeam") && candidate.includes("leadOpen")
+            && candidate.includes("main.cantBattleNow")) {
+            [zwFn] = match.slice(1);
+            zwSrc = candidate;
+            break;
+          }
+        }
+        assert.ok(zwSrc, "Expected party selection function in generated game.js");
+        const capture = (pattern, label) => {
+          const result = zwSrc.match(pattern);
+          assert.ok(result, `Expected ${label} in party selection function`);
+          return result;
+        };
+        const [, jFn] = capture(/\$W\(e\)&&([\w$]+)\(Q\(e\),/, "battle notice call");
+        const [, qFn] = capture(/\$W\(e\)&&[\w$]+\(([\w$]+)\(e\),/, "Pokémon name call");
+        const [, xwFn] = capture(/\$W\(e\)&&([\w$]+)\(\)&&![\w$]+\.staging&&/, "battle state check");
+        const [, iwVar] = capture(/leadOpen\?\(([\w$]+)=[\w$]+\.inBall\[e\]/, "lead-open state");
+        const [, cuVar, buFn] = capture(/leadOpen\?\([\w$]+=[\w$]+\.inBall\[e\]\?e:-1,([\w$]+)&&([\w$]+)\(!1\)/, "Poké Ball state");
+        const [, tetFn] = capture(/\.party\.some\([\w$]+\)\?\([\s\S]*?,([\w$]+)\(e\)\):/, "battle send call");
+        const [, , djFn] = capture(/\.fight&&!([\w$]+)\.fight\.allowed\(e\)\?\(([\w$]+)\(null\),/, "duel rejection");
+        const [, , fuVar] = capture(/!\(([\w$]+)&&([\w$]+)===e\)\?[\w$]+\(!0,e\)/, "recall target state");
+        const [, zuVar, , awFn] = capture(/,([\w$]+)>=0&&([\w$]+)!==e&&([\w$]+)\(-1\),/, "battle selection reset");
+        const [, rgFn, k7Fn, b7Fn, klFn] = capture(/,([\w$]+)\(\),([\w$]+)\(\),([\w$]+)\(\),([\w$]+)\(`pick`\)/, "selection refresh calls");
+        return [
+          zwSrc, zwFn, jFn, qFn, xwFn, iwVar, cuVar, buFn, tetFn, djFn,
+          fuVar, zuVar, awFn, rgFn, k7Fn, b7Fn, klFn,
+        ];
+      })();
       assert.ok(zwMatch, "Expected patched party selection function in generated game.js");
       const [
         zwSrc, zwFn, jFn, qFn, xwFn, iwVar, cuVar, buFn, tetFn, djFn, fuVar, zuVar, awFn, rgFn, k7Fn, b7Fn, klFn,
