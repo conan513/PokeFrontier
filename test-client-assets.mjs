@@ -245,6 +245,21 @@ assert.ok(!indexHtmlText.includes("pokem.onl"));
 assert.ok(indexHtmlText.includes("https://91.146.159.189:8090/"));
 const generatedGameText = fs.readFileSync(new URL("./mods/_generated/assets/game.js", import.meta.url), "utf8");
 const generatedStatusBadgeText = fs.readFileSync(new URL("./mods/_generated/assets/status-badge.js", import.meta.url), "utf8");
+const wildsDueMatch = legacyGameAsset.match(/wildsDue\(e\)\{([^}]+)\}/);
+assert.ok(wildsDueMatch, "The client should define local wild-spawn gating");
+const wildsDue = new Function(`return function(e){${wildsDueMatch[1]}}`)();
+assert.equal(wildsDue.call({
+  touring: false,
+  realPlaysOnline: () => true,
+  inChannel: () => false,
+  region: "world:kanto",
+}, "world:kanto"), false, "local wild spawns should not wait for server data while disconnected");
+assert.equal(wildsDue.call({
+  touring: false,
+  realPlaysOnline: () => true,
+  inChannel: () => true,
+  region: "world:kanto",
+}, "world:kanto"), false, "the connected world should use client-local wild spawns");
 const statsCachePatch = onlineCountManifest.patches.find((patch) => patch.asset === "status-badge.js");
 assert.ok(statsCachePatch, "Online-count refresh should shorten the shared server-stats cache");
 assert.ok(generatedStatusBadgeText.includes(statsCachePatch.replace), "The shared stats cache should expire before the next online-count poll");

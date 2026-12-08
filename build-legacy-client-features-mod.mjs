@@ -660,12 +660,11 @@ em.mark[data-tip-head]{cursor:help}\`;document.head.appendChild(s)})();` +
         replace: "sendHeld(e){this.inChannel()&&this.send({t:`held-state`,on:e})}",
         expected: 1,
       },
-      // Reversed online gating: default playsOnline() & meansOnline() to !1 so gameplay runs client-side,
-      // and preserve realOnline() / realPlaysOnline() only for genuine server-backed transport/UI checks.
+      // Keep local wild spawns active whenever no channel can provide remote wild data.
       {
         asset: "game.js",
         find: onlineGateMatch[0],
-        replace: "playsOnline(){return!1}realPlaysOnline(){return this.cloud&&!this.touring}touring=!1;soloTour(e){e!==this.touring&&(this.touring=e,e?this.disconnect(`offline`):this.retryAt=0)}get onTour(){return this.touring}meansOnline(e=!1){return!1}realOnline(e=!1){return this.shared&&!!this.session&&this.retryAt!==1/0&&(e||!this.touring)}wildsDue(e){return this.touring?!0:this.realPlaysOnline()?!(this.inChannel()&&this.region===e):!1}",
+        replace: "playsOnline(){return!1}realPlaysOnline(){return this.cloud&&!this.touring}touring=!1;soloTour(e){e!==this.touring&&(this.touring=e,e?this.disconnect(`offline`):this.retryAt=0)}get onTour(){return this.touring}meansOnline(e=!1){return!1}realOnline(e=!1){return this.shared&&!!this.session&&this.retryAt!==1/0&&(e||!this.touring)}wildsDue(e){return this.touring?!0:this.realPlaysOnline()&&this.inChannel()?this.region!==e:!1}",
         expected: 1,
       },
       {
