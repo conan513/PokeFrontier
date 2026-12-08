@@ -226,6 +226,12 @@
       "find": "title:`pokem.onl`",
       "replace": "title:`Pokemon Forever`",
       "expected": 1
+    },
+    {
+      "asset": "authoredworld.js",
+      "find": "mountButton(e=document.getElementById(`menubar`)){let t=document.createElement(`button`);return t.className=`settingsbtn`,t.dataset.settings=``,t.innerHTML=`${z(`settings.title`,`Settings`)}<kbd>Esc</kbd>`,Xm(t,`settings`,`menu`),t.addEventListener(`click`,()=>this.toggle()),(e??document.body).appendChild(t),t}",
+      "replace": "mountButton(e=document.getElementById(`menubar`)){let t=document.createElement(`button`);t.className=`settingsbtn`,t.dataset.settings=``,t.innerHTML=`${z(`settings.title`,`Settings`)}<kbd>Esc</kbd>`,Xm(t,`settings`,`menu`),t.addEventListener(`click`,()=>this.toggle()),(e??document.body).appendChild(t);let n=document.createElement(`button`);n.type=`button`,n.className=`settingsbtn`,n.dataset.wiki=``,n.textContent=z(`settings.wiki`,`Wiki`),n.title=z(`settings.wikiTitle`,`Every Pokémon, move, item, place and trainer, in a new tab`),Xm(n,`dex`,`menu`),n.addEventListener(`click`,()=>window.open(xs(),`_blank`,`noopener`)),(e??document.body).appendChild(n);return t}",
+      "expected": 1
     }
   ]
 }
