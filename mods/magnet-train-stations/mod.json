@@ -29,6 +29,30 @@
       "find": "\"buildings.11\",{\"x\":639,\"z\":352.5,\"w\":18,\"d\":11,\"model\":\"ko_station\",\"name\":\"Goldenrod Station\",\"interior\":\"magnet-train-station\"}",
       "replace": "\"buildings.11\",{\"x\":626,\"z\":377,\"w\":18,\"d\":11,\"model\":\"ko_station\",\"name\":\"Goldenrod Station\",\"interior\":\"magnet-train-station\"}",
       "expected": 1
+    },
+    {
+      "asset": "authoredworld.js",
+      "find": "near(e,t,n){if(this.justLanded(e,t,n))return null;let r=this.platformOf(e);if(r&&r.line.kind===`train`){",
+      "replace": "cue(){let e=this.h.wd().key,[t,n]=this.h.here();if(this.justLanded(e,t,n)||!this.platformOf(e)&&!this.hallOf(e))return null;return{label:`${z(`transit.ticketsHead`,`Tickets`)} / ${z(`transit.departuresHead`,`Departures`)}`,x:t,y:this.h.groundAt(t,n)+1.6,z:n}}near(e,t,n){if(this.justLanded(e,t,n))return null;let r=this.platformOf(e);if(r&&r.line.kind===`train`){",
+      "expected": 1
+    },
+    {
+      "asset": "authoredworld.js",
+      "find": "return i.some(e=>yi(e.line,this.h.now()).some(t=>t.at===e.stop&&!t.terminus))?this.boardTold(i):{pages:[e.kind===`train`?z(`transit.noTrainAtPlatform`,`{name}. No train at the platform just now: the departures are on the board upstairs.`,{name:n.name}):z(`transit.noCoachAtPlatform`,`{name}. No balloon at the platform just now: the departures are on the board.`,{name:n.name})]}",
+      "replace": "return this.boardTold(i)",
+      "expected": 1
+    },
+    {
+      "asset": "game.js",
+      "find": "s?$K.cue()??e6.cue(z.px[0],z.pz[0])??eq.cue()??XK.cue()??JK.chopCue():null",
+      "replace": "s?$K.cue()??e6.cue(z.px[0],z.pz[0])??eq.cue()??XK.cue()??JK.chopCue()??g6.cue():null",
+      "expected": 1
+    },
+    {
+      "asset": "game.js",
+      "find": "if(!$K.cue()&&!e6.cue(z.px[0],z.pz[0])&&!eq.cue()&&!XK.cue()&&!JK.chopCue())",
+      "replace": "if(!$K.cue()&&!e6.cue(z.px[0],z.pz[0])&&!eq.cue()&&!XK.cue()&&!JK.chopCue()&&!g6.cue())",
+      "expected": 1
     }
   ]
 }

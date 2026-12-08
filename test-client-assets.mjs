@@ -18,7 +18,7 @@ const legacyManifest = JSON.parse(fs.readFileSync(new URL("./mods/legacy-client-
 const magnetTrainManifest = JSON.parse(fs.readFileSync(new URL("./mods/magnet-train-stations/mod.json", import.meta.url), "utf8"));
 const legacyFullscreenSource = fs.readFileSync(new URL("./mods/legacy-client-features/src/fullscreen.js", import.meta.url), "utf8");
 const magnetTrainAssets = new Map(
-  ["data.js", "build.worker.js", "world-goldenrod.spec.json"].map((asset) => [
+  ["data.js", "build.worker.js", "world-goldenrod.spec.json", "authoredworld.js", "game.js"].map((asset) => [
     asset,
     applyModPatches(
       fs.readFileSync(new URL(`./assets/${asset}`, import.meta.url), "utf8"),
@@ -64,6 +64,12 @@ const magnetTrainMapFiles = {
 };
 const patchedTrainData = magnetTrainAssets.get("data.js");
 const patchedTrainWorker = magnetTrainAssets.get("build.worker.js");
+const patchedTrainWorld = magnetTrainAssets.get("authoredworld.js");
+const patchedTrainGame = magnetTrainAssets.get("game.js");
+assert.ok(patchedTrainWorld.includes("transit.ticketsHead"), "Train stations should expose a localized ticket/departure interaction");
+assert.ok(patchedTrainWorld.includes("return this.boardTold(i)"), "The platform board should remain available when no train is currently boarding");
+assert.ok(patchedTrainGame.includes("JK.chopCue()??g6.cue():null"), "The station interaction should appear in the client's action cue");
+assert.ok(patchedTrainGame.includes("&&!JK.chopCue()&&!g6.cue()"), "The station interaction should take priority over examining nearby obstacles");
 for (const [station, mapFile] of Object.entries(magnetTrainMapFiles)) {
   const map = JSON.parse(fs.readFileSync(new URL(`./assets/${mapFile}`, import.meta.url), "utf8"));
   const stop = magnetTrainStop(patchedTrainData, station);

@@ -99,6 +99,8 @@ const uiTests = [
   // Transit & Systems
   ["transit.ferryman", "Ferryman", "Révész"],
   ["transit.purser", "Purser", "Hajóbiztos"],
+  ["transit.ticketsHead", "Tickets", "Jegyek"],
+  ["transit.departuresHead", "Departures", "Indulások"],
 
   // Bag & Items
   ["bag.pokeBallName", "Poké Ball", "Poké-labda"],
