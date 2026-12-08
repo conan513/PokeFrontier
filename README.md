@@ -29,6 +29,8 @@ npm install
 npm start
 ```
 
+`npm start` rebuilds enabled mod asset overlays before starting the server.
+
 Open `http://localhost:8090/`.
 
 For the currently running LAN setup, use `PORT=8090 npm start`; other devices on this LAN can open `http://192.168.0.173:8090/`.

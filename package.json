@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "prestart": "node build-mod-overlays.mjs",
     "start": "node server.js",
     "dev": "node --watch server.js",
     "update:client": "bash -c 'trap \"node maintenance.mjs auto-off || true\" EXIT; node maintenance.mjs auto-on \"Kliens letöltése és modok frissítése...\" 15 && python3 download_assets.py && python3 download_wiki.py && node maintenance.mjs step \"Kliens aliasok és modok építése...\" 50 && node build-client-assets.mjs && node build-rom-autoload-mod.mjs && node build-pokemon-forever-mod.mjs && node build-legacy-client-features-mod.mjs && node build-online-count-refresh-mod.mjs && node build-kanto-start-mod.mjs && node build-mod-overlays.mjs && node maintenance.mjs step \"Térképek, sprite-ok és események frissítése...\" 80 && node download-sprites.mjs && node download-maps.mjs && node download-wallpapers.mjs && node download-events.mjs'",
