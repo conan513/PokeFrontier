@@ -85,8 +85,8 @@ assert.ok(enabledMods.includes("wiki-menu"), "The updater must keep the Wiki men
 assert.ok(enabledMods.includes("connection-recovery"), "The updater must keep reconnect notices enabled");
 assert.ok(patchedTrainWorld.includes("transit.ticketsHead"), "Train stations should expose a localized ticket/departure interaction");
 assert.ok(patchedTrainWorld.includes("return this.boardTold(i)"), "The platform board should remain available when no train is currently boarding");
-assert.ok(patchedTrainGame.includes("JK.chopCue()??g6.cue():null"), "The station interaction should appear in the client's action cue");
-assert.ok(patchedTrainGame.includes("&&!JK.chopCue()&&!g6.cue()"), "The station interaction should take priority over examining nearby obstacles");
+assert.ok(patchedTrainGame.includes("YK.chopCue()??g6.cue():null"), "The station interaction should appear in the client's action cue");
+assert.ok(patchedTrainGame.includes("&&!YK.chopCue()&&!g6.cue()"), "The station interaction should take priority over examining nearby obstacles");
 assert.ok(wikiMenuAsset.includes("(e??document.body).appendChild(t);let n=document.createElement(`button`)"), "The Wiki button should follow Settings in the in-game menu");
 assert.ok(wikiMenuAsset.includes("n.textContent=z(`settings.wiki`,`Wiki`)"), "The Wiki menu item should use the existing localized label");
 assert.ok(wikiMenuAsset.includes("window.open(xs(),`_blank`,`noopener`)"), "The Wiki menu item should open the configured Wiki in a new tab");
@@ -634,9 +634,9 @@ try {
           assert.ok(result, `Expected ${label} in party selection function`);
           return result;
         };
-        const [, jFn] = capture(/\$W\(e\)&&([\w$]+)\(Q\(e\),/, "battle notice call");
-        const [, qFn] = capture(/\$W\(e\)&&[\w$]+\(([\w$]+)\(e\),/, "Pokémon name call");
-        const [, xwFn] = capture(/\$W\(e\)&&([\w$]+)\(\)&&![\w$]+\.staging&&/, "battle state check");
+        const [, jFn] = capture(/[\w$]+\(e\)&&([\w$]+)\(Q\(e\),/, "battle notice call");
+        const [, qFn] = capture(/[\w$]+\(e\)&&[\w$]+\(([\w$]+)\(e\),/, "Pokémon name call");
+        const [, xwFn] = capture(/(?:[\w$]+>=0&&)?[\w$]+\(e\)&&([\w$]+)\(\)&&![\w$]+\.staging&&/, "battle state check");
         const [, iwVar] = capture(/leadOpen\?\(([\w$]+)=[\w$]+\.inBall\[e\]/, "lead-open state");
         const [, cuVar, buFn] = capture(/leadOpen\?\([\w$]+=[\w$]+\.inBall\[e\]\?e:-1,([\w$]+)&&([\w$]+)\(!1\)/, "Poké Ball state");
         const [, tetFn] = capture(/\.party\.some\([\w$]+\)\?\([\s\S]*?,([\w$]+)\(e\)\):/, "battle send call");

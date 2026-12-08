@@ -2,8 +2,8 @@
   "patches": [
     {
       "asset": "game.js",
-      "find": "$ut=18e4",
-      "replace": "$ut=30e3",
+      "find": "tdt=18e4",
+      "replace": "tdt=30e3",
       "expected": 1
     }
   ]
