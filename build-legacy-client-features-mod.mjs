@@ -45,6 +45,15 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
   ].flatMap(([asset, content]) => ["https://world-na.pokem.onl", "https://world-eu.pokem.onl", "https://world-asia.pokem.onl"]
     .filter((url) => content.includes(url))
     .map((url) => ({ asset, find: url, replace: serverApiOrigin, expected: 1 })));
+  const serverListMatch = src1.match(/var e=\[\{id:`am`,name:`North America`,short:`NA`,base:0,hint:`wnam`,machine:`[^`]+`\},\{id:`eu`,name:`Europe`,short:`EU`,base:100,hint:`weur`,machine:`[^`]+`\},\{id:`ap`,name:`Asia`,short:`Asia`,base:200,hint:`apac`,machine:`[^`]+`\}\],t=t=>e\.some\(e=>e\.id===t\),n=t=>e\.find\(e=>e\.id===t\),r=t=>e\.find\(e=>t>e\.base&&t<=e\.base\+32\)\?\.id\?\?`am`/);
+  const channelListReadMatch = game.match(/async read\(\)\{let e=\+\+this\.asked,t=await this\.h\.list\(\)\.catch\(\(\)=>null\);e===this\.asked&&\(this\.list=t&&t\.length\?t:null,this\.state=this\.list\?`ready`:`none`,this\.h\.menus\.openWin===`channels`&&this\.h\.menus\.refresh\(\)\)\}/);
+  if (!serverListMatch || !channelListReadMatch) {
+    throw new Error("Could not detect the Europe server list or Channels picker anchors for legacy-client-features.");
+  }
+  const serverListPatchFind = serverListMatch[0]
+    .replaceAll("https://world-na.pokem.onl", serverApiOrigin)
+    .replaceAll("https://world-eu.pokem.onl", serverApiOrigin)
+    .replaceAll("https://world-asia.pokem.onl", serverApiOrigin);
   const epicCardMatch = game.match(/<\/p><h3>\$\{[\w$]+\(t\.title\)\}<\/h3>\$\{m\?/);
   const epicWhereMatch = game.match(/(\$\{m\?`<p class="qwhere">\$\{([\w$]+)\(`journal\.withCast`,`With \{cast\}`,\{cast:m\}\)\}<\/p>`:``\})/);
   const awFacesMatch = aw.match(/faces=\[0,1,2,3\]\.map\(\(\)=>new ([\w$]+)\(512,512\)\)/);
@@ -516,6 +525,18 @@ em.mark[data-tip-head]{cursor:help}\`;document.head.appendChild(s)})();` +
         expected: 1,
       }] : []),
       ...shardUrlPatches,
+      {
+        asset: "src.js",
+        find: serverListPatchFind,
+        replace: "var e=[{id:`eu`,name:`Europe`,short:`EU`,base:0,hint:`weur`,machine:`https://91.146.159.189:8090`}],t=t=>e.some(e=>e.id===t)||t===`am`||t===`ap`,n=t=>e.find(e=>e.id===t)??(t===`am`||t===`ap`?e[0]:void 0),r=t=>e.find(e=>t>e.base&&t<=e.base+32)?.id??`eu`",
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: channelListReadMatch[0],
+        replace: "async read(){let e=++this.asked,t,n;try{t=await this.h.list()}catch(r){n=r}e===this.asked&&(t&&t.length?this.list=t:(console.warn(`Channel list unavailable; using Europe channel 1`,n),this.list=[{n:1,count:0,fights:!1}]),this.state=`ready`,this.h.menus.openWin===`channels`&&this.h.menus.refresh())}",
+        expected: 1,
+      },
       ...(quests.includes("https://pokem.onl/api/party-card/") ? [{
         asset: "quests.js",
         find: "https://pokem.onl/api/party-card/",

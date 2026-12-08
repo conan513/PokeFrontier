@@ -4,12 +4,15 @@ import os from "node:os";
 import path from "node:path";
 import vm from "node:vm";
 import { buildClientAssets } from "./build-client-assets.mjs";
+import { buildLegacyClientFeaturesMod } from "./build-legacy-client-features-mod.mjs";
 import { applyModPatches, applyWikiPatches, composeModOverlays } from "./build-mod-overlays.mjs";
 import { buildPokemonForeverMod } from "./build-pokemon-forever-mod.mjs";
 import { buildRomAutoloadMod } from "./build-rom-autoload-mod.mjs";
 import { buildTerrainHealsAsset } from "./build-terrain-heals.mjs";
 import { canAccessLocalRomSource } from "./server/local-rom-access.js";
 import { resolveModOverride } from "./server/mods.js";
+
+await buildLegacyClientFeaturesMod();
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), "pokefrontier-client-assets-"));
 const brandSourceText = fs.readFileSync(new URL("./mods/pokemon-forever/src/brand.js", import.meta.url), "utf8");

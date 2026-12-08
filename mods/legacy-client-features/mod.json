@@ -34,6 +34,42 @@
 			"expected": 1
 		},
 		{
+			"asset": "sheet.worker.js",
+			"find": "https://world-na.pokem.onl",
+			"replace": "https://91.146.159.189:8090",
+			"expected": 1
+		},
+		{
+			"asset": "sheet.worker.js",
+			"find": "https://world-eu.pokem.onl",
+			"replace": "https://91.146.159.189:8090",
+			"expected": 1
+		},
+		{
+			"asset": "sheet.worker.js",
+			"find": "https://world-asia.pokem.onl",
+			"replace": "https://91.146.159.189:8090",
+			"expected": 1
+		},
+		{
+			"asset": "build.worker.js",
+			"find": "https://world-na.pokem.onl",
+			"replace": "https://91.146.159.189:8090",
+			"expected": 1
+		},
+		{
+			"asset": "build.worker.js",
+			"find": "https://world-eu.pokem.onl",
+			"replace": "https://91.146.159.189:8090",
+			"expected": 1
+		},
+		{
+			"asset": "build.worker.js",
+			"find": "https://world-asia.pokem.onl",
+			"replace": "https://91.146.159.189:8090",
+			"expected": 1
+		},
+		{
 			"asset": "src.js",
 			"find": "var e=[{id:`am`,name:`North America`,short:`NA`,base:0,hint:`wnam`,machine:`https://91.146.159.189:8090`},{id:`eu`,name:`Europe`,short:`EU`,base:100,hint:`weur`,machine:`https://91.146.159.189:8090`},{id:`ap`,name:`Asia`,short:`Asia`,base:200,hint:`apac`,machine:`https://91.146.159.189:8090`}],t=t=>e.some(e=>e.id===t),n=t=>e.find(e=>e.id===t),r=t=>e.find(e=>t>e.base&&t<=e.base+32)?.id??`am`",
 			"replace": "var e=[{id:`eu`,name:`Europe`,short:`EU`,base:0,hint:`weur`,machine:`https://91.146.159.189:8090`}],t=t=>e.some(e=>e.id===t)||t===`am`||t===`ap`,n=t=>e.find(e=>e.id===t)??(t===`am`||t===`ap`?e[0]:void 0),r=t=>e.find(e=>t>e.base&&t<=e.base+32)?.id??`eu`",
@@ -43,42 +79,6 @@
 			"asset": "game.js",
 			"find": "async read(){let e=++this.asked,t=await this.h.list().catch(()=>null);e===this.asked&&(this.list=t&&t.length?t:null,this.state=this.list?`ready`:`none`,this.h.menus.openWin===`channels`&&this.h.menus.refresh())}",
 			"replace": "async read(){let e=++this.asked,t,n;try{t=await this.h.list()}catch(r){n=r}e===this.asked&&(t&&t.length?this.list=t:(console.warn(`Channel list unavailable; using Europe channel 1`,n),this.list=[{n:1,count:0,fights:!1}]),this.state=`ready`,this.h.menus.openWin===`channels`&&this.h.menus.refresh())}",
-			"expected": 1
-		},
-		{
-			"asset": "sheet.worker.js",
-			"find": "https://world-na.pokem.onl",
-			"replace": "https://91.146.159.189:8090",
-			"expected": 1
-		},
-		{
-			"asset": "sheet.worker.js",
-			"find": "https://world-eu.pokem.onl",
-			"replace": "https://91.146.159.189:8090",
-			"expected": 1
-		},
-		{
-			"asset": "sheet.worker.js",
-			"find": "https://world-asia.pokem.onl",
-			"replace": "https://91.146.159.189:8090",
-			"expected": 1
-		},
-		{
-			"asset": "build.worker.js",
-			"find": "https://world-na.pokem.onl",
-			"replace": "https://91.146.159.189:8090",
-			"expected": 1
-		},
-		{
-			"asset": "build.worker.js",
-			"find": "https://world-eu.pokem.onl",
-			"replace": "https://91.146.159.189:8090",
-			"expected": 1
-		},
-		{
-			"asset": "build.worker.js",
-			"find": "https://world-asia.pokem.onl",
-			"replace": "https://91.146.159.189:8090",
 			"expected": 1
 		},
 		{
