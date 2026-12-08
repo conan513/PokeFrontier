@@ -261,7 +261,7 @@ export function getClientBuildInfo() {
         protocol: 1,
         at: now,
         regions,
-        servers: { [String(process.env.SERVER_ID ?? "local").slice(0, 40)]: playing, am: playing },
+        servers: { [String(process.env.SERVER_ID ?? "local").slice(0, 40)]: playing, am: playing, eu: playing },
         services: [
           { key: "server", label: "Game server", state: maintenanceState.active ? "maintenance" : "up", at: now },
           { key: "world", label: "Live world", state: maintenanceState.active ? "maintenance" : "up", at: now },

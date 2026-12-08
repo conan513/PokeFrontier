@@ -172,6 +172,7 @@ try {
     await delay(25);
   }
   assert.equal(liveStats.playing, 1, "the live-player count should include a trainer after the world join");
+  assert.equal(liveStats.servers.eu, 1, "the Europe server count should include a trainer after the world join");
 
   const closePromise = new Promise((resolve, reject) => {
     const timeout = setTimeout(() => reject(new Error("Server restart did not close the connected client")), 5000);

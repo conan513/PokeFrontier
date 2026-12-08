@@ -150,6 +150,12 @@ const legacyServerUrlAsset = applyModPatches(
   "legacy-client-features",
   "server-url.js",
 );
+const legacyServerListAsset = applyModPatches(
+  fs.readFileSync(new URL("./assets/src.js", import.meta.url), "utf8"),
+  legacyManifest.patches,
+  "legacy-client-features",
+  "src.js",
+);
 const legacySettingsAsset = applyModPatches(
   fs.readFileSync(new URL("./assets/authoredworld.js", import.meta.url), "utf8"),
   legacyManifest.patches,
@@ -172,6 +178,16 @@ assert.ok(!legacyXpAsset.includes("grant(e,t){if(this.serverDecides||this.breed.
 assert.ok(legacyXpAsset.includes("Math.round(t*this.held.expMul(e))"), "grant patch should preserve held-item XP bonuses");
 assert.ok(!legacyServerUrlAsset.includes("api.pokem.onl"));
 assert.ok(legacyServerUrlAsset.includes("var t=`https://91.146.159.189:8090`"));
+const serverListEnd = legacyServerListAsset.indexOf(",t=");
+const serverList = serverListEnd >= 0 ? legacyServerListAsset.slice(0, serverListEnd) : "";
+assert.deepEqual(
+  [...serverList.matchAll(/\{id:`([^`]+)`/g)].map((match) => match[1]),
+  ["eu"],
+  "Only the Europe server should remain",
+);
+assert.ok(serverList.includes("name:`Europe`,short:`EU`,base:0,hint:`weur`"));
+assert.ok(serverList.includes("machine:`https://91.146.159.189:8090`"));
+assert.ok(legacyServerListAsset.includes("t===`am`||t===`ap`"), "Old region selections should resolve to Europe");
 assert.match(legacySettingsAsset, /<em class="mark titan" title="\$\{[\w$]+\(`pokebox\.titanBenefit`/);
 assert.match(legacySettingsAsset, /<em class="mark strong" title="\$\{[\w$]+\(`pokebox\.strongBenefit`/);
 assert.match(legacySettingsAsset, /<em class="mark shiny" title="\$\{[\w$]+\(`pokebox\.shinyBenefit`/);
