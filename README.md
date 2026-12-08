@@ -15,7 +15,7 @@ LAN address: `http://192.168.0.173:8090/` (other devices must be on the same net
 Verified:
 
 - SQLite runtime store in `data/local-server.sqlite`; legacy JSON files are read as fallback/import sources
-- automatic SQLite snapshots at startup and every six hours, retained in `data/backups/` (up to 30 days/120 files)
+- automatic SQLite snapshots at startup and every hour, retained in `data/backups/` (up to 30 days/120 files)
 - live `welcome`, `roster`, `f`, `s`, and `pong` WebSocket frames
 - two simulated clients in the same world region (including indoor `place` visibility and `peek` inspect)
 - 10 supplied ROM files listed through `/api/local-roms`
@@ -56,7 +56,7 @@ The hook restarts the server as the owner of the project directory and enables `
 
 Run only one server process against `data/local-server.sqlite` at a time. Choose either HTTP on port 8090 or TLS on port 8443; two simultaneous processes can hold stale in-memory snapshots.
 
-The server creates a SQLite online-backup snapshot at startup and every six hours in `data/backups/`. It keeps up to 120 snapshots and removes files older than 30 days. The snapshots are permission-restricted and can be restored with the server stopped; keep an additional copy elsewhere if you need protection from host or disk failure.
+The server creates a SQLite online-backup snapshot at startup and every hour in `data/backups/`. It keeps up to 120 snapshots and removes files older than 30 days. At the hourly interval, the file-count limit keeps roughly the latest five days of snapshots. The snapshots are permission-restricted and can be restored with the server stopped; keep an additional copy elsewhere if you need protection from host or disk failure.
 
 The server exposes:
 

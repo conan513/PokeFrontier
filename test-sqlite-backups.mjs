@@ -16,7 +16,7 @@ const root = await mkdtemp(path.join(os.tmpdir(), "pokefrontier-sqlite-backup-")
 const store = new SqliteStore(path.join(root, "source"));
 
 try {
-  assert.ok(SQLITE_BACKUP_INTERVAL_MS <= 8 * 60 * 60 * 1000);
+  assert.equal(SQLITE_BACKUP_INTERVAL_MS, 60 * 60 * 1000);
 
   const expected = { party: [{ national: 95, level: 27, tier: 2 }], rev: 42 };
   store.set("save", expected);

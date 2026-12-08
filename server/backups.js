@@ -4,7 +4,7 @@ import path from "node:path";
 
 import { dataDir } from "./config.js";
 
-export const SQLITE_BACKUP_INTERVAL_MS = 6 * 60 * 60 * 1000;
+export const SQLITE_BACKUP_INTERVAL_MS = 60 * 60 * 1000;
 
 const BACKUP_RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
 const MAX_BACKUPS = 120;
