@@ -176,9 +176,7 @@ export function setupWebSocket(server, wss) {
     const region = url.searchParams.get("region") ?? "world-kanto";
     let channel = Number(url.searchParams.get("n") ?? 0);
     let eventId = url.searchParams.get("ev") ?? "";
-    const protocol = req.headers["sec-websocket-protocol"];
-    const key = Array.isArray(protocol) ? protocol.find((x) => x.startsWith("key.")) : String(protocol ?? "").split(",").map((x) => x.trim()).find((x) => x.startsWith("key."));
-    const token = key?.slice(4) ?? "";
+    const token = joinToken;
     const account = tokens.get(token);
     const char = characters.get(charId);
 

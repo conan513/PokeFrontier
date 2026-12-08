@@ -1,0 +1,22 @@
+{
+  "patches": [
+    {
+      "asset": "game.js",
+      "find": "wasOnline=!1;",
+      "replace": "wasOnline=!1;connectionNoticeOffline=!1;",
+      "expected": 1
+    },
+    {
+      "asset": "game.js",
+      "find": "closed(e,t=``){let n=this.joined;",
+      "replace": "closed(e,t=``){let n=this.joined;this.wasOnline&&!this.connectionNoticeOffline&&(this.status===`online`||this.status===`offline`)&&(e===0||e===1000||e===1001||e===1005||e===1006||e===1011||e===1012||e===1013)&&(this.connectionNoticeOffline=!0,this.ui.notice(j(`net.connectionLost`,`Connection to the server was lost. Trying to reconnect…`)));",
+      "expected": 1
+    },
+    {
+      "asset": "game.js",
+      "find": "this.joined=!0,this.status=`online`,this.wasOnline=!0",
+      "replace": "this.joined=!0,this.status=`online`,this.connectionNoticeOffline&&(this.connectionNoticeOffline=!1,this.ui.notice(j(`net.connectionRestored`,`Connection restored. You are back online.`))),this.wasOnline=!0",
+      "expected": 1
+    }
+  ]
+}

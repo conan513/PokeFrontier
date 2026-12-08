@@ -62,6 +62,8 @@ const uiTests = [
   ["title.welcomeBack", "Welcome back!", "Üdv újra itt!"],
   ["title.playOffServer", "Play without server (offline)", "Játék offline (szerver nélkül)"],
   ["title.connecting", "Connecting…", "Csatlakozás…"],
+  ["net.connectionLost", "Connection to the server was lost. Trying to reconnect…", "Megszakadt a kapcsolat a szerverrel. Újracsatlakozás..."],
+  ["net.connectionRestored", "Connection restored. You are back online.", "Helyreállt a kapcsolat. Újra online vagy!"],
 
   // Loading tips
   ["loading-tips.noJump", "No jump", "Nincs ugrás gomb: menj a perem vagy szakadék felé, és az edződ magától leugrik vagy felmászik."],

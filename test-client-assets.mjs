@@ -14,15 +14,23 @@ import { resolveModOverride } from "./server/mods.js";
 const root = fs.mkdtempSync(path.join(os.tmpdir(), "pokefrontier-client-assets-"));
 const brandSourceText = fs.readFileSync(new URL("./mods/pokemon-forever/src/brand.js", import.meta.url), "utf8");
 const romAutoloadSourceText = fs.readFileSync(new URL("./mods/rom-autoload/src/rom-autoload.js", import.meta.url), "utf8");
-const pokemonForeverManifest = JSON.parse(fs.readFileSync(new URL("./mods/pokemon-forever/mod.json", import.meta.url), "utf8"));
+const wikiMenuManifest = JSON.parse(fs.readFileSync(new URL("./mods/wiki-menu/mod.json", import.meta.url), "utf8"));
+const connectionRecoveryManifest = JSON.parse(fs.readFileSync(new URL("./mods/connection-recovery/mod.json", import.meta.url), "utf8"));
+const enabledMods = JSON.parse(fs.readFileSync(new URL("./mods/enabled.json", import.meta.url), "utf8")).enabled;
 const legacyManifest = JSON.parse(fs.readFileSync(new URL("./mods/legacy-client-features/mod.json", import.meta.url), "utf8"));
 const magnetTrainManifest = JSON.parse(fs.readFileSync(new URL("./mods/magnet-train-stations/mod.json", import.meta.url), "utf8"));
 const legacyFullscreenSource = fs.readFileSync(new URL("./mods/legacy-client-features/src/fullscreen.js", import.meta.url), "utf8");
-const pokemonWikiAsset = applyModPatches(
+const wikiMenuAsset = applyModPatches(
   fs.readFileSync(new URL("./assets/authoredworld.js", import.meta.url), "utf8"),
-  pokemonForeverManifest.patches,
-  "pokemon-forever",
+  wikiMenuManifest.patches,
+  "wiki-menu",
   "authoredworld.js",
+);
+const connectionRecoveryAsset = applyModPatches(
+  fs.readFileSync(new URL("./assets/game.js", import.meta.url), "utf8"),
+  connectionRecoveryManifest.patches,
+  "connection-recovery",
+  "game.js",
 );
 const magnetTrainAssets = new Map(
   ["data.js", "build.worker.js", "world-goldenrod.spec.json", "authoredworld.js", "game.js"].map((asset) => [
@@ -73,13 +81,18 @@ const patchedTrainData = magnetTrainAssets.get("data.js");
 const patchedTrainWorker = magnetTrainAssets.get("build.worker.js");
 const patchedTrainWorld = magnetTrainAssets.get("authoredworld.js");
 const patchedTrainGame = magnetTrainAssets.get("game.js");
+assert.ok(enabledMods.includes("wiki-menu"), "The updater must keep the Wiki menu mod enabled");
+assert.ok(enabledMods.includes("connection-recovery"), "The updater must keep reconnect notices enabled");
 assert.ok(patchedTrainWorld.includes("transit.ticketsHead"), "Train stations should expose a localized ticket/departure interaction");
 assert.ok(patchedTrainWorld.includes("return this.boardTold(i)"), "The platform board should remain available when no train is currently boarding");
 assert.ok(patchedTrainGame.includes("JK.chopCue()??g6.cue():null"), "The station interaction should appear in the client's action cue");
 assert.ok(patchedTrainGame.includes("&&!JK.chopCue()&&!g6.cue()"), "The station interaction should take priority over examining nearby obstacles");
-assert.ok(pokemonWikiAsset.includes("(e??document.body).appendChild(t);let n=document.createElement(`button`)"), "The Wiki button should follow Settings in the in-game menu");
-assert.ok(pokemonWikiAsset.includes("n.textContent=z(`settings.wiki`,`Wiki`)"), "The Wiki menu item should use the existing localized label");
-assert.ok(pokemonWikiAsset.includes("window.open(xs(),`_blank`,`noopener`)"), "The Wiki menu item should open the configured Wiki in a new tab");
+assert.ok(wikiMenuAsset.includes("(e??document.body).appendChild(t);let n=document.createElement(`button`)"), "The Wiki button should follow Settings in the in-game menu");
+assert.ok(wikiMenuAsset.includes("n.textContent=z(`settings.wiki`,`Wiki`)"), "The Wiki menu item should use the existing localized label");
+assert.ok(wikiMenuAsset.includes("window.open(xs(),`_blank`,`noopener`)"), "The Wiki menu item should open the configured Wiki in a new tab");
+assert.ok(connectionRecoveryAsset.includes("wasOnline=!1;connectionNoticeOffline=!1;"), "Reconnect notices should start clear for a new client session");
+assert.ok(connectionRecoveryAsset.includes("this.connectionNoticeOffline=!0,this.ui.notice(j(`net.connectionLost`"), "A lost connection should show one transient notice");
+assert.ok(connectionRecoveryAsset.includes("this.connectionNoticeOffline&&(this.connectionNoticeOffline=!1,this.ui.notice(j(`net.connectionRestored`"), "A successful reconnect should show a transient restored notice");
 for (const [station, mapFile] of Object.entries(magnetTrainMapFiles)) {
   const map = JSON.parse(fs.readFileSync(new URL(`./assets/${mapFile}`, import.meta.url), "utf8"));
   const stop = magnetTrainStop(patchedTrainData, station);

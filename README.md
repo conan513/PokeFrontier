@@ -15,6 +15,7 @@ LAN address: `http://192.168.0.173:8090/` (other devices must be on the same net
 Verified:
 
 - SQLite runtime store in `data/local-server.sqlite`; legacy JSON files are read as fallback/import sources
+- account tokens and characters persist in SQLite, allowing connected clients to rejoin after a server restart; keep `data/local-server.sqlite` on durable storage
 - automatic SQLite snapshots at startup and every hour, retained in `data/backups/` (up to 30 days/120 files)
 - live `welcome`, `roster`, `f`, `s`, and `pong` WebSocket frames
 - two simulated clients in the same world region (including indoor `place` visibility and `peek` inspect)

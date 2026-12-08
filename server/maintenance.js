@@ -55,7 +55,7 @@ export function setupGracefulShutdown(server) {
       for (const [, p] of r) {
         try {
           p.ws.send(JSON.stringify({ t: "sys", text: "Server is restarting or shutting down." }));
-          p.ws.close();
+          p.ws.close(1012, "Service restart");
         } catch { }
       }
     }

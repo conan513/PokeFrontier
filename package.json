@@ -15,6 +15,7 @@
     "download:wiki": "python3 download_wiki.py",
     "download:events": "node download-events.mjs",
     "test:client-assets": "node test-client-assets.mjs",
+    "test:reconnect": "node test-reconnect.mjs",
     "test:wiki-download": "python3 -B -m unittest test_download_wiki.py",
     "test:client-api": "node test-client-api-contract.mjs",
     "test:sqlite-backups": "node test-sqlite-backups.mjs",
