@@ -47,8 +47,10 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
     .map((url) => ({ asset, find: url, replace: serverApiOrigin, expected: 1 })));
   const serverListMatch = src1.match(/var e=\[\{id:`am`,name:`North America`,short:`NA`,base:0,hint:`wnam`,machine:`[^`]+`\},\{id:`eu`,name:`Europe`,short:`EU`,base:100,hint:`weur`,machine:`[^`]+`\},\{id:`ap`,name:`Asia`,short:`Asia`,base:200,hint:`apac`,machine:`[^`]+`\}\],t=t=>e\.some\(e=>e\.id===t\),n=t=>e\.find\(e=>e\.id===t\),r=t=>e\.find\(e=>t>e\.base&&t<=e\.base\+32\)\?\.id\?\?`am`/);
   const channelListReadMatch = game.match(/async read\(\)\{let e=\+\+this\.asked,t=await this\.h\.list\(\)\.catch\(\(\)=>null\);e===this\.asked&&\(this\.list=t&&t\.length\?t:null,this\.state=this\.list\?`ready`:`none`,this\.h\.menus\.openWin===`channels`&&this\.h\.menus\.refresh\(\)\)\}/);
-  if (!serverListMatch || !channelListReadMatch) {
-    throw new Error("Could not detect the Europe server list or Channels picker anchors for legacy-client-features.");
+  const joinFetchAnchor = "try{s=await fetch(e,{headers:{authorization:`Bearer ${t}`},cache:`no-store`}),c=await s.json().catch(()=>({}))}catch{s=new Response(null,{status:502}),c={}}";
+  const joinLifecycleAnchor = "let l=!xM&&s.ok&&!!c.at&&!!c.ticket,u;try{u=l?new WebSocket(`${c.at.replace(/^http/,`ws`)}${c.at.includes(`?`)?`&`:`?`}ticket=${encodeURIComponent(c.ticket)}`,[ne]):n()}catch{xM=!0,l=!1,u=n()}r=u,u.binaryType=a;let d=!1;u.onopen=e=>{d=!0,bM(o.onopen,e)},u.onmessage=e=>bM(o.onmessage,e),u.onclose=e=>{l&&!d&&e.code===1006&&(xM=!0),bM(o.onclose,e)}";
+  if (!serverListMatch || !channelListReadMatch || !game.includes(joinFetchAnchor) || !game.includes(joinLifecycleAnchor)) {
+    throw new Error("Could not detect the Europe server list, Channels picker, or WebSocket join anchors for legacy-client-features.");
   }
   const serverListPatchFind = serverListMatch[0]
     .replaceAll("https://world-na.pokem.onl", serverApiOrigin)
@@ -534,7 +536,31 @@ em.mark[data-tip-head]{cursor:help}\`;document.head.appendChild(s)})();` +
       {
         asset: "game.js",
         find: channelListReadMatch[0],
-        replace: "async read(){let e=++this.asked,t,n;try{t=await this.h.list()}catch(r){n=r}e===this.asked&&(t&&t.length?this.list=t:(console.warn(`Channel list unavailable; using Europe channel 1`,n),this.list=[{n:1,count:0,fights:!1}]),this.state=`ready`,this.h.menus.openWin===`channels`&&this.h.menus.refresh())}",
+        replace: "async read(){let e=++this.asked,t,n;try{t=await this.h.list(),console.info(`[PokeFrontier CHANNELS] list received`,{count:Array.isArray(t)?t.length:0,channels:Array.isArray(t)?t.map(e=>e.n):[]})}catch(r){n=r,console.error(`[PokeFrontier CHANNELS] list request failed`,r)}e===this.asked&&(t&&t.length?this.list=t:(console.warn(`Channel list unavailable; using Europe channel 1`,n),this.list=[{n:1,count:0,fights:!1}]),this.state=`ready`,this.h.menus.openWin===`channels`&&this.h.menus.refresh())}",
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: "function SM(e,t,n){let r=null",
+        replace: "function SM(e,t,n){let __pfJoinDebugTarget=()=>{try{let u=new URL(e,location.href);return{endpoint:u.origin+u.pathname,region:u.searchParams.get(`region`),channel:u.searchParams.get(`n`),event:u.searchParams.get(`ev`)}}catch{return{endpoint:String(e).split(`?`)[0]}}};console.info(`[PokeFrontier WS] opening`,__pfJoinDebugTarget());let r=null",
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: joinFetchAnchor,
+        replace: "console.info(`[PokeFrontier WS] join request`,__pfJoinDebugTarget());try{s=await fetch(e,{headers:{authorization:`Bearer ${t}`},cache:`no-store`}),c=await s.json().catch(()=>({}))}catch(err){console.error(`[PokeFrontier WS] join request failed`,{target:__pfJoinDebugTarget(),error:err?.message??String(err)});s=new Response(null,{status:502}),c={}}",
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: "if(i)return;if(!s.ok&&c.error",
+        replace: "if(i)return;console.info(`[PokeFrontier WS] join response`,{status:s.status,ok:s.ok,error:c.error??null});if(!s.ok&&c.error",
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: joinLifecycleAnchor,
+        replace: "let l=!xM&&s.ok&&!!c.at&&!!c.ticket,u;console.info(`[PokeFrontier WS] transport selected`,{kind:l?`ticket`:`direct-fallback`,target:__pfJoinDebugTarget()});try{u=l?new WebSocket(`${c.at.replace(/^http/,`ws`)}${c.at.includes(`?`)?`&`:`?`}ticket=${encodeURIComponent(c.ticket)}`,[ne]):n()}catch(err){console.error(`[PokeFrontier WS] ticket socket construction failed`,{target:__pfJoinDebugTarget(),error:err?.message??String(err)});xM=!0,l=!1,u=n()}r=u,u.binaryType=a;let d=!1;u.onopen=e=>{d=!0,console.info(`[PokeFrontier WS] socket opened`,{kind:l?`ticket`:`direct-fallback`,target:__pfJoinDebugTarget()}),bM(o.onopen,e)},u.onerror=e=>console.error(`[PokeFrontier WS] socket error`,{kind:l?`ticket`:`direct-fallback`,target:__pfJoinDebugTarget(),event:e}),u.onmessage=e=>bM(o.onmessage,e),u.onclose=e=>{let __pfFallback=l&&!d&&e.code===1006;__pfFallback&&(xM=!0),console.warn(`[PokeFrontier WS] socket closed`,{kind:l?`ticket`:`direct-fallback`,target:__pfJoinDebugTarget(),code:e.code,reason:e.reason,beforeOpen:!d}),__pfFallback&&console.warn(`[PokeFrontier WS] switching to direct fallback`),bM(o.onclose,e)}",
         expected: 1,
       },
       ...(quests.includes("https://pokem.onl/api/party-card/") ? [{

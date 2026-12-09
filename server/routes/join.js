@@ -34,17 +34,28 @@ function targetQuery(to, url) {
 export function handleJoinRoute(req, res, url) {
   if (url.pathname !== "/api/join" || req.method !== "GET") return false;
 
+  let to = url.searchParams.get("to") ?? "";
+  if (!to && url.searchParams.has("region") && url.searchParams.has("c")) to = "world";
   const account = auth(req);
   if (!account) {
+    console.warn("[JOIN DEBUG] rejected unauthenticated join request", {
+      target: to || "unknown",
+      region: url.searchParams.get("region"),
+      channel: url.searchParams.get("n"),
+      event: url.searchParams.get("ev"),
+    });
     json(res, 401, { reason: "login required" });
     return true;
   }
 
-  let to = url.searchParams.get("to") ?? "";
-  if (!to && url.searchParams.has("region") && url.searchParams.has("c")) to = "world";
   const pathname = TARGETS.get(to) ?? (to === "world" ? "/ws" : null);
   const params = pathname && targetQuery(to, url);
   if (!pathname || !params) {
+    console.warn("[JOIN DEBUG] rejected invalid join target", {
+      target: to || "unknown",
+      region: url.searchParams.get("region"),
+      channel: url.searchParams.get("n"),
+    });
     json(res, 400, { reason: "invalid join target" });
     return true;
   }
@@ -54,6 +65,13 @@ export function handleJoinRoute(req, res, url) {
   const base = new URL(`${protocol}//${req.headers.host}`);
   const at = new URL(pathname, base);
   at.search = params.toString();
+  console.info("[JOIN DEBUG] issued join ticket", {
+    target: to,
+    endpoint: `${at.origin}${at.pathname}`,
+    region: params.get("region"),
+    channel: params.get("n"),
+    event: params.get("ev"),
+  });
   json(res, 200, {
     at: at.href,
     ticket: issueJoinTicket(token, pathname),

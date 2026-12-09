@@ -36,6 +36,7 @@ async function startServer(port) {
   let output = "";
   child.stdout.setEncoding("utf8").on("data", (chunk) => { output += chunk; });
   child.stderr.setEncoding("utf8").on("data", (chunk) => { output += chunk; });
+  child.getCapturedOutput = () => output;
   const origin = `http://127.0.0.1:${port}`;
   const deadline = Date.now() + 10_000;
 
@@ -99,7 +100,7 @@ function nextMessage(ws, predicate) {
 }
 
 async function connectWithJoinTicket(origin, token, charId) {
-  const response = await fetch(`${origin}/api/join?to=world&region=world-kanto&n=1&c=${encodeURIComponent(charId)}`, {
+  const response = await fetch(`${origin}/api/join?region=world-kanto&n=1&c=${encodeURIComponent(charId)}`, {
     headers: { authorization: `Bearer ${token}` },
   });
   assert.equal(response.status, 200, "the current world join target should be accepted");
@@ -176,6 +177,11 @@ try {
   }
   assert.equal(liveStats.playing, 1, "the live-player count should include a trainer after the world join");
   assert.equal(liveStats.servers.eu, 1, "the Europe server count should include a trainer after the world join");
+  assert.match(child.getCapturedOutput(), /\[JOIN DEBUG\] issued join ticket/);
+  assert.match(child.getCapturedOutput(), /\[WS CONNECT DEBUG\] world socket authenticated/);
+  assert.match(child.getCapturedOutput(), /\[WS CONNECT DEBUG\] world join received/);
+  assert.match(child.getCapturedOutput(), /\[CHANNELS DEBUG\] listed channels/);
+  assert.ok(!child.getCapturedOutput().includes(session.token), "connection diagnostics must not log the session token");
   const liveChannelsResponse = await fetch(`${origin}/api/channels?region=world-kanto`);
   assert.equal(liveChannelsResponse.status, 200);
   assert.deepEqual((await liveChannelsResponse.json()).channels, [{ n: 1, count: 1, fights: false }]);

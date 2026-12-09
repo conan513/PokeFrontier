@@ -92,6 +92,9 @@ export function setupWebSocket(server, wss) {
   ensureReleaseWatcher();
   server.on("upgrade", (req, socket, head) => {
     if (isMaintenanceActive(root)) {
+      console.warn("[WS CONNECT DEBUG] rejected upgrade during maintenance", {
+        path: req.url?.split("?")[0],
+      });
       socket.write("HTTP/1.1 503 Service Unavailable\r\nRetry-After: 10\r\nConnection: close\r\n\r\n");
       socket.destroy();
       return;
@@ -103,6 +106,9 @@ export function setupWebSocket(server, wss) {
       && url.pathname !== "/api/chat/socket"
       && url.pathname !== "/api/line"
     ) {
+      console.warn("[WS CONNECT DEBUG] rejected unsupported upgrade path", {
+        path: url.pathname,
+      });
       socket.destroy();
       return;
     }
@@ -110,8 +116,18 @@ export function setupWebSocket(server, wss) {
   });
 
   wss.on("connection", (ws, req, url) => {
-    const ticketToken = consumeJoinTicket(url.searchParams.get("ticket"), url.pathname);
-    const joinToken = ticketToken ?? extractWsToken(req);
+    const ticket = url.searchParams.get("ticket");
+    const ticketToken = consumeJoinTicket(ticket, url.pathname);
+    const legacyToken = extractWsToken(req);
+    const joinToken = ticketToken ?? legacyToken;
+    console.info("[WS CONNECT DEBUG] upgraded", {
+      path: url.pathname,
+      ticketPresented: !!ticket,
+      ticketAccepted: !!ticketToken,
+      legacyTokenPresented: !!legacyToken,
+      region: url.searchParams.get("region"),
+      channel: url.searchParams.get("n"),
+    });
     if (url.pathname === "/api/chat/socket") {
       handleChatSocket(ws, url, joinToken);
       return;
@@ -185,10 +201,22 @@ export function setupWebSocket(server, wss) {
     const char = characters.get(charId);
 
     if (!account || !char || char.user !== account.username) {
-      console.warn("SignedOut", { hasAccount: !!account, hasChar: !!char, charUser: char?.user, accountUser: account?.username });
+      console.warn("[WS CONNECT DEBUG] world auth rejected", {
+        hasAccount: !!account,
+        hasCharacter: !!char,
+        characterOwnedByAccount: !!account && char?.user === account.username,
+        ticketAccepted: !!ticketToken,
+        legacyTokenPresented: !!legacyToken,
+      });
       ws.close(4005, "SignedOut");
       return;
     }
+
+    console.info("[WS CONNECT DEBUG] world socket authenticated", {
+      region,
+      channel,
+      event: eventId || null,
+    });
 
     if (url.searchParams.get("seam") === "1") {
       const seamRoom = roomFor(region, channel, eventId);
@@ -280,6 +308,11 @@ export function setupWebSocket(server, wss) {
     };
 
     const userRecord = users.get(account.username.toLowerCase());
+    console.info("[WS CONNECT DEBUG] sending world welcome", {
+      region: currentRegion,
+      channel,
+      event: eventId || null,
+    });
     ws.send(JSON.stringify({
       t: "welcome",
       you: id,
@@ -407,10 +440,23 @@ export function setupWebSocket(server, wss) {
         }
       }
 
+      if (message?.t === "join") {
+        console.info("[WS CONNECT DEBUG] world join received", {
+          region: currentRegion,
+          channel,
+          place: message.place ?? null,
+        });
+      }
       handleWebSocketMessage(ctx, message);
     });
 
-    ws.on("close", () => {
+    ws.on("close", (code, reason) => {
+      console.info("[WS CONNECT DEBUG] world socket closed", {
+        region: currentRegion,
+        channel,
+        code,
+        reason: reason.toString(),
+      });
       const active = findActiveTrade(id);
       if (active) {
         activeTrades.delete(active.trade.id);

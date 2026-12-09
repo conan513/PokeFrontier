@@ -527,6 +527,11 @@ export function getClientBuildInfo() {
           if (player?.joined && player.ws?.readyState === 1) players++;
         }
       }
+      console.info("[CHANNELS DEBUG] listed channels", {
+        region: region || null,
+        channelCount: 1,
+        players,
+      });
       json(res, 200, { channels: [{ n: 1, count: players, fights: false }], share: null, budget: 0, full: false });
       return;
     }
