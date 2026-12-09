@@ -685,7 +685,7 @@ em.mark[data-tip-head]{cursor:help}\`;document.head.appendChild(s)})();` +
       {
         asset: "game.js",
         find: onlineGateMatch[0],
-        replace: "playsOnline(){return!1}realPlaysOnline(){return this.cloud&&!this.touring}touring=!1;soloTour(e){e!==this.touring&&(this.touring=e,e?this.disconnect(`offline`):this.retryAt=0)}get onTour(){return this.touring}meansOnline(e=!1){return!1}realOnline(e=!1){return this.shared&&!!this.session&&this.retryAt!==1/0&&(e||!this.touring)}wildsDue(e){return this.touring?!0:this.realPlaysOnline()&&this.inChannel()?this.region!==e:!1}",
+        replace: "playsOnline(){return this.cloud&&!this.touring}realPlaysOnline(){return this.playsOnline()}touring=!1;soloTour(e){e!==this.touring&&(this.touring=e,e?this.disconnect(`offline`):this.retryAt=0)}get onTour(){return this.touring}meansOnline(e=!1){return this.shared&&!!this.session&&this.retryAt!==1/0&&(e||!this.touring)}realOnline(e=!1){return this.meansOnline(e)}wildsDue(e){return this.touring?!0:this.realPlaysOnline()&&this.inChannel()?this.region!==e:!1}",
         expected: 1,
       },
       {

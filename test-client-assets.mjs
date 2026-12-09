@@ -212,6 +212,16 @@ assert.ok(
   "The single Europe channel should remain selectable if its list request fails",
 );
 assert.ok(legacyGameAsset.includes("this.list=[{n:1,count:0,fights:!1}]"));
+const playsOnlineMatch = legacyGameAsset.match(/playsOnline\(\)\{([^}]+)\}/);
+const meansOnlineMatch = legacyGameAsset.match(/meansOnline\(e=!1\)\{([^}]+)\}/);
+assert.ok(playsOnlineMatch, "The client should preserve its online gameplay gate");
+assert.ok(meansOnlineMatch, "The client should preserve its online connection-status gate");
+const playsOnline = new Function(`return function(){${playsOnlineMatch[1]}}`)();
+const meansOnline = new Function(`return function(e=false){${meansOnlineMatch[1]}}`)();
+assert.equal(playsOnline.call({ cloud: true, touring: false }), true, "Online gameplay should stay enabled outside solo tours");
+assert.equal(playsOnline.call({ cloud: true, touring: true }), false, "Solo tours should stay offline");
+assert.equal(meansOnline.call({ shared: true, session: {}, retryAt: 0, touring: false }), true, "An active session should be recognized as online");
+assert.equal(meansOnline.call({ shared: true, session: {}, retryAt: Infinity, touring: false }), false, "A permanently disconnected session should remain offline");
 assert.match(legacyGameAsset, /pokebox\.slotLevel.*level:this\.lvStr\([\w$]+\)/);
 assert.ok(legacyGameAsset.includes("Rare alternate colouration. Purely visual"));
 assert.ok(legacyGameAsset.includes("grants +15% Max HP"));

@@ -99,10 +99,10 @@ function nextMessage(ws, predicate) {
 }
 
 async function connectWithJoinTicket(origin, token, charId) {
-  const response = await fetch(`${origin}/api/join?region=world-kanto&n=1&c=${encodeURIComponent(charId)}`, {
+  const response = await fetch(`${origin}/api/join?to=world&region=world-kanto&n=1&c=${encodeURIComponent(charId)}`, {
     headers: { authorization: `Bearer ${token}` },
   });
-  assert.equal(response.status, 200, "world joins should be accepted without a legacy client-side target parameter");
+  assert.equal(response.status, 200, "the current world join target should be accepted");
   const join = await response.json();
   const address = new URL(join.at);
   address.searchParams.set("ticket", join.ticket);
@@ -179,6 +179,30 @@ try {
   const liveChannelsResponse = await fetch(`${origin}/api/channels?region=world-kanto`);
   assert.equal(liveChannelsResponse.status, 200);
   assert.deepEqual((await liveChannelsResponse.json()).channels, [{ n: 1, count: 1, fights: false }]);
+
+  const replacedSocketClosed = new Promise((resolve, reject) => {
+    const timeout = setTimeout(() => reject(new Error("Reconnecting did not replace the stale world socket")), 5000);
+    socket.once("close", (code, reason) => {
+      clearTimeout(timeout);
+      resolve({ code, reason: reason.toString() });
+    });
+    socket.once("error", reject);
+  });
+  const reconnected = await connectWithJoinTicket(origin, session.token, character.id);
+  assert.equal(reconnected.welcome.user, session.user);
+  assert.deepEqual(await replacedSocketClosed, { code: 4000, reason: "TakenElsewhere" });
+  socket = reconnected.ws;
+  socket.send(JSON.stringify({ t: "join", place: "world-kanto" }));
+  const reconnectDeadline = Date.now() + 5000;
+  let reconnectedChannels;
+  while (Date.now() < reconnectDeadline) {
+    const response = await fetch(`${origin}/api/channels?region=world-kanto`);
+    assert.equal(response.status, 200);
+    reconnectedChannels = (await response.json()).channels;
+    if (reconnectedChannels[0]?.count === 1) break;
+    await delay(25);
+  }
+  assert.deepEqual(reconnectedChannels, [{ n: 1, count: 1, fights: false }]);
 
   const closePromise = new Promise((resolve, reject) => {
     const timeout = setTimeout(() => reject(new Error("Server restart did not close the connected client")), 5000);
