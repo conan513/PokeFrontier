@@ -2,8 +2,8 @@
   "patches": [
     {
       "asset": "game.js",
-      "find": "tdt=18e4",
-      "replace": "tdt=30e3",
+      "find": "kdt=18e4",
+      "replace": "kdt=30e3",
       "expected": 1
     },
     {

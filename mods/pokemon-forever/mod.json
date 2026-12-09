@@ -133,19 +133,19 @@
     },
     {
       "asset": "game.js",
-      "find": "${`<a class=\"discord\" href=\"${_Se}\" target=\"_blank\" rel=\"noopener\">${j(`title.joinDiscord`,`Join the Discord`)}</a>`}",
+      "find": "${`<a class=\"discord\" href=\"${KSe}\" target=\"_blank\" rel=\"noopener\">${j(`title.joinDiscord`,`Join the Discord`)}</a>`}",
       "replace": "",
       "expected": 1
     },
     {
       "asset": "game.js",
-      "find": "<a href=\"${CSe}\" data-panel=\"${M(j(`title.panelCredits`,`Credits`))}\">${j(`title.credits`,`Credits`)}</a>",
+      "find": "<a href=\"${QSe}\" data-panel=\"${M(j(`title.panelCredits`,`Credits`))}\">${j(`title.credits`,`Credits`)}</a>",
       "replace": "",
       "expected": 1
     },
     {
       "asset": "game.js",
-      "find": "<a href=\"${vSe()}\" target=\"_blank\" rel=\"noopener\" data-panel=\"${M(j(`title.supportCreator`,`Support the creator`))}\">${j(`title.supportCreator`,`Support the creator`)}</a>",
+      "find": "<a href=\"${qSe()}\" target=\"_blank\" rel=\"noopener\" data-panel=\"${M(j(`title.supportCreator`,`Support the creator`))}\">${j(`title.supportCreator`,`Support the creator`)}</a>",
       "replace": "",
       "expected": 1
     },
@@ -169,8 +169,8 @@
     },
     {
       "asset": "game.js",
-      "find": "async function Wy(e){",
-      "replace": "async function Wy(e){return;",
+      "find": "async function Dy(e){",
+      "replace": "async function Dy(e){return;",
       "expected": 1
     },
     {
@@ -181,8 +181,8 @@
     },
     {
       "asset": "game.js",
-      "find": "measurePings(){return this.pinging??=Promise.all(tt.map(async e=>{let t=1/0;for(let n=0;n<3;n++){let n=performance.now();try{await fetch(`${e.machine}/w/0/health`,{mode:`no-cors`,cache:`no-store`,signal:AbortSignal.timeout(OA)}),t=Math.min(t,performance.now()-n)}catch{}}t<1/0&&this.pings.set(e.id,Math.round(t))})).then(()=>{this.pinging=null})}",
-      "replace": "measurePings(){return this.pinging??=(async()=>{let t=1/0,n=performance.now();try{await fetch(cp(`/api/ping`),{cache:`no-store`,signal:AbortSignal.timeout(OA)}),t=performance.now()-n}catch{}this.pings.set(this.serverNow,t<1/0?Math.max(1,Math.round(t)):0),this.pinging=null})()}",
+      "find": "measurePings(){return this.pinging??=Promise.all(tt.map(async e=>{let t=1/0;for(let n=0;n<3;n++){let n=performance.now();try{await fetch(`${e.machine}/w/0/health`,{mode:`no-cors`,cache:`no-store`,signal:AbortSignal.timeout(eN)}),t=Math.min(t,performance.now()-n)}catch{}}t<1/0&&this.pings.set(e.id,Math.round(t))})).then(()=>{this.pinging=null})}",
+      "replace": "measurePings(){return this.pinging??=(async()=>{let t=1/0,n=performance.now();try{await fetch(Gf(`/api/ping`),{cache:`no-store`,signal:AbortSignal.timeout(eN)}),t=performance.now()-n}catch{}this.pings.set(this.serverNow,t<1/0?Math.max(1,Math.round(t)):0),this.pinging=null})()}",
       "expected": 1
     },
     {
