@@ -58,6 +58,10 @@ export function handleWebSocketMessage(ctx, message) {
     ws.send(JSON.stringify({ t: "tr", n: message.n, later: true }));
     return;
   }
+  if (type === "cross" && message.to) {
+    ws.send(JSON.stringify({ t: "hand", to: String(message.to), n: ctx.channel || 1 }));
+    return;
+  }
   if (type === "arrived" || type === "polish") return;
 
   if (handleMovement(ctx, message)) return;

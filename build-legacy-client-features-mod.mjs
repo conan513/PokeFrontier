@@ -191,13 +191,7 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
     .replaceAll("MEMO_I18N", memoDateRowMatch?.[2] ?? "A");
 
   const onlineGateMatch = game.match(/playsOnline\(\)\{return this\.cloud&&!this\.touring\}touring=!1;soloTour\(e\)\{e!==this\.touring&&\(this\.touring=e,e\?this\.disconnect\(`offline`\):\(this\.retryAt=0(?:,this\.ui\.refresh\(\))?\)\)\}get onTour\(\)\{return this\.touring\}meansOnline\(e=!1\)\{return this\.shared&&!!this\.session&&this\.retryAt!==1\/0&&\(e\|\|!this\.touring\)\}wildsDue\(e\)\{return this\.touring\?!0:this\.playsOnline\(\)\}/);
-  const realCareMatch = game.match(/this\.playsOnline\(\)\?Promise\.resolve\(\{why:`away`,text:this\.meansOnline\(\)\?[\w$]+\(`main\.reconnecting`/);
-  const realPartiesMatch = game.match(/parties:\(\)=>([\w$]+)\.meansOnline\(\)\?([\w$]+)\?\?=new ([\w$]+)\(([\w$]+)\(\)\):null/);
-  const realUnreachableMatch = game.match(/([\w$]+)=\(\)=>!([\w$]+)\.meansOnline\(\)\|\|\2\.inChannel\(\)\?!1:\(([\w$]+)\(\),!0\)/);
-  const realErrandsWaitMatch = game.match(/errandsWait:\(\)=>!([\w$]+)\.inChannel\(\)&&\1\.meansOnline\(\)/);
-  const realCounterMatch = game.match(/[\w$]+=\(\)=>[\w$]+\(\)\?([\w$]+)\.meansOnline\(\)\?[\w$]+\(`main\.reconnecting`,[\s\S]{0,160}?[\w$]+\(`main\.counterOffline`/);
   const supBtnMatch = game.match(/n\.className=`menu-sup`/);
-  const shopOnlineMatch = game.match(/online:\(\)=>e\.online\?\.\(\)\?\?!1,commit:\(\)=>e\.commit\?\.\(\)\?\?Promise\.resolve\(null\),sendMart:\(t,n\)=>e\.sendMart\?\.\(t,n\)/);
   const spawnOfMatch = game.match(/let n=([\w$]+),r=n\?\.spawnOf\.get/);
   const vecCamMatch = game.match(/([\w$]+)\.copy\(e\)\.project\(([\w$]+)\),\1\.z>1\?/);
   const ballThrowMatch = game.match(/if\(([\w$]+)\(\)&&([\w$]+)\?\.id!==`snagBall`\)return ([\w$]+)\(\),null;/);
@@ -215,12 +209,6 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
   const tradeEvoMatch = game.match(/ask:\(e,t(?:,n)?\)=>([\w$]+)\(\)\?`away`:([\w$]+)\.fights\.on\?\(\2\.fights\.trade\(e,t(?:,e=>\{e!==null&&n\(e\)\})?\),!0\):!1/);
   const supTabMatch = game.match(/,([\w$]+)\.addTab\(`supporter`,\(\)=>[\w$]+\(`supporter\.title`,`Supporter`\),e=>\{[\w$]+\?\.\(\),[\w$]+=[\w$]+\(e,[\w$]+,[\w$]+,\(\)=>[\w$]+\([\w$]+,`card`\)\)\},\(\)=>\{[\w$]+\?\.\(\),[\w$]+=null\}\)/);
   const noticeFnMatch = game.match(/function ([\w$]+)\(e\)\{if\(([\w$]+)\.active\)\{\2\.after\(\(\)=>\1\(e\)\);return\}let t=document\.getElementById\(`notice`\)/);
-  const pcMoveMatch = game.match(/ask:e=>([\w$]+)\.inChannel\(\)\?([\w$]+)\.askPc\(\{op:`move`,moves:e\}\):null/);
-  const heldAskMatch = game.match(/,ask:\(e,t\)=>\{let n=[\w$]+\(\)\[[\w$]+\.party\.indexOf\(e\)\]\?\.uid;return [\s\S]*?\}(?=,popup:)/);
-  const pcHoldBoxMatch = game.match(/(let a=[\w$]+\[t\];if\(!a\|\|a\.egg!==void 0\)return r;if\(\(a\.item\?\?``\)===n\)return null;)if\([\w$]+\(\)\)return a\.uid\?[\w$]+\(\)\|\|[\w$]+\.pcBusy\(\)\?[\w$]+\(\)\?\?[\w$]+\(`main\.moveOnItsWay`,`The last move is still settling: one moment\.`\):\([\w$]+\.sendPc\(\{op:`hold`,uid:a\.uid,item:n\}\),null\):[\w$]+\(`main\.heldWait`,`One moment: that Pokémon is still being saved\. Try again shortly\.`\);/);
-  const pcMarkMatch = game.match(/(function [\w$]+\(e,t\)\{)if\([\w$]+\(\)\)return [\w$]+\(\)\|\|[\w$]+\.pcBusy\(\)\?[\w$]+\(\)\?\?[\w$]+\(`main\.moveOnItsWay`,`The last move is still settling: one moment\.`\):\([\w$]+\.sendPc\(\{op:`mark`,uid:e,marks:t\}\),null\);/);
-  const pcLockMatch = game.match(/(function [\w$]+\(e,t\)\{)if\([\w$]+\(\)\)return [\w$]+\(\)\|\|[\w$]+\.pcBusy\(\)\?[\w$]+\(\)\?\?[\w$]+\(`main\.moveOnItsWay`,`The last move is still settling: one moment\.`\):\([\w$]+\.sendPc\(\{op:`lock`,uid:e,on:t\}\),null\);/);
-  const partyRenameMatch = game.match(/return [\w$]+\(\)\?[\w$]+\([\w$]+\.of\(e\),r\):\((r\?[\w$]+\.nick\.set\(e,r\):[\w$]+\.nick\.delete\(e\),[\w$]+\(\),[\w$]+\(\),null)\)/);
   const pcBankInMatch = game.match(/if\(([\w$]+)\.inChannel\(\)\)return \1\.pcBusy\(\)\?\(t\?\.\([\w$]+\(`main\.moveOnItsWay`,`The last move is still settling: one moment\.`\),0\),0\):\(\1\.sendPc\(\{op:`bank`,n:r\},e=>t\?\.\(e,e\?0:r\)\),r\);(let a=n\.bankIn\(r\))/);
   const pcBankOutMatch = game.match(/if\(([\w$]+)\.inChannel\(\)\)return \1\.pcBusy\(\)\?\(t\?\.\([\w$]+\(`main\.moveOnItsWay`,`The last move is still settling: one moment\.`\),0\),0\):\(\1\.sendPc\(\{op:`unbank`,n:r\},e=>t\?\.\(e,e\?0:r\)\),r\);(let a=n\.bankOut\(r\))/);
   const memoI18nFn = memoDateRowMatch?.[2] ?? "A";
@@ -232,9 +220,6 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
     `${pcBankOutMatch[1]}.sendPc({op:\`unbank\`,n:r},e=>t?.(e,e?0:r))`,
     `${pcBankOutMatch[1]}.commit().then(o=>o===null?t?.(${memoI18nFn}(\`works.noSave\`,\`Your game could not save just now: try again.\`),0):${pcBankOutMatch[1]}.sendPc({op:\`unbank\`,n:r,rev:o},e=>t?.(e,e?0:r)))`,
   );
-  const pcStowMatch = game.match(/([\w$]+\(\)\?!1:)n>0&&([\w$]+)\.inChannel\(\)\?!\2\.pcBusy\(\)&&\(\2\.sendPc\(\{op:`stow`,item:e,n\}\),!0\):(n<=0\|\|![\w$]+\.stow\(e,n\)\?!1:)/);
-  const pcUnstowMatch = game.match(/([\w$]+\(\)\?!1:)([\w$]+)\.inChannel\(\)\?!\2\.pcBusy\(\)&&\(\2\.sendPc\(\{op:`unstow`,item:e,n:r\}\),!0\):/);
-  const cartOnlineMatch = game.match(/perks:\(e,t,n\)=>[\w$]+\([\w$]+\([\w$]+\[e\],[\w$]+\.progress,[\w$]+,t,n\),[\w$]+\[e\]\),sound:e=>\{[^}]+\},online:([\w$]+),checkout:\(e,t\)=>[\w$]+\(e,t\)/);
   const snackOnlineMatch = game.match(/new [\w$]+\(\{place:\(\)=>([\w$]+)\.key,world:\(\)=>([\w$]+),online:\(\)=>([\w$]+)\.inChannel\(\)\|\|\3\.playsOnline\(\),myId:\(\)=>\3\.you,send:e=>\3\.sendSnack\(e\)/);
   const outbreakMatch = game.match(/function ([\w$]+)\(([\w$]+),([\w$]+),([\w$]+),([\w$]+)\)\{return \2\?\3\?\4\.filter\(e=>\{let n=\5\(e\.area\);return \3\.ob\.some\(\(\[t,r,i\]\)=>t===e\.national&&Math\.hypot\(r-n\.x,i-n\.z\)<=[\w$]+\)\}\):\[\]:\[\.\.\.\4\]\}/);
   const partySignHideMatch = game.match(/case`hide`:return this\.draft\.hide\?delete this\.draft\.hide:this\.draft\.hide=1,!0;/);
@@ -394,27 +379,20 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
   const fetchLettersReadyMatch = game.match(/async fetchLetters\(\)\{if\(!this\.session\)return;/);
   const phoneLetterDedupMatch = game.match(/else this\.write\(\{who:c,t:this\.h\.time\(\),irl:o,text:n,k:`chat`,\.\.\.s&&!r\?\{tr:s\}:\{\},\.\.\.i\?\.length&&!r\?\{from:t\|\|`@\$\{e\}`,fu:e\}:\{\},\.\.\.r\?\{me:!0,read:!0\}:\{\}\},!r&&!l\.muted&&!this\.h\.dnd\(`social`\)\)/);
 
-  const realCareMatchFixed = realCareMatch?.[0]?.replace("this.meansOnline()", "this.realOnline()") ?? null;
-  const realPartiesMatchFixed = realPartiesMatch?.[0]?.replace(`${realPartiesMatch[1]}.meansOnline()`, `${realPartiesMatch[1]}.realOnline()`) ?? null;
-  const realUnreachableMatchFixed = realUnreachableMatch?.[0]?.replace(`${realUnreachableMatch[2]}.meansOnline()`, `${realUnreachableMatch[2]}.realOnline()`) ?? null;
-  const realErrandsWaitMatchFixed = realErrandsWaitMatch?.[0]?.replace(`${realErrandsWaitMatch[1]}.meansOnline()`, `${realErrandsWaitMatch[1]}.realOnline()`) ?? null;
-  const realCounterMatchFixed = realCounterMatch?.[0]?.replace(`${realCounterMatch[1]}.meansOnline()`, `${realCounterMatch[1]}.realOnline()`) ?? null;
-
   const missingGame = Object.entries({
     renderCallMatch, hpOverUpdateMatch, hpBarsSettingMatch, foeHpBarSettingMatch, foeHpBarRenderMatch, memoTimestampMatch,
     memoEvolutionEventMatch: memoEvolutionEventMatch || (memoEvolutionLocalMatch && memoEvolutionFightMatch),
     memoHatchEventMatch: memoHatchEventMatch || memoHatchCurrentMatch,
     memoManagerVarMatch, memoDateMatch,
-    onlineGateMatch, realCareMatch, realPartiesMatch, realUnreachableMatch, realErrandsWaitMatch, realCounterMatch,
+    onlineGateMatch,
     duelReadyMatch, duelClassMatch, duelWhistleMatch, duelTrainerSetupMatch, duelClearMatch, duelBeginMatch,
     spawnOfMatch, vecCamMatch, ballThrowMatch, ballWheelMatch, ballIconMatch, useItemMatch, reviveUseGateMatch, takeHeldMatch,
     foragePartyMatch, cookMatch, evolveWaitMatch, momSuppliesMatch, moveRemindMatch, tradeEvoMatch,
     supBtnMatch, wsMarkWhereMatch, noticeFnMatch,
-    pcMoveMatch, heldAskMatch, pcHoldBoxMatch, pcMarkMatch, pcLockMatch, partyRenameMatch, pcBankInMatch, pcBankOutMatch,
+    pcBankInMatch, pcBankOutMatch,
     pcBankInReplacement: pcBankInReplacement && pcBankInReplacement !== pcBankInMatch?.[0],
     pcBankOutReplacement: pcBankOutReplacement && pcBankOutReplacement !== pcBankOutMatch?.[0],
-    pcStowMatch, pcUnstowMatch,
-    shopOnlineMatch, cartOnlineMatch, snackOnlineMatch, outbreakMatch, partySignHideMatch,
+    snackOnlineMatch, outbreakMatch, partySignHideMatch,
     evoOfferMatch, evoLoadMatch, evoCaptionMatch, partyActsMatch, partyEvolveClickMatch,
     orderResetMatch, orderIdleMatch, hkItemToastMatch, ballBackMatch, pcSwapMatch,
     treeLitIdMatch, treeVFootMatch, treeBatchCullMatch,
@@ -444,7 +422,7 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
   const renderCall = renderCallMatch[1];
   const vecVar = vecCamMatch[1];
   const camVar = vecCamMatch[2];
-  const netVar = realPartiesMatch[1];
+  const netVar = pcBankInMatch[1];
   const bagVar = takeHeldMatch[2];
   const menusVar = cookMatch[2];
   const settingsVar = supTabMatch?.[1] ?? hpOverUpdateMatch[3];
@@ -765,47 +743,11 @@ em.mark[data-tip-head]{cursor:help}\`;document.head.appendChild(s)})();` +
         replace: reviveUseGateMatch[0].replace(`?!1:!${reviveUseGateMatch[1]}.fights.on||`, `||!${reviveUseGateMatch[1]}.fights.on?!1:`),
         expected: 1,
       },
-      {
-        asset: "game.js",
-        find: "sendHeld(e){this.inChannel()&&this.send({t:`held`,on:e})}",
-        replace: "sendHeld(e){this.inChannel()&&this.send({t:`held-state`,on:e})}",
-        expected: 1,
-      },
       // Keep local wild spawns active whenever no channel can provide remote wild data.
       {
         asset: "game.js",
         find: onlineGateMatch[0],
-        replace: "playsOnline(){return this.cloud&&!this.touring}realPlaysOnline(){return this.playsOnline()}touring=!1;soloTour(e){e!==this.touring&&(this.touring=e,e?this.disconnect(`offline`):this.retryAt=0)}get onTour(){return this.touring}meansOnline(e=!1){return this.shared&&!!this.session&&this.retryAt!==1/0&&(e||!this.touring)}realOnline(e=!1){return this.meansOnline(e)}wildsDue(e){return this.touring?!0:this.realPlaysOnline()&&this.inChannel()?this.region!==e:!1}",
-        expected: 1,
-      },
-      {
-        asset: "game.js",
-        find: realCareMatch[0],
-        replace: realCareMatchFixed,
-        expected: 1,
-      },
-      {
-        asset: "game.js",
-        find: realPartiesMatch[0],
-        replace: realPartiesMatchFixed,
-        expected: 1,
-      },
-      {
-        asset: "game.js",
-        find: realUnreachableMatch[0],
-        replace: realUnreachableMatchFixed,
-        expected: 1,
-      },
-      {
-        asset: "game.js",
-        find: realErrandsWaitMatch[0],
-        replace: realErrandsWaitMatchFixed,
-        expected: 1,
-      },
-      {
-        asset: "game.js",
-        find: realCounterMatch[0],
-        replace: realCounterMatchFixed,
+        replace: "playsOnline(){return this.cloud&&!this.touring}touring=!1;soloTour(e){e!==this.touring&&(this.touring=e,e?this.disconnect(`offline`):this.retryAt=0)}get onTour(){return this.touring}meansOnline(e=!1){return this.shared&&!!this.session&&this.retryAt!==1/0&&(e||!this.touring)}wildsDue(e){return this.touring?!0:this.playsOnline()&&this.inChannel()?this.region!==e:!1}",
         expected: 1,
       },
       {
@@ -1007,47 +949,6 @@ em.mark[data-tip-head]{cursor:help}\`;document.head.appendChild(s)})();` +
         replace: "",
         expected: 1,
       }] : []),
-      // PC move: allow offline use without server sync
-      {
-        asset: "game.js",
-        // ask:e=>K.inChannel()?K.askPc({op:'move',moves:e}):null
-        // -> ask:()=>null  (local move logic already applied, no server sync needed)
-        find: pcMoveMatch[0],
-        replace: "ask:()=>null",
-        expected: 1,
-      },
-      // Held items, PC box held items, marks, locks, party rename, and item storage:
-      // force local execution instead of stubbed server pc ops.
-      {
-        asset: "game.js",
-        find: heldAskMatch[0],
-        replace: ",ask:()=>!1",
-        expected: 1,
-      },
-      {
-        asset: "game.js",
-        find: pcHoldBoxMatch[0],
-        replace: pcHoldBoxMatch[1],
-        expected: 1,
-      },
-      {
-        asset: "game.js",
-        find: pcMarkMatch[0],
-        replace: pcMarkMatch[1],
-        expected: 1,
-      },
-      {
-        asset: "game.js",
-        find: pcLockMatch[0],
-        replace: pcLockMatch[1],
-        expected: 1,
-      },
-      {
-        asset: "game.js",
-        find: partyRenameMatch[0],
-        replace: `return ${partyRenameMatch[1]}`,
-        expected: 1,
-      },
       {
         asset: "game.js",
         find: pcBankInMatch[0],
@@ -1058,31 +959,6 @@ em.mark[data-tip-head]{cursor:help}\`;document.head.appendChild(s)})();` +
         asset: "game.js",
         find: pcBankOutMatch[0],
         replace: pcBankOutReplacement,
-        expected: 1,
-      },
-      {
-        asset: "game.js",
-        find: pcStowMatch[0],
-        replace: `${pcStowMatch[1]}${pcStowMatch[3]}`,
-        expected: 1,
-      },
-      {
-        asset: "game.js",
-        find: pcUnstowMatch[0],
-        replace: pcUnstowMatch[1],
-        expected: 1,
-      },
-      // Shop & cart: run locally so stamps, gifts, and bonus items work without server mart logic
-      {
-        asset: "game.js",
-        find: shopOnlineMatch[0],
-        replace: shopOnlineMatch[0].replace("online:()=>e.online?.()??!1", "online:()=>!1"),
-        expected: 1,
-      },
-      {
-        asset: "game.js",
-        find: cartOnlineMatch[0],
-        replace: cartOnlineMatch[0].replace(`,online:${cartOnlineMatch[1]},`, ",online:()=>!1,"),
         expected: 1,
       },
       // Poké Snack: run locally so snacks attract wild Pokémon instead of waiting for server list/snack/gone

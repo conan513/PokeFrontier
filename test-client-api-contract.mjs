@@ -665,6 +665,41 @@ try {
     assert.equal(fetchedByChar.body.letters.length, 1);
     assert.equal(fetchedByChar.body.letters[0].text, "Char lookup hello!");
 
+    // Real PC settled ops (hold, nick, mark, lock, stow, unstow, move/release) + Mart ask/save sync + cross handoff
+    await request(`/api/save?char=${letterCharB.body.id}`, "PUT", {
+      slot: "MAIN",
+      data: {
+        progress: { money: 1000, bank: 0 },
+        bag: { oranBerry: 2, pokeBall: 1 },
+        party: [{ uid: "mon-1", national: 4, level: 5 }, { uid: "mon-2", national: 25, level: 5, item: "oranBerry" }],
+        box: [{ uid: "mon-3", national: 1, level: 5, pc: 0 }],
+      },
+    }, letterTokenB);
+    const beforePcLen = gameMsgs.length;
+    gameWsB.send(JSON.stringify({ t: "pc", id: "pc-1", op: "hold", uid: "mon-1", item: "oranBerry" }));
+    gameWsB.send(JSON.stringify({ t: "pc", id: "pc-2", op: "nick", uid: "mon-1", nick: "Blaze" }));
+    gameWsB.send(JSON.stringify({ t: "pc", id: "pc-3", op: "stow", item: "pokeBall", n: 1 }));
+    gameWsB.send(JSON.stringify({ t: "pc", id: "pc-4", op: "unstow", item: "pokeBall", n: 1 }));
+    gameWsB.send(JSON.stringify({ t: "pc", id: "pc-5", op: "move", moves: [{ uid: "mon-2", to: "gone" }] }));
+    gameWsB.send(JSON.stringify({ t: "mart", op: "buy", item: "pokeBall", n: 2, ask: 42 }));
+    gameWsB.send(JSON.stringify({ t: "mart", op: "buy", item: "pokeBall", n: 999, ask: 43 }));
+    gameWsB.send(JSON.stringify({ t: "cross", to: "world:cave-secret-bases" }));
+    await new Promise((r) => setTimeout(r, 150));
+    const syncMsgs = gameMsgs.slice(beforePcLen);
+    assert.ok(syncMsgs.some((m) => m.t === "settled" && m.why === "pc hold" && m.delta?.mons?.[0]?.item === "oranBerry" && m.delta?.items?.oranBerry === -1));
+    assert.ok(syncMsgs.some((m) => m.t === "settled" && m.why === "pc nick" && m.delta?.mons?.[0]?.nick === "Blaze"));
+    assert.ok(syncMsgs.some((m) => m.t === "settled" && m.why === "pc stow" && m.delta?.pc?.pokeBall === 1 && m.delta?.items?.pokeBall === -1));
+    assert.ok(syncMsgs.some((m) => m.t === "settled" && m.why === "pc unstow" && m.delta?.pc?.pokeBall === -1 && m.delta?.items?.pokeBall === 1));
+    assert.ok(syncMsgs.some((m) => m.t === "settled" && m.why === "pc move" && m.delta?.moves?.[0]?.to === "gone" && m.delta?.items?.oranBerry === 1));
+    assert.ok(syncMsgs.some((m) => m.t === "mart" && m.op === "bought" && m.ask === 42 && m.money === 200));
+    assert.ok(syncMsgs.some((m) => m.t === "mart" && m.op === "no" && m.why === "money" && m.ask === 43));
+    assert.ok(syncMsgs.some((m) => m.t === "hand" && m.to === "world:cave-secret-bases"));
+    const syncedSave = await request(`/api/save?char=${letterCharB.body.id}`, "GET", undefined, letterTokenB);
+    assert.equal(syncedSave.body.data.progress.money, 800);
+    assert.equal(syncedSave.body.data.bag.oranBerry, 2);
+    assert.equal(syncedSave.body.data.bag.pokeBall, 3);
+    assert.equal(syncedSave.body.data.party[0].nick, "Blaze");
+
     presB.close();
     gameWsB.close();
   }

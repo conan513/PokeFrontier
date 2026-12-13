@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
 import { WebSocket } from "ws";
-import { economy, stalls, gymState, itemSaleData, gameCornerData, wardrobeData, activeDigHits, regionDigSites, saveMap, charWardrobes } from "../state.js";
+import { economy, stalls, gymState, itemSaleData, gameCornerData, wardrobeData, activeDigHits, regionDigSites, saveMap, charWardrobes, saves } from "../state.js";
 import { getActiveDigSites, getDigSiteKind, pickDigLoot } from "../dig.js";
 
 function processEconomy(ctx, message) {
@@ -14,31 +14,68 @@ function processEconomy(ctx, message) {
 
       if (type === "mart") {
         const op = message.op;
-        const rev = message.rev ?? Date.now();
+        const askField = message.ask !== undefined ? { ask: message.ask } : {};
         if (op === "visit") {
           ws.send(JSON.stringify({
             t: "mart",
             ok: true,
             op: "seen",
             mart: message.mart ?? "",
-            rev,
+            rev: message.rev ?? Date.now(),
             ...(message.floor !== undefined ? { floor: message.floor } : {}),
             ...(message.slot !== undefined ? { slot: message.slot } : {}),
+            ...askField,
           }));
           return;
         }
 
+        const saveKey = `${charId}:MAIN`;
+        const save = saves.get(saveKey);
+        const persistMartSave = (moneyDelta, itemsDelta) => {
+          if (!save?.data) return message.rev ?? Date.now();
+          const data = structuredClone(save.data);
+          data.progress = data.progress && typeof data.progress === "object" ? data.progress : {};
+          const bag = data.bag && typeof data.bag === "object" && !Array.isArray(data.bag)
+            ? data.bag
+            : (data.items && typeof data.items === "object" && !Array.isArray(data.items) ? data.items : (data.bag = {}));
+          data.progress.money = Number(data.progress.money ?? 0) + moneyDelta;
+          for (const [itemId, qtyDelta] of Object.entries(itemsDelta)) {
+            const next = Number(bag[itemId] ?? 0) + Number(qtyDelta);
+            if (next <= 0) delete bag[itemId];
+            else bag[itemId] = next;
+          }
+          const nextRev = (save.rev ?? 0) + 1;
+          saves.set(saveKey, { ...save, data, rev: nextRev, savedAt: Date.now() });
+          saveMap("saves", saves);
+          return nextRev;
+        };
+        const getSavedBag = () => {
+          if (!save?.data) return null;
+          return save.data.bag && typeof save.data.bag === "object" && !Array.isArray(save.data.bag)
+            ? save.data.bag
+            : (save.data.items && typeof save.data.items === "object" && !Array.isArray(save.data.items) ? save.data.items : {});
+        };
+
         if (op === "buy") {
-          const qty = Math.max(1, Number(message.n ?? message.count ?? 1));
+          const qty = Math.max(1, Math.floor(Number(message.n ?? message.count ?? 1)));
           const itemInfo = itemSaleData[message.item];
           const unitPrice = itemInfo?.price ?? 100;
           const totalPrice = unitPrice * qty;
+          if (save?.data) {
+            const money = Number(save.data.progress?.money ?? 0);
+            if (!Number.isFinite(money) || money < totalPrice) {
+              ws.send(JSON.stringify({ t: "mart", ok: false, op: "no", why: "money", text: "You do not have enough money.", ...askField }));
+              return;
+            }
+          }
+          const itemsDelta = { [message.item]: qty };
+          const rev = persistMartSave(-totalPrice, itemsDelta);
           const settleId = "st_mart_buy_" + crypto.randomBytes(6).toString("hex");
           ws.send(JSON.stringify({
             t: "settled",
             id: settleId,
             why: "bought " + (itemInfo?.name ?? message.item),
-            delta: { money: -totalPrice, items: { [message.item]: qty } },
+            delta: { money: -totalPrice, items: itemsDelta },
             rev,
             quiet: true,
           }));
@@ -55,21 +92,29 @@ function processEconomy(ctx, message) {
             gifts: Array.isArray(message.gifts) ? message.gifts : [],
             ...(message.stamp ? { stamp: message.stamp } : {}),
             ...(message.bonus ? { bonus: message.bonus } : {}),
+            ...askField,
           }));
           return;
         }
 
         if (op === "sell") {
-          const qty = Math.max(1, Number(message.n ?? message.count ?? 1));
+          const qty = Math.max(1, Math.floor(Number(message.n ?? message.count ?? 1)));
+          const savedBag = getSavedBag();
+          if (savedBag && Number(savedBag[message.item] ?? 0) < qty) {
+            ws.send(JSON.stringify({ t: "mart", ok: false, op: "no", why: "moved", text: "You do not have enough of that item.", ...askField }));
+            return;
+          }
           const itemInfo = itemSaleData[message.item];
           const unitPrice = itemInfo?.price ? Math.floor(itemInfo.price / 2) : 50;
           const totalMoney = Number.isFinite(Number(message.money)) ? Number(message.money) : (unitPrice * qty);
+          const itemsDelta = { [message.item]: -qty };
+          const rev = persistMartSave(totalMoney, itemsDelta);
           const settleId = "st_mart_sell_" + crypto.randomBytes(6).toString("hex");
           ws.send(JSON.stringify({
             t: "settled",
             id: settleId,
             why: "sold " + (itemInfo?.name ?? message.item),
-            delta: { money: totalMoney, items: { [message.item]: -qty } },
+            delta: { money: totalMoney, items: itemsDelta },
             rev,
             quiet: true,
           }));
@@ -83,6 +128,7 @@ function processEconomy(ctx, message) {
             count: qty,
             money: totalMoney,
             rev,
+            ...askField,
           }));
           return;
         }
@@ -103,12 +149,20 @@ function processEconomy(ctx, message) {
               it = String(line);
               count = 1;
             }
-            count = Math.max(1, count);
+            count = Math.max(1, Math.floor(count));
             const unitPrice = itemSaleData[it]?.price ?? 100;
             cartTotal += unitPrice * count;
             itemsAdded[it] = (itemsAdded[it] ?? 0) + count;
             return [it, count];
           });
+          if (save?.data) {
+            const money = Number(save.data.progress?.money ?? 0);
+            if (!Number.isFinite(money) || money < cartTotal) {
+              ws.send(JSON.stringify({ t: "mart", ok: false, op: "no", why: "money", text: "You do not have enough money.", ...askField }));
+              return;
+            }
+          }
+          const rev = persistMartSave(-cartTotal, itemsAdded);
           const settleId = "st_mart_cart_" + crypto.randomBytes(6).toString("hex");
           ws.send(JSON.stringify({
             t: "settled",
@@ -127,6 +181,7 @@ function processEconomy(ctx, message) {
             rev,
             gifts: Array.isArray(message.gifts) ? message.gifts : [],
             stamp: message.stamp ?? null,
+            ...askField,
           }));
           return;
         }
@@ -138,8 +193,9 @@ function processEconomy(ctx, message) {
           t: "mart",
           ok: true,
           money: Number.isFinite(Number(message.money)) ? Number(message.money) : 0,
-          rev,
+          rev: message.rev ?? Date.now(),
           ...message,
+          ...askField,
         }));
         return;
       }

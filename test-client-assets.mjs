@@ -302,9 +302,11 @@ assert.ok(!legacyGameAsset.includes("syncLegacyPartyWilds"));
 assert.ok(!legacyGameAsset.includes("legacyPartyWildIds"));
 assert.ok(!legacyGameAsset.includes("op:`positions`"));
 assert.ok(!legacyGameAsset.includes("e.auto){let n=B.party.find"));
-assert.match(legacyGameAsset, /sendHeld\(e\)\{this\.inChannel\(\)&&this\.send\(\{t:`held-state`,on:e\}\)\}/);
-assert.ok(!legacyGameAsset.includes("sendPc({op:`hold`"));
-assert.match(legacyGameAsset, /signedIn:\(\)=>[\w$]+\.meansOnline\(\),[^}]*,ask:\(\)=>!1,/);
+assert.match(legacyGameAsset, /sendHeld\(e\)\{this\.inChannel\(\)&&this\.send\(\{t:`held`,on:e\}\)\}/);
+assert.ok(legacyGameAsset.includes("sendPc({op:`hold`"));
+assert.ok(legacyGameAsset.includes("sendPc({op:`nick`"));
+assert.ok(legacyGameAsset.includes("sendPc({op:`stow`"));
+assert.ok(legacyGameAsset.includes("sendMart({op:`cart`"));
 assert.ok(!legacySettingsAsset.includes("hpBars"));
 assert.ok(!legacySettingsAsset.includes("foeHpBar"));
 assert.ok(legacySettingsAsset.includes("battleHpBars:{"));
@@ -319,13 +321,13 @@ assert.ok(wildsDueMatch, "The client should define local wild-spawn gating");
 const wildsDue = new Function(`return function(e){${wildsDueMatch[1]}}`)();
 assert.equal(wildsDue.call({
   touring: false,
-  realPlaysOnline: () => true,
+  playsOnline: () => true,
   inChannel: () => false,
   region: "world:kanto",
 }, "world:kanto"), false, "local wild spawns should not wait for server data while disconnected");
 assert.equal(wildsDue.call({
   touring: false,
-  realPlaysOnline: () => true,
+  playsOnline: () => true,
   inChannel: () => true,
   region: "world:kanto",
 }, "world:kanto"), false, "the connected world should use client-local wild spawns");

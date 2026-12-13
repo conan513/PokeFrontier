@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
@@ -1056,84 +1057,191 @@ function processBattle(ctx, message) {
     }
     const key = `${charId}:MAIN`;
     const save = saves.get(key);
-    if (save?.data) {
-      const data = structuredClone(save.data);
-      let mutated = false;
-      const findMon = (uid) => {
-        for (const listKey of ["party", "box"]) {
-          const arr = Array.isArray(data[listKey]) ? data[listKey] : [];
-          const idx = arr.findIndex((m) => m?.uid === uid);
-          if (idx >= 0) return { listKey, arr, idx };
+    const sendPcOk = (rev, extra = {}) => {
+      ws.send(JSON.stringify({
+        t: "pc",
+        ok: true,
+        op: message.op,
+        ...(message.id !== undefined ? { id: message.id } : {}),
+        rev,
+        ...(message.box !== undefined ? { box: message.box } : {}),
+        ...(message.slot !== undefined ? { slot: message.slot } : {}),
+        ...extra,
+      }));
+    };
+    if (!save?.data) {
+      sendPcOk(Date.now());
+      return;
+    }
+
+    const data = structuredClone(save.data);
+    const bag = data.bag && typeof data.bag === "object" && !Array.isArray(data.bag)
+      ? data.bag
+      : (data.items && typeof data.items === "object" && !Array.isArray(data.items) ? data.items : (data.bag = {}));
+    data.pcItems = data.pcItems && typeof data.pcItems === "object" && !Array.isArray(data.pcItems) ? data.pcItems : {};
+    let mutated = false;
+    const delta = {};
+    const findMon = (uid) => {
+      for (const listKey of ["party", "box"]) {
+        const arr = Array.isArray(data[listKey]) ? data[listKey] : [];
+        const idx = arr.findIndex((m) => m?.uid === uid);
+        if (idx >= 0) return { listKey, arr, idx };
+      }
+      return null;
+    };
+
+    if (message.op === "hold" && message.uid) {
+      const found = findMon(message.uid);
+      if (!found) { refusePc(ws, message, "missing", "That Pokémon could not be found."); return; }
+      const mon = found.arr[found.idx];
+      const prevItem = typeof mon.item === "string" ? mon.item : "";
+      const nextItem = typeof message.item === "string" ? message.item : "";
+      if (prevItem !== nextItem) {
+        if (nextItem && Number(bag[nextItem] ?? 0) < 1) {
+          refusePc(ws, message, "item", "You do not have that item.");
+          return;
         }
-        return null;
-      };
-      if (message.op === "hold" && message.uid) {
-        const found = findMon(message.uid);
-        if (found) {
-          if (message.item) found.arr[found.idx].item = String(message.item);
-          else delete found.arr[found.idx].item;
-          mutated = true;
+        const itemsDelta = {};
+        if (prevItem) {
+          bag[prevItem] = Number(bag[prevItem] ?? 0) + 1;
+          itemsDelta[prevItem] = (itemsDelta[prevItem] ?? 0) + 1;
         }
-      } else if (message.op === "mark" && message.uid) {
-        const found = findMon(message.uid);
-        if (found) {
-          found.arr[found.idx].marks = message.marks;
-          mutated = true;
+        if (nextItem) {
+          bag[nextItem] = Number(bag[nextItem] ?? 0) - 1;
+          if (bag[nextItem] <= 0) delete bag[nextItem];
+          itemsDelta[nextItem] = (itemsDelta[nextItem] ?? 0) - 1;
+          mon.item = nextItem;
+        } else {
+          delete mon.item;
         }
-      } else if (message.op === "lock" && message.uid) {
-        const found = findMon(message.uid);
-        if (found) {
-          found.arr[found.idx].locked = !!message.on;
-          mutated = true;
-        }
-      } else if (message.op === "stow" && message.item && Number(message.n) > 0) {
-        const n = Math.floor(Number(message.n));
-        data.items = data.items && typeof data.items === "object" ? data.items : {};
-        data.pcItems = data.pcItems && typeof data.pcItems === "object" ? data.pcItems : {};
-        const have = Number(data.items[message.item] ?? 0);
-        if (have >= n) {
-          data.items[message.item] = have - n;
-          if (data.items[message.item] <= 0) delete data.items[message.item];
-          data.pcItems[message.item] = Number(data.pcItems[message.item] ?? 0) + n;
-          mutated = true;
-        }
-      } else if (message.op === "unstow" && message.item && Number(message.n) > 0) {
-        const n = Math.floor(Number(message.n));
-        data.items = data.items && typeof data.items === "object" ? data.items : {};
-        data.pcItems = data.pcItems && typeof data.pcItems === "object" ? data.pcItems : {};
-        const have = Number(data.pcItems[message.item] ?? 0);
-        if (have >= n) {
-          data.pcItems[message.item] = have - n;
-          if (data.pcItems[message.item] <= 0) delete data.pcItems[message.item];
-          data.items[message.item] = Number(data.items[message.item] ?? 0) + n;
-          mutated = true;
-        }
-      } else if (message.op === "move" && Array.isArray(message.moves)) {
-        data.party = Array.isArray(data.party) ? data.party : [];
-        data.box = Array.isArray(data.box) ? data.box : [];
-        for (const mv of message.moves) {
-          if (!mv?.uid) continue;
-          const found = findMon(mv.uid);
-          if (!found) continue;
+        delta.mons = [{ uid: String(message.uid), item: nextItem }];
+        if (Object.keys(itemsDelta).length) delta.items = itemsDelta;
+        mutated = true;
+      }
+    } else if (message.op === "nick" && message.uid) {
+      const found = findMon(message.uid);
+      if (!found) { refusePc(ws, message, "missing", "That Pokémon could not be found."); return; }
+      const nick = typeof message.nick === "string" ? message.nick.trim().slice(0, 24) : "";
+      if (nick) found.arr[found.idx].nick = nick;
+      else delete found.arr[found.idx].nick;
+      delta.mons = [{ uid: String(message.uid), nick }];
+      mutated = true;
+    } else if (message.op === "mark" && message.uid) {
+      const found = findMon(message.uid);
+      if (!found) { refusePc(ws, message, "missing", "That Pokémon could not be found."); return; }
+      const marks = message.marks ? message.marks : 0;
+      if (marks) found.arr[found.idx].marks = marks;
+      else delete found.arr[found.idx].marks;
+      delta.mons = [{ uid: String(message.uid), marks }];
+      mutated = true;
+    } else if (message.op === "lock" && message.uid) {
+      const found = findMon(message.uid);
+      if (!found) { refusePc(ws, message, "missing", "That Pokémon could not be found."); return; }
+      const locked = !!message.on;
+      if (locked) found.arr[found.idx].locked = true;
+      else delete found.arr[found.idx].locked;
+      delta.mons = [{ uid: String(message.uid), locked }];
+      mutated = true;
+    } else if (message.op === "stow" && message.item && Number(message.n) > 0) {
+      const item = String(message.item);
+      const n = Math.floor(Number(message.n));
+      const have = Number(bag[item] ?? 0);
+      if (!Number.isSafeInteger(n) || n <= 0 || have < n) {
+        refusePc(ws, message, "stow", "You do not have enough of that item.");
+        return;
+      }
+      bag[item] = have - n;
+      if (bag[item] <= 0) delete bag[item];
+      data.pcItems[item] = Number(data.pcItems[item] ?? 0) + n;
+      delta.items = { [item]: -n };
+      delta.pc = { [item]: n };
+      mutated = true;
+    } else if (message.op === "unstow" && message.item && Number(message.n) > 0) {
+      const item = String(message.item);
+      const n = Math.floor(Number(message.n));
+      const have = Number(data.pcItems[item] ?? 0);
+      if (!Number.isSafeInteger(n) || n <= 0 || have < n) {
+        refusePc(ws, message, "unstow", "Not enough stored in the PC.");
+        return;
+      }
+      data.pcItems[item] = have - n;
+      if (data.pcItems[item] <= 0) delete data.pcItems[item];
+      bag[item] = Number(bag[item] ?? 0) + n;
+      delta.items = { [item]: n };
+      delta.pc = { [item]: -n };
+      mutated = true;
+    } else if (message.op === "move" && Array.isArray(message.moves)) {
+      data.party = Array.isArray(data.party) ? data.party : [];
+      data.box = Array.isArray(data.box) ? data.box : [];
+      const orderedMoves = [
+        ...message.moves.filter((mv) => mv?.to === "gone"),
+        ...message.moves.filter((mv) => mv?.to === "box"),
+        ...message.moves.filter((mv) => mv?.to !== "gone" && mv?.to !== "box"),
+      ];
+      const appliedMoves = [];
+      const returnedItems = {};
+      for (const mv of orderedMoves) {
+        if (!mv?.uid) continue;
+        const found = findMon(mv.uid);
+        if (!found) continue;
+        if (mv.to === "gone") {
+          if (found.arr[found.idx]?.locked) {
+            refusePc(ws, message, "locked", "A locked Pokémon cannot be released.");
+            return;
+          }
           const [mon] = found.arr.splice(found.idx, 1);
-          if (mv.to === "party" && data.party.length < 6) data.party.push(mon);
-          else data.box.push(mon);
-          mutated = true;
+          if (mon && mon.egg === undefined && typeof mon.item === "string" && mon.item) {
+            bag[mon.item] = Number(bag[mon.item] ?? 0) + 1;
+            returnedItems[mon.item] = (returnedItems[mon.item] ?? 0) + 1;
+          }
+          appliedMoves.push(mv);
+        } else if (mv.to === "party") {
+          if (found.listKey === "party") {
+            const [mon] = found.arr.splice(found.idx, 1);
+            const at = Number.isInteger(mv.at) ? Math.max(0, Math.min(data.party.length, mv.at)) : data.party.length;
+            data.party.splice(at, 0, mon);
+            appliedMoves.push(mv);
+          } else if (data.party.length < 6) {
+            const [mon] = found.arr.splice(found.idx, 1);
+            delete mon.pc;
+            const at = Number.isInteger(mv.at) ? Math.max(0, Math.min(data.party.length, mv.at)) : data.party.length;
+            data.party.splice(at, 0, mon);
+            appliedMoves.push(mv);
+          }
+        } else if (mv.to === "box") {
+          const [mon] = found.arr.splice(found.idx, 1);
+          if (Number.isInteger(mv.pc) && mv.pc >= 0) mon.pc = mv.pc;
+          data.box.push(mon);
+          appliedMoves.push(mv);
         }
       }
-      if (mutated) {
-        saves.set(key, { ...save, data, savedAt: Date.now() });
-        saveMap("saves", saves);
+      if (data.party.length === 0) {
+        refusePc(ws, message, "last", "Your party needs at least one Pokémon.");
+        return;
+      }
+      if (appliedMoves.length > 0) {
+        delta.moves = message.moves;
+        if (Object.keys(returnedItems).length) delta.items = returnedItems;
+        mutated = true;
       }
     }
-    ws.send(JSON.stringify({
-      t: "pc",
-      ok: true,
-      op: message.op,
-      rev: save?.rev ?? Date.now(),
-      ...(message.box !== undefined ? { box: message.box } : {}),
-      ...(message.slot !== undefined ? { slot: message.slot } : {}),
-    }));
+
+    if (mutated) {
+      const rev = (save.rev ?? 0) + 1;
+      saves.set(key, { ...save, data, rev, savedAt: Date.now() });
+      saveMap("saves", saves);
+      const settlement = {
+        id: `pc:${message.op}:${message.id || crypto.randomBytes(6).toString("hex")}`,
+        why: `pc ${message.op}`,
+        delta,
+        rev,
+        quiet: true,
+      };
+      ws.send(JSON.stringify({ t: "settled", ...settlement }));
+      sendPcOk(rev);
+      return;
+    }
+    sendPcOk(save.rev ?? Date.now());
     return;
   }
 

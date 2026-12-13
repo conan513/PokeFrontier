@@ -233,44 +233,8 @@
 		},
 		{
 			"asset": "game.js",
-			"find": "sendHeld(e){this.inChannel()&&this.send({t:`held`,on:e})}",
-			"replace": "sendHeld(e){this.inChannel()&&this.send({t:`held-state`,on:e})}",
-			"expected": 1
-		},
-		{
-			"asset": "game.js",
 			"find": "playsOnline(){return this.cloud&&!this.touring}touring=!1;soloTour(e){e!==this.touring&&(this.touring=e,e?this.disconnect(`offline`):(this.retryAt=0,this.ui.refresh()))}get onTour(){return this.touring}meansOnline(e=!1){return this.shared&&!!this.session&&this.retryAt!==1/0&&(e||!this.touring)}wildsDue(e){return this.touring?!0:this.playsOnline()}",
-			"replace": "playsOnline(){return this.cloud&&!this.touring}realPlaysOnline(){return this.playsOnline()}touring=!1;soloTour(e){e!==this.touring&&(this.touring=e,e?this.disconnect(`offline`):this.retryAt=0)}get onTour(){return this.touring}meansOnline(e=!1){return this.shared&&!!this.session&&this.retryAt!==1/0&&(e||!this.touring)}realOnline(e=!1){return this.meansOnline(e)}wildsDue(e){return this.touring?!0:this.realPlaysOnline()&&this.inChannel()?this.region!==e:!1}",
-			"expected": 1
-		},
-		{
-			"asset": "game.js",
-			"find": "this.playsOnline()?Promise.resolve({why:`away`,text:this.meansOnline()?A(`main.reconnecting`",
-			"replace": "this.playsOnline()?Promise.resolve({why:`away`,text:this.realOnline()?A(`main.reconnecting`",
-			"expected": 1
-		},
-		{
-			"asset": "game.js",
-			"find": "parties:()=>G.meansOnline()?fgt??=new N1e(hgt()):null",
-			"replace": "parties:()=>G.realOnline()?fgt??=new N1e(hgt()):null",
-			"expected": 1
-		},
-		{
-			"asset": "game.js",
-			"find": "qK=()=>!G.meansOnline()||G.inChannel()?!1:(KK(),!0)",
-			"replace": "qK=()=>!G.realOnline()||G.inChannel()?!1:(KK(),!0)",
-			"expected": 1
-		},
-		{
-			"asset": "game.js",
-			"find": "errandsWait:()=>!G.inChannel()&&G.meansOnline()",
-			"replace": "errandsWait:()=>!G.inChannel()&&G.realOnline()",
-			"expected": 1
-		},
-		{
-			"asset": "game.js",
-			"find": "l6=()=>E3()?G.meansOnline()?A(`main.reconnecting`,`Reconnecting to the server… try again in a moment.`):A(`main.counterOffline`",
-			"replace": "l6=()=>E3()?G.realOnline()?A(`main.reconnecting`,`Reconnecting to the server… try again in a moment.`):A(`main.counterOffline`",
+			"replace": "playsOnline(){return this.cloud&&!this.touring}touring=!1;soloTour(e){e!==this.touring&&(this.touring=e,e?this.disconnect(`offline`):this.retryAt=0)}get onTour(){return this.touring}meansOnline(e=!1){return this.shared&&!!this.session&&this.retryAt!==1/0&&(e||!this.touring)}wildsDue(e){return this.touring?!0:this.playsOnline()&&this.inChannel()?this.region!==e:!1}",
 			"expected": 1
 		},
 		{
@@ -461,42 +425,6 @@
 		},
 		{
 			"asset": "game.js",
-			"find": "ask:e=>G.inChannel()?G.askPc({op:`move`,moves:e}):null",
-			"replace": "ask:()=>null",
-			"expected": 1
-		},
-		{
-			"asset": "game.js",
-			"find": ",ask:(e,t)=>{let n=r1()[R.party.indexOf(e)]?.uid;return WK()?n?E3()?A(`main.reconnecting`,`Reconnecting to the server… try again in a moment.`):(G.sendPc({op:`hold`,uid:n,item:t}),!0):A(`main.heldWait`,`One moment: that Pokémon is still being saved. Try again shortly.`):!1}",
-			"replace": ",ask:()=>!1",
-			"expected": 1
-		},
-		{
-			"asset": "game.js",
-			"find": "let a=G$[t];if(!a||a.egg!==void 0)return r;if((a.item??``)===n)return null;if(WK())return a.uid?l6()||G.pcBusy()?l6()??A(`main.moveOnItsWay`,`The last move is still settling: one moment.`):(G.sendPc({op:`hold`,uid:a.uid,item:n}),null):A(`main.heldWait`,`One moment: that Pokémon is still being saved. Try again shortly.`);",
-			"replace": "let a=G$[t];if(!a||a.egg!==void 0)return r;if((a.item??``)===n)return null;",
-			"expected": 1
-		},
-		{
-			"asset": "game.js",
-			"find": "function dbt(e,t){if(WK())return l6()||G.pcBusy()?l6()??A(`main.moveOnItsWay`,`The last move is still settling: one moment.`):(G.sendPc({op:`mark`,uid:e,marks:t}),null);",
-			"replace": "function dbt(e,t){",
-			"expected": 1
-		},
-		{
-			"asset": "game.js",
-			"find": "function fbt(e,t){if(WK())return l6()||G.pcBusy()?l6()??A(`main.moveOnItsWay`,`The last move is still settling: one moment.`):(G.sendPc({op:`lock`,uid:e,on:t}),null);",
-			"replace": "function fbt(e,t){",
-			"expected": 1
-		},
-		{
-			"asset": "game.js",
-			"find": "return WK()?ubt(e1.of(e),r):(r?R.nick.set(e,r):R.nick.delete(e),G7(),u1(),null)",
-			"replace": "return r?R.nick.set(e,r):R.nick.delete(e),G7(),u1(),null",
-			"expected": 1
-		},
-		{
-			"asset": "game.js",
 			"find": "if(G.inChannel())return G.pcBusy()?(t?.(A(`main.moveOnItsWay`,`The last move is still settling: one moment.`),0),0):(G.sendPc({op:`bank`,n:r},e=>t?.(e,e?0:r)),r);let a=n.bankIn(r)",
 			"replace": "if(G.inChannel())return G.pcBusy()?(t?.(A(`main.moveOnItsWay`,`The last move is still settling: one moment.`),0),0):(G.commit().then(o=>o===null?t?.(A(`works.noSave`,`Your game could not save just now: try again.`),0):G.sendPc({op:`bank`,n:r,rev:o},e=>t?.(e,e?0:r))),r);let a=n.bankIn(r)",
 			"expected": 1
@@ -505,30 +433,6 @@
 			"asset": "game.js",
 			"find": "if(G.inChannel())return G.pcBusy()?(t?.(A(`main.moveOnItsWay`,`The last move is still settling: one moment.`),0),0):(G.sendPc({op:`unbank`,n:r},e=>t?.(e,e?0:r)),r);let a=n.bankOut(r)",
 			"replace": "if(G.inChannel())return G.pcBusy()?(t?.(A(`main.moveOnItsWay`,`The last move is still settling: one moment.`),0),0):(G.commit().then(o=>o===null?t?.(A(`works.noSave`,`Your game could not save just now: try again.`),0):G.sendPc({op:`unbank`,n:r,rev:o},e=>t?.(e,e?0:r))),r);let a=n.bankOut(r)",
-			"expected": 1
-		},
-		{
-			"asset": "game.js",
-			"find": "l6()?!1:n>0&&G.inChannel()?!G.pcBusy()&&(G.sendPc({op:`stow`,item:e,n}),!0):n<=0||!H.stow(e,n)?!1:",
-			"replace": "l6()?!1:n<=0||!H.stow(e,n)?!1:",
-			"expected": 1
-		},
-		{
-			"asset": "game.js",
-			"find": "l6()?!1:G.inChannel()?!G.pcBusy()&&(G.sendPc({op:`unstow`,item:e,n:r}),!0):",
-			"replace": "l6()?!1:",
-			"expected": 1
-		},
-		{
-			"asset": "game.js",
-			"find": "online:()=>e.online?.()??!1,commit:()=>e.commit?.()??Promise.resolve(null),sendMart:(t,n)=>e.sendMart?.(t,n)",
-			"replace": "online:()=>!1,commit:()=>e.commit?.()??Promise.resolve(null),sendMart:(t,n)=>e.sendMart?.(t,n)",
-			"expected": 1
-		},
-		{
-			"asset": "game.js",
-			"find": "perks:(e,t,n)=>lx($he(gd[e],Z.progress,H,t,n),gd[e]),sound:e=>{e===`no`?fY(null):I(F.select)||P.blip()},online:WK,checkout:(e,t)=>nut(e,t)",
-			"replace": "perks:(e,t,n)=>lx($he(gd[e],Z.progress,H,t,n),gd[e]),sound:e=>{e===`no`?fY(null):I(F.select)||P.blip()},online:()=>!1,checkout:(e,t)=>nut(e,t)",
 			"expected": 1
 		},
 		{
