@@ -12556,6 +12556,21 @@
      "max": 40
     }
    ]
+  },
+  {
+   "at": [
+    545,
+    440
+   ],
+   "r": 8,
+   "groups": 2,
+   "species": [
+    {
+     "national": 235,
+     "min": 40,
+     "max": 44
+    }
+   ]
   }
  ],
  "discoveries": [

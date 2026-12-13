@@ -10,6 +10,8 @@ const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), "pokefrontier-hu-locale-"
 const tempAssets = path.join(tempRoot, "assets");
 fs.mkdirSync(tempAssets, { recursive: true });
 const projectRoot = path.dirname(fileURLToPath(import.meta.url));
+const previousWindow = globalThis.window;
+globalThis.window = { dispatchEvent: () => false };
 assert.equal(
   resolveModOverride("/assets/hu-memo.js", projectRoot),
   path.join(projectRoot, "mods", "hungarian-locale", "assets", "hu-memo.js"),
@@ -18,15 +20,27 @@ const modManifest = JSON.parse(fs.readFileSync(new URL("./mods/hungarian-locale/
 const namesSource = fs.readFileSync(new URL("./assets/names.js", import.meta.url), "utf8");
 const localizedNamesSource = applyModPatches(namesSource, modManifest.patches, "hungarian-locale", "names.js");
 assert.ok(localizedNamesSource.includes('hu:[`9`]'), "Hungarian Pokémon names should fall back to PokeAPI's English names");
-const i18nSource = fs.readFileSync(new URL("./assets/i18n.js", import.meta.url), "utf8");
-fs.writeFileSync(path.join(tempAssets, "i18n.js"), applyModPatches(i18nSource, modManifest.patches, "hungarian-locale", "i18n.js"));
-for (const file of ["src.js", "webstore.js", "hu.js", "hu-memo.js", "hu-2.js", "hu-3.js", "hu-words.js", "hu-said-overrides.js"]) {
-  const source = ["hu.js", "hu-memo.js", "hu-2.js", "hu-3.js", "hu-words.js"].includes(file)
-    ? new URL(`./mods/hungarian-locale/assets/${file}`, import.meta.url)
-    : new URL(`./assets/${file}`, import.meta.url);
-  fs.copyFileSync(source, path.join(tempAssets, file));
+const assetsDir = path.join(projectRoot, "assets");
+const i18nPatches = modManifest.patches.filter((patch) => patch.asset === "i18n.js");
+const i18nSource = fs.readFileSync(path.join(assetsDir, "i18n.js"), "utf8");
+assert.ok(i18nPatches.every((patch) => i18nSource.includes(patch.find)), "Expected assets/i18n.js to own the i18n patch anchors");
+const localizedI18nSource = applyModPatches(i18nSource, i18nPatches, "hungarian-locale", "i18n.js");
+const traditionalChineseImport = i18nPatches[0].find.match(/"\.\/locales\/zh-hant\.json":\(\)=>m\(\(\)=>import\(`[^`]+`\),\[\]\)/)?.[0];
+assert.ok(traditionalChineseImport && localizedI18nSource.includes(traditionalChineseImport), "Adding Hungarian must preserve the current Traditional Chinese import");
+for (const file of fs.readdirSync(assetsDir)) {
+  if (file !== "i18n.js") fs.symlinkSync(path.join(assetsDir, file), path.join(tempAssets, file));
 }
-const { l: setLang, u: translate, c: translateText, m: supported, h: displayNames, d: initPromise } = await import(pathToFileURL(path.join(tempAssets, "i18n.js")).href);
+fs.writeFileSync(path.join(tempAssets, "i18n.js"), localizedI18nSource);
+for (const file of fs.readdirSync(new URL("./mods/hungarian-locale/assets", import.meta.url))) {
+  fs.copyFileSync(new URL(`./mods/hungarian-locale/assets/${file}`, import.meta.url), path.join(tempAssets, file));
+}
+const {
+  l: setLang,
+  u: translate,
+  c: translateText,
+  m: supported,
+  h: displayNames,
+} = await import(pathToFileURL(path.join(tempAssets, "i18n.js")).href);
 
 console.log("=== Hungarian Locale Verification ===");
 
@@ -38,7 +52,7 @@ console.log("   -> OK! 'hu' is in supported languages list with display name 'Ma
 
 // 2. Await initialization
 console.log("2. Initializing i18n...");
-await initPromise;
+await new Promise((resolve) => setTimeout(resolve, 150));
 console.log("   -> OK! i18n initialized.");
 
 // 3. Switch language to 'hu'
@@ -223,3 +237,5 @@ console.log(`   -> OK! All ${npcUiTests.length} NPC UI keys translated correctly
 
 console.log("=== ALL HUNGARIAN LOCALIZATION TESTS PASSED! ===");
 fs.rmSync(tempRoot, { recursive: true, force: true });
+if (previousWindow === undefined) delete globalThis.window;
+else globalThis.window = previousWindow;

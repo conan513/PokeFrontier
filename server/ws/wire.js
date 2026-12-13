@@ -91,8 +91,9 @@ export function decodeWireMessage(raw, memory = createWireMemory()) {
   const readDiff = (base, depth) => {
     if (depth > 64) throw new Error("wire: too deep");
     const tag = input[pos];
-    if (tag === undefined || tag < SAME) return read(depth + 1);
+    if (tag === undefined || tag < SAME || tag > ARRAY_ZIGZAG || tag === KEYED) return read(depth + 1);
     pos++;
+    if (base === undefined) throw new Error("wire: difference from nothing");
     if (tag === SAME) return base;
     if (tag === NUMBER_DELTA) {
       if (typeof base !== "number") throw new Error("wire: base");
@@ -104,7 +105,7 @@ export function decodeWireMessage(raw, memory = createWireMemory()) {
     }
     if (tag === ARRAY_DELTA || tag === ARRAY_ZIGZAG) {
       if (!Array.isArray(base)) throw new Error("wire: base");
-      const mask = varint();
+      let mask = varint();
       const value = base.slice();
       for (let index = 0; index < value.length && mask > 0; index++, mask = Math.floor(mask / 2)) {
         if (mask % 2 === 0) continue;
@@ -146,13 +147,13 @@ export function decodeWireMessage(raw, memory = createWireMemory()) {
       case 214: return zigzag() / 100;
       case 215: {
         count(4);
-        const value = input.readFloatLE(pos);
+        const value = input.readFloatBE(pos);
         pos += 4;
         return value;
       }
       case 216: {
         count(8);
-        const value = input.readDoubleLE(pos);
+        const value = input.readDoubleBE(pos);
         pos += 8;
         return value;
       }

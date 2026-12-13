@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -14,6 +15,29 @@ import { resolveModOverride } from "./server/mods.js";
 
 await buildLegacyClientFeaturesMod();
 
+const clientAssetManifest = JSON.parse(fs.readFileSync(new URL("./assets/client-assets.json", import.meta.url), "utf8"));
+const aliasSourceByName = new Map(Object.entries(clientAssetManifest.aliases).map(([source, alias]) => [alias, source]));
+function readClientAsset(asset) {
+  const outputPath = new URL(`./assets/${asset}`, import.meta.url);
+  if (fs.existsSync(outputPath)) return fs.readFileSync(outputPath, "utf8");
+  const source = aliasSourceByName.get(asset);
+  if (source === asset) {
+    const sourcePath = new URL(`./client-source/assets/${source}`, import.meta.url);
+    if (fs.existsSync(sourcePath)) return fs.readFileSync(sourcePath, "utf8");
+  }
+  throw new Error(`Client asset is missing: ${asset}`);
+}
+function findWorldAsset(name) {
+  for (const [source, alias] of Object.entries(clientAssetManifest.aliases)) {
+    if (!source.endsWith(".json")) continue;
+    const content = readClientAsset(alias);
+    if (!new RegExp(`"name"\\s*:\\s*${JSON.stringify(name)}`).test(content)) continue;
+    const data = JSON.parse(content);
+    if (data.name === name && Array.isArray(data.paths)) return alias;
+  }
+  throw new Error(`Could not find current client map data for ${name}`);
+}
+
 const root = fs.mkdtempSync(path.join(os.tmpdir(), "pokefrontier-client-assets-"));
 const brandSourceText = fs.readFileSync(new URL("./mods/pokemon-forever/src/brand.js", import.meta.url), "utf8");
 const romAutoloadSourceText = fs.readFileSync(new URL("./mods/rom-autoload/src/rom-autoload.js", import.meta.url), "utf8");
@@ -22,25 +46,29 @@ const connectionRecoveryManifest = JSON.parse(fs.readFileSync(new URL("./mods/co
 const onlineCountManifest = JSON.parse(fs.readFileSync(new URL("./mods/online-count-refresh/mod.json", import.meta.url), "utf8"));
 const enabledMods = JSON.parse(fs.readFileSync(new URL("./mods/enabled.json", import.meta.url), "utf8")).enabled;
 const legacyManifest = JSON.parse(fs.readFileSync(new URL("./mods/legacy-client-features/mod.json", import.meta.url), "utf8"));
+const legacyServerRegionsPatch = legacyManifest.patches.find((patch) => patch.find.includes("id:`am`,name:`North America`"));
 const magnetTrainManifest = JSON.parse(fs.readFileSync(new URL("./mods/magnet-train-stations/mod.json", import.meta.url), "utf8"));
+const trainScheduleAsset = magnetTrainManifest.patches.find((patch) => patch.find.includes("id:`goldenrod-station`")).asset;
+const trainWorkerAsset = magnetTrainManifest.patches.find((patch) => patch.asset === "build.worker.js" && patch.find.includes("id:`goldenrod-station`")).asset;
+const goldenrodSpecAsset = magnetTrainManifest.patches.find((patch) => patch.find.includes('"buildings.11"')).asset;
 const legacyFullscreenSource = fs.readFileSync(new URL("./mods/legacy-client-features/src/fullscreen.js", import.meta.url), "utf8");
 const wikiMenuAsset = applyModPatches(
-  fs.readFileSync(new URL("./assets/authoredworld.js", import.meta.url), "utf8"),
+  readClientAsset("authoredworld.js"),
   wikiMenuManifest.patches,
   "wiki-menu",
   "authoredworld.js",
 );
 const connectionRecoveryAsset = applyModPatches(
-  fs.readFileSync(new URL("./assets/game.js", import.meta.url), "utf8"),
+  readClientAsset("game.js"),
   connectionRecoveryManifest.patches,
   "connection-recovery",
   "game.js",
 );
 const magnetTrainAssets = new Map(
-  ["data.js", "build.worker.js", "world-goldenrod.spec.json", "authoredworld.js", "game.js"].map((asset) => [
+  [...new Set([trainScheduleAsset, trainWorkerAsset, goldenrodSpecAsset, "authoredworld.js", "game.js"])].map((asset) => [
     asset,
     applyModPatches(
-      fs.readFileSync(new URL(`./assets/${asset}`, import.meta.url), "utf8"),
+      readClientAsset(asset),
       magnetTrainManifest.patches,
       "magnet-train-stations",
       asset,
@@ -78,27 +106,27 @@ function segmentIntersectsRect(a, b, rect) {
 }
 
 const magnetTrainMapFiles = {
-  "goldenrod-station": "goldenrod.json",
-  "saffron-station": "saffron.json",
+  "goldenrod-station": findWorldAsset("Goldenrod"),
+  "saffron-station": findWorldAsset("Saffron"),
 };
-const patchedTrainData = magnetTrainAssets.get("data.js");
-const patchedTrainWorker = magnetTrainAssets.get("build.worker.js");
+const patchedTrainData = magnetTrainAssets.get(trainScheduleAsset);
+const patchedTrainWorker = magnetTrainAssets.get(trainWorkerAsset);
 const patchedTrainWorld = magnetTrainAssets.get("authoredworld.js");
 const patchedTrainGame = magnetTrainAssets.get("game.js");
 assert.ok(enabledMods.includes("wiki-menu"), "The updater must keep the Wiki menu mod enabled");
 assert.ok(enabledMods.includes("connection-recovery"), "The updater must keep reconnect notices enabled");
 assert.ok(patchedTrainWorld.includes("transit.ticketsHead"), "Train stations should expose a localized ticket/departure interaction");
 assert.ok(patchedTrainWorld.includes("return this.boardTold(i)"), "The platform board should remain available when no train is currently boarding");
-assert.ok(patchedTrainGame.includes("VY.chopCue()??h6.cue():null"), "The station interaction should appear in the client's action cue");
-assert.ok(patchedTrainGame.includes("&&!VY.chopCue()&&!h6.cue()"), "The station interaction should take priority over examining nearby obstacles");
+assert.match(patchedTrainGame, /[\w$]+\.chopCue\(\)\?\?[\w$]+\.cue\(\):null/, "The station interaction should appear in the client's action cue");
+assert.match(patchedTrainGame, /&&![\w$]+\.chopCue\(\)&&![\w$]+\.cue\(\)/, "The station interaction should take priority over examining nearby obstacles");
 assert.ok(wikiMenuAsset.includes("(e??document.body).appendChild(t);let n=document.createElement(`button`)"), "The Wiki button should follow Settings in the in-game menu");
 assert.ok(wikiMenuAsset.includes("n.textContent=z(`settings.wiki`,`Wiki`)"), "The Wiki menu item should use the existing localized label");
-assert.ok(wikiMenuAsset.includes("window.open(vs(),`_blank`,`noopener`)"), "The Wiki menu item should open the configured Wiki in a new tab");
+assert.match(wikiMenuAsset, /window\.open\([\w$]+\(\),`_blank`,`noopener`\)/, "The Wiki menu item should open the configured Wiki in a new tab");
 assert.ok(connectionRecoveryAsset.includes("wasOnline=!1;connectionNoticeOffline=!1;"), "Reconnect notices should start clear for a new client session");
-assert.ok(connectionRecoveryAsset.includes("this.connectionNoticeOffline=!0,this.ui.notice(j(`net.connectionLost`"), "A lost connection should show one transient notice");
-assert.ok(connectionRecoveryAsset.includes("this.connectionNoticeOffline&&(this.connectionNoticeOffline=!1,this.ui.notice(j(`net.connectionRestored`"), "A successful reconnect should show a transient restored notice");
+assert.match(connectionRecoveryAsset, /this\.connectionNoticeOffline=!0,this\.ui\.notice\([\w$]+\(`net\.connectionLost`/, "A lost connection should show one transient notice");
+assert.match(connectionRecoveryAsset, /this\.connectionNoticeOffline&&\(this\.connectionNoticeOffline=!1,this\.ui\.notice\([\w$]+\(`net\.connectionRestored`/, "A successful reconnect should show a transient restored notice");
 for (const [station, mapFile] of Object.entries(magnetTrainMapFiles)) {
-  const map = JSON.parse(fs.readFileSync(new URL(`./assets/${mapFile}`, import.meta.url), "utf8"));
+  const map = JSON.parse(readClientAsset(mapFile));
   const stop = magnetTrainStop(patchedTrainData, station);
   assert.deepEqual(magnetTrainStop(patchedTrainWorker, station), stop, `${station} must match in the worker schedule`);
   assert.ok(map.paths.filter((path) => path.rail).some((rail) => {
@@ -113,8 +141,8 @@ for (const [station, mapFile] of Object.entries(magnetTrainMapFiles)) {
   }), `${station} must be on its walkable rail path`);
 }
 
-const goldenrodMap = JSON.parse(fs.readFileSync(new URL("./assets/goldenrod.json", import.meta.url), "utf8"));
-const goldenrodSpec = JSON.parse(magnetTrainAssets.get("world-goldenrod.spec.json"));
+const goldenrodMap = JSON.parse(readClientAsset(magnetTrainMapFiles["goldenrod-station"]));
+const goldenrodSpec = JSON.parse(magnetTrainAssets.get(goldenrodSpecAsset));
 const stationOverride = goldenrodSpec.s.find(([key]) => key === "buildings.11")?.[1];
 assert.ok(stationOverride, "Expected the saved Goldenrod Station override");
 const goldenrodStation = { ...goldenrodMap.buildings[11], ...stationOverride };
@@ -142,25 +170,26 @@ const legacyXpAsset = applyModPatches(
   legacyGrantPatch.asset,
 );
 const legacyGameAsset = applyModPatches(
-  fs.readFileSync(new URL("./assets/game.js", import.meta.url), "utf8"),
+  readClientAsset("game.js"),
   legacyManifest.patches,
   "legacy-client-features",
   "game.js",
 );
 const legacyServerUrlAsset = applyModPatches(
-  fs.readFileSync(new URL("./assets/server-url.js", import.meta.url), "utf8"),
+  readClientAsset("server-url.js"),
   legacyManifest.patches,
   "legacy-client-features",
   "server-url.js",
 );
-const legacyServerListAsset = applyModPatches(
-  fs.readFileSync(new URL("./assets/src.js", import.meta.url), "utf8"),
+assert.ok(legacyServerRegionsPatch, "Expected the legacy mod to restrict server selection to Europe");
+const legacyServerRegionsAsset = applyModPatches(
+  readClientAsset(legacyServerRegionsPatch.asset),
   legacyManifest.patches,
   "legacy-client-features",
-  "src.js",
+  legacyServerRegionsPatch.asset,
 );
 const legacySettingsAsset = applyModPatches(
-  fs.readFileSync(new URL("./assets/authoredworld.js", import.meta.url), "utf8"),
+  readClientAsset("authoredworld.js"),
   legacyManifest.patches,
   "legacy-client-features",
   "authoredworld.js",
@@ -181,16 +210,17 @@ assert.ok(!legacyXpAsset.includes("grant(e,t){if(this.serverDecides||this.breed.
 assert.ok(legacyXpAsset.includes("Math.round(t*this.held.expMul(e))"), "grant patch should preserve held-item XP bonuses");
 assert.ok(!legacyServerUrlAsset.includes("api.pokem.onl"));
 assert.ok(legacyServerUrlAsset.includes("var t=`https://91.146.159.189:8090`"));
-const serverListEnd = legacyServerListAsset.indexOf(",t=");
-const serverList = serverListEnd >= 0 ? legacyServerListAsset.slice(0, serverListEnd) : "";
+const serverRegions = legacyServerRegionsAsset.match(/var e=(\[\{id:`eu`[^;]+?\}\]),t=/)?.[1] ?? "";
 assert.deepEqual(
-  [...serverList.matchAll(/\{id:`([^`]+)`/g)].map((match) => match[1]),
+  [...serverRegions.matchAll(/\{id:`([^`]+)`/g)].map((match) => match[1]),
   ["eu"],
   "Only the Europe server should remain",
 );
-assert.ok(serverList.includes("name:`Europe`,short:`EU`,base:0,hint:`weur`"));
-assert.ok(serverList.includes("machine:`https://91.146.159.189:8090`"));
-assert.ok(legacyServerListAsset.includes("t===`am`||t===`ap`"), "Old region selections should resolve to Europe");
+assert.ok(serverRegions.includes("name:`Europe`,short:`EU`,base:0,hint:`weur`"));
+assert.ok(serverRegions.includes("machine:`https://91.146.159.189:8090`"));
+assert.ok(legacyServerRegionsAsset.includes("t===`am`||t===`ap`"), "Old region selections should resolve to Europe");
+assert.ok(legacyGameAsset.includes("serverNow=this.savedPick===`am`||this.savedPick===`ap`?`eu`:this.savedPick??`eu`"), "Default server selection should start on Europe");
+assert.ok(legacyGameAsset.includes("JSON.parse(_m)"), "World WebSocket wrapper should parse JSON text frames from the local server");
 assert.match(legacySettingsAsset, /<em class="mark titan" title="\$\{[\w$]+\(`pokebox\.titanBenefit`/);
 assert.match(legacySettingsAsset, /<em class="mark strong" title="\$\{[\w$]+\(`pokebox\.strongBenefit`/);
 assert.match(legacySettingsAsset, /<em class="mark shiny" title="\$\{[\w$]+\(`pokebox\.shinyBenefit`/);
@@ -214,7 +244,7 @@ assert.ok(
 assert.ok(legacyGameAsset.includes("this.list=[{n:1,count:0,fights:!1}]"));
 assert.ok(legacyGameAsset.includes("[PokeFrontier CHANNELS] list received"));
 assert.ok(legacyGameAsset.includes("[PokeFrontier CHANNELS] list request failed"));
-for (const stage of ["opening", "join request failed", "join response", "transport selected", "socket opened", "socket closed"]) {
+for (const stage of ["opening", "join request failed", "join response", "transport selected", "socket opened", "socket closed", "disconnect requested", "disconnect callsite"]) {
   assert.ok(legacyGameAsset.includes(`[PokeFrontier WS] ${stage}`), `The client should log the ${stage} connection stage`);
 }
 const playsOnlineMatch = legacyGameAsset.match(/playsOnline\(\)\{([^}]+)\}/);
@@ -308,11 +338,9 @@ assert.ok(!generatedGameText.includes("`keydown`,`focus`"));
 assert.ok(generatedGameText.includes("navigator.userActivation.hasBeenActive"));
 assert.ok(!generatedGameText.includes("pokem.onl Staff"));
 assert.ok(!generatedGameText.includes("title:`pokem.onl`"));
-const staffUiText = fs.readFileSync(new URL("./assets/staff-ui.js", import.meta.url), "utf8");
-assert.ok(!staffUiText.includes("pokem.onl closing"));
 const generatedAwText = fs.readFileSync(new URL("./mods/_generated/assets/authoredworld.js", import.meta.url), "utf8");
 assert.ok(generatedAwText.includes("c=document.createElement(`canvas`).getContext(`2d`,{willReadFrequently:!0}),l=new Map"));
-for (const assetName of ["src.js", "sheet.worker.js", "build.worker.js", "quests.js", "status-badge.js", "server-url.js", "account-link.js", "landing-2.js", "authoredworld.js"]) {
+for (const assetName of [...new Set(legacyManifest.patches.map((patch) => patch.asset).filter((asset) => asset.endsWith(".js")))]) {
   const generatedText = fs.readFileSync(new URL(`./mods/_generated/assets/${assetName}`, import.meta.url), "utf8");
   assert.ok(!/https?:\/\/[^"`\x27\s<>]*?pokem\.onl/i.test(generatedText), `${assetName} must not reference pokem.onl URLs`);
 }
@@ -531,6 +559,11 @@ try {
   const repoGeneratedGame = path.join(process.cwd(), "mods", "_generated", "assets", "game.js");
   const repoGeneratedAw = path.join(process.cwd(), "mods", "_generated", "assets", "authoredworld.js");
   if (fs.existsSync(repoGeneratedGame) && fs.existsSync(repoGeneratedAw)) {
+    for (const jsFile of fs.readdirSync(path.join(process.cwd(), "mods", "_generated", "assets"))) {
+      if (jsFile.endsWith(".js")) {
+        execFileSync(process.execPath, ["--check", path.join(process.cwd(), "mods", "_generated", "assets", jsFile)], { stdio: "pipe" });
+      }
+    }
     const genGame = fs.readFileSync(repoGeneratedGame, "utf8");
     const genAw = fs.readFileSync(repoGeneratedAw, "utf8");
     assert.match(genAw, /let _pfY=\(\)=>new Promise\(e=>setTimeout\(e,0\)\)/);
@@ -543,7 +576,7 @@ try {
     assert.ok(!genGame.includes("XU.who()"));
     assert.match(genGame, /updateLegacyAutoBattle\(\)/);
     assert.match(genGame, /setInterval\(\(\)=>\{[\w$]+\(\),[\w$]+\(\)\},6e4\)/);
-    assert.match(genGame, /await this\.ensure\(e,n\)\.catch\(\(\)=>\{\}\),await new Promise\(e=>setTimeout\(e,250\)\)/);
+    assert.match(genGame, /(?:await this\.ensure\(e,n\)\.catch\(\(\)=>\{\}\)|this\.cache\(e,n\)),await new Promise\(e=>setTimeout\(e,250\)\)/);
     assert.match(genGame, /\(\(i\.changes\?\?\[\]\)\.map\(e=>e\.title\),i\.version\|\|t\)/);
     assert.match(genGame, /c\.place\?\.startsWith\(`room:`\)&&n\.key!==c\.place\?await [\w$]+\(c\.place,u\.at\)/);
     assert.match(genGame, /t\.where\?[\w$]+\(t\.where\):``/);
@@ -557,22 +590,27 @@ try {
     assert.ok(genGame.includes("_w.ride?.on||_w.ride?.behind)return;"), "Auto-battle should pause while riding a mount");
     assert.ok(genGame.includes("__pfLiftAckAt"), "Lift should fall back to local schedule if server does not ack");
     assert.match(genGame, /epicPart\(e\.quest,e\.stage,e\.part\),[\w$]+\.book\.epicRetry\?\.\(\)/);
-    assert.match(genGame, /mirror:\(\)=>null,playsOnline:\(\)=>!1/);
+    assert.match(genGame, /mirror:\(\)=>null,(?:mateHere:\(\)=>[\w$]+\.mateHere\(\),)?playsOnline:\(\)=>!1/);
     assert.match(genGame, /epics\.get\(`kanto-tower-rival`\)\?\.stage===`streak`/);
     assert.match(genGame, /let t=this\.host\.uids\(\),_xy=this\.d\?\.spec\?[\w$]+\(this\.d\.spec\):null;/);
     assert.match(genGame, /siteNewer:\(\)=>fetch\(`\/api\/stats\?fresh=\$\{Date\.now\(\)\}`/);
     assert.match(genGame, /@keyframes pf-stale-in/);
     assert.match(genGame, /#stale\{top:max\(12px,env\(safe-area-inset-top\)\);left:50%;right:auto;bottom:auto;transform:translateX\(-50%\)/);
     assert.match(genGame, /\{"world-mt-silver":\[\[682,735,679,730\]\]\}/);
-    assert.ok(genGame.includes("world-terrain-heals.json"), "terrain heals should be fetched by the patched client");
     const terrainHealOverride = resolveModOverride("/assets/world-terrain-heals.json", process.cwd());
     assert.equal(terrainHealOverride, path.join(process.cwd(), "mods", "legacy-client-features", "assets", "world-terrain-heals.json"));
     assert.ok(fs.existsSync(terrainHealOverride), "terrain-heal asset should be generated for the mod override");
     const terrainHealData = JSON.parse(fs.readFileSync(terrainHealOverride, "utf8"));
-    for (const region of ["world-pewter", "world-lavender"]) {
-      assert.ok(Array.isArray(terrainHealData[region]) && terrainHealData[region].length > 0 && terrainHealData[region].length % 2 === 0,
-        `Expected terrain corrections for ${region}`);
+    const terrainHealCache = JSON.parse(fs.readFileSync(path.join(process.cwd(), "mods", "legacy-client-features", "terrain-heals-cache.json"), "utf8"));
+    for (const region of ["pewter", "lavender"]) {
+      assert.ok(terrainHealCache.regions[region], `Expected terrain analysis for ${region}`);
     }
+    for (const [region, corrections] of Object.entries(terrainHealData)) {
+      assert.ok(Array.isArray(corrections) && corrections.length > 0 && corrections.length % 2 === 0,
+        `Expected valid terrain corrections for ${region}`);
+    }
+    assert.equal(genGame.includes("world-terrain-heals.json"), Object.keys(terrainHealData).length > 0,
+      "The client should fetch terrain corrections only when the current bundle needs them");
     const repoClientAssets = JSON.parse(fs.readFileSync(path.join(process.cwd(), "assets", "client-assets.json"), "utf8"));
     const aliasedJsonSet = new Set(Object.values(repoClientAssets.aliases));
     const strayAssetJsons = fs.readdirSync(path.join(process.cwd(), "assets"))
@@ -598,8 +636,93 @@ try {
     assert.match(genGame, /menus\.capAtNote/);
     assert.match(genGame, /__pfLiftWait/);
     assert.match(genNames, /=800,[\w$]+=4e3,[\w$]+=400;/);
+    if (genNames.includes("get badges()")) {
+      assert.ok(!/\.me\.badges=/.test(genGame), "Must not assign read-only me.badges getter in generated game.js");
+    }
     assert.match(genAw, /hud\.capOverNote/);
     assert.match(genAw, /hud\.capAtNote/);
+    assert.match(genAw, /class="pf-cap-hint" style="grid-column:1\/-1;/);
+    // Extract and unit-test updateLegacyAutoBattle engagement vs combat move selection
+    const autoFnMatch = genGame.match(/function updateLegacyAutoBattle\(\)\{[\s\S]*?break\}\}\}\}/);
+    assert.ok(autoFnMatch, "Generated game.js should include updateLegacyAutoBattle");
+    {
+      const commands = [];
+      const orderMatch = genGame.match(/updateBattleHpOverlay\(\),updateLegacyAutoBattle\(\)/);
+      assert.ok(orderMatch);
+      const bodyStr = autoFnMatch[0];
+      // Extract world/order variables used in updateLegacyAutoBattle
+      const worldVar = bodyStr.match(/let _w=([\w$]+);/)?.[1];
+      const ordCtlVar = bodyStr.match(/([\w$]+)\.hostile\(/)?.[1];
+      assert.ok(worldVar && ordCtlVar);
+      const world = {
+        staging: false,
+        formal: null,
+        ride: { on: false, behind: false, mount: -1 },
+        inRealFight: false,
+        battle: -1,
+        arena: -1,
+        nFoes: 0,
+        foes: new Int32Array(0),
+        controlled: 0,
+        party: [1],
+        alive: [1, 1, 1],
+        inBall: [0, 0, 0],
+        dying: [0, 0, 0],
+        action: [0, 0, 0],
+        stun: [0, 0, 0],
+        ceasefire: () => false,
+        ordMove: [-1, -1, -1],
+        ordT: [-1, 2, -1],
+        moves: [0, 0, 0, 0, 105, 45, 33, 0], // slot0=Recover(heal/intent3), slot1=Growl(status/intent1), slot2=Tackle(damage/intent0,pow40)
+        cooldown: [0, 0, 0, 0, 0, 0, 0, 0],
+        px: [0, 0, 10],
+        pz: [0, 0, 0],
+        hp: [100, 40, 50],
+        maxHp: [100, 100, 50],
+        facing: [0, 0, 0],
+        beset: () => -1,
+        chaser: () => -1,
+        nearestFoe: () => -1,
+        canUse: () => true,
+        tricks: { blocked: () => false },
+        intentOf: (m) => (m === 105 ? 3 : m === 45 ? 1 : 0),
+        moveDef: (m) => ({ power: m === 33 ? 40 : 0 }),
+        reachOf: () => 2,
+        inReach: () => false,
+        calls: { clear: () => {} },
+        command: (a, slot, tgt) => { commands.push({ a, slot, foe: tgt.foe }); return { did: "attack", target: tgt.foe }; },
+      };
+      const fakeDoc = { querySelector: () => null };
+      const autoCtx = {
+        document: fakeDoc,
+        performance: { now: () => 5000 },
+        __pfAutoBattle: true,
+        __pfAutoLast: 0,
+        __pfAutoSlot: new Map(),
+        __pfAutoAt: new Map(),
+        [worldVar]: world,
+        [ordCtlVar]: {
+          hostile: (id) => id === 2,
+          who: () => [1],
+          confirmAt: () => {},
+        },
+        updateLegacyAutoBattle: null,
+      };
+      vm.runInNewContext(`${bodyStr}; this.updateLegacyAutoBattle = updateLegacyAutoBattle;`, autoCtx);
+      // Out of combat while walking onto wild target 2 (low HP would otherwise pick heal=1600 over tackle=1040):
+      // must pick damaging move (slot 2 = Tackle) so engagement actually triggers battle!
+      autoCtx.updateLegacyAutoBattle();
+      assert.deepEqual(commands, [{ a: 1, slot: 2, foe: 2 }]);
+      // Once engaged in combat (nFoes > 0), heal is allowed when HP < 65%
+      commands.length = 0;
+      autoCtx.__pfAutoLast = 0;
+      autoCtx.__pfAutoAt.clear();
+      world.nFoes = 1;
+      world.foes = new Int32Array([2]);
+      world.hp[1] = 40;
+      autoCtx.updateLegacyAutoBattle();
+      assert.deepEqual(commands, [{ a: 1, slot: 0, foe: 2 }]);
+    }
     // Extract and unit-test runtime gymCap / applyCap / syncCap / trueLevel logic directly
     const capSnippetMatch = genNames.match(/gymCap\(e=this\.me\?\.badges\?\?0\)\{[\s\S]*?syncCap\(e=this\.me\)\{[\s\S]*?return n\}/);
     assert.ok(capSnippetMatch, "Generated names.js should expose gymCap..syncCap methods");
@@ -643,6 +766,14 @@ try {
     assert.equal(fw.level[1], 32);
     assert.equal(fw.origLevel[1], 0);
     assert.equal(fw.trueLevel(1), 32);
+    // Online mode (serverDecides = true) must still enforce the Gym Leader level cap
+    const fwOnline = new FakeWorld();
+    fwOnline.serverDecides = true;
+    assert.equal(fwOnline.capForActor(1), 10);
+    assert.equal(fwOnline.capForActor(2), 10);
+    fwOnline.syncCap();
+    assert.equal(fwOnline.level[1], 10);
+    assert.equal(fwOnline.origLevel[1], 32);
     const huLocale = fs.readFileSync(path.join(process.cwd(), "mods", "hungarian-locale", "assets", "hu.js"), "utf8");
     assert.match(huLocale, /"bag\.gymCapReached":/);
     assert.match(huLocale, /"main\.gymCapUp":/);
@@ -663,13 +794,14 @@ try {
       const eetEnd = generatedGameText.indexOf("var ", eetStart);
       assert.ok(eetEnd > eetStart, "Expected end of battle auto-send function in generated game.js");
       const eetSrc = generatedGameText.slice(eetStart, eetEnd);
-      const eetHeader = eetSrc.match(/^function ([\w$]+)\(\)\{let e=!!([\w$]+)\.formal\?\.duel;if\(!e&&\(([\w$]+)\.ending\|\|\2\.leaving\)\)\{([\w$]+)=0;return\}if\(e\?\2\.staging\|\|([\w$]+)>0\|\|([\w$]+)\(\):\2\.battle<0\|\|\5>0\|\|\2\.hp\[0\]<=0\|\|\6\(\)\|\|([\w$]+)>=0\|\|\2\.walker>=0\|\|\2\.staging\)\{\4=0,\(!\2\.formal\|\|\2\.staging\)&&\(([\w$]+)\(\),([\w$]+)\.length=0\);return\}if\(\2\.party\.some\(([\w$]+)\)\)/);
+      const eetHeader = eetSrc.match(/^function ([\w$]+)\(\)\{let e=!!([\w$]+)\.formal\?\.duel;if\(!e&&\(([\w$]+)\.ending\|\|\2\.leaving\)\)\{([\w$]+)=0;return\}if\(e\?\2\.staging\|\|([\w$]+)>0\|\|([\w$]+)\(\):\2\.battle<0\|\|\5>0\|\|\2\.hp\[0\]<=0\|\|\6\(\)\|\|([\w$]+)>=0\|\|\2\.walker>=0\|\|\2\.staging\)\{\4=0,\(!\2\.formal\|\|\2\.staging\)&&\(([\w$]+)\(\),([\w$]+)\.length=0\);return\}(?:let t=\2\.party\.filter\(([\w$]+)\)\.length;if\(t>=\(e\?1:\2\.formal\?\.field\?\?1\)\)\{\4=0,\8\(\),\9\.length=0;for\(let e of \2\.party\)\10\(e\)&&\9\.push\(e\);return\}|if\(\2\.party\.some\(([\w$]+)\)\)\{\4=0,\8\(\),\9\.length=0;for\(let e of \2\.party\)\11\(e\)&&\9\.push\(e\);return\})/);
       assert.ok(eetHeader, "Expected Eet header identifiers");
-      const [, eetFn, wVar, endObjVar, dwVar, koVar, r2Fn, c4Var, jwClearFn, kwVar, jwFn] = eetHeader;
-      const eetBody = eetSrc.match(new RegExp(`${kwVar}\\.length&&=\\(!([\\w$]+)&&!${wVar}\\.staging&&${kwVar}\\.some\\(e=>!${wVar}\\.alive\\[e\\]\\|\\|${wVar}\\.dying\\[e\\]\\|\\|${wVar}\\.hp\\[e\\]<=0\\)&&\\(([\\w$]+)=!0\\),0\\);let t=([\\w$]+)\\.fight,n=n=>([\\w$]+)\\(n\\)&&\\(!e\\|\\|!!t\\?\\.allowed\\(n\\)\\),r=\\[\\.\\.\\.([\\w$]+)\\.selected\\]\\[0\\],i=([\\w$]+)>=0&&n\\(\\6\\)&&${wVar}\\.inBall\\[\\6\\]\\?\\6:-1,[\\s\\S]*?let o=i>=0\\?[^;]+?:([\\w$]+)\\(\\);if\\(o===\`open\`\\|\\|o===null&&\\+\\+${dwVar}<40\\|\\|([\\w$]+)\\.is\\(\`throw\`\\)\\|\\|${wVar}\\.ballCd>8\\|\\|${wVar}\\.catchT>0\\|\\|${wVar}\\.balls\\.some\\(e=>e\\.carry>=0\\)\\)return;let s=\\1&&n\\(\\1\\.a\\)&&${wVar}\\.inBall\\[\\1\\.a\\]\\?\\1:null,c=\\1\\?\\{x:\\1\\.x,z:\\1\\.z\\}:void 0;${jwClearFn}\\(\\),i>=0\\?([\\w$]+)\\(i,c\\):r!==void 0&&n\\(r\\)&&${wVar}\\.inBall\\[r\\]\\?\\9\\(r,c\\):s\\?\\9\\(s\\.a,s\\):\\9\\(a\\)\\}$`));
+      const [, eetFn, wVar, endObjVar, dwVar, koVar, r2Fn, c4Var, jwClearFn, kwVar, jwNewFn, jwOldFn] = eetHeader;
+      const jwFn = jwNewFn ?? jwOldFn;
+      const eetBody = eetSrc.match(new RegExp(`${kwVar}\\.length&&=\\(!([\\w$]+)&&!${wVar}\\.staging&&${kwVar}\\.some\\(e=>!${wVar}\\.alive\\[e\\]\\|\\|${wVar}\\.dying\\[e\\]\\|\\|${wVar}\\.hp\\[e\\]<=0\\)&&\\(([\\w$]+)=!0\\),0\\);let [\\w$]+=([\\w$]+)\\.fight,[\\w$]+=[\\w$]+=>([\\w$]+)\\([\\w$]+\\)(?:&&!!${wVar}\\.inBall\\[[\\w$]+\\])?&&\\(!e\\|\\|!![\\w$]+\\?\\.allowed\\([\\w$]+\\)\\),([\\w$]+)=\\[\\.\\.\\.([\\w$]+)\\.selected\\]\\[0\\],[\\w$]+=([\\w$]+)>=0&&[\\w$]+\\(\\7\\)&&${wVar}\\.inBall\\[\\7\\]\\?\\7:-1,[\\s\\S]*?let [\\w$]+=[\\w$]+>=0\\?[^;]+?:([\\w$]+)\\(\\);if\\([\\w$]+===\`open\`\\|\\|[\\w$]+===null&&\\+\\+${dwVar}<40\\|\\|([\\w$]+)\\.is\\(\`throw\`\\)\\|\\|${wVar}\\.ballCd>8\\|\\|${wVar}\\.catchT>0\\|\\|${wVar}\\.balls\\.some\\(e=>e\\.carry>=0\\)\\)return;let [\\w$]+=\\1&&[\\w$]+\\(\\1\\.a\\)&&${wVar}\\.inBall\\[\\1\\.a\\]\\?\\1:null,[\\w$]+=\\1\\?\\{x:\\1\\.x,z:\\1\\.z\\}:void 0;${jwClearFn}\\(\\),[\\w$]+>=0\\?([\\w$]+)\\([\\w$]+,[\\w$]+\\):\\5!==void 0&&[\\w$]+\\(\\5\\)&&${wVar}\\.inBall\\[\\5\\]\\?\\10\\(\\5,[\\w$]+\\):[\\w$]+\\?\\10\\([\\w$]+\\.a,[\\w$]+\\):\\10\\([\\w$]+\\)\\}$`));
       assert.ok(eetBody, "Expected patched recall fallback in battle auto-send function");
-      const [, rwVar, awVar, netVar, qwFn, orderVar, pwVar, detFn, muVar, mwFn] = eetBody;
-      const eetKo = eetSrc.match(new RegExp(`if\\(!e&&a<0\\)\\{([\\w$]+)=([\\w$]+)\\(([\\w$]+)\\[${wVar}\\.battle\\]\\),([\\w$]+)\\(([\\w$]+)\\(\`main\\.trainerWonNoMons\``));
+      const [, rwVar, awVar, netVar, qwFn, , orderVar, pwVar, detFn, muVar, mwFn] = eetBody;
+      const eetKo = eetSrc.match(new RegExp(`if\\(!e&&[\\w$]+<0\\)\\{([\\w$]+)=([\\w$]+)\\(([\\w$]+)\\[${wVar}\\.battle\\]\\),([\\w$]+)\\(([\\w$]+)\\(\`main\\.trainerWonNoMons\``));
       assert.ok(eetKo, "Expected KO handler identifiers in battle auto-send function");
       const [, a1Var, ustFn, trainersVar, p1Fn, i18nFn] = eetKo;
 

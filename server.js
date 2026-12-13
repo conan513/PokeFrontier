@@ -23,7 +23,11 @@ startMaintenance();
 setupGracefulShutdown(server);
 
 server.listen(config.port, config.host, () => {
-  console.log(`Local pokem-compatible server listening on ${config.secure ? "https" : "http"}://${config.host}:${config.port}`);
+  const scheme = config.secure ? "https" : "http";
+  console.log(`Local pokem-compatible server listening on ${scheme}://${config.host}:${config.port}`);
+  if (config.host === "0.0.0.0" && !config.secure) {
+    console.log(`Open ${scheme}://localhost:${config.port} in your browser (required for OPFS ROM persistence instead of memory store)`);
+  }
   warmWorldChunks().catch((error) => console.warn("World chunk warmup failed", error.message));
 });
 

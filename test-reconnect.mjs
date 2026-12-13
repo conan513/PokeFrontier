@@ -6,6 +6,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { WebSocket } from "ws";
+import { createWireMemory, decodeWireMessage } from "./server/ws/wire.js";
 
 const repoRoot = path.dirname(fileURLToPath(import.meta.url));
 const serverScript = path.join(repoRoot, "server.js");
@@ -235,7 +236,27 @@ try {
   socket = second.ws;
   assert.equal(second.welcome.user, session.user);
   assert.equal(second.welcome.char, character.id);
-  socket.send(JSON.stringify({ t: "join", place: "world-kanto" }));
+  const wireMod = await import("./mods/_generated/assets/server-regions.js");
+  const wireClientBytes = wireMod.qt({
+    t: "join",
+    v: 7,
+    place: "world:kanto",
+    a: [10.1234, -20.5678, 0, 1.5707963, -1],
+    m: [25, 10.1234, -20.5678, 1.57, 0],
+    lg: "hu",
+  });
+  const decodedJoin = decodeWireMessage(Buffer.from(wireClientBytes), createWireMemory());
+  assert.equal(decodedJoin?.t, "join");
+  assert.ok(Math.abs(decodedJoin.a[0] - 10.1234) < 1e-9, "big-endian float64 coordinates must decode accurately");
+  assert.ok(Math.abs(decodedJoin.a[1] - (-20.5678)) < 1e-9, "negative float64 coordinates must decode accurately");
+  assert.equal(decodedJoin.a[4], -1);
+  // Test ARRAY_ZIGZAG diff in readDiff (11 -> 12 on element 1)
+  const diffPacket = Buffer.from([230, 0, 225, 1, 0, 231, 2, 2, 0]);
+  const diffMem = createWireMemory();
+  diffMem.keyed.set(0, { t: [10, 11] });
+  const decodedDiff = decodeWireMessage(diffPacket, diffMem);
+  assert.deepEqual(decodedDiff, { t: [10, 12] });
+  socket.send(Buffer.from(wireClientBytes));
   console.log("Account identity and world connection survived a server restart.");
 } finally {
   if (socket && socket.readyState !== WebSocket.CLOSED) socket.terminate();

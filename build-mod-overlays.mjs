@@ -51,12 +51,38 @@ export function applyWikiPatches(source, patches, modId, wikiPath) {
 
 export function composeModOverlays(projectRoot = process.cwd()) {
   const assetsDir = path.join(projectRoot, "assets");
+  const clientSourceDir = path.join(projectRoot, "client-source", "assets");
   const wikiDir = path.join(projectRoot, "wiki");
   const modsDir = path.join(projectRoot, "mods");
   const generatedDir = path.join(modsDir, "_generated");
   const generatedAssets = path.join(generatedDir, "assets");
   const generatedWiki = path.join(generatedDir, "wiki");
   const config = readJson(path.join(modsDir, "enabled.json"), { enabled: [] });
+  const clientAssetManifest = readJson(path.join(assetsDir, "client-assets.json"), { aliases: {} });
+  const aliasSourceByName = new Map(Object.entries(clientAssetManifest.aliases ?? {})
+    .map(([source, alias]) => [alias, source]));
+  const candidateAssets = new Set([
+    ...aliasSourceByName.keys(),
+    ...fs.readdirSync(assetsDir).filter((name) => /\.(?:js|css)$/.test(name)),
+  ]);
+  const assetContents = new Map();
+  function readClientAsset(asset) {
+    if (assetContents.has(asset)) return assetContents.get(asset);
+    const outputPath = path.join(assetsDir, asset);
+    if (fs.existsSync(outputPath) && fs.statSync(outputPath).isFile()) {
+      const content = fs.readFileSync(outputPath, "utf8");
+      assetContents.set(asset, content);
+      return content;
+    }
+    const source = aliasSourceByName.get(asset);
+    const sourcePath = source === asset ? path.join(clientSourceDir, source) : null;
+    if (sourcePath && fs.existsSync(sourcePath) && fs.statSync(sourcePath).isFile()) {
+      const content = fs.readFileSync(sourcePath, "utf8");
+      assetContents.set(asset, content);
+      return content;
+    }
+    return null;
+  }
   const enabled = Array.isArray(config.enabled)
     ? config.enabled.filter((id) => typeof id === "string" && /^[A-Za-z0-9][A-Za-z0-9_-]*$/.test(id))
     : [];
@@ -87,16 +113,46 @@ export function composeModOverlays(projectRoot = process.cwd()) {
 
   const patchedAssets = new Map();
   for (const { id, patches } of modConfigs) {
-    for (const patch of patches) {
-      if (patchedAssets.has(patch.asset)) continue;
-      const base = path.join(assetsDir, patch.asset);
-      if (!fs.existsSync(base) || !fs.statSync(base).isFile()) {
-        throw new Error(`${id} patch target is missing from assets/: ${patch.asset}`);
+    for (const [index, patch] of patches.entries()) {
+      if (typeof patch.find !== "string" || !patch.find.length || typeof patch.replace !== "string") {
+        throw new Error(`${id} patch ${index + 1} for client asset ${patch.asset} needs non-empty find and string replace values.`);
       }
-      patchedAssets.set(patch.asset, fs.readFileSync(base, "utf8"));
-    }
-    for (const asset of patchedAssets.keys()) {
-      patchedAssets.set(asset, applyModPatches(patchedAssets.get(asset), patches, id, asset));
+      const expected = patch.expected ?? 1;
+      if (!Number.isInteger(expected) || expected < 1) {
+        throw new Error(`${id} patch ${index + 1} for client asset ${patch.asset} has an invalid expected match count.`);
+      }
+      let target = patch.asset;
+      let source = patchedAssets.get(target) ?? readClientAsset(target);
+      const count = (content) => content === null ? 0 : content.split(patch.find).length - 1;
+      if (count(source) !== expected) {
+        const matches = [];
+        for (const candidate of candidateAssets) {
+          const content = patchedAssets.get(candidate) ?? readClientAsset(candidate);
+          if (count(content) === expected) matches.push(candidate);
+        }
+        if (matches.length !== 1) {
+          const detail = matches.length
+            ? `The anchor is ambiguous across: ${matches.join(", ")}.`
+            : `The anchor was not found in any current client asset (expected ${expected}, found ${count(source)} in the original target).`;
+          if (source === null) {
+            throw new Error(`${id} patch target is missing from assets/: ${patch.asset}. ${detail}`);
+          }
+          throw new Error(`${id} patch ${index + 1} for client asset ${patch.asset} could not be applied. ${detail}`);
+        }
+        [target] = matches;
+        source = patchedAssets.get(target) ?? readClientAsset(target);
+        console.warn(`[MOD PORT] ${id} patch ${index + 1}: ${patch.asset} -> ${target}`);
+      }
+      if (source === null) {
+        throw new Error(`${id} patch target is missing from assets/: ${target}`);
+      }
+      patchedAssets.set(target, applyModPatches(
+        source,
+        [{ ...patch, asset: target }],
+        id,
+        target,
+      ));
+      assetContents.set(target, patchedAssets.get(target));
     }
   }
 

@@ -146,20 +146,31 @@ export const requestListener = (req, res) => {
     }
   }
 
-  if (url.pathname === "/changelog.json" && req.method === "GET") {
-    const changelogFile = path.join(root, "changelog.json");
-    if (fs.existsSync(changelogFile)) {
+  const changelogMatch = req.method === "GET" ? url.pathname.match(/^\/changelog(?:\.([a-z-]+))?\.json$/) : null;
+  if (changelogMatch) {
+    const lang = changelogMatch[1];
+    const targetName = lang && lang !== "hu" ? `changelog.${lang}.json` : "changelog.json";
+    const changelogFile = path.join(root, targetName);
+    const fallbackFile = path.join(root, "changelog.json");
+    const sendChangelogFile = (file) => {
       res.writeHead(200, {
         "content-type": "application/json",
         "cache-control": "no-cache",
       });
-      fs.createReadStream(changelogFile).pipe(res);
+      fs.createReadStream(file).pipe(res);
+    };
+    if (fs.existsSync(changelogFile)) {
+      sendChangelogFile(changelogFile);
       return;
     }
-    upstreamAsset("/changelog.json", changelogFile).then((content) => {
+    upstreamAsset(`/${targetName}`, changelogFile).then((content) => {
       if (content) {
         res.writeHead(200, { "content-type": "application/json", "cache-control": "no-cache" });
         res.end(content);
+        return;
+      }
+      if (fs.existsSync(fallbackFile)) {
+        sendChangelogFile(fallbackFile);
         return;
       }
       json(res, 200, {
@@ -176,6 +187,10 @@ export const requestListener = (req, res) => {
         ]
       });
     }).catch(() => {
+      if (fs.existsSync(fallbackFile)) {
+        sendChangelogFile(fallbackFile);
+        return;
+      }
       json(res, 200, { versions: [] });
     });
     return;

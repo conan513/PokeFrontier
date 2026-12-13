@@ -16639,6 +16639,21 @@
      "rare": 1
     }
    ]
+  },
+  {
+   "at": [
+    298,
+    702
+   ],
+   "r": 5,
+   "groups": 2,
+   "species": [
+    {
+     "national": 222,
+     "min": 34,
+     "max": 38
+    }
+   ]
   }
  ],
  "discoveries": [
@@ -16748,8 +16763,8 @@
    "id": "cianwood-route41-shoal",
    "name": "Route 41 Shoal",
    "at": [
-    541.5,
-    370.5
+    484.5,
+    320.5
    ],
    "r": 10,
    "blurb": "The boardwalk crosses a pale shoal here. Tentacool drift under the planks in the clear water."

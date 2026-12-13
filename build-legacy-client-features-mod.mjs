@@ -10,20 +10,56 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
   const awPath = path.join(assetsDir, "authoredworld.js");
   const namesPath = path.join(assetsDir, "names.js");
   const serverUrlPath = path.join(assetsDir, "server-url.js");
-  const srcPath = path.join(assetsDir, "src.js");
-  const src2Path = path.join(assetsDir, "src-2.js");
+  const clientSourceDir = path.join(projectRoot, "client-source", "assets");
   const sheetWorkerPath = path.join(assetsDir, "sheet.worker.js");
   const buildWorkerPath = path.join(assetsDir, "build.worker.js");
   const statusBadgePath = path.join(assetsDir, "status-badge.js");
   const modJsonPath = path.join(projectRoot, "mods", "legacy-client-features", "mod.json");
+
+  const clientAssetManifest = JSON.parse(fs.readFileSync(path.join(assetsDir, "client-assets.json"), "utf8"));
+  const aliasSourceByName = new Map(Object.entries(clientAssetManifest.aliases ?? {})
+    .map(([source, alias]) => [alias, source]));
+  const candidateAssets = new Set([
+    ...aliasSourceByName.keys(),
+    ...fs.readdirSync(assetsDir).filter((name) => name.endsWith(".js")),
+  ]);
+  function readClientAsset(asset) {
+    const outputPath = path.join(assetsDir, asset);
+    if (fs.existsSync(outputPath) && fs.statSync(outputPath).isFile()) {
+      return fs.readFileSync(outputPath, "utf8");
+    }
+    const source = aliasSourceByName.get(asset);
+    const sourcePath = source === asset ? path.join(clientSourceDir, source) : null;
+    if (sourcePath && fs.existsSync(sourcePath) && fs.statSync(sourcePath).isFile()) {
+      return fs.readFileSync(sourcePath, "utf8");
+    }
+    return null;
+  }
+  const treeShaderCandidates = [...candidateAssets].filter((asset) => {
+    const content = readClientAsset(asset);
+    return content
+      && content.includes("float litId = seasonHash(floor(vLitRoot.xz * 0.5));")
+      && content.includes("seasonHash(floor(vFoot.xz))")
+      && /this\.mesh=new [\w$]+\(this\.alloc\(\),n\),this\.mesh\.visible=!1,this\.mesh\.userData\.outline=!1/.test(content);
+  });
+  if (treeShaderCandidates.length !== 1) {
+    throw new Error(`Could not detect a unique tree shader asset in the refreshed client bundle (found ${treeShaderCandidates.length}).`);
+  }
+  const treeShaderAsset = treeShaderCandidates[0];
+  const serverRegionsPattern = /var e=\[\{id:`am`,name:`North America`,short:`NA`,base:0,hint:`wnam`,machine:`https:\/\/world-na\.pokem\.onl`\},\{id:`eu`,name:`Europe`,short:`EU`,base:100,hint:`weur`,machine:`https:\/\/world-eu\.pokem\.onl`\},\{id:`ap`,name:`Asia`,short:`Asia`,base:200,hint:`apac`,machine:`https:\/\/world-asia\.pokem\.onl`\}\],t=t=>e\.some\(e=>e\.id===t\),n=t=>e\.find\(e=>e\.id===t\),r=t=>e\.find\(e=>t>e\.base&&t<=e\.base\+32\)\?\.id\?\?`am`/;
+  const serverRegionsCandidates = [...candidateAssets].filter((asset) => serverRegionsPattern.test(readClientAsset(asset) ?? ""));
+  if (serverRegionsCandidates.length !== 1) {
+    throw new Error(`Could not detect a unique server-region selector in the refreshed client bundle (found ${serverRegionsCandidates.length}).`);
+  }
+  const serverRegionsAsset = serverRegionsCandidates[0];
+  const serverRegionsMatch = readClientAsset(serverRegionsAsset).match(serverRegionsPattern);
 
   const game = fs.readFileSync(gamePath, "utf8");
   const quests = fs.readFileSync(questsPath, "utf8");
   const aw = fs.readFileSync(awPath, "utf8");
   const names = fs.readFileSync(namesPath, "utf8");
   const serverUrl = fs.readFileSync(serverUrlPath, "utf8");
-  const src1 = fs.existsSync(srcPath) ? fs.readFileSync(srcPath, "utf8") : "";
-  const src2 = fs.readFileSync(src2Path, "utf8");
+  const src2 = readClientAsset(treeShaderAsset);
   const sheetWorker = fs.existsSync(sheetWorkerPath) ? fs.readFileSync(sheetWorkerPath, "utf8") : "";
   const buildWorker = fs.existsSync(buildWorkerPath) ? fs.readFileSync(buildWorkerPath, "utf8") : "";
   const statusBadge = fs.existsSync(statusBadgePath) ? fs.readFileSync(statusBadgePath, "utf8") : "";
@@ -32,32 +68,70 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
   const ogMatch = quests.match(/function ([\w$]+)\(e,t,n,r=!1\)\{let i=\[\];if\(!n\)return i;for\(let\[a,o\]of Object\.entries\(n\.items\?\?\{\}\)\)([\w$]+)\(a\)&&o&&\(r\|\|t\.add\(a,o\),i\.push\(\{kind:`item`,item:a,n:o\}\),a===`pokedex`&&e\.set\(`item\.pokedex`\)\);if\(n\.money\)\{let t=([\w$]+)\(n\.money,([\w$]+)\);r\|\|e\.pay\(t\),i\.push\(\{kind:`money`,n:t\}\)\}/);
   const questGiveMatch = quests.match(/n\.kind===`pokemon`&&!o&&this\.give\(\{national:n\.national,level:n\.level\}\)/);
   const wsMarkWhereMatch = quests.match(/for\(let\{d:t\}of this\.offersFor\(e,!0\)\)if\(!([\w$]+)\(t\)\|\|!this\.needs\(t\)\.some\(e=>!e\.ok\)\)return\{kind:`!`,epic:\1\(t\)\};return null/);
-  const wsBagAddMatch = quests.match(/add\(e,t=1\)\{t>0&&\(this\.counts\.set\(e,this\.real\(e\)\+t\),([\w$]+)\.note\(\{k:`item`,id:e,d:t,why:`game`\}\)\)\}/);
+  const wsBagAddMatch = quests.match(/add\(e,t=1\)\{t>0&&\(this\.counts\.set\(e,this\.real\(e\)\+t\),([\w$]+)\.note\(\{k:`item`,id:e,d:t,why:`game`\}\)\)\}/)
+    ?? quests.match(/add\(e,t=1\)\{t>0&&this\.counts\.set\(e,this\.real\(e\)\+t\)\}/);
+  const wsBagAddReplacement = wsBagAddMatch?.[1]
+    ? `add(e,t=1){t>0&&(this.counts.set(e,this.real(e)+t),${wsBagAddMatch[1]}.note({k:\`item\`,id:e,d:t,why:\`game\`}),!${wsBagAddMatch[1]}.quietDepth&&globalThis.__legacyOnItemGain?.(e,t))}`
+    : wsBagAddMatch?.[0].replace(
+      "this.counts.set(e,this.real(e)+t)",
+      "this.counts.set(e,this.real(e)+t),globalThis.__legacyOnItemGain?.(e,t)",
+    );
   const epicReportMatch = quests.match(/this\.onEpic\(\{op:`step`,quest:e\.id,stage:t\.id\}\)/);
   const epicTakeMatch = quests.match(/return ([\w$]+)\(n\)\?\(this\.onEpic\?this\.onEpic\(\{op:`take`,quest:e\}\):r\.lines\.push\(([\w$]+)\(`quests\.epicsNeedServer`,/);
   const epicDropClickMatch = game.match(/let ([\w$]+)=e\.dataset\.drop;if\(\1\)return this\.arming===\1\?\(this\.arming=``,this\.h\.quests\(\)\.drop\(\1\),!0\):\(this\.arming=\1,this\.h\.progress\(\)\.version\+\+,!0\);let ([\w$]+)=e\.dataset\.track;/);
   const serverUrlApiMatch = serverUrl.match(/var ([\w$]+)=`https:\/\/api\.pokem\.onl`/);
   const serverUrlHostMatch = serverUrl.match(/\/\^https:\\\/\\\/\(www\\\.\)\?\(pokem\\\.onl\|pokemonl\\\.pages\\\.dev\)\$\/\.test\(([\w$]+)\)/);
   const shardUrlPatches = [
-    ["src.js", src1],
     ["sheet.worker.js", sheetWorker],
     ["build.worker.js", buildWorker],
   ].flatMap(([asset, content]) => ["https://world-na.pokem.onl", "https://world-eu.pokem.onl", "https://world-asia.pokem.onl"]
     .filter((url) => content.includes(url))
     .map((url) => ({ asset, find: url, replace: serverApiOrigin, expected: 1 })));
-  const serverListMatch = src1.match(/var e=\[\{id:`am`,name:`North America`,short:`NA`,base:0,hint:`wnam`,machine:`[^`]+`\},\{id:`eu`,name:`Europe`,short:`EU`,base:100,hint:`weur`,machine:`[^`]+`\},\{id:`ap`,name:`Asia`,short:`Asia`,base:200,hint:`apac`,machine:`[^`]+`\}\],t=t=>e\.some\(e=>e\.id===t\),n=t=>e\.find\(e=>e\.id===t\),r=t=>e\.find\(e=>t>e\.base&&t<=e\.base\+32\)\?\.id\?\?`am`/);
-  const channelListReadMatch = game.match(/async read\(\)\{let e=\+\+this\.asked,t=await this\.h\.list\(\)\.catch\(\(\)=>null\);e===this\.asked&&\(this\.list=t&&t\.length\?t:null,this\.state=this\.list\?`ready`:`none`,this\.h\.menus\.openWin===`channels`&&this\.h\.menus\.refresh\(\)\)\}/);
-  const joinFetchAnchor = "try{s=await fetch(e,{headers:{authorization:`Bearer ${t}`},cache:`no-store`}),c=await s.json().catch(()=>({}))}catch{s=new Response(null,{status:502}),c={}}";
-  const joinLifecycleAnchor = "let l=!xM&&s.ok&&!!c.at&&!!c.ticket,u;try{u=l?new WebSocket(`${c.at.replace(/^http/,`ws`)}${c.at.includes(`?`)?`&`:`?`}ticket=${encodeURIComponent(c.ticket)}`,[ne]):n()}catch{xM=!0,l=!1,u=n()}r=u,u.binaryType=a;let d=!1;u.onopen=e=>{d=!0,bM(o.onopen,e)},u.onmessage=e=>bM(o.onmessage,e),u.onclose=e=>{l&&!d&&e.code===1006&&(xM=!0),bM(o.onclose,e)}";
-  if (!serverListMatch || !channelListReadMatch || !game.includes(joinFetchAnchor) || !game.includes(joinLifecycleAnchor)) {
-    throw new Error("Could not detect the Europe server list, Channels picker, or WebSocket join anchors for legacy-client-features.");
+  const channelMenuAt = game.indexOf("channel-ui.title");
+  const channelReadAt = game.indexOf("async read()", channelMenuAt);
+  const channelRenderAt = game.indexOf("render(){", channelReadAt);
+  const channelListReadAnchor = channelMenuAt >= 0 && channelReadAt >= 0 && channelRenderAt > channelReadAt
+    ? game.slice(channelReadAt, channelRenderAt)
+    : "";
+  const joinFunctionMatch = game.match(/function ([\w$]+)\(e,t,n\)\{let ([\w$]+)=null,([\w$]+)=!1,([\w$]+)=`blob`,([\w$]+)=\{get readyState\(\)\{return \2\?\2\.readyState:\3\?WebSocket\.CLOSED:WebSocket\.CONNECTING\}[\s\S]{0,900}?\}\)\(\),\5\}/);
+  const joinBlock = joinFunctionMatch?.[0] ?? "";
+  const joinFunctionHeadMatch = joinBlock.match(/^function [\w$]+\(e,t,n\)\{let [\w$]+=null/);
+  const joinFetchMatch = joinBlock.match(/try\{([\w$]+)=await fetch\(e,\{headers:\{authorization:`Bearer \$\{t\}`\},cache:`no-store`\}\),([\w$]+)=await \1\.json\(\)\.catch\(\(\)=>\(\{\}\)\)\}catch\{\1=new Response\(null,\{status:502\}\),\2=\{\}\}/);
+  const joinErrorCheckMatch = joinBlock.match(/if\(([\w$]+)\)return;if\(!([\w$]+)\.ok&&([\w$]+)\.error/);
+  const joinLifecycleMatch = joinBlock.match(/let ([\w$]+)=!([\w$]+)&&([\w$]+)\.ok&&!!([\w$]+)\.at&&!!\4\.ticket,([\w$]+);try\{\5=\1\?new WebSocket[\s\S]*?([\w$]+)\(([\w$]+)\.onclose,([\w$]+)\)\}/);
+  const joinFetchAnchor = joinFetchMatch?.[0] ?? "";
+  const joinErrorCheckAnchor = joinErrorCheckMatch?.[0] ?? "";
+  const joinLifecycleAnchor = joinLifecycleMatch?.[0] ?? "";
+  const wireWrapperJsonMatch = game.match(/([\w$]+)\.onmessage=([\w$]+)=>\{if\(typeof \2\.data==`string`\)\{([\w$]+)\.onmessage\?\.\(\2\.data\);return\}/);
+  const serverDefaultMatch = game.match(/savedPick=([\w$]+\(\));serverNow=this\.savedPick\?\?`am`;/);
+  const wsDisconnectMatch = game.match(/disconnect\(e\)\{e!==`connecting`&&this\.leaveLine\(\);let t=this\.ws;this\.ws=null,this\.joined=!1,this\.connecting=null,this\.clearRemotes\(\),t&&\(t\.onclose=null,t\.onmessage=null,t\.close\(\)\),this\.status=e,this\.ui\.refresh\(\)\}/);
+  if (!channelListReadAnchor.includes("this.h.list()")
+    || !joinFunctionHeadMatch
+    || !joinFetchMatch
+    || !joinErrorCheckMatch
+    || !joinLifecycleMatch
+    || !wireWrapperJsonMatch
+    || !serverDefaultMatch
+    || !wsDisconnectMatch) {
+    throw new Error("Could not detect the Channels picker or WebSocket join anchors in the refreshed client bundle.");
   }
-  const serverListPatchFind = serverListMatch[0]
-    .replaceAll("https://world-na.pokem.onl", serverApiOrigin)
-    .replaceAll("https://world-eu.pokem.onl", serverApiOrigin)
-    .replaceAll("https://world-asia.pokem.onl", serverApiOrigin);
-  const epicCardMatch = game.match(/<\/p><h3>\$\{[\w$]+\(t\.title\)\}<\/h3>\$\{m\?/);
-  const epicWhereMatch = game.match(/(\$\{m\?`<p class="qwhere">\$\{([\w$]+)\(`journal\.withCast`,`With \{cast\}`,\{cast:m\}\)\}<\/p>`:``\})/);
+  const joinRespVar = joinFetchMatch[1];
+  const joinJsonVar = joinFetchMatch[2];
+  const joinUseTicketVar = joinLifecycleMatch[1];
+  const joinWrapperVar = joinLifecycleMatch[7];
+  const joinLifecycleReplacement = joinLifecycleAnchor
+    .replace(/(let ([\w$]+)=![\w$]+&&[\w$]+\.ok&&!![\w$]+\.at&&!![\w$]+\.ticket,[\w$]+;)/,
+      "$1console.info(`[PokeFrontier WS] transport selected`,{kind:$2?`ticket`:`direct-fallback`,target:__pfJoinDebugTarget()});")
+    .replace(/catch\{([\w$]+)=!0,([\w$]+)=!1,([\w$]+)=[\w$]+\(\)\}/,
+      "catch(err){console.error(`[PokeFrontier WS] ticket socket construction failed`,{target:__pfJoinDebugTarget(),error:err?.message??String(err)});$1=!0,$2=!1,$3=n()}")
+    .replace(new RegExp(`([\\w$]+)\\.onopen=([\\w$]+)=>\\{([\\w$]+)=!0,([\\w$]+)\\(${joinWrapperVar}\\.onopen,\\2\\)\\}`),
+      `$1.onopen=$2=>{$3=!0,console.info(\`[PokeFrontier WS] socket opened\`,{kind:${joinUseTicketVar}?\`ticket\`:\`direct-fallback\`,target:__pfJoinDebugTarget()}),$4(${joinWrapperVar}.onopen,$2)}`)
+    .replace(/([\w$]+)\.onmessage=/,
+      "$1.onerror=e=>console.error(`[PokeFrontier WS] socket error`,{target:__pfJoinDebugTarget(),event:e}),$1.onmessage=")
+    .replace(new RegExp(`([\\w$]+)\\.onclose=([\\w$]+)=>\\{([\\w$]+)&&!([\\w$]+)&&\\2\\.code===1006&&\\(([\\w$]+)=!0\\),([\\w$]+)\\(${joinWrapperVar}\\.onclose,\\2\\)\\}`),
+      `$1.onclose=$2=>{let __pfFallback=$3&&!$4&&$2.code===1006;__pfFallback&&($5=!0),console.warn(\`[PokeFrontier WS] socket closed\`,{target:__pfJoinDebugTarget(),code:$2.code,reason:$2.reason,beforeOpen:!$4}),__pfFallback&&console.warn(\`[PokeFrontier WS] switching to direct fallback\`),$6(${joinWrapperVar}.onclose,$2)}`);
+  const epicCardMatch = game.match(/<\/p><h3>\$\{[\w$]+\(t\.title\)\}<\/h3>\$\{([\w$]+)\?/);
+  const epicWhereMatch = game.match(/(\$\{([\w$]+)\?`<p class="qwhere">\$\{([\w$]+)\(`journal\.withCast`,`With \{cast\}`,\{cast:\2\}\)\}<\/p>`:``\})/);
   const awFacesMatch = aw.match(/faces=\[0,1,2,3\]\.map\(\(\)=>new ([\w$]+)\(512,512\)\)/);
   const awBelowMatch = aw.match(/below=new ([\w$]+)\(768,768\)/);
   const awFilterMatch = aw.match(/for\(let e of\[this\.pane\.texture,this\.below\.texture,\.\.\.this\.faces\.map\(e=>e\.texture\)\]\)e\.magFilter=([\w$]+)/);
@@ -107,13 +181,17 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
   const memoTimestampMatch = game.match(/typeof t\.metOn==`number`&&Number\.isFinite\(t\.metOn\)&&t\.metOn>0&&\(n\.metOn=Math\.floor\(t\.metOn\)\),/);
   const memoEvolutionEventMatch = game.match(/([\w$]+)\.party\.includes\(([\w$]+)\.actor\)&&([\w$]+)\.note\(\{k:`evolve`,uid:([\w$]+)\.of\(\2\.actor\),to:([\w$]+)\}\),/);
   const memoHatchEventMatch = game.match(/e\.power===1&&e\.actor!==void 0&&([\w$]+)\.note\(\{k:`level`,uid:([\w$]+)\.of\(e\.actor\),to:([\w$]+)\.level\[e\.actor\]\}\)/);
+  const memoEvolutionLocalMatch = game.match(/else ([\w$]+)\.evolve\(([\w$]+)(?:,[\w$]+)?\);/);
+  const memoEvolutionFightMatch = game.match(/[\w$]+\.fights\.evolve\(([\w$]+),!0,([\w$]+)=>\{\2!==null&&\(/);
+  const memoHatchCurrentMatch = game.match(/hatched:\(([\w$]+),([\w$]+),([\w$]+),([\w$]+)\)=>([\w$]+)\.push\(\{a:\1,dex:\2,shiny:\3,done:\4\}\)/);
+  const memoManagerVarMatch = game.match(/([\w$]+)\.came\([\w$.]+,`starter`/);
   const memoDateMatch = game.match(/e\.metOn\?new Date\(e\.metOn\)\.toLocaleDateString\(([\w$]+),\{year:`numeric`,month:`short`,day:`numeric`\}\):``/);
   const memoDateRowMatch = game.match(/\$\{([\w$]+)\?`<dt>\$\{([\w$]+)\(`menus\.date`,`Date`\)\}<\/dt><dd>\$\{\1\}<\/dd>`:``\}/);
   const memoTimestampRows = "${e.hatchedOn?`<dt>${MEMO_I18N(`menus.hatchedOn`,`Hatched`)}</dt><dd>${new Date(e.hatchedOn).toLocaleString(MEMO_LOCALE,{year:`numeric`,month:`short`,day:`numeric`,hour:`numeric`,minute:`2-digit`})}</dd>`:``}${e.evolvedOn?`<dt>${MEMO_I18N(`menus.evolvedOn`,`Evolved`)}</dt><dd>${new Date(e.evolvedOn).toLocaleString(MEMO_LOCALE,{year:`numeric`,month:`short`,day:`numeric`,hour:`numeric`,minute:`2-digit`})}</dd>`:``}"
     .replaceAll("MEMO_LOCALE", memoDateMatch?.[1] ?? "undefined")
     .replaceAll("MEMO_I18N", memoDateRowMatch?.[2] ?? "A");
 
-  const onlineGateMatch = game.match(/playsOnline\(\)\{return this\.cloud&&!this\.touring\}touring=!1;soloTour\(e\)\{e!==this\.touring&&\(this\.touring=e,e\?this\.disconnect\(`offline`\):this\.retryAt=0\)\}get onTour\(\)\{return this\.touring\}meansOnline\(e=!1\)\{return this\.shared&&!!this\.session&&this\.retryAt!==1\/0&&\(e\|\|!this\.touring\)\}wildsDue\(e\)\{return this\.touring\?!0:this\.playsOnline\(\)\}/);
+  const onlineGateMatch = game.match(/playsOnline\(\)\{return this\.cloud&&!this\.touring\}touring=!1;soloTour\(e\)\{e!==this\.touring&&\(this\.touring=e,e\?this\.disconnect\(`offline`\):\(this\.retryAt=0(?:,this\.ui\.refresh\(\))?\)\)\}get onTour\(\)\{return this\.touring\}meansOnline\(e=!1\)\{return this\.shared&&!!this\.session&&this\.retryAt!==1\/0&&\(e\|\|!this\.touring\)\}wildsDue\(e\)\{return this\.touring\?!0:this\.playsOnline\(\)\}/);
   const realCareMatch = game.match(/this\.playsOnline\(\)\?Promise\.resolve\(\{why:`away`,text:this\.meansOnline\(\)\?[\w$]+\(`main\.reconnecting`/);
   const realPartiesMatch = game.match(/parties:\(\)=>([\w$]+)\.meansOnline\(\)\?([\w$]+)\?\?=new ([\w$]+)\(([\w$]+)\(\)\):null/);
   const realUnreachableMatch = game.match(/([\w$]+)=\(\)=>!([\w$]+)\.meansOnline\(\)\|\|\2\.inChannel\(\)\?!1:\(([\w$]+)\(\),!0\)/);
@@ -194,7 +272,7 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
   const campfireHealMatch = game.match(/for\(let ([\w$]+) of\[0,\.\.\.([\w$]+)\.party\]\)!\2\.alive\[\1\]\|\|\2\.inBall\[\1\]\|\|\2\.dying\[\1\]\|\|\2\.hp\[\1\]<=0\|\|\2\.hp\[\1\]>=\2\.maxHp\[\1\]\|\|!([\w$]+)\(\1\)\|\|\(\2\.hp\[\1\]=Math\.min\(\2\.maxHp\[\1\],\2\.hp\[\1\]\+([\w$]+)\(\2\.maxHp\[\1\]\)\)\)/);
   // Revive bar: fix downHelp returning -1 when >800ms stale (causes bar to jump to 0 between server ticks)
   const downHelpMatch = game.match(/downHelp\(e,t=performance\.now\(\)\)\{let n=this\.downs\.get\(e\);return n&&t-n\.helpAt<=800\?Math\.min\(1,\(n\.helped\+\(t-n\.helpAt\)\)\/([\w$]+)\):-1\}/);
-  const audioListenersMatch = game.match(/for\(let e of\[`pointerdown`,`pointerup`,`touchend`,`click`,`keydown`,`focus`\]\)addEventListener\(e,\(\)=>\{([\w$]+)\.unlock\(\),([\w$]+)\.unlock\(\1\.context\)\},\{capture:!0,passive:!0\}\);document\.addEventListener\(`visibilitychange`,\(\)=>\{document\.hidden\|\|\(\1\.unlock\(\),\2\.unlock\(\1\.context\)\)\}\);/);
+  const audioListenersMatch = game.match(/for\(let e of\[`pointerdown`,`pointerup`,`touchend`,`click`,`keydown`,`focus`\]\)addEventListener\(e,\(\)=>\{([\w$]+)\.unlock\(\),([\w$]+)\.unlock\(\1\.context(,[\w$]+\.[\w$]+)?\)\},\{capture:!0,passive:!0\}\);document\.addEventListener\(`visibilitychange`,\(\)=>\{document\.hidden\|\|\(\1\.unlock\(\),\2\.unlock\(\1\.context\3\)(,[\w$]+\.[\w$]+\(\))?\)\}\);/);
   const audioVisMatch = game.match(/([\w$]+)\(\)&&document\.addEventListener\(`visibilitychange`,\(\)=>void\(document\.hidden\?e\.suspend\(\):e\.resume\(\)\)\.catch\(\(\)=>\{\}\)\)/);
   const awCanvasMatch = aw.match(/c=document\.createElement\(`canvas`\)\.getContext\(`2d`\),l=new Map,u=e=>\{let t=l\.get\(e\);if\(!t\)\{c\.clearRect\(0,0,1,1\),c\.fillStyle=e,c\.fillRect\(0,0,1,1\);let n=c\.getImageData\(0,0,1,1\)\.data;/);
   const awCrowdAtlasHeightMatch = aw.match(/var ([\w$]+)=([\w$]+)\?1024:512,/);
@@ -204,10 +282,11 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
   const gameMjMatch = game.match(/([\w$]+)=async\(e,t,n\)=>\{let r=await ([\w$]+)\(e,!!n&&\[\.\.\.n\]\.every\(e=>`sfr`\.includes\(e\)\)\);return r&&([\w$]+)\.fileText\(r,t,n\),r!==null\}/);
   const namesJpMatch = names.match(/function ([\w$]+)\(e,t,n,r=4096\)\{let i=([\w$]+)\(e,t\+1\),a=i,o=0;if\(e\.charCodeAt\(i\)!==93\)for\(;;\)\{i=\2\(e,([\w$]+)\(e,i\)\),o\+\+;let t=e\.charCodeAt\(i\);if\(t!==44&&t!==93\)throw SyntaxError\(`not a JSON array at \$\{i\}`\);if\(\(o===r\|\|t===93\)\&\&\(n\(JSON\.parse\(`\[\$\{e\.slice\(a,i\)\}\]\`\)\),o=0\),t===93\)return;i=\2\(e,i\+1\),o\|\|\(a=i\)\}\}/);
   const namesFileTextMatch = names.match(/static fileText\(e,t,n\)\{let r=([\w$]+)\(e\),i=r\.get\(`at`\),a=([\w$]+)\(i\?JSON\.parse\(e\.slice\(i\[0\],i\[1\]\)\):0\);for\(let\[i,o,s\]of ([\w$]+)\)\{let c=r\.get\(i\);if\(!c\|\|e\.charCodeAt\(c\[0\]\)!==91\|\|n&&!n\.includes\(o\)\)continue;let l=0;([\w$]+)\(e,c\[0\],e=>\{let n=\[\];for\(let t of e\)\{let e=s\(t,l\+\+,a\);e&&n\.push\(e\)\}n\.length&&t\(n\)\}\)\}\}/);
-  const tcSkillsDetMatch = game.match(/let ([\w$]+)=([\w$]+)\(\);([\w$]+)\.replaceChildren\(\.\.\.\1\?\[([\w$]+)\]:\[\],\.\.\.r\.map\(([\s\S]*?)\),([\w$]+\.quit)\),document\.body\.classList\.toggle\(`tc-skilled`,r\.length>0\|\|\1\|\|!\6\.hidden\)/);
+  const tcSkillsDetMatch = game.match(/let ([\w$]+)=([\w$]+)\(\);([\w$]+)\.replaceChildren\(\.\.\.\1\?\[([\w$]+)\]:\[\],\.\.\.r\.map\(([\s\S]*?)\)(?:,([\w$]+\.quit))?\),document\.body\.classList\.toggle\(`tc-skilled`,r\.length>0\|\|\1(?:\|\|!\6\.hidden)?\)/);
   const telemetryIntervalMatch = game.match(/setInterval\(\(\)=>\{([\w$]+)\(\),([\w$]+)\(\)\},1e4\),typeof PerformanceObserver/);
-  const musicPrefetchMatch = game.match(/ahead=Promise\.resolve\(\);prefetch\(e,t\)\{([\w$]+)\|\|\(this\.ahead=this\.ahead\.then\(async\(\)=>\{for\(let n of t\)\{let t=`\$\{e\}\/\$\{n\}`;!this\.buffers\.has\(t\)&&this\.songRetry\.wait\(t\)===0&&await this\.ensure\(e,n\)\.catch\(\(\)=>\{\}\)\}\}\)\)\}/);
-  const epicRoomPinMatch = game.match(/p=u\?\{region:([\w$]+)\(c\.place\),at:u\.at\}:f\?\{region:\1\(c\.place\),at:f\}:d\?\.at&&!d\.building\?\{region:\1\(d\.place\),at:d\.at\}:d\?\.near&&!d\.building\?await ([\w$]+)\(d\.place,d\.near,n\):await ([\w$]+)\(s\.do,e\),m=!p&&l\?await ([\w$]+)\(l,n,r\):null;m&&\(a=([\w$]+)\(i,m\)\);let h=p\?\?m\?\?\(c\?\.at&&!c\.building\?await ([\w$]+)\(c\.place,c\.at\):/);
+  const musicPrefetchMatch = game.match(/ahead=Promise\.resolve\(\);prefetch\(e,t\)\{if\(!([\w$]+)\)for\(let n of t\)this\.cache\(e,n\)\}/)
+    ?? game.match(/ahead=Promise\.resolve\(\);prefetch\(e,t\)\{([\w$]+)\|\|\(this\.ahead=this\.ahead\.then\(async\(\)=>\{for\(let n of t\)\{let t=`\$\{e\}\/\$\{n\}`;!this\.buffers\.has\(t\)&&this\.songRetry\.wait\(t\)===0&&await this\.ensure\(e,n\)\.catch\(\(\)=>\{\}\)\}\}\)\)\}/);
+  const epicRoomPinMatch = game.match(/p=u\?\{region:([\w$]+)\(c\.place\),at:u\.at\}:f\?\{region:\1\(c\.place\),at:f\}:d\?\.at&&!d\.building\?\{region:\1\(d\.place\),at:d\.at\}:d\?\.near&&!d\.building\?await ([\w$]+)\(d\.place,d\.near,n\):await ([\w$]+)\(s\.do,e\)(\?\?\(c&&!c\.building&&![\w$]+\.met\([\s\S]{0,120}?\)\?await [\w$]+\([\s\S]{0,80}?\):null\))?,m=!p&&l\?await ([\w$]+)\(l,n,r\):null;m&&\(a=([\w$]+)\(i,m\)\);let h=p\?\?m\?\?\(c\?\.at&&!c\.building\?await ([\w$]+)\(c\.place,c\.at\):/);
   const epicRoomPinTailMatch = game.match(/return h\?([\w$]+)\(h\.region,h\.at,a,g\?\?\(p\?null:m\)\):null/);
   const uxIndoorMatch = game.match(/if\(a\)return ([\w$]+)\(t\.key,\[a\.x,a\.z\]\);/);
   const noteIndoorMatch = game.match(/([\w$]+)=e=>e\.within&&!e\.indoors\?([\w$]+)\(`questpin\.noteWithin`,`The mark is the door of \{building\}: go inside\.`,\{building:e\.within\}\):/);
@@ -216,19 +295,21 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
   const npcArrMatch = game.match(/for\(let t=1;t<([\w$]+)\.count;t\+\+\)\{if\(([\w$]+)\[t\]\?\.id!==e\)continue;/);
   const daFnMatch = game.match(/classFoe\(e\)\{return this\.classTalk\(e\)===null&&\[\.\.\.this\.book\(\)\.epics\]\.some\(\(\[t,n\]\)=>\{let r=this\.def\(t\)\?\.steps\.find\(e=>e\.id===n\.stage\)\?\.do;return r\?\.type===`class`&&\[r\.teacher,\.\.\.r\.classmates\]\.some\(n=>([\w$]+)\(t,n\)===e\)\}\)\}/);
   const epicPartRetryMatch = game.match(/case`part`:([\w$]+)\.book\.epicPart\(e\.quest,e\.stage,e\.part\),e\.by!==([\w$]+)\(\)&&([\w$]+)\.ui\.system\(`\$\{e\.by\} found a clue\.`\);return;/);
-  const towerMirrorMatch = game.match(/mirror:\(\)=>([\w$]+)\.inChannel\(\)\?([\w$]+):null,playsOnline:\(\)=>\1\.playsOnline\(\)/);
+  const towerMirrorMatch = game.match(/mirror:\(\)=>([\w$]+)\.inChannel\(\)\?([\w$]+):null,(mateHere:\(\)=>\1\.mateHere\(\),)?playsOnline:\(\)=>\1\.playsOnline\(\)/);
   const towerWonMatch = game.match(/case ([\w$]+)\.Won:\{let r=e\.mult\?\?0,i=this\.mirrored\?([\w$]+)\(r\):([\w$]+)\(this\.h\.progress\(\),this\.at,r\),a=this\.species\(t\);([\w$]+)\(this\.h\.progress\(\),this\.at,r,a\),this\.keep\(t\),this\.h\.save\(\);/);
   const bossJoinMatch = game.match(/join\(e\)\{this\.leave\(\),this\.joined=e;let t=this\.host\.uids\(\);this\.host\.send\(\{op:`join`,id:e,\.\.\.t\.length\?\{u:t\}:\{\}\}\)/);
   const vleMatch = game.match(/this\.st\?\?\{x:([\w$]+)\(e\.spec\)\[0\],z:\1\(e\.spec\)\[1\]\}/);
   const updaterSpreadMatch = game.match(/,([\w$]+)=6e4,([\w$]+)=8e3,([\w$]+)=class\{build;host;files;spreadMs;/);
   const updaterSiteNewerMatch = game.match(/updater=new ([\w$]+)\(([\w$]+),\{siteNewer:\(\)=>([\w$]+)\(\),held:/);
   // Gym Leader level cap & origLevel anchors
-  const namesI18nVarMatch = names.match(/from"\.\/src\.js";import\{[^}]*\bu as ([\w$]+)[^}]*\}from"\.\/i18n\.js"/);
+  const namesI18nVarMatch = names.match(/from"\.\/src\.js";import\{[^}]*\bu as ([\w$]+)[^}]*\}from"\.\/i18n\.js"/)
+    ?? names.match(/import\{[^}]*u as ([\w$]+)\}from"\.\/i18n\.js"/)
+    ?? names.match(/import\{[^}]*u as ([\w$]+)\}from"\.\/Dz[\w-]+\.js"/);
   const worldLevelFieldMatch = names.match(/maxHp=new Float32Array\(([\w$]+)\)\.fill\(100\);level=new Uint8Array\(\1\)\.fill\(5\);/);
   const spawnResetOrigMatch = names.match(/this\.edges\.clear\(([\w$]+)\),this\.ownLevel\.delete\(\1\),/);
   const towerLevelOfMatch = names.match(/levelOf\(e\)\{return this\.levels\.get\(e\)\?\?this\.w\.ownLevel\.get\(e\)\?\?this\.w\.level\[e\]\}/);
   const wildCatchPushMatch = names.match(/this\.lies\[n\]=0,this\.owner\[n\]=r\.actor,this\.ai\[n\]=5,r\.party\.push\(n\),this\.hp\[n\]=this\.maxHp\[n\],this\.stun\[n\]=0,this\.cure\(n\),/);
-  const candyFnMatch = names.match(/candy\(e\)\{return!this\.alive\[e\]\|\|this\.dying\[e\]\|\|this\.breed\.isEgg\(e\)\?!1:this\.level\[e\]>=100\?this\.evolveTo\[e\]\|\|!this\.evolutionNow\(e,!0\)\?!1:\(this\.serverDecides\|\|\(this\.evoStop\[e\]=0,this\.settleEvolution\(e\)\),!0\):\(this\.grant\(e,Math\.max\(1,([\w$]+)\(this\.level\[e\]\+1,this\.rateOf\(e\)\)-this\.exp\[e\]\)\),!0\)\}/);
+  const candyFnMatch = names.match(/candy\(e\)\{return!this\.alive\[e\]\|\|this\.dying\[e\]\|\|this\.breed\.isEgg\(e\)\?!1:this\.level\[e\]>=100\?this\.evolveTo\[e\](&&!this\.levelOffered\(e\))?\|\|!this\.evolutionNow\(e,!0\)\?!1:\(this\.serverDecides\|\|\(this\.evoStop\[e\]=0,this\.settleEvolution\(e\)\),!0\):\(this\.grant\(e,Math\.max\(1,([\w$]+)\(this\.level\[e\]\+1,this\.rateOf\(e\)\)-this\.exp\[e\]\)\),!0\)\}/);
   const rareCandyMsgMatch = names.match(/if\(n===`rareCandy`\)return e\.candy\(t\)\?null:e\.fainted\(t\)\?([\w$]+)\.down:e\.level\[t\]>=100\?\1\.maxLevel:\1\.nothing;/);
   const grantLoopMatch = names.match(/let r=this\.rateOf\(e\),i=this\.level\[e\],a=!1;for\(;this\.level\[e\]<100&&this\.exp\[e\]>=([\w$]+)\(this\.level\[e\]\+1,r\);/);
   const grantEndMatch = names.match(/a\?this\.afterLevels\(e,i\):this\.level\[e\]>=100&&\(this\.evoStop\[e\]=0,this\.settleEvolution\(e\)\)/);
@@ -239,7 +320,8 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
   const d6AttachMatch = game.match(/([\w$]+)\.owner\[n\]=0,\1\.inBall\[n\]=1,\1\.party\.splice\(Math\.min\(t,\1\.party\.length\),0,n\),([\w$]+)\.set\(n,e\.uid,e\.how,e\),/);
   const wxAttachMatch = game.match(/([\w$]+)\.owner\[o\]=0,\1\.party\.push\(o\),\1\.inBall\[o\]=1,([\w$]+)\.set\(o,a\.uid,a\.how,a\),/);
   const catchCameMatch = game.match(/([\w$]+)\.came\(e\.actor,`caught`,([\w$]+)\(([\w$]+)\.level\[e\.actor\],e\.ball\)\)/);
-  const tickBadgesMatch = game.match(/([\w$]+)\.me\.tid=([\w$]+)\(\),\1\.me\.badges=([\w$]+)\.progress\.badges\.length;/);
+  const tickBadgesMatch = game.match(/([\w$]+)\.me\.tid=([\w$]+)\(\),\1\.me\.badges=([\w$]+)\.progress\.badges\.length;/)
+    ?? game.match(/([\w$]+\.stand\(([\w$]+),[\w$]+\.key,\{flags:([\w$]+)\.progress\.flags,version:\3\.progress\.version,tid:([\w$]+)\(\),eventExp:[^}]+\},!0\)),(?=\3\.progress\.hereLeague=\2\.league)/);
   const partyExpFracMatch = game.match(/\[o,s\]=e\.expRange\(n\),c=s>o\?\(e\.exp\[n\]-o\)\/\(s-o\):1,/);
   const partySummaryLvMatch = game.match(/\$\{([\w$]+)\(`menus\.lv`,`Lv \{n\}`,\{n:e\.level\[n\]\}\)\}/);
   const partySummaryExpMatch = game.match(/\$\{e\.level\[n\]>=100\?([\w$]+)\(`menus\.max`,`max`\):\1\(`menus\.toNext`,`\{n\} to next`,\{n:Math\.ceil\(s-e\.exp\[n\]\)\}\)\}/);
@@ -297,8 +379,9 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
   const partyCrownNoteMatch = game.match(/\$\{([\w$]+)\(e\.kind\[n\]-2\)&&!e\.breed\.isEgg\(n\)\?\`<p class="crownnote">\$\{([\w$]+)\(([\w$]+)\(\)\)\}<\/p>\`:``\}/);
   const pokeboxHeldMatch = game.match(/<div class="held"><i class="pki">backpack<\/i>\$\{([\w$]+)\(i\?([\w$]+)\(`pokebox\.held`,`Held: \{item\}`,\{item:i\}\):\2\(`pokebox\.nothingHeld`,`Nothing held`\)\)\}<\/div>/);
   const awGradesMatch = aw.match(/\s*<dl class="grades">\$\{([\w$]+)\(c\.stats,c\.focus\)\}<\/dl>/);
-  const artClearPortalMatch = game.match(/let r=([\w$]+)\(e,t\);if\(!r\)\{([\w$]+)=!0,([\w$]+)=null;return\}/);
-  const artLiftBlockMatch = game.match(/if\(!\(([\w$]+)\(r\)\?!([\w$]+)\(([\w$]+)\(\),r,e,t,([\w$]+)\.moveX,\4\.moveY,([\w$]+)\)\|\|!\5&&([\w$]+):!\5&&!o\)\)\{if\(r\.kind===`lift`\)\{if\(([\w$]+)\|\|!r\.lifts\?\.length\)\{\5=!1;return\}let e=r\.stop===void 0\?([\w$]+)\.key:r\.toMap,t=([\w$]+)\(e,([\w$]+)\(\)\),n=r\.stop\?\?t\.stop,i=r\.lifts\[n\];if\(n>=0&&([\w$]+)\(t,n\)&&\(\5\|\|o\)\)\{let t=r\.stop===void 0\?i\?\{\.\.\.r,toMap:i\.toMap,toX:i\.toX,toZ:i\.toZ\}:null:r;t&&([\w$]+)\(\{\.\.\.t,kind:`stairs`\}\)\.then\(\(\)=>\{r\.stop!==void 0&&\8\.key===e&&([\w$]+)\(e\)\}\);return\}if\(!\5\)return;if\(\5=!1,r\.stop===void 0\)\{\13\(e\);return\}([\w$]+)\(e,r\.stop\)/);
+  const artClearPortalMatch = game.match(/let ([ir])=([\w$]+)\((?:e,t|t,n)\);if\(!\1\)\{([\w$]+)=!0,([\w$]+)=null;return\}/);
+  const artLiftBlockMatch = game.match(/if\(!\(([\w$]+)\(([ir])\)\?!([\w$]+)\(([\w$]+)\(\),\2,(?:e,t|t,n),([\w$]+)\.moveX,\5\.moveY,([\w$]+)\)\|\|!\6&&([\w$]+):!\6&&!([os])\)\)\{if\(\2\.kind===`lift`\)\{if\(([\w$]+)\|\|!\2\.lifts\?\.length\)\{\6=!1;return\}let e=\2\.stop===void 0\?([\w$]+)\.key:\2\.toMap,t=([\w$]+)\(e,([\w$]+)\(\)\),n=\2\.stop\?\?t\.stop,r=\2\.lifts\[n\];if\(n>=0&&([\w$]+)\(t,n\)&&\(\6\|\|\8\)\)\{let t=\2\.stop===void 0\?r\?\{\.\.\.\2,toMap:r\.toMap,toX:r\.toX,toZ:r\.toZ\}:null:\2;t&&([\w$]+)\(\{\.\.\.t,kind:`stairs`\}\)\.then\(\(\)=>\{\2\.stop!==void 0&&\10\.key===e&&([\w$]+)\(e\)\}\);return\}if\(!\6\)return;if\(\6=!1,\2\.stop===void 0\)\{\15\(e\);return\}([\w$]+)\(e,\2\.stop\)/)
+    ?? game.match(/if\(!\(([\w$]+)\(([ir])\)\?!([\w$]+)\(([\w$]+)\(\),\2,(?:e,t|t,n),([\w$]+)\.moveX,\5\.moveY,([\w$]+)\)\|\|!\6&&([\w$]+):!\6&&!([os])\)\)\{if\(\2\.kind===`lift`\)\{if\(([\w$]+)\|\|!\2\.lifts\?\.length\)\{\6=!1;return\}let e=\2\.stop===void 0\?([\w$]+)\.key:\2\.toMap,t=([\w$]+)\(e,([\w$]+)\(\)\),n=\2\.stop\?\?t\.stop,i=\2\.lifts\[n\];if\(n>=0&&([\w$]+)\(t,n\)&&\(\6\|\|\8\)\)\{let t=\2\.stop===void 0\?i\?\{\.\.\.\2,toMap:i\.toMap,toX:i\.toX,toZ:i\.toZ\}:null:\2;t&&([\w$]+)\(\{\.\.\.t,kind:`stairs`\}\)\.then\(\(\)=>\{\2\.stop!==void 0&&\10\.key===e&&([\w$]+)\(e\)\}\);return\}if\(!\6\)return;if\(\6=!1,\2\.stop===void 0\)\{\15\(e\);return\}([\w$]+)\(e,\2\.stop\)/);
   const saveCadenceMatch = game.match(/([\w$]+)=9e5,([\w$]+)=6e5,([\w$]+)=6e5,([\w$]+)=3e4,([\w$]+)=15e3,/);
   const flushIntervalMatch = game.match(/\(`pagehide`,\(\)=>\{for\(let e of this\.dirty\)this\.keepLast\(e\),this\.push\(e,!0,!0\)\}\),setInterval\(\(\)=>this\.flushSaves\(!1\),3e4\)\)/);
   const saveSyncFlushMatch = game.match(/([\w$]+)\.progress=a,\1\.pos=s,\1\.region=o\.region,\1\.posAt=c,await ([\w$]+)\(([\w$]+),u\),([\w$]+)\.saveChanged\(([\w$]+),u,a\)\}/);
@@ -309,7 +392,8 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
   const liftWaitBannerMatch = game.match(/r\.stop!==void 0\)\{let e=a\.stop===r\.stop\?a\.doors:0;this\.nearest\(r\)\?\.set\(e\),o&&e>0&&!\(o\.stop===r\.stop&&o\.doors>0\)&&\(this\.host\.play\(([\w$]+)\.chime,\{x:r\.x,z:r\.z\}\),this\.host\.play\(\1\.doors,\{x:r\.x,z:r\.z\}\)\);continue\}/);
   const battlePickSendMatch = game.match(/e>=0&&([\w$]+)\.inBall\[e\]&&([\w$]+)\(\)&&\1\.party\.some\(([\w$]+)\)\?\(\(!([\w$]+)\.fight\|\|\4\.fight\.allowed\(e\)\)&&\(([\w$]+)=e\),([\w$]+)\(e\)\):e>=0&&\1\.inBall\[e\]\?t&&!\(([\w$]+)&&([\w$]+)===e\)\?([\w$]+)\(!0,e\):!t&&\7&&\9\(!1\):\7&&\8>=0&&\9\(!1\)/);
   const battleDuelDeniedMatch = game.match(/if\(([\w$]+)\.fight&&!\1\.fight\.allowed\(e\)\)\{([\w$]+)\(null\),([\w$]+)\(([\w$]+)\(`main\.notInYourTeam`,`Not in your team for this duel`\),([\w$]+)\.px\[0\],\5\.py\[0\]\+\5\.air\[0\]\+1\.8,\5\.pz\[0\],`weak`\);return\}/);
-  const battleRecallFallbackMatch = game.match(/let s=([\w$]+)&&n\(\1\.a\)&&([\w$]+)\.inBall\[\1\.a\]\?\1:null,c=\1\?\{x:\1\.x,z:\1\.z\}:void 0;([\w$]+)\(\),i>=0\?([\w$]+)\(i,c\):s\?\4\(s\.a,s\):\4\(a\)/);
+  const battleSelectedMatch = game.match(/,([\w$]+)=\[\.\.\.[\w$]+\.selected\]\[0\],[\w$]+=[\w$]+>=0&&[\w$]+\([\w$]+\)/);
+  const battleRecallFallbackMatch = game.match(/let ([\w$]+)=([\w$]+)&&([\w$]+)\(\2\.a\)&&([\w$]+)\.inBall\[\2\.a\]\?\2:null,([\w$]+)=\2\?\{x:\2\.x,z:\2\.z\}:void 0;([\w$]+)\(\),([\w$]+)>=0\?([\w$]+)\(\7,\5\):\1\?\8\(\1\.a,\1\):\8\(([\w$]+)\)/);
   const phoneBoatsGoMatch = game.match(/\(\(e===`bank`\|\|e===`daycare`\|\|e===`rent`\|\|e===`settings`\|\|e===`wallpaper`\|\|e===`worldchat`\|\|e===`weather`\)&&\(this\.screen=e,/);
   const worldLetterCaseMatch = game.match(/case`mail`:this\.claim\(e\.n\);return;/);
   const fetchLettersReadyMatch = game.match(/async fetchLetters\(\)\{if\(!this\.session\)return;/);
@@ -382,7 +466,10 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
   const realCounterMatchFixed = realCounterMatch?.[0]?.replace(`${realCounterMatch[1]}.meansOnline()`, `${realCounterMatch[1]}.realOnline()`) ?? null;
 
   const missingGame = Object.entries({
-    renderCallMatch, hpOverUpdateMatch, hpBarsSettingMatch, foeHpBarSettingMatch, foeHpBarRenderMatch, memoTimestampMatch, memoEvolutionEventMatch, memoHatchEventMatch, memoDateMatch,
+    renderCallMatch, hpOverUpdateMatch, hpBarsSettingMatch, foeHpBarSettingMatch, foeHpBarRenderMatch, memoTimestampMatch,
+    memoEvolutionEventMatch: memoEvolutionEventMatch || (memoEvolutionLocalMatch && memoEvolutionFightMatch),
+    memoHatchEventMatch: memoHatchEventMatch || memoHatchCurrentMatch,
+    memoManagerVarMatch, memoDateMatch,
     onlineGateMatch, realCareMatch, realPartiesMatch, realUnreachableMatch, realErrandsWaitMatch, realCounterMatch,
     duelReadyMatch, duelClassMatch, duelWhistleMatch, duelTrainerSetupMatch, duelClearMatch, duelBeginMatch,
     spawnOfMatch, vecCamMatch, ballThrowMatch, ballWheelMatch, ballIconMatch, useItemMatch, reviveUseGateMatch, takeHeldMatch,
@@ -409,7 +496,7 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
     artClearPortalMatch, artLiftBlockMatch,
     saveCadenceMatch, flushIntervalMatch, saveSyncFlushMatch, pagehideSaveMatch,
     liftSpeedMatch, liftStateAckMatch, liftCallZ1Match, liftWaitBannerMatch,
-    battlePickSendMatch, battleDuelDeniedMatch, battleRecallFallbackMatch, phoneBoatsGoMatch, worldLetterCaseMatch, fetchLettersReadyMatch, phoneLetterDedupMatch,
+    battlePickSendMatch, battleDuelDeniedMatch, battleSelectedMatch, battleRecallFallbackMatch, phoneBoatsGoMatch, worldLetterCaseMatch, fetchLettersReadyMatch, phoneLetterDedupMatch,
   }).filter(([, v]) => !v).map(([k]) => k);
   if (missingGame.length) {
     throw new Error(`Could not detect game.js anchors for legacy-client-features: ${missingGame.join(", ")}`);
@@ -504,7 +591,7 @@ em.mark[data-tip-head]{cursor:help}\`;document.head.appendChild(s)})();` +
     `legacyAutoBattleBtn.addEventListener(\`pointerdown\`,e=>{e.preventDefault();e.stopPropagation();__pfAutoPtr=e.pointerId;legacyAutoBattleBtn.setPointerCapture?.(e.pointerId)});` +
     `legacyAutoBattleBtn.addEventListener(\`pointerup\`,e=>{if(e.pointerId!==__pfAutoPtr)return;__pfAutoPtr=-1;e.preventDefault();e.stopPropagation();__pfAutoBattle=!__pfAutoBattle;__pfSyncAutoBtn()});` +
     `legacyAutoBattleBtn.addEventListener(\`pointercancel\`,()=>{__pfAutoPtr=-1});` +
-    `function updateLegacyAutoBattle(){if(!__pfAutoBattle)return;let now=performance.now();if(now-__pfAutoLast<110)return;__pfAutoLast=now;let _w=${battleStateVar};if(!_w||_w.staging||_w.formal?.done||document.querySelector(\`#dialog.open\`)||_w.ride?.on||_w.ride?.behind)return;let _inFight=a=>_w.inRealFight||_w.formal!==null||_w.battle>=0||_w.arena>=0||_w.nFoes>0||_w.beset(a)>=0||_w.chaser(a)>=0||(_w.ordT[a]>=0&&${orderCtlVar}.hostile(_w.ordT[a]));let _pickTarget=a=>{let f=_w.beset(a);if(f>=0&&${orderCtlVar}.hostile(f))return f;f=_w.chaser(a);if(f>=0&&${orderCtlVar}.hostile(f))return f;if(_w.ordT[a]>=0&&${orderCtlVar}.hostile(_w.ordT[a]))return _w.ordT[a];f=_w.nearestFoe(_w.px[a],_w.pz[a],_w.formal?60:20,a);if(f>=0)return f;for(let k=0;k<_w.nFoes;k++){let x=_w.foes[k];if(x>0&&_w.alive[x]&&!_w.inBall[x]&&!_w.dying[x])return x}return -1};if(_w.controlled>0){let a=_w.controlled;if(!_inFight(a))return;let t=_pickTarget(a);if(t<0&&_w.formal===null&&_w.battle<0&&_w.arena<0&&!_w.nFoes)return;if(_w.action[a]===1&&!_w.inRecovery(a))return;if(_w.stun[a]||_w.ceasefire(a))return;for(let c=0;c<4;c++){let m=_w.moves[a*4+c];if(!m||_w.cooldown[a*4+c]>0||!_w.canUse(a,c)||_w.tricks.blocked(a,c))continue;let ang=t>=0?Math.atan2(_w.pz[t]-_w.pz[a],_w.px[t]-_w.px[a]):_w.facing[a];if(!_w.fireNow(a,c,ang))return}return}let actors=${orderCtlVar}.who();if(!actors.length)actors=_w.party.filter(a=>_w.alive[a]&&!_w.inBall[a]&&!_w.dying[a]);for(let a of actors){if(!_w.alive[a]||_w.inBall[a]||_w.dying[a]||_w.stun[a]||_w.ceasefire(a)||_w.ride?.mount===a)continue;if(_w.action[a]===1&&!_w.inRecovery(a))continue;let pend=_w.ordMove[a];if(pend>=0&&_w.moves[a*4+pend]&&_w.cooldown[a*4+pend]<=0&&_w.canUse(a,pend)&&(_w.ordT[a]<0||_w.alive[_w.ordT[a]]&&!_w.inBall[_w.ordT[a]]&&!_w.dying[_w.ordT[a]])&&now-(__pfAutoAt.get(a)??0)<2200)continue;let t=_pickTarget(a);if(!_inFight(a)||t<0&&!_w.nFoes&&_w.formal===null&&_w.battle<0&&_w.arena<0)continue;let dist=t>=0?Math.hypot(_w.px[t]-_w.px[a],_w.pz[t]-_w.pz[a]):0,last=__pfAutoSlot.get(a)??-1,cands=[];for(let c=0;c<4;c++){let m=_w.moves[a*4+c];if(!m||_w.cooldown[a*4+c]>0||!_w.canUse(a,c)||_w.tricks.blocked(a,c))continue;let intent=_w.intentOf(m),def=_w.moveDef(m);if(intent===3&&_w.hp[a]>=_w.maxHp[a]*.85)continue;let base=intent===3?(_w.hp[a]<_w.maxHp[a]*.65?1600:900):def?.power>0?1e3+def.power:intent===2||intent===4?550:350,inR=t<0||intent===2||intent===3||intent===4||_w.inReach(a,t,dist,_w.reachOf(m,a));cands.push({c,score:base+(inR?300:0),rr:(c-last+3)%4})}cands.sort((x,y)=>y.score-x.score||x.rr-y.rr);for(let{c}of cands){_w.calls.clear(a);let tgt=t>=0?{foe:t,x:_w.px[t],z:_w.pz[t]}:{foe:-1,x:_w.px[a],z:_w.pz[a]},res=_w.command(a,c,tgt);if(res&&res.did!==\`none\`&&res.did!==\`prime\`){__pfAutoSlot.set(a,c);__pfAutoAt.set(a,now);res.did===\`attack\`&&res.target>=0&&${orderCtlVar}.confirmAt(res.target,[a]);break}}}}`;
+    `function updateLegacyAutoBattle(){if(!__pfAutoBattle)return;let now=performance.now();if(now-__pfAutoLast<110)return;__pfAutoLast=now;let _w=${battleStateVar};if(!_w||_w.staging||_w.formal?.done||document.querySelector(\`#dialog.open\`)||_w.ride?.on||_w.ride?.behind)return;let _isEngaged=a=>_w.inRealFight||_w.formal!==null||_w.battle>=0||_w.arena>=0||_w.nFoes>0||_w.beset(a)>=0||_w.chaser(a)>=0,_inFight=a=>_isEngaged(a)||(_w.ordT[a]>=0&&${orderCtlVar}.hostile(_w.ordT[a])),_canDamage=(m,intent,def)=>intent===0||(def?.power??0)>0;let _pickTarget=a=>{let f=_w.beset(a);if(f>=0&&${orderCtlVar}.hostile(f))return f;f=_w.chaser(a);if(f>=0&&${orderCtlVar}.hostile(f))return f;if(_w.ordT[a]>=0&&${orderCtlVar}.hostile(_w.ordT[a]))return _w.ordT[a];f=_w.nearestFoe(_w.px[a],_w.pz[a],_w.formal?60:20,a);if(f>=0)return f;for(let k=0;k<_w.nFoes;k++){let x=_w.foes[k];if(x>0&&_w.alive[x]&&!_w.inBall[x]&&!_w.dying[x])return x}return -1};if(_w.controlled>0){let a=_w.controlled;if(!_inFight(a))return;let _engaged=_isEngaged(a),t=_pickTarget(a);if(t<0&&_w.formal===null&&_w.battle<0&&_w.arena<0&&!_w.nFoes)return;if(_w.action[a]===1&&!_w.inRecovery(a))return;if(_w.stun[a]||_w.ceasefire(a))return;for(let c=0;c<4;c++){let m=_w.moves[a*4+c];if(!m||_w.cooldown[a*4+c]>0||!_w.canUse(a,c)||_w.tricks.blocked(a,c))continue;let intent=_w.intentOf(m),def=_w.moveDef(m);if(!_engaged&&!_canDamage(m,intent,def))continue;let ang=t>=0?Math.atan2(_w.pz[t]-_w.pz[a],_w.px[t]-_w.px[a]):_w.facing[a];if(!_w.fireNow(a,c,ang))return}return}let actors=${orderCtlVar}.who();if(!actors.length)actors=_w.party.filter(a=>_w.alive[a]&&!_w.inBall[a]&&!_w.dying[a]);for(let a of actors){if(!_w.alive[a]||_w.inBall[a]||_w.dying[a]||_w.stun[a]||_w.ceasefire(a)||_w.ride?.mount===a)continue;if(_w.action[a]===1&&!_w.inRecovery(a))continue;let _engaged=_isEngaged(a),pend=_w.ordMove[a];if(pend>=0&&_w.moves[a*4+pend]&&_w.cooldown[a*4+pend]<=0&&_w.canUse(a,pend)&&(_w.ordT[a]<0||_w.alive[_w.ordT[a]]&&!_w.inBall[_w.ordT[a]]&&!_w.dying[_w.ordT[a]])&&(now-(__pfAutoAt.get(a)??0)<2200||!_engaged&&_canDamage(_w.moves[a*4+pend],_w.intentOf(_w.moves[a*4+pend]),_w.moveDef(_w.moves[a*4+pend]))))continue;let t=_pickTarget(a);if(!_inFight(a)||t<0&&!_w.nFoes&&_w.formal===null&&_w.battle<0&&_w.arena<0)continue;let dist=t>=0?Math.hypot(_w.px[t]-_w.px[a],_w.pz[t]-_w.pz[a]):0,last=__pfAutoSlot.get(a)??-1,cands=[];for(let c=0;c<4;c++){let m=_w.moves[a*4+c];if(!m||_w.cooldown[a*4+c]>0||!_w.canUse(a,c)||_w.tricks.blocked(a,c))continue;let intent=_w.intentOf(m),def=_w.moveDef(m);if(!_engaged&&!_canDamage(m,intent,def))continue;if(intent===3&&_w.hp[a]>=_w.maxHp[a]*.85)continue;let base=intent===3?(_w.hp[a]<_w.maxHp[a]*.65?1600:900):def?.power>0?1e3+def.power:intent===2||intent===4?550:350,inR=t<0||intent===2||intent===3||intent===4||_w.inReach(a,t,dist,_w.reachOf(m,a));cands.push({c,score:base+(inR?300:0),rr:(c-last+3)%4})}cands.sort((x,y)=>y.score-x.score||x.rr-y.rr);for(let{c}of cands){_w.calls.clear(a);let tgt=t>=0?{foe:t,x:_w.px[t],z:_w.pz[t]}:{foe:-1,x:_w.px[a],z:_w.pz[a]},res=_w.command(a,c,tgt);if(res&&res.did!==\`none\`&&res.did!==\`prime\`){__pfAutoSlot.set(a,c);__pfAutoAt.set(a,now);res.did===\`attack\`&&res.target>=0&&${orderCtlVar}.confirmAt(res.target,[a]);break}}}}`;
 
   const battleHpOverlayCode =
     `var legacyBattleHpRoot=document.createElement(\`div\`),legacyBattleHpTags=new Map;legacyBattleHpRoot.id=\`legacy-battle-hp-tags\`;legacyBattleHpRoot.style.cssText=\`position:fixed;inset:0;z-index:31;pointer-events:none;overflow:hidden\`;document.body.appendChild(legacyBattleHpRoot);` +
@@ -514,6 +601,24 @@ em.mark[data-tip-head]{cursor:help}\`;document.head.appendChild(s)})();` +
   const manifest = {
     clientScripts: ["fullscreen.js"],
     patches: [
+      {
+        asset: serverRegionsAsset,
+        find: serverRegionsMatch[0],
+        replace: "var e=[{id:`eu`,name:`Europe`,short:`EU`,base:0,hint:`weur`,machine:`https://91.146.159.189:8090`}],t=t=>e.some(e=>e.id===t)||t===`am`||t===`ap`,n=t=>e.find(e=>e.id===t)??e[0],r=t=>e.find(e=>t>e.base&&t<=e.base+32)?.id??`eu`",
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: wireWrapperJsonMatch[0],
+        replace: `${wireWrapperJsonMatch[1]}.onmessage=${wireWrapperJsonMatch[2]}=>{if(typeof ${wireWrapperJsonMatch[2]}.data==\`string\`){let _m=${wireWrapperJsonMatch[2]}.data;if(_m.startsWith(\`{\`)||_m.startsWith(\`[\`))try{_m=JSON.parse(_m)}catch(_e){console.warn(\`wire: json message not read\`,_e);return}${wireWrapperJsonMatch[3]}.onmessage?.(_m);return}`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: serverDefaultMatch[0],
+        replace: `savedPick=${serverDefaultMatch[1]};serverNow=this.savedPick===\`am\`||this.savedPick===\`ap\`?\`eu\`:this.savedPick??\`eu\`;`,
+        expected: 1,
+      },
       {
         asset: "server-url.js",
         find: serverUrlApiMatch[0],
@@ -528,39 +633,45 @@ em.mark[data-tip-head]{cursor:help}\`;document.head.appendChild(s)})();` +
       }] : []),
       ...shardUrlPatches,
       {
-        asset: "src.js",
-        find: serverListPatchFind,
-        replace: "var e=[{id:`eu`,name:`Europe`,short:`EU`,base:0,hint:`weur`,machine:`https://91.146.159.189:8090`}],t=t=>e.some(e=>e.id===t)||t===`am`||t===`ap`,n=t=>e.find(e=>e.id===t)??(t===`am`||t===`ap`?e[0]:void 0),r=t=>e.find(e=>t>e.base&&t<=e.base+32)?.id??`eu`",
-        expected: 1,
-      },
-      {
         asset: "game.js",
-        find: channelListReadMatch[0],
+        find: channelListReadAnchor,
         replace: "async read(){let e=++this.asked,t,n;try{t=await this.h.list(),console.info(`[PokeFrontier CHANNELS] list received`,{count:Array.isArray(t)?t.length:0,channels:Array.isArray(t)?t.map(e=>e.n):[]})}catch(r){n=r,console.error(`[PokeFrontier CHANNELS] list request failed`,r)}e===this.asked&&(t&&t.length?this.list=t:(console.warn(`Channel list unavailable; using Europe channel 1`,n),this.list=[{n:1,count:0,fights:!1}]),this.state=`ready`,this.h.menus.openWin===`channels`&&this.h.menus.refresh())}",
         expected: 1,
       },
       {
         asset: "game.js",
-        find: "function SM(e,t,n){let r=null",
-        replace: "function SM(e,t,n){let __pfJoinDebugTarget=()=>{try{let u=new URL(e,location.href);return{endpoint:u.origin+u.pathname,region:u.searchParams.get(`region`),channel:u.searchParams.get(`n`),event:u.searchParams.get(`ev`)}}catch{return{endpoint:String(e).split(`?`)[0]}}};console.info(`[PokeFrontier WS] opening`,__pfJoinDebugTarget());let r=null",
+        find: joinFunctionHeadMatch[0],
+        replace: joinFunctionHeadMatch[0].replace(
+          "{let ",
+          "{let __pfJoinDebugTarget=()=>{try{let u=new URL(e,location.href);return{endpoint:u.origin+u.pathname,region:u.searchParams.get(`region`),channel:u.searchParams.get(`n`),event:u.searchParams.get(`ev`)}}catch{return{endpoint:String(e).split(`?`)[0]}}};console.info(`[PokeFrontier WS] opening`,__pfJoinDebugTarget());let ",
+        ),
         expected: 1,
       },
       {
         asset: "game.js",
         find: joinFetchAnchor,
-        replace: "console.info(`[PokeFrontier WS] join request`,__pfJoinDebugTarget());try{s=await fetch(e,{headers:{authorization:`Bearer ${t}`},cache:`no-store`}),c=await s.json().catch(()=>({}))}catch(err){console.error(`[PokeFrontier WS] join request failed`,{target:__pfJoinDebugTarget(),error:err?.message??String(err)});s=new Response(null,{status:502}),c={}}",
+        replace: `console.info(\`[PokeFrontier WS] join request\`,__pfJoinDebugTarget());${joinFetchAnchor.replace(/\}catch\{/, "}catch(err){console.error(`[PokeFrontier WS] join request failed`,{target:__pfJoinDebugTarget(),error:err?.message??String(err)});")}`,
         expected: 1,
       },
       {
         asset: "game.js",
-        find: "if(i)return;if(!s.ok&&c.error",
-        replace: "if(i)return;console.info(`[PokeFrontier WS] join response`,{status:s.status,ok:s.ok,error:c.error??null});if(!s.ok&&c.error",
+        find: joinErrorCheckAnchor,
+        replace: joinErrorCheckAnchor.replace("return;", `return;console.info(\`[PokeFrontier WS] join response\`,{status:${joinRespVar}.status,ok:${joinRespVar}.ok,error:${joinJsonVar}.error??null});`),
         expected: 1,
       },
       {
         asset: "game.js",
         find: joinLifecycleAnchor,
-        replace: "let l=!xM&&s.ok&&!!c.at&&!!c.ticket,u;console.info(`[PokeFrontier WS] transport selected`,{kind:l?`ticket`:`direct-fallback`,target:__pfJoinDebugTarget()});try{u=l?new WebSocket(`${c.at.replace(/^http/,`ws`)}${c.at.includes(`?`)?`&`:`?`}ticket=${encodeURIComponent(c.ticket)}`,[ne]):n()}catch(err){console.error(`[PokeFrontier WS] ticket socket construction failed`,{target:__pfJoinDebugTarget(),error:err?.message??String(err)});xM=!0,l=!1,u=n()}r=u,u.binaryType=a;let d=!1;u.onopen=e=>{d=!0,console.info(`[PokeFrontier WS] socket opened`,{kind:l?`ticket`:`direct-fallback`,target:__pfJoinDebugTarget()}),bM(o.onopen,e)},u.onerror=e=>console.error(`[PokeFrontier WS] socket error`,{kind:l?`ticket`:`direct-fallback`,target:__pfJoinDebugTarget(),event:e}),u.onmessage=e=>bM(o.onmessage,e),u.onclose=e=>{let __pfFallback=l&&!d&&e.code===1006;__pfFallback&&(xM=!0),console.warn(`[PokeFrontier WS] socket closed`,{kind:l?`ticket`:`direct-fallback`,target:__pfJoinDebugTarget(),code:e.code,reason:e.reason,beforeOpen:!d}),__pfFallback&&console.warn(`[PokeFrontier WS] switching to direct fallback`),bM(o.onclose,e)}",
+        replace: joinLifecycleReplacement,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: wsDisconnectMatch[0],
+        replace: wsDisconnectMatch[0].replace(
+          "disconnect(e){",
+          "disconnect(e){console.warn(`[PokeFrontier WS] disconnect requested`,{reason:e,region:this.region,channel:this.channel,joined:this.joined,status:this.status});console.trace(`[PokeFrontier WS] disconnect callsite`);",
+        ),
         expected: 1,
       },
       ...(quests.includes("https://pokem.onl/api/party-card/") ? [{
@@ -671,18 +782,36 @@ em.mark[data-tip-head]{cursor:help}\`;document.head.appendChild(s)})();` +
         replace: `${memoTimestampMatch[0]}typeof t.hatchedOn==\`number\`&&Number.isFinite(t.hatchedOn)&&t.hatchedOn>0&&(n.hatchedOn=Math.floor(t.hatchedOn)),typeof t.evolvedOn==\`number\`&&Number.isFinite(t.evolvedOn)&&t.evolvedOn>0&&(n.evolvedOn=Math.floor(t.evolvedOn)),`,
         expected: 1,
       },
-      {
+      ...(memoEvolutionEventMatch ? [{
         asset: "game.js",
         find: memoEvolutionEventMatch[0],
         replace: `${memoEvolutionEventMatch[1]}.party.includes(${memoEvolutionEventMatch[2]}.actor)&&(${memoEvolutionEventMatch[4]}.memos.set(${memoEvolutionEventMatch[2]}.actor,{...${memoEvolutionEventMatch[4]}.memo(${memoEvolutionEventMatch[2]}.actor),evolvedOn:Date.now()}),${memoEvolutionEventMatch[3]}.note({k:\`evolve\`,uid:${memoEvolutionEventMatch[4]}.of(${memoEvolutionEventMatch[2]}.actor),to:${memoEvolutionEventMatch[5]}})),`,
         expected: 1,
-      },
-      {
+      }] : [
+        {
+          asset: "game.js",
+          find: memoEvolutionLocalMatch[0],
+          replace: `else(${memoEvolutionLocalMatch[1]}.evolve(${memoEvolutionLocalMatch[2]}),${memoManagerVarMatch[1]}.memos.set(${memoEvolutionLocalMatch[2]},{...${memoManagerVarMatch[1]}.memo(${memoEvolutionLocalMatch[2]}),evolvedOn:Date.now()}));`,
+          expected: 1,
+        },
+        {
+          asset: "game.js",
+          find: memoEvolutionFightMatch[0],
+          replace: `${memoEvolutionFightMatch[0]}${memoManagerVarMatch[1]}.memos.set(${memoEvolutionFightMatch[1]},{...${memoManagerVarMatch[1]}.memo(${memoEvolutionFightMatch[1]}),evolvedOn:Date.now()}),`,
+          expected: 1,
+        },
+      ]),
+      ...(memoHatchEventMatch ? [{
         asset: "game.js",
         find: memoHatchEventMatch[0],
         replace: `e.power===1&&e.actor!==void 0&&(${memoHatchEventMatch[3]}.party.includes(e.actor)&&${memoHatchEventMatch[2]}.memos.set(e.actor,{...${memoHatchEventMatch[2]}.memo(e.actor),hatchedOn:Date.now()}),${memoHatchEventMatch[1]}.note({k:\`level\`,uid:${memoHatchEventMatch[2]}.of(e.actor),to:${memoHatchEventMatch[3]}.level[e.actor]}))`,
         expected: 1,
-      },
+      }] : [{
+        asset: "game.js",
+        find: memoHatchCurrentMatch[0],
+        replace: `hatched:(${memoHatchCurrentMatch[1]},${memoHatchCurrentMatch[2]},${memoHatchCurrentMatch[3]},${memoHatchCurrentMatch[4]})=>(${memoManagerVarMatch[1]}.memos.set(${memoHatchCurrentMatch[1]},{...${memoManagerVarMatch[1]}.memo(${memoHatchCurrentMatch[1]}),hatchedOn:Date.now()}),${memoHatchCurrentMatch[5]}.push({a:${memoHatchCurrentMatch[1]},dex:${memoHatchCurrentMatch[2]},shiny:${memoHatchCurrentMatch[3]},done:${memoHatchCurrentMatch[4]}}))`,
+        expected: 1,
+      }]),
       {
         asset: "game.js",
         find: memoDateMatch[0],
@@ -748,14 +877,14 @@ em.mark[data-tip-head]{cursor:help}\`;document.head.appendChild(s)})();` +
         asset: grantAsset,
         find: grantFind,
         // Remove serverDecides gate so offline XP always flows and enforce Gym Leader level cap.
-        replace: `grant(e,t){if(this.breed.isEgg(e))return;let _cap=this.capForActor(e),_rt=this.rateOf(e);if(_cap<100){let _mx=Math.max(${candyFnMatch[1]}(_cap,_rt),${candyFnMatch[1]}(_cap+1,_rt)-1);if(this.origLevel[e]>_cap)return;if(this.level[e]>=_cap&&this.exp[e]>=_mx){this.exp[e]=_mx;return}}let n=Math.round(t*this.held.expMul(e));if(_cap<100&&!this.origLevel[e]){let _mx=Math.max(${candyFnMatch[1]}(_cap,_rt),${candyFnMatch[1]}(_cap+1,_rt)-1);if(this.exp[e]+n>_mx)n=Math.max(0,_mx-this.exp[e]);if(n<=0&&this.level[e]>=_cap)return}`,
+        replace: `grant(e,t){if(this.breed.isEgg(e))return;let _cap=this.capForActor(e),_rt=this.rateOf(e);if(_cap<100){let _mx=Math.max(${candyFnMatch[2]}(_cap,_rt),${candyFnMatch[2]}(_cap+1,_rt)-1);if(this.origLevel[e]>_cap)return;if(this.level[e]>=_cap&&this.exp[e]>=_mx){this.exp[e]=_mx;return}}let n=Math.round(t*this.held.expMul(e));if(_cap<100&&!this.origLevel[e]){let _mx=Math.max(${candyFnMatch[2]}(_cap,_rt),${candyFnMatch[2]}(_cap+1,_rt)-1);if(this.exp[e]+n>_mx)n=Math.max(0,_mx-this.exp[e]);if(n<=0&&this.level[e]>=_cap)return}`,
         expected: 1,
       },
       // Gym Leader level cap & original level tracking in World (names.js)
       {
         asset: "names.js",
         find: worldLevelFieldMatch[0],
-        replace: `maxHp=new Float32Array(${worldLevelFieldMatch[1]}).fill(100);level=new Uint8Array(${worldLevelFieldMatch[1]}).fill(5);origLevel=new Uint8Array(${worldLevelFieldMatch[1]});gymCap(e=this.me?.badges??0){let t=Math.max(0,e|0);return t>=8?100:[10,15,28,34,40,47,53,59][t]}capForActor(e){return this.serverDecides||!this.me||e<0||this.owner[e]!==this.me.actor||!this.me.party.includes(e)||this.ownLevel.has(e)||this.me.dueling||this.tower?.holds?.(e)?100:this.gymCap(this.me.badges)}trueLevel(e){return this.origLevel[e]>0?this.origLevel[e]:(this.ownLevel.get(e)??this.level[e])}applyCap(e,t=this.gymCap(this.me?.badges??0)){if(e<0||!this.alive[e]||this.breed?.isEgg(e)||this.ownLevel.has(e)||this.me?.dueling||this.tower?.holds?.(e))return!1;let n=this.origLevel[e]>0?this.origLevel[e]:this.level[e];this.origLevel[e]=n>t?n:0;let r=Math.min(n,t);if(this.level[e]===r)return!1;let i=this.maxHp[e]>0?this.hp[e]/this.maxHp[e]:1;return this.level[e]=r,this.maxHp[e]=this.hpFor(e),this.hp[e]=this.fainted(e)?0:Math.max(1,Math.min(this.maxHp[e],Math.round(this.maxHp[e]*i))),!0}syncCap(e=this.me){if(!e||e!==this.me||this.serverDecides||e.dueling)return[];let t=this.gymCap(e.badges),n=[];for(let r of e.party)this.applyCap(r,t)&&n.push(r);return n}`,
+        replace: `maxHp=new Float32Array(${worldLevelFieldMatch[1]}).fill(100);level=new Uint8Array(${worldLevelFieldMatch[1]}).fill(5);origLevel=new Uint8Array(${worldLevelFieldMatch[1]});gymCap(e=this.me?.badges??0){let t=Math.max(0,e|0);return t>=8?100:[10,15,28,34,40,47,53,59][t]}capForActor(e){return !this.me||e<0||this.owner[e]!==this.me.actor||!this.me.party.includes(e)||this.ownLevel.has(e)||this.me.dueling||this.tower?.holds?.(e)?100:this.gymCap(this.me.badges)}trueLevel(e){return this.origLevel[e]>0?this.origLevel[e]:(this.ownLevel.get(e)??this.level[e])}applyCap(e,t=this.gymCap(this.me?.badges??0)){if(e<0||!this.alive[e]||this.breed?.isEgg(e)||this.ownLevel.has(e)||this.me?.dueling||this.tower?.holds?.(e))return!1;let n=this.origLevel[e]>0?this.origLevel[e]:this.level[e];this.origLevel[e]=n>t?n:0;let r=Math.min(n,t);if(this.level[e]===r)return!1;let i=this.maxHp[e]>0?this.hp[e]/this.maxHp[e]:1;return this.level[e]=r,this.maxHp[e]=this.hpFor(e),this.hp[e]=this.fainted(e)?0:Math.max(1,Math.min(this.maxHp[e],Math.round(this.maxHp[e]*i))),!0}syncCap(e=this.me){if(!e||e!==this.me||e.dueling)return[];let t=this.gymCap(e.badges),n=[];for(let r of e.party)this.applyCap(r,t)&&n.push(r);return n}`,
         expected: 1,
       },
       {
@@ -779,7 +908,7 @@ em.mark[data-tip-head]{cursor:help}\`;document.head.appendChild(s)})();` +
       {
         asset: "names.js",
         find: candyFnMatch[0],
-        replace: `candy(e){let _c=this.capForActor(e);return!this.alive[e]||this.dying[e]||this.breed.isEgg(e)?!1:this.level[e]>=100?this.evolveTo[e]||!this.evolutionNow(e,!0)?!1:(this.serverDecides||(this.evoStop[e]=0,this.settleEvolution(e)),!0):this.level[e]>=_c?!1:(this.grant(e,Math.max(1,${candyFnMatch[1]}(this.level[e]+1,this.rateOf(e))-this.exp[e])),!0)}`,
+        replace: `candy(e){let _c=this.capForActor(e);return!this.alive[e]||this.dying[e]||this.breed.isEgg(e)?!1:this.level[e]>=100?this.evolveTo[e]${candyFnMatch[1] ?? ""}||!this.evolutionNow(e,!0)?!1:(this.serverDecides||(this.evoStop[e]=0,this.settleEvolution(e)),!0):this.level[e]>=_c?!1:(this.grant(e,Math.max(1,${candyFnMatch[2]}(this.level[e]+1,this.rateOf(e))-this.exp[e])),!0)}`,
         expected: 1,
       },
       {
@@ -1116,7 +1245,7 @@ em.mark[data-tip-head]{cursor:help}\`;document.head.appendChild(s)})();` +
       {
         asset: "quests.js",
         find: wsBagAddMatch[0],
-        replace: `add(e,t=1){t>0&&(this.counts.set(e,this.real(e)+t),${wsBagAddMatch[1]}.note({k:\`item\`,id:e,d:t,why:\`game\`}),!${wsBagAddMatch[1]}.quietDepth&&globalThis.__legacyOnItemGain?.(e,t))}`,
+        replace: wsBagAddReplacement,
         expected: 1,
       },
       {
@@ -1139,19 +1268,19 @@ em.mark[data-tip-head]{cursor:help}\`;document.head.appendChild(s)})();` +
       },
       // Tree/season flicker fixes
       {
-        asset: "src-2.js",
+        asset: treeShaderAsset,
         find: treeLitIdMatch[0],
         replace: `float litId = seasonHash(floor(vLitRoot.xz * 0.5 + 0.05));`,
         expected: 1,
       },
       {
-        asset: "src-2.js",
+        asset: treeShaderAsset,
         find: treeVFootMatch[0],
         replace: `seasonHash(floor(vFoot.xz + 0.05))`,
         expected: 1,
       },
       {
-        asset: "src-2.js",
+        asset: treeShaderAsset,
         find: treeBatchCullMatch[0],
         replace: `this.mesh=new ${treeBatchCullMatch[1]}(this.alloc(),n),this.mesh.visible=!1,this.mesh.frustumCulled=!1,this.mesh.userData.outline=!1`,
         expected: 1,
@@ -1247,15 +1376,15 @@ em.mark[data-tip-head]{cursor:help}\`;document.head.appendChild(s)})();` +
         asset: "game.js",
         find: epicCardMatch[0],
         replace: epicCardMatch[0].replace(
-          "</h3>${m?",
-          "</h3>${s?`<button data-epic-drop=\"${t.id}\" class=\"drop${globalThis.__legacyEpicDropArming===`epic:${t.id}`?` arming`:``}\">${globalThis.__legacyEpicDropArming===`epic:${t.id}`?`Reset?`:`Reset`}</button>`:``}${m?",
+          `</h3>\${${epicCardMatch[1]}?`,
+          `</h3>\${s?\`<button data-epic-drop="\${t.id}" class="drop\${globalThis.__legacyEpicDropArming===\`epic:\${t.id}\`?\` arming\`:\`\`}">\${globalThis.__legacyEpicDropArming===\`epic:\${t.id}\`?\`Reset?\`:\`Reset\`}</button>\`:\`\`}\${${epicCardMatch[1]}?`,
         ),
         expected: 1,
       },
       {
         asset: "game.js",
         find: epicWhereMatch[0],
-        replace: `\${m||t.where?\`<p class="qwhere">\${[m?${epicWhereMatch[2]}(\`journal.withCast\`,\`With {cast}\`,{cast:m}):\`\`,t.where?${escFn}(t.where):\`\`].filter(Boolean).join(\` · \`)}</p>\`:\`\`} `,
+        replace: `\${${epicWhereMatch[2]}||t.where?\`<p class="qwhere">\${[${epicWhereMatch[2]}?${epicWhereMatch[3]}(\`journal.withCast\`,\`With {cast}\`,{cast:${epicWhereMatch[2]}}):\`\`,t.where?${escFn}(t.where):\`\`].filter(Boolean).join(\` · \`)}</p>\`:\`\`} `,
         expected: 1,
       },
       {
@@ -1348,7 +1477,9 @@ em.mark[data-tip-head]{cursor:help}\`;document.head.appendChild(s)})();` +
       {
         asset: "game.js",
         find: tcSkillsDetMatch[0],
-        replace: `let ${tcSkillsDetMatch[1]}=${tcSkillsDetMatch[2]}();${tcSkillsDetMatch[3]}.replaceChildren(...${tcSkillsDetMatch[1]}?[${tcSkillsDetMatch[4]}]:[],...r.map(${tcSkillsDetMatch[5]}),...${battleStateVar}.party.length>0?[legacyAutoBattleBtn]:[],${tcSkillsDetMatch[6]}),document.body.classList.toggle(\`tc-skilled\`,r.length>0||${tcSkillsDetMatch[1]}||!${tcSkillsDetMatch[6]}.hidden||${battleStateVar}.party.length>0)`,
+        replace: tcSkillsDetMatch[6]
+          ? `let ${tcSkillsDetMatch[1]}=${tcSkillsDetMatch[2]}();${tcSkillsDetMatch[3]}.replaceChildren(...${tcSkillsDetMatch[1]}?[${tcSkillsDetMatch[4]}]:[],...r.map(${tcSkillsDetMatch[5]}),...${battleStateVar}.party.length>0?[legacyAutoBattleBtn]:[],${tcSkillsDetMatch[6]}),document.body.classList.toggle(\`tc-skilled\`,r.length>0||${tcSkillsDetMatch[1]}||!${tcSkillsDetMatch[6]}.hidden||${battleStateVar}.party.length>0)`
+          : `let ${tcSkillsDetMatch[1]}=${tcSkillsDetMatch[2]}();${tcSkillsDetMatch[3]}.replaceChildren(...${tcSkillsDetMatch[1]}?[${tcSkillsDetMatch[4]}]:[],...r.map(${tcSkillsDetMatch[5]}),...${battleStateVar}.party.length>0?[legacyAutoBattleBtn]:[]),document.body.classList.toggle(\`tc-skilled\`,r.length>0||${tcSkillsDetMatch[1]}||${battleStateVar}.party.length>0)`,
         expected: 1,
       },
       {
@@ -1366,7 +1497,9 @@ em.mark[data-tip-head]{cursor:help}\`;document.head.appendChild(s)})();` +
       {
         asset: "game.js",
         find: musicPrefetchMatch[0],
-        replace: `ahead=Promise.resolve();prefetch(e,t){${musicPrefetchMatch[1]}||(this.ahead=this.ahead.then(async()=>{for(let n of t){let t=\`\${e}/\${n}\`;!this.buffers.has(t)&&this.songRetry.wait(t)===0&&(await this.ensure(e,n).catch(()=>{}),await new Promise(e=>setTimeout(e,250)))}}))}`,
+        replace: musicPrefetchMatch[0].includes("this.ahead=this.ahead.then")
+          ? `ahead=Promise.resolve();prefetch(e,t){${musicPrefetchMatch[1]}||(this.ahead=this.ahead.then(async()=>{for(let n of t){let t=\`\${e}/\${n}\`;!this.buffers.has(t)&&this.songRetry.wait(t)===0&&(await this.ensure(e,n).catch(()=>{}),await new Promise(e=>setTimeout(e,250)))}}))}`
+          : `ahead=Promise.resolve();prefetch(e,t){if(!${musicPrefetchMatch[1]})this.ahead=this.ahead.then(async()=>{for(let n of t){let t=\`\${e}/\${n}\`;!this.buffers.has(t)&&this.songRetry.wait(t)===0&&(this.cache(e,n),await new Promise(e=>setTimeout(e,250)))}})}`,
         expected: 1,
       },
       {
@@ -1384,7 +1517,7 @@ em.mark[data-tip-head]{cursor:help}\`;document.head.appendChild(s)})();` +
       {
         asset: "game.js",
         find: epicRoomPinMatch[0],
-        replace: `p=u?c.place?.startsWith(\`room:\`)&&n.key!==c.place?await ${epicRoomPinMatch[6]}(c.place,u.at):{region:${epicRoomPinMatch[1]}(c.place),at:u.at}:f?c.place?.startsWith(\`room:\`)&&n.key!==c.place?await ${epicRoomPinMatch[6]}(c.place,f):{region:${epicRoomPinMatch[1]}(c.place),at:f}:d?.at&&!d.building?d.place?.startsWith(\`room:\`)&&n.key!==d.place?await ${epicRoomPinMatch[6]}(d.place,d.at):{region:${epicRoomPinMatch[1]}(d.place),at:d.at}:d?.near&&!d\.building?await ${epicRoomPinMatch[2]}(d.place,d.near,n):await ${epicRoomPinMatch[3]}(s.do,e),m=!p&&l?await ${epicRoomPinMatch[4]}(l,n,r):null;m&&(a=${epicRoomPinMatch[5]}(i,m));let h=p??m??(c?.at&&!c.building?await ${epicRoomPinMatch[6]}(c.place,c.at):`,
+        replace: `p=u?c.place?.startsWith(\`room:\`)&&n.key!==c.place?await ${epicRoomPinMatch[7]}(c.place,u.at):{region:${epicRoomPinMatch[1]}(c.place),at:u.at}:f?c.place?.startsWith(\`room:\`)&&n.key!==c.place?await ${epicRoomPinMatch[7]}(c.place,f):{region:${epicRoomPinMatch[1]}(c.place),at:f}:d?.at&&!d.building?d.place?.startsWith(\`room:\`)&&n.key!==d.place?await ${epicRoomPinMatch[7]}(d.place,d.at):{region:${epicRoomPinMatch[1]}(d.place),at:d.at}:d?.near&&!d\.building?await ${epicRoomPinMatch[2]}(d.place,d.near,n):await ${epicRoomPinMatch[3]}(s.do,e)${epicRoomPinMatch[4] ?? ""},m=!p&&l?await ${epicRoomPinMatch[5]}(l,n,r):null;m&&(a=${epicRoomPinMatch[6]}(i,m));let h=p??m??(c?.at&&!c.building?await ${epicRoomPinMatch[7]}(c.place,c.at):`,
         expected: 1,
       },
       {
@@ -1414,7 +1547,7 @@ em.mark[data-tip-head]{cursor:help}\`;document.head.appendChild(s)})();` +
       {
         asset: "game.js",
         find: towerMirrorMatch[0],
-        replace: "mirror:()=>null,playsOnline:()=>!1",
+        replace: `mirror:()=>null,${towerMirrorMatch[3] ?? ""}playsOnline:()=>!1`,
         expected: 1,
       },
       {
@@ -1444,7 +1577,7 @@ em.mark[data-tip-head]{cursor:help}\`;document.head.appendChild(s)})();` +
       ...(audioListenersMatch ? [{
         asset: "game.js",
         find: audioListenersMatch[0],
-        replace: `for(let e of[\`pointerdown\`,\`pointerup\`,\`touchend\`,\`click\`,\`keydown\`])addEventListener(e,()=>{(!navigator.userActivation||navigator.userActivation.isActive||navigator.userActivation.hasBeenActive)&&(${audioListenersMatch[1]}.unlock(),${audioListenersMatch[2]}.unlock(${audioListenersMatch[1]}.context))},{capture:!0,passive:!0});document.addEventListener(\`visibilitychange\`,()=>{!document.hidden&&${audioListenersMatch[1]}.context&&(!navigator.userActivation||navigator.userActivation.hasBeenActive)&&(${audioListenersMatch[1]}.unlock(),${audioListenersMatch[2]}.unlock(${audioListenersMatch[1]}.context))});`,
+        replace: `for(let e of[\`pointerdown\`,\`pointerup\`,\`touchend\`,\`click\`,\`keydown\`])addEventListener(e,()=>{(!navigator.userActivation||navigator.userActivation.isActive||navigator.userActivation.hasBeenActive)&&(${audioListenersMatch[1]}.unlock(),${audioListenersMatch[2]}.unlock(${audioListenersMatch[1]}.context${audioListenersMatch[3] ?? ""}))},{capture:!0,passive:!0});document.addEventListener(\`visibilitychange\`,()=>{!document.hidden&&(${audioListenersMatch[1]}.context&&(!navigator.userActivation||navigator.userActivation.hasBeenActive)&&(${audioListenersMatch[1]}.unlock(),${audioListenersMatch[2]}.unlock(${audioListenersMatch[1]}.context${audioListenersMatch[3] ?? ""}))${audioListenersMatch[4] ?? ""})});`,
         expected: 1,
       }] : []),
       ...(audioVisMatch ? [{
@@ -1463,31 +1596,31 @@ em.mark[data-tip-head]{cursor:help}\`;document.head.appendChild(s)})();` +
       {
         asset: "game.js",
         find: moveRestoreCondMatch[0],
-        replace: `${moveRestoreCondMatch[1]}.setCondition(o,e.cond)}),${moveRestoreCondMatch[1]}.me.badges=${questHubVar}.progress.badges.length,globalThis.__pfCapBadges=${moveRestoreCondMatch[1]}.me.badges,${moveRestoreCondMatch[1]}.syncCap(),${moveRestoreCondMatch[2]}`,
+        replace: `${moveRestoreCondMatch[1]}.setCondition(o,e.cond)}),${moveRestoreCondMatch[1]}.syncCap(),${moveRestoreCondMatch[2]}`,
         expected: 1,
       },
       {
         asset: "game.js",
         find: loadRestoreMatch[0],
-        replace: `t([\`progress\`],()=>{${loadRestoreMatch[1]}.load(e.progress),${battleStateVar}?.me&&(${battleStateVar}.me.badges=${loadRestoreMatch[1]}.progress.badges.length,globalThis.__pfCapBadges=${battleStateVar}.me.badges,${battleStateVar}.syncCap())})`,
+        replace: `t([\`progress\`],()=>{${loadRestoreMatch[1]}.load(e.progress),${battleStateVar}?.me&&${battleStateVar}.syncCap()})`,
         expected: 1,
       },
       {
         asset: "game.js",
         find: loadFinishK7Match[0],
-        replace: `${battleStateVar}?.me&&(${battleStateVar}.me.badges=${questHubVar}.progress.badges.length,globalThis.__pfCapBadges=${battleStateVar}.me.badges,${battleStateVar}.syncCap()),await ${loadFinishK7Match[1]}(),${loadFinishK7Match[2]}(),${loadFinishK7Match[3]}=${loadFinishK7Match[4]}()}setInterval(`,
+        replace: `${battleStateVar}?.me&&${battleStateVar}.syncCap(),await ${loadFinishK7Match[1]}(),${loadFinishK7Match[2]}(),${loadFinishK7Match[3]}=${loadFinishK7Match[4]}()}setInterval(`,
         expected: 1,
       },
       {
         asset: "game.js",
         find: d6AttachMatch[0],
-        replace: `${d6AttachMatch[1]}.owner[n]=0,${d6AttachMatch[1]}.inBall[n]=1,${d6AttachMatch[1]}.party.splice(Math.min(t,${d6AttachMatch[1]}.party.length),0,n),${d6AttachMatch[1]}.me.badges=${questHubVar}.progress.badges.length,${d6AttachMatch[1]}.applyCap(n),${d6AttachMatch[2]}.set(n,e.uid,e.how,e),`,
+        replace: `${d6AttachMatch[1]}.owner[n]=0,${d6AttachMatch[1]}.inBall[n]=1,${d6AttachMatch[1]}.party.splice(Math.min(t,${d6AttachMatch[1]}.party.length),0,n),${d6AttachMatch[1]}.applyCap(n),${d6AttachMatch[2]}.set(n,e.uid,e.how,e),`,
         expected: 1,
       },
       {
         asset: "game.js",
         find: wxAttachMatch[0],
-        replace: `${wxAttachMatch[1]}.owner[o]=0,${wxAttachMatch[1]}.party.push(o),${wxAttachMatch[1]}.inBall[o]=1,${wxAttachMatch[1]}.me.badges=${questHubVar}.progress.badges.length,${wxAttachMatch[1]}.applyCap(o),${wxAttachMatch[2]}.set(o,a.uid,a.how,a),`,
+        replace: `${wxAttachMatch[1]}.owner[o]=0,${wxAttachMatch[1]}.party.push(o),${wxAttachMatch[1]}.inBall[o]=1,${wxAttachMatch[1]}.applyCap(o),${wxAttachMatch[2]}.set(o,a.uid,a.how,a),`,
         expected: 1,
       },
       {
@@ -1499,7 +1632,9 @@ em.mark[data-tip-head]{cursor:help}\`;document.head.appendChild(s)})();` +
       {
         asset: "game.js",
         find: tickBadgesMatch[0],
-        replace: `${tickBadgesMatch[1]}.me.tid=${tickBadgesMatch[2]}(),(()=>{let _b=${tickBadgesMatch[3]}.progress.badges.length;${tickBadgesMatch[1]}.me.badges=_b;if(globalThis.__pfCapBadges===void 0)globalThis.__pfCapBadges=_b;let _c=${tickBadgesMatch[1]}.syncCap();if(_b!==globalThis.__pfCapBadges){let _p=globalThis.__pfCapBadges;globalThis.__pfCapBadges=_b;let _cap=${tickBadgesMatch[1]}.gymCap(_b);if(_b>_p){${loadFinishK7Match[2]}(),${menusVar}.which&&${menusVar}.refresh(),${noticeFn}(${i18nFn}(_cap>=100?\`main.gymCapMax\`:\`main.gymCapUp\`,_cap>=100?\`All Gym caps cleared! Pokémon can now level up to Lv 100.\`:\`Gym cap raised to Lv {cap}! Party levels restored up to Lv {cap}.\`,{cap:_cap}))}else _c.length&&${loadFinishK7Match[2]}()}else _c.length&&${loadFinishK7Match[2]}()})();`,
+        replace: tickBadgesMatch[0].includes("progress.badges.length")
+          ? `${tickBadgesMatch[1]}.me.tid=${tickBadgesMatch[2]}(),(()=>{let _b=${tickBadgesMatch[3]}.progress.badges.length;${tickBadgesMatch[1]}.me.badges=_b;if(globalThis.__pfCapBadges===void 0)globalThis.__pfCapBadges=_b;let _c=${tickBadgesMatch[1]}.syncCap();if(_b!==globalThis.__pfCapBadges){let _p=globalThis.__pfCapBadges;globalThis.__pfCapBadges=_b;let _cap=${tickBadgesMatch[1]}.gymCap(_b);if(_b>_p){${loadFinishK7Match[2]}(),${menusVar}.which&&${menusVar}.refresh(),${noticeFn}(${i18nFn}(_cap>=100?\`main.gymCapMax\`:\`main.gymCapUp\`,_cap>=100?\`All Gym caps cleared! Pokémon can now level up to Lv 100.\`:\`Gym cap raised to Lv {cap}! Party levels restored up to Lv {cap}.\`,{cap:_cap}))}else _c.length&&${loadFinishK7Match[2]}()}else _c.length&&${loadFinishK7Match[2]}()})();`
+          : `${tickBadgesMatch[1]},(()=>{let _w=${tickBadgesMatch[2]},_b=_w.me.badges,_lg=_w.league??\`\`,_m=globalThis.__pfCapBadges&&typeof globalThis.__pfCapBadges===\`object\`?globalThis.__pfCapBadges:(globalThis.__pfCapBadges={});if(_m[_lg]===void 0)_m[_lg]=_b;let _c=_w.syncCap();if(_b!==_m[_lg]){let _p=_m[_lg];_m[_lg]=_b;let _cap=_w.gymCap(_b);if(_b>_p){${loadFinishK7Match[2]}(),${menusVar}.which&&${menusVar}.refresh(),${noticeFn}(${i18nFn}(_cap>=100?\`main.gymCapMax\`:\`main.gymCapUp\`,_cap>=100?\`All Gym caps cleared! Pokémon can now level up to Lv 100.\`:\`Gym cap raised to Lv {cap}! Party levels restored up to Lv {cap}.\`,{cap:_cap}))}else _c.length&&${loadFinishK7Match[2]}()}else _c.length&&${loadFinishK7Match[2]}()})();`,
         expected: 1,
       },
       {
@@ -1655,21 +1790,23 @@ em.mark[data-tip-head]{cursor:help}\`;document.head.appendChild(s)})();` +
       {
         asset: "authoredworld.js",
         find: awGradesMatch[0],
-        replace: `\${!n.breed?.isEgg(t)&&n.capForActor&&(n.origLevel?.[t]>i||(n.capForActor(t)<100&&i>=n.capForActor(t)))?\`<div class="pf-cap-hint" style="margin:5px 0 2px;padding:5px 8px;border-radius:8px;background:rgba(217,165,32,.14);border:1px solid rgba(217,165,32,.32);font-size:11px;line-height:1.35">\${(()=>{let _c=n.capForActor(t),_nx=n.gymCap?.((n.me?.badges??0)+1)??100;return n.origLevel?.[t]>i?${awPopExpTextMatch[1]}(\`hud.capOverNote\`,\`Gym badge cap: Lv {cap} (true Lv {orig}) · Beat 1 Gym Leader → Lv {next}\`,{cap:_c,orig:n.origLevel[t],next:_nx}):${awPopExpTextMatch[1]}(\`hud.capAtNote\`,\`At Gym cap (Lv {cap}) · Beat 1 Gym Leader to unlock Lv {next}\`,{cap:_c,next:_nx})})()}</div>\`:\`\`}${awGradesMatch[0]}`,
+        replace: `\${!n.breed?.isEgg(t)&&n.capForActor&&(n.origLevel?.[t]>i||(n.capForActor(t)<100&&i>=n.capForActor(t)))?\`<div class="pf-cap-hint" style="grid-column:1/-1;margin:5px 0 2px;padding:6px 10px;border-radius:8px;background:rgba(217,165,32,.14);border:1px solid rgba(217,165,32,.32);font-size:11.5px;line-height:1.35">\${(()=>{let _c=n.capForActor(t),_nx=n.gymCap?.((n.me?.badges??0)+1)??100;return n.origLevel?.[t]>i?${awPopExpTextMatch[1]}(\`hud.capOverNote\`,\`Gym badge cap: Lv {cap} (true Lv {orig}) · Beat 1 Gym Leader → Lv {next}\`,{cap:_c,orig:n.origLevel[t],next:_nx}):${awPopExpTextMatch[1]}(\`hud.capAtNote\`,\`At Gym cap (Lv {cap}) · Beat 1 Gym Leader to unlock Lv {next}\`,{cap:_c,next:_nx})})()}</div>\`:\`\`}${awGradesMatch[0]}`,
         expected: 1,
       },
       {
         asset: "game.js",
         find: artClearPortalMatch[0],
-        replace: `let r=${artClearPortalMatch[1]}(e,t);if(!r){${artClearPortalMatch[2]}=!0,${artClearPortalMatch[3]}=null,globalThis.__pfLiftWait=null;return}`,
+        replace: `let ${artClearPortalMatch[1]}=${artClearPortalMatch[2]}(${artClearPortalMatch[0].includes("(e,t)") ? "e,t" : "t,n"});if(!${artClearPortalMatch[1]}){${artClearPortalMatch[3]}=!0,${artClearPortalMatch[4]}=null,globalThis.__pfLiftWait=null;return}`,
         expected: 1,
       },
       {
         asset: "game.js",
         find: artLiftBlockMatch[0],
         replace: (() => {
-          const [, b0V, ileV, S0V, moveV, h0V, underV, qV, placeV, agV, wvV, bieV, pitV, ertV, trtV] = artLiftBlockMatch;
-          return `let _lw=r.kind===\`lift\`&&!${qV}&&globalThis.__pfLiftWait===r;if(r.kind===\`lift\`&&!${qV}&&r.lifts?.length){let _lc=r.stop===void 0?${placeV}.key:r.toMap,_ls=${agV}(_lc,${wvV}()),_ln=r.stop??_ls.stop;(_ln<0||!${bieV}(_ls,_ln))&&(globalThis.__pfLiftWait=r,_lw=!0)}if(!(${b0V}(r)?!${ileV}(${S0V}(),r,e,t,${moveV}.moveX,${moveV}.moveY,${h0V})||!${h0V}&&${underV}:!${h0V}&&!o&&!_lw)){if(r.kind===\`lift\`){if(${qV}||!r.lifts?.length){${h0V}=!1,globalThis.__pfLiftWait=null;return}let e=r.stop===void 0?${placeV}.key:r.toMap,t=${agV}(e,${wvV}()),n=r.stop??t.stop,i=r.lifts[n];if(n>=0&&${bieV}(t,n)&&(${h0V}||o||globalThis.__pfLiftWait===r)){globalThis.__pfLiftWait=null;let t=r.stop===void 0?i?{...r,toMap:i.toMap,toX:i.toX,toZ:i.toZ}:null:r;t&&${pitV}({...t,kind:\`stairs\`}).then(()=>{r.stop!==void 0&&${placeV}.key===e&&${ertV}(e)});return}if(!${h0V})return;if(${h0V}=!1,r.stop===void 0){${ertV}(e);return}globalThis.__pfLiftWait=r,${trtV}(e,r.stop)`;
+          const [, b0V, rV, ileV, S0V, moveV, h0V, underV, oV, qV, placeV, agV, wvV, bieV, pitV, ertV, trtV] = artLiftBlockMatch;
+          const xyArgs = artLiftBlockMatch[0].includes(",e,t,") ? "e,t" : "t,n";
+          const iProp = artLiftBlockMatch[0].includes(",r=r.lifts") || artLiftBlockMatch[0].includes(",r=i.lifts") ? "r" : "i";
+          return `let _lw=${rV}.kind===\`lift\`&&!${qV}&&globalThis.__pfLiftWait===${rV};if(${rV}.kind===\`lift\`&&!${qV}&&${rV}.lifts?.length){let _lc=${rV}.stop===void 0?${placeV}.key:${rV}.toMap,_ls=${agV}(_lc,${wvV}()),_ln=${rV}.stop??_ls.stop;(_ln<0||!${bieV}(_ls,_ln))&&(globalThis.__pfLiftWait=${rV},_lw=!0)}if(!(${b0V}(${rV})?!${ileV}(${S0V}(),${rV},${xyArgs},${moveV}.moveX,${moveV}.moveY,${h0V})||!${h0V}&&${underV}:!${h0V}&&!${oV}&&!_lw)){if(${rV}.kind===\`lift\`){if(${qV}||!${rV}.lifts?.length){${h0V}=!1,globalThis.__pfLiftWait=null;return}let e=${rV}.stop===void 0?${placeV}.key:${rV}.toMap,t=${agV}(e,${wvV}()),n=${rV}.stop??t.stop,${iProp}=${rV}.lifts[n];if(n>=0&&${bieV}(t,n)&&(${h0V}||${oV}||globalThis.__pfLiftWait===${rV})){globalThis.__pfLiftWait=null;let t=${rV}.stop===void 0?${iProp}?{...${rV},toMap:${iProp}.toMap,toX:${iProp}.toX,toZ:${iProp}.toZ}:null:${rV};t&&${pitV}({...t,kind:\`stairs\`}).then(()=>{${rV}.stop!==void 0&&${placeV}.key===e&&${ertV}(e)});return}if(!${h0V})return;if(${h0V}=!1,${rV}.stop===void 0){${ertV}(e);return}globalThis.__pfLiftWait=${rV},${trtV}(e,${rV}.stop)`;
         })(),
         expected: 1,
       },
@@ -1736,7 +1873,11 @@ em.mark[data-tip-head]{cursor:help}\`;document.head.appendChild(s)})();` +
       {
         asset: "game.js",
         find: battleRecallFallbackMatch[0],
-        replace: `let s=${battleRecallFallbackMatch[1]}&&n(${battleRecallFallbackMatch[1]}.a)&&${battleRecallFallbackMatch[2]}.inBall[${battleRecallFallbackMatch[1]}.a]?${battleRecallFallbackMatch[1]}:null,c=${battleRecallFallbackMatch[1]}?{x:${battleRecallFallbackMatch[1]}.x,z:${battleRecallFallbackMatch[1]}.z}:void 0;${battleRecallFallbackMatch[3]}(),i>=0?${battleRecallFallbackMatch[4]}(i,c):r!==void 0&&n(r)&&${battleRecallFallbackMatch[2]}.inBall[r]?${battleRecallFallbackMatch[4]}(r,c):s?${battleRecallFallbackMatch[4]}(s.a,s):${battleRecallFallbackMatch[4]}(a)`,
+        replace: (() => {
+          const [, sV, tqV, validFn, wV, cV, clearFn, iV, sendFn, aV] = battleRecallFallbackMatch;
+          const selV = battleSelectedMatch[1];
+          return `let ${sV}=${tqV}&&${validFn}(${tqV}.a)&&${wV}.inBall[${tqV}.a]?${tqV}:null,${cV}=${tqV}?{x:${tqV}.x,z:${tqV}.z}:void 0;${clearFn}(),${iV}>=0?${sendFn}(${iV},${cV}):${selV}!==void 0&&${validFn}(${selV})&&${wV}.inBall[${selV}]?${sendFn}(${selV},${cV}):${sV}?${sendFn}(${sV}.a,${sV}):${sendFn}(${aV})`;
+        })(),
         expected: 1,
       },
       {

@@ -1,0 +1,1 @@
+export{t as UI}from"./uitext.js";

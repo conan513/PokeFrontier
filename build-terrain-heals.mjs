@@ -5,7 +5,7 @@ import path from "node:path";
 import { execFile } from "node:child_process";
 import { pathToFileURL } from "node:url";
 
-const ALGO_VERSION = 2;
+const ALGO_VERSION = 3;
 const DIRS = [[1, 0], [0, 1], [1, 1], [1, -1]];
 const CARDINALS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 
@@ -304,10 +304,11 @@ export function healRegionTerrain(raw, baked, authoredHeight) {
   return out;
 }
 
-async function computeSingleRegionDeltas(assetsDir, reg) {
+async function computeSingleRegionDeltas(assetsDir, reg, rawBundlePath = null, bakedAssetPath = null) {
   const rawPath = path.join(assetsDir, `${reg}.json`);
-  const bakedPath = path.join(assetsDir, `world-${reg}.json`);
-  const raw = JSON.parse(fs.readFileSync(rawPath, "utf8"));
+  const bakedPath = bakedAssetPath ?? path.join(assetsDir, `world-${reg}.json`);
+  const rawBundle = rawBundlePath ? JSON.parse(fs.readFileSync(rawBundlePath, "utf8")) : null;
+  const raw = rawBundle ? rawBundle[reg] : JSON.parse(fs.readFileSync(rawPath, "utf8"));
   const baked = JSON.parse(fs.readFileSync(bakedPath, "utf8"));
   if (!raw.size || !Array.isArray(baked.h) || !baked.h.length) return [];
   const n = raw.size + 1;
@@ -325,16 +326,24 @@ async function computeSingleRegionDeltas(assetsDir, reg) {
   const nb = {};
   for (const lk of raw.links || []) {
     const nbPath = lk.to ? path.join(assetsDir, `${lk.to}.json`) : null;
-    if (nbPath && fs.existsSync(nbPath)) nb[lk.edge] = JSON.parse(fs.readFileSync(nbPath, "utf8"));
+    if (rawBundle?.[lk.to]) nb[lk.edge] = rawBundle[lk.to];
+    else if (nbPath && fs.existsSync(nbPath)) nb[lk.edge] = JSON.parse(fs.readFileSync(nbPath, "utf8"));
   }
   const terrainBuilder = await loadTerrainBuilder(assetsDir);
   const ah = terrainBuilder(raw, [], [], [], undefined, nb).height;
   return healRegionTerrain(raw, baked, ah);
 }
 
-function runWorker(scriptPath, projectRoot, reg) {
+function runWorker(scriptPath, projectRoot, reg, rawBundlePath = null, bakedAssetPath = null) {
   return new Promise((resolve, reject) => {
-    execFile(process.execPath, [scriptPath, "--worker", projectRoot, reg], { maxBuffer: 64 * 1024 * 1024 }, (err, stdout, stderr) => {
+    execFile(process.execPath, [
+      scriptPath,
+      "--worker",
+      projectRoot,
+      reg,
+      rawBundlePath ?? "",
+      bakedAssetPath ?? "",
+    ], { maxBuffer: 64 * 1024 * 1024 }, (err, stdout, stderr) => {
       if (err) {
         reject(new Error(`terrain-heal worker failed for ${reg}: ${err.message}\n${stderr}`));
         return;
@@ -342,6 +351,50 @@ function runWorker(scriptPath, projectRoot, reg) {
       resolve(JSON.parse(stdout));
     });
   });
+}
+
+function findRefreshedTerrainInputs(projectRoot) {
+  const assetsDir = path.join(projectRoot, "assets");
+  const sourceDir = path.join(projectRoot, "client-source", "assets");
+  const gamePath = path.join(assetsDir, "game.js");
+  const manifestPath = path.join(assetsDir, "client-assets.json");
+  if (!fs.existsSync(gamePath) || !fs.existsSync(manifestPath)) return [];
+
+  const game = fs.readFileSync(gamePath, "utf8");
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+  const sourceByAlias = new Map(Object.entries(manifest.aliases ?? {}).map(([source, alias]) => [alias, source]));
+  const resolveSourcePath = (asset) => {
+    const source = sourceByAlias.get(asset);
+    if (source && fs.existsSync(path.join(sourceDir, source))) return path.join(sourceDir, source);
+    const outputPath = path.join(assetsDir, asset);
+    return fs.existsSync(outputPath) ? outputPath : null;
+  };
+
+  const worldAssets = new Map();
+  for (const [, region, symbol] of game.matchAll(/"\.\.\/\.\.\/\.\.\/content\/regions\/world-([^"]+)\.json":([\w$]+)/g)) {
+    if (region.startsWith("cave-") || region.startsWith("room-")) continue;
+    const escapedSymbol = symbol.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const assetMatch = new RegExp(`\\b${escapedSymbol}=\\x60/assets/([^\\x60]+\\.json)\\x60`).exec(game);
+    const assetPath = assetMatch ? resolveSourcePath(assetMatch[1]) : null;
+    if (assetPath) worldAssets.set(region, assetPath);
+  }
+  if (!worldAssets.size) return null;
+
+  const normalize = (value) => value.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const rawMaps = new Map();
+  const jsonSources = Object.keys(manifest.aliases ?? {}).filter((source) => source.endsWith(".json"));
+  for (const source of jsonSources) {
+    const sourcePath = path.join(sourceDir, source);
+    if (!fs.existsSync(sourcePath)) continue;
+    const raw = JSON.parse(fs.readFileSync(sourcePath, "utf8"));
+    if (raw.size !== 1024 || !Array.isArray(raw.paths) || typeof raw.name !== "string") continue;
+    const region = [...worldAssets.keys()].find((candidate) => normalize(candidate) === normalize(raw.name));
+    if (region) rawMaps.set(region, raw);
+  }
+
+  const rawBundle = Object.fromEntries(rawMaps);
+  const inputs = [...rawMaps.keys()].map((reg) => ({ reg, raw: rawMaps.get(reg), bakedPath: worldAssets.get(reg) }));
+  return inputs.length ? { inputs, rawBundle } : null;
 }
 
 export async function buildTerrainHealsAsset(projectRoot = process.cwd()) {
@@ -355,10 +408,11 @@ export async function buildTerrainHealsAsset(projectRoot = process.cwd()) {
     return { hash: "empty", regions: 0, entries: 0, bytes: 0 };
   }
 
-  const worldFiles = fs.readdirSync(assetsDir)
+  let worldFiles = fs.readdirSync(assetsDir)
     .filter((f) => f.startsWith("world-") && f.endsWith(".json") && !f.endsWith(".spec.json") && !f.startsWith("world-room-"))
     .sort();
-  if (!worldFiles.length) {
+  const refreshed = worldFiles.length ? null : findRefreshedTerrainInputs(projectRoot);
+  if (!worldFiles.length && !refreshed) {
     return { hash: "empty", regions: 0, entries: 0, bytes: 0 };
   }
 
@@ -393,35 +447,59 @@ export async function buildTerrainHealsAsset(projectRoot = process.cwd()) {
     }
     pending.push({ reg, sig });
   }
-
-  if (pending.length === 1) {
-    const { reg, sig } = pending[0];
-    const deltas = await computeSingleRegionDeltas(assetsDir, reg);
-    cache.regions[reg] = { sig, deltas };
-    cacheDirty = true;
-    if (deltas.length) {
-      output[`world-${reg}`] = deltas;
-      totalEntries += deltas.length / 2;
-      console.log(`terrain-heal ${reg}: ${deltas.length / 2} vertices fixed`);
-    }
-  } else if (pending.length > 1) {
-    const selfPath = new URL(import.meta.url).pathname;
-    const concurrency = Math.max(1, Math.min(8, os.cpus()?.length || 4, pending.length));
-    let cursor = 0;
-    const workers = Array.from({ length: concurrency }, async () => {
-      while (cursor < pending.length) {
-        const { reg, sig } = pending[cursor++];
-        const deltas = await runWorker(selfPath, projectRoot, reg);
-        cache.regions[reg] = { sig, deltas };
-        cacheDirty = true;
-        if (deltas.length) {
-          output[`world-${reg}`] = deltas;
-          totalEntries += deltas.length / 2;
-          console.log(`terrain-heal ${reg}: ${deltas.length / 2} vertices fixed`);
-        }
+  for (const input of refreshed?.inputs ?? []) {
+    const sig = `${crypto.createHash("sha256").update(JSON.stringify(input.raw)).digest("hex")}|${fileSig(input.bakedPath)}`;
+    const cached = cache.regions[input.reg];
+    if (cached && cached.sig === sig && Array.isArray(cached.deltas)) {
+      if (cached.deltas.length) {
+        output[`world-${input.reg}`] = cached.deltas;
+        totalEntries += cached.deltas.length / 2;
       }
-    });
-    await Promise.all(workers);
+      continue;
+    }
+    pending.push({ ...input, sig });
+  }
+
+  let temporaryBundleDir = null;
+  const refreshedPending = pending.some((input) => input.raw);
+  if (refreshedPending) {
+    temporaryBundleDir = fs.mkdtempSync(path.join(os.tmpdir(), "pokefrontier-terrain-heals-"));
+    fs.writeFileSync(path.join(temporaryBundleDir, "raw-maps.json"), JSON.stringify(refreshed.rawBundle));
+  }
+  try {
+    if (pending.length === 1) {
+      const { reg, sig, raw, bakedPath } = pending[0];
+      const rawBundlePath = raw ? path.join(temporaryBundleDir, "raw-maps.json") : null;
+      const deltas = await computeSingleRegionDeltas(assetsDir, reg, rawBundlePath, bakedPath);
+      cache.regions[reg] = { sig, deltas };
+      cacheDirty = true;
+      if (deltas.length) {
+        output[`world-${reg}`] = deltas;
+        totalEntries += deltas.length / 2;
+        console.log(`terrain-heal ${reg}: ${deltas.length / 2} vertices fixed`);
+      }
+    } else if (pending.length > 1) {
+      const selfPath = new URL(import.meta.url).pathname;
+      const concurrency = Math.max(1, Math.min(8, os.cpus()?.length || 4, pending.length));
+      let cursor = 0;
+      const workers = Array.from({ length: concurrency }, async () => {
+        while (cursor < pending.length) {
+          const { reg, sig, raw, bakedPath } = pending[cursor++];
+          const rawBundlePath = raw ? path.join(temporaryBundleDir, "raw-maps.json") : null;
+          const deltas = await runWorker(selfPath, projectRoot, reg, rawBundlePath, bakedPath);
+          cache.regions[reg] = { sig, deltas };
+          cacheDirty = true;
+          if (deltas.length) {
+            output[`world-${reg}`] = deltas;
+            totalEntries += deltas.length / 2;
+            console.log(`terrain-heal ${reg}: ${deltas.length / 2} vertices fixed`);
+          }
+        }
+      });
+      await Promise.all(workers);
+    }
+  } finally {
+    if (temporaryBundleDir) fs.rmSync(temporaryBundleDir, { recursive: true, force: true });
   }
 
   fs.mkdirSync(outDir, { recursive: true });
@@ -441,7 +519,9 @@ if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === imp
   if (process.argv[2] === "--worker") {
     const projectRoot = process.argv[3];
     const reg = process.argv[4];
-    const deltas = await computeSingleRegionDeltas(path.join(projectRoot, "assets"), reg);
+    const rawBundlePath = process.argv[5] || null;
+    const bakedAssetPath = process.argv[6] || null;
+    const deltas = await computeSingleRegionDeltas(path.join(projectRoot, "assets"), reg, rawBundlePath, bakedAssetPath);
     process.stdout.write(JSON.stringify(deltas));
   } else {
     const res = await buildTerrainHealsAsset();

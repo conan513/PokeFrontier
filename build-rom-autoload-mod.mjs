@@ -7,8 +7,9 @@ export function buildRomAutoloadMod(projectRoot = process.cwd()) {
   const modJsonPath = path.join(projectRoot, "mods", "rom-autoload", "mod.json");
   const modAssets = path.join(projectRoot, "mods", "rom-autoload", "assets");
   const modSource = path.join(projectRoot, "mods", "rom-autoload", "src", "rom-autoload.js");
-  if (!fs.existsSync(gamePath) || !fs.existsSync(modSource)) {
-    throw new Error("Build the stable client assets and keep the ROM mod source in place first.");
+  if (!fs.existsSync(modSource)) throw new Error("ROM autoload source is missing: mods/rom-autoload/src/rom-autoload.js");
+  if (!fs.existsSync(gamePath)) {
+    throw new Error("The refreshed client has no assets/game.js stable alias; update its asset mappings before rebuilding mods.");
   }
 
   const game = fs.readFileSync(gamePath, "utf8");

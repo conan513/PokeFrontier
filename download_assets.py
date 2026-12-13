@@ -101,7 +101,7 @@ def fetch(path):
             print("warn", url, exc)
     if name.endswith(".js"):
         text = out.read_text("utf-8", errors="replace")
-        imports = re.findall(r'["\'`](/assets/[A-Za-z0-9_.-]+\.(?:js|css|json))["\'`]', text)
+        imports = re.findall(r'["\'`](/assets/[A-Za-z0-9_.-]+\.(?:js|css|json|glb))["\'`]', text)
         imports += re.findall(r'["\'`]((?:(?:\.\.?/|assets/))?[A-Za-z0-9_.-]+\.(?:js|css))["\'`]', text)
         for imp in imports:
             if imp.startswith("./"):

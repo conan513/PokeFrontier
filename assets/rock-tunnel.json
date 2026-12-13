@@ -27096,10 +27096,11 @@
   },
   {
    "id": "capsule-tree",
-   "x": 534.5,
-   "z": 146.5,
+   "x": 537.5,
+   "z": 147.5,
    "item": "pokeBall",
-   "y": 7
+   "y": 7,
+   "tree": "cape-tree"
   },
   {
    "id": "capsule-shore",

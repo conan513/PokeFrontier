@@ -90,6 +90,7 @@ const MIME_TYPES = {
   ".svg": "image/svg+xml",
   ".woff": "font/woff",
   ".woff2": "font/woff2",
+  ".glb": "model/gltf-binary",
   ".jpg": "image/jpeg",
   ".jpeg": "image/jpeg",
   ".webmanifest": "application/manifest+json",
@@ -211,6 +212,14 @@ export function safeStatic(req, res) {
   }
 
   fs.stat(file, (err, stat) => {
+    if ((err || !stat.isFile()) && !modOverride && pathname.startsWith("/assets/")) {
+      const sourceFallback = path.resolve(root, "client-source", pathname.slice(1));
+      if (sourceFallback.startsWith(path.join(root, "client-source", "assets") + path.sep) && fs.existsSync(sourceFallback) && fs.statSync(sourceFallback).isFile()) {
+        file = sourceFallback;
+        err = null;
+        stat = fs.statSync(sourceFallback);
+      }
+    }
     if (err || !stat.isFile()) {
       if (pathname.startsWith("/assets/") || pathname.startsWith("/fonts/") || pathname.startsWith("/maps/") || /^\/wallpapers\/[A-Za-z0-9_-]+\.webp$/.test(pathname) || pathname.endsWith(".json")) {
         const hashedAsset = pathname.startsWith("/assets/")

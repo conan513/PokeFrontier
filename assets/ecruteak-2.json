@@ -320,7 +320,7 @@
      "if": "quest.johto-legend-runner.done",
      "talk": [
       "Still here. Still waiting. Somebody has to, and I've had the practice.",
-      "If it comes back to the springs, I'll know. And then you'll know."
+      "If it comes back to Ecruteak, I'll know. And then you'll know."
      ]
     },
     {
@@ -344,7 +344,7 @@
     {
      "if": "quest.johto-legend-runner.suicune",
      "talk": [
-      "It comes with the north wind, to the springs and the clear water. Don't chase it. Nobody has ever caught up with it by running."
+      "It comes with the north wind, to clear water, in one land of Johto and then the next. Don't chase it. Nobody has ever caught up with it by running."
      ]
     },
     {

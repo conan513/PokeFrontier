@@ -128,8 +128,8 @@
    "name": "Midori",
    "look": "woman-blonde",
    "at": [
-    430.5,
-    380.5
+    428.5,
+    382.5
    ],
    "face": "w",
    "range": 4,
@@ -159,8 +159,8 @@
    "name": "Raiden",
    "look": "hiker",
    "at": [
-    182.5,
-    104.5
+    173.5,
+    111.5
    ],
    "face": "s",
    "range": 4,
