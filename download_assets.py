@@ -181,11 +181,50 @@ try:
 except Exception as exc:
     print(f"Warning: could not sync index.html: {exc}")
 
+def download_static_file(rel_path):
+    target = Path(rel_path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    req = urllib.request.Request(f"{BASE}{rel_path}", headers=HEADERS)
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        if resp.status == 200:
+            data = resp.read()
+            target.write_bytes(data)
+            print(f"Downloaded {rel_path}")
+            return data
+    return None
+
+
+for static_path in ("changelog.json", "grounds/rules.json", "media/launcher/launcher.json"):
+    try:
+        download_static_file(static_path)
+    except Exception as exc:
+        print(f"Warning: could not download {static_path}: {exc}")
+
 try:
-    cl_req = urllib.request.Request(f"{BASE}/changelog.json", headers=HEADERS)
-    with urllib.request.urlopen(cl_req, timeout=20) as cl_resp:
-        if cl_resp.status == 200:
-            Path("changelog.json").write_bytes(cl_resp.read())
-            print("Downloaded changelog.json")
+    index_bytes = download_static_file("chunks/index.v1.json")
+    if index_bytes:
+        chunks_dir = Path("chunks")
+        chunk_index = json.loads(index_bytes.decode("utf-8"))
+        active_chunks = {"index.v1.json"}
+        downloaded_chunks = 0
+        for region, entry in chunk_index.items():
+            if not isinstance(entry, dict) or not entry.get("h"):
+                continue
+            chunk_name = f"{region}.{entry['h']}.pk"
+            active_chunks.add(chunk_name)
+            chunk_file = chunks_dir / chunk_name
+            if chunk_file.exists():
+                continue
+            try:
+                if download_static_file(f"chunks/{chunk_name}"):
+                    downloaded_chunks += 1
+            except Exception as exc:
+                print(f"Warning: could not download chunks/{chunk_name}: {exc}")
+        pruned_chunks = 0
+        for stale_chunk in chunks_dir.iterdir():
+            if stale_chunk.is_file() and stale_chunk.suffix == ".pk" and stale_chunk.name not in active_chunks:
+                stale_chunk.unlink(missing_ok=True)
+                pruned_chunks += 1
+        print(f"Synced chunks ({len(active_chunks) - 1} indexed, {downloaded_chunks} downloaded, {pruned_chunks} pruned)")
 except Exception as exc:
-    print(f"Warning: could not download changelog.json: {exc}")
+    print(f"Warning: could not sync chunks: {exc}")

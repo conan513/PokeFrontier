@@ -52,12 +52,25 @@ try {
   const mapJsonResponse = await fetch(`${origin}/assets/world-littleroot.json`);
   assert.equal(mapJsonResponse.status, 200);
   assert.equal(mapJsonResponse.headers.get("cache-control"), "no-cache, no-store, must-revalidate");
+  fs.mkdirSync(path.join(tempDir, "chunks"), { recursive: true });
+  fs.writeFileSync(path.join(tempDir, "chunks", "test.a1b2c3d4.pk"), "chunk-payload-test");
+  const chunkRangeResponse = await fetch(`${origin}/chunks/test.a1b2c3d4.pk`, {
+    headers: { range: "bytes=6-12" },
+  });
+  assert.equal(chunkRangeResponse.status, 206);
+  assert.equal(chunkRangeResponse.headers.get("content-range"), "bytes 6-12/18");
+  assert.equal(chunkRangeResponse.headers.get("cache-control"), "public, max-age=31536000, immutable");
+  assert.equal(await chunkRangeResponse.text(), "payload");
   const username = registered.body.user.toLowerCase();
   assert.equal((await request("/api/seat", "POST", { server: "am" })).status, 401);
   const seat = await request("/api/seat", "POST", { server: "am" }, token);
   assert.equal(seat.status, 200);
   assert.deepEqual(seat.body, { ok: true });
   assert.equal((await request("/api/seat", "POST", {}, token)).status, 400);
+  assert.equal((await request("/api/rules/agree", "POST", { version: 1 })).status, 401);
+  const rulesAgree = await request("/api/rules/agree", "POST", { version: 1 }, token);
+  assert.equal(rulesAgree.status, 200);
+  assert.deepEqual(rulesAgree.body, { ok: true, version: 1 });
   users.set(username, { ...users.get(username), roles: ["admin"] });
   assert.equal((await request("/api/email", "POST", { email: "contract@example.com" }, token)).status, 503);
   assert.equal((await request("/api/reset/request", "POST", { name: username })).status, 503);
@@ -288,7 +301,11 @@ try {
   assert.equal(removed.status, 200);
   assert.equal((await request(`/api/characters/${charId}/restore`, "POST", {}, token)).status, 200);
 
-  await request("/api/world/edits?region=contract-region", "PUT", { region: "contract-region", rows: [["tile", 1]] }, token);
+  await request("/api/world/edits?region=contract-region", "PUT", { region: "contract-region", rows: [["s", 1, "a"], ["f", 2, "b"], ["r", 3, "c"]] }, token);
+  const editsFilteredResp = await fetch(`${origin}/api/world/edits?region=contract-region&layers=sr`);
+  assert.equal(editsFilteredResp.status, 200);
+  const editsFiltered = JSON.parse((await editsFilteredResp.text()).trim().split("\n")[0]);
+  assert.deepEqual(editsFiltered.rows.map((r) => r[0]).sort(), ["r", "s"]);
   const stampsResp = await request("/api/world/edits?stamps");
   assert.equal(stampsResp.status, 200);
   assert.ok(stampsResp.body.stamps["contract-region"] > 0);
@@ -612,8 +629,13 @@ try {
     const sendSingle = await request("/api/letter", "POST", { to: `@${letterUserB}`, text: "Realtime hello!" }, token);
     assert.equal(sendSingle.status, 200);
     assert.equal(sendSingle.body.ok, true);
+    presB.send(JSON.stringify({ t: "state", state: "solo", region: "world:kanto" }));
+    gameWsB.send(JSON.stringify({ t: "wild", op: "seek", species: [10, 13] }));
     await new Promise((r) => setTimeout(r, 150));
     assert.ok(presMsgs.some((m) => m.t === "letter"), "Presence socket should receive realtime letter push");
+    assert.ok(presMsgs.some((m) => m.t === "stalls" && m.place === "world:kanto" && Array.isArray(m.list)), "Presence state should trigger stalls sync");
+    assert.ok(gameMsgs.some((m) => m.t === "welcome" && m.v === 7 && m.cap === 120), "Welcome should include client parity fields");
+    assert.ok(gameMsgs.some((m) => m.t === "wild" && m.op === "chain" && Array.isArray(m.links)), "Wild seek should reply with wild chain");
     assert.ok(gameMsgs.some((m) => m.t === "letter"), "World WS should also receive realtime letter push");
 
     const beforeClaimLen = gameMsgs.length;

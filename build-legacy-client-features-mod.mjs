@@ -303,10 +303,11 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
   const spawnResetOrigMatch = names.match(/this\.edges\.clear\(([\w$]+)\),this\.ownLevel\.delete\(\1\),/);
   const towerLevelOfMatch = names.match(/levelOf\(e\)\{return this\.levels\.get\(e\)\?\?this\.w\.ownLevel\.get\(e\)\?\?this\.w\.level\[e\]\}/);
   const wildCatchPushMatch = names.match(/this\.lies\[n\]=0,this\.owner\[n\]=r\.actor,this\.ai\[n\]=5,r\.party\.push\(n\),this\.hp\[n\]=this\.maxHp\[n\],this\.stun\[n\]=0,this\.cure\(n\),/);
-  const candyFnMatch = names.match(/candy\(e\)\{return!this\.alive\[e\]\|\|this\.dying\[e\]\|\|this\.breed\.isEgg\(e\)\?!1:this\.level\[e\]>=100\?this\.evolveTo\[e\](&&!this\.levelOffered\(e\))?\|\|!this\.evolutionNow\(e,!0\)\?!1:\(this\.serverDecides\|\|\(this\.evoStop\[e\]=0,this\.settleEvolution\(e\)\),!0\):\(this\.grant\(e,Math\.max\(1,([\w$]+)\(this\.level\[e\]\+1,this\.rateOf\(e\)\)-this\.exp\[e\]\)\),!0\)\}/);
-  const rareCandyMsgMatch = names.match(/if\(n===`rareCandy`\)return e\.candy\(t\)\?null:e\.fainted\(t\)\?([\w$]+)\.down:e\.level\[t\]>=100\?\1\.maxLevel:\1\.nothing;/);
-  const grantLoopMatch = names.match(/let r=this\.rateOf\(e\),i=this\.level\[e\],a=!1;for\(;this\.level\[e\]<100&&this\.exp\[e\]>=([\w$]+)\(this\.level\[e\]\+1,r\);/);
-  const grantEndMatch = names.match(/a\?this\.afterLevels\(e,i\):this\.level\[e\]>=100&&\(this\.evoStop\[e\]=0,this\.settleEvolution\(e\)\)/);
+  const levelTopMatch = names.match(/levelTop\(e\)\{return this\.bond\.levelCapHere\(e\)\?\?100\}/);
+  const candyFnMatch = names.match(/candy\(e\)\{return!this\.alive\[e\]\|\|this\.dying\[e\]\|\|this\.breed\.isEgg\(e\)\?!1:this\.level\[e\]>=100\?this\.evolveTo\[e\](&&!this\.levelOffered\(e\))?\|\|!this\.evolutionNow\(e,!0\)\?!1:\(this\.serverDecides\|\|\(this\.evoStop\[e\]=0,this\.settleEvolution\(e\)\),!0\)(?::this\.level\[e\]>=this\.levelTop\(e\)\?!1)?:\(this\.grant\(e,Math\.max\(1,([\w$]+)\(this\.level\[e\]\+1,this\.rateOf\(e\)\)-this\.exp\[e\]\)\),!0\)\}/);
+  const rareCandyMsgMatch = names.match(/if\(n===`rareCandy`\)return e\.candy\(t\)\?null:e\.fainted\(t\)\?([\w$]+)\.down:e\.level\[t\]>=100\?\1\.maxLevel:(?:e\.level\[t\]>=e\.levelTop\(t\)\?e\.bond\.awayWord\(t\):)?\1\.nothing;/);
+  const grantLoopMatch = names.match(/levelUp\(e\)\{let t=this\.rateOf\(e\),n=this\.level\[e\],r=this\.levelTop\(e\),i=!1;for\(;this\.level\[e\]<r&&this\.exp\[e\]>=([\w$]+)\(this\.level\[e\]\+1,t\);/);
+  const grantEndMatch = names.match(/,this\.edges\.levelled\(e\)\}return i&&this\.afterLevels\(e,n\),i\}/);
   const moveSerializeLevelMatch = game.match(/national:([\w$]+)\.keptKind\(e\)-2,level:\1\.level\[e\],exp:\1\.exp\[e\],/);
   const moveRestoreCondMatch = game.match(/([\w$]+)\.setCondition\(o,e\.cond\)\}\),([\w$]+\.bike\.owned=)/);
   const loadRestoreMatch = game.match(/t\(\[`progress`\],\(\)=>([\w$]+)\.load\(e\.progress\)\)/);
@@ -316,9 +317,9 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
   const catchCameMatch = game.match(/([\w$]+)\.came\(e\.actor,`caught`,([\w$]+)\(([\w$]+)\.level\[e\.actor\],e\.ball\)\)/);
   const tickBadgesMatch = game.match(/([\w$]+)\.me\.tid=([\w$]+)\(\),\1\.me\.badges=([\w$]+)\.progress\.badges\.length;/)
     ?? game.match(/([\w$]+\.stand\(([\w$]+),[\w$]+\.key,\{flags:([\w$]+)\.progress\.flags,version:\3\.progress\.version,tid:([\w$]+)\(\),eventExp:[^}]+\},!0\)),(?=\3\.progress\.hereLeague=\2\.league)/);
-  const partyExpFracMatch = game.match(/\[o,s\]=e\.expRange\(n\),c=s>o\?\(e\.exp\[n\]-o\)\/\(s-o\):1,/);
+  const partyExpFracMatch = game.match(/\[o,s\]=e\.expRange\(n\),c=s>o\?(?:Math\.min\(1,\(e\.exp\[n\]-o\)\/\(s-o\)\)|\(e\.exp\[n\]-o\)\/\(s-o\)):1,/);
   const partySummaryLvMatch = game.match(/\$\{([\w$]+)\(`menus\.lv`,`Lv \{n\}`,\{n:e\.level\[n\]\}\)\}/);
-  const partySummaryExpMatch = game.match(/\$\{e\.level\[n\]>=100\?([\w$]+)\(`menus\.max`,`max`\):\1\(`menus\.toNext`,`\{n\} to next`,\{n:Math\.ceil\(s-e\.exp\[n\]\)\}\)\}/);
+  const partySummaryExpMatch = game.match(/\$\{e\.level\[n\]>=100\?([\w$]+)\(`menus\.max`,`max`\):(?:e\.level\[n\]>=e\.levelTop\(n\)\?\1\(`menus\.capped`,`cap Lv \{n\}`,\{n:e\.level\[n\]\}\):)?\1\(`menus\.toNext`,`\{n\} to next`,\{n:(?:Math\.max\(0,)?Math\.ceil\(s-e\.exp\[n\]\)\)?\}\)\}/);
   const pokeboxClassHeadMatch = game.match(/statsOf\(e\)\{return this\.h\.stats\(e\.national,e\.level,([\w$]+)\(e\),([\w$]+)\(e\),([\w$]+)\(e\),([\w$]+)\(e\)\)\}/);
   const pokeboxAvgLvMatch = game.match(/partyBanner\(e\)\{let t=e\.length\?Math\.round\(e\.reduce\(\(e,t\)=>e\+t\.level,0\)\/e\.length\):0,/);
   const pokeboxCardLvMatch = game.match(/<span class="lv">\$\{[\w$]+\([\w$]+\(`pokebox\.levelShort`,`Lv\. \{n\}`,\{n:e\.level\}\)\)\}<\/span>\s*<span class="pkb-hp">/);
@@ -358,8 +359,8 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
   const awCardL8Match = aw.match(/function ([\w$]+)\(e,t\)\{let n=e\.world\(\),r=n\.kind\[t\]-2;return\{dex:r,name:e\.name\(t\),species:e\.species\?\.\(r\)\?\?e\.name\(t\),level:n\.level\[t\],/);
   const awCardKreMatch = aw.match(/function ([\w$]+)\(e,t,n,r\)\{let i=e\.world\(\),a=e\.species\?\.\(t\)\?\?``;return\{dex:t,name:r\.nick\|\|a,species:a,level:n,shiny:!!r\.shiny,\.\.\.r\.crystal\?\{crystal:!0\}:\{\},gender:r\.gender\?\?0,nature:([\w$]+)\[r\.nature\]\?\.name\?\?``,ability:i\.abil\.idFor\(t,r\.abil\?\?-1,r\.nature\),types:\[\.\.\.new Set\(i\.speciesTypes\.get\(t\)\?\?\[\]\)\],stats:([\w$]+)\(i,i\.speciesStats\(t\),n,/);
   const awCardHeaderZ8Match = aw.match(/<span class="lv"><small>\$\{([\w$]+)\(`hud\.lv`,`Lv`\)\}<\/small>\$\{t\.level\}<\/span>/);
-  const awPopExpMatch = aw.match(/\[u,d\]=n\.expRange\(t\),f=d>u\?\(n\.exp\[t\]-u\)\/\(d-u\):1;/);
-  const awPopExpTextMatch = aw.match(/\$\{i>=100\?([\w$]+)\(`hud\.max`,`max`\):\1\(`hud\.toNext`,`\{n\} to next`,\{n:Math\.ceil\(d-n\.exp\[t\]\)\}\)\}/);
+  const awPopExpMatch = aw.match(/\[u,d\]=n\.expRange\(t\),f=d>u\?(?:Math\.min\(1,\(n\.exp\[t\]-u\)\/\(d-u\)\)|\(n\.exp\[t\]-u\)\/\(d-u\)):1;/);
+  const awPopExpTextMatch = aw.match(/\$\{i>=100\?([\w$]+)\(`hud\.max`,`max`\):(?:i>=n\.levelTop\(t\)\?\1\(`hud\.capped`,`cap Lv \{n\}`,\{n:i\}\):)?\1\(`hud\.toNext`,`\{n\} to next`,\{n:(?:Math\.max\(0,)?Math\.ceil\(d-n\.exp\[t\]\)\)?\}\)\}/);
   const awTipFnMatch = aw.match(/<span class="ab" \$\{([\w$]+)\(a,[\w$]+\(`hud\.ability`,`Ability`\),[\w$]+\(t\.ability\)\)\}>/);
   const awTierMarkMatch = aw.match(/var ([\w$]+)=e=>e===([\w$]+)\.Titan\?` <em class="mark titan">\$\{([\w$]+)\(`hud\.titan`,`Titan`\)\}<\/em>`:e===\2\.Strong\?` <em class="mark strong">\$\{\3\(`hud\.strong`,`Strong`\)\}<\/em>`:``,([\w$]+)=\(\)=>` <em class="mark shiny" title="\$\{\3\(`hud\.shiny`,`Shiny`\)\}">★<\/em>`;function ([\w$]+)\(e,t,n=([\w$]+)\(t\.gender\)\+\1\(t\.tier\?\?0\)\+\(t\.shiny\?\4\(\):``\)/);
   const awTierMarkReplacement = (() => {
@@ -421,7 +422,7 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
     hzCapMatch, escFnMatch, frameWriteMatch, frameReadMatch, peekedMatch, phoneMapSpotMatch, campfireHealMatch, downHelpMatch,
     loadNewsMatch,
     awCrowdAtlasHeightMatch, aheadZoneMatch, tcSkillsDetMatch, telemetryIntervalMatch, musicPrefetchMatch, epicWhereMatch, epicRoomPinMatch, epicRoomPinTailMatch, uxIndoorMatch, noteIndoorMatch, v0eBeaconsMatch, v0eStepGlintMatch, npcArrMatch, daFnMatch, epicPartRetryMatch, towerMirrorMatch, towerWonMatch, bossJoinMatch, vleMatch, updaterSpreadMatch, updaterSiteNewerMatch,
-    namesI18nVarMatch, worldLevelFieldMatch, spawnResetOrigMatch, towerLevelOfMatch, wildCatchPushMatch, candyFnMatch, rareCandyMsgMatch, grantLoopMatch, grantEndMatch,
+    namesI18nVarMatch, worldLevelFieldMatch, spawnResetOrigMatch, towerLevelOfMatch, wildCatchPushMatch, levelTopMatch, candyFnMatch, rareCandyMsgMatch, grantLoopMatch, grantEndMatch,
     moveSerializeLevelMatch, moveRestoreCondMatch, loadRestoreMatch, loadFinishK7Match, d6AttachMatch, wxAttachMatch, catchCameMatch, tickBadgesMatch,
     partyExpFracMatch, partySummaryLvMatch, partySummaryExpMatch, pokeboxClassHeadMatch, pokeboxAvgLvMatch, pokeboxCardLvMatch, pokeboxGridLvMatch, pokeboxDetailLvMatch, pokeboxSlotLvMatch, pokeboxSwapLvMatch, pokeboxHostIctMatch, pokeboxViewerQctMatch,
     pokeboxSpecialPicMatch: pokeboxSpecialPicReplacement && pokeboxSpecialPicReplacement !== pokeboxSpecialPicMatch?.[0],
@@ -811,10 +812,16 @@ em.mark[data-tip-head]{cursor:help}\`;document.head.appendChild(s)})();` +
         asset: grantAsset,
         find: grantFind,
         // Remove serverDecides gate so offline XP always flows and enforce Gym Leader level cap.
-        replace: `grant(e,t){if(this.breed.isEgg(e))return;let _cap=this.capForActor(e),_rt=this.rateOf(e);if(_cap<100){let _mx=Math.max(${candyFnMatch[2]}(_cap,_rt),${candyFnMatch[2]}(_cap+1,_rt)-1);if(this.origLevel[e]>_cap)return;if(this.level[e]>=_cap&&this.exp[e]>=_mx){this.exp[e]=_mx;return}}let n=Math.round(t*this.held.expMul(e));if(_cap<100&&!this.origLevel[e]){let _mx=Math.max(${candyFnMatch[2]}(_cap,_rt),${candyFnMatch[2]}(_cap+1,_rt)-1);if(this.exp[e]+n>_mx)n=Math.max(0,_mx-this.exp[e]);if(n<=0&&this.level[e]>=_cap)return}`,
+        replace: `grant(e,t){if(this.breed.isEgg(e))return;let _cap=this.capForActor(e),_rt=this.rateOf(e);if(_cap<100){let _mx=Math.max(${candyFnMatch[2]}(_cap,_rt),${candyFnMatch[2]}(_cap+1,_rt)-1);if(this.origLevel[e]>_cap)return;if(this.level[e]>=_cap&&this.exp[e]>=_mx){this.exp[e]=_mx;return}}let n=Math.round(t${grantFind.includes("held.expMul") ? "*this.held.expMul(e)" : ""});if(_cap<100&&!this.origLevel[e]){let _mx=Math.max(${candyFnMatch[2]}(_cap,_rt),${candyFnMatch[2]}(_cap+1,_rt)-1);if(this.exp[e]+n>_mx)n=Math.max(0,_mx-this.exp[e]);if(n<=0&&this.level[e]>=_cap)return}`,
         expected: 1,
       },
       // Gym Leader level cap & original level tracking in World (names.js)
+      {
+        asset: "names.js",
+        find: levelTopMatch[0],
+        replace: `levelTop(e){return Math.min(this.capForActor?.(e)??100,this.bond.levelCapHere(e)??100)}`,
+        expected: 1,
+      },
       {
         asset: "names.js",
         find: worldLevelFieldMatch[0],
@@ -842,25 +849,19 @@ em.mark[data-tip-head]{cursor:help}\`;document.head.appendChild(s)})();` +
       {
         asset: "names.js",
         find: candyFnMatch[0],
-        replace: `candy(e){let _c=this.capForActor(e);return!this.alive[e]||this.dying[e]||this.breed.isEgg(e)?!1:this.level[e]>=100?this.evolveTo[e]${candyFnMatch[1] ?? ""}||!this.evolutionNow(e,!0)?!1:(this.serverDecides||(this.evoStop[e]=0,this.settleEvolution(e)),!0):this.level[e]>=_c?!1:(this.grant(e,Math.max(1,${candyFnMatch[2]}(this.level[e]+1,this.rateOf(e))-this.exp[e])),!0)}`,
+        replace: `candy(e){let _c=this.levelTop?.(e)??this.capForActor(e);return!this.alive[e]||this.dying[e]||this.breed.isEgg(e)?!1:this.level[e]>=100?this.evolveTo[e]${candyFnMatch[1] ?? ""}||!this.evolutionNow(e,!0)?!1:(this.serverDecides||(this.evoStop[e]=0,this.settleEvolution(e)),!0):this.level[e]>=_c?!1:(this.grant(e,Math.max(1,${candyFnMatch[2]}(this.level[e]+1,this.rateOf(e))-this.exp[e])),!0)}`,
         expected: 1,
       },
       {
         asset: "names.js",
         find: rareCandyMsgMatch[0],
-        replace: `if(n===\`rareCandy\`)return e.candy(t)?null:e.fainted(t)?${rareCandyMsgMatch[1]}.down:e.level[t]>=100?${rareCandyMsgMatch[1]}.maxLevel:e.capForActor&&e.level[t]>=e.capForActor(t)?${namesI18nVarMatch[1]}(\`bag.gymCapReached\`,\`Can’t raise level above the Gym Leader cap (Lv {cap}).\`,{cap:e.capForActor(t)}):${rareCandyMsgMatch[1]}.nothing;`,
-        expected: 1,
-      },
-      {
-        asset: "names.js",
-        find: grantLoopMatch[0],
-        replace: `let r=this.rateOf(e),i=this.level[e],a=!1,_gCap=this.capForActor(e);for(;this.level[e]<_gCap&&this.exp[e]>=${grantLoopMatch[1]}(this.level[e]+1,r);`,
+        replace: `if(n===\`rareCandy\`)return e.candy(t)?null:e.fainted(t)?${rareCandyMsgMatch[1]}.down:e.level[t]>=100?${rareCandyMsgMatch[1]}.maxLevel:e.capForActor&&e.level[t]>=e.capForActor(t)&&!(e.bond?.levelCapHere?.(t)<e.capForActor(t))?${namesI18nVarMatch[1]}(\`bag.gymCapReached\`,\`Can’t raise level above the Gym Leader cap (Lv {cap}).\`,{cap:e.capForActor(t)}):e.levelTop&&e.level[t]>=e.levelTop(t)?e.bond.awayWord(t):${rareCandyMsgMatch[1]}.nothing;`,
         expected: 1,
       },
       {
         asset: "names.js",
         find: grantEndMatch[0],
-        replace: `_gCap<100&&this.level[e]>=_gCap&&!this.origLevel[e]&&(this.exp[e]=Math.min(this.exp[e],Math.max(${grantLoopMatch[1]}(_gCap,r),${grantLoopMatch[1]}(_gCap+1,r)-1))),a?this.afterLevels(e,i):this.level[e]>=100&&(this.evoStop[e]=0,this.settleEvolution(e))`,
+        replace: `,this.edges.levelled(e)}let _gCap=this.capForActor(e);_gCap<100&&this.level[e]>=_gCap&&!this.origLevel[e]&&(this.exp[e]=Math.min(this.exp[e],Math.max(${grantLoopMatch[1]}(_gCap,t),${grantLoopMatch[1]}(_gCap+1,t)-1)));return i&&this.afterLevels(e,n),i}`,
         expected: 1,
       },
       {
@@ -1532,7 +1533,7 @@ em.mark[data-tip-head]{cursor:help}\`;document.head.appendChild(s)})();` +
       {
         asset: "game.js",
         find: partySummaryExpMatch[0],
-        replace: `\${e.level[n]>=100?${partySummaryExpMatch[1]}(\`menus.max\`,\`max\`):e.origLevel?.[n]>e.level[n]||e.capForActor?.(n)<100&&e.level[n]>=e.capForActor(n)&&Math.ceil(s-e.exp[n])<=1?${partySummaryExpMatch[1]}(\`menus.cap\`,\`cap (Lv {n})\`,{n:e.capForActor(n)}):${partySummaryExpMatch[1]}(\`menus.toNext\`,\`{n} to next\`,{n:Math.ceil(s-e.exp[n])})}`,
+        replace: `\${e.level[n]>=100?${partySummaryExpMatch[1]}(\`menus.max\`,\`max\`):e.origLevel?.[n]>e.level[n]||e.capForActor?.(n)<100&&e.level[n]>=e.capForActor(n)&&Math.ceil(s-e.exp[n])<=1?${partySummaryExpMatch[1]}(\`menus.cap\`,\`cap (Lv {n})\`,{n:e.capForActor(n)}):e.levelTop&&e.level[n]>=e.levelTop(n)?${partySummaryExpMatch[1]}(\`menus.capped\`,\`cap Lv {n}\`,{n:e.level[n]}):${partySummaryExpMatch[1]}(\`menus.toNext\`,\`{n} to next\`,{n:Math.ceil(s-e.exp[n])})}`,
         expected: 1,
       },
       {
@@ -1658,7 +1659,7 @@ em.mark[data-tip-head]{cursor:help}\`;document.head.appendChild(s)})();` +
       {
         asset: "authoredworld.js",
         find: awPopExpTextMatch[0],
-        replace: `\${i>=100?${awPopExpTextMatch[1]}(\`hud.max\`,\`max\`):n.origLevel?.[t]>i||n.capForActor?.(t)<100&&i>=n.capForActor(t)&&Math.ceil(d-n.exp[t])<=1?${awPopExpTextMatch[1]}(\`hud.cap\`,\`cap\`):${awPopExpTextMatch[1]}(\`hud.toNext\`,\`{n} to next\`,{n:Math.ceil(d-n.exp[t])})}`,
+        replace: `\${i>=100?${awPopExpTextMatch[1]}(\`hud.max\`,\`max\`):n.origLevel?.[t]>i||n.capForActor?.(t)<100&&i>=n.capForActor(t)&&Math.ceil(d-n.exp[t])<=1?${awPopExpTextMatch[1]}(\`hud.cap\`,\`cap\`):n.levelTop&&i>=n.levelTop(t)?${awPopExpTextMatch[1]}(\`hud.capped\`,\`cap Lv {n}\`,{n:i}):${awPopExpTextMatch[1]}(\`hud.toNext\`,\`{n} to next\`,{n:Math.ceil(d-n.exp[t])})}`,
         expected: 1,
       },
       {

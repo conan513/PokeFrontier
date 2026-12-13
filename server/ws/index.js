@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
 import { WebSocket } from "ws";
-import { tokens, users, characters, charQuests, charFactions, activeTrades, activeDuels, activeParties, activeNpcLocks, staffServerCaps, formatQuestList, formatQuestUnlocks, rooms, liftStates, friends } from "../state.js";
+import { tokens, users, characters, charQuests, charFactions, activeTrades, activeDuels, activeParties, activeNpcLocks, staffServerCaps, formatQuestList, formatQuestUnlocks, rooms, liftStates, friends, stalls } from "../state.js";
 import { roomFor, broadcastPartyState, findActiveTrade, findActiveDuel, findActiveParty, presenceSockets, notifyPlayer } from "../rooms.js";
 import { extractWsToken, getUserRoles, getWeather } from "../utils.js";
 import { getPlayerInitialMarks, getActiveDigSites, getActiveRegionPiles, getRegionFarmCrops } from "../dig.js";
@@ -182,7 +182,13 @@ export function setupWebSocket(server, wss) {
         try {
           const message = text !== "ping" ? (text.startsWith("{") ? JSON.parse(text) : decodeWireMessage(raw, pWireMemory)) : null;
           if (!message) return;
-          if (message.t === "state") ws.send(JSON.stringify({ t: "presence-ok" }));
+          if (message.t === "state") {
+            ws.send(JSON.stringify({ t: "presence-ok" }));
+            if (message.region) {
+              const place = String(message.region);
+              ws.send(JSON.stringify({ t: "stalls", place, list: stalls.get(place) ?? [] }));
+            }
+          }
         } catch { }
       });
       ws.on("close", () => {
@@ -315,14 +321,19 @@ export function setupWebSocket(server, wss) {
     });
     ws.send(JSON.stringify({
       t: "welcome",
+      v: 7,
       you: id,
       char: charId,
       name: char.name,
       user: account.username,
       n: channel,
+      cap: 120,
       region: currentRegion,
       in: 1,
+      ho: 0,
       frames: 1,
+      fe: 1,
+      fm: 34,
       sw: 0,
       kept: 0,
       fights: 0,

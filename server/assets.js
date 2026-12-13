@@ -8,12 +8,12 @@ import { json } from "./utils.js";
 import { resolveModOverride } from "./mods.js";
 import { canAccessLocalRomSource } from "./local-rom-access.js";
 
-export function upstreamAsset(pathname, file) {
+export function upstreamAsset(pathname, file, fetchImpl = fetch) {
   const pending = inflightAssets.get(pathname);
   if (pending) return pending;
-  const task = fetch(`https://pokem.onl${pathname}`, {
+  const task = fetchImpl(`https://pokem.onl${pathname}`, {
     headers: { "user-agent": "Mozilla/5.0" },
-    signal: AbortSignal.timeout(30000),
+    signal: AbortSignal.timeout(60000),
   }).then(async (response) => {
     if (!response.ok) return null;
     const content = Buffer.from(await response.arrayBuffer());
@@ -91,6 +91,7 @@ const MIME_TYPES = {
   ".woff": "font/woff",
   ".woff2": "font/woff2",
   ".glb": "model/gltf-binary",
+  ".pk": "application/octet-stream",
   ".jpg": "image/jpeg",
   ".jpeg": "image/jpeg",
   ".webmanifest": "application/manifest+json",
@@ -98,6 +99,7 @@ const MIME_TYPES = {
 const COMPRESSIBLE_TYPES = new Set([".html", ".js", ".css", ".json", ".svg", ".webmanifest"]);
 
 function isContentHashedAsset(pathname) {
+  if (/^\/chunks\/[^/]+\.[0-9a-f]{8,}\.pk$/i.test(pathname)) return true;
   const base = path.basename(pathname);
   if (/-\d+\.[^.]+$/.test(base)) return false;
   const match = /-([A-Za-z0-9_-]{8,12})\.[^/]+$/.exec(base);
@@ -124,7 +126,66 @@ function acceptsGzip(req, ext) {
   });
 }
 
-export function safeStatic(req, res) {
+function parseByteRange(rangeHeader, size) {
+  if (!rangeHeader || size <= 0) return null;
+  const match = /^bytes=(\d*)-(\d*)$/.exec(rangeHeader);
+  if (!match || (!match[1] && !match[2])) return null;
+  const start = match[1] ? Number(match[1]) : Math.max(0, size - Number(match[2]));
+  const end = match[1]
+    ? (match[2] ? Math.min(Number(match[2]), size - 1) : size - 1)
+    : size - 1;
+  if (!Number.isFinite(start) || !Number.isFinite(end) || start < 0 || end < start || start >= size) {
+    return null;
+  }
+  return { start, end };
+}
+
+function sendStaticResponse(req, res, { pathname, ext, size, modOverride, file, content }) {
+  const contentType = MIME_TYPES[ext] ?? "application/octet-stream";
+  const cacheControl = modOverride ? "no-cache, no-store, must-revalidate" : assetCacheControl(pathname, ext);
+  const range = parseByteRange(req.headers.range, size);
+  if (range) {
+    const { start, end } = range;
+    res.writeHead(206, {
+      ...SECURITY_HEADERS,
+      "content-type": contentType,
+      "accept-ranges": "bytes",
+      "cache-control": cacheControl,
+      "content-range": `bytes ${start}-${end}/${size}`,
+      "content-length": end - start + 1,
+    });
+    if (req.method === "HEAD") {
+      res.end();
+      return;
+    }
+    if (content) res.end(content.subarray(start, end + 1));
+    else fs.createReadStream(file, { start, end }).pipe(res);
+    return;
+  }
+  const gzip = acceptsGzip(req, ext);
+  res.writeHead(200, {
+    ...SECURITY_HEADERS,
+    "content-type": contentType,
+    "accept-ranges": "bytes",
+    "cache-control": cacheControl,
+    ...(COMPRESSIBLE_TYPES.has(ext) ? { vary: "Accept-Encoding" } : {}),
+    ...(gzip ? { "content-encoding": "gzip" } : { "content-length": size }),
+  });
+  if (req.method === "HEAD") {
+    res.end();
+    return;
+  }
+  if (gzip) {
+    const source = content ? Readable.from([content]) : fs.createReadStream(file);
+    source.pipe(createGzip()).pipe(res);
+  } else if (content) {
+    res.end(content);
+  } else {
+    fs.createReadStream(file).pipe(res);
+  }
+}
+
+export function safeStatic(req, res, { upstream = upstreamAsset } = {}) {
   const url = new URL(req.url, `http://${req.headers.host ?? "localhost"}`);
   let pathname = decodeURIComponent(url.pathname);
   if (pathname === "/" || pathname.endsWith("/")) pathname += "index.html";
@@ -221,7 +282,16 @@ export function safeStatic(req, res) {
       }
     }
     if (err || !stat.isFile()) {
-      if (pathname.startsWith("/assets/") || pathname.startsWith("/fonts/") || pathname.startsWith("/maps/") || /^\/wallpapers\/[A-Za-z0-9_-]+\.webp$/.test(pathname) || pathname.endsWith(".json")) {
+      if (
+        pathname.startsWith("/assets/")
+        || pathname.startsWith("/chunks/")
+        || pathname.startsWith("/fonts/")
+        || pathname.startsWith("/grounds/")
+        || pathname.startsWith("/maps/")
+        || pathname.startsWith("/media/")
+        || /^\/wallpapers\/[A-Za-z0-9_-]+\.webp$/.test(pathname)
+        || pathname.endsWith(".json")
+      ) {
         const hashedAsset = pathname.startsWith("/assets/")
           && !/-\d+\.[^.]+$/.test(path.basename(pathname))
           && /-[A-Za-z0-9_-]{8}\.[^.]+$/.test(path.basename(pathname))
@@ -229,23 +299,14 @@ export function safeStatic(req, res) {
         const upstreamFile = hashedAsset
           ? path.join(root, "client-source", pathname.slice(1))
           : file;
-        upstreamAsset(pathname, upstreamFile).then((content) => {
+        upstream(pathname, upstreamFile).then((content) => {
           if (!content) {
             console.warn(`[ASSET 404] ${pathname}`);
             json(res, 404, { error: "asset not found" });
             return;
           }
           const ext = path.extname(pathname);
-          const gzip = acceptsGzip(req, ext);
-          res.writeHead(200, {
-            ...SECURITY_HEADERS,
-            "content-type": MIME_TYPES[ext] ?? "application/octet-stream",
-            "cache-control": assetCacheControl(pathname, ext),
-            ...(COMPRESSIBLE_TYPES.has(ext) ? { vary: "Accept-Encoding" } : {}),
-            ...(gzip ? { "content-encoding": "gzip" } : {}),
-          });
-          if (gzip) Readable.from([content]).pipe(createGzip()).pipe(res);
-          else res.end(content);
+          sendStaticResponse(req, res, { pathname, ext, size: content.length, modOverride: false, content });
         }).catch(() => {
           console.warn(`[ASSET 502] upstream unavailable: ${pathname}`);
           json(res, 502, { error: "upstream asset unavailable" });
@@ -257,38 +318,6 @@ export function safeStatic(req, res) {
       return;
     }
     const ext = path.extname(file);
-    const size = stat.size;
-    const range = req.headers.range;
-    const contentType = MIME_TYPES[ext] ?? "application/octet-stream";
-    if (range) {
-      const match = /^bytes=(\d*)-(\d*)$/.exec(range);
-      if (match) {
-        const start = match[1] ? Number(match[1]) : 0;
-        const end = match[2] ? Math.min(Number(match[2]), size - 1) : size - 1;
-        if (Number.isFinite(start) && Number.isFinite(end) && start >= 0 && end >= start && start < size) {
-          res.writeHead(206, {
-            ...SECURITY_HEADERS,
-            "content-type": contentType,
-            "accept-ranges": "bytes",
-            "content-range": `bytes ${start}-${end}/${size}`,
-            "content-length": end - start + 1,
-          });
-          fs.createReadStream(file, { start, end }).pipe(res);
-          return;
-        }
-      }
-    }
-    const gzip = acceptsGzip(req, ext);
-    res.writeHead(200, {
-      ...SECURITY_HEADERS,
-      "content-type": contentType,
-      "accept-ranges": "bytes",
-      "cache-control": modOverride ? "no-cache, no-store, must-revalidate" : assetCacheControl(pathname, ext),
-      ...(COMPRESSIBLE_TYPES.has(ext) ? { vary: "Accept-Encoding" } : {}),
-      ...(gzip ? { "content-encoding": "gzip" } : { "content-length": size }),
-    });
-    const stream = fs.createReadStream(file);
-    if (gzip) stream.pipe(createGzip()).pipe(res);
-    else stream.pipe(res);
+    sendStaticResponse(req, res, { pathname, ext, size: stat.size, modOverride, file });
   });
 }

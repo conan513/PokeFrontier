@@ -49,6 +49,10 @@ export function handleWebSocketMessage(ctx, message) {
   const room = ctx.room;
   const type = message.t;
 
+  if (type === "wild" && message.op === "seek") {
+    ws.send(JSON.stringify({ t: "wild", op: "chain", id: 0, links: [], odds: 0.000244140625 }));
+    return;
+  }
   if (type === "wild" || type === "wd" || type === "wilds") return;
   if (type === "tr") {
     ws.send(JSON.stringify({ t: "tr", n: message.n, later: true }));

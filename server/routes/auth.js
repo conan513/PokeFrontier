@@ -318,6 +318,22 @@ export async function handleAuthRoutes(req, res, url, body) {
     return;
   }
 
+  if (url.pathname === "/api/rules/agree" && req.method === "POST") {
+    const account = auth(req);
+    if (!account) { json(res, 401, { reason: "login required" }); return; }
+    const version = Number.isInteger(body?.version) && body.version > 0 ? body.version : 1;
+    const key = account.username.toLowerCase();
+    const userRecord = users.get(key);
+    if (userRecord) {
+      userRecord.rulesVersion = version;
+      userRecord.rulesAgreedAt = Date.now();
+      users.set(key, userRecord);
+      saveMap("users", users);
+    }
+    json(res, 200, { ok: true, version });
+    return;
+  }
+
   if (url.pathname === "/api/newgame" && req.method === "GET") {
     const account = auth(req);
     if (!account) { json(res, 401, { reason: "login required" }); return; }

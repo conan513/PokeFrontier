@@ -592,9 +592,16 @@ export function getClientBuildInfo() {
         }
         const { at, rows: allRows } = normalizeRegionEdits(worldEdits.get(region));
         const since = Number(url.searchParams.get("since") ?? 0);
-        const rows = Number.isFinite(since) && since > 0
-          ? allRows.filter((row) => Array.isArray(row) && Number(row[3] ?? at) > since)
-          : allRows;
+        const layersParam = (url.searchParams.get("layers") ?? "").trim();
+        const layerSet = layersParam
+          ? new Set((layersParam.includes(",") ? layersParam.split(",") : [...layersParam]).map((part) => part.trim()).filter(Boolean))
+          : null;
+        const rows = allRows.filter((row) => {
+          if (!Array.isArray(row)) return false;
+          if (Number.isFinite(since) && since > 0 && Number(row[3] ?? at) <= since) return false;
+          if (layerSet && !layerSet.has(String(row[0] ?? ""))) return false;
+          return true;
+        });
         res.writeHead(200, { "content-type": "application/x-ndjson", "cache-control": "no-store" });
         res.end(`${JSON.stringify({ at, finished: true, region, rows })}\n`);
         return;
