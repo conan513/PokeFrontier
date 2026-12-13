@@ -673,7 +673,7 @@ try {
         ceasefire: () => false,
         ordMove: [-1, -1, -1],
         ordT: [-1, 2, -1],
-        moves: [0, 0, 0, 0, 105, 45, 33, 0], // slot0=Recover(heal/intent3), slot1=Growl(status/intent1), slot2=Tackle(damage/intent0,pow40)
+        moves: [0, 0, 0, 0, 105, 68, 33, 0], // slot0=Recover(heal/intent3), slot1=Counter(arch22/intent0,pow0), slot2=Tackle(damage/intent0,pow40)
         cooldown: [0, 0, 0, 0, 0, 0, 0, 0],
         px: [0, 0, 10],
         pz: [0, 0, 0],
@@ -685,9 +685,10 @@ try {
         nearestFoe: () => -1,
         canUse: () => true,
         tricks: { blocked: () => false },
-        intentOf: (m) => (m === 105 ? 3 : m === 45 ? 1 : 0),
+        moveFx: { of: (m) => (m === 68 ? { arch: 22, roles: 1 } : m === 33 ? { arch: 1, roles: 1 } : null) },
+        intentOf: (m) => (m === 105 ? 3 : 0),
         moveDef: (m) => ({ power: m === 33 ? 40 : 0 }),
-        reachOf: () => 2,
+        reachOf: (m) => (m === 68 ? 6 : 2),
         inReach: () => false,
         calls: { clear: () => {} },
         command: (a, slot, tgt) => { commands.push({ a, slot, foe: tgt.foe }); return { did: "attack", target: tgt.foe }; },
@@ -709,12 +710,11 @@ try {
         updateLegacyAutoBattle: null,
       };
       vm.runInNewContext(`${bodyStr}; this.updateLegacyAutoBattle = updateLegacyAutoBattle;`, autoCtx);
-      // Out of combat while walking onto wild target 2 (low HP would otherwise pick heal=1600 over tackle=1040):
-      // must pick damaging move (slot 2 = Tackle) so engagement actually triggers battle!
+      // Out of combat while walking onto wild target 2 (`ordT[1] = 2`, not yet in battle):
+      // auto battle must stay dormant until combat has actually started
       autoCtx.updateLegacyAutoBattle();
-      assert.deepEqual(commands, [{ a: 1, slot: 2, foe: 2 }]);
-      // Once engaged in combat (nFoes > 0), heal is allowed when HP < 65%
-      commands.length = 0;
+      assert.deepEqual(commands, []);
+      // Once engaged in combat (nFoes > 0), auto battle activates and picks moves normally
       autoCtx.__pfAutoLast = 0;
       autoCtx.__pfAutoAt.clear();
       world.nFoes = 1;
@@ -722,6 +722,13 @@ try {
       world.hp[1] = 40;
       autoCtx.updateLegacyAutoBattle();
       assert.deepEqual(commands, [{ a: 1, slot: 0, foe: 2 }]);
+      // With high HP in combat, picks Tackle (slot 2) over Counter (slot 1)
+      commands.length = 0;
+      autoCtx.__pfAutoLast = 0;
+      autoCtx.__pfAutoAt.clear();
+      world.hp[1] = 100;
+      autoCtx.updateLegacyAutoBattle();
+      assert.deepEqual(commands, [{ a: 1, slot: 2, foe: 2 }]);
     }
     // Extract and unit-test runtime gymCap / applyCap / syncCap / trueLevel logic directly
     const capSnippetMatch = genNames.match(/gymCap\(e=this\.me\?\.badges\?\?0\)\{[\s\S]*?syncCap\(e=this\.me\)\{[\s\S]*?return n\}/);
