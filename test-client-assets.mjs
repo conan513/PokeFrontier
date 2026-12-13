@@ -9,7 +9,6 @@ import { buildLegacyClientFeaturesMod } from "./build-legacy-client-features-mod
 import { applyModPatches, applyWikiPatches, composeModOverlays } from "./build-mod-overlays.mjs";
 import { buildPokemonForeverMod } from "./build-pokemon-forever-mod.mjs";
 import { buildRomAutoloadMod } from "./build-rom-autoload-mod.mjs";
-import { buildTerrainHealsAsset } from "./build-terrain-heals.mjs";
 import { canAccessLocalRomSource } from "./server/local-rom-access.js";
 import { resolveModOverride } from "./server/mods.js";
 
@@ -351,27 +350,6 @@ try {
   fs.mkdirSync(assets, { recursive: true });
   fs.mkdirSync(sourceAssets, { recursive: true });
 
-  const terrainRoot = path.join(root, "terrain-cache");
-  const terrainAssets = path.join(terrainRoot, "assets");
-  fs.mkdirSync(terrainAssets, { recursive: true });
-  fs.mkdirSync(path.join(terrainRoot, "mods", "legacy-client-features"), { recursive: true });
-  fs.writeFileSync(path.join(terrainAssets, "names.js"), "export {};");
-  fs.writeFileSync(path.join(terrainAssets, "test.json"), JSON.stringify({ size: 1 }));
-  const terrainMapPath = path.join(terrainAssets, "world-test.json");
-  fs.writeFileSync(terrainMapPath, JSON.stringify({ h: [] }));
-  await buildTerrainHealsAsset(terrainRoot);
-  const terrainCachePath = path.join(terrainRoot, "mods", "legacy-client-features", "terrain-heals-cache.json");
-  const initialTerrainCache = fs.readFileSync(terrainCachePath, "utf8");
-  const initialTerrainSignature = JSON.parse(initialTerrainCache).regions.test.sig;
-  fs.writeFileSync(path.join(terrainAssets, "names.js"), "throw new Error('cache hit must not load client bundle');");
-  fs.utimesSync(terrainMapPath, new Date("2000-01-01T00:00:00Z"), new Date("2000-01-01T00:00:00Z"));
-  await buildTerrainHealsAsset(terrainRoot);
-  assert.equal(fs.readFileSync(terrainCachePath, "utf8"), initialTerrainCache, "map mtime-only changes should reuse cached terrain heals");
-  fs.writeFileSync(terrainMapPath, JSON.stringify({ h: [], revision: 1 }));
-  await buildTerrainHealsAsset(terrainRoot);
-  const updatedTerrainSignature = JSON.parse(fs.readFileSync(terrainCachePath, "utf8")).regions.test.sig;
-  assert.notEqual(updatedTerrainSignature, initialTerrainSignature, "changed map contents should invalidate terrain-heal cache");
-
   const sources = {
     "main-ABCDEFGH.js": 'import("./feature-IJKLMNOP.js"); import("./feature-QRSTUVWX.js");',
     "main-style-QRSTUVWX.css": 'body { background: url("./icon-YZabcdef.png"); }',
@@ -566,11 +544,8 @@ try {
     }
     const genGame = fs.readFileSync(repoGeneratedGame, "utf8");
     const genAw = fs.readFileSync(repoGeneratedAw, "utf8");
-    assert.match(genAw, /let _pfY=\(\)=>new Promise\(e=>setTimeout\(e,0\)\)/);
     assert.match(genAw, /var [\w$]+=1024,/);
     assert.match(genGame, /\{near:320,far:520\};/);
-    assert.match(genGame, /let _rows=\[\.\.\.n\.rows\.values\(\)\];await new Promise\(e=>setTimeout\(e,0\)\);/);
-    assert.match(genGame, /fileTextAsync\?await [\w$]+\.fileTextAsync/);
     assert.match(genGame, /legacyAutoBattleBtn/);
     assert.match(genGame, /let actors=[\w$]+\.who\(\)/);
     assert.ok(!genGame.includes("XU.who()"));
@@ -596,21 +571,6 @@ try {
     assert.match(genGame, /siteNewer:\(\)=>fetch\(`\/api\/stats\?fresh=\$\{Date\.now\(\)\}`/);
     assert.match(genGame, /@keyframes pf-stale-in/);
     assert.match(genGame, /#stale\{top:max\(12px,env\(safe-area-inset-top\)\);left:50%;right:auto;bottom:auto;transform:translateX\(-50%\)/);
-    assert.match(genGame, /\{"world-mt-silver":\[\[682,735,679,730\]\]\}/);
-    const terrainHealOverride = resolveModOverride("/assets/world-terrain-heals.json", process.cwd());
-    assert.equal(terrainHealOverride, path.join(process.cwd(), "mods", "legacy-client-features", "assets", "world-terrain-heals.json"));
-    assert.ok(fs.existsSync(terrainHealOverride), "terrain-heal asset should be generated for the mod override");
-    const terrainHealData = JSON.parse(fs.readFileSync(terrainHealOverride, "utf8"));
-    const terrainHealCache = JSON.parse(fs.readFileSync(path.join(process.cwd(), "mods", "legacy-client-features", "terrain-heals-cache.json"), "utf8"));
-    for (const region of ["pewter", "lavender"]) {
-      assert.ok(terrainHealCache.regions[region], `Expected terrain analysis for ${region}`);
-    }
-    for (const [region, corrections] of Object.entries(terrainHealData)) {
-      assert.ok(Array.isArray(corrections) && corrections.length > 0 && corrections.length % 2 === 0,
-        `Expected valid terrain corrections for ${region}`);
-    }
-    assert.equal(genGame.includes("world-terrain-heals.json"), Object.keys(terrainHealData).length > 0,
-      "The client should fetch terrain corrections only when the current bundle needs them");
     const repoClientAssets = JSON.parse(fs.readFileSync(path.join(process.cwd(), "assets", "client-assets.json"), "utf8"));
     const aliasedJsonSet = new Set(Object.values(repoClientAssets.aliases));
     const strayAssetJsons = fs.readdirSync(path.join(process.cwd(), "assets"))

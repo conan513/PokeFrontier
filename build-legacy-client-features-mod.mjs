@@ -1,7 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { buildTerrainHealsAsset } from "./build-terrain-heals.mjs";
 
 export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) {
   const assetsDir = path.join(projectRoot, "assets");
@@ -276,12 +275,7 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
   const audioVisMatch = game.match(/([\w$]+)\(\)&&document\.addEventListener\(`visibilitychange`,\(\)=>void\(document\.hidden\?e\.suspend\(\):e\.resume\(\)\)\.catch\(\(\)=>\{\}\)\)/);
   const awCanvasMatch = aw.match(/c=document\.createElement\(`canvas`\)\.getContext\(`2d`\),l=new Map,u=e=>\{let t=l\.get\(e\);if\(!t\)\{c\.clearRect\(0,0,1,1\),c\.fillStyle=e,c\.fillRect\(0,0,1,1\);let n=c\.getImageData\(0,0,1,1\)\.data;/);
   const awCrowdAtlasHeightMatch = aw.match(/var ([\w$]+)=([\w$]+)\?1024:512,/);
-  const awJ9Match = aw.match(/async function ([\w$]+)\(e,t,n,r,i,a,o=null,s=o\?\.head\.trainers\)\{([\s\S]*?)console\.info\(`authored \$\{e\}: \$\{m\}² cells, \$\{p\.flora\.length\} trees and props, \$\{p\.houses\.length\} buildings, \$\{p\.wild\.length\} wilds in \$\{\(performance\.now\(\)-f\)\.toFixed\(0\)\}ms`\);let _=o\?o\.head\.into:await Promise\.all\(([\s\S]*?)\),y=await ([\w$]+)\(\),b=([\w$]+\(p\)),x=([\w$]+\(p\)),S=([\w$]+\(p\.bridges\)),C=\(e,t\)=>\{([\s\S]*?)\},w=(o\?o\.canopy\([\w$]+\(c\.places\)\):c\.underground\?null:[\w$]+\(p\.flora,c\.places,m,p\.cell,[\w$]+\(p\.bridges,m\)\)),T=([\w$]+\(c\)),E=\{\.\.\.T\?\{wallBase:T,wall:([\w$]+\(c,m,T\))\}:\{\},([\s\S]*?)npcs:(d\?([\w$]+)\(d,p\.houses,e,o\?o\.same\(\):([\w$]+\(m,p\.cell,p\.height\)),([\w$]+\(p\.wild\)),s\):\[\]),([\s\S]*?)areas:[\w$]+\(c\.places\)\};return h\|\|\(await ([\w$]+)\(e,E,o\),E\.npcs\.push\(\.\.\.await ([\w$]+)\(e,E\.walkable,o\?e=>o\.ready\(e\[0\],e\[1\],1\):void 0\)\)\),h&&g\?([\w$]+)\(E,h,g\):E\}/);
   const aheadZoneMatch = game.match(/var ([\w$]+)=new Map,([\w$]+)=new ([\w$]+),([\w$]+)=new Map,([\w$]+)=\{near:400,far:600\};/);
-  const fltEditsMatch = game.match(/async function ([\w$]+)\(e\)\{let t=([\w$]+)\(e\);if\(!t\|\|!e\.cell\|\|!e\.walk\)return;if\(e\.stream\)\{await ([\w$]+)\(e\);return\}let n=await ([\w$]+)\.load\(t\)\.catch\(\(\)=>null\);n\?\.size&&!([\w$]+)\(e,n\)&&\(([\w$]+)\(e,n,\[\.\.\.n\.rows\.values\(\)\]\),([\w$]+)\.set\(e,\{e:n,n:n\.rows\.size\}\)\)\}/);
-  const gameMjMatch = game.match(/([\w$]+)=async\(e,t,n\)=>\{let r=await ([\w$]+)\(e,!!n&&\[\.\.\.n\]\.every\(e=>`sfr`\.includes\(e\)\)\);return r&&([\w$]+)\.fileText\(r,t,n\),r!==null\}/);
-  const namesJpMatch = names.match(/function ([\w$]+)\(e,t,n,r=4096\)\{let i=([\w$]+)\(e,t\+1\),a=i,o=0;if\(e\.charCodeAt\(i\)!==93\)for\(;;\)\{i=\2\(e,([\w$]+)\(e,i\)\),o\+\+;let t=e\.charCodeAt\(i\);if\(t!==44&&t!==93\)throw SyntaxError\(`not a JSON array at \$\{i\}`\);if\(\(o===r\|\|t===93\)\&\&\(n\(JSON\.parse\(`\[\$\{e\.slice\(a,i\)\}\]\`\)\),o=0\),t===93\)return;i=\2\(e,i\+1\),o\|\|\(a=i\)\}\}/);
-  const namesFileTextMatch = names.match(/static fileText\(e,t,n\)\{let r=([\w$]+)\(e\),i=r\.get\(`at`\),a=([\w$]+)\(i\?JSON\.parse\(e\.slice\(i\[0\],i\[1\]\)\):0\);for\(let\[i,o,s\]of ([\w$]+)\)\{let c=r\.get\(i\);if\(!c\|\|e\.charCodeAt\(c\[0\]\)!==91\|\|n&&!n\.includes\(o\)\)continue;let l=0;([\w$]+)\(e,c\[0\],e=>\{let n=\[\];for\(let t of e\)\{let e=s\(t,l\+\+,a\);e&&n\.push\(e\)\}n\.length&&t\(n\)\}\)\}\}/);
   const tcSkillsDetMatch = game.match(/let ([\w$]+)=([\w$]+)\(\);([\w$]+)\.replaceChildren\(\.\.\.\1\?\[([\w$]+)\]:\[\],\.\.\.r\.map\(([\s\S]*?)\)(?:,([\w$]+\.quit))?\),document\.body\.classList\.toggle\(`tc-skilled`,r\.length>0\|\|\1(?:\|\|!\6\.hidden)?\)/);
   const telemetryIntervalMatch = game.match(/setInterval\(\(\)=>\{([\w$]+)\(\),([\w$]+)\(\)\},1e4\),typeof PerformanceObserver/);
   const musicPrefetchMatch = game.match(/ahead=Promise\.resolve\(\);prefetch\(e,t\)\{if\(!([\w$]+)\)for\(let n of t\)this\.cache\(e,n\)\}/)
@@ -399,66 +393,6 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
   const fetchLettersReadyMatch = game.match(/async fetchLetters\(\)\{if\(!this\.session\)return;/);
   const phoneLetterDedupMatch = game.match(/else this\.write\(\{who:c,t:this\.h\.time\(\),irl:o,text:n,k:`chat`,\.\.\.s&&!r\?\{tr:s\}:\{\},\.\.\.i\?\.length&&!r\?\{from:t\|\|`@\$\{e\}`,fu:e\}:\{\},\.\.\.r\?\{me:!0,read:!0\}:\{\}\},!r&&!l\.muted&&!this\.h\.dnd\(`social`\)\)/);
 
-  // Detect any quest pickup items buried/cliffed by an older baked `world-<region>.json` overlay
-  const staleWorldBoxes = { "world-mt-silver": [[682, 735, 679, 730]] };
-  try {
-    const pip = (poly, x, z) => {
-      let inside = false;
-      for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
-        const [xi, zi] = poly[i], [xj, zj] = poly[j];
-        if (((zi > z) !== (zj > z)) && (x < (xj - xi) * (z - zi) / (zj - zi) + xi)) inside = !inside;
-      }
-      return inside;
-    };
-    const plateauH = (raw, x, z) => {
-      let h = raw.base ?? 0;
-      for (const p of raw.plateaus || []) if (p.poly && pip(p.poly, x, z)) h = p.height;
-      return h;
-    };
-    const questPickups = new Set([...aw.matchAll(/type:`pickup`,item:`([^`]+)`/g)].map((m) => m[1]));
-    for (const file of fs.readdirSync(assetsDir)) {
-      if (!file.startsWith("world-") || !file.endsWith(".json") || file.endsWith(".spec.json")) continue;
-      const base = file.slice("world-".length);
-      const rawPath = path.join(assetsDir, base);
-      const bakedPath = path.join(assetsDir, file);
-      if (!fs.existsSync(rawPath)) continue;
-      if (fs.statSync(rawPath).mtimeMs - fs.statSync(bakedPath).mtimeMs <= 3600_000) continue;
-      const raw = JSON.parse(fs.readFileSync(rawPath, "utf8"));
-      const candidateItems = (raw.items || []).filter((it) => questPickups.has(it.id));
-      if (!candidateItems.length || !raw.size) continue;
-      const baked = JSON.parse(fs.readFileSync(bakedPath, "utf8"));
-      if (!Array.isArray(baked.h)) continue;
-      const sz = raw.size + 1;
-      const mapH = new Map(baked.h);
-      const worldKey = file.replace(/\.json$/, "");
-      for (const it of candidateItems) {
-        const rx = Math.round(it.x), rz = Math.round(it.z);
-        const bh = mapH.get(rz * sz + rx);
-        if (bh === undefined) continue;
-        const ph = plateauH(raw, it.x, it.z);
-        if (bh - ph < 4) continue;
-        let maxStep = 0;
-        for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1], [2, 0], [-2, 0], [0, 2], [0, -2]]) {
-          const nh = mapH.get((rz + dz) * sz + (rx + dx));
-          if (nh !== undefined) maxStep = Math.max(maxStep, Math.abs(nh - bh));
-        }
-        if (maxStep >= 4) {
-          const boxes = (staleWorldBoxes[worldKey] = staleWorldBoxes[worldKey] || []);
-          if (!boxes.some(([x0, x1, z0, z1]) => it.x >= x0 && it.x <= x1 && it.z >= z0 && it.z <= z1)) {
-            boxes.push([Math.max(0, Math.round(it.x - 24)), Math.min(raw.size, Math.round(it.x + 24)), Math.max(0, Math.round(it.z - 24)), Math.min(raw.size, Math.round(it.z + 24))]);
-          }
-        }
-      }
-    }
-  } catch {
-    // Keep baseline Silver Cirque box if dynamic scan fails
-  }
-  const staleWorldFilterJson = JSON.stringify(staleWorldBoxes);
-  const terrainHeals = await buildTerrainHealsAsset(projectRoot);
-  const terrainHealsExpr = terrainHeals.regions > 0
-    ? `(globalThis.__pfTH??=fetch(\`/assets/world-terrain-heals.json?v=${terrainHeals.hash}\`).then(r=>r.ok?r.json():null).catch(()=>null))`
-    : "null";
-
   const realCareMatchFixed = realCareMatch?.[0]?.replace("this.meansOnline()", "this.realOnline()") ?? null;
   const realPartiesMatchFixed = realPartiesMatch?.[0]?.replace(`${realPartiesMatch[1]}.meansOnline()`, `${realPartiesMatch[1]}.realOnline()`) ?? null;
   const realUnreachableMatchFixed = realUnreachableMatch?.[0]?.replace(`${realUnreachableMatch[2]}.meansOnline()`, `${realUnreachableMatch[2]}.realOnline()`) ?? null;
@@ -486,7 +420,7 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
     clashStepMatch, setWorldSpritesMatch, setWorldLoopClearMatch, clashAudioLoopMatch, clashQ4eGuardMatch, puffsNanGuardMatch,
     hzCapMatch, escFnMatch, frameWriteMatch, frameReadMatch, peekedMatch, phoneMapSpotMatch, campfireHealMatch, downHelpMatch,
     loadNewsMatch,
-    awCrowdAtlasHeightMatch, awJ9Match, aheadZoneMatch, fltEditsMatch, gameMjMatch, namesJpMatch, namesFileTextMatch, tcSkillsDetMatch, telemetryIntervalMatch, musicPrefetchMatch, epicWhereMatch, epicRoomPinMatch, epicRoomPinTailMatch, uxIndoorMatch, noteIndoorMatch, v0eBeaconsMatch, v0eStepGlintMatch, npcArrMatch, daFnMatch, epicPartRetryMatch, towerMirrorMatch, towerWonMatch, bossJoinMatch, vleMatch, updaterSpreadMatch, updaterSiteNewerMatch,
+    awCrowdAtlasHeightMatch, aheadZoneMatch, tcSkillsDetMatch, telemetryIntervalMatch, musicPrefetchMatch, epicWhereMatch, epicRoomPinMatch, epicRoomPinTailMatch, uxIndoorMatch, noteIndoorMatch, v0eBeaconsMatch, v0eStepGlintMatch, npcArrMatch, daFnMatch, epicPartRetryMatch, towerMirrorMatch, towerWonMatch, bossJoinMatch, vleMatch, updaterSpreadMatch, updaterSiteNewerMatch,
     namesI18nVarMatch, worldLevelFieldMatch, spawnResetOrigMatch, towerLevelOfMatch, wildCatchPushMatch, candyFnMatch, rareCandyMsgMatch, grantLoopMatch, grantEndMatch,
     moveSerializeLevelMatch, moveRestoreCondMatch, loadRestoreMatch, loadFinishK7Match, d6AttachMatch, wxAttachMatch, catchCameMatch, tickBadgesMatch,
     partyExpFracMatch, partySummaryLvMatch, partySummaryExpMatch, pokeboxClassHeadMatch, pokeboxAvgLvMatch, pokeboxCardLvMatch, pokeboxGridLvMatch, pokeboxDetailLvMatch, pokeboxSlotLvMatch, pokeboxSwapLvMatch, pokeboxHostIctMatch, pokeboxViewerQctMatch,
@@ -1421,57 +1355,9 @@ em.mark[data-tip-head]{cursor:help}\`;document.head.appendChild(s)})();` +
         expected: 1,
       },
       {
-        asset: "authoredworld.js",
-        find: awJ9Match[0],
-        replace: awJ9Match[0]
-          .replace(
-            `async function ${awJ9Match[1]}(e,t,n,r,i,a,o=null,s=o?.head.trainers){`,
-            `async function ${awJ9Match[1]}(e,t,n,r,i,a,o=null,s=o?.head.trainers){let _pfY=()=>new Promise(e=>setTimeout(e,0));`,
-          )
-          .replace(
-            "ms`);let _=o?o.head.into:",
-            "ms`);await _pfY();let _=o?o.head.into:",
-          )
-          .replace(
-            `,y=await ${awJ9Match[4]}(),b=${awJ9Match[5]},x=${awJ9Match[6]},S=${awJ9Match[7]},C=`,
-            `,y=await ${awJ9Match[4]}();await _pfY();let b=${awJ9Match[5]},x=${awJ9Match[6]},S=${awJ9Match[7]},C=`,
-          )
-          .replace(
-            `,w=${awJ9Match[9]},T=${awJ9Match[10]},E={...T?{wallBase:T,wall:${awJ9Match[11]}}:{},`,
-            `;await _pfY();let w=${awJ9Match[9]},T=${awJ9Match[10]},_pfWl=T?(await _pfY(),${awJ9Match[11]}):null,_pfSame=d?o?o.same():(await _pfY(),${awJ9Match[15]}):null,_pfNpcs=d?(await _pfY(),${awJ9Match[14]}(d,p.houses,e,_pfSame,${awJ9Match[16]},s)):[];let E={...T?{wallBase:T,wall:_pfWl}:{},`,
-          )
-          .replace(
-            `npcs:${awJ9Match[13]},`,
-            "npcs:_pfNpcs,",
-          )
-          .replace(
-            `return h||(await ${awJ9Match[18]}(e,E,o),E.npcs.push(...await ${awJ9Match[19]}(e,E.walkable,o?e=>o.ready(e[0],e[1],1):void 0))),h&&g?${awJ9Match[20]}(E,h,g):E}`,
-            `return h||(await _pfY(),await ${awJ9Match[18]}(e,E,o),await _pfY(),E.npcs.push(...await ${awJ9Match[19]}(e,E.walkable,o?e=>o.ready(e[0],e[1],1):void 0))),h&&g?(await _pfY(),${awJ9Match[20]}(E,h,g)):E}`,
-          ),
-        expected: 1,
-      },
-      {
         asset: "game.js",
         find: aheadZoneMatch[0],
         replace: `var ${aheadZoneMatch[1]}=new Map,${aheadZoneMatch[2]}=new ${aheadZoneMatch[3]},${aheadZoneMatch[4]}=new Map,${aheadZoneMatch[5]}={near:320,far:520};`,
-        expected: 1,
-      },
-      {
-        asset: "names.js",
-        find: namesJpMatch[0],
-        replace: `${namesJpMatch[0]}async function _pfJpAsync(e,t,n,r=4096){let i=${namesJpMatch[2]}(e,t+1),a=i,o=0,_pt=performance.now();if(e.charCodeAt(i)!==93)for(;;){i=${namesJpMatch[2]}(e,${namesJpMatch[3]}(e,i)),o++;let t=e.charCodeAt(i);if(t!==44&&t!==93)throw SyntaxError(\`not a JSON array at \${i}\`);if((o===r||t===93)&&(n(JSON.parse(\`[\${e.slice(a,i)}]\`)),o=0,t!==93&&performance.now()-_pt>14&&(await new Promise(e=>setTimeout(e,0)),_pt=performance.now())),t===93)return;i=${namesJpMatch[2]}(e,i+1),o||(a=i)}}`,
-        expected: 1,
-      },
-      {
-        asset: "names.js",
-        find: namesFileTextMatch[0],
-        replace: `${namesFileTextMatch[0]}static async fileTextAsync(e,t,n){let r=${namesFileTextMatch[1]}(e),i=r.get(\`at\`),a=${namesFileTextMatch[2]}(i?JSON.parse(e.slice(i[0],i[1])):0);for(let[i,o,s]of ${namesFileTextMatch[3]}){let c=r.get(i);if(!c||e.charCodeAt(c[0])!==91||n&&!n.includes(o))continue;let l=0;await _pfJpAsync(e,c[0],e=>{let n=[];for(let t of e){let e=s(t,l++,a);e&&n.push(e)}n.length&&t(n)})}}`,
-        expected: 1,
-      },
-      {
-        asset: "game.js",
-        find: gameMjMatch[0],
-        replace: `${gameMjMatch[1]}=async(e,t,n)=>{let _sfr=!!n&&[...n].every(c=>\`sfr\`.includes(c)),_needH=!_sfr,[r,_td]=await Promise.all([${gameMjMatch[2]}(e,_sfr),_needH?${terrainHealsExpr}:null]),_zb=(${staleWorldFilterJson})[e],_ta=_needH&&_td?.[e],_hm=null;if(_ta?.length){_hm=new Map;for(let i=0;i<_ta.length;i+=2)_hm.set(_ta[i],_ta[i+1])}let _t=(_zb||_hm)?rows=>{let o=_zb?rows.filter(([k,i])=>{if(typeof i!==\`number\`)return!0;let s=k===\`h\`?1025:1024,x=i%s,z=(i-x)/s;return!_zb.some(([x0,x1,z0,z1])=>x>=x0&&x<=x1&&z>=z0&&z<=z1)}):rows;if(_hm)for(let q of o)if(q[0]===\`h\`&&_hm.has(q[1]))q[2]=_hm.get(q[1]);o.length&&t(o)}:t;return r&&(${gameMjMatch[3]}.fileTextAsync?await ${gameMjMatch[3]}.fileTextAsync(r,_t,n):${gameMjMatch[3]}.fileText(r,_t,n)),r!==null}`,
         expected: 1,
       },
       {
@@ -1480,12 +1366,6 @@ em.mark[data-tip-head]{cursor:help}\`;document.head.appendChild(s)})();` +
         replace: tcSkillsDetMatch[6]
           ? `let ${tcSkillsDetMatch[1]}=${tcSkillsDetMatch[2]}();${tcSkillsDetMatch[3]}.replaceChildren(...${tcSkillsDetMatch[1]}?[${tcSkillsDetMatch[4]}]:[],...r.map(${tcSkillsDetMatch[5]}),...${battleStateVar}.party.length>0?[legacyAutoBattleBtn]:[],${tcSkillsDetMatch[6]}),document.body.classList.toggle(\`tc-skilled\`,r.length>0||${tcSkillsDetMatch[1]}||!${tcSkillsDetMatch[6]}.hidden||${battleStateVar}.party.length>0)`
           : `let ${tcSkillsDetMatch[1]}=${tcSkillsDetMatch[2]}();${tcSkillsDetMatch[3]}.replaceChildren(...${tcSkillsDetMatch[1]}?[${tcSkillsDetMatch[4]}]:[],...r.map(${tcSkillsDetMatch[5]}),...${battleStateVar}.party.length>0?[legacyAutoBattleBtn]:[]),document.body.classList.toggle(\`tc-skilled\`,r.length>0||${tcSkillsDetMatch[1]}||${battleStateVar}.party.length>0)`,
-        expected: 1,
-      },
-      {
-        asset: "game.js",
-        find: fltEditsMatch[0],
-        replace: `async function ${fltEditsMatch[1]}(e){let t=${fltEditsMatch[2]}(e);if(!t||!e.cell||!e.walk)return;if(e.stream){await ${fltEditsMatch[3]}(e);return}let n=await ${fltEditsMatch[4]}.load(t).catch(()=>null);if(n?.size&&!${fltEditsMatch[5]}(e,n)){let _rows=[...n.rows.values()];await new Promise(e=>setTimeout(e,0));!${fltEditsMatch[5]}(e,n)&&(${fltEditsMatch[6]}(e,n,_rows),${fltEditsMatch[7]}.set(e,{e:n,n:n.rows.size}))}}`,
         expected: 1,
       },
       {
