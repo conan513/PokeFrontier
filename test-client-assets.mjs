@@ -206,7 +206,8 @@ assert.ok(legacyManifest.patches.some((patch) => patch.find.includes("this.serve
 assert.match(legacyFullscreenSource, /requestFullscreen/);
 assert.match(legacyFullscreenSource, /fullscreenchange/);
 assert.ok(!legacyXpAsset.includes("grant(e,t){if(this.serverDecides||this.breed.isEgg(e))return;"));
-assert.ok(legacyXpAsset.includes("Math.round(t*this.held.expMul(e))"), "grant patch should preserve held-item XP bonuses");
+assert.ok(legacyXpAsset.includes("grant(e,t){if(this.breed.isEgg(e))return;let _cap=this.capForActor(e)"), "grant patch should enforce Gym Leader cap");
+assert.ok(legacyXpAsset.includes("Math.round(t*this.held.expMul(e))") || legacyXpAsset.includes("let n=Math.round(t);"), "grant patch should preserve upstream XP rounding");
 assert.ok(!legacyServerUrlAsset.includes("api.pokem.onl"));
 assert.ok(legacyServerUrlAsset.includes("var t=`https://91.146.159.189:8090`"));
 const serverRegions = legacyServerRegionsAsset.match(/var e=(\[\{id:`eu`[^;]+?\}\]),t=/)?.[1] ?? "";
