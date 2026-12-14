@@ -5,6 +5,7 @@ import { findActiveDuel, findActiveParty, broadcastPartyState, findActiveTrade, 
 import { recordClassDuelOutcome } from "./battle.js";
 import { handleHomeMessage } from "./homes.js";
 import { syncPartyHost } from "./party-host.js";
+import { hasBlockedUser } from "../utils.js";
 
 function sanitizeDuelMods(value) {
   if (value === undefined || value === null) return {};
@@ -88,7 +89,7 @@ function processSocial(ctx, message) {
 
       if (type === "duel" && message.op === "challenge") {
         const target = findSocialTarget(room, message.to, message.user);
-        if (!target || target.ws.readyState !== WebSocket.OPEN || target.id === id) {
+        if (!target || target.ws.readyState !== WebSocket.OPEN || target.id === id || hasBlockedUser(target.char?.user, account.username)) {
           ws.send(JSON.stringify({ t: "duel", op: "answer", id: message.to ?? "", name: String(message.user ?? ""), ok: false }));
           ws.send(JSON.stringify({ t: "duel", op: "cancelled", why: "offline" }));
           return;
@@ -226,7 +227,11 @@ function processSocial(ctx, message) {
         if ((message.op === "confront" || message.op === "arrest") && message.to) {
           const target = findSocialTarget(room, message.to, message.user);
           if (target?.ws.readyState === WebSocket.OPEN) {
-            target.ws.send(JSON.stringify({ t: "duel", op: message.op, from: id, to: target.id }));
+            if (hasBlockedUser(target.char?.user, account.username)) {
+              ws.send(JSON.stringify({ t: "sys", text: "This player does not accept requests from you." }));
+            } else {
+              target.ws.send(JSON.stringify({ t: "duel", op: message.op, from: id, to: target.id }));
+            }
           }
           return;
         }
@@ -287,6 +292,11 @@ function processSocial(ctx, message) {
             }
           }
           if (!pty) return;
+          const leader = pty.members.find((member) => member.id === pty.leader);
+          if (hasBlockedUser(leader?.user, account.username)) {
+            ws.send(JSON.stringify({ t: "sys", text: "This player does not accept requests from you." }));
+            return;
+          }
           if (pty.ad?.pw && pty.ad.pw !== message.pw) {
             ws.send(JSON.stringify({ t: "sys", text: "Incorrect party password." }));
             return;
@@ -305,7 +315,7 @@ function processSocial(ctx, message) {
         if (message.op === "invite") {
           const targetId = String(message.to ?? "");
           const target = findSocialTarget(room, message.to, message.user);
-          if (!target || target.ws.readyState !== WebSocket.OPEN || target.id === id) {
+          if (!target || target.ws.readyState !== WebSocket.OPEN || target.id === id || hasBlockedUser(target.char?.user, account.username)) {
             ws.send(JSON.stringify({ t: "party", op: "answer", id: targetId, ok: false, name: String(message.user ?? "") }));
             return;
           }
@@ -434,7 +444,7 @@ function processSocial(ctx, message) {
       if (type === "invite") {
         const target = findSocialTarget(room, message.to, message.user);
         const kind = message.kind === "battle" ? "battle" : "trade";
-        if (!target || target.ws.readyState !== WebSocket.OPEN || target.id === id) {
+        if (!target || target.ws.readyState !== WebSocket.OPEN || target.id === id || hasBlockedUser(target.char?.user, account.username)) {
           ws.send(JSON.stringify({ t: "answer", id: message.to ?? "", name: String(message.user ?? ""), kind, ok: false }));
           return;
         }
@@ -607,7 +617,11 @@ function processSocial(ctx, message) {
         if ((message.op === "confront" || message.op === "arrest") && message.to) {
           const target = findSocialTarget(room, message.to, message.user);
           if (target?.ws.readyState === WebSocket.OPEN) {
-            target.ws.send(JSON.stringify({ t: "duel", op: message.op, from: id, to: target.id }));
+            if (hasBlockedUser(target.char?.user, account.username)) {
+              ws.send(JSON.stringify({ t: "sys", text: "This player does not accept requests from you." }));
+            } else {
+              target.ws.send(JSON.stringify({ t: "duel", op: message.op, from: id, to: target.id }));
+            }
           }
           return;
         }

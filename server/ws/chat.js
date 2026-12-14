@@ -1,6 +1,6 @@
 import { WebSocket } from "ws";
 import { rooms, mutedUsers, saveMap, users, characters, guilds, guildInvites } from "../state.js";
-import { getUserRoles, getStaffBadge, isStaff, setWeather } from "../utils.js";
+import { getUserRoles, getStaffBadge, isStaff, setWeather, hasBlockedUser } from "../utils.js";
 import { roomFor, findActiveParty } from "../rooms.js";
 
 function processChat(ctx, message) {
@@ -40,6 +40,10 @@ function processChat(ctx, message) {
             if (target) break;
           }
           if (target && target.ws.readyState === WebSocket.OPEN) {
+            if (hasBlockedUser(target.char?.user, account.username)) {
+              ws.send(JSON.stringify({ t: "sys", text: "This player does not accept messages from you." }));
+              return;
+            }
             const whisperPayload = JSON.stringify({
               t: "chat",
               from: id,
@@ -186,6 +190,10 @@ function processChat(ctx, message) {
               }
               if (!targetCharId) {
                 ws.send(JSON.stringify({ t: "sys", text: `Trainer "${targetName}" not found.` }));
+                return;
+              }
+              if (hasBlockedUser(characters.get(targetCharId)?.user, account.username)) {
+                ws.send(JSON.stringify({ t: "sys", text: "This player does not accept requests from you." }));
                 return;
               }
               const targetG = guilds.get(targetCharId);

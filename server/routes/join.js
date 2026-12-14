@@ -44,7 +44,8 @@ export function handleJoinRoute(req, res, url) {
       channel: url.searchParams.get("n"),
       event: url.searchParams.get("ev"),
     });
-    json(res, 401, { reason: "login required" });
+    const status = to === "chat" && !req.headers.authorization ? 403 : 401;
+    json(res, status, { reason: "login required" });
     return true;
   }
 

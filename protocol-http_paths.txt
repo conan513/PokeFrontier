@@ -3,6 +3,7 @@
 /api/account-box`
 /api/afdian/credits`
 /api/board?id=${encodeURIComponent
+/api/blocks`
 /api/card?${t?`char=${encodeURIComponent
 /api/channels?region=${encodeURIComponent
 /api/characters/${n.id}`
@@ -37,6 +38,7 @@
 /api/mod/ban`
 /api/newgame`
 /api/parties`
+/api/player-report`
 /api/party-card`
 /api/patreon/link`
 /api/plaza/card`

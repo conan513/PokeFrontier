@@ -2,8 +2,9 @@ import assert from "node:assert/strict";
 import http from "node:http";
 import { WebSocket, WebSocketServer } from "ws";
 import { setupWebSocket } from "./server/ws/index.js";
-import { characters, tokens } from "./server/state.js";
+import { characters, rooms, tokens, userBlocks } from "./server/state.js";
 import { requestListener } from "./server/routes/index.js";
+import { handleWebSocketMessage } from "./server/ws/handlers.js";
 
 const suffix = `${Date.now()}_${Math.random().toString(36).slice(2)}`;
 const tokenA = `chat_test_${suffix}_a`;
@@ -54,6 +55,8 @@ try {
     headers: { authorization: `Bearer invalid_${suffix}` },
   });
   assert.equal(unauthorizedJoin.status, 401);
+  const unauthenticatedChatJoin = await fetch(`http://127.0.0.1:${address.port}/api/join?to=chat`);
+  assert.equal(unauthenticatedChatJoin.status, 403);
 
   const joinResponse = await fetch(`http://127.0.0.1:${address.port}/api/join?to=chat&langs=am%2Chu`, {
     headers: { authorization: `Bearer ${tokenA}` },
@@ -105,6 +108,36 @@ try {
   assert.equal(lineB.me, undefined);
   assert.equal(lineB.name, charA.name);
 
+  const blockedSenderMessages = [];
+  const blockedTargetMessages = [];
+  const blockedSenderId = "blocked-sender";
+  const blockedTargetId = "blocked-target";
+  const blockedRoom = new Map([
+    [blockedSenderId, { id: blockedSenderId, char: charA, ws: { readyState: WebSocket.OPEN, send: (raw) => blockedSenderMessages.push(JSON.parse(raw)) } }],
+    [blockedTargetId, { id: blockedTargetId, char: charB, ws: { readyState: WebSocket.OPEN, send: (raw) => blockedTargetMessages.push(JSON.parse(raw)) } }],
+  ]);
+  const blockedRoomKey = `block-test-${suffix}`;
+  rooms.set(blockedRoomKey, blockedRoom);
+  userBlocks.set(usernameB.toLowerCase(), [{ user: usernameA.toLowerCase() }]);
+  const blockedContext = {
+    ws: blockedRoom.get(blockedSenderId).ws,
+    char: charA,
+    account: { username: usernameA },
+    id: blockedSenderId,
+    charId: charA.id,
+    currentRegion: "world-kanto",
+    room: blockedRoom,
+    channel: 1,
+  };
+  handleWebSocketMessage(blockedContext, { t: "chat", text: `/w @${usernameB} blocked whisper` });
+  assert.ok(blockedSenderMessages.some((message) => message.t === "sys" && message.text.includes("does not accept messages")));
+  assert.deepEqual(blockedTargetMessages, []);
+  handleWebSocketMessage(blockedContext, { t: "invite", to: blockedTargetId, kind: "battle" });
+  assert.ok(blockedSenderMessages.some((message) => message.t === "answer" && message.ok === false && message.kind === "battle"));
+  assert.deepEqual(blockedTargetMessages, []);
+  userBlocks.delete(usernameB.toLowerCase());
+  rooms.delete(blockedRoomKey);
+
   const languageLineA = nextMessage(clientA, (message) => message.t === "chat" && message.lg === "hu");
   const languageLineB = nextMessage(clientB, (message) => message.t === "chat" && message.lg === "hu");
   clientA.send(JSON.stringify({ t: "say", text: "/l hu Szia" }));
@@ -129,6 +162,9 @@ try {
   tokens.delete(tokenB);
   characters.delete(charA.id);
   characters.delete(charB.id);
+  userBlocks.delete(usernameA.toLowerCase());
+  userBlocks.delete(usernameB.toLowerCase());
+  rooms.delete(`block-test-${suffix}`);
   await new Promise((resolve) => wss.close(resolve));
   await new Promise((resolve) => server.close(resolve));
 }

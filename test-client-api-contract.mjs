@@ -15,7 +15,7 @@ try {
   const { WebSocket, WebSocketServer } = await import("ws");
   const { requestListener } = await import(new URL("./server/routes/index.js", import.meta.url));
   const { setupWebSocket } = await import(new URL("./server/ws/index.js", import.meta.url));
-  const { mailQueue, rooms, sqlite, staffBoard, staffServerCaps, users, characters, saves, charQuests, charFactions, guilds } =
+  const { mailQueue, rooms, sqlite, staffBoard, staffServerCaps, users, characters, saves, charQuests, charFactions, guilds, reports, userBlocks } =
     await import(new URL("./server/state.js", import.meta.url));
   const { presenceSockets } = await import(new URL("./server/rooms.js", import.meta.url));
   const { handleWebSocketMessage } = await import(new URL("./server/ws/handlers.js", import.meta.url));
@@ -43,6 +43,30 @@ try {
   assert.equal(registered.status, 200);
   const token = registered.body.token;
   assert.equal(sqlite.get("tokens")?.[token]?.username, registered.body.user);
+  assert.equal((await request("/api/blocks")).status, 401);
+  assert.deepEqual((await request("/api/blocks", "GET", undefined, token)).body, { blocks: [] });
+  assert.equal((await request("/api/blocks", "POST", { user: "another_trainer", on: true })).status, 401);
+  const blocked = await request("/api/blocks", "POST", { user: "Another_Trainer", on: true }, token);
+  assert.deepEqual(blocked.body, { ok: true, user: "another_trainer" });
+  assert.deepEqual((await request("/api/blocks", "GET", undefined, token)).body.blocks, [{ user: "another_trainer" }]);
+  assert.equal((await request("/api/blocks", "POST", { user: registered.body.user, on: true }, token)).status, 400);
+  assert.equal((await request("/api/blocks", "POST", { user: "another_trainer", on: false }, token)).status, 200);
+  assert.deepEqual((await request("/api/blocks", "GET", undefined, token)).body.blocks, []);
+  userBlocks.set("another_trainer", [{ user: registered.body.user.toLowerCase() }]);
+  assert.equal((await request("/api/friends", "POST", { user: "another_trainer" }, token)).status, 403);
+  userBlocks.delete("another_trainer");
+  const playerReport = await request("/api/player-report", "POST", {
+    user: "another_trainer", reason: "harassment", note: "Contract report",
+  }, token);
+  assert.equal(playerReport.status, 200);
+  assert.equal(playerReport.body.ok, true);
+  assert.deepEqual(reports.get(playerReport.body.id).body, {
+    type: "player", by: registered.body.user, user: "another_trainer",
+    reason: "harassment", note: "Contract report",
+  });
+  assert.equal((await request("/api/player-report", "POST", { user: "another_trainer", reason: "harassment" })).status, 401);
+  userBlocks.delete(registered.body.user.toLowerCase());
+  reports.delete(playerReport.body.id);
   fs.mkdirSync(path.join(tempDir, "assets"), { recursive: true });
   fs.writeFileSync(path.join(tempDir, "assets", "test-font.woff2"), "wOF2");
   const woff2Response = await fetch(`${origin}/assets/test-font.woff2`);

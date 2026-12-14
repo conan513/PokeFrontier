@@ -28,8 +28,10 @@ function connect(trainer) {
     ws.once("error", reject);
   });
 }
-const a = await connect(await createTrainer("DuelA"));
-const b = await connect(await createTrainer("DuelB"));
+const trainerA = await createTrainer("DuelA");
+const trainerB = await createTrainer("DuelB");
+const a = await connect(trainerA);
+const b = await connect(trainerB);
 await new Promise((resolve) => setTimeout(resolve, 100));
 const aId = a.messages.find((m) => m.t === "welcome")?.you;
 const bId = b.messages.find((m) => m.t === "welcome")?.you;
@@ -77,6 +79,24 @@ if (!battleInvite) throw new Error("battle invite was not delivered");
 a.ws.send(JSON.stringify({ t: "answer", id: bId, ok: true }));
 await new Promise((resolve) => setTimeout(resolve, 50));
 
+const blockResponse = await fetch(`${origin}/api/blocks`, {
+  method: "POST",
+  headers: { "content-type": "application/json", authorization: `Bearer ${trainerB.session.token}` },
+  body: JSON.stringify({ user: trainerA.session.user, on: true }),
+});
+if (!blockResponse.ok) throw new Error("could not set block for invite test");
+const priorRejectedBattleInvites = a.messages.filter((m) => m.t === "answer" && m.kind === "battle" && m.ok === false).length;
+a.ws.send(JSON.stringify({ t: "invite", to: bId, kind: "battle" }));
+await new Promise((resolve) => setTimeout(resolve, 50));
+const blockedBattleInviteRejected =
+  b.messages.filter((m) => m.t === "invite" && m.kind === "battle").length === 0 &&
+  a.messages.filter((m) => m.t === "answer" && m.kind === "battle" && m.ok === false).length === priorRejectedBattleInvites + 1;
+await fetch(`${origin}/api/blocks`, {
+  method: "POST",
+  headers: { "content-type": "application/json", authorization: `Bearer ${trainerB.session.token}` },
+  body: JSON.stringify({ user: trainerA.session.user, on: false }),
+});
+
 const result = {
   duelChallengeDelivered: Boolean(challenged),
   duelAccepted: a.messages.some((m) => m.t === "duel" && m.op === "answer" && m.ok === true),
@@ -89,6 +109,7 @@ const result = {
   tradeMatched: a.messages.some((m) => m.t === "match" && m.kind === "trade"),
   battleInviteDelivered: Boolean(battleInvite),
   battleMatched: a.messages.some((m) => m.t === "match" && m.kind === "battle") && b.messages.some((m) => m.t === "match" && m.kind === "battle"),
+  blockedBattleInviteRejected,
 };
 console.log(JSON.stringify(result, null, 2));
 a.ws.close();

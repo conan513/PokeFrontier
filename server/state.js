@@ -74,6 +74,7 @@ export const staffServerCaps = loadMap("staff-server-caps");
 export const letters = loadMap("letters");
 export const questRewardClaims = loadMap("quest-reward-claims");
 export const safetyRules = loadMap("safety");
+export const userBlocks = loadMap("user-blocks");
 export const charWardrobes = loadMap("char-wardrobes");
 export const homeLeases = loadMap("home-leases");
 export const homeLayouts = loadMap("home-layouts");

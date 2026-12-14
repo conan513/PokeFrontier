@@ -1,4 +1,4 @@
-import { users, tokens, accountCreationAttempts, regionWeather, weatherFamilies, worldEvents, staffLog, saveMap } from "./state.js";
+import { users, tokens, accountCreationAttempts, regionWeather, weatherFamilies, worldEvents, staffLog, saveMap, userBlocks } from "./state.js";
 import { GAME_EPOCH, GAME_DAY_MS, GAME_SEASON_MS, GAME_SEASONS } from "./config.js";
 import { broadcastToRoom } from "./rooms.js";
 
@@ -69,6 +69,18 @@ export function auth(req) {
   const value = req.headers.authorization ?? "";
   const token = value.startsWith("Bearer ") ? value.slice(7) : "";
   return tokens.get(token) ?? null;
+}
+
+export function hasBlockedUser(blockedBy, sender) {
+  const blockedByKey = String(blockedBy ?? "").trim().toLowerCase();
+  const senderKey = String(sender ?? "").trim().toLowerCase();
+  if (!blockedByKey || !senderKey) return false;
+  const blocks = userBlocks.get(blockedByKey);
+  if (!Array.isArray(blocks)) return false;
+  return blocks.some((entry) => {
+    const user = typeof entry === "string" ? entry : entry?.user;
+    return typeof user === "string" && user.trim().toLowerCase() === senderKey;
+  });
 }
 
 export function allowAccountCreation(req, res) {

@@ -8,6 +8,7 @@ import {
   saves, homeLeases, homeLayouts, homeStations, homeJobs,
   rooms, sqlite, saveMap, mailQueue,
 } from "../state.js";
+import { hasBlockedUser } from "../utils.js";
 
 const LUXURY_MULT = 1.4;
 const HOME_CAP = 3;
@@ -1239,6 +1240,10 @@ export function handleHomeMessage(ctx, message, findSocialTarget) {
       return;
     }
     const targetPlayer = findSocialTarget?.(room, message.to);
+    if (hasBlockedUser(targetPlayer?.char?.user, account.username)) {
+      sendNo(ws, "This player does not accept requests from you.");
+      return;
+    }
     if (targetPlayer?.char?.id) {
       const guests = Array.isArray(lease.guests) ? [...lease.guests] : [];
       if (!guests.some(([gid]) => gid === targetPlayer.char.id)) {

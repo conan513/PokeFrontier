@@ -32,6 +32,7 @@
 - `/api/stalls` and `/api/stall` player market stalls, listing, buying (`buy`), till collection (`till`), and closing
 - `/api/silph` Ball service and research endpoint (`Silph Co.: a new ball`)
 - `/api/friends` friend listing, friend requests, and unfriend
+- `/api/blocks` account block lists and `/api/player-report` authenticated player reports; blocked users cannot whisper or send supported social requests
 - `/api/letters` and `/api/letter` player postal messaging with live push notifications
 - `/api/safety` privacy and social interaction safety rules
 - `/api/report` client crash and error reporting

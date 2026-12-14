@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { root, dataDir } from "../config.js";
-import { rooms, users, saves, worldEdits, safetyRules, letters, worldEvents, stalls, reports, matchmakingQueue, sbases, plazaState, tales, boards, saveMap, worldWarmStatus, characters, inflightAssets, friends, guilds, economy, activeParties, tourneys, charQuests, mailQueue } from "../state.js";
+import { rooms, users, saves, worldEdits, safetyRules, userBlocks, letters, worldEvents, stalls, reports, matchmakingQueue, sbases, plazaState, tales, boards, saveMap, worldWarmStatus, characters, inflightAssets, friends, guilds, economy, activeParties, tourneys, charQuests, mailQueue } from "../state.js";
 import { json, auth, calendarEvents, setWeather, isStaff, extractBadgeIds } from "../utils.js";
 import { notifyPlayer, broadcastToRoom } from "../rooms.js";
 import { canAccessLocalRomSource } from "../local-rom-access.js";
@@ -643,6 +643,48 @@ export function getClientBuildInfo() {
       }
     }
 
+    if (url.pathname === "/api/blocks") {
+      const account = auth(req);
+      if (!account) { json(res, 401, { reason: "login required" }); return; }
+      const owner = account.username.toLowerCase();
+      const current = userBlocks.get(owner) ?? [];
+      if (req.method === "GET") {
+        json(res, 200, { blocks: Array.isArray(current) ? current : [] });
+        return;
+      }
+      if (req.method === "POST") {
+        const target = typeof body?.user === "string"
+          ? body.user.trim().replace(/^@/, "").toLowerCase()
+          : "";
+        if (!target || target.length > 80 || /[\u0000-\u001f\u007f]/.test(target) || typeof body?.on !== "boolean") {
+          json(res, 400, { ok: false, reason: "invalid block request" });
+          return;
+        }
+        if (target === owner) {
+          json(res, 400, { ok: false, reason: "cannot block yourself" });
+          return;
+        }
+        const blocks = Array.isArray(current) ? [...current] : [];
+        const existingIndex = blocks.findIndex((entry) => {
+          const user = typeof entry === "string" ? entry : entry?.user;
+          return typeof user === "string" && user.trim().toLowerCase() === target;
+        });
+        if (body.on && existingIndex === -1) {
+          if (blocks.length >= 500) {
+            json(res, 409, { ok: false, reason: "block list is full" });
+            return;
+          }
+          blocks.push({ user: target });
+        } else if (!body.on && existingIndex !== -1) {
+          blocks.splice(existingIndex, 1);
+        }
+        userBlocks.set(owner, blocks);
+        saveMap("user-blocks", userBlocks);
+        json(res, 200, { ok: true, user: target });
+        return;
+      }
+    }
+
     if (url.pathname === "/api/letters") {
       const account = auth(req);
       if (!account) { json(res, 401, { reason: "login required" }); return; }
@@ -1034,6 +1076,39 @@ export function getClientBuildInfo() {
         edit: [{ ref: resolvedRef, mon: updatedMon }],
       };
       json(res, 200, { ok: true, id, why: "Silph Co.: a new ball", delta, rev });
+      return;
+    }
+
+    if (url.pathname === "/api/player-report" && req.method === "POST") {
+      const account = auth(req);
+      if (!account) { json(res, 401, { reason: "login required" }); return; }
+      const target = typeof body?.user === "string" ? body.user.trim().replace(/^@/, "") : "";
+      const reason = typeof body?.reason === "string" ? body.reason.trim() : "";
+      if (!target || target.length > 80 || !reason || reason.length > 120 || /[\u0000-\u001f\u007f]/.test(target)) {
+        json(res, 400, { ok: false, reason: "user and report reason are required" });
+        return;
+      }
+      if (target.toLowerCase() === account.username.toLowerCase()) {
+        json(res, 400, { ok: false, reason: "cannot report yourself" });
+        return;
+      }
+      const reportId = crypto.randomBytes(6).toString("hex");
+      reports.set(reportId, {
+        id: reportId,
+        body: {
+          type: "player",
+          by: account.username,
+          user: target,
+          reason,
+          ...(typeof body?.note === "string" && body.note.trim() ? { note: body.note.trim().slice(0, 1000) } : {}),
+          ...(["string", "number"].includes(typeof body?.line) ? { line: String(body.line).slice(0, 120) } : {}),
+          ...(["string", "number"].includes(typeof body?.ch) ? { ch: String(body.ch).slice(0, 40) } : {}),
+          ...(typeof body?.text === "string" ? { text: body.text.slice(0, 1000) } : {}),
+        },
+        at: Date.now(),
+      });
+      saveMap("reports", reports);
+      json(res, 200, { ok: true, id: reportId });
       return;
     }
 

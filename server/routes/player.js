@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
 import { sqlite, saves, quests, npcState, parties, battles, trades, friends, guilds, guildInvites, mounts, gymState, economy, accountBoxes, accountBoxNames, saveMap, characters, rooms, battleMoves } from "../state.js";
-import { json, auth } from "../utils.js";
+import { json, auth, hasBlockedUser } from "../utils.js";
 import { notifyPlayer } from "../rooms.js";
 
 export async function handlePlayerRoutes(req, res, url, body) {
@@ -303,6 +303,10 @@ export async function handlePlayerRoutes(req, res, url, body) {
       const targetUser = (body?.user ?? "").replace(/^@/, "").toLowerCase();
       if (!targetUser || targetUser === userKey.toLowerCase()) {
         json(res, 400, { ok: false, reason: targetUser ? "cannot add yourself" : "invalid user" });
+        return;
+      }
+      if (hasBlockedUser(targetUser, userKey)) {
+        json(res, 403, { ok: false, reason: "user does not accept requests from you" });
         return;
       }
       const existing = current.find((f) => f.user?.toLowerCase() === targetUser);
