@@ -769,13 +769,44 @@ function processGameplay(ctx, message) {
 
       if (type === "info") {
         const player = room.get(id);
-        if (player) {
-          if (message.look) player.look = message.look;
-          if (message.party) player.party = message.party;
+        const upd = { id };
+        if (message.look !== undefined) {
+          if (player) player.look = message.look;
+          upd.look = message.look;
         }
-        for (const [otherId, other] of room) {
-          if (otherId !== id && other.ws.readyState === WebSocket.OPEN) {
-            other.ws.send(JSON.stringify({ t: "info", id, ...message }));
+        if (message.party !== undefined) {
+          if (player) player.party = message.party;
+          upd.party = message.party;
+        }
+        if (message.card !== undefined) {
+          if (player) player.card = message.card;
+          upd.card = message.card;
+        }
+        if (message.desk !== undefined) {
+          if (player) player.desk = message.desk;
+          upd.desk = message.desk;
+        }
+        if (message.cy !== undefined) {
+          if (player) player.cy = message.cy;
+          upd.cy = message.cy;
+        }
+        const hasUpdFields = Object.keys(upd).length > 1;
+        if (hasUpdFields) {
+          const rosterUpdPkt = JSON.stringify({ t: "roster", upd: [upd] });
+          const sentSockets = new Set();
+          for (const [otherId, other] of room) {
+            if (otherId !== id && other.ws.readyState === WebSocket.OPEN) {
+              other.ws.send(rosterUpdPkt);
+              sentSockets.add(other.ws);
+            }
+          }
+          const myParty = findActiveParty(id);
+          if (myParty) {
+            for (const m of myParty.members) {
+              if (m.id !== id && m.ws?.readyState === WebSocket.OPEN && !sentSockets.has(m.ws)) {
+                m.ws.send(rosterUpdPkt);
+              }
+            }
           }
         }
         return;

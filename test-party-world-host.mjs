@@ -137,6 +137,13 @@ try {
   assert.ok(leader.drain().some((m) => m.t === "phost" && m.op === "caught" && m.wildId === 101));
   assert.ok(guestB.drain().some((m) => m.t === "phost" && m.op === "tick" && m.out?.includes(101)));
 
+  // Caught Pokemon triggers client `info` -> server broadcasts `roster.upd` so leader & party members see updated team
+  guestA.send({ t: "info", party: [[25, 8]], card: { money: 100, caught: 5 } });
+  const rosterUpdForLeader = leader.drain().find((m) => m.t === "roster" && Array.isArray(m.upd));
+  assert.ok(rosterUpdForLeader, "party leader should receive roster.upd on party member catch/info");
+  assert.deepEqual(rosterUpdForLeader.upd[0]?.party, [[25, 8]]);
+  guestB.drain();
+
   // Host initiates wild 102, Guest A assists, Host KOs it -> Guest A gets ko-xp, could not catch it
   leader.send({ t: "phost", op: "claim-init", area: "world:kanto", wildId: 102 });
   guestA.drain();
@@ -256,10 +263,16 @@ try {
   assert.equal(clientCtl.canCatch(5, mockWorld.me), false);
   assert.ok(notices.length >= 1, "denied throw should show user notice");
 
-  // Initiator (G_A) succeeds
+  // Initiator (G_A) succeeds + late snap/tick must not re-spawn caught wild 201
   mockNet.you = "G_A";
   assert.equal(clientCtl.canThrowBall(5, mockWorld.me), true);
   assert.equal(clientCtl.canCatch(5, mockWorld.me), true);
+  clientSent.length = 0;
+  clientCtl.onWorldCaught({ actor: 5, power: 1, ball: "pokeBall" });
+  assert.equal(clientSent.at(-1)?.op, "caught");
+  receivedWildMsgs.length = 0;
+  clientCtl.onMessage({ t: "phost", op: "snap", area: "world:kanto", list: [{ id: 201, national: 25 }] }, mockNet);
+  assert.deepEqual(receivedWildMsgs.at(-1)?.list, [], "late snap must not resurrect recently caught wild");
 
   // Off restores local wilds
   clientCtl.onMessage({ t: "phost", op: "off", area: "world:kanto", why: "leader-left" }, mockNet);

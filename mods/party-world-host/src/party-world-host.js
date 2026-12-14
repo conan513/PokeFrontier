@@ -105,6 +105,7 @@ function createPartyWorldController() {
     lastSnapAt: 0,
     lastTickAt: 0,
     lastToastAt: -Infinity,
+    recentlyCaught: new Map(),
   };
 
   function netRef(explicitNet) {
@@ -146,6 +147,29 @@ function createPartyWorldController() {
     state.lastSent.clear();
     state.lastSnapAt = 0;
     state.lastTickAt = 0;
+  }
+
+  function markRecentlyCaught(wid) {
+    const numId = Number(wid);
+    if (!Number.isFinite(numId) || numId <= 0) return;
+    const now = performance.now();
+    state.recentlyCaught.set(numId, now + 10000);
+    if (state.recentlyCaught.size > 200) {
+      for (const [k, exp] of state.recentlyCaught) {
+        if (exp <= now) state.recentlyCaught.delete(k);
+      }
+    }
+  }
+
+  function isRecentlyCaught(wid) {
+    const numId = Number(wid);
+    const exp = state.recentlyCaught.get(numId);
+    if (!exp) return false;
+    if (performance.now() >= exp) {
+      state.recentlyCaught.delete(numId);
+      return false;
+    }
+    return true;
   }
 
   function applyClaimsObject(claimsObj) {
@@ -482,6 +506,7 @@ function createPartyWorldController() {
         state.leaderId = String(msg.leaderId || clientNet?.you || "");
         state.guests = new Set(Array.isArray(msg.guests) ? msg.guests : []);
         applyClaimsObject(msg.claims);
+        state.recentlyCaught.clear();
         clearHostTracking();
         return;
       }
@@ -501,6 +526,7 @@ function createPartyWorldController() {
           stopGuestWorld(clientNet, state.area);
         }
         clearHostTracking();
+        state.recentlyCaught.clear();
         state.mode = "guest";
         state.area = nextArea;
         state.leaderId = String(msg.leaderId || "");
@@ -583,7 +609,8 @@ function createPartyWorldController() {
             clientNet.host?.wildsOn?.(state.area, true);
             clientNet.wilds.begin?.();
           }
-          clientNet.wilds.receive({ t: "wilds", list: msg.list || [] });
+          const filtered = (msg.list || []).filter((entry) => entry && !isRecentlyCaught(entry.id));
+          clientNet.wilds.receive({ t: "wilds", list: filtered });
           syncClaimIntoPuppets(clientNet);
           return;
         }
@@ -593,10 +620,26 @@ function createPartyWorldController() {
             clientNet.host?.wildsOn?.(state.area, true);
             clientNet.wilds.begin?.();
           }
+          const world = clientNet.host?.world?.();
+          for (const wid of msg.out ?? []) {
+            const numId = Number(wid);
+            state.claims.delete(numId);
+            markRecentlyCaught(numId);
+            const entry = clientNet.wilds.wilds?.get?.(numId);
+            if (entry && entry.actor >= 0 && world) {
+              world.inBall[entry.actor] = 0;
+            }
+          }
+          for (const koTup of msg.ko ?? []) {
+            const wid = Number(Array.isArray(koTup) ? koTup[0] : koTup);
+            state.claims.delete(wid);
+          }
+          const filteredAdd = Array.isArray(msg.add) ? msg.add.filter((entry) => entry && !isRecentlyCaught(entry.id)) : msg.add;
+          const filteredS = Array.isArray(msg.s) ? msg.s.filter((tup) => Array.isArray(tup) && !isRecentlyCaught(tup[0])) : msg.s;
           clientNet.wilds.receive({
             t: "wd",
-            add: msg.add,
-            s: msg.s,
+            add: filteredAdd,
+            s: filteredS,
             ko: msg.ko,
             out: msg.out,
             cry: msg.cry,
@@ -612,7 +655,7 @@ function createPartyWorldController() {
             world.vx[entry.actor] = 0;
             world.vz[entry.actor] = 0;
             world.flash[entry.actor] = 1;
-            clientNet.wilds.hold?.(entry.actor, performance.now() + 9000);
+            clientNet.wilds.hold?.(entry.actor, performance.now() + 15000);
           }
           return;
         }
@@ -743,6 +786,7 @@ function createPartyWorldController() {
 
       const world = state.__net.host?.world?.();
       state.claims.delete(wid);
+      markRecentlyCaught(wid);
 
       if (state.mode === "guest") {
         state.__net.wilds?.wilds?.delete?.(wid);
