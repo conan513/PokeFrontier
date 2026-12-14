@@ -786,9 +786,10 @@ export function getClientBuildInfo() {
       const rev = (body?.rev ?? 0) + 1;
 
       if (op === "open") {
+        const charId = body?.char ?? "";
         const stall = {
           id: body?.id ?? crypto.randomBytes(6).toString("hex"),
-          char: body?.char ?? "",
+          char: charId,
           title: body?.title ?? "Player Stall",
           place,
           x: body?.x ?? 0,
@@ -803,7 +804,34 @@ export function getClientBuildInfo() {
         stalls.set(place, next);
         saveMap("stalls", stalls);
         broadcastToRoom(place, { t: "stalls", place, list: next });
-        json(res, 200, { ok: true, id: stall.id, why: "stall opened", delta: {}, rev, place, list: next });
+
+        const openDelta = {};
+        const saveKey = charId ? `${charId}:MAIN` : "";
+        const save = saveKey ? saves.get(saveKey) : null;
+        const market = save?.data?.progress?.market;
+        if (market && typeof market === "object") {
+          const canonPlace = String(place).replace(/^world-/, "world:");
+          const townHint = typeof body?.town === "string" ? body.town : "";
+          const matchingKey = townHint
+            ? `${canonPlace}|${townHint}`
+            : Object.keys(market.permitWait ?? {}).find((k) => k.startsWith(`${canonPlace}|`) && Array.isArray(market.permitWait[k]) && market.permitWait[k].length > 0);
+          const curUntil = matchingKey ? Number(market.permits?.[matchingKey] ?? 0) : 0;
+          const waitArr = matchingKey && Array.isArray(market.permitWait?.[matchingKey]) ? market.permitWait[matchingKey] : [];
+          if (matchingKey && curUntil <= Date.now() && waitArr.length > 0) {
+            const seasonDurationMs = 28 * 1_800_000 / 48; // matches client C8 (~17.5 min per game season; keep >=24h for comfort)
+            const nextUntil = Date.now() + Math.max(seasonDurationMs, 24 * 3_600_000);
+            const restWait = waitArr.slice(1);
+            market.permits = { ...(market.permits ?? {}), [matchingKey]: nextUntil };
+            if (restWait.length > 0) market.permitWait[matchingKey] = restWait;
+            else delete market.permitWait[matchingKey];
+            save.rev = (save.rev ?? 0) + 1;
+            save.savedAt = Date.now();
+            saveMap("saves", saves);
+            openDelta.townPermit = [matchingKey, nextUntil];
+            openDelta.permitWait = [matchingKey, restWait];
+          }
+        }
+        json(res, 200, { ok: true, id: stall.id, why: "stall opened", delta: openDelta, rev, place, list: next });
         return;
       }
 

@@ -1,6 +1,105 @@
 import crypto from "node:crypto";
 import { WebSocket } from "ws";
 import { economy, stalls, gymState, itemSaleData, gameCornerData, wardrobeData, activeDigHits, regionDigSites, saveMap, charWardrobes, saves } from "../state.js";
+
+const MART_TOWN_TABLE = {
+  pallet: { town: "Pallet Town", region: "kanto" },
+  viridian: { town: "Viridian City", region: "kanto" },
+  pewter: { town: "Pewter City", region: "pewter" },
+  cerulean: { town: "Cerulean City", region: "cerulean" },
+  vermilion: { town: "Vermilion City", region: "vermilion" },
+  lavender: { town: "Lavender Town", region: "lavender" },
+  celadon: { town: "Celadon City", region: "saffron" },
+  fuchsia: { town: "Fuchsia City", region: "vermilion" },
+  saffron: { town: "Saffron City", region: "saffron" },
+  cinnabar: { town: "Cinnabar Island", region: "cinnabar" },
+  "new-bark": { town: "New Bark Town", region: "new-bark" },
+  cherrygrove: { town: "Cherrygrove City", region: "cherrygrove" },
+  violet: { town: "Violet City", region: "violet" },
+  azalea: { town: "Azalea Town", region: "azalea" },
+  goldenrod: { town: "Goldenrod City", region: "goldenrod" },
+  ecruteak: { town: "Ecruteak City", region: "ecruteak" },
+  olivine: { town: "Olivine City", region: "olivine" },
+  cianwood: { town: "Cianwood City", region: "cianwood" },
+  mahogany: { town: "Mahogany Town", region: "mahogany" },
+  blackthorn: { town: "Blackthorn City", region: "blackthorn" },
+  littleroot: { town: "Littleroot Town", region: "littleroot" },
+  oldale: { town: "Oldale Town", region: "oldale" },
+  petalburg: { town: "Petalburg City", region: "petalburg" },
+  rustboro: { town: "Rustboro City", region: "rustboro" },
+  slateport: { town: "Slateport City", region: "slateport" },
+  mauville: { town: "Mauville City", region: "mauville" },
+  fallarbor: { town: "Fallarbor Town", region: "fallarbor" },
+  lavaridge: { town: "Lavaridge Town", region: "lavaridge" },
+  fortree: { town: "Fortree City", region: "fortree" },
+  lilycove: { town: "Lilycove City", region: "lilycove" },
+  mossdeep: { town: "Mossdeep City", region: "mossdeep" },
+  sootopolis: { town: "Sootopolis City", region: "sootopolis" },
+  pacifidlog: { town: "Pacifidlog Town", region: "pacifidlog" },
+  "ever-grande": { town: "Ever Grande City", region: "ever-grande" },
+  twinleaf: { town: "Twinleaf Town", region: "twinleaf" },
+  sandgem: { town: "Sandgem Town", region: "sandgem" },
+  jubilife: { town: "Jubilife City", region: "jubilife" },
+  oreburgh: { town: "Oreburgh City", region: "oreburgh" },
+  eterna: { town: "Eterna City", region: "eterna" },
+  canalave: { town: "Canalave City", region: "canalave" },
+};
+
+const VENDOR_STALL_SPACES = 6;
+const VENDOR_PERMIT_BASE_PRICE = 5000;
+
+function resolveMartTownInfo(martId, currentRegion = "world-kanto") {
+  const raw = String(martId || "").trim().toLowerCase();
+  if (!raw || raw.includes("vending") || raw.includes("dispenser")) return null;
+  const slug = raw
+    .replace(/-(?:poke-?mart|dept-?store|dept|mart|store|booth)$/, "")
+    .replace(/^(?:mart|shop)-/, "");
+  const mapped = MART_TOWN_TABLE[slug];
+  const fallbackRegion = String(currentRegion || "world-kanto").replace(/^world[-:]/, "");
+  if (mapped) {
+    const place = `world:${mapped.region}`;
+    return { town: mapped.town, place, townKey: `${place}|${mapped.town}` };
+  }
+  if (!slug || slug.includes("indigo") || slug.includes("league") || slug.includes("frontier")) {
+    return null;
+  }
+  const titleTown = slug.split("-").map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join(" ") + " City";
+  const place = `world:${fallbackRegion}`;
+  return { town: titleTown, place, townKey: `${place}|${titleTown}` };
+}
+
+function buildMartPermitState(martId, currentRegion, saveData) {
+  const info = resolveMartTownInfo(martId, currentRegion);
+  if (!info) return null;
+  const placeStalls = stalls.get(info.place) ?? stalls.get(info.place.replace(":", "-")) ?? [];
+  const activeCount = Array.isArray(placeStalls) ? placeStalls.length : 0;
+  const freeSpaces = Math.max(0, VENDOR_STALL_SPACES - activeCount);
+  const tax = Math.min(25, activeCount * 5);
+  const basePrice = itemSaleData.vendorPermit?.price ?? VENDOR_PERMIT_BASE_PRICE;
+  const price = basePrice + activeCount * 1500;
+  const market = saveData?.progress?.market ?? {};
+  const until = Number(market.permits?.[info.townKey] ?? 0);
+  const wait = Array.isArray(market.permitWait?.[info.townKey]) ? market.permitWait[info.townKey] : [];
+  return {
+    ...info,
+    price,
+    until,
+    tax,
+    freeSpaces,
+    wait,
+    wirePermit: [info.town, price, until, tax, freeSpaces, wait.length],
+    patrons: {
+      town: info.town,
+      ranks: [],
+      ends: Date.now() + 7 * 86_400_000,
+      guild: "",
+      rank: -1,
+      given: 0,
+      fund: 0,
+      leads: false,
+    },
+  };
+}
 import { getActiveDigSites, getDigSiteKind, pickDigLoot } from "../dig.js";
 
 function processEconomy(ctx, message) {
@@ -15,6 +114,10 @@ function processEconomy(ctx, message) {
       if (type === "mart") {
         const op = message.op;
         const askField = message.ask !== undefined ? { ask: message.ask } : {};
+        const saveKey = `${charId}:MAIN`;
+        const save = saves.get(saveKey);
+        const permitState = buildMartPermitState(message.mart, currentRegion, save?.data);
+
         if (op === "visit") {
           ws.send(JSON.stringify({
             t: "mart",
@@ -22,16 +125,14 @@ function processEconomy(ctx, message) {
             op: "seen",
             mart: message.mart ?? "",
             rev: message.rev ?? Date.now(),
+            ...(permitState ? { permit: permitState.wirePermit, patrons: permitState.patrons } : {}),
             ...(message.floor !== undefined ? { floor: message.floor } : {}),
             ...(message.slot !== undefined ? { slot: message.slot } : {}),
             ...askField,
           }));
           return;
         }
-
-        const saveKey = `${charId}:MAIN`;
-        const save = saves.get(saveKey);
-        const persistMartSave = (moneyDelta, itemsDelta) => {
+        const persistMartSave = (moneyDelta, itemsDelta, marketUpdate = null) => {
           if (!save?.data) return message.rev ?? Date.now();
           const data = structuredClone(save.data);
           data.progress = data.progress && typeof data.progress === "object" ? data.progress : {};
@@ -43,6 +144,13 @@ function processEconomy(ctx, message) {
             const next = Number(bag[itemId] ?? 0) + Number(qtyDelta);
             if (next <= 0) delete bag[itemId];
             else bag[itemId] = next;
+          }
+          if (marketUpdate) {
+            data.progress.market = data.progress.market && typeof data.progress.market === "object" ? data.progress.market : {};
+            if (marketUpdate.permitWait) {
+              const [townKey, nextWait] = marketUpdate.permitWait;
+              data.progress.market.permitWait = { ...(data.progress.market.permitWait ?? {}), [townKey]: nextWait };
+            }
           }
           const nextRev = (save.rev ?? 0) + 1;
           saves.set(saveKey, { ...save, data, rev: nextRev, savedAt: Date.now() });
@@ -57,9 +165,12 @@ function processEconomy(ctx, message) {
         };
 
         if (op === "buy") {
-          const qty = Math.max(1, Math.floor(Number(message.n ?? message.count ?? 1)));
+          const isVendorPermit = message.item === "vendorPermit";
+          const qty = isVendorPermit ? 1 : Math.max(1, Math.floor(Number(message.n ?? message.count ?? 1)));
           const itemInfo = itemSaleData[message.item];
-          const unitPrice = itemInfo?.price ?? 100;
+          const unitPrice = isVendorPermit && permitState
+            ? permitState.price
+            : (itemInfo?.price ?? 100);
           const totalPrice = unitPrice * qty;
           if (save?.data) {
             const money = Number(save.data.progress?.money ?? 0);
@@ -68,7 +179,50 @@ function processEconomy(ctx, message) {
               return;
             }
           }
+          if (isVendorPermit) {
+            const targetKey = permitState?.townKey ?? `${String(currentRegion).replace(/^world-/, "world:")}|${permitState?.town ?? "Viridian City"}`;
+            const prevWait = permitState?.wait ?? [];
+            if ((permitState && Math.ceil(Math.max(0, permitState.until - Date.now()) / (28 * 1_800_000 / 48)) + prevWait.length >= 8)) {
+              ws.send(JSON.stringify({ t: "mart", ok: false, op: "no", why: "full", text: "You already hold the maximum number of Vendor Permits here.", ...askField }));
+              return;
+            }
+            const nextWait = [...prevWait, permitState?.tax ?? 0];
+            const rev = persistMartSave(-totalPrice, {}, { permitWait: [targetKey, nextWait] });
+            const settleId = "st_mart_permit_" + crypto.randomBytes(6).toString("hex");
+            ws.send(JSON.stringify({
+              t: "settled",
+              id: settleId,
+              why: "bought Vendor Permit",
+              delta: { money: -totalPrice, permitWait: [targetKey, nextWait] },
+              rev,
+              quiet: true,
+            }));
+            ws.send(JSON.stringify({
+              t: "mart",
+              ok: true,
+              op: "bought",
+              mart: message.mart ?? "",
+              item: "vendorPermit",
+              n: 1,
+              count: 1,
+              money: -totalPrice,
+              rev,
+              gifts: [],
+              ...askField,
+            }));
+            return;
+          }
+          const bulkGifts = message.item === "pokeBall" && qty >= 10
+            ? [["premierBall", Math.floor(qty / 10)]]
+            : [];
+          const gifts = Array.isArray(message.gifts) && message.gifts.length > 0 ? message.gifts : bulkGifts;
           const itemsDelta = { [message.item]: qty };
+          for (const gift of gifts) {
+            const [giftId, giftCount] = Array.isArray(gift) ? gift : [gift?.item, gift?.n];
+            if (giftId && Number(giftCount) > 0) {
+              itemsDelta[giftId] = (itemsDelta[giftId] ?? 0) + Number(giftCount);
+            }
+          }
           const rev = persistMartSave(-totalPrice, itemsDelta);
           const settleId = "st_mart_buy_" + crypto.randomBytes(6).toString("hex");
           ws.send(JSON.stringify({
@@ -87,9 +241,9 @@ function processEconomy(ctx, message) {
             item: message.item,
             n: qty,
             count: qty,
-            money: totalPrice,
+            money: -totalPrice,
             rev,
-            gifts: Array.isArray(message.gifts) ? message.gifts : [],
+            gifts,
             ...(message.stamp ? { stamp: message.stamp } : {}),
             ...(message.bonus ? { bonus: message.bonus } : {}),
             ...askField,
@@ -127,6 +281,7 @@ function processEconomy(ctx, message) {
             n: qty,
             count: qty,
             money: totalMoney,
+            gifts: Array.isArray(message.gifts) ? message.gifts : [],
             rev,
             ...askField,
           }));

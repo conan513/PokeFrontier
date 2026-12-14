@@ -195,6 +195,7 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
   const spawnOfMatch = game.match(/let n=([\w$]+),r=n\?\.spawnOf\.get/);
   const vecCamMatch = game.match(/([\w$]+)\.copy\(e\)\.project\(([\w$]+)\),\1\.z>1\?/);
   const ballThrowMatch = game.match(/if\(([\w$]+)\(\)&&([\w$]+)\?\.id!==`snagBall`\)return ([\w$]+)\(\),null;/);
+  const ballCatchOnlineMatch = game.match(/if\(n&&n\.id!==`snagBall`&&([\w$]+)\.meansOnline\(\)&&!\1\.fights\.spends&&!([\w$]+)\.formal\)return ([\w$]+)\(r\),([\w$]+)\(([\w$]+)\(`main\.noCatchHere`,`No wild Pokémon to catch here`\)\),null;/);
   const ballWheelMatch = game.match(/if\(([\w$]+)&&([\w$]+)<0&&!\(e\.ctrlKey\|\|e\.metaKey\)\)\{let n=performance\.now\(\),r=n-([\w$]+)>([\w$]+);if\(\3=n,r\)\{([\w$]+)=0,([\w$]+)\(Math\.sign\(t\)\);return\}for\(\5\+=e\.deltaMode\?t\*33:t;Math\.abs\(\5\)>=([\w$]+);\)\{let e=Math\.sign\(\5\);\5-=e\*\7,\6\(e\)\}return\}/);
   const ballIconMatch = game.match(/\(e\?\.id\?\?``\)!==([\w$]+)\)\{let t=\1=e\?\.id\?\?``,n=e\?([\w$]+)\(e\.id\)\.hg\?\?\2\(e\.id\)\.icon:void 0;n\?([\w$]+)\(([\w$]+),n\)\.then\(e=>\{\1===t&&([\w$]+)\(e\)\}\):\5\(null\)\}/);
   const useItemMatch = game.match(/function [\w$]+\(e,t\)\{let n=[\w$]+\(e\);if\(([\w$]+)\(\)\)/);
@@ -378,6 +379,13 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
   const worldLetterCaseMatch = game.match(/case`mail`:this\.claim\(e\.n\);return;/);
   const fetchLettersReadyMatch = game.match(/async fetchLetters\(\)\{if\(!this\.session\)return;/);
   const phoneLetterDedupMatch = game.match(/else this\.write\(\{who:c,t:this\.h\.time\(\),irl:o,text:n,k:`chat`,\.\.\.s&&!r\?\{tr:s\}:\{\},\.\.\.i\?\.length&&!r\?\{from:t\|\|`@\$\{e\}`,fu:e\}:\{\},\.\.\.r\?\{me:!0,read:!0\}:\{\}\},!r&&!l\.muted&&!this\.h\.dnd\(`social`\)\)/);
+  const catchKeptMatch = game.match(/([\w$]+)\.catchKept=\(\)=>!([\w$]+)\.meansOnline\(\)/);
+  const healOkFnMatch = game.match(
+    /function ([\w$]+)\(e=([\w$]+)\.Game,t=10,n\)\{([\w$]+)\.fights\.on\?\3\.fights\.heal\(e,void 0,e=>\{e\|\|([\w$]+)\(\),n\?\.\(e\)\}\):\3\.meansOnline\(\)\?t>0\?setTimeout\(\(\)=>\1\(e,t-1,n\),1500\):n\?\.\(([\w$]+)\(([\w$]+)\.NotNow\)\):\(([\w$]+)\.healParty\(\),n\?\.\(null\)\)\}/
+  );
+  const healGzFallbackMatch = game.match(
+    /\(([\w$]+)\.meansOnline\(\)\?([\w$]+)\(\):([\w$]+)\.healParty\(\),r\(\)\)/
+  );
 
   const missingGame = Object.entries({
     renderCallMatch, hpOverUpdateMatch, hpBarsSettingMatch, foeHpBarSettingMatch, foeHpBarRenderMatch, memoTimestampMatch,
@@ -386,7 +394,7 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
     memoManagerVarMatch, memoDateMatch,
     onlineGateMatch,
     duelReadyMatch, duelClassMatch, duelWhistleMatch, duelTrainerSetupMatch, duelClearMatch, duelBeginMatch,
-    spawnOfMatch, vecCamMatch, ballThrowMatch, ballWheelMatch, ballIconMatch, useItemMatch, reviveUseGateMatch, takeHeldMatch,
+    spawnOfMatch, vecCamMatch, ballThrowMatch, ballCatchOnlineMatch, ballWheelMatch, ballIconMatch, useItemMatch, reviveUseGateMatch, takeHeldMatch,
     foragePartyMatch, cookMatch, evolveWaitMatch, momSuppliesMatch, moveRemindMatch, tradeEvoMatch,
     supBtnMatch, wsMarkWhereMatch, noticeFnMatch,
     pcBankInMatch, pcBankOutMatch,
@@ -409,7 +417,7 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
     artClearPortalMatch, artLiftBlockMatch,
     saveCadenceMatch, flushIntervalMatch, saveSyncFlushMatch, pagehideSaveMatch,
     liftSpeedMatch, liftStateAckMatch, liftCallZ1Match, liftWaitBannerMatch,
-    battlePickSendMatch, battleDuelDeniedMatch, battleSelectedMatch, battleRecallFallbackMatch, phoneBoatsGoMatch, worldLetterCaseMatch, fetchLettersReadyMatch, phoneLetterDedupMatch,
+    battlePickSendMatch, battleDuelDeniedMatch, battleSelectedMatch, battleRecallFallbackMatch, phoneBoatsGoMatch, worldLetterCaseMatch, fetchLettersReadyMatch, phoneLetterDedupMatch, catchKeptMatch, healOkFnMatch, healGzFallbackMatch,
   }).filter(([, v]) => !v).map(([k]) => k);
   if (missingGame.length) {
     throw new Error(`Could not detect game.js anchors for legacy-client-features: ${missingGame.join(", ")}`);
@@ -870,6 +878,12 @@ em.mark[data-tip-head]{cursor:help}\`;document.head.appendChild(s)})();` +
         asset: "game.js",
         find: ballThrowMatch[0],
         replace: `if(!1)return ${ballThrowMatch[3]}(),null;`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: ballCatchOnlineMatch[0],
+        replace: `if(!1)return null;`,
         expected: 1,
       },
       {
@@ -1659,6 +1673,24 @@ em.mark[data-tip-head]{cursor:help}\`;document.head.appendChild(s)})();` +
         asset: "game.js",
         find: phoneLetterDedupMatch[0],
         replace: phoneLetterDedupMatch[0].replace("else this.write(", "else if(r||!this.log.some(x=>!x.me&&x.who===c&&x.text===n&&x.irl===o))this.write("),
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: catchKeptMatch[0],
+        replace: `${catchKeptMatch[1]}.catchKept=(e,n)=>globalThis.__pfPartyWorld?.canCatch?globalThis.__pfPartyWorld.canCatch(n,e):!0`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: healOkFnMatch[0],
+        replace: `function ${healOkFnMatch[1]}(e=${healOkFnMatch[2]}.Game,t=10,n){${healOkFnMatch[3]}.fights.on?${healOkFnMatch[3]}.fights.heal(e,void 0,e=>{e||${healOkFnMatch[4]}(),n?.(e)}):(${healOkFnMatch[7]}.healParty(),${healOkFnMatch[3]}.meansOnline()&&${healOkFnMatch[3]}.send?.({t:\`fa\`,c:[[1,0,14,0,e]]}),n?.(null))}`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: healGzFallbackMatch[0],
+        replace: `(${healGzFallbackMatch[1]}.fights.on?${healGzFallbackMatch[2]}():(${healGzFallbackMatch[3]}.healParty(),${healGzFallbackMatch[1]}.meansOnline()&&${healGzFallbackMatch[1]}.send?.({t:\`fa\`,c:[[1,0,14,0,t]]})),r())`,
         expected: 1,
       },
     ],

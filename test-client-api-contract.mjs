@@ -665,13 +665,13 @@ try {
     assert.equal(fetchedByChar.body.letters.length, 1);
     assert.equal(fetchedByChar.body.letters[0].text, "Char lookup hello!");
 
-    // Real PC settled ops (hold, nick, mark, lock, stow, unstow, move/release) + Mart ask/save sync + cross handoff
+    // Real PC settled ops (hold, nick, mark, lock, stow, unstow, move/release) + Mart ask/save sync + Vendor Permit + cross handoff
     await request(`/api/save?char=${letterCharB.body.id}`, "PUT", {
       slot: "MAIN",
       data: {
-        progress: { money: 1000, bank: 0 },
+        progress: { money: 20000, bank: 0 },
         bag: { oranBerry: 2, pokeBall: 1 },
-        party: [{ uid: "mon-1", national: 4, level: 5 }, { uid: "mon-2", national: 25, level: 5, item: "oranBerry" }],
+        party: [{ uid: "mon-1", national: 4, level: 5, hp: 0.2, status: 1, injuries: 2 }, { uid: "mon-2", national: 25, level: 5, item: "oranBerry" }],
         box: [{ uid: "mon-3", national: 1, level: 5, pc: 0 }],
       },
     }, letterTokenB);
@@ -681,9 +681,18 @@ try {
     gameWsB.send(JSON.stringify({ t: "pc", id: "pc-3", op: "stow", item: "pokeBall", n: 1 }));
     gameWsB.send(JSON.stringify({ t: "pc", id: "pc-4", op: "unstow", item: "pokeBall", n: 1 }));
     gameWsB.send(JSON.stringify({ t: "pc", id: "pc-5", op: "move", moves: [{ uid: "mon-2", to: "gone" }] }));
+    gameWsB.send(JSON.stringify({ t: "mart", op: "visit", mart: "viridian-poke-mart", ask: 41 }));
     gameWsB.send(JSON.stringify({ t: "mart", op: "buy", item: "pokeBall", n: 2, ask: 42 }));
     gameWsB.send(JSON.stringify({ t: "mart", op: "buy", item: "pokeBall", n: 999, ask: 43 }));
+    gameWsB.send(JSON.stringify({ t: "mart", op: "sell", item: "pokeBall", n: 1, ask: 44 }));
+    gameWsB.send(JSON.stringify({ t: "mart", op: "buy", mart: "viridian-poke-mart", item: "vendorPermit", n: 1, ask: 45 }));
+    gameWsB.send(JSON.stringify({ t: "mart", op: "buy", mart: "viridian-poke-mart", item: "pokeBall", n: 10, ask: 46 }));
+    gameWsB.send(JSON.stringify({ t: "mart", op: "buy", mart: "viridian-poke-mart", item: "maxRevive", n: 1, ask: 47 }));
+    gameWsB.send(JSON.stringify({ t: "mart", op: "visit", mart: "viridian-poke-mart", ask: 48 }));
+    gameWsB.send(JSON.stringify({ t: "errand", op: "start", quest: "oaks-parcel" }));
+    gameWsB.send(JSON.stringify({ t: "marks", add: [["open.kanto.trough-pump", 0]] }));
     gameWsB.send(JSON.stringify({ t: "cross", to: "world:cave-secret-bases" }));
+    gameWsB.send(JSON.stringify({ t: "fa", c: [[9, 0, 14, 0, 1]] }));
     await new Promise((r) => setTimeout(r, 150));
     const syncMsgs = gameMsgs.slice(beforePcLen);
     assert.ok(syncMsgs.some((m) => m.t === "settled" && m.why === "pc hold" && m.delta?.mons?.[0]?.item === "oranBerry" && m.delta?.items?.oranBerry === -1));
@@ -691,14 +700,31 @@ try {
     assert.ok(syncMsgs.some((m) => m.t === "settled" && m.why === "pc stow" && m.delta?.pc?.pokeBall === 1 && m.delta?.items?.pokeBall === -1));
     assert.ok(syncMsgs.some((m) => m.t === "settled" && m.why === "pc unstow" && m.delta?.pc?.pokeBall === -1 && m.delta?.items?.pokeBall === 1));
     assert.ok(syncMsgs.some((m) => m.t === "settled" && m.why === "pc move" && m.delta?.moves?.[0]?.to === "gone" && m.delta?.items?.oranBerry === 1));
-    assert.ok(syncMsgs.some((m) => m.t === "mart" && m.op === "bought" && m.ask === 42 && m.money === 200));
+    assert.ok(syncMsgs.some((m) => m.t === "mart" && m.op === "seen" && m.ask === 41 && Array.isArray(m.permit) && m.permit[0] === "Viridian City" && m.permit[1] === 5000 && m.patrons?.town === "Viridian City"));
+    assert.ok(syncMsgs.some((m) => m.t === "mart" && m.op === "bought" && m.ask === 42 && m.money === -200 && Array.isArray(m.gifts)));
+    assert.ok(syncMsgs.some((m) => m.t === "mart" && m.op === "sold" && m.ask === 44 && m.money === 50 && Array.isArray(m.gifts)));
+    assert.ok(syncMsgs.some((m) => m.t === "mart" && m.op === "bought" && m.ask === 45 && m.item === "vendorPermit" && m.money === -5000));
+    assert.ok(syncMsgs.some((m) => m.t === "settled" && m.why === "bought Vendor Permit" && Array.isArray(m.delta?.permitWait) && m.delta.permitWait[0] === "world:kanto|Viridian City"));
+    assert.ok(syncMsgs.some((m) => m.t === "mart" && m.op === "bought" && m.ask === 46 && m.item === "pokeBall" && m.money === -1000 && m.gifts?.[0]?.[0] === "premierBall" && m.gifts?.[0]?.[1] === 1));
+    assert.ok(syncMsgs.some((m) => m.t === "mart" && m.op === "bought" && m.ask === 47 && m.item === "maxRevive" && m.money === -4000));
+    assert.ok(syncMsgs.some((m) => m.t === "mart" && m.op === "seen" && m.ask === 48 && m.permit?.[5] === 1));
     assert.ok(syncMsgs.some((m) => m.t === "mart" && m.op === "no" && m.why === "money" && m.ask === 43));
+    assert.ok(syncMsgs.some((m) => m.t === "errand" && m.op === "done" && m.of === "start" && m.quest === "oaks-parcel" && typeof m.since === "number"));
     assert.ok(syncMsgs.some((m) => m.t === "hand" && m.to === "world:cave-secret-bases"));
+    assert.ok(syncMsgs.some((m) => m.t === "y" && m.a === 9));
+    assert.ok(syncMsgs.some((m) => m.t === "settled" && m.why === "a fight" && m.delta?.mons?.some((x) => x.uid === "mon-1" && x.hp === 1 && x.status === 0 && x.injuries === 0)));
+    assert.ok(syncMsgs.some((m) => m.t === "held" && m.h?.[0]?.uid === "mon-1" && m.h?.[0]?.hp === 1));
     const syncedSave = await request(`/api/save?char=${letterCharB.body.id}`, "GET", undefined, letterTokenB);
-    assert.equal(syncedSave.body.data.progress.money, 800);
+    assert.equal(syncedSave.body.data.progress.money, 9850);
     assert.equal(syncedSave.body.data.bag.oranBerry, 2);
-    assert.equal(syncedSave.body.data.bag.pokeBall, 3);
+    assert.equal(syncedSave.body.data.bag.pokeBall, 12);
+    assert.equal(syncedSave.body.data.bag.premierBall, 1);
+    assert.equal(syncedSave.body.data.bag.maxRevive, 1);
+    assert.deepEqual(syncedSave.body.data.progress.market.permitWait["world:kanto|Viridian City"], [0]);
     assert.equal(syncedSave.body.data.party[0].nick, "Blaze");
+    assert.equal(syncedSave.body.data.party[0].hp, 1);
+    assert.equal(syncedSave.body.data.party[0].status, 0);
+    assert.equal(syncedSave.body.data.party[0].injuries, 0);
 
     presB.close();
     gameWsB.close();

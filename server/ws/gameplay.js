@@ -7,6 +7,7 @@ import { broadcastToRoom, findActiveParty, broadcastPartyState } from "../rooms.
 import { normalizeFrameTs } from "./movement.js";
 import { getMissionDef, setTrainerDefeatHook } from "./battle.js";
 import { handleContestMessage, handleRaidMessage, handleBossMessage, releaseHeldContest } from "./minigames.js";
+import { syncPartyHost } from "./party-host.js";
 
 setTrainerDefeatHook((ctx, npcKey, result) => {
   if (result === "won" && npcKey.includes("kanto-gardenia-debut:crash-grunt")) {
@@ -506,14 +507,27 @@ function processGameplay(ctx, message) {
             regMap.set(flag, { ms, expireAt: ms > 0 ? Date.now() + ms : 0 });
             addTuples.push([flag, ms]);
           }
-        } else if (type === "marks" && Array.isArray(message.f)) {
-          for (const item of message.f) {
+        } else if (type === "marks") {
+          const items = Array.isArray(message.add)
+            ? message.add
+            : (Array.isArray(message.f) ? message.f : []);
+          for (const item of items) {
             const flag = typeof item === "string" ? item : (Array.isArray(item) ? item[0] : item?.f);
             const ms = typeof item === "object" && !Array.isArray(item) ? (item?.ms || 0) : (Array.isArray(item) ? (item[1] || 0) : 0);
             if (flag) {
               markSet.add(flag);
               regMap.set(flag, { ms, expireAt: ms > 0 ? Date.now() + ms : 0 });
               addTuples.push([flag, ms]);
+            }
+          }
+          if (Array.isArray(message.del)) {
+            for (const item of message.del) {
+              const flag = typeof item === "string" ? item : item?.[0];
+              if (flag) {
+                markSet.delete(flag);
+                regMap.delete(flag);
+                delFlags.push(flag);
+              }
             }
           }
         }
@@ -698,9 +712,45 @@ function processGameplay(ctx, message) {
       if (type === "fa") {
         if (Array.isArray(message.c)) {
           let maxSeq = 0;
+          let hasHealAction = false;
           for (const frame of message.c) {
-            if (Array.isArray(frame) && typeof frame[0] === "number" && frame[0] > maxSeq) {
-              maxSeq = frame[0];
+            if (Array.isArray(frame)) {
+              if (typeof frame[0] === "number" && frame[0] > maxSeq) {
+                maxSeq = frame[0];
+              }
+              if (frame[2] === 14) {
+                hasHealAction = true;
+              }
+            }
+          }
+          if (hasHealAction) {
+            const saveKey = `${charId}:MAIN`;
+            const save = saves.get(saveKey);
+            if (save?.data && Array.isArray(save.data.party)) {
+              const healedMons = [];
+              for (const mon of save.data.party) {
+                if (!mon || typeof mon !== "object" || mon.egg) continue;
+                mon.hp = 1;
+                mon.status = 0;
+                mon.injuries = 0;
+                if (mon.uid) {
+                  healedMons.push({ uid: mon.uid, hp: 1, status: 0, injuries: 0 });
+                }
+              }
+              save.rev = (save.rev ?? 0) + 1;
+              save.savedAt = Date.now();
+              saveMap("saves", saves);
+              if (healedMons.length > 0) {
+                ws.send(JSON.stringify({
+                  t: "settled",
+                  id: `heal-${crypto.randomBytes(6).toString("hex")}`,
+                  why: "a fight",
+                  delta: { mons: healedMons },
+                  rev: save.rev,
+                  quiet: true,
+                }));
+                ws.send(JSON.stringify({ t: "held", h: save.data.party }));
+              }
             }
           }
           if (maxSeq > 0) {
@@ -1446,6 +1496,7 @@ if (type === "road" || type === "exhibit") {
             if (Array.isArray(message.a)) mem.at = [message.a[0], message.a[2] ?? message.a[1]];
           }
           broadcastPartyState(pty);
+          syncPartyHost(pty, { room, reason: "place-change" });
         }
         for (const [otherId, other] of room) {
           if (otherId !== id && other.char && other.ws.readyState === WebSocket.OPEN) {

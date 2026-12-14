@@ -83,7 +83,7 @@ async function main() {
     );
     assert.strictEqual(buyReply.ok, true);
     assert.strictEqual(buyReply.op, "bought");
-    assert.strictEqual(buyReply.money, 500); // pokeBall canonical price is 100 * 5 = 500
+    assert.strictEqual(buyReply.money, -500); // pokeBall canonical price is 100 * 5 = 500 (-totalPrice)
     assert.strictEqual(buySettle.delta.money, -500);
     assert.strictEqual(buySettle.delta.items.pokeBall, 5);
 

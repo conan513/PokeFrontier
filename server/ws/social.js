@@ -4,6 +4,7 @@ import { friends, activeDuels, pendingDuels, activeParties, pendingPartyInvites,
 import { findActiveDuel, findActiveParty, broadcastPartyState, findActiveTrade, broadcastToRoom } from "../rooms.js";
 import { recordClassDuelOutcome } from "./battle.js";
 import { handleHomeMessage } from "./homes.js";
+import { syncPartyHost } from "./party-host.js";
 
 function sanitizeDuelMods(value) {
   if (value === undefined || value === null) return {};
@@ -260,11 +261,12 @@ function processSocial(ctx, message) {
               region: currentRegion,
               ad: message.ad ?? null,
               members: [
-                { id, charId: char.id, name: char.name, user: account.username, place: currentRegion, ws },
+                { id, charId: char.id, name: char.name, user: account.username, place: room.get(id)?.place || currentRegion, ws },
               ],
             };
             activeParties.set(partyId, pty);
             broadcastPartyState(pty);
+            syncPartyHost(pty, { room, reason: "party-sign" });
           } else if (pty.leader === id) {
             pty.ad = message.ad ?? null;
             broadcastPartyState(pty);
@@ -294,9 +296,10 @@ function processSocial(ctx, message) {
             ws.send(JSON.stringify({ t: "sys", text: "That party is full." }));
             return;
           }
-          const member = { id, charId: char.id, name: char.name, user: account.username, place: currentRegion, ws };
+          const member = { id, charId: char.id, name: char.name, user: account.username, place: room.get(id)?.place || currentRegion, ws };
           pty.members.push(member);
           broadcastPartyState(pty);
+          syncPartyHost(pty, { room, reason: "party-join" });
           return;
         }
         if (message.op === "invite") {
@@ -336,19 +339,21 @@ function processSocial(ctx, message) {
                 ...(invite.ad ? { ad: invite.ad } : {}),
                 members: [
                   { id: invite.from, charId: leader.char.id, name: leader.char.name, user: leader.char.user, place: leader.place || currentRegion, ws: leader.ws },
-                  { id, charId: char.id, name: char.name, user: account.username, place: currentRegion, ws },
+                  { id, charId: char.id, name: char.name, user: account.username, place: room.get(id)?.place || currentRegion, ws },
                 ],
               };
               activeParties.set(partyId, pty);
             } else {
               if (!pty.members.some(m => m.id === id)) {
-                const member = { id, charId: char.id, name: char.name, user: account.username, place: currentRegion, ws };
+                const member = { id, charId: char.id, name: char.name, user: account.username, place: room.get(id)?.place || currentRegion, ws };
                 pty.members.push(member);
                 broadcastPartyState(pty);
+                syncPartyHost(pty, { room, reason: "party-answer" });
                 return;
               }
             }
             broadcastPartyState(pty);
+            syncPartyHost(pty, { room, reason: "party-answer" });
           }
           return;
         }
@@ -389,13 +394,22 @@ function processSocial(ctx, message) {
         if (message.op === "leave") {
           const pty = findActiveParty(id);
           if (pty) {
+            const wasLeader = pty.leader === id;
             pty.members = pty.members.filter(m => m.id !== id);
             ws.send(JSON.stringify({ t: "party", op: "state", leader: null, members: [] }));
             if (pty.members.length === 0) {
               activeParties.delete(pty.id);
+              syncPartyHost(null, { room, reason: "party-leave", oldLeaderLeft: wasLeader, removedIds: [id] });
             } else {
-              if (pty.leader === id) pty.leader = pty.members[0].id;
+              if (wasLeader) pty.leader = pty.members[0].id;
               broadcastPartyState(pty);
+              syncPartyHost(pty, {
+                room,
+                reason: "party-leave",
+                oldLeaderLeft: wasLeader,
+                oldLeaderId: wasLeader ? id : null,
+                removedIds: [id],
+              });
             }
           }
           return;
@@ -411,6 +425,7 @@ function processSocial(ctx, message) {
                 target.ws.send(JSON.stringify({ t: "party", op: "state", leader: null, members: [] }));
               }
               broadcastPartyState(pty);
+              syncPartyHost(pty, { room, reason: "party-kick", removedIds: [target.id] });
             }
           }
           return;

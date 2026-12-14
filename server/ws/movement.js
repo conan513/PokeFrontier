@@ -5,6 +5,7 @@ import { getWeather } from "../utils.js";
 import { getRegionMarks, getActiveDigSites, getActiveRegionPiles, getRegionFarmCrops } from "../dig.js";
 import { processBossClaims } from "./minigames.js";
 import { sendRoomHomeState } from "./homes.js";
+import { syncPartyHost } from "./party-host.js";
 
 function wornTitleFor(charId) {
   return charQuests.get(charId)?.wornTitle ?? null;
@@ -105,6 +106,12 @@ export function handleMovement(ctx, message) {
         }
         if (message.a) player.lastA = message.a;
         if (message.m) player.lastM = message.m;
+      }
+      const myPty = findActiveParty(id);
+      if (myPty) {
+        const mem = myPty.members.find((m) => m.id === id);
+        if (mem) mem.place = myPlace;
+        syncPartyHost(myPty, { room, reason: "join" });
       }
       const rosterUpdate = {
         t: "roster",

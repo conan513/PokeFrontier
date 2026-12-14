@@ -14,6 +14,7 @@ import { getClientBuildInfo } from "../routes/world.js";
 import { root } from "../config.js";
 import { isMaintenanceActive } from "../maintenance-mode.js";
 import { consumeJoinTicket } from "../join-tickets.js";
+import { syncPartyHost } from "./party-host.js";
 
 let nextPlayerId = 1;
 const lineQueues = new Map();
@@ -484,12 +485,21 @@ export function setupWebSocket(server, wss) {
       }
       const activePty = findActiveParty(id);
       if (activePty) {
+        const wasLeader = activePty.leader === id;
         activePty.members = activePty.members.filter(m => m.id !== id);
         if (activePty.members.length === 0) {
           activeParties.delete(activePty.id);
+          syncPartyHost(null, { room, reason: "disconnect", oldLeaderLeft: wasLeader, removedIds: [id] });
         } else {
-          if (activePty.leader === id) activePty.leader = activePty.members[0].id;
+          if (wasLeader) activePty.leader = activePty.members[0].id;
           broadcastPartyState(activePty);
+          syncPartyHost(activePty, {
+            room,
+            reason: "disconnect",
+            oldLeaderLeft: wasLeader,
+            oldLeaderId: wasLeader ? id : null,
+            removedIds: [id],
+          });
         }
       }
       // Release any active NPC / trainer battle locks held by this connection

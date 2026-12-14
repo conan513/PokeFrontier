@@ -7,6 +7,7 @@ import { handleEconomy } from "./economy.js";
 import { handleSocial } from "./social.js";
 import { handleBattle } from "./battle.js";
 import { handleGameplay } from "./gameplay.js";
+import { handlePartyHostMessage } from "./party-host.js";
 
 export function updatePersistentState(ctx, message) {
   const type = message.t;
@@ -54,6 +55,7 @@ export function handleWebSocketMessage(ctx, message) {
     return;
   }
   if (type === "wild" || type === "wd" || type === "wilds") return;
+  if (handlePartyHostMessage(ctx, message)) return;
   if (type === "tr") {
     ws.send(JSON.stringify({ t: "tr", n: message.n, later: true }));
     return;

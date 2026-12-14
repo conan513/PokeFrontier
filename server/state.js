@@ -141,6 +141,25 @@ try {
   if (fs.existsSync(itemSaleFile)) {
     itemSaleData = JSON.parse(fs.readFileSync(itemSaleFile, "utf8"));
   }
+  const namesBundleFile = new URL("../assets/names.js", import.meta.url);
+  if (fs.existsSync(namesBundleFile)) {
+    const namesSrc = fs.readFileSync(namesBundleFile, "utf8");
+    const itemsEnd = namesSrc.indexOf(".items,ace=");
+    const itemsStart = itemsEnd > 0 ? namesSrc.lastIndexOf("JSON.parse(`", itemsEnd) : -1;
+    if (itemsStart >= 0 && itemsEnd > itemsStart + 15) {
+      const liveItems = JSON.parse(namesSrc.slice(itemsStart + 12, itemsEnd - 3));
+      for (const [itemId, def] of Object.entries(liveItems)) {
+        if (!def || typeof def !== "object") continue;
+        const prev = itemSaleData[itemId] && typeof itemSaleData[itemId] === "object" ? itemSaleData[itemId] : {};
+        itemSaleData[itemId] = {
+          ...prev,
+          pocket: def.pocket ?? prev.pocket,
+          bag: def.bag ?? prev.bag,
+          ...(typeof def.price === "number" ? { price: def.price } : {}),
+        };
+      }
+    }
+  }
 } catch { }
 
 export let gameCornerData = {};

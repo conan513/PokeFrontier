@@ -1257,7 +1257,7 @@ function processBattle(ctx, message) {
     ws.send(JSON.stringify({
       t: "errand",
       ok: true,
-      op: message.op,
+      op: "done",
       of: message.op || "step",
       ...(message.quest !== undefined ? { quest: message.quest, since: now } : {}),
       ...(message.step !== undefined ? { step: message.step } : {}),
