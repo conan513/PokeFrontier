@@ -13,6 +13,7 @@ data/*.sqlite
 data/*.sqlite-*
 data/backups/
 data/*.json
+data/world-edits-upstream/
 !data/gamecorner-prizes.json
 !data/item-sale.json
 !data/wardrobe.json

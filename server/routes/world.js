@@ -1,6 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
+import { promisify } from "node:util";
+import { gunzip } from "node:zlib";
 import { root, dataDir } from "../config.js";
 import { rooms, users, saves, worldEdits, safetyRules, userBlocks, letters, worldEvents, stalls, reports, matchmakingQueue, sbases, plazaState, tales, boards, saveMap, sqlite, worldWarmStatus, characters, inflightAssets, friends, guilds, economy, activeParties, tourneys, charQuests, mailQueue } from "../state.js";
 import { json, auth, calendarEvents, setWeather, isStaff, extractBadgeIds } from "../utils.js";
@@ -192,6 +194,190 @@ function expireStalls(place) {
 }
 
 let cachedBuildInfo = null;
+const WORLD_EDITS_UPSTREAM_URL = "https://api.pokem.onl/api/world/edits";
+const WORLD_EDIT_CACHE_DIR = path.join(dataDir, "world-edits-upstream");
+const WORLD_EDIT_CACHE_MANIFEST = path.join(WORLD_EDIT_CACHE_DIR, "manifest.json");
+const WORLD_EDIT_STAMPS_TTL_MS = 60_000;
+const WORLD_EDIT_RESPONSE_CACHE_MAX_BYTES = 64 * 1024 * 1024;
+const gunzipAsync = promisify(gunzip);
+const worldEditResponseCache = new Map();
+let worldEditResponseCacheBytes = 0;
+let cachedOfficialWorldEditStamps = null;
+let cachedOfficialWorldEditStampsAt = 0;
+let officialWorldEditStampsRequest = null;
+let cachedWorldEditManifest = null;
+let cachedWorldEditManifestSignature = null;
+
+function isOfficialWorldEditRegion(region) {
+  return /^world-[a-z0-9][a-z0-9-]*$/i.test(region);
+}
+
+function normalizeRegionEdits(raw) {
+  if (Array.isArray(raw)) return { at: 0, rows: [] };
+  if (raw && typeof raw === "object") {
+    return { at: Number(raw.at) || 0, rows: Array.isArray(raw.rows) ? raw.rows : [] };
+  }
+  return { at: 0, rows: [] };
+}
+
+function getWorldEditCacheManifest() {
+  try {
+    const stat = fs.statSync(WORLD_EDIT_CACHE_MANIFEST);
+    const signature = `${stat.ino}:${stat.mtimeMs}:${stat.size}`;
+    if (cachedWorldEditManifest && cachedWorldEditManifestSignature === signature) {
+      return cachedWorldEditManifest;
+    }
+    const manifest = JSON.parse(fs.readFileSync(WORLD_EDIT_CACHE_MANIFEST, "utf8"));
+    if (manifest?.version !== 1
+      || !manifest.stamps || typeof manifest.stamps !== "object" || Array.isArray(manifest.stamps)
+      || !manifest.regions || typeof manifest.regions !== "object" || Array.isArray(manifest.regions)) {
+      throw new Error("world-edit cache manifest has an invalid shape");
+    }
+    cachedWorldEditManifest = manifest;
+    cachedWorldEditManifestSignature = signature;
+    return manifest;
+  } catch (error) {
+    if (error.code === "ENOENT") return null;
+    throw error;
+  }
+}
+
+function cachedWorldEditStamps() {
+  const manifest = getWorldEditCacheManifest();
+  if (!manifest) return null;
+  const stamps = new Map();
+  for (const [region, value] of Object.entries(manifest.stamps)) {
+    const stamp = Number(value);
+    if (isOfficialWorldEditRegion(region) && Number.isSafeInteger(stamp) && stamp >= 0) {
+      stamps.set(region, stamp);
+    }
+  }
+  return stamps;
+}
+
+async function loadCachedOfficialWorldEdits(region, stamp) {
+  const manifest = getWorldEditCacheManifest();
+  const manifestStamp = Number(manifest?.stamps[region]);
+  if (!manifest || !Number.isSafeInteger(manifestStamp) || manifestStamp < stamp) return null;
+  const record = manifest.regions[region];
+  const recordStamp = Number(record?.stamp);
+  if (!record || !Number.isSafeInteger(recordStamp) || recordStamp < stamp || typeof record.sha256 !== "string") {
+    return null;
+  }
+
+  const legacyFileName = `${region}.${recordStamp}.${record.sha256}.json.gz`;
+  if (!/^[a-f0-9]{64}$/i.test(record.sha256)
+    || (record.file !== `${region}.json.gz` && record.file !== legacyFileName)) {
+    throw new Error(`cached world edits manifest has an invalid file for ${region}`);
+  }
+  const file = path.join(WORLD_EDIT_CACHE_DIR, record.file);
+  const compressed = await fs.promises.readFile(file);
+  if (crypto.createHash("sha256").update(compressed).digest("hex") !== record.sha256) {
+    throw new Error(`cached world edits checksum mismatch for ${region}`);
+  }
+  const decoded = await gunzipAsync(compressed);
+  const payload = JSON.parse(decoded.toString("utf8"));
+  if (!Array.isArray(payload?.rows) || !Number.isSafeInteger(Number(payload.at))) {
+    throw new Error(`cached world edits have an invalid shape for ${region}`);
+  }
+  return payload;
+}
+
+async function getOfficialWorldEditStamps() {
+  if (cachedOfficialWorldEditStamps
+    && Date.now() - cachedOfficialWorldEditStampsAt < WORLD_EDIT_STAMPS_TTL_MS) {
+    return cachedOfficialWorldEditStamps;
+  }
+  if (officialWorldEditStampsRequest) return officialWorldEditStampsRequest;
+
+  officialWorldEditStampsRequest = (async () => {
+    const response = await fetch(`${WORLD_EDITS_UPSTREAM_URL}?stamps`, {
+      headers: { accept: "application/json", "user-agent": "Mozilla/5.0" },
+      signal: AbortSignal.timeout(30_000),
+    });
+    if (!response.ok) throw new Error(`official stamps returned HTTP ${response.status}`);
+    const payload = await response.json();
+    if (!payload?.stamps || typeof payload.stamps !== "object" || Array.isArray(payload.stamps)) {
+      throw new Error("official stamps response has an invalid shape");
+    }
+
+    const stamps = new Map();
+    for (const [region, value] of Object.entries(payload.stamps)) {
+      const stamp = Number(value);
+      if (isOfficialWorldEditRegion(region) && Number.isSafeInteger(stamp) && stamp >= 0) {
+        stamps.set(region, stamp);
+      }
+    }
+    cachedOfficialWorldEditStamps = stamps;
+    cachedOfficialWorldEditStampsAt = Date.now();
+    return stamps;
+  })().catch((error) => {
+    try {
+      const localStamps = cachedWorldEditStamps();
+      if (localStamps?.size) {
+        cachedOfficialWorldEditStamps = localStamps;
+        cachedOfficialWorldEditStampsAt = Date.now();
+        console.warn(`[WORLD EDITS] using downloaded stamps: ${error.message}`);
+        return localStamps;
+      }
+    } catch (cacheError) {
+      console.error(`[WORLD EDITS] downloaded stamp cache is invalid: ${cacheError.message}`);
+    }
+    if (cachedOfficialWorldEditStamps) {
+      console.warn(`[WORLD EDITS] using stale official stamps: ${error.message}`);
+      return cachedOfficialWorldEditStamps;
+    }
+    throw error;
+  }).finally(() => {
+    officialWorldEditStampsRequest = null;
+  });
+  return officialWorldEditStampsRequest;
+}
+
+function getCachedWorldEditResponse(key) {
+  const cached = worldEditResponseCache.get(key);
+  if (!cached) return null;
+  worldEditResponseCache.delete(key);
+  worldEditResponseCache.set(key, cached);
+  return cached;
+}
+
+function cacheWorldEditResponse(key, region, body) {
+  const size = Buffer.byteLength(body);
+  if (size > WORLD_EDIT_RESPONSE_CACHE_MAX_BYTES) return;
+  const previous = worldEditResponseCache.get(key);
+  if (previous) {
+    worldEditResponseCache.delete(key);
+    worldEditResponseCacheBytes -= previous.size;
+  }
+  while (worldEditResponseCacheBytes + size > WORLD_EDIT_RESPONSE_CACHE_MAX_BYTES) {
+    const [oldestKey, oldest] = worldEditResponseCache.entries().next().value ?? [];
+    if (!oldestKey) break;
+    worldEditResponseCache.delete(oldestKey);
+    worldEditResponseCacheBytes -= oldest.size;
+  }
+  worldEditResponseCache.set(key, { region, body, size });
+  worldEditResponseCacheBytes += size;
+}
+
+function invalidateWorldEditResponseCache(region) {
+  for (const [key, cached] of worldEditResponseCache) {
+    if (cached.region !== region) continue;
+    worldEditResponseCache.delete(key);
+    worldEditResponseCacheBytes -= cached.size;
+  }
+}
+
+function worldEditLayerSet(value) {
+  const layers = String(value ?? "").trim();
+  return layers
+    ? new Set((layers.includes(",") ? layers.split(",") : [...layers]).map((part) => part.trim()).filter(Boolean))
+    : null;
+}
+
+function worldEditRowKey(row) {
+  return `${row[0]}|${row[1]}`;
+}
 
 function uniqueProgressCount(value) {
   const entries = Array.isArray(value)
@@ -736,44 +922,115 @@ export function getClientBuildInfo() {
       return;
     }
 
-    const normalizeRegionEdits = (raw) => {
-      if (Array.isArray(raw)) return { at: 0, rows: [] };
-      if (raw && typeof raw === "object") {
-        return { at: Number(raw.at) || 0, rows: Array.isArray(raw.rows) ? raw.rows : [] };
-      }
-      return { at: 0, rows: [] };
-    };
-
     if (url.pathname === "/api/world/edits") {
       const region = url.searchParams.get("region") ?? "";
       if (req.method === "GET") {
         if (url.searchParams.has("stamps")) {
-          const stamps = {};
+          let stamps;
+          try {
+            stamps = Object.fromEntries(await getOfficialWorldEditStamps());
+          } catch (error) {
+            console.error(`[WORLD EDITS] could not load official stamps: ${error.message}`);
+            json(res, 502, { error: "world edit stamps unavailable" });
+            return;
+          }
           for (const [reg, raw] of worldEdits.entries()) {
-            stamps[reg] = normalizeRegionEdits(raw).at;
+            stamps[reg] = Math.max(Number(stamps[reg] ?? 0), normalizeRegionEdits(raw).at);
           }
           json(res, 200, { ok: true, stamps });
           return;
         }
         if (!region) {
-          const regions = [...worldEdits.keys()].map((reg) => ({ region: reg }));
-          json(res, 200, { ok: true, regions });
+          let officialStamps;
+          try {
+            officialStamps = await getOfficialWorldEditStamps();
+          } catch (error) {
+            console.error(`[WORLD EDITS] could not load official region list: ${error.message}`);
+            json(res, 502, { error: "world edit regions unavailable" });
+            return;
+          }
+          const regions = new Set([...officialStamps.keys(), ...worldEdits.keys()]);
+          json(res, 200, { ok: true, regions: [...regions].sort().map((reg) => ({ region: reg })) });
           return;
         }
-        const { at, rows: allRows } = normalizeRegionEdits(worldEdits.get(region));
+
+        const { at: localAt, rows: localRows } = normalizeRegionEdits(worldEdits.get(region));
+        const layers = url.searchParams.get("layers") ?? "";
+        const layerSet = worldEditLayerSet(layers);
         const since = Number(url.searchParams.get("since") ?? 0);
-        const layersParam = (url.searchParams.get("layers") ?? "").trim();
-        const layerSet = layersParam
-          ? new Set((layersParam.includes(",") ? layersParam.split(",") : [...layersParam]).map((part) => part.trim()).filter(Boolean))
-          : null;
-        const rows = allRows.filter((row) => {
+        const hasSince = Number.isFinite(since) && since > 0;
+        const matchesRequest = (row, at) => {
           if (!Array.isArray(row)) return false;
-          if (Number.isFinite(since) && since > 0 && Number(row[3] ?? at) <= since) return false;
+          if (hasSince && Number(row[3] ?? at) <= since) return false;
           if (layerSet && !layerSet.has(String(row[0] ?? ""))) return false;
           return true;
-        });
+        };
+
+        if (isOfficialWorldEditRegion(region)) {
+          try {
+            const officialStamps = await getOfficialWorldEditStamps();
+            const officialStamp = Number(officialStamps.get(region) ?? 0);
+            if (officialStamp > 0) {
+              const cacheKey = `${region}|${layers}|${hasSince ? since : 0}|${officialStamp}|${localAt}`;
+              let output = !hasSince ? getCachedWorldEditResponse(cacheKey) : null;
+              if (!output) {
+                let payload = null;
+                try {
+                  payload = await loadCachedOfficialWorldEdits(region, officialStamp);
+                } catch (error) {
+                  console.error(`[WORLD EDITS] downloaded cache unavailable for ${region}: ${error.message}`);
+                }
+                if (!payload) {
+                  const upstreamUrl = new URL(WORLD_EDITS_UPSTREAM_URL);
+                  upstreamUrl.searchParams.set("region", region);
+                  if (layers.trim()) upstreamUrl.searchParams.set("layers", layers.trim());
+                  if (hasSince) upstreamUrl.searchParams.set("since", String(since));
+                  const response = await fetch(upstreamUrl, {
+                    headers: { accept: "application/json", "user-agent": "Mozilla/5.0" },
+                    signal: AbortSignal.timeout(hasSince || layers.trim() ? 30_000 : 180_000),
+                  });
+                  if (!response.ok) throw new Error(`official edits returned HTTP ${response.status}`);
+                  payload = await response.json();
+                  if (!Array.isArray(payload?.rows) || !Number.isSafeInteger(Number(payload.at))) {
+                    throw new Error("official edits response has an invalid shape");
+                  }
+                }
+
+                const officialAt = Number(payload.at);
+                const mergedRows = new Map(
+                  payload.rows
+                    .filter((row) => matchesRequest(row, officialAt))
+                    .map((row) => [worldEditRowKey(row), row]),
+                );
+                for (const row of localRows) {
+                  if (matchesRequest(row, localAt)) mergedRows.set(worldEditRowKey(row), row);
+                }
+                output = JSON.stringify({
+                  at: Math.max(officialAt, localAt),
+                  finished: true,
+                  region,
+                  rows: [...mergedRows.values()],
+                });
+                if (!hasSince) cacheWorldEditResponse(cacheKey, region, output);
+              }
+              res.writeHead(200, { "content-type": "application/x-ndjson", "cache-control": "no-store" });
+              res.end(`${output}\n`);
+              return;
+            }
+          } catch (error) {
+            if (localRows.length > 0) {
+              console.warn(`[WORLD EDITS] serving local-only rows for ${region}; upstream unavailable: ${error.message}`);
+            } else {
+              console.error(`[WORLD EDITS] could not load ${region}: ${error.message}`);
+              json(res, 502, { error: "world edits unavailable", region });
+              return;
+            }
+          }
+        }
+
+        const rows = localRows.filter((row) => matchesRequest(row, localAt));
         res.writeHead(200, { "content-type": "application/x-ndjson", "cache-control": "no-store" });
-        res.end(`${JSON.stringify({ at, finished: true, region, rows })}\n`);
+        res.end(`${JSON.stringify({ at: localAt, finished: true, region, rows })}\n`);
         return;
       }
       if (req.method === "PUT") {
@@ -793,6 +1050,7 @@ export function getClientBuildInfo() {
         }
         worldEdits.set(targetRegion, { at, rows: [...merged.values()] });
         saveMap("world-edits", worldEdits);
+        invalidateWorldEditResponseCache(targetRegion);
         json(res, 200, { ok: true, at, regions: [{ region: targetRegion }] });
         return;
       }

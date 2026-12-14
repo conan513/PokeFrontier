@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
+import crypto from "node:crypto";
 import fs from "node:fs";
 import http from "node:http";
 import os from "node:os";
 import path from "node:path";
+import { gzipSync } from "node:zlib";
 import { fileURLToPath } from "node:url";
 
 const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "pokefrontier-api-contract-"));
@@ -327,16 +329,92 @@ try {
   assert.equal(removed.status, 200);
   assert.equal((await request(`/api/characters/${charId}/restore`, "POST", {}, token)).status, 200);
 
-  await request("/api/world/edits?region=contract-region", "PUT", { region: "contract-region", rows: [["s", 1, "a"], ["f", 2, "b"], ["r", 3, "c"]] }, token);
-  const editsFilteredResp = await fetch(`${origin}/api/world/edits?region=contract-region&layers=sr`);
-  assert.equal(editsFilteredResp.status, 200);
-  const editsFiltered = JSON.parse((await editsFilteredResp.text()).trim().split("\n")[0]);
-  assert.deepEqual(editsFiltered.rows.map((r) => r[0]).sort(), ["r", "s"]);
-  const stampsResp = await request("/api/world/edits?stamps");
-  assert.equal(stampsResp.status, 200);
-  assert.ok(stampsResp.body.stamps["contract-region"] > 0);
-  const regionsResp = await request("/api/world/edits");
-  assert.ok(regionsResp.body.regions.some((r) => r.region === "contract-region"));
+  const nativeFetch = globalThis.fetch;
+  let pewterFetches = 0;
+  let downloadedRegionFetches = 0;
+  const worldEditCacheDir = path.join(tempDir, "data", "world-edits-upstream");
+  fs.mkdirSync(worldEditCacheDir, { recursive: true });
+  const downloadedPayload = {
+    at: 200,
+    rows: [["s", 4, "downloaded", 200], ["f", 5, "downloaded", 200]],
+  };
+  const downloadedBytes = gzipSync(Buffer.from(JSON.stringify(downloadedPayload)));
+  const downloadedSha256 = crypto.createHash("sha256").update(downloadedBytes).digest("hex");
+  const downloadedFile = "world-cache.json.gz";
+  fs.writeFileSync(path.join(worldEditCacheDir, downloadedFile), downloadedBytes);
+  fs.writeFileSync(path.join(worldEditCacheDir, "manifest.json"), JSON.stringify({
+    version: 1,
+    stamps: { "world-cache": 200 },
+    regions: {
+      "world-cache": {
+        file: downloadedFile,
+        stamp: 200,
+        compressedBytes: downloadedBytes.length,
+        sha256: downloadedSha256,
+      },
+    },
+  }));
+  globalThis.fetch = async (input, options) => {
+    const requestUrl = new URL(input instanceof Request ? input.url : input);
+    if (requestUrl.origin === "https://api.pokem.onl" && requestUrl.pathname === "/api/world/edits") {
+      if (requestUrl.searchParams.has("stamps")) {
+        return new Response(JSON.stringify({ stamps: { "world-pewter": 100, "world-cache": 200 } }), {
+          status: 200, headers: { "content-type": "application/json" },
+        });
+      }
+      if (requestUrl.searchParams.get("region") === "world-pewter") {
+        pewterFetches++;
+        return new Response(JSON.stringify({
+          at: 100,
+          rows: [["f", 1, "official", 100], ["s", 2, "official", 100]],
+        }), { status: 200, headers: { "content-type": "application/json" } });
+      }
+      if (requestUrl.searchParams.get("region") === "world-cache") {
+        downloadedRegionFetches++;
+        return new Response(JSON.stringify({ at: 200, rows: [["s", 4, "upstream", 200]] }), {
+          status: 200, headers: { "content-type": "application/json" },
+        });
+      }
+    }
+    return nativeFetch(input, options);
+  };
+  try {
+    await request("/api/world/edits?region=contract-region", "PUT", { region: "contract-region", rows: [["s", 1, "a"], ["f", 2, "b"], ["r", 3, "c"]] }, token);
+    const editsFilteredResp = await fetch(`${origin}/api/world/edits?region=contract-region&layers=sr`);
+    assert.equal(editsFilteredResp.status, 200);
+    const editsFiltered = JSON.parse((await editsFilteredResp.text()).trim().split("\n")[0]);
+    assert.deepEqual(editsFiltered.rows.map((r) => r[0]).sort(), ["r", "s"]);
+
+    await request("/api/world/edits?region=world-pewter", "PUT", {
+      region: "world-pewter", rows: [["f", 1, "local"]],
+    }, token);
+    const pewterResponse = await fetch(`${origin}/api/world/edits?region=world-pewter&layers=sf`);
+    assert.equal(pewterResponse.status, 200);
+    const pewterEdits = JSON.parse((await pewterResponse.text()).trim().split("\n")[0]);
+    assert.deepEqual(pewterEdits.rows.map((row) => row.slice(0, 3)), [
+      ["f", 1, "local"],
+      ["s", 2, "official"],
+    ]);
+    const cachedPewterResponse = await fetch(`${origin}/api/world/edits?region=world-pewter&layers=sf`);
+    assert.equal(cachedPewterResponse.status, 200);
+    assert.equal(pewterFetches, 1, "official edit payload should be cached for repeated local requests");
+
+    const downloadedResponse = await fetch(`${origin}/api/world/edits?region=world-cache&layers=s`);
+    assert.equal(downloadedResponse.status, 200);
+    const downloadedEdits = JSON.parse((await downloadedResponse.text()).trim().split("\n")[0]);
+    assert.deepEqual(downloadedEdits.rows.map((row) => row.slice(0, 3)), [["s", 4, "downloaded"]]);
+    assert.equal(downloadedRegionFetches, 0, "pre-downloaded region edits should be served without an upstream request");
+
+    const stampsResp = await request("/api/world/edits?stamps");
+    assert.equal(stampsResp.status, 200);
+    assert.ok(stampsResp.body.stamps["contract-region"] > 0);
+    assert.ok(stampsResp.body.stamps["world-pewter"] > 100);
+    const regionsResp = await request("/api/world/edits");
+    assert.ok(regionsResp.body.regions.some((r) => r.region === "contract-region"));
+    assert.ok(regionsResp.body.regions.some((r) => r.region === "world-pewter"));
+  } finally {
+    globalThis.fetch = nativeFetch;
+  }
   const backup = await request("/api/staff/map-backups", "POST", { source: "contract-region" }, token);
   assert.equal(backup.status, 200);
   assert.equal((await request("/api/staff/map-backups?source=contract-region", "GET", undefined, token)).body.backups.length, 1);

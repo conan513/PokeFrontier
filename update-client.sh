@@ -11,5 +11,6 @@ npm run test:client-assets
 npm run test:wild-sync-disabled
 npm run test:hu-locale
 npm run test:client-api
+npm run test:world-edits-download
 
 echo "=== Kliens frissítés sikeresen befejeződött! ==="
