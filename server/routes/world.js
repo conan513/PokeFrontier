@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { root, dataDir } from "../config.js";
-import { rooms, users, saves, worldEdits, safetyRules, userBlocks, letters, worldEvents, stalls, reports, matchmakingQueue, sbases, plazaState, tales, boards, saveMap, worldWarmStatus, characters, inflightAssets, friends, guilds, economy, activeParties, tourneys, charQuests, mailQueue } from "../state.js";
+import { rooms, users, saves, worldEdits, safetyRules, userBlocks, letters, worldEvents, stalls, reports, matchmakingQueue, sbases, plazaState, tales, boards, saveMap, sqlite, worldWarmStatus, characters, inflightAssets, friends, guilds, economy, activeParties, tourneys, charQuests, mailQueue } from "../state.js";
 import { json, auth, calendarEvents, setWeather, isStaff, extractBadgeIds } from "../utils.js";
 import { notifyPlayer, broadcastToRoom } from "../rooms.js";
 import { canAccessLocalRomSource } from "../local-rom-access.js";
@@ -19,6 +19,176 @@ function findSocketForChar(charId) {
     }
   }
   return null;
+}
+
+const STALL_LIFETIME_MS = 12 * 60 * 60 * 1000;
+
+function normalizeStallPlace(value) {
+  const place = String(value ?? "").trim().replace(/^world-/, "world:");
+  return /^world:[a-z0-9][a-z0-9-]*$/i.test(place) ? place : null;
+}
+
+function stallListFor(place) {
+  return stalls.get(place) ?? stalls.get(place.replace(":", "-")) ?? [];
+}
+
+function stallOwnerChar(stall) {
+  return String(stall?._ownerChar ?? stall?.ownerChar ?? stall?.char ?? "");
+}
+
+function publicStall(stall) {
+  const ownerChar = stallOwnerChar(stall);
+  const character = characters.get(ownerChar);
+  const {
+    char,
+    _ownerChar,
+    _keeperMon,
+    _escrowed,
+    till,
+    expiresAt,
+    createdAt,
+    ...publicData
+  } = stall;
+  return {
+    ...publicData,
+    owner: stall.owner ?? character?.user ?? "",
+    ownerName: stall.ownerName ?? character?.name ?? "Trainer",
+    ownerChar,
+    keeper: Array.isArray(stall.keeper)
+      ? stall.keeper
+      : [Number(stall.keeper?.national ?? 0), false],
+  };
+}
+
+function persistStallState(nextSaves, nextStalls) {
+  sqlite.db.transaction(() => {
+    sqlite.set("saves", Object.fromEntries(nextSaves));
+    sqlite.set("stalls", Object.fromEntries(nextStalls));
+  })();
+  saves.clear();
+  for (const [key, value] of nextSaves) saves.set(key, value);
+  stalls.clear();
+  for (const [key, value] of nextStalls) stalls.set(key, value);
+}
+
+function mutableSaveBag(data) {
+  if (data.bag && typeof data.bag === "object" && !Array.isArray(data.bag)) return data.bag;
+  if (data.items && typeof data.items === "object" && !Array.isArray(data.items)) return data.items;
+  data.bag = {};
+  return data.bag;
+}
+
+function findSavedMon(data, uid) {
+  if (!uid) return null;
+  for (const field of ["party", "box"]) {
+    const list = Array.isArray(data[field]) ? data[field] : [];
+    const index = list.findIndex((mon) => mon && typeof mon === "object" && mon.uid === uid);
+    if (index >= 0) return { field, list, index, mon: list[index] };
+  }
+  return null;
+}
+
+function removeSavedMon(data, uid) {
+  const found = findSavedMon(data, uid);
+  if (!found) return null;
+  found.list.splice(found.index, 1);
+  return found.mon;
+}
+
+function addSavedMon(data, mon) {
+  if (!mon || typeof mon.uid !== "string" || findSavedMon(data, mon.uid)) return false;
+  data.party = Array.isArray(data.party) ? data.party : [];
+  data.box = Array.isArray(data.box) ? data.box : [];
+  (data.party.length < 6 ? data.party : data.box).push(mon);
+  return true;
+}
+
+function canCreditStallMoney(data, amount) {
+  const balance = Number(data.progress?.money ?? 0);
+  return Number.isSafeInteger(amount) && amount >= 0
+    && Number.isSafeInteger(balance) && balance >= 0
+    && Number.isSafeInteger(balance + amount);
+}
+
+function restoreStallStock(data, stall) {
+  const delta = { items: {}, give: [] };
+  if (stall._escrowed) {
+    for (const lot of Array.isArray(stall.lots) ? stall.lots : []) {
+      if (lot?.mon && addSavedMon(data, lot.mon)) {
+        delta.give.push(lot.mon);
+      } else if (typeof lot?.item === "string" && Number.isSafeInteger(lot.n) && lot.n > 0) {
+        const bag = mutableSaveBag(data);
+        bag[lot.item] = Number(bag[lot.item] ?? 0) + lot.n;
+        delta.items[lot.item] = (delta.items[lot.item] ?? 0) + lot.n;
+      }
+    }
+    if (stall._keeperMon && addSavedMon(data, stall._keeperMon)) {
+      delta.give.push(stall._keeperMon);
+    }
+  }
+  const till = Number(stall.till ?? 0);
+  if (Number.isSafeInteger(till) && till > 0) {
+    data.progress = data.progress && typeof data.progress === "object" ? data.progress : {};
+    data.progress.money = Number(data.progress.money ?? 0) + till;
+    delta.money = till;
+  }
+  if (Object.keys(delta.items).length === 0) delete delta.items;
+  if (delta.give.length === 0) delete delta.give;
+  return delta;
+}
+
+function expireStalls(place) {
+  const current = stallListFor(place);
+  const now = Date.now();
+  const nextSaves = new Map(saves);
+  const active = [];
+  const notifications = [];
+  let changed = false;
+
+  for (const stall of current) {
+    const openedAt = Number(stall.createdAt ?? stall.updatedAt ?? 0);
+    const expiresAt = Number(stall.expiresAt ?? (openedAt ? openedAt + STALL_LIFETIME_MS : 0));
+    const ownerChar = stallOwnerChar(stall);
+    const saveKey = `${ownerChar}:MAIN`;
+    const save = ownerChar && nextSaves.get(saveKey);
+    if (!expiresAt || expiresAt > now || !save?.data || typeof save.data !== "object") {
+      active.push(stall);
+      continue;
+    }
+
+    const data = structuredClone(save.data);
+    if (!canCreditStallMoney(data, Number(stall.till ?? 0))) {
+      active.push(stall);
+      continue;
+    }
+    const delta = restoreStallStock(data, stall);
+    const rev = (save.rev ?? 0) + 1;
+    nextSaves.set(saveKey, { ...save, data, rev, savedAt: now });
+    notifications.push({
+      char: ownerChar,
+      message: {
+        t: "settled",
+        id: `stall_expired_${crypto.randomBytes(10).toString("hex")}`,
+        why: "stall expired",
+        delta,
+        rev,
+        quiet: true,
+      },
+    });
+    changed = true;
+  }
+
+  if (changed) {
+    const nextStalls = new Map(stalls);
+    if (active.length > 0) nextStalls.set(place, active);
+    else nextStalls.delete(place);
+    nextStalls.delete(place.replace(":", "-"));
+    persistStallState(nextSaves, nextStalls);
+    broadcastToRoom(place, { t: "stalls", place, list: active.map(publicStall) });
+    for (const { char, message } of notifications) notifyPlayer(char, message);
+  }
+
+  return active;
 }
 
 let cachedBuildInfo = null;
@@ -814,45 +984,142 @@ export function getClientBuildInfo() {
     }
 
     if (url.pathname === "/api/stalls") {
-      const place = url.searchParams.get("place") ?? "";
-      json(res, 200, { ok: true, place, list: stalls.get(place) ?? [] });
+      const requestedPlace = url.searchParams.get("place") ?? "";
+      const place = normalizeStallPlace(requestedPlace);
+      if (!place) {
+        json(res, 200, { ok: true, place: requestedPlace, list: [] });
+        return;
+      }
+      const list = expireStalls(place);
+      json(res, 200, { ok: true, place, list: list.map(publicStall) });
       return;
     }
 
     if (url.pathname === "/api/stall") {
+      if (req.method !== "POST") {
+        json(res, 405, { ok: false, text: "Stall changes must use POST." });
+        return;
+      }
       const account = auth(req);
       if (!account) { json(res, 401, { reason: "login required" }); return; }
-      const op = body?.op ?? "open";
-      const place = body?.place ?? "world-kanto";
-      const current = stalls.get(place) ?? [];
-      const rev = (body?.rev ?? 0) + 1;
+      const op = String(body?.op ?? "open");
+      const charId = String(body?.char ?? "");
+      const character = characters.get(charId);
+      if (!charId || character?.user !== account.username) {
+        json(res, 403, { ok: false, text: "Wrong character." });
+        return;
+      }
+      const saveKey = `${charId}:MAIN`;
+      let originalSave = saves.get(saveKey);
+      if (!originalSave?.data || typeof originalSave.data !== "object") {
+        json(res, 404, { ok: false, text: "Character save not found." });
+        return;
+      }
 
       if (op === "open") {
-        const charId = body?.char ?? "";
-        const stall = {
-          id: body?.id ?? crypto.randomBytes(6).toString("hex"),
-          char: charId,
-          title: body?.title ?? "Player Stall",
-          place,
-          x: body?.x ?? 0,
-          z: body?.z ?? 0,
-          f: body?.f ?? 0,
-          keeper: body?.keeper ?? null,
-          lots: body?.lots ?? [],
-          till: 0,
-          updatedAt: Date.now(),
-        };
-        const next = [...current.filter((x) => x.char !== stall.char), stall];
-        stalls.set(place, next);
-        saveMap("stalls", stalls);
-        broadcastToRoom(place, { t: "stalls", place, list: next });
+        const place = normalizeStallPlace(body?.place);
+        if (!place) {
+          json(res, 400, { ok: false, text: "Choose a valid world place for the stall." });
+          return;
+        }
+        expireStalls(place);
+        originalSave = saves.get(saveKey);
+        if (!originalSave?.data || typeof originalSave.data !== "object") {
+          json(res, 404, { ok: false, text: "Character save not found." });
+          return;
+        }
+        const current = stallListFor(place);
+        if ([...stalls.values()].some((list) => Array.isArray(list) && list.some((stall) => stallOwnerChar(stall) === charId))) {
+          json(res, 409, { ok: false, text: "You already have an open stall. Close it before opening another." });
+          return;
+        }
+        if (!Array.isArray(body?.lots) || body.lots.length < 1 || body.lots.length > 12) {
+          json(res, 400, { ok: false, text: "A stall needs between 1 and 12 items for sale." });
+          return;
+        }
 
+        const data = structuredClone(originalSave.data);
+        const keeperUid = typeof body?.keeper?.uid === "string" ? body.keeper.uid : "";
+        const keeper = findSavedMon(data, keeperUid);
+        if (!keeper || keeper.field !== "party") {
+          json(res, 409, { ok: false, text: "The chosen Pokémon to mind the stall is no longer in your party." });
+          return;
+        }
+        const keeperMon = keeper.mon;
+        const seenMons = new Set([keeperUid]);
+        const lots = [];
+        const moves = [{ uid: keeperUid, to: "gone" }];
+        const itemsDelta = {};
+        const bag = mutableSaveBag(data);
+
+        for (const input of body.lots) {
+          const price = Number(input?.price);
+          if (!Number.isSafeInteger(price) || price < 1) {
+            json(res, 400, { ok: false, text: "Every stall item needs a valid whole-number price." });
+            return;
+          }
+          if (input?.mon) {
+            const uid = typeof input.mon.uid === "string" ? input.mon.uid : "";
+            const mon = uid && !seenMons.has(uid) ? removeSavedMon(data, uid) : null;
+            if (!mon) {
+              json(res, 409, { ok: false, text: "A Pokémon in your stall is no longer available." });
+              return;
+            }
+            seenMons.add(uid);
+            lots.push({ mon, n: 1, price });
+            moves.push({ uid, to: "gone" });
+            continue;
+          }
+          const item = typeof input?.item === "string" ? input.item : "";
+          const qty = Number(input?.n);
+          if (!/^[a-zA-Z0-9._-]{1,64}$/.test(item) || !Number.isSafeInteger(qty) || qty < 1 || qty > 999) {
+            json(res, 400, { ok: false, text: "A stall item or quantity is invalid." });
+            return;
+          }
+          const count = Number(bag[item] ?? 0);
+          if (!Number.isSafeInteger(count) || count < qty) {
+            json(res, 409, { ok: false, text: `You do not have ${qty} ${item} to sell.` });
+            return;
+          }
+          const remaining = count - qty;
+          if (remaining > 0) bag[item] = remaining;
+          else delete bag[item];
+          itemsDelta[item] = (itemsDelta[item] ?? 0) - qty;
+          lots.push({ item, n: qty, price });
+        }
+        if (!removeSavedMon(data, keeperUid)) {
+          json(res, 409, { ok: false, text: "The chosen Pokémon to mind the stall is no longer in your party." });
+          return;
+        }
+
+        const now = Date.now();
+        const stall = {
+          id: crypto.randomBytes(10).toString("hex"),
+          owner: account.username,
+          ownerName: character.name,
+          ownerChar: charId,
+          _ownerChar: charId,
+          _escrowed: true,
+          _keeperMon: keeperMon,
+          title: typeof body?.title === "string" ? body.title.trim().slice(0, 24) || "Player Stall" : "Player Stall",
+          place,
+          x: Number.isFinite(Number(body?.x)) ? Number(body.x) : 0,
+          z: Number.isFinite(Number(body?.z)) ? Number(body.z) : 0,
+          f: Number.isFinite(Number(body?.f)) ? Number(body.f) : 0,
+          keeper: [Number(keeperMon.national ?? 0), false],
+          lots,
+          till: 0,
+          createdAt: now,
+          updatedAt: now,
+          expiresAt: now + STALL_LIFETIME_MS,
+        };
         const openDelta = {};
-        const saveKey = charId ? `${charId}:MAIN` : "";
-        const save = saveKey ? saves.get(saveKey) : null;
-        const market = save?.data?.progress?.market;
+        if (Object.keys(itemsDelta).length > 0) openDelta.items = itemsDelta;
+        openDelta.moves = moves;
+        data.progress = data.progress && typeof data.progress === "object" ? data.progress : {};
+        const market = data.progress.market;
         if (market && typeof market === "object") {
-          const canonPlace = String(place).replace(/^world-/, "world:");
+          const canonPlace = place;
           const townHint = typeof body?.town === "string" ? body.town : "";
           const matchingKey = townHint
             ? `${canonPlace}|${townHint}`
@@ -866,70 +1133,280 @@ export function getClientBuildInfo() {
             market.permits = { ...(market.permits ?? {}), [matchingKey]: nextUntil };
             if (restWait.length > 0) market.permitWait[matchingKey] = restWait;
             else delete market.permitWait[matchingKey];
-            save.rev = (save.rev ?? 0) + 1;
-            save.savedAt = Date.now();
-            saveMap("saves", saves);
             openDelta.townPermit = [matchingKey, nextUntil];
             openDelta.permitWait = [matchingKey, restWait];
           }
         }
-        json(res, 200, { ok: true, id: stall.id, why: "stall opened", delta: openDelta, rev, place, list: next });
+        const rev = (originalSave.rev ?? 0) + 1;
+        const nextSaves = new Map(saves);
+        nextSaves.set(saveKey, { ...originalSave, data, rev, savedAt: now });
+        const nextStalls = new Map(stalls);
+        nextStalls.delete(place.replace(":", "-"));
+        const next = [...current, stall];
+        nextStalls.set(place, next);
+        persistStallState(nextSaves, nextStalls);
+        broadcastToRoom(place, { t: "stalls", place, list: next.map(publicStall) });
+        json(res, 200, {
+          ok: true,
+          id: `stall_open_${crypto.randomBytes(10).toString("hex")}`,
+          why: "stall opened",
+          delta: openDelta,
+          rev,
+          place,
+          list: next.map(publicStall),
+        });
+        return;
+      }
+
+      let targetPlace = "";
+      let targetList = [];
+      let stall = null;
+      if (op === "buy") {
+        for (const [key, list] of stalls) {
+          const found = Array.isArray(list) ? list.find((entry) => entry.id === body?.id) : null;
+          if (found) {
+            stall = found;
+            targetPlace = normalizeStallPlace(found.place ?? key) ?? key;
+            targetList = list;
+            break;
+          }
+        }
+      } else {
+        for (const [key, list] of stalls) {
+          const found = Array.isArray(list) ? list.find((entry) => stallOwnerChar(entry) === charId) : null;
+          if (found) {
+            stall = found;
+            targetPlace = normalizeStallPlace(found.place ?? key) ?? key;
+            targetList = list;
+            break;
+          }
+        }
+      }
+      if (stall && targetPlace.startsWith("world:")) {
+        expireStalls(targetPlace);
+        targetList = stallListFor(targetPlace);
+        stall = op === "buy"
+          ? targetList.find((entry) => entry.id === body?.id)
+          : targetList.find((entry) => stallOwnerChar(entry) === charId);
+      }
+      if (!stall) {
+        json(res, 404, { ok: false, text: "That stall is no longer open." });
+        return;
+      }
+      targetList = targetList.map((entry) => structuredClone(entry));
+      stall = op === "buy"
+        ? targetList.find((entry) => entry.id === body?.id)
+        : targetList.find((entry) => stallOwnerChar(entry) === charId);
+      if (!stall) {
+        json(res, 404, { ok: false, text: "That stall is no longer open." });
+        return;
+      }
+
+      if (op === "edit" || op === "close" || op === "till") {
+        if (stallOwnerChar(stall) !== charId) {
+          json(res, 403, { ok: false, text: "You can only manage your own stall." });
+          return;
+        }
+      }
+      if (op === "buy" && stallOwnerChar(stall) === charId) {
+        json(res, 400, { ok: false, text: "You cannot buy items from your own stall." });
+        return;
+      }
+
+      const sellerCharId = stallOwnerChar(stall);
+      const sellerSaveKey = `${sellerCharId}:MAIN`;
+      const sellerSave = saves.get(sellerSaveKey);
+
+      if (op === "edit") {
+        if (!stall._escrowed) {
+          json(res, 409, { ok: false, text: "Close this older stall and open it again before editing it." });
+          return;
+        }
+        if (!Array.isArray(body?.keep) || body.keep.length < 1) {
+          json(res, 400, { ok: false, text: "Keep at least one item for sale, or close the stall." });
+          return;
+        }
+        const keep = new Map();
+        for (const entry of body.keep) {
+          const index = Number(entry?.i);
+          const price = Number(entry?.price);
+          if (!Number.isInteger(index) || index < 0 || index >= stall.lots.length
+            || keep.has(index) || !Number.isSafeInteger(price) || price < 1) {
+            json(res, 400, { ok: false, text: "The stall changes contain an invalid item or price." });
+            return;
+          }
+          keep.set(index, price);
+        }
+        if (!sellerSave?.data || typeof sellerSave.data !== "object") {
+          json(res, 404, { ok: false, text: "The stall owner's save could not be found." });
+          return;
+        }
+        const data = structuredClone(sellerSave.data);
+        const keptLots = [];
+        const returnedLots = [];
+        for (let index = 0; index < stall.lots.length; index++) {
+          const lot = stall.lots[index];
+          if (keep.has(index) && Number(lot.n ?? 1) > 0) keptLots.push({ ...lot, price: keep.get(index) });
+          else returnedLots.push(lot);
+        }
+        if (keptLots.length === 0) {
+          json(res, 400, { ok: false, text: "Keep at least one item for sale, or close the stall." });
+          return;
+        }
+        const delta = restoreStallStock(data, { _escrowed: true, lots: returnedLots });
+        stall.lots = keptLots;
+        if (typeof body?.title === "string") stall.title = body.title.trim().slice(0, 24) || "Player Stall";
+        stall.updatedAt = Date.now();
+        const rev = (sellerSave.rev ?? 0) + 1;
+        const nextSaves = new Map(saves);
+        nextSaves.set(sellerSaveKey, { ...sellerSave, data, rev, savedAt: Date.now() });
+        const nextStalls = new Map(stalls);
+        nextStalls.set(targetPlace, targetList);
+        nextStalls.delete(targetPlace.replace(":", "-"));
+        persistStallState(nextSaves, nextStalls);
+        const list = targetList.map(publicStall);
+        broadcastToRoom(targetPlace, { t: "stalls", place: targetPlace, list });
+        json(res, 200, { ok: true, id: `stall_edit_${crypto.randomBytes(10).toString("hex")}`, why: "stall updated", delta, rev, place: targetPlace, list });
         return;
       }
 
       if (op === "close") {
-        const charId = body?.char ?? "";
-        const stall = current.find((x) => x.char === charId || x.id === body?.id);
-        const next = current.filter((x) => x.char !== charId && x.id !== body?.id);
-        stalls.set(place, next);
-        saveMap("stalls", stalls);
-        broadcastToRoom(place, { t: "stalls", place, list: next });
-        json(res, 200, { ok: true, id: stall?.id ?? "closed", why: "stall closed", delta: {}, rev, place, list: next });
+        if (!sellerSave?.data || typeof sellerSave.data !== "object") {
+          json(res, 404, { ok: false, text: "The stall owner's save could not be found." });
+          return;
+        }
+        if (!canCreditStallMoney(sellerSave.data, Number(stall.till ?? 0))) {
+          json(res, 409, { ok: false, text: "The stall till cannot be added to the current balance." });
+          return;
+        }
+        const data = structuredClone(sellerSave.data);
+        const delta = restoreStallStock(data, stall);
+        const next = targetList.filter((entry) => entry.id !== stall.id);
+        const rev = (sellerSave.rev ?? 0) + 1;
+        const nextSaves = new Map(saves);
+        nextSaves.set(sellerSaveKey, { ...sellerSave, data, rev, savedAt: Date.now() });
+        const nextStalls = new Map(stalls);
+        if (next.length > 0) nextStalls.set(targetPlace, next);
+        else nextStalls.delete(targetPlace);
+        nextStalls.delete(targetPlace.replace(":", "-"));
+        persistStallState(nextSaves, nextStalls);
+        const list = next.map(publicStall);
+        broadcastToRoom(targetPlace, { t: "stalls", place: targetPlace, list });
+        json(res, 200, { ok: true, id: `stall_close_${crypto.randomBytes(10).toString("hex")}`, why: "stall closed", delta, rev, place: targetPlace, list });
         return;
       }
 
       if (op === "till") {
-        const charId = body?.char ?? "";
-        const stall = current.find((x) => x.char === charId || x.id === body?.id);
-        const tillAmount = stall?.till ?? 0;
-        if (stall) stall.till = 0;
-        stalls.set(place, current);
-        saveMap("stalls", stalls);
-        json(res, 200, { ok: true, id: stall?.id ?? "till", why: "till emptied", delta: { money: tillAmount }, rev, place, list: current });
+        if (!sellerSave?.data || typeof sellerSave.data !== "object") {
+          json(res, 404, { ok: false, text: "The stall owner's save could not be found." });
+          return;
+        }
+        const tillAmount = Number(stall.till ?? 0);
+        if (!canCreditStallMoney(sellerSave.data, tillAmount)) {
+          json(res, 409, { ok: false, text: "The stall till has an invalid balance." });
+          return;
+        }
+        const data = structuredClone(sellerSave.data);
+        data.progress = data.progress && typeof data.progress === "object" ? data.progress : {};
+        data.progress.money = Number(data.progress.money ?? 0) + tillAmount;
+        stall.till = 0;
+        const rev = (sellerSave.rev ?? 0) + 1;
+        const nextSaves = new Map(saves);
+        nextSaves.set(sellerSaveKey, { ...sellerSave, data, rev, savedAt: Date.now() });
+        const nextStalls = new Map(stalls);
+        nextStalls.set(targetPlace, targetList);
+        nextStalls.delete(targetPlace.replace(":", "-"));
+        persistStallState(nextSaves, nextStalls);
+        json(res, 200, {
+          ok: true,
+          id: `stall_till_${crypto.randomBytes(10).toString("hex")}`,
+          why: "stall till collected",
+          delta: { money: tillAmount },
+          rev,
+          place: targetPlace,
+          list: targetList.map(publicStall),
+        });
         return;
       }
 
       if (op === "buy") {
-        const stall = current.find((x) => x.id === body?.id);
-        if (!stall) {
-          json(res, 400, { ok: false, why: "Stall no longer open.", text: "This stall is no longer open." });
+        if (!stall._escrowed) {
+          json(res, 409, { ok: false, text: "This older stall must be closed and reopened before it can sell." });
+          return;
+        }
+        const buyerChar = characters.get(charId);
+        if (!buyerChar || buyerChar.user !== account.username) {
+          json(res, 403, { ok: false, text: "Wrong buyer character." });
+          return;
+        }
+        const buyerSaveKey = `${charId}:MAIN`;
+        const buyerSave = saves.get(buyerSaveKey);
+        if (!buyerSave?.data || typeof buyerSave.data !== "object") {
+          json(res, 404, { ok: false, text: "Character save not found." });
           return;
         }
         const lotIndex = Number(body?.lot);
-        const lot = stall.lots?.[lotIndex];
+        const lot = Number.isInteger(lotIndex) ? stall.lots?.[lotIndex] : null;
         if (!lot) {
-          json(res, 400, { ok: false, why: "Sold out", text: "That item has already been sold." });
+          json(res, 409, { ok: false, text: "That item has already been sold." });
           return;
         }
-        const qty = Math.max(1, Math.min(Number(lot.n ?? 1), Number(body?.n ?? 1)));
-        const totalPrice = (lot.price ?? 0) * qty;
-
-        let delta;
+        const qty = Number(body?.n ?? 1);
+        const available = Number(lot.n ?? 1);
+        const price = Number(lot.price);
+        if (!Number.isSafeInteger(qty) || qty < 1 || !Number.isSafeInteger(available) || available < qty
+          || !Number.isSafeInteger(price) || price < 1
+          || (body?.price !== undefined && Number(body.price) !== price)) {
+          json(res, 409, { ok: false, text: "That item or its price has changed. Please check the stall again." });
+          return;
+        }
+        const totalPrice = price * qty;
+        if (!Number.isSafeInteger(totalPrice)) {
+          json(res, 400, { ok: false, text: "The total price is invalid." });
+          return;
+        }
+        const nextTill = Number(stall.till ?? 0) + totalPrice;
+        if (!Number.isSafeInteger(stall.till ?? 0) || (stall.till ?? 0) < 0 || !Number.isSafeInteger(nextTill)) {
+          json(res, 409, { ok: false, text: "The stall till has reached its balance limit." });
+          return;
+        }
+        const data = structuredClone(buyerSave.data);
+        data.progress = data.progress && typeof data.progress === "object" ? data.progress : {};
+        const money = Number(data.progress.money ?? 0);
+        if (!Number.isSafeInteger(money) || money < totalPrice) {
+          json(res, 409, { ok: false, text: "You do not have enough money." });
+          return;
+        }
+        data.progress.money = money - totalPrice;
+        const delta = { money: -totalPrice };
         if (lot.mon) {
-          delta = { money: -totalPrice, give: [lot.mon] };
+          if (!addSavedMon(data, lot.mon)) {
+            json(res, 409, { ok: false, text: "That Pokémon is already in your save." });
+            return;
+          }
+          delta.give = [lot.mon];
           stall.lots.splice(lotIndex, 1);
         } else {
-          delta = { money: -totalPrice, items: { [lot.item]: qty } };
-          lot.n = (lot.n ?? 1) - qty;
+          if (typeof lot.item !== "string") {
+            json(res, 409, { ok: false, text: "That stall item is invalid." });
+            return;
+          }
+          const bag = mutableSaveBag(data);
+          bag[lot.item] = Number(bag[lot.item] ?? 0) + qty;
+          delta.items = { [lot.item]: qty };
+          lot.n = available - qty;
           if (lot.n <= 0) stall.lots.splice(lotIndex, 1);
         }
-        stall.till = (stall.till ?? 0) + totalPrice;
-        stalls.set(place, current);
-        saveMap("stalls", stalls);
-
-        const buyerChar = characters.get(body?.char ?? "");
+        stall.till = nextTill;
+        const rev = (buyerSave.rev ?? 0) + 1;
+        const nextSaves = new Map(saves);
+        nextSaves.set(buyerSaveKey, { ...buyerSave, data, rev, savedAt: Date.now() });
+        const nextStalls = new Map(stalls);
+        nextStalls.set(targetPlace, targetList);
+        nextStalls.delete(targetPlace.replace(":", "-"));
+        persistStallState(nextSaves, nextStalls);
         const whatName = lot.mon ? (lot.mon.nick || "Pokémon") : (lot.item || "item");
-        notifyPlayer(stall.char, {
+        notifyPlayer(sellerCharId, {
           t: "sold",
           by: buyerChar?.name ?? "A customer",
           what: whatName,
@@ -937,12 +1414,21 @@ export function getClientBuildInfo() {
           price: totalPrice,
         });
 
-        broadcastToRoom(place, { t: "stalls", place, list: current });
-        json(res, 200, { ok: true, id: stall.id, why: "bought", delta, rev, place, list: current });
+        const list = targetList.map(publicStall);
+        broadcastToRoom(targetPlace, { t: "stalls", place: targetPlace, list });
+        json(res, 200, {
+          ok: true,
+          id: `stall_buy_${crypto.randomBytes(10).toString("hex")}`,
+          why: "bought",
+          delta,
+          rev,
+          place: targetPlace,
+          list,
+        });
         return;
       }
 
-      json(res, 200, { ok: true, place, list: current });
+      json(res, 400, { ok: false, text: "Unknown stall operation." });
       return;
     }
 

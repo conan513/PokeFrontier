@@ -302,7 +302,94 @@ try {
   assert.equal(typeof wire.tier, "number");
   assert.equal(typeof wire.gender, "number");
   assert.equal(typeof wire.seed, "number");
+
+  // Guest -> Host hit orients wild Pokémon toward Guest's remote position
+  mockWorld.hp[6] = 40;
+  mockWorld.maxHp[6] = 40;
+  mockWorld.px[6] = 10;
+  mockWorld.pz[6] = 10;
+  mockWorld.facing[6] = 0;
+  mockNet.remotes = new Map([["G_B", { id: "G_B", x: 10, z: 14, party: [[25, 8]] }]]);
+  mockNet.views = new Map([["G_B", { at: { a: [10, 14, 0, 0, 0], outs: [[0, 25, 14, 10, 0, 0, 0, 0]] } }]]);
+  clientCtl.onMessage({
+    t: "phost",
+    op: "hit",
+    area: "world:kanto",
+    wildId: wire.id,
+    fromId: "G_B",
+    initiatorId: "G_B",
+    dmg: 5,
+    move: 33,
+    power: 40,
+  }, mockNet);
+  assert.ok(Math.abs(mockWorld.facing[6]) < 0.05, "host wild should face attacking guest's Pokémon at +x");
+
   clientCtl.onMessage({ t: "phost", op: "off", area: "world:kanto", why: "test-done" }, mockNet);
+
+  // --- Part 3: Guest -> Leader command beats (Ut.Order / Ut.Call / O.Swing), fl, lg, and non-null party ---
+  rooms.clear();
+  const lCmd = makeMockConn("LC1", "leaderCmd", "RedCmd", "world:kanto", 1);
+  lCmd.send({
+    t: "join",
+    place: "world:kanto",
+    a: [10, 10, 0, 0, 0],
+    m: null,
+    party: [[6, 36]],
+    lg: "hu",
+  });
+  lCmd.drain();
+  const gCmd = makeMockConn("GC1", "guestCmd", "BlueCmd", "world:kanto", 1);
+  gCmd.send({
+    t: "join",
+    place: "world:kanto",
+    a: [12, 10, 0, 0, 0],
+    m: null,
+    party: [[25, 18, "Sparky"]],
+    lg: "hu",
+  });
+  const lJoinMsgs = lCmd.drain();
+  const gAddedOnL = lJoinMsgs.find((m) => m.t === "roster" && m.add)?.add?.[0];
+  assert.ok(gAddedOnL, "leader should receive guest roster.add on join");
+  assert.equal(gAddedOnL.lg, "hu");
+  assert.deepEqual(gAddedOnL.party, [[25, 18, "Sparky"]]);
+
+  const gBeats = [
+    [0, 122, 10, 1, 0, 0, 0, -1, 0, 0, 0, 0],
+    [0, 127, 10, 25, 0, 0, 85, -1, 0, 0, 0, 0],
+    [1, 2, 40, 100, 100, 0, 85, 0, 0, 0, 0, 1],
+  ];
+  gCmd.send({
+    t: "s",
+    a: [12, 10, 0, 0, 0],
+    m: null,
+    outs: [[0, 25, 13, 10, 0, 2, 0, 0]],
+    fl: [[1, 4, 11, 10, 0, 0]],
+    ou: ["uid-pika"],
+    hb: ["uid-hb"],
+    w: 1,
+    u: "uid-ride",
+    ts: 2000,
+    v: [0, 0],
+    b: gBeats,
+  });
+  const fToLeader = lCmd.drain().find((m) => m.t === "f" && Array.isArray(m.p));
+  assert.ok(fToLeader, "leader must receive guest sFrame");
+  assert.deepEqual(fToLeader.p[0].b, gBeats);
+  assert.deepEqual(fToLeader.p[0].fl, [[1, 4, 11, 10, 0, 0]]);
+  assert.deepEqual(fToLeader.p[0].ou, ["uid-pika"]);
+  assert.deepEqual(fToLeader.p[0].hb, ["uid-hb"]);
+  assert.equal(fToLeader.p[0].w, 1);
+
+  // Late s before join must send party: [] instead of null
+  const lateConn = makeMockConn("LATE1", "lateUser", "Late", "world:kanto", 2);
+  lCmd.drain();
+  lateConn.send({ t: "s", a: [5, 5, 0, 0, 0], m: null, ts: 3000, v: [0, 0] });
+  const lateAdd = lCmd.drain().find((m) => m.t === "roster" && m.add)?.add?.find((x) => x.id === "LATE1");
+  assert.ok(Array.isArray(lateAdd?.party), "lateAdd must never send party: null");
+  lateConn.send({ t: "info", party: [[7, 5]], lg: "en" });
+  const infoUpd = lCmd.drain().find((m) => m.t === "roster" && m.upd)?.upd?.find((x) => x.id === "LATE1");
+  assert.deepEqual(infoUpd?.party, [[7, 5]], "info must broadcast party update across channels in region");
+  assert.equal(infoUpd?.lg, "en");
 
   console.log("Party world host sharing, co-op combat, initiator catch exclusivity, and clean local fallback verified.");
 } finally {

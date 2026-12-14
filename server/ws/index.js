@@ -15,6 +15,7 @@ import { root } from "../config.js";
 import { isMaintenanceActive } from "../maintenance-mode.js";
 import { consumeJoinTicket } from "../join-tickets.js";
 import { syncPartyHost } from "./party-host.js";
+import { buildRosterPlayerEntry } from "./movement.js";
 
 let nextPlayerId = 1;
 const lineQueues = new Map();
@@ -234,15 +235,10 @@ export function setupWebSocket(server, wss) {
         if (!roomKey.startsWith(`${region}:`)) continue;
         for (const [playerId, player] of regionRoom) {
           if (player.char?.id === charId) continue;
-          add.push({
-            id: playerId,
-            char: player.char?.id,
-            name: player.char?.name,
-            user: player.char?.user,
+          add.push(buildRosterPlayerEntry(playerId, player, {
             place: player.place || region,
-            look: player.look ?? player.state?.look ?? null,
-            party: player.party ?? player.state?.party ?? null,
-          });
+            ti: undefined,
+          }));
           if (player.lastFrame) p.push(player.lastFrame);
           else if (player.lastA) p.push({ id: playerId, a: player.lastA, m: player.lastM ?? null });
         }
@@ -334,7 +330,7 @@ export function setupWebSocket(server, wss) {
       ho: 0,
       frames: 1,
       fe: 1,
-      fm: 34,
+      fm: 42,
       sw: 0,
       kept: 0,
       fights: 0,
@@ -348,16 +344,12 @@ export function setupWebSocket(server, wss) {
       roles: getUserRoles(account.username),
       marks: getPlayerInitialMarks(charId, currentRegion),
       now: Date.now(),
-      roster: [...room.entries()].filter(([other]) => other !== id).map(([other, player]) => ({
-        id: other,
-        char: player.char?.id,
-        name: player.char?.name,
-        user: player.char?.user,
-        place: player.place || player.state?.place || player.join?.place || currentRegion,
-        look: player.state?.look ?? player.look ?? null,
-        party: player.state?.party ?? player.party ?? null,
-        ti: charQuests.get(player.char?.id)?.wornTitle ?? null,
-      })),
+      roster: [...room.entries()].filter(([other]) => other !== id).map(([other, player]) => (
+        buildRosterPlayerEntry(other, player, {
+          place: player.place || player.state?.place || player.join?.place || currentRegion,
+          ti: charQuests.get(player.char?.id)?.wornTitle ?? null,
+        })
+      )),
     }));
 
     ws.send(JSON.stringify({ t: "clock", now: Date.now() }));

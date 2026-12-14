@@ -11,7 +11,47 @@ function wornTitleFor(charId) {
   return charQuests.get(charId)?.wornTitle ?? null;
 }
 
-function forRegionPlayers(region, visit) {
+export function normalizePartyList(party) {
+  return Array.isArray(party) ? party : [];
+}
+
+export function buildRosterPlayerEntry(playerId, player, fallback = {}) {
+  const charId = player?.char?.id ?? fallback.charId;
+  const lg = (typeof player?.lg === "string" && player.lg)
+    ? player.lg
+    : ((typeof player?.state?.lg === "string" && player.state.lg) ? player.state.lg : (typeof fallback.lg === "string" && fallback.lg ? fallback.lg : null));
+  const ti = fallback.ti !== undefined ? fallback.ti : wornTitleFor(charId);
+  return {
+    id: playerId,
+    char: charId,
+    name: player?.char?.name ?? fallback.name,
+    user: player?.char?.user ?? fallback.user,
+    place: fallback.place ?? (player?.place || player?.state?.place || player?.join?.place || ""),
+    look: fallback.look !== undefined ? fallback.look : (player?.look ?? player?.state?.look ?? player?.char?.look ?? null),
+    party: normalizePartyList(fallback.party !== undefined ? fallback.party : (player?.party ?? player?.state?.party)),
+    ti,
+    ...(lg ? { lg } : {}),
+  };
+}
+
+const FORWARDED_FRAME_KEYS = ["mt", "v", "b", "outs", "fl", "ou", "hb", "fx", "dz", "mv", "nb", "w", "u", "bh", "sc", "i"];
+
+export function buildSFrame(player, id, message) {
+  const frame = {
+    id,
+    a: message.a,
+    m: message.m ?? null,
+    ts: normalizeFrameTs(player, message.ts),
+  };
+  for (const key of FORWARDED_FRAME_KEYS) {
+    if (message[key] !== undefined) {
+      frame[key] = message[key];
+    }
+  }
+  return frame;
+}
+
+export function forRegionPlayers(region, visit) {
   const prefix = `${region}:`;
   for (const [roomKey, regionRoom] of rooms) {
     if (!roomKey.startsWith(prefix)) continue;
@@ -19,8 +59,8 @@ function forRegionPlayers(region, visit) {
   }
 }
 
-function broadcastToRegion(region, payload, excludeId) {
-  const json = JSON.stringify(payload);
+export function broadcastToRegion(region, payload, excludeId) {
+  const json = typeof payload === "string" ? payload : JSON.stringify(payload);
   forRegionPlayers(region, (playerId, player) => {
     if (playerId !== excludeId && player.ws.readyState === WebSocket.OPEN) {
       player.ws.send(json);
@@ -99,13 +139,18 @@ export function handleMovement(ctx, message) {
         player.state = message;
         player.join = message;
         player.place = myPlace;
-        player.look = message.look;
-        player.party = message.party;
+        if (message.look !== undefined) player.look = message.look;
+        if (Array.isArray(message.party)) player.party = message.party;
+        else if (!Array.isArray(player.party)) player.party = [];
+        if (typeof message.lg === "string" && message.lg) player.lg = message.lg;
         if (message.look && char) {
           char.look = message.look;
         }
         if (message.a) player.lastA = message.a;
         if (message.m) player.lastM = message.m;
+        if (message.a) {
+          player.lastFrame = buildSFrame(player, id, message);
+        }
       }
       const myPty = findActiveParty(id);
       if (myPty) {
@@ -115,37 +160,27 @@ export function handleMovement(ctx, message) {
       }
       const rosterUpdate = {
         t: "roster",
-        add: [{
-          id,
-          char: charId,
+        add: [buildRosterPlayerEntry(id, player, {
+          charId,
           name: char.name,
           user: account.username,
           place: myPlace,
-          look: message.look ?? null,
-          party: message.party ?? null,
-          ti: wornTitleFor(charId),
-        }],
+          look: message.look ?? player?.look ?? char?.look ?? null,
+          party: normalizePartyList(message.party ?? player?.party),
+          lg: typeof message.lg === "string" && message.lg ? message.lg : player?.lg,
+        })],
       };
       broadcastToRegion(currentRegion, rosterUpdate, id);
       for (const [otherId, other] of getRegionPlayers(currentRegion)) {
         if (otherId === id) continue;
         const otherPlace = other.place || other.state?.place || other.join?.place || currentRegion;
         if (otherId !== id && message.a && other.ws.readyState === WebSocket.OPEN) {
-          const initFrame = { id, a: message.a, m: message.m ?? null, ts: normalizeFrameTs(player, message.ts) };
+          const initFrame = player?.lastFrame ?? buildSFrame(player, id, message);
           other.ws.send(JSON.stringify({ t: "f", p: [initFrame] }));
         }
         ws.send(JSON.stringify({
           t: "roster",
-          add: [{
-            id: otherId,
-            char: other.char?.id,
-            name: other.char?.name,
-            user: other.char?.user,
-            place: otherPlace,
-            look: other.state?.look ?? other.look ?? null,
-            party: other.state?.party ?? other.party ?? null,
-            ti: wornTitleFor(other.char?.id),
-          }],
+          add: [buildRosterPlayerEntry(otherId, other, { place: otherPlace })],
         }));
         const otherA = other.lastA || other.state?.a || other.join?.a;
         if (other.lastFrame || otherA) {
@@ -176,34 +211,17 @@ export function handleMovement(ctx, message) {
           if (!player.place) player.place = currentRegion;
           const lateAdd = {
             t: "roster",
-            add: [{
-              id,
-              char: charId,
+            add: [buildRosterPlayerEntry(id, player, {
+              charId,
               name: char.name,
               user: account.username,
               place: player.place,
-              look: player.look ?? char?.look ?? null,
-              party: player.party ?? null,
-              ti: wornTitleFor(charId),
-            }],
+            })],
           };
           broadcastToRegion(currentRegion, lateAdd, id);
         }
       }
-      const sFrame = {
-        id,
-        a: message.a,
-        m: message.m ?? null,
-        ts: normalizeFrameTs(player, message.ts),
-        ...(message.mt !== undefined ? { mt: message.mt } : {}),
-        ...(message.v !== undefined ? { v: message.v } : {}),
-        ...(message.b !== undefined ? { b: message.b } : {}),
-        ...(message.outs !== undefined ? { outs: message.outs } : {}),
-        ...(message.fx !== undefined ? { fx: message.fx } : {}),
-        ...(message.dz !== undefined ? { dz: message.dz } : {}),
-        ...(message.mv !== undefined ? { mv: message.mv } : {}),
-        ...(message.nb !== undefined ? { nb: message.nb } : {}),
-      };
+      const sFrame = buildSFrame(player, id, message);
       if (player) player.lastFrame = sFrame;
       broadcastToRegion(currentRegion, { t: "f", p: [sFrame] }, id);
       if (Array.isArray(message.boss) && message.boss.length > 0) {
@@ -286,7 +304,8 @@ export function handleMovement(ctx, message) {
           ctx.currentRegion = currentRegion;
           ctx.room = room;
           const preservedLook = prevPlayer?.look ?? prevPlayer?.state?.look ?? char?.look ?? null;
-          const preservedParty = prevPlayer?.party ?? prevPlayer?.state?.party ?? null;
+          const preservedParty = normalizePartyList(prevPlayer?.party ?? prevPlayer?.state?.party);
+          const preservedLg = prevPlayer?.lg ?? prevPlayer?.state?.lg ?? null;
           const playerEntry = {
             id,
             ws,
@@ -295,6 +314,7 @@ export function handleMovement(ctx, message) {
             place: currentRegion,
             look: preservedLook,
             party: preservedParty,
+            ...(preservedLg ? { lg: preservedLg } : {}),
             state: prevPlayer?.state ?? null,
             lastA: prevPlayer?.lastA,
             lastM: prevPlayer?.lastM,
@@ -303,20 +323,23 @@ export function handleMovement(ctx, message) {
             lastSentTs: prevPlayer?.lastSentTs,
           };
           room.set(id, playerEntry);
-          const roomRoster = getRegionPlayers(currentRegion).filter(([otherId]) => otherId !== id).map(([otherId, other]) => ({
-            id: otherId,
-            char: other.char?.id,
-            name: other.char?.name,
-            user: other.char?.user,
-            place: other.place || other.state?.place || currentRegion,
-            look: other.look ?? other.state?.look ?? null,
-            party: other.party ?? other.state?.party ?? null,
-            ti: wornTitleFor(other.char?.id),
-          }));
+          const roomRoster = getRegionPlayers(currentRegion).filter(([otherId]) => otherId !== id).map(([otherId, other]) => (
+            buildRosterPlayerEntry(otherId, other, {
+              place: other.place || other.state?.place || currentRegion,
+            })
+          ));
           ws.send(JSON.stringify({ t: "roster", add: roomRoster }));
           broadcastToRegion(currentRegion, {
             t: "roster",
-            add: [{ id, char: charId, name: char?.name, user: account.username, place: currentRegion, look: preservedLook, party: preservedParty, ti: wornTitleFor(charId) }],
+            add: [buildRosterPlayerEntry(id, playerEntry, {
+              charId,
+              name: char?.name,
+              user: account.username,
+              place: currentRegion,
+              look: preservedLook,
+              party: preservedParty,
+              lg: preservedLg,
+            })],
           }, id);
           if (playerEntry.lastFrame || playerEntry.lastA) {
             const ownFrame = playerEntry.lastFrame

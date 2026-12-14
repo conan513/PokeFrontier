@@ -1295,7 +1295,8 @@ function processBattle(ctx, message) {
           user: account.username,
           place: player?.place ?? currentRegion,
           look: player?.look ?? player?.state?.look ?? char?.look ?? null,
-          party: player?.party ?? player?.state?.party ?? null,
+          party: Array.isArray(player?.party) ? player.party : (Array.isArray(player?.state?.party) ? player.state.party : []),
+          ...(player?.lg ? { lg: player.lg } : {}),
           ti: charQuestState.wornTitle,
         }],
       });

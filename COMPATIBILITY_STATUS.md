@@ -29,7 +29,7 @@
 - `/changelog.json` version and changes endpoint
 - `/api/account-box` account-wide Pokémon storage (deposit/withdraw with atomic deltas)
 - `/api/grace` tickets and grace period endpoint
-- `/api/stalls` and `/api/stall` player market stalls, listing, buying (`buy`), till collection (`till`), and closing
+- `/api/stalls` and `/api/stall` player market stalls, including listing, opening with escrow, editing, buying items/Pokémon, till collection, closing/refunds, and expiry refunds
 - `/api/silph` Ball service and research endpoint (`Silph Co.: a new ball`)
 - `/api/friends` friend listing, friend requests, and unfriend
 - `/api/blocks` account block lists and `/api/player-report` authenticated player reports; blocked users cannot whisper or send supported social requests

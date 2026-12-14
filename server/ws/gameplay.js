@@ -4,7 +4,7 @@ import { roomPiles, farmPlots, playerMarks, regionMarks, worldEdits, worldEvents
 import { getRegionMarks, getPlayerInitialMarks, getActiveRegionPiles, getRegionFarmCrops, FARM_RIPE_MS, FARM_KEPT_MS } from "../dig.js";
 import { isStaff } from "../utils.js";
 import { broadcastToRoom, findActiveParty, broadcastPartyState } from "../rooms.js";
-import { normalizeFrameTs } from "./movement.js";
+import { normalizeFrameTs, forRegionPlayers, normalizePartyList, buildRosterPlayerEntry } from "./movement.js";
 import { getMissionDef, setTrainerDefeatHook } from "./battle.js";
 import { handleContestMessage, handleRaidMessage, handleBossMessage, releaseHeldContest } from "./minigames.js";
 import { syncPartyHost } from "./party-host.js";
@@ -775,8 +775,13 @@ function processGameplay(ctx, message) {
           upd.look = message.look;
         }
         if (message.party !== undefined) {
-          if (player) player.party = message.party;
-          upd.party = message.party;
+          const normalizedParty = normalizePartyList(message.party);
+          if (player) player.party = normalizedParty;
+          upd.party = normalizedParty;
+        }
+        if (typeof message.lg === "string" && message.lg) {
+          if (player) player.lg = message.lg;
+          upd.lg = message.lg;
         }
         if (message.card !== undefined) {
           if (player) player.card = message.card;
@@ -794,12 +799,12 @@ function processGameplay(ctx, message) {
         if (hasUpdFields) {
           const rosterUpdPkt = JSON.stringify({ t: "roster", upd: [upd] });
           const sentSockets = new Set();
-          for (const [otherId, other] of room) {
+          forRegionPlayers(currentRegion, (otherId, other) => {
             if (otherId !== id && other.ws.readyState === WebSocket.OPEN) {
               other.ws.send(rosterUpdPkt);
               sentSockets.add(other.ws);
             }
-          }
+          });
           const myParty = findActiveParty(id);
           if (myParty) {
             for (const m of myParty.members) {
@@ -1541,23 +1546,27 @@ if (type === "road" || type === "exhibit") {
             id,
             place: newPlace,
             look: player?.look ?? player?.state?.look ?? char?.look ?? null,
-            party: player?.party ?? player?.state?.party ?? null,
+            party: normalizePartyList(player?.party ?? player?.state?.party),
+            ...(player?.lg ? { lg: player.lg } : {}),
           }],
         } : {
           t: "roster",
-          add: [{
-            id,
-            char: charId,
+          add: [buildRosterPlayerEntry(id, player, {
+            charId,
             name: char.name,
             user: account.username,
             place: newPlace,
-            look: player?.look ?? player?.state?.look ?? char?.look ?? null,
-            party: player?.party ?? player?.state?.party ?? null,
-          }],
+          })],
         });
         const poseUpdate = message.a ? JSON.stringify({
           t: "f",
-          p: [{ id, a: message.a, m: player?.lastM ?? null, ts: normalizeFrameTs(player) }],
+          p: [{
+            ...(player?.lastFrame ?? {}),
+            id,
+            a: message.a,
+            m: player?.lastM ?? null,
+            ts: normalizeFrameTs(player),
+          }],
         }) : null;
         for (const [otherId, other] of room) {
           if (otherId !== id && other.ws.readyState === WebSocket.OPEN) {

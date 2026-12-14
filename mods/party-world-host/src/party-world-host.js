@@ -397,9 +397,15 @@ function createPartyWorldController() {
     world.fightT[actor] = world.tick;
 
     const remotePlayer = net.remotes?.get?.(msg.fromId);
-    const attackerActor = (remotePlayer?.party?.[0] >= 0 && world.alive[remotePlayer.party[0]])
-      ? remotePlayer.party[0]
-      : (remotePlayer?.a >= 0 ? remotePlayer.a : -1);
+    const remoteView = net.views?.get?.(msg.fromId)?.at;
+    const remoteOut = Array.isArray(remoteView?.outs) && remoteView.outs.length > 0 ? remoteView.outs[0] : null;
+    const attackerX = Number.isFinite(remoteOut?.[2])
+      ? remoteOut[2]
+      : (Number.isFinite(remoteView?.m?.[1]) ? remoteView.m[1] : remotePlayer?.x);
+    const attackerZ = Number.isFinite(remoteOut?.[3])
+      ? remoteOut[3]
+      : (Number.isFinite(remoteView?.m?.[2]) ? remoteView.m[2] : remotePlayer?.z);
+    const attackerActor = -1;
 
     world.events?.push?.({
       type: 1,
@@ -445,15 +451,13 @@ function createPartyWorldController() {
         ko: [[wid, ROUND2(world.vx[actor] || 0), ROUND2(world.vz[actor] || 0), 3]],
         koMeta: [{ id: wid, national, level, exp }],
       });
-    } else if (attackerActor >= 0 && world.ai) {
-      // Orient/aggro toward assisting player's Pokémon so battles feel lively
-      const dx = world.px[attackerActor] - world.px[actor];
-      const dz = world.pz[attackerActor] - world.pz[actor];
+    } else if (Number.isFinite(attackerX) && Number.isFinite(attackerZ)) {
+      // Orient wild Pokémon toward attacking party guest / Pokémon so battles feel responsive
+      const dx = attackerX - world.px[actor];
+      const dz = attackerZ - world.pz[actor];
       if (Math.hypot(dx, dz) > 0.1) {
-        world.facing[actor] = Math.atan2(dx, dz);
+        world.facing[actor] = Math.atan2(dz, dx);
       }
-      if (world.aggro) world.aggro[actor] = attackerActor;
-      if (world.target && world.target[actor] < 0) world.target[actor] = attackerActor;
     }
   }
 

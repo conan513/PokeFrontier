@@ -19,6 +19,7 @@
     "test:reconnect": "node test-reconnect.mjs",
     "test:wiki-download": "python3 -B -m unittest test_download_wiki.py",
     "test:client-api": "node test-client-api-contract.mjs",
+    "test:stalls": "node test-stalls.mjs",
     "test:sqlite-backups": "node test-sqlite-backups.mjs",
     "test:chat-socket": "node test-chat-socket.mjs",
     "test:pokeapi-proxy": "node test-pokeapi-proxy.mjs",
