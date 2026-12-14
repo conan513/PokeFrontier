@@ -534,12 +534,6 @@
   "budget": 0
  },
  "arena": {
-  "cover": [
-   50,
-   24,
-   78,
-   62
-  ],
   "marks": [
    [
     64.5,
@@ -561,7 +555,8 @@
   "queue": [
    69.5,
    79.5
-  ]
+  ],
+  "reveal": false
  },
  "buildings": [
   {

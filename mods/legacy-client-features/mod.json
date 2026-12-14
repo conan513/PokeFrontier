@@ -17,8 +17,8 @@
 		},
 		{
 			"asset": "game.js",
-			"find": "savedPick=a2e();serverNow=this.savedPick??`am`;",
-			"replace": "savedPick=a2e();serverNow=this.savedPick===`am`||this.savedPick===`ap`?`eu`:this.savedPick??`eu`;",
+			"find": "savedPick=l1e();serverNow=this.savedPick??`am`;",
+			"replace": "savedPick=l1e();serverNow=this.savedPick===`am`||this.savedPick===`ap`?`eu`:this.savedPick??`eu`;",
 			"expected": 1
 		},
 		{
@@ -77,8 +77,8 @@
 		},
 		{
 			"asset": "game.js",
-			"find": "function kA(e,t,n){let r=null",
-			"replace": "function kA(e,t,n){let __pfJoinDebugTarget=()=>{try{let u=new URL(e,location.href);return{endpoint:u.origin+u.pathname,region:u.searchParams.get(`region`),channel:u.searchParams.get(`n`),event:u.searchParams.get(`ev`)}}catch{return{endpoint:String(e).split(`?`)[0]}}};console.info(`[PokeFrontier WS] opening`,__pfJoinDebugTarget());let r=null",
+			"find": "function XM(e,t,n){let r=null",
+			"replace": "function XM(e,t,n){let __pfJoinDebugTarget=()=>{try{let u=new URL(e,location.href);return{endpoint:u.origin+u.pathname,region:u.searchParams.get(`region`),channel:u.searchParams.get(`n`),event:u.searchParams.get(`ev`)}}catch{return{endpoint:String(e).split(`?`)[0]}}};console.info(`[PokeFrontier WS] opening`,__pfJoinDebugTarget());let r=null",
 			"expected": 1
 		},
 		{
@@ -95,8 +95,8 @@
 		},
 		{
 			"asset": "game.js",
-			"find": "let u=!OA&&c.ok&&!!l.at&&!!l.ticket,d;try{d=u?new WebSocket(`${l.at.replace(/^http/,`ws`)}${l.at.includes(`?`)?`&`:`?`}ticket=${encodeURIComponent(l.ticket)}`,[et]):n()}catch{OA=!0,u=!1,d=n()}r=d,d.binaryType=o;let f=!1;d.onopen=e=>{f=!0,DA(s.onopen,e)},d.onmessage=e=>DA(s.onmessage,e),d.onclose=e=>{u&&!f&&e.code===1006&&(OA=!0),DA(s.onclose,e)}",
-			"replace": "let u=!OA&&c.ok&&!!l.at&&!!l.ticket,d;console.info(`[PokeFrontier WS] transport selected`,{kind:u?`ticket`:`direct-fallback`,target:__pfJoinDebugTarget()});try{d=u?new WebSocket(`${l.at.replace(/^http/,`ws`)}${l.at.includes(`?`)?`&`:`?`}ticket=${encodeURIComponent(l.ticket)}`,[et]):n()}catch(err){console.error(`[PokeFrontier WS] ticket socket construction failed`,{target:__pfJoinDebugTarget(),error:err?.message??String(err)});OA=!0,u=!1,d=n()}r=d,d.binaryType=o;let f=!1;d.onopen=e=>{f=!0,console.info(`[PokeFrontier WS] socket opened`,{kind:u?`ticket`:`direct-fallback`,target:__pfJoinDebugTarget()}),DA(s.onopen,e)},d.onerror=e=>console.error(`[PokeFrontier WS] socket error`,{target:__pfJoinDebugTarget(),event:e}),d.onmessage=e=>DA(s.onmessage,e),d.onclose=e=>{let __pfFallback=u&&!f&&e.code===1006;__pfFallback&&(OA=!0),console.warn(`[PokeFrontier WS] socket closed`,{target:__pfJoinDebugTarget(),code:e.code,reason:e.reason,beforeOpen:!f}),__pfFallback&&console.warn(`[PokeFrontier WS] switching to direct fallback`),DA(s.onclose,e)}",
+			"find": "let u=!YM&&c.ok&&!!l.at&&!!l.ticket,d;try{d=u?new WebSocket(`${l.at.replace(/^http/,`ws`)}${l.at.includes(`?`)?`&`:`?`}ticket=${encodeURIComponent(l.ticket)}`,[Qe]):n()}catch{YM=!0,u=!1,d=n()}r=d,d.binaryType=o;let f=!1;d.onopen=e=>{f=!0,JM(s.onopen,e)},d.onmessage=e=>JM(s.onmessage,e),d.onclose=e=>{u&&!f&&e.code===1006&&(YM=!0),JM(s.onclose,e)}",
+			"replace": "let u=!YM&&c.ok&&!!l.at&&!!l.ticket,d;console.info(`[PokeFrontier WS] transport selected`,{kind:u?`ticket`:`direct-fallback`,target:__pfJoinDebugTarget()});try{d=u?new WebSocket(`${l.at.replace(/^http/,`ws`)}${l.at.includes(`?`)?`&`:`?`}ticket=${encodeURIComponent(l.ticket)}`,[Qe]):n()}catch(err){console.error(`[PokeFrontier WS] ticket socket construction failed`,{target:__pfJoinDebugTarget(),error:err?.message??String(err)});YM=!0,u=!1,d=n()}r=d,d.binaryType=o;let f=!1;d.onopen=e=>{f=!0,console.info(`[PokeFrontier WS] socket opened`,{kind:u?`ticket`:`direct-fallback`,target:__pfJoinDebugTarget()}),JM(s.onopen,e)},d.onerror=e=>console.error(`[PokeFrontier WS] socket error`,{target:__pfJoinDebugTarget(),event:e}),d.onmessage=e=>JM(s.onmessage,e),d.onclose=e=>{let __pfFallback=u&&!f&&e.code===1006;__pfFallback&&(YM=!0),console.warn(`[PokeFrontier WS] socket closed`,{target:__pfJoinDebugTarget(),code:e.code,reason:e.reason,beforeOpen:!f}),__pfFallback&&console.warn(`[PokeFrontier WS] switching to direct fallback`),JM(s.onclose,e)}",
 			"expected": 1
 		},
 		{
@@ -131,26 +131,26 @@
 		},
 		{
 			"asset": "game.js",
-			"find": "function Cat(){let e=!!R.formal?.duel;",
-			"replace": "var legacyBattleHpRoot=document.createElement(`div`),legacyBattleHpTags=new Map;legacyBattleHpRoot.id=`legacy-battle-hp-tags`;legacyBattleHpRoot.style.cssText=`position:fixed;inset:0;z-index:31;pointer-events:none;overflow:hidden`;document.body.appendChild(legacyBattleHpRoot);function updateBattleHpOverlay(){if(!M.get(`battleHpBars`)||R.battle<0&&!R.nFoes){legacyBattleHpRoot.hidden=!0;legacyBattleHpTags.clear();legacyBattleHpRoot.replaceChildren();return}legacyBattleHpRoot.hidden=!1;let e=new Set(R.party);for(let t of R.foes.subarray(0,R.nFoes))e.add(t);let t=new Set;for(let n of e){if(n<=0||n>=R.count||!R.alive[n]||R.inBall[n]||R.dying[n]||R.kind[n]<2)continue;let r=legacyBattleHpTags.get(n);if(!r){let e=document.createElement(`div`),t=document.createElement(`i`);e.style.cssText=`position:absolute;left:0;top:0;width:48px;height:8px;box-sizing:border-box;border:2px solid #fff;border-radius:4px;background:#17121f;box-shadow:0 1px 3px #000;overflow:hidden;transform:translate(-50%,-100%)`;t.style.cssText=`display:block;height:100%;width:100%;transition:width .12s linear`;e.appendChild(t);legacyBattleHpRoot.appendChild(e);r={el:e,fill:t};legacyBattleHpTags.set(n,r)}let i=R.foes.subarray(0,R.nFoes).includes(n),a=i?`#ef5350`:`#4da3ff`,o=Math.max(0,Math.min(1,R.hp[n]/Math.max(1,R.maxHp[n])));t.add(n);r.el.style.borderColor=a;Y.set(R.px[n],R.py[n]+R.air[n]+.8,R.pz[n]).project(N);r.el.style.display=Y.z<=1&&Math.abs(Y.x)<1.05&&Math.abs(Y.y)<1.05?``:`none`;r.el.style.left=`${((Y.x+1)/2*innerWidth).toFixed(0)}px`;r.el.style.top=`${((1-Y.y)/2*innerHeight).toFixed(0)}px`;r.fill.style.width=`${(o*100).toFixed(0)}%`;r.fill.style.background=a;r.el.title=`${Math.ceil(R.hp[n])}/${Math.ceil(R.maxHp[n])} HP`;r.el.setAttribute(`aria-label`,r.el.title)}for(let[e,n]of legacyBattleHpTags)if(!t.has(e)){n.el.remove();legacyBattleHpTags.delete(e)}}(()=>{let s=document.createElement(\"style\");s.textContent=\n      `#btn-ball .pball[data-ball=\"greatBall\"]:not(.ds){background:linear-gradient(#2b7de9 0 44%,#1c1c22 44% 56%,#f4f4f4 56%)}\n#btn-ball .pball[data-ball=\"ultraBall\"]:not(.ds){background:linear-gradient(#262930 0 44%,#1c1c22 44% 56%,#f4f4f4 56%);border-color:#e8b923}\n#btn-ball .pball[data-ball=\"masterBall\"]:not(.ds){background:linear-gradient(#7b3fe4 0 44%,#1c1c22 44% 56%,#f4f4f4 56%)}\n#btn-ball .pball[data-ball=\"safariBall\"]:not(.ds){background:linear-gradient(#4d8f44 0 44%,#1c1c22 44% 56%,#e6dcc0 56%)}\n#btn-ball .pball[data-ball=\"premierBall\"]:not(.ds){background:linear-gradient(#f4f4f4 0 44%,#d83b3b 44% 56%,#f4f4f4 56%)}\n#btn-ball .pball[data-ball=\"healBall\"]:not(.ds){background:linear-gradient(#f38eb8 0 44%,#4fa7e8 44% 56%,#fce4ef 56%)}\n#btn-ball .pball[data-ball=\"quickBall\"]:not(.ds){background:linear-gradient(#3da5e8 0 44%,#f2d03b 44% 56%,#3da5e8 56%)}\n#btn-ball .pball[data-ball=\"duskBall\"]:not(.ds){background:linear-gradient(#276b3c 0 44%,#16181c 44% 56%,#e0522c 56%)}\n#btn-ball .pball[data-ball=\"timerBall\"]:not(.ds){background:linear-gradient(#f0f0f0 0 44%,#1c1c22 44% 56%,#d83b3b 56%)}\n#btn-ball .pball[data-ball=\"netBall\"]:not(.ds){background:linear-gradient(#2c9ab7 0 44%,#1c1c22 44% 56%,#f4f4f4 56%)}\n#btn-ball .pball[data-ball=\"nestBall\"]:not(.ds){background:linear-gradient(#7bc950 0 44%,#d8b44c 44% 56%,#f4f4f4 56%)}\n#btn-ball .pball[data-ball=\"diveBall\"]:not(.ds){background:linear-gradient(#4faee8 0 44%,#1b4f8c 44% 56%,#e8f6ff 56%)}\n#btn-ball .pball[data-ball=\"repeatBall\"]:not(.ds){background:linear-gradient(#e86830 0 44%,#1c1c22 44% 56%,#f4f4f4 56%)}\n#btn-ball .pball[data-ball=\"luxuryBall\"]:not(.ds){background:linear-gradient(#222228 0 44%,#d8a72c 44% 56%,#222228 56%)}\n#btn-ball .pball[data-ball=\"snagBall\"]:not(.ds){background:linear-gradient(#4b2c78 0 44%,#1c1c22 44% 56%,#8a6db8 56%)}\n#tc #tc-skills button[data-auto]{padding:0 8px;display:inline-flex;align-items:center;gap:4px}\n#tc #tc-skills button[data-auto].on{background:linear-gradient(#56c26e,#278a42 60%);color:#fff;box-shadow:inset 0 2px 0 #fff9,0 var(--dv-lip) 0 var(--dv-edge),0 0 8px #38d66480}\n@keyframes pf-stale-in{from{opacity:0;transform:translate(-50%,-18px)}to{opacity:1;transform:translate(-50%,0)}}\n#stale{top:max(12px,env(safe-area-inset-top));left:50%;right:auto;bottom:auto;transform:translateX(-50%);animation:pf-stale-in .28s ease-out}\n.pkb-mark{display:inline-flex;align-items:center;gap:3px;padding:1px 7px;border-radius:9999px;font:700 9px/14px Space Grotesk,system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;cursor:help;white-space:nowrap}\n.pkb-mark.shiny{background:#fdf3c7;color:#785800;box-shadow:inset 0 0 0 1px #e5be3b}\n.pkb-mark.crystal{background:linear-gradient(135deg,#e4f5ff,#d0ebff);color:#155a85;box-shadow:inset 0 0 0 1px #8bc8ee}\n.pkb-mark.strong{background:#faece5;color:#9a3619;box-shadow:inset 0 0 0 1px #e2a48c}\n.pkb-mark.titan{background:linear-gradient(135deg,#d89614,#b9710b);color:#fff;box-shadow:0 1px 2px #0000001f}\n.pkb-pic.is-crystal{box-shadow:inset 0 0 0 1.5px #7ec3ee,0 0 0 1px #bde4fa}\n.pkb-pic.is-strong{box-shadow:inset 0 0 0 1.5px #d4896a}\n.pkb-pic.is-titan{box-shadow:inset 0 0 0 1.5px #d89614,0 0 0 1px #f3d285}\n.pkb-pic .lv.shiny{cursor:help}\n.pk .pkb-cell .pkb-cdots{position:absolute;top:5px;left:5px;display:flex;gap:3px;z-index:2}\n.pk .pkb-cell .pkb-cdots .dot{position:static;width:5px;height:5px;border-radius:9999px}\n.pk .pkb-cell .dot.crystal{background:#39a0d8;box-shadow:0 0 0 1.5px #dcf2ff}\n.pk .pkb-cell .dot.strong{background:#c45c38;box-shadow:0 0 0 1.5px #fdeae2}\n.pk .pkb-cell .dot.titan{background:#d89614;box-shadow:0 0 0 1.5px #fff3cf}\nem.mark.crystal{color:#2f8fcc;font-style:normal}\nem.mark[data-tip-head]{cursor:help}`;document.head.appendChild(s)})();var __pfAutoBattle=!1,__pfAutoLast=0,__pfAutoPtr=-1,__pfAutoSlot=new Map,__pfAutoAt=new Map;var legacyAutoBattleBtn=Object.assign(document.createElement(`button`),{type:`button`});legacyAutoBattleBtn.dataset.auto=`1`;function __pfSyncAutoBtn(){let hu=typeof A===`function`&&A(`journal.done`,`Done`)===`Kész`;legacyAutoBattleBtn.textContent=__pfAutoBattle?(hu?`⚡ Auto: BE`:`⚡ Auto: ON`):`⚡ Auto`;legacyAutoBattleBtn.classList.toggle(`on`,__pfAutoBattle);legacyAutoBattleBtn.setAttribute(`aria-pressed`,String(__pfAutoBattle));legacyAutoBattleBtn.dataset.tipHead=hu?`Automata harc`:`Auto Battle`;legacyAutoBattleBtn.dataset.tipKind=hu?`Harci mód`:`Combat mode`;legacyAutoBattleBtn.dataset.tipBody=hu?`Bekapcsolva automatikusan használja a Pokémonjaid elérhető képességeit harc közben, és cooldownon tartja őket.`:`When enabled, automatically casts your Pokémon's ready moves in combat to keep all skills on cooldown.`}__pfSyncAutoBtn();legacyAutoBattleBtn.addEventListener(`pointerdown`,e=>{e.preventDefault();e.stopPropagation();__pfAutoPtr=e.pointerId;legacyAutoBattleBtn.setPointerCapture?.(e.pointerId)});legacyAutoBattleBtn.addEventListener(`pointerup`,e=>{if(e.pointerId!==__pfAutoPtr)return;__pfAutoPtr=-1;e.preventDefault();e.stopPropagation();__pfAutoBattle=!__pfAutoBattle;__pfSyncAutoBtn()});legacyAutoBattleBtn.addEventListener(`pointercancel`,()=>{__pfAutoPtr=-1});function updateLegacyAutoBattle(){if(!__pfAutoBattle)return;let now=performance.now();if(now-__pfAutoLast<110)return;__pfAutoLast=now;let _w=R;if(!_w||_w.staging||_w.formal?.done||document.querySelector(`#dialog.open`)||_w.ride?.on||_w.ride?.behind)return;let _inFight=a=>_w.inRealFight||_w.formal!==null||_w.battle>=0||_w.arena>=0||_w.nFoes>0||_w.beset(a)>=0||_w.chaser(a)>=0;let _pickTarget=a=>{let f=_w.beset(a);if(f>=0&&W.hostile(f))return f;f=_w.chaser(a);if(f>=0&&W.hostile(f))return f;if(_w.ordT[a]>=0&&W.hostile(_w.ordT[a]))return _w.ordT[a];f=_w.nearestFoe(_w.px[a],_w.pz[a],_w.formal?60:20,a);if(f>=0)return f;for(let k=0;k<_w.nFoes;k++){let x=_w.foes[k];if(x>0&&_w.alive[x]&&!_w.inBall[x]&&!_w.dying[x])return x}return -1};if(_w.controlled>0){let a=_w.controlled;if(!_inFight(a))return;let t=_pickTarget(a);if(t<0&&_w.formal===null&&_w.battle<0&&_w.arena<0&&!_w.nFoes)return;if(_w.action[a]===1&&!_w.inRecovery(a))return;if(_w.stun[a]||_w.ceasefire(a))return;for(let c=0;c<4;c++){let m=_w.moves[a*4+c];if(!m||_w.cooldown[a*4+c]>0||!_w.canUse(a,c)||_w.tricks.blocked(a,c))continue;let ang=t>=0?Math.atan2(_w.pz[t]-_w.pz[a],_w.px[t]-_w.px[a]):_w.facing[a];if(!_w.fireNow(a,c,ang))return}return}let actors=W.who();if(!actors.length)actors=_w.party.filter(a=>_w.alive[a]&&!_w.inBall[a]&&!_w.dying[a]);for(let a of actors){if(!_w.alive[a]||_w.inBall[a]||_w.dying[a]||_w.stun[a]||_w.ceasefire(a)||_w.ride?.mount===a)continue;if(_w.action[a]===1&&!_w.inRecovery(a))continue;let pend=_w.ordMove[a];if(pend>=0&&_w.moves[a*4+pend]&&_w.cooldown[a*4+pend]<=0&&_w.canUse(a,pend)&&(_w.ordT[a]<0||_w.alive[_w.ordT[a]]&&!_w.inBall[_w.ordT[a]]&&!_w.dying[_w.ordT[a]])&&now-(__pfAutoAt.get(a)??0)<2200)continue;let t=_pickTarget(a);if(!_inFight(a)||t<0&&!_w.nFoes&&_w.formal===null&&_w.battle<0&&_w.arena<0)continue;let dist=t>=0?Math.hypot(_w.px[t]-_w.px[a],_w.pz[t]-_w.pz[a]):0,last=__pfAutoSlot.get(a)??-1,cands=[];for(let c=0;c<4;c++){let m=_w.moves[a*4+c];if(!m||_w.cooldown[a*4+c]>0||!_w.canUse(a,c)||_w.tricks.blocked(a,c))continue;let intent=_w.intentOf(m),def=_w.moveDef(m);if(intent===3&&_w.hp[a]>=_w.maxHp[a]*.85)continue;let base=intent===3?(_w.hp[a]<_w.maxHp[a]*.65?1600:900):def?.power>0?1e3+def.power:intent===2||intent===4?550:350,inR=t<0||intent===2||intent===3||intent===4||_w.inReach(a,t,dist,_w.reachOf(m,a));cands.push({c,score:base+(inR?300:0),rr:(c-last+3)%4})}cands.sort((x,y)=>y.score-x.score||x.rr-y.rr);for(let{c}of cands){_w.calls.clear(a);let tgt=t>=0?{foe:t,x:_w.px[t],z:_w.pz[t]}:{foe:-1,x:_w.px[a],z:_w.pz[a]},res=_w.command(a,c,tgt);if(res&&res.did!==`none`&&res.did!==`prime`){__pfAutoSlot.set(a,c);__pfAutoAt.set(a,now);res.did===`attack`&&res.target>=0&&W.confirmAt(res.target,[a]);break}}}}function Cat(){let e=!!R.formal?.duel;",
+			"find": "function drt(){let e=!!R.formal?.duel;",
+			"replace": "var legacyBattleHpRoot=document.createElement(`div`),legacyBattleHpTags=new Map;legacyBattleHpRoot.id=`legacy-battle-hp-tags`;legacyBattleHpRoot.style.cssText=`position:fixed;inset:0;z-index:31;pointer-events:none;overflow:hidden`;document.body.appendChild(legacyBattleHpRoot);function updateBattleHpOverlay(){if(!j.get(`battleHpBars`)||R.battle<0&&!R.nFoes){legacyBattleHpRoot.hidden=!0;legacyBattleHpTags.clear();legacyBattleHpRoot.replaceChildren();return}legacyBattleHpRoot.hidden=!1;let e=new Set(R.party);for(let t of R.foes.subarray(0,R.nFoes))e.add(t);let t=new Set;for(let n of e){if(n<=0||n>=R.count||!R.alive[n]||R.inBall[n]||R.dying[n]||R.kind[n]<2)continue;let r=legacyBattleHpTags.get(n);if(!r){let e=document.createElement(`div`),t=document.createElement(`i`);e.style.cssText=`position:absolute;left:0;top:0;width:48px;height:8px;box-sizing:border-box;border:2px solid #fff;border-radius:4px;background:#17121f;box-shadow:0 1px 3px #000;overflow:hidden;transform:translate(-50%,-100%)`;t.style.cssText=`display:block;height:100%;width:100%;transition:width .12s linear`;e.appendChild(t);legacyBattleHpRoot.appendChild(e);r={el:e,fill:t};legacyBattleHpTags.set(n,r)}let i=R.foes.subarray(0,R.nFoes).includes(n),a=i?`#ef5350`:`#4da3ff`,o=Math.max(0,Math.min(1,R.hp[n]/Math.max(1,R.maxHp[n])));t.add(n);r.el.style.borderColor=a;Y.set(R.px[n],R.py[n]+R.air[n]+.8,R.pz[n]).project(M);r.el.style.display=Y.z<=1&&Math.abs(Y.x)<1.05&&Math.abs(Y.y)<1.05?``:`none`;r.el.style.left=`${((Y.x+1)/2*innerWidth).toFixed(0)}px`;r.el.style.top=`${((1-Y.y)/2*innerHeight).toFixed(0)}px`;r.fill.style.width=`${(o*100).toFixed(0)}%`;r.fill.style.background=a;r.el.title=`${Math.ceil(R.hp[n])}/${Math.ceil(R.maxHp[n])} HP`;r.el.setAttribute(`aria-label`,r.el.title)}for(let[e,n]of legacyBattleHpTags)if(!t.has(e)){n.el.remove();legacyBattleHpTags.delete(e)}}(()=>{let s=document.createElement(\"style\");s.textContent=\n      `#btn-ball .pball[data-ball=\"greatBall\"]:not(.ds){background:linear-gradient(#2b7de9 0 44%,#1c1c22 44% 56%,#f4f4f4 56%)}\n#btn-ball .pball[data-ball=\"ultraBall\"]:not(.ds){background:linear-gradient(#262930 0 44%,#1c1c22 44% 56%,#f4f4f4 56%);border-color:#e8b923}\n#btn-ball .pball[data-ball=\"masterBall\"]:not(.ds){background:linear-gradient(#7b3fe4 0 44%,#1c1c22 44% 56%,#f4f4f4 56%)}\n#btn-ball .pball[data-ball=\"safariBall\"]:not(.ds){background:linear-gradient(#4d8f44 0 44%,#1c1c22 44% 56%,#e6dcc0 56%)}\n#btn-ball .pball[data-ball=\"premierBall\"]:not(.ds){background:linear-gradient(#f4f4f4 0 44%,#d83b3b 44% 56%,#f4f4f4 56%)}\n#btn-ball .pball[data-ball=\"healBall\"]:not(.ds){background:linear-gradient(#f38eb8 0 44%,#4fa7e8 44% 56%,#fce4ef 56%)}\n#btn-ball .pball[data-ball=\"quickBall\"]:not(.ds){background:linear-gradient(#3da5e8 0 44%,#f2d03b 44% 56%,#3da5e8 56%)}\n#btn-ball .pball[data-ball=\"duskBall\"]:not(.ds){background:linear-gradient(#276b3c 0 44%,#16181c 44% 56%,#e0522c 56%)}\n#btn-ball .pball[data-ball=\"timerBall\"]:not(.ds){background:linear-gradient(#f0f0f0 0 44%,#1c1c22 44% 56%,#d83b3b 56%)}\n#btn-ball .pball[data-ball=\"netBall\"]:not(.ds){background:linear-gradient(#2c9ab7 0 44%,#1c1c22 44% 56%,#f4f4f4 56%)}\n#btn-ball .pball[data-ball=\"nestBall\"]:not(.ds){background:linear-gradient(#7bc950 0 44%,#d8b44c 44% 56%,#f4f4f4 56%)}\n#btn-ball .pball[data-ball=\"diveBall\"]:not(.ds){background:linear-gradient(#4faee8 0 44%,#1b4f8c 44% 56%,#e8f6ff 56%)}\n#btn-ball .pball[data-ball=\"repeatBall\"]:not(.ds){background:linear-gradient(#e86830 0 44%,#1c1c22 44% 56%,#f4f4f4 56%)}\n#btn-ball .pball[data-ball=\"luxuryBall\"]:not(.ds){background:linear-gradient(#222228 0 44%,#d8a72c 44% 56%,#222228 56%)}\n#btn-ball .pball[data-ball=\"snagBall\"]:not(.ds){background:linear-gradient(#4b2c78 0 44%,#1c1c22 44% 56%,#8a6db8 56%)}\n#tc #tc-skills button[data-auto]{padding:0 8px;display:inline-flex;align-items:center;gap:4px}\n#tc #tc-skills button[data-auto].on{background:linear-gradient(#56c26e,#278a42 60%);color:#fff;box-shadow:inset 0 2px 0 #fff9,0 var(--dv-lip) 0 var(--dv-edge),0 0 8px #38d66480}\n@keyframes pf-stale-in{from{opacity:0;transform:translate(-50%,-18px)}to{opacity:1;transform:translate(-50%,0)}}\n#stale{top:max(12px,env(safe-area-inset-top));left:50%;right:auto;bottom:auto;transform:translateX(-50%);animation:pf-stale-in .28s ease-out}\n.pkb-mark{display:inline-flex;align-items:center;gap:3px;padding:1px 7px;border-radius:9999px;font:700 9px/14px Space Grotesk,system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;cursor:help;white-space:nowrap}\n.pkb-mark.shiny{background:#fdf3c7;color:#785800;box-shadow:inset 0 0 0 1px #e5be3b}\n.pkb-mark.crystal{background:linear-gradient(135deg,#e4f5ff,#d0ebff);color:#155a85;box-shadow:inset 0 0 0 1px #8bc8ee}\n.pkb-mark.strong{background:#faece5;color:#9a3619;box-shadow:inset 0 0 0 1px #e2a48c}\n.pkb-mark.titan{background:linear-gradient(135deg,#d89614,#b9710b);color:#fff;box-shadow:0 1px 2px #0000001f}\n.pkb-pic.is-crystal{box-shadow:inset 0 0 0 1.5px #7ec3ee,0 0 0 1px #bde4fa}\n.pkb-pic.is-strong{box-shadow:inset 0 0 0 1.5px #d4896a}\n.pkb-pic.is-titan{box-shadow:inset 0 0 0 1.5px #d89614,0 0 0 1px #f3d285}\n.pkb-pic .lv.shiny{cursor:help}\n.pk .pkb-cell .pkb-cdots{position:absolute;top:5px;left:5px;display:flex;gap:3px;z-index:2}\n.pk .pkb-cell .pkb-cdots .dot{position:static;width:5px;height:5px;border-radius:9999px}\n.pk .pkb-cell .dot.crystal{background:#39a0d8;box-shadow:0 0 0 1.5px #dcf2ff}\n.pk .pkb-cell .dot.strong{background:#c45c38;box-shadow:0 0 0 1.5px #fdeae2}\n.pk .pkb-cell .dot.titan{background:#d89614;box-shadow:0 0 0 1.5px #fff3cf}\nem.mark.crystal{color:#2f8fcc;font-style:normal}\nem.mark[data-tip-head]{cursor:help}`;document.head.appendChild(s)})();var __pfAutoBattle=!1,__pfAutoLast=0,__pfAutoPtr=-1,__pfAutoSlot=new Map,__pfAutoAt=new Map;var legacyAutoBattleBtn=Object.assign(document.createElement(`button`),{type:`button`});legacyAutoBattleBtn.dataset.auto=`1`;function __pfSyncAutoBtn(){let hu=typeof k===`function`&&k(`journal.done`,`Done`)===`Kész`;legacyAutoBattleBtn.textContent=__pfAutoBattle?(hu?`⚡ Auto: BE`:`⚡ Auto: ON`):`⚡ Auto`;legacyAutoBattleBtn.classList.toggle(`on`,__pfAutoBattle);legacyAutoBattleBtn.setAttribute(`aria-pressed`,String(__pfAutoBattle));legacyAutoBattleBtn.dataset.tipHead=hu?`Automata harc`:`Auto Battle`;legacyAutoBattleBtn.dataset.tipKind=hu?`Harci mód`:`Combat mode`;legacyAutoBattleBtn.dataset.tipBody=hu?`Bekapcsolva automatikusan használja a Pokémonjaid elérhető képességeit harc közben, és cooldownon tartja őket.`:`When enabled, automatically casts your Pokémon's ready moves in combat to keep all skills on cooldown.`}__pfSyncAutoBtn();legacyAutoBattleBtn.addEventListener(`pointerdown`,e=>{e.preventDefault();e.stopPropagation();__pfAutoPtr=e.pointerId;legacyAutoBattleBtn.setPointerCapture?.(e.pointerId)});legacyAutoBattleBtn.addEventListener(`pointerup`,e=>{if(e.pointerId!==__pfAutoPtr)return;__pfAutoPtr=-1;e.preventDefault();e.stopPropagation();__pfAutoBattle=!__pfAutoBattle;__pfSyncAutoBtn()});legacyAutoBattleBtn.addEventListener(`pointercancel`,()=>{__pfAutoPtr=-1});function updateLegacyAutoBattle(){if(!__pfAutoBattle)return;let now=performance.now();if(now-__pfAutoLast<110)return;__pfAutoLast=now;let _w=R;if(!_w||_w.staging||_w.formal?.done||document.querySelector(`#dialog.open`)||_w.ride?.on||_w.ride?.behind)return;let _inFight=a=>_w.inRealFight||_w.formal!==null||_w.battle>=0||_w.arena>=0||_w.nFoes>0||_w.beset(a)>=0||_w.chaser(a)>=0;let _pickTarget=a=>{let f=_w.beset(a);if(f>=0&&W.hostile(f))return f;f=_w.chaser(a);if(f>=0&&W.hostile(f))return f;if(_w.ordT[a]>=0&&W.hostile(_w.ordT[a]))return _w.ordT[a];f=_w.nearestFoe(_w.px[a],_w.pz[a],_w.formal?60:20,a);if(f>=0)return f;for(let k=0;k<_w.nFoes;k++){let x=_w.foes[k];if(x>0&&_w.alive[x]&&!_w.inBall[x]&&!_w.dying[x])return x}return -1};if(_w.controlled>0){let a=_w.controlled;if(!_inFight(a))return;let t=_pickTarget(a);if(t<0&&_w.formal===null&&_w.battle<0&&_w.arena<0&&!_w.nFoes)return;if(_w.action[a]===1&&!_w.inRecovery(a))return;if(_w.stun[a]||_w.ceasefire(a))return;for(let c=0;c<4;c++){let m=_w.moves[a*4+c];if(!m||_w.cooldown[a*4+c]>0||!_w.canUse(a,c)||_w.tricks.blocked(a,c))continue;let ang=t>=0?Math.atan2(_w.pz[t]-_w.pz[a],_w.px[t]-_w.px[a]):_w.facing[a];if(!_w.fireNow(a,c,ang))return}return}let actors=W.who();if(!actors.length)actors=_w.party.filter(a=>_w.alive[a]&&!_w.inBall[a]&&!_w.dying[a]);for(let a of actors){if(!_w.alive[a]||_w.inBall[a]||_w.dying[a]||_w.stun[a]||_w.ceasefire(a)||_w.ride?.mount===a)continue;if(_w.action[a]===1&&!_w.inRecovery(a))continue;let pend=_w.ordMove[a];if(pend>=0&&_w.moves[a*4+pend]&&_w.cooldown[a*4+pend]<=0&&_w.canUse(a,pend)&&(_w.ordT[a]<0||_w.alive[_w.ordT[a]]&&!_w.inBall[_w.ordT[a]]&&!_w.dying[_w.ordT[a]])&&now-(__pfAutoAt.get(a)??0)<2200)continue;let t=_pickTarget(a);if(!_inFight(a)||t<0&&!_w.nFoes&&_w.formal===null&&_w.battle<0&&_w.arena<0)continue;let dist=t>=0?Math.hypot(_w.px[t]-_w.px[a],_w.pz[t]-_w.pz[a]):0,last=__pfAutoSlot.get(a)??-1,cands=[];for(let c=0;c<4;c++){let m=_w.moves[a*4+c];if(!m||_w.cooldown[a*4+c]>0||!_w.canUse(a,c)||_w.tricks.blocked(a,c))continue;let intent=_w.intentOf(m),def=_w.moveDef(m);if(intent===3&&_w.hp[a]>=_w.maxHp[a]*.85)continue;let base=intent===3?(_w.hp[a]<_w.maxHp[a]*.65?1600:900):def?.power>0?1e3+def.power:intent===2||intent===4?550:350,inR=t<0||intent===2||intent===3||intent===4||_w.inReach(a,t,dist,_w.reachOf(m,a));cands.push({c,score:base+(inR?300:0),rr:(c-last+3)%4})}cands.sort((x,y)=>y.score-x.score||x.rr-y.rr);for(let{c}of cands){_w.calls.clear(a);let tgt=t>=0?{foe:t,x:_w.px[t],z:_w.pz[t]}:{foe:-1,x:_w.px[a],z:_w.pz[a]},res=_w.command(a,c,tgt);if(res&&res.did!==`none`&&res.did!==`prime`){__pfAutoSlot.set(a,c);__pfAutoAt.set(a,now);res.did===`attack`&&res.target>=0&&W.confirmAt(res.target,[a]);break}}}}function drt(){let e=!!R.formal?.duel;",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "Out(),Cat(),Oat(),Cit(),",
-			"replace": "Out(),Cat(),Oat(),Cit(),updateBattleHpOverlay(),updateLegacyAutoBattle(),",
+			"find": "ndt(),drt(),_rt(),Ttt(),",
+			"replace": "ndt(),drt(),_rt(),Ttt(),updateBattleHpOverlay(),updateLegacyAutoBattle(),",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
 			"find": "ready:(e,t)=>G.sendDuel({op:`ready`,id:e,team:t})",
-			"replace": "ready:(e,t)=>G.sendDuel({op:`ready`,id:e,team:t,mods:kB.skills.mods??{}})",
+			"replace": "ready:(e,t)=>G.sendDuel({op:`ready`,id:e,team:t,mods:gW.skills.mods??{}})",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "D8e=class{host;d=null;w=null;trainer=-1;char=``;mons=new Map",
-			"replace": "D8e=class{host;d=null;w=null;trainer=-1;char=``;foeMods=null;modsApplied=-1;mons=new Map",
+			"find": "j3e=class{host;d=null;w=null;trainer=-1;char=``;mons=new Map",
+			"replace": "j3e=class{host;d=null;w=null;trainer=-1;char=``;foeMods=null;modsApplied=-1;mons=new Map",
 			"expected": 1
 		},
 		{
@@ -179,13 +179,13 @@
 		},
 		{
 			"asset": "game.js",
-			"find": "sot.update(R,nK.size?[]:[0,...R.party],e=>e===0?vK.h*.95:tL.drawnHeight(R.kind[e]-2),M.get(`hpBars`)",
-			"replace": "sot.update(R,nK.size?[]:[0,...R.party],e=>e===0?vK.h*.95:tL.drawnHeight(R.kind[e]-2),`off`",
+			"find": "yit.update(R,hJ.size?[]:[0,...R.party],e=>e===0?DJ.h*.95:PV.drawnHeight(R.kind[e]-2),j.get(`hpBars`)",
+			"replace": "yit.update(R,hJ.size?[]:[0,...R.party],e=>e===0?DJ.h*.95:PV.drawnHeight(R.kind[e]-2),`off`",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "M.get(`foeHpBar`)&&l9?n9:-1",
+			"find": "j.get(`foeHpBar`)&&l9?n9:-1",
 			"replace": "-1",
 			"expected": 1
 		},
@@ -198,37 +198,37 @@
 		{
 			"asset": "game.js",
 			"find": "else R.evolve(n);",
-			"replace": "else(R.evolve(n),e1.memos.set(n,{...e1.memo(n),evolvedOn:Date.now()}));",
+			"replace": "else(R.evolve(n),Z$.memos.set(n,{...Z$.memo(n),evolvedOn:Date.now()}));",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
 			"find": "G.fights.evolve(n,!0,t=>{t!==null&&(",
-			"replace": "G.fights.evolve(n,!0,t=>{t!==null&&(e1.memos.set(n,{...e1.memo(n),evolvedOn:Date.now()}),",
+			"replace": "G.fights.evolve(n,!0,t=>{t!==null&&(Z$.memos.set(n,{...Z$.memo(n),evolvedOn:Date.now()}),",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "hatched:(e,t,n,r)=>TU.push({a:e,dex:t,shiny:n,done:r})",
-			"replace": "hatched:(e,t,n,r)=>(e1.memos.set(e,{...e1.memo(e),hatchedOn:Date.now()}),TU.push({a:e,dex:t,shiny:n,done:r}))",
+			"find": "hatched:(e,t,n,r)=>gK.push({a:e,dex:t,shiny:n,done:r})",
+			"replace": "hatched:(e,t,n,r)=>(Z$.memos.set(e,{...Z$.memo(e),hatchedOn:Date.now()}),gK.push({a:e,dex:t,shiny:n,done:r}))",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "e.metOn?new Date(e.metOn).toLocaleDateString(Bf,{year:`numeric`,month:`short`,day:`numeric`}):``",
-			"replace": "e.metOn?new Date(e.metOn).toLocaleString(Bf,{year:`numeric`,month:`short`,day:`numeric`,hour:`numeric`,minute:`2-digit`}):``",
+			"find": "e.metOn?new Date(e.metOn).toLocaleDateString(kf,{year:`numeric`,month:`short`,day:`numeric`}):``",
+			"replace": "e.metOn?new Date(e.metOn).toLocaleString(kf,{year:`numeric`,month:`short`,day:`numeric`,hour:`numeric`,minute:`2-digit`}):``",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "${a?`<dt>${A(`menus.date`,`Date`)}</dt><dd>${a}</dd>`:``}",
-			"replace": "${a?`<dt>${A(`menus.date`,`Date`)}</dt><dd>${a}</dd>`:``}${e.hatchedOn?`<dt>${A(`menus.hatchedOn`,`Hatched`)}</dt><dd>${new Date(e.hatchedOn).toLocaleString(Bf,{year:`numeric`,month:`short`,day:`numeric`,hour:`numeric`,minute:`2-digit`})}</dd>`:``}${e.evolvedOn?`<dt>${A(`menus.evolvedOn`,`Evolved`)}</dt><dd>${new Date(e.evolvedOn).toLocaleString(Bf,{year:`numeric`,month:`short`,day:`numeric`,hour:`numeric`,minute:`2-digit`})}</dd>`:``}",
+			"find": "${a?`<dt>${k(`menus.date`,`Date`)}</dt><dd>${a}</dd>`:``}",
+			"replace": "${a?`<dt>${k(`menus.date`,`Date`)}</dt><dd>${a}</dd>`:``}${e.hatchedOn?`<dt>${k(`menus.hatchedOn`,`Hatched`)}</dt><dd>${new Date(e.hatchedOn).toLocaleString(kf,{year:`numeric`,month:`short`,day:`numeric`,hour:`numeric`,minute:`2-digit`})}</dd>`:``}${e.evolvedOn?`<dt>${k(`menus.evolvedOn`,`Evolved`)}</dt><dd>${new Date(e.evolvedOn).toLocaleString(kf,{year:`numeric`,month:`short`,day:`numeric`,hour:`numeric`,minute:`2-digit`})}</dd>`:``}",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "function Zot(e,t){return!qc(e)||!WK()?!1:!G.fights.on||",
-			"replace": "function Zot(e,t){return!qc(e)||!WK()||!G.fights.on?!1:",
+			"find": "function Bat(e,t){return!al(e)||!KJ()?!1:!G.fights.on||",
+			"replace": "function Bat(e,t){return!al(e)||!KJ()||!G.fights.on?!1:",
 			"expected": 1
 		},
 		{
@@ -257,8 +257,8 @@
 		},
 		{
 			"asset": "names.js",
-			"find": "this.edges.clear(o),this.ownLevel.delete(o),",
-			"replace": "this.edges.clear(o),this.ownLevel.delete(o),this.origLevel[o]=0,",
+			"find": "this.edges.clear(a),this.ownLevel.delete(a),",
+			"replace": "this.edges.clear(a),this.ownLevel.delete(a),this.origLevel[a]=0,",
 			"expected": 1
 		},
 		{
@@ -305,8 +305,8 @@
 		},
 		{
 			"asset": "quests.js",
-			"find": "function X(e,t,n,r=!1){let i=[];if(!n)return i;for(let[a,o]of Object.entries(n.items??{}))B(a)&&o&&(r||t.add(a,o),i.push({kind:`item`,item:a,n:o}),a===`pokedex`&&e.set(`item.pokedex`));if(n.money){let t=ke(n.money,R);r||e.pay(t),i.push({kind:`money`,n:t})}",
-			"replace": "function X(e,t,n,r=!1){let i=[];if(!n)return i;for(let[a,o]of Object.entries(n.items??{}))B(a)&&o&&(t.add(a,o),i.push({kind:`item`,item:a,n:o}),a===`pokedex`&&e.set(`item.pokedex`));if(n.money){let t=ke(n.money,R);e.pay(t),i.push({kind:`money`,n:t})}",
+			"find": "function X(e,t,n,r=!1){let i=[];if(!n)return i;for(let[a,o]of Object.entries(n.items??{}))B(a)&&o&&(r||t.add(a,o),i.push({kind:`item`,item:a,n:o}),a===`pokedex`&&e.set(`item.pokedex`));if(n.money){let t=ie(n.money,R);r||e.pay(t),i.push({kind:`money`,n:t})}",
+			"replace": "function X(e,t,n,r=!1){let i=[];if(!n)return i;for(let[a,o]of Object.entries(n.items??{}))B(a)&&o&&(t.add(a,o),i.push({kind:`item`,item:a,n:o}),a===`pokedex`&&e.set(`item.pokedex`));if(n.money){let t=ie(n.money,R);e.pay(t),i.push({kind:`money`,n:t})}",
 			"expected": 1
 		},
 		{
@@ -317,68 +317,68 @@
 		},
 		{
 			"asset": "authoredworld.js",
-			"find": "faces=[0,1,2,3].map(()=>new As(512,512))",
-			"replace": "faces=[0,1,2,3].map(()=>new As(1024,1024))",
+			"find": "faces=[0,1,2,3].map(()=>new So(512,512))",
+			"replace": "faces=[0,1,2,3].map(()=>new So(1024,1024))",
 			"expected": 1
 		},
 		{
 			"asset": "authoredworld.js",
-			"find": "below=new As(768,768)",
-			"replace": "below=new As(1024,1024)",
+			"find": "below=new So(768,768)",
+			"replace": "below=new So(1024,1024)",
 			"expected": 1
 		},
 		{
 			"asset": "authoredworld.js",
-			"find": "for(let e of[this.pane.texture,this.below.texture,...this.faces.map(e=>e.texture)])e.magFilter=Ys",
-			"replace": "for(let e of[this.below.texture,...this.faces.map(e=>e.texture)])e.magFilter=Ys",
+			"find": "for(let e of[this.pane.texture,this.below.texture,...this.faces.map(e=>e.texture)])e.magFilter=Jo",
+			"replace": "for(let e of[this.below.texture,...this.faces.map(e=>e.texture)])e.magFilter=Jo",
 			"expected": 1
 		},
 		{
 			"asset": "authoredworld.js",
-			"find": "function cR(e,t){let n=new Ps({map:e});return n.onBeforeCompile=",
-			"replace": "function legacyAirBlurMat(e,s){let t=new Ps({map:e,depthWrite:!1,fog:!1});return t.onBeforeCompile=e=>{e.uniforms.paneSize=s,e.fragmentShader=`uniform vec2 paneSize;\\n${e.fragmentShader.replace(`#include <map_fragment>`,`#ifdef USE_MAP\\nvec2 _uv=clamp(gl_FragCoord.xy/paneSize,0.001,0.999);\\nvec2 _b=vec2(2.6)/paneSize;\\nvec4 sampledDiffuseColor=texture2D(map,_uv)*0.227027+(texture2D(map,clamp(_uv+vec2(_b.x,0.0),0.001,0.999))+texture2D(map,clamp(_uv-vec2(_b.x,0.0),0.001,0.999))+texture2D(map,clamp(_uv+vec2(0.0,_b.y),0.001,0.999))+texture2D(map,clamp(_uv-vec2(0.0,_b.y),0.001,0.999)))*0.121622+(texture2D(map,clamp(_uv+vec2(_b.x,_b.y),0.001,0.999))+texture2D(map,clamp(_uv+vec2(-_b.x,_b.y),0.001,0.999))+texture2D(map,clamp(_uv+vec2(_b.x,-_b.y),0.001,0.999))+texture2D(map,clamp(_uv+vec2(-_b.x,-_b.y),0.001,0.999)))*0.071621;\\n#ifdef DECODE_VIDEO_TEXTURE\\nsampledDiffuseColor=sRGBTransferEOTF(sampledDiffuseColor);\\n#endif\\ndiffuseColor*=sampledDiffuseColor;\\n#endif`)}`},t.customProgramCacheKey=()=>`pidgeot-air-blur-v2`,t}function cR(e,t){let n=new Ps({map:e});return n.onBeforeCompile=",
+			"find": "function vR(e,t){let n=new Eo({map:e});return n.onBeforeCompile=",
+			"replace": "function legacyAirBlurMat(e,s){let t=new Eo({map:e,depthWrite:!1,fog:!1});return t.onBeforeCompile=e=>{e.uniforms.paneSize=s,e.fragmentShader=`uniform vec2 paneSize;\\n${e.fragmentShader.replace(`#include <map_fragment>`,`#ifdef USE_MAP\\nvec2 _uv=clamp(gl_FragCoord.xy/paneSize,0.001,0.999);\\nvec2 _b=vec2(2.6)/paneSize;\\nvec4 sampledDiffuseColor=texture2D(map,_uv)*0.227027+(texture2D(map,clamp(_uv+vec2(_b.x,0.0),0.001,0.999))+texture2D(map,clamp(_uv-vec2(_b.x,0.0),0.001,0.999))+texture2D(map,clamp(_uv+vec2(0.0,_b.y),0.001,0.999))+texture2D(map,clamp(_uv-vec2(0.0,_b.y),0.001,0.999)))*0.121622+(texture2D(map,clamp(_uv+vec2(_b.x,_b.y),0.001,0.999))+texture2D(map,clamp(_uv+vec2(-_b.x,_b.y),0.001,0.999))+texture2D(map,clamp(_uv+vec2(_b.x,-_b.y),0.001,0.999))+texture2D(map,clamp(_uv+vec2(-_b.x,-_b.y),0.001,0.999)))*0.071621;\\n#ifdef DECODE_VIDEO_TEXTURE\\nsampledDiffuseColor=sRGBTransferEOTF(sampledDiffuseColor);\\n#endif\\ndiffuseColor*=sampledDiffuseColor;\\n#endif`)}`},t.customProgramCacheKey=()=>`pidgeot-air-blur-v2`,t}function vR(e,t){let n=new Eo({map:e});return n.onBeforeCompile=",
 			"expected": 1
 		},
 		{
 			"asset": "authoredworld.js",
-			"find": "belowMaterial=new Ps({map:this.below.texture,depthWrite:!1,fog:!1});skyMaterials=this.faces.map(e=>new Ps({map:e.texture,depthWrite:!1,fog:!1}))",
+			"find": "belowMaterial=new Eo({map:this.below.texture,depthWrite:!1,fog:!1});skyMaterials=this.faces.map(e=>new Eo({map:e.texture,depthWrite:!1,fog:!1}))",
 			"replace": "belowMaterial=legacyAirBlurMat(this.pane.texture,this.paneSize);skyMaterials=this.faces.map(()=>legacyAirBlurMat(this.pane.texture,this.paneSize))",
 			"expected": 1
 		},
 		{
 			"asset": "authoredworld.js",
-			"find": "let d=t?Math.max(0,this.eyeY-r):0,f=t?d*7:0,p=t?2*Math.atan(1/qL)*180/Y:90;this.camB.fov!==p&&(this.camB.fov=p,this.camB.updateProjectionMatrix()),this.camB.position.set(i.x,this.eyeY+f,i.z),this.camB.up.set(Math.cos(this.eyeA),0,Math.sin(this.eyeA)),this.camB.lookAt(i.x,this.eyeY-10,i.z),this.h.outside(this.below,this.camB,a,i.x,i.z,this.extra)}else this.plan&&this.throughPanes(this.plan,i.x,l-oR,i.z,u,d,a);if(this.flip++,this.hasDeck)",
-			"replace": "let _buf=this.h.renderer.getDrawingBufferSize(this.buffer),_w=Math.max(1,Math.floor(_buf.x)),_h=Math.max(1,Math.floor(_buf.y)),_rw=Math.max(1,Math.floor(_w*.5)),_rh=Math.max(1,Math.floor(_h*.5));(this.pane.width!==_rw||this.pane.height!==_rh)&&this.pane.setSize(_rw,_rh),this.pane.scissorTest=!1,this.paneSize.value.set(_w,_h);let _cam=this.h.camera,_cx=(this.plan.x0+this.plan.x1)/2,_cz=(this.plan.z0+this.plan.z1)/2,_ci=Math.cos(this.eyeA),_si=Math.sin(this.eyeA);this.cabinToWorld.set(_ci,0,-_si,i.x-(_ci*_cx-_si*_cz),0,1,0,this.eyeY-1.3,_si,0,_ci,i.z-(_si*_cx+_ci*_cz),0,0,0,1),_cam.updateMatrixWorld();let _p=this.camP;this.at.multiplyMatrices(this.cabinToWorld,_cam.matrixWorld).decompose(_p.position,_p.quaternion,_p.scale),_p.near=_cam.near,_p.far=_cam.far,_p.updateMatrixWorld(),_p.projectionMatrix.copy(_cam.projectionMatrix),_p.projectionMatrixInverse.copy(_cam.projectionMatrixInverse),this.h.outside(this.pane,_p,a,i.x,i.z,this.extra)}else this.plan&&this.throughPanes(this.plan,i.x,l-oR,i.z,u,d,a);if(this.flip++,!f&&this.hasDeck)",
+			"find": "let d=t?Math.max(0,this.eyeY-r):0,f=t?d*7:0,p=t?2*Math.atan(1/rR)*180/J:90;this.camB.fov!==p&&(this.camB.fov=p,this.camB.updateProjectionMatrix()),this.camB.position.set(i.x,this.eyeY+f,i.z),this.camB.up.set(Math.cos(this.eyeA),0,Math.sin(this.eyeA)),this.camB.lookAt(i.x,this.eyeY-10,i.z),this.h.outside(this.below,this.camB,a,i.x,i.z,this.extra)}else this.plan&&this.throughPanes(this.plan,i.x,l-gR,i.z,u,d,a);if(this.flip++,this.hasDeck)",
+			"replace": "let _buf=this.h.renderer.getDrawingBufferSize(this.buffer),_w=Math.max(1,Math.floor(_buf.x)),_h=Math.max(1,Math.floor(_buf.y)),_rw=Math.max(1,Math.floor(_w*.5)),_rh=Math.max(1,Math.floor(_h*.5));(this.pane.width!==_rw||this.pane.height!==_rh)&&this.pane.setSize(_rw,_rh),this.pane.scissorTest=!1,this.paneSize.value.set(_w,_h);let _cam=this.h.camera,_cx=(this.plan.x0+this.plan.x1)/2,_cz=(this.plan.z0+this.plan.z1)/2,_ci=Math.cos(this.eyeA),_si=Math.sin(this.eyeA);this.cabinToWorld.set(_ci,0,-_si,i.x-(_ci*_cx-_si*_cz),0,1,0,this.eyeY-1.3,_si,0,_ci,i.z-(_si*_cx+_ci*_cz),0,0,0,1),_cam.updateMatrixWorld();let _p=this.camP;this.at.multiplyMatrices(this.cabinToWorld,_cam.matrixWorld).decompose(_p.position,_p.quaternion,_p.scale),_p.near=_cam.near,_p.far=_cam.far,_p.updateMatrixWorld(),_p.projectionMatrix.copy(_cam.projectionMatrix),_p.projectionMatrixInverse.copy(_cam.projectionMatrixInverse),this.h.outside(this.pane,_p,a,i.x,i.z,this.extra)}else this.plan&&this.throughPanes(this.plan,i.x,l-gR,i.z,u,d,a);if(this.flip++,!f&&this.hasDeck)",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "if(GK()&&n?.id!==`snagBall`)return KK(),null;",
-			"replace": "if(!1)return KK(),null;",
+			"find": "if(qJ()&&n?.id!==`snagBall`)return JJ(),null;",
+			"replace": "if(!1)return JJ(),null;",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "if(n&&n.id!==`snagBall`&&G.meansOnline()&&!G.fights.spends&&!R.formal)return fY(r),jH(A(`main.noCatchHere`,`No wild Pokémon to catch here`)),null;",
+			"find": "if(n&&n.id!==`snagBall`&&G.meansOnline()&&!G.fights.spends&&!R.formal)return mX(r),FG(k(`main.noCatchHere`,`No wild Pokémon to catch here`)),null;",
 			"replace": "if(!1)return null;",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "if(mU&&VU<0&&!(e.ctrlKey||e.metaKey)){let n=performance.now(),r=n-Wtt>Ktt;if(Wtt=n,r){qF=0,VY(Math.sign(t));return}for(qF+=e.deltaMode?t*33:t;Math.abs(qF)>=Gtt;){let e=Math.sign(qF);qF-=e*Gtt,VY(e)}return}",
-			"replace": "if(mU&&VU<0&&!(e.ctrlKey||e.metaKey)){let n=performance.now();if(n-Wtt>=160){Wtt=n,VY(Math.sign(t))}return}",
+			"find": "if(sK&&AK<0&&!(e.ctrlKey||e.metaKey)){let n=performance.now(),r=n-cB>$5e;if(cB=n,r){sB=0,IX(Math.sign(t));return}for(sB+=e.deltaMode?t*33:t;Math.abs(sB)>=lB;){let e=Math.sign(sB);sB-=e*lB,IX(e)}return}",
+			"replace": "if(sK&&AK<0&&!(e.ctrlKey||e.metaKey)){let n=performance.now();if(n-cB>=160){cB=n,IX(Math.sign(t))}return}",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "(e?.id??``)!==DW){let t=DW=e?.id??``,n=e?E(e.id).hg??E(e.id).icon:void 0;n?fu(fV,n).then(e=>{DW===t&&OW(e)}):OW(null)}",
-			"replace": "(e?.id??``)!==DW){let _el=document.querySelector(`#btn-ball .pball`);_el&&(_el.dataset.ball=e?.id??``);let t=DW=e?.id??``,n=e?E(e.id).hg??E(e.id).icon:void 0;n?fu(fV,n).then(e=>{DW===t&&OW(e)}):OW(null)}",
+			"find": "(e?.id??``)!==fq){let t=fq=e?.id??``,n=e?T(e.id).hg??T(e.id).icon:void 0;n?Yu(VW,n).then(e=>{fq===t&&pq(e)}):pq(null)}",
+			"replace": "(e?.id??``)!==fq){let _el=document.querySelector(`#btn-ball .pball`);_el&&(_el.dataset.ball=e?.id??``);let t=fq=e?.id??``,n=e?T(e.id).hg??T(e.id).icon:void 0;n?Yu(VW,n).then(e=>{fq===t&&pq(e)}):pq(null)}",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "function Kq(e,t){let n=E(e);if(GK())",
-			"replace": "function Kq(e,t){let n=E(e);if(!1)",
+			"find": "function kY(e,t){let n=T(e);if(qJ())",
+			"replace": "function kY(e,t){let n=T(e);if(!1)",
 			"expected": 1
 		},
 		{
@@ -389,37 +389,37 @@
 		},
 		{
 			"asset": "game.js",
-			"find": "R.forageServed=WK(),R.partyServed=G.fights.on||G.meansOnline()",
+			"find": "R.forageServed=KJ(),R.partyServed=G.fights.on||G.meansOnline()",
 			"replace": "R.forageServed=!1,R.partyServed=!1",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "new Ret({menus:U,online:WK,away:qK,myId:()=>G.you",
-			"replace": "new Ret({menus:U,online:()=>!1,away:()=>!1,myId:()=>G.you",
+			"find": "new l5e({menus:U,online:KJ,away:YJ,myId:()=>G.you",
+			"replace": "new l5e({menus:U,online:()=>!1,away:()=>!1,myId:()=>G.you",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "else if(!(t.t>=5.5&&GK())&&t.t>=5.5)",
+			"find": "else if(!(t.t>=5.5&&qJ())&&t.t>=5.5)",
 			"replace": "else if(!(t.t>=5.5&&!1)&&t.t>=5.5)",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "async function Mxt(e,t){if(!X3())for(let[t,n]of Object.entries(oce(e)))",
-			"replace": "async function Mxt(e,t){if(!1)for(let[t,n]of Object.entries(oce(e)))",
+			"find": "async function aSt(e,t){if(!Y3())for(let[t,n]of Object.entries(Vce(e)))",
+			"replace": "async function aSt(e,t){if(!1)for(let[t,n]of Object.entries(Vce(e)))",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "remind:(e,t,n,r)=>GK()?`away`:G.fights.on?(G.fights.remind(e,t,n,r),!0):!1",
+			"find": "remind:(e,t,n,r)=>qJ()?`away`:G.fights.on?(G.fights.remind(e,t,n,r),!0):!1",
 			"replace": "remind:(e,t,n,r)=>!1?`away`:G.fights.on?(G.fights.remind(e,t,n,r),!0):!1",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "ask:(e,t,n)=>GK()?`away`:G.fights.on?(G.fights.trade(e,t,e=>{e!==null&&n(e)}),!0):!1",
+			"find": "ask:(e,t,n)=>qJ()?`away`:G.fights.on?(G.fights.trade(e,t,e=>{e!==null&&n(e)}),!0):!1",
 			"replace": "ask:(e,t,n)=>!1?`away`:G.fights.on?(G.fights.trade(e,t,e=>{e!==null&&n(e)}),!0):!1",
 			"expected": 1
 		},
@@ -431,26 +431,26 @@
 		},
 		{
 			"asset": "game.js",
-			"find": "if(G.inChannel())return G.pcBusy()?(t?.(A(`main.moveOnItsWay`,`The last move is still settling: one moment.`),0),0):(G.sendPc({op:`bank`,n:r},e=>t?.(e,e?0:r)),r);let a=n.bankIn(r)",
-			"replace": "if(G.inChannel())return G.pcBusy()?(t?.(A(`main.moveOnItsWay`,`The last move is still settling: one moment.`),0),0):(G.commit().then(o=>o===null?t?.(A(`works.noSave`,`Your game could not save just now: try again.`),0):G.sendPc({op:`bank`,n:r,rev:o},e=>t?.(e,e?0:r))),r);let a=n.bankIn(r)",
+			"find": "if(G.inChannel())return G.pcBusy()?(t?.(k(`main.moveOnItsWay`,`The last move is still settling: one moment.`),0),0):(G.sendPc({op:`bank`,n:r},e=>t?.(e,e?0:r)),r);let a=n.bankIn(r)",
+			"replace": "if(G.inChannel())return G.pcBusy()?(t?.(k(`main.moveOnItsWay`,`The last move is still settling: one moment.`),0),0):(G.commit().then(o=>o===null?t?.(k(`works.noSave`,`Your game could not save just now: try again.`),0):G.sendPc({op:`bank`,n:r,rev:o},e=>t?.(e,e?0:r))),r);let a=n.bankIn(r)",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "if(G.inChannel())return G.pcBusy()?(t?.(A(`main.moveOnItsWay`,`The last move is still settling: one moment.`),0),0):(G.sendPc({op:`unbank`,n:r},e=>t?.(e,e?0:r)),r);let a=n.bankOut(r)",
-			"replace": "if(G.inChannel())return G.pcBusy()?(t?.(A(`main.moveOnItsWay`,`The last move is still settling: one moment.`),0),0):(G.commit().then(o=>o===null?t?.(A(`works.noSave`,`Your game could not save just now: try again.`),0):G.sendPc({op:`unbank`,n:r,rev:o},e=>t?.(e,e?0:r))),r);let a=n.bankOut(r)",
+			"find": "if(G.inChannel())return G.pcBusy()?(t?.(k(`main.moveOnItsWay`,`The last move is still settling: one moment.`),0),0):(G.sendPc({op:`unbank`,n:r},e=>t?.(e,e?0:r)),r);let a=n.bankOut(r)",
+			"replace": "if(G.inChannel())return G.pcBusy()?(t?.(k(`main.moveOnItsWay`,`The last move is still settling: one moment.`),0),0):(G.commit().then(o=>o===null?t?.(k(`works.noSave`,`Your game could not save just now: try again.`),0):G.sendPc({op:`unbank`,n:r,rev:o},e=>t?.(e,e?0:r))),r);let a=n.bankOut(r)",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "new Pet({place:()=>L.key,world:()=>R,online:()=>G.inChannel()||G.playsOnline(),myId:()=>G.you,send:e=>G.sendSnack(e)",
-			"replace": "new Pet({place:()=>L.key,world:()=>R,online:()=>!1,myId:()=>G.you,send:e=>G.sendSnack(e)",
+			"find": "new o5e({place:()=>L.key,world:()=>R,online:()=>G.inChannel()||G.playsOnline(),myId:()=>G.you,send:e=>G.sendSnack(e)",
+			"replace": "new o5e({place:()=>L.key,world:()=>R,online:()=>!1,myId:()=>G.you,send:e=>G.sendSnack(e)",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "function Qj(e,t,n,r){return e?t?n.filter(e=>{let n=r(e.area);return t.ob.some(([t,r,i])=>t===e.national&&Math.hypot(r-n.x,i-n.z)<=e3e)}):[]:[...n]}",
-			"replace": "function Qj(e,t,n,r){return[...n]}",
+			"find": "function yP(e,t,n,r){return e?t?n.filter(e=>{let n=r(e.area);return t.ob.some(([t,r,i])=>t===e.national&&Math.hypot(r-n.x,i-n.z)<=i2e)}):[]:[...n]}",
+			"replace": "function yP(e,t,n,r){return[...n]}",
 			"expected": 1
 		},
 		{
@@ -467,44 +467,44 @@
 		},
 		{
 			"asset": "game.js",
-			"find": "for(let e of[0,...t.party])!t.alive[e]||t.inBall[e]||t.dying[e]||t.hp[e]<=0||t.hp[e]>=t.maxHp[e]||!r(e)||(t.hp[e]=Math.min(t.maxHp[e],t.hp[e]+vpe(t.maxHp[e])))",
-			"replace": "for(let e of[0,...t.party])!t.alive[e]||t.dying[e]||t.hp[e]<=0||t.hp[e]>=t.maxHp[e]||(!r(0)&&(!r(e)||t.inBall[e]))||(t.hp[e]=Math.min(t.maxHp[e],t.hp[e]+vpe(t.maxHp[e])))",
+			"find": "for(let e of[0,...t.party])!t.alive[e]||t.inBall[e]||t.dying[e]||t.hp[e]<=0||t.hp[e]>=t.maxHp[e]||!r(e)||(t.hp[e]=Math.min(t.maxHp[e],t.hp[e]+wfe(t.maxHp[e])))",
+			"replace": "for(let e of[0,...t.party])!t.alive[e]||t.dying[e]||t.hp[e]<=0||t.hp[e]>=t.maxHp[e]||(!r(0)&&(!r(e)||t.inBall[e]))||(t.hp[e]=Math.min(t.maxHp[e],t.hp[e]+wfe(t.maxHp[e])))",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "downHelp(e,t=performance.now()){let n=this.downs.get(e);return n&&t-n.helpAt<=800?Math.min(1,(n.helped+(t-n.helpAt))/Twe):-1}",
-			"replace": "downHelp(e,t=performance.now()){let n=this.downs.get(e);if(!n)return -1;let d=t-n.helpAt;if(d<=800)return Math.min(1,(n.helped+d)/Twe);return n.helped>0?Math.min(1,n.helped/Twe):-1}",
+			"find": "downHelp(e,t=performance.now()){let n=this.downs.get(e);return n&&t-n.helpAt<=800?Math.min(1,(n.helped+(t-n.helpAt))/lTe):-1}",
+			"replace": "downHelp(e,t=performance.now()){let n=this.downs.get(e);if(!n)return -1;let d=t-n.helpAt;if(d<=800)return Math.min(1,(n.helped+d)/lTe);return n.helped>0?Math.min(1,n.helped/lTe):-1}",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "function qit(e){XH?.a!==e&&!qH.includes(e)&&qH.push(e)}",
-			"replace": "function qit(e){if(!e&&e!==0)return;let _n=Q(e),_hu=A(`journal.done`,`Done`)===`Kész`;$H(_hu?`✨ ${_n} készen áll a fejlődésre! Nyisd meg a Csapat menüt az Evolve gombhoz!`:`✨ ${_n} is ready to evolve! Open your Party menu to evolve it.`,4500)}",
+			"find": "function xnt(e){qG?.a!==e&&!WG.includes(e)&&WG.push(e)}",
+			"replace": "function xnt(e){if(!e&&e!==0)return;let _n=Q(e),_hu=k(`journal.done`,`Done`)===`Kész`;XG(_hu?`✨ ${_n} készen áll a fejlődésre! Nyisd meg a Csapat menüt az Evolve gombhoz!`:`✨ ${_n} is ready to evolve! Open your Party menu to evolve it.`,4500)}",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "for(let e of m){let t=R.party[e];t!==void 0&&(R.evolveTo[t]||YH.has(t))&&!qH.includes(t)&&qH.push(t)}",
+			"find": "for(let e of m){let t=R.party[e];t!==void 0&&(R.evolveTo[t]||KG.has(t))&&!WG.includes(t)&&WG.push(t)}",
 			"replace": "for(let e of m){}",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "<div class=\"acts\">${GAe(e,n)}",
-			"replace": "<div class=\"acts\">${(()=>{if(e.breed.isEgg(n))return``;let _evo=e.evolveTo[n]||e.dueEvolutionOf?.(n)||0;if(_evo)return`<button class=\"primary\" data-evolve=\"${n}\" style=\"background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;border-color:#ffd54f;font-weight:700;box-shadow:0 0 10px rgba(245,158,11,.6)\">✨ Evolve → ${j(t.species?.(_evo)??``)}</button>`;let _nat=e.kind[n]-2,_can=!!e.evolutions?.get(_nat)?.length||!!e.bond?.evolutions?.get(_nat)?.length;if(!_can&&e.preEvo){for(let _p of e.preEvo.values()){if(_p.from===_nat){_can=!0;break}}}return _can?`<button disabled style=\"opacity:.45;cursor:not-allowed\">✨ Evolve</button>`:``})()}${GAe(e,n)}",
+			"find": "<div class=\"acts\">${DNe(e,n)}",
+			"replace": "<div class=\"acts\">${(()=>{if(e.breed.isEgg(n))return``;let _evo=e.evolveTo[n]||e.dueEvolutionOf?.(n)||0;if(_evo)return`<button class=\"primary\" data-evolve=\"${n}\" style=\"background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;border-color:#ffd54f;font-weight:700;box-shadow:0 0 10px rgba(245,158,11,.6)\">✨ Evolve → ${A(t.species?.(_evo)??``)}</button>`;let _nat=e.kind[n]-2,_can=!!e.evolutions?.get(_nat)?.length||!!e.bond?.evolutions?.get(_nat)?.length;if(!_can&&e.preEvo){for(let _p of e.preEvo.values()){if(_p.from===_nat){_can=!0;break}}}return _can?`<button disabled style=\"opacity:.45;cursor:not-allowed\">✨ Evolve</button>`:``})()}${DNe(e,n)}",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
 			"find": "else if(a.evolve)this.host.evolveAgain?.(Number(a.evolve)),this.render();",
-			"replace": "else if(a.evolve){let _idx=Number(a.evolve),_w=this.host.world(),_to=_w.evolveTo[_idx]||_w.dueEvolutionOf?.(_idx)||0;if(_to){_w.evolveTo[_idx]=_to;qH.includes(_idx)||qH.push(_idx);this.close?.()}}",
+			"replace": "else if(a.evolve){let _idx=Number(a.evolve),_w=this.host.world(),_to=_w.evolveTo[_idx]||_w.dueEvolutionOf?.(_idx)||0;if(_to){_w.evolveTo[_idx]=_to;WG.includes(_idx)||WG.push(_idx);this.close?.()}}",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "async function p4e(e,t,n){if(!t)return;let i=null;try{i=r.get(Dj),r.set(Dj,t)}catch{return}if(i&&i!==t)try{let r=kj(f4e((await TCe({signal:AbortSignal.timeout(8e3)})).versions??[],i,t),t);if(!r)return;e.innerHTML=r,n.classList.add(`has-news`)}catch{}}",
-			"replace": "async function p4e(e,t,n){try{t&&r.set(Dj,t)}catch{}try{let d=await TCe({signal:AbortSignal.timeout(3e3)}).catch(async()=>{let r=await fetch(`/changelog.json`,{cache:`no-store`});return r.ok?await r.json():null}),i=(d?.versions??[])[0];if(!i)return;let a=kj((i.changes??[]).map(e=>e.title),i.version||t);if(!a)return;e.innerHTML=a,n.classList.add(`has-news`)}catch{}}",
+			"find": "async function _0e(e,t,n){if(!t)return;let i=null;try{i=r.get(JN),r.set(JN,t)}catch{return}if(i&&i!==t)try{let r=XN(g0e((await WCe({signal:AbortSignal.timeout(8e3)})).versions??[],i,t),t);if(!r)return;e.innerHTML=r,n.classList.add(`has-news`)}catch{}}",
+			"replace": "async function _0e(e,t,n){try{t&&r.set(JN,t)}catch{}try{let d=await WCe({signal:AbortSignal.timeout(3e3)}).catch(async()=>{let r=await fetch(`/changelog.json`,{cache:`no-store`});return r.ok?await r.json():null}),i=(d?.versions??[])[0];if(!i)return;let a=XN((i.changes??[]).map(e=>e.title),i.version||t);if(!a)return;e.innerHTML=a,n.classList.add(`has-news`)}catch{}}",
 			"expected": 1
 		},
 		{
@@ -527,20 +527,20 @@
 		},
 		{
 			"asset": "game.js",
-			"find": "function Fq(e,t){if(kn(e)){let t=E(e);iv({name:t.name,...t.hg?{hg:t.hg}:{},rank:-1}),I(F.select)||P.blip();return}",
-			"replace": "var __legacyItemPopAt=new Map;globalThis.__legacyOnItemGain=(e,n=1)=>{if(globalThis.__legacySuppressItemPop>0||!kn(e))return;let t=E(e);if(!t)return;__legacyItemPopAt.set(e,performance.now()),iv({name:n>1?`${t.name} ×${n}`:t.name,...t.hg?{hg:t.hg}:{},rank:-1}),I(F.select)||P.blip()};function Fq(e,t){if(kn(e)){if(performance.now()-(__legacyItemPopAt.get(e)??-1e9)<150)return;let t=E(e);__legacyItemPopAt.set(e,performance.now()),iv({name:t.name,...t.hg?{hg:t.hg}:{},rank:-1}),I(F.select)||P.blip();return}",
+			"find": "function xY(e,t){if(bn(e)){let t=T(e);Ake({name:t.name,...t.hg?{hg:t.hg}:{},rank:-1}),I(F.select)||N.blip();return}",
+			"replace": "var __legacyItemPopAt=new Map;globalThis.__legacyOnItemGain=(e,n=1)=>{if(globalThis.__legacySuppressItemPop>0||!bn(e))return;let t=T(e);if(!t)return;__legacyItemPopAt.set(e,performance.now()),Ake({name:n>1?`${t.name} ×${n}`:t.name,...t.hg?{hg:t.hg}:{},rank:-1}),I(F.select)||N.blip()};function xY(e,t){if(bn(e)){if(performance.now()-(__legacyItemPopAt.get(e)??-1e9)<150)return;let t=T(e);__legacyItemPopAt.set(e,performance.now()),Ake({name:t.name,...t.hg?{hg:t.hg}:{},rank:-1}),I(F.select)||N.blip();return}",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "gH?H.lean(hH,1):_H||H.add(hH)",
-			"replace": "gH?H.lean(hH,1):_H||(globalThis.__legacySuppressItemPop=(globalThis.__legacySuppressItemPop||0)+1,H.add(hH),globalThis.__legacySuppressItemPop--)",
+			"find": "Ztt?H.lean(wG,1):TG||H.add(wG)",
+			"replace": "Ztt?H.lean(wG,1):TG||(globalThis.__legacySuppressItemPop=(globalThis.__legacySuppressItemPop||0)+1,H.add(wG),globalThis.__legacySuppressItemPop--)",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "o&&kn(o)&&H.add(o,1)",
-			"replace": "o&&kn(o)&&(globalThis.__legacySuppressItemPop=(globalThis.__legacySuppressItemPop||0)+1,H.add(o,1),globalThis.__legacySuppressItemPop--)",
+			"find": "o&&bn(o)&&H.add(o,1)",
+			"replace": "o&&bn(o)&&(globalThis.__legacySuppressItemPop=(globalThis.__legacySuppressItemPop||0)+1,H.add(o,1),globalThis.__legacySuppressItemPop--)",
 			"expected": 1
 		},
 		{
@@ -569,26 +569,26 @@
 		},
 		{
 			"asset": "game.js",
-			"find": "L.code&&_L.loopEffect(L.code,F.lowHealth,!1)",
-			"replace": "L.code&&_L.loopEffect(L.code,F.lowHealth,!1),(()=>{for(let _k of[..._L.loops.keys()])_L.loopAt(_k,``,0,null);UI.gba.puffs.length=0,UI.gba.beamWave.clear(),UI.gba.dashTrail.clear(),zI.domes.length=0,zI.dolls.clear(),zI.keyDolls.clear()})()",
+			"find": "L.code&&P.loopEffect(L.code,F.lowHealth,!1)",
+			"replace": "L.code&&P.loopEffect(L.code,F.lowHealth,!1),(()=>{for(let _k of[...P.loops.keys()])P.loopAt(_k,``,0,null);gV.gba.puffs.length=0,gV.gba.beamWave.clear(),gV.gba.dashTrail.clear(),fV.domes.length=0,fV.dolls.clear(),fV.keyDolls.clear()})()",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "for(let e of R.clash.active)i(Zg(R,e));e&&i(e);for(let e of G.clashesShown())i(e);",
-			"replace": "for(let e of R.clash.active)R.alive[e.a]&&!R.dying[e.a]&&!R.inBall[e.a]&&R.alive[e.b]&&!R.dying[e.b]&&!R.inBall[e.b]&&i(Zg(R,e));e&&i(e);for(let e of G.clashesShown())(e.a===void 0||R.alive[e.a]&&!R.dying[e.a]&&!R.inBall[e.a])&&i(e);",
+			"find": "for(let e of R.clash.active)i(FDe(R,e));e&&i(e);for(let e of G.clashesShown())i(e);",
+			"replace": "for(let e of R.clash.active)R.alive[e.a]&&!R.dying[e.a]&&!R.inBall[e.a]&&R.alive[e.b]&&!R.dying[e.b]&&!R.inBall[e.b]&&i(FDe(R,e));e&&i(e);for(let e of G.clashesShown())(e.a===void 0||R.alive[e.a]&&!R.dying[e.a]&&!R.inBall[e.a])&&i(e);",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "o=r?null:kvt(),s=o?Ci[o.family-1]:void 0;",
-			"replace": "o=(()=>{let _o=r?null:kvt();return _o&&_o.a>=0&&(!R.alive[_o.a]||R.dying[_o.a]||R.inBall[_o.a])?null:_o})(),s=o?Ci[o.family-1]:void 0;",
+			"find": "o=r?null:tyt(),s=o?yo[o.family-1]:void 0;",
+			"replace": "o=(()=>{let _o=r?null:tyt();return _o&&_o.a>=0&&(!R.alive[_o.a]||R.dying[_o.a]||R.inBall[_o.a])?null:_o})(),s=o?yo[o.family-1]:void 0;",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "function f$(e,t,n){let r=n>=2?F.superEffective:n<1?F.notEffective:F.effective;PL(e.move,`hit`,{...t,rate:.94+Math.random()*.12},flt(e)),I(r,t)||P.hit(e.power)",
-			"replace": "function f$(e,t,n){let r=n>=2?F.superEffective:n<1?F.notEffective:F.effective;PL(e.move,`hit`,{...t,rate:.94+Math.random()*.12},flt(e));let _near=t?.x===void 0||(t.x-R.px[0])**2+(t.z-R.pz[0])**2<900;I(r,t)||(_near&&P.hit(e.power))",
+			"find": "function l$(e,t,n){let r=n>=2?F.superEffective:n<1?F.notEffective:F.effective;hH(e.move,`hit`,{...t,rate:.94+Math.random()*.12},Blt(e)),I(r,t)||N.hit(e.power)",
+			"replace": "function l$(e,t,n){let r=n>=2?F.superEffective:n<1?F.notEffective:F.effective;hH(e.move,`hit`,{...t,rate:.94+Math.random()*.12},Blt(e));let _near=t?.x===void 0||(t.x-R.px[0])**2+(t.z-R.pz[0])**2<900;I(r,t)||(_near&&N.hit(e.power))",
 			"expected": 1
 		},
 		{
@@ -599,32 +599,32 @@
 		},
 		{
 			"asset": "game.js",
-			"find": "OQ=fje(g,f,N.fov*Math.PI/180,r/i)+8,p&&(OQ=Math.min(OQ,g+_.fogFar*cI.haze+8)),",
-			"replace": "OQ=Math.min(fje(g,f,N.fov*Math.PI/180,r/i)+8,g+_.fogFar+8),p&&(OQ=Math.min(OQ,g+_.fogFar*cI.haze+8)),",
+			"find": "MQ=JNe(g,f,M.fov*Math.PI/180,r/i)+8,p&&(MQ=Math.min(MQ,g+_.fogFar*kB.haze+8)),",
+			"replace": "MQ=Math.min(JNe(g,f,M.fov*Math.PI/180,r/i)+8,g+_.fogFar+8),p&&(MQ=Math.min(MQ,g+_.fogFar*kB.haze+8)),",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "function Art(e,t,n=0){let r=Math.max(M.drawDistance().floraRadius,n),i=d0.size?p0:null;OR.place(L,e,t,Math.max(Math.min(r,AR),n),Jvt,i),",
-			"replace": "function Art(e,t,n=0){let r=Math.max(M.drawDistance().floraRadius,n),i=d0.size?p0:null;OR.place(L,e,t,Math.min(Math.max(Math.min(r,AR),n),AR+24),Jvt,i),",
+			"find": "function M9e(e,t,n=0){let r=Math.max(j.drawDistance().floraRadius,n),i=c0.size?u0:null;ZH.place(L,e,t,Math.max(Math.min(r,T9e),n),byt,i),",
+			"replace": "function M9e(e,t,n=0){let r=Math.max(j.drawDistance().floraRadius,n),i=c0.size?u0:null;ZH.place(L,e,t,Math.min(Math.max(Math.min(r,T9e),n),T9e+24),byt,i),",
 			"expected": 1
 		},
 		{
 			"asset": "names.js",
-			"find": "let o=e.moveFx.dome(t);o>=0&&f8(n,D.MShield,e.moveFx.field.move[o]);let s=e.moveFx.rideOf(t);s&&f8(n,D.MSurf,s)",
-			"replace": "let o=e.moveFx.dome(t);o>=0&&f8(n,D.MShield,e.moveFx.field.move[o]);let s=e.moveFx.rideOf(t);s&&f8(n,D.MSurf,s);let _sz=Math.round((e.size[t]??1)*100);_sz!==100&&f8(n,33,_sz),e.tier[t]&&f8(n,34,e.tier[t])",
+			"find": "let o=e.moveFx.dome(t);o>=0&&f8(n,T.MShield,e.moveFx.field.move[o]);let s=e.moveFx.rideOf(t);s&&f8(n,T.MSurf,s)",
+			"replace": "let o=e.moveFx.dome(t);o>=0&&f8(n,T.MShield,e.moveFx.field.move[o]);let s=e.moveFx.rideOf(t);s&&f8(n,T.MSurf,s);let _sz=Math.round((e.size[t]??1)*100);_sz!==100&&f8(n,33,_sz),e.tier[t]&&f8(n,34,e.tier[t])",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "return r&&(e.hr.counterUntil[t]=a(T.MFlags)&Xt.Counter?e.tick+1:0),!(a(T.MFlags)&Xt.Burrowed)}",
-			"replace": "return e.size[t]=a(33)?a(33)/100:1,e.tier[t]=a(34),r&&(e.hr.counterUntil[t]=a(T.MFlags)&Xt.Counter?e.tick+1:0),!(a(T.MFlags)&Xt.Burrowed)}",
+			"find": "return r&&(e.hr.counterUntil[t]=a(w.MFlags)&Kt.Counter?e.tick+1:0),!(a(w.MFlags)&Kt.Burrowed)}",
+			"replace": "return e.size[t]=a(33)?a(33)/100:1,e.tier[t]=a(34),r&&(e.hr.counterUntil[t]=a(w.MFlags)&Kt.Counter?e.tick+1:0),!(a(w.MFlags)&Kt.Burrowed)}",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "peeked:e=>{e.rec?y6.show({...e.rec,national:Number(e.rec.national),level:Number(e.rec.level)},{owner:e.owner,party:!0,...G.isMate(e.id)?{mate:e.id}:{}}):fY(null)}",
-			"replace": "peeked:e=>{e.rec?y6.show({...e.rec,national:Number(e.rec.national),level:Number(e.rec.level),tier:Number(e.rec.tier??0),size:Number(e.rec.size??1)},{owner:e.owner,party:!0,...G.isMate(e.id)?{mate:e.id}:{}}):fY(null)}",
+			"find": "peeked:e=>{e.rec?v6.show({...e.rec,national:Number(e.rec.national),level:Number(e.rec.level)},{owner:e.owner,party:!0,...G.isMate(e.id)?{mate:e.id}:{}}):mX(null)}",
+			"replace": "peeked:e=>{e.rec?v6.show({...e.rec,national:Number(e.rec.national),level:Number(e.rec.level),tier:Number(e.rec.tier??0),size:Number(e.rec.size??1)},{owner:e.owner,party:!0,...G.isMate(e.id)?{mate:e.id}:{}}):mX(null)}",
 			"expected": 1
 		},
 		{
@@ -647,14 +647,14 @@
 		},
 		{
 			"asset": "game.js",
-			"find": "</p><h3>${j(t.title)}</h3>${h?",
-			"replace": "</p><h3>${j(t.title)}</h3>${s?`<button data-epic-drop=\"${t.id}\" class=\"drop${globalThis.__legacyEpicDropArming===`epic:${t.id}`?` arming`:``}\">${globalThis.__legacyEpicDropArming===`epic:${t.id}`?`Reset?`:`Reset`}</button>`:``}${h?",
+			"find": "</p><h3>${A(t.title)}</h3>${h?",
+			"replace": "</p><h3>${A(t.title)}</h3>${s?`<button data-epic-drop=\"${t.id}\" class=\"drop${globalThis.__legacyEpicDropArming===`epic:${t.id}`?` arming`:``}\">${globalThis.__legacyEpicDropArming===`epic:${t.id}`?`Reset?`:`Reset`}</button>`:``}${h?",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "${h?`<p class=\"qwhere\">${A(`journal.withCast`,`With {cast}`,{cast:h})}</p>`:``}",
-			"replace": "${h||t.where?`<p class=\"qwhere\">${[h?A(`journal.withCast`,`With {cast}`,{cast:h}):``,t.where?j(t.where):``].filter(Boolean).join(` · `)}</p>`:``} ",
+			"find": "${h?`<p class=\"qwhere\">${k(`journal.withCast`,`With {cast}`,{cast:h})}</p>`:``}",
+			"replace": "${h||t.where?`<p class=\"qwhere\">${[h?k(`journal.withCast`,`With {cast}`,{cast:h}):``,t.where?A(t.where):``].filter(Boolean).join(` · `)}</p>`:``} ",
 			"expected": 1
 		},
 		{
@@ -665,8 +665,8 @@
 		},
 		{
 			"asset": "quests.js",
-			"find": "return q(n)?(this.onEpic?this.onEpic({op:`take`,quest:e}):r.lines.push(x(`quests.epicsNeedServer`,",
-			"replace": "return q(n)?(this.onEpic?this.onEpic({op:`take`,quest:e,stage:n.steps?.[0]?.id??`step_1`}):r.lines.push(x(`quests.epicsNeedServer`,",
+			"find": "return q(n)?(this.onEpic?this.onEpic({op:`take`,quest:e}):r.lines.push(S(`quests.epicsNeedServer`,",
+			"replace": "return q(n)?(this.onEpic?this.onEpic({op:`take`,quest:e,stage:n.steps?.[0]?.id??`step_1`}):r.lines.push(S(`quests.epicsNeedServer`,",
 			"expected": 1
 		},
 		{
@@ -683,74 +683,74 @@
 		},
 		{
 			"asset": "authoredworld.js",
-			"find": "var Gb=Se?1024:512,",
-			"replace": "var Gb=1024,",
+			"find": "var Bb=we?1024:512,",
+			"replace": "var Bb=1024,",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "var r0=new Map,idt=new NOe,i0=new Map,a0={near:400,far:600};",
-			"replace": "var r0=new Map,idt=new NOe,i0=new Map,a0={near:320,far:520};",
+			"find": "var e0=new Map,Mdt=new oje,t0=new Map,n0={near:400,far:600};",
+			"replace": "var e0=new Map,Mdt=new oje,t0=new Map,n0={near:320,far:520};",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "let c=aZ();nZ.replaceChildren(...c?[rZ]:[],...r.map((e,t)=>{let n=Object.assign(document.createElement(`button`),{type:`button`,textContent:UD(e).name});return Yd(n,/seize/.test(e)?`seize`:`skills`,`act`),n.dataset.skill=String(t),n.dataset.k=`⇧${t+1}`,n.dataset.tipHead=UD(e).name,n.dataset.tipKind=A(`skillwindow.activeKind`,`Active skill`),n.dataset.tipBody=WD(e,T7),n.classList.toggle(`on`,e===T7.ready),n})),document.body.classList.toggle(`tc-skilled`,r.length>0||c)",
-			"replace": "let c=aZ();nZ.replaceChildren(...c?[rZ]:[],...r.map((e,t)=>{let n=Object.assign(document.createElement(`button`),{type:`button`,textContent:UD(e).name});return Yd(n,/seize/.test(e)?`seize`:`skills`,`act`),n.dataset.skill=String(t),n.dataset.k=`⇧${t+1}`,n.dataset.tipHead=UD(e).name,n.dataset.tipKind=A(`skillwindow.activeKind`,`Active skill`),n.dataset.tipBody=WD(e,T7),n.classList.toggle(`on`,e===T7.ready),n}),...R.party.length>0?[legacyAutoBattleBtn]:[]),document.body.classList.toggle(`tc-skilled`,r.length>0||c||R.party.length>0)",
+			"find": "let c=nct();PZ.replaceChildren(...c?[FZ]:[],...r.map((e,t)=>{let n=Object.assign(document.createElement(`button`),{type:`button`,textContent:yk(e).name});return Ld(n,/seize/.test(e)?`seize`:`skills`,`act`),n.dataset.skill=String(t),n.dataset.k=`⇧${t+1}`,n.dataset.tipHead=yk(e).name,n.dataset.tipKind=k(`skillwindow.activeKind`,`Active skill`),n.dataset.tipBody=bk(e,T7),n.classList.toggle(`on`,e===T7.ready),n})),document.body.classList.toggle(`tc-skilled`,r.length>0||c)",
+			"replace": "let c=nct();PZ.replaceChildren(...c?[FZ]:[],...r.map((e,t)=>{let n=Object.assign(document.createElement(`button`),{type:`button`,textContent:yk(e).name});return Ld(n,/seize/.test(e)?`seize`:`skills`,`act`),n.dataset.skill=String(t),n.dataset.k=`⇧${t+1}`,n.dataset.tipHead=yk(e).name,n.dataset.tipKind=k(`skillwindow.activeKind`,`Active skill`),n.dataset.tipBody=bk(e,T7),n.classList.toggle(`on`,e===T7.ready),n}),...R.party.length>0?[legacyAutoBattleBtn]:[]),document.body.classList.toggle(`tc-skilled`,r.length>0||c||R.party.length>0)",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "setInterval(()=>{vut(),Sut()},1e4),typeof PerformanceObserver",
-			"replace": "setInterval(()=>{vut(),Sut()},6e4),typeof PerformanceObserver",
+			"find": "setInterval(()=>{Kut(),Xut()},1e4),typeof PerformanceObserver",
+			"replace": "setInterval(()=>{Kut(),Xut()},6e4),typeof PerformanceObserver",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "ahead=Promise.resolve();prefetch(e,t){if(!Dn)for(let n of t)this.cache(e,n)}",
-			"replace": "ahead=Promise.resolve();prefetch(e,t){if(!Dn)this.ahead=this.ahead.then(async()=>{for(let n of t){let t=`${e}/${n}`;!this.buffers.has(t)&&this.songRetry.wait(t)===0&&(this.cache(e,n),await new Promise(e=>setTimeout(e,250)))}})}",
+			"find": "ahead=Promise.resolve();prefetch(e,t){if(!_n)for(let n of t)this.cache(e,n)}",
+			"replace": "ahead=Promise.resolve();prefetch(e,t){if(!_n)this.ahead=this.ahead.then(async()=>{for(let n of t){let t=`${e}/${n}`;!this.buffers.has(t)&&this.songRetry.wait(t)===0&&(this.cache(e,n),await new Promise(e=>setTimeout(e,250)))}})}",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "if(a)return $y(t.key,[a.x,a.z]);",
-			"replace": "if(a){let _b=await $y(t.key,[a.x,a.z]);return _b&&t.key.startsWith(`room:`)?{..._b,indoorAt:[a.x,a.z],name:a.name}:_b}",
+			"find": "if(a)return D_(t.key,[a.x,a.z]);",
+			"replace": "if(a){let _b=await D_(t.key,[a.x,a.z]);return _b&&t.key.startsWith(`room:`)?{..._b,indoorAt:[a.x,a.z],name:a.name}:_b}",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "Mke=e=>e.within&&!e.indoors?A(`questpin.noteWithin`,`The mark is the door of {building}: go inside.`,{building:e.within}):",
-			"replace": "Mke=e=>e.indoorAt?(e.name?`${e.name} is inside this room.`:`Inside this room.`):e.within&&!e.indoors?A(`questpin.noteWithin`,`The mark is the door of {building}: go inside.`,{building:e.within}):",
+			"find": "mMe=e=>e.within&&!e.indoors?k(`questpin.noteWithin`,`The mark is the door of {building}: go inside.`,{building:e.within}):",
+			"replace": "mMe=e=>e.indoorAt?(e.name?`${e.name} is inside this room.`:`Inside this room.`):e.within&&!e.indoors?k(`questpin.noteWithin`,`The mark is the door of {building}: go inside.`,{building:e.within}):",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "p=u?{region:sl(c.place),at:u.at}:f?{region:sl(c.place),at:f}:d?.at&&!d.building?{region:sl(d.place),at:d.at}:d?.near&&!d.building?await jke(d.place,d.near,n):await ob(s.do,e)??(c&&!c.building&&!e.met(t.id,e.p.quests.get(t.id)?.step??-1,s.do)?await sb(s.do,sl(c.place),n):null),m=!p&&l?await nb(l,n,r):null;m&&(a=rb(i,m));let h=p??m??(c?.at&&!c.building?await $y(c.place,c.at):",
-			"replace": "p=u?c.place?.startsWith(`room:`)&&n.key!==c.place?await $y(c.place,u.at):{region:sl(c.place),at:u.at}:f?c.place?.startsWith(`room:`)&&n.key!==c.place?await $y(c.place,f):{region:sl(c.place),at:f}:d?.at&&!d.building?d.place?.startsWith(`room:`)&&n.key!==d.place?await $y(d.place,d.at):{region:sl(d.place),at:d.at}:d?.near&&!d.building?await jke(d.place,d.near,n):await ob(s.do,e)??(c&&!c.building&&!e.met(t.id,e.p.quests.get(t.id)?.step??-1,s.do)?await sb(s.do,sl(c.place),n):null),m=!p&&l?await nb(l,n,r):null;m&&(a=rb(i,m));let h=p??m??(c?.at&&!c.building?await $y(c.place,c.at):",
+			"find": "p=u?{region:oa(c.place),at:u.at}:f?{region:oa(c.place),at:f}:d?.at&&!d.building?{region:oa(d.place),at:d.at}:d?.near&&!d.building?await pMe(d.place,d.near,n):await P_(s.do,e)??(c&&!c.building&&!e.met(t.id,e.p.quests.get(t.id)?.step??-1,s.do)?await F_(s.do,oa(c.place),n):null),m=!p&&l?await A_(l,n,r):null;m&&(a=j_(i,m));let h=p??m??(c?.at&&!c.building?await D_(c.place,c.at):",
+			"replace": "p=u?c.place?.startsWith(`room:`)&&n.key!==c.place?await D_(c.place,u.at):{region:oa(c.place),at:u.at}:f?c.place?.startsWith(`room:`)&&n.key!==c.place?await D_(c.place,f):{region:oa(c.place),at:f}:d?.at&&!d.building?d.place?.startsWith(`room:`)&&n.key!==d.place?await D_(d.place,d.at):{region:oa(d.place),at:d.at}:d?.near&&!d.building?await pMe(d.place,d.near,n):await P_(s.do,e)??(c&&!c.building&&!e.met(t.id,e.p.quests.get(t.id)?.step??-1,s.do)?await F_(s.do,oa(c.place),n):null),m=!p&&l?await A_(l,n,r):null;m&&(a=j_(i,m));let h=p??m??(c?.at&&!c.building?await D_(c.place,c.at):",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "return h?ib(h.region,h.at,a,g??(p?null:m)):null",
-			"replace": "let _rn=c?.place?.startsWith(`room:`)&&h?(n.key!==c.place?(!m&&!g&&t.where?{...h,within:c?.building||t.where}:g):(m?.indoorAt?m:{indoorAt:p?.at||c.at,name:d?.name||m?.name||(s.do.type===`class`?`Your opponent`:void 0)})):(g??(p?null:m));return h?ib(h.region,h.at,a,_rn):null",
+			"find": "return h?M_(h.region,h.at,a,g??(p?null:m)):null",
+			"replace": "let _rn=c?.place?.startsWith(`room:`)&&h?(n.key!==c.place?(!m&&!g&&t.where?{...h,within:c?.building||t.where}:g):(m?.indoorAt?m:{indoorAt:p?.at||c.at,name:d?.name||m?.name||(s.do.type===`class`?`Your opponent`:void 0)})):(g??(p?null:m));return h?M_(h.region,h.at,a,_rn):null",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "beacons(){let e=this.h.place(),t=[];for(let n of this.gathers.values())if(n.on&&n.place===e)for(let e of this.units(n))e.kind===`spot`&&e.at&&!n.done.includes(e.id)&&t.push(e.at);for(let e of this.cluesLeft(jP))t.push(e.at);return t}",
-			"replace": "roomTarget(_forBeacon=!1){let e=this.h.place();if(!e.startsWith(`room:`))return null;let b=this.book(),tk=b.p?.tracked,q=(tk&&b.state(tk)!==`done`?tk:b.tracker?.()?.id)??``,ep=q?this.def(q):void 0,ids=[],fb=null;if(ep){let st=b.epics.get(q),sp=st?.stage?ep.steps.find(x=>x.id===st.stage):void 0;if(_forBeacon&&!(sp?.do?.type===`class`||sp?.do?.type===`battle`))return null;if(sp?.do?.type===`class`){let f=this.cls?.quest===q&&this.cls.stage===sp.id?this.foeOf(this.cls):void 0,tid=f===void 0||f===null?sp.do.teacher:!f.startsWith(`@`)?f:null;if(tid){ids.push(Tc(q,tid),tid);let tr=ep.trainers?.find(x=>x.id===tid);if(tr?.at&&tr.place===e)fb=tr.at}}else if(sp?.do?.type===`battle`){let tid=sp.do.trainer;ids.push(Tc(q,tid),tid);let tr=ep.trainers?.find(x=>x.id===tid);if(tr?.at&&tr.place===e)fb=tr.at}else if(sp?.do&&`to`in sp.do&&sp.do.to)ids.push(sp.do.to)}else if(q){if(_forBeacon)return null;let qp=b.p?.quests?.get(q),d=b.byId.get(q),sp=qp&&!qp.done?d?.steps?.[qp.step]:void 0,to=sp?.do&&`to`in sp.do?sp.do.to:null;if(to)ids.push(to)}if(!ids.length)return null;if(_forBeacon&&ids.some(x=>b.mark(x)))return null;for(let i=1;i<R.count;i++)if(R.alive[i]&&ids.includes(z[i]?.id))return[R.px[i],R.pz[i]];if(fb)return fb;let np=L?.npcs?.find(x=>ids.includes(x.id));return np?[np.x,np.z]:null}beacons(){let e=this.h.place(),t=[];for(let n of this.gathers.values())if(n.on&&n.place===e)for(let e of this.units(n))e.kind===`spot`&&e.at&&!n.done.includes(e.id)&&t.push(e.at);for(let e of this.cluesLeft(jP))t.push(e.at);let _rt=this.roomTarget(!0);return _rt&&t.push(_rt),t}",
+			"find": "beacons(){let e=this.h.place(),t=[];for(let n of this.gathers.values())if(n.on&&n.place===e)for(let e of this.units(n))e.kind===`spot`&&e.at&&!n.done.includes(e.id)&&t.push(e.at);for(let e of this.cluesLeft(QI))t.push(e.at);return t}",
+			"replace": "roomTarget(_forBeacon=!1){let e=this.h.place();if(!e.startsWith(`room:`))return null;let b=this.book(),tk=b.p?.tracked,q=(tk&&b.state(tk)!==`done`?tk:b.tracker?.()?.id)??``,ep=q?this.def(q):void 0,ids=[],fb=null;if(ep){let st=b.epics.get(q),sp=st?.stage?ep.steps.find(x=>x.id===st.stage):void 0;if(_forBeacon&&!(sp?.do?.type===`class`||sp?.do?.type===`battle`))return null;if(sp?.do?.type===`class`){let f=this.cls?.quest===q&&this.cls.stage===sp.id?this.foeOf(this.cls):void 0,tid=f===void 0||f===null?sp.do.teacher:!f.startsWith(`@`)?f:null;if(tid){ids.push(Hc(q,tid),tid);let tr=ep.trainers?.find(x=>x.id===tid);if(tr?.at&&tr.place===e)fb=tr.at}}else if(sp?.do?.type===`battle`){let tid=sp.do.trainer;ids.push(Hc(q,tid),tid);let tr=ep.trainers?.find(x=>x.id===tid);if(tr?.at&&tr.place===e)fb=tr.at}else if(sp?.do&&`to`in sp.do&&sp.do.to)ids.push(sp.do.to)}else if(q){if(_forBeacon)return null;let qp=b.p?.quests?.get(q),d=b.byId.get(q),sp=qp&&!qp.done?d?.steps?.[qp.step]:void 0,to=sp?.do&&`to`in sp.do?sp.do.to:null;if(to)ids.push(to)}if(!ids.length)return null;if(_forBeacon&&ids.some(x=>b.mark(x)))return null;for(let i=1;i<R.count;i++)if(R.alive[i]&&ids.includes(z[i]?.id))return[R.px[i],R.pz[i]];if(fb)return fb;let np=L?.npcs?.find(x=>ids.includes(x.id));return np?[np.x,np.z]:null}beacons(){let e=this.h.place(),t=[];for(let n of this.gathers.values())if(n.on&&n.place===e)for(let e of this.units(n))e.kind===`spot`&&e.at&&!n.done.includes(e.id)&&t.push(e.at);for(let e of this.cluesLeft(QI))t.push(e.at);let _rt=this.roomTarget(!0);return _rt&&t.push(_rt),t}",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "if(this.glintT-=e,this.glintT<=0){this.glintT=1.2;for(let e of this.cluesLeft(jP))this.h.glint(e.at[0],e.at[1])}",
-			"replace": "if(this.glintT-=e,this.glintT<=0){this.glintT=1.2;for(let e of this.cluesLeft(jP))this.h.glint(e.at[0],e.at[1]);let _rt=this.roomTarget();_rt&&this.h.glint(_rt[0],_rt[1])}",
+			"find": "if(this.glintT-=e,this.glintT<=0){this.glintT=1.2;for(let e of this.cluesLeft(QI))this.h.glint(e.at[0],e.at[1])}",
+			"replace": "if(this.glintT-=e,this.glintT<=0){this.glintT=1.2;for(let e of this.cluesLeft(QI))this.h.glint(e.at[0],e.at[1]);let _rt=this.roomTarget();_rt&&this.h.glint(_rt[0],_rt[1])}",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "case`part`:Z.book.epicPart(e.quest,e.stage,e.part),e.by!==LK()&&G.ui.system(`${e.by} found a clue.`);return;",
-			"replace": "case`part`:Z.book.epicPart(e.quest,e.stage,e.part),Z.book.epicRetry?.(),e.by!==LK()&&G.ui.system(`${e.by} found a clue.`);return;",
+			"find": "case`part`:Z.book.epicPart(e.quest,e.stage,e.part),e.by!==VJ()&&G.ui.system(`${e.by} found a clue.`);return;",
+			"replace": "case`part`:Z.book.epicPart(e.quest,e.stage,e.part),Z.book.epicRetry?.(),e.by!==VJ()&&G.ui.system(`${e.by} found a clue.`);return;",
 			"expected": 1
 		},
 		{
@@ -761,38 +761,38 @@
 		},
 		{
 			"asset": "game.js",
-			"find": "case Io.Won:{let r=e.mult??0,i=this.mirrored?dpe(r):Vze(this.h.progress(),this.at,r),a=this.species(t);qw(this.h.progress(),this.at,r,a),this.keep(t),this.h.save();",
-			"replace": "case Io.Won:{let r=e.mult??0,i=this.mirrored?dpe(r):Vze(this.h.progress(),this.at,r),a=this.species(t);qw(this.h.progress(),this.at,r,a),this.keep(t),this.h.save(),r>=3&&Z.book.epics.get(`kanto-tower-rival`)?.stage===`streak`&&Z.book.onEpic?.({op:`step`,quest:`kanto-tower-rival`,stage:`streak`});",
+			"find": "case xc.Won:{let r=e.mult??0,i=this.mirrored?ac(r):pBe(this.h.progress(),this.at,r),a=this.species(t);jw(this.h.progress(),this.at,r,a),this.keep(t),this.h.save();",
+			"replace": "case xc.Won:{let r=e.mult??0,i=this.mirrored?ac(r):pBe(this.h.progress(),this.at,r),a=this.species(t);jw(this.h.progress(),this.at,r,a),this.keep(t),this.h.save(),r>=3&&Z.book.epics.get(`kanto-tower-rival`)?.stage===`streak`&&Z.book.onEpic?.({op:`step`,quest:`kanto-tower-rival`,stage:`streak`});",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
 			"find": "join(e){this.leave(),this.joined=e;let t=this.host.uids();this.host.send({op:`join`,id:e,...t.length?{u:t}:{}})",
-			"replace": "join(e){this.leave(),this.joined=e;let t=this.host.uids(),_xy=this.d?.spec?Hr(this.d.spec):null;this.host.send({op:`join`,id:e,..._xy?{x:_xy[0],z:_xy[1]}:{},...t.length?{u:t}:{}})",
+			"replace": "join(e){this.leave(),this.joined=e;let t=this.host.uids(),_xy=this.d?.spec?cce(this.d.spec):null;this.host.send({op:`join`,id:e,..._xy?{x:_xy[0],z:_xy[1]}:{},...t.length?{u:t}:{}})",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": ",k0e=6e4,A0e=8e3,j0e=class{build;host;files;spreadMs;",
-			"replace": ",k0e=1500,A0e=8e3,j0e=class{build;host;files;spreadMs;",
+			"find": ",N$e=6e4,P$e=8e3,F$e=class{build;host;files;spreadMs;",
+			"replace": ",N$e=1500,P$e=8e3,F$e=class{build;host;files;spreadMs;",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "updater=new j0e(oxe,{siteNewer:()=>iCe(),held:",
-			"replace": "updater=new j0e(oxe,{siteNewer:()=>fetch(`/api/stats?fresh=${Date.now()}`,{cache:`no-store`}).then(r=>r.ok?r.json():null).then(d=>Boolean(d?.version&&d.version!==oxe)).catch(()=>!1),held:",
+			"find": "updater=new F$e(Txe,{siteNewer:()=>CCe(),held:",
+			"replace": "updater=new F$e(Txe,{siteNewer:()=>fetch(`/api/stats?fresh=${Date.now()}`,{cache:`no-store`}).then(r=>r.ok?r.json():null).then(d=>Boolean(d?.version&&d.version!==Txe)).catch(()=>!1),held:",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "for(let e of[`pointerdown`,`pointerup`,`touchend`,`click`,`keydown`,`focus`])addEventListener(e,()=>{_L.unlock(),P.unlock(_L.context,_L.out)},{capture:!0,passive:!0});document.addEventListener(`visibilitychange`,()=>{document.hidden||(_L.unlock(),P.unlock(_L.context,_L.out),J2.shown())});",
-			"replace": "for(let e of[`pointerdown`,`pointerup`,`touchend`,`click`,`keydown`])addEventListener(e,()=>{(!navigator.userActivation||navigator.userActivation.isActive||navigator.userActivation.hasBeenActive)&&(_L.unlock(),P.unlock(_L.context,_L.out))},{capture:!0,passive:!0});document.addEventListener(`visibilitychange`,()=>{!document.hidden&&(_L.context&&(!navigator.userActivation||navigator.userActivation.hasBeenActive)&&(_L.unlock(),P.unlock(_L.context,_L.out)),J2.shown())});",
+			"find": "for(let e of[`pointerdown`,`pointerup`,`touchend`,`click`,`keydown`,`focus`])addEventListener(e,()=>{P.unlock(),N.unlock(P.context,P.out)},{capture:!0,passive:!0});document.addEventListener(`visibilitychange`,()=>{document.hidden||(P.unlock(),N.unlock(P.context,P.out),K2.shown())});",
+			"replace": "for(let e of[`pointerdown`,`pointerup`,`touchend`,`click`,`keydown`])addEventListener(e,()=>{(!navigator.userActivation||navigator.userActivation.isActive||navigator.userActivation.hasBeenActive)&&(P.unlock(),N.unlock(P.context,P.out))},{capture:!0,passive:!0});document.addEventListener(`visibilitychange`,()=>{!document.hidden&&(P.context&&(!navigator.userActivation||navigator.userActivation.hasBeenActive)&&(P.unlock(),N.unlock(P.context,P.out)),K2.shown())});",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "Ex()&&document.addEventListener(`visibilitychange`,()=>void(document.hidden?e.suspend():e.resume()).catch(()=>{}))",
-			"replace": "Ex()&&document.addEventListener(`visibilitychange`,()=>void(document.hidden?e.suspend():(!navigator.userActivation||navigator.userActivation.hasBeenActive)&&e.resume()).catch(()=>{}))",
+			"find": "ey()&&document.addEventListener(`visibilitychange`,()=>void(document.hidden?e.suspend():e.resume()).catch(()=>{}))",
+			"replace": "ey()&&document.addEventListener(`visibilitychange`,()=>void(document.hidden?e.suspend():(!navigator.userActivation||navigator.userActivation.hasBeenActive)&&e.resume()).catch(()=>{}))",
 			"expected": 1
 		},
 		{
@@ -815,32 +815,32 @@
 		},
 		{
 			"asset": "game.js",
-			"find": "await nmt(),G7(),eJ=nJ()}setInterval(",
-			"replace": "R?.me&&R.syncCap(),await nmt(),G7(),eJ=nJ()}setInterval(",
+			"find": "await kmt(),G7(),PY=IY()}setInterval(",
+			"replace": "R?.me&&R.syncCap(),await kmt(),G7(),PY=IY()}setInterval(",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "R.owner[n]=0,R.inBall[n]=1,R.party.splice(Math.min(t,R.party.length),0,n),e1.set(n,e.uid,e.how,e),",
-			"replace": "R.owner[n]=0,R.inBall[n]=1,R.party.splice(Math.min(t,R.party.length),0,n),R.applyCap(n),e1.set(n,e.uid,e.how,e),",
+			"find": "R.owner[n]=0,R.inBall[n]=1,R.party.splice(Math.min(t,R.party.length),0,n),Z$.set(n,e.uid,e.how,e),",
+			"replace": "R.owner[n]=0,R.inBall[n]=1,R.party.splice(Math.min(t,R.party.length),0,n),R.applyCap(n),Z$.set(n,e.uid,e.how,e),",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "R.owner[o]=0,R.party.push(o),R.inBall[o]=1,e1.set(o,a.uid,a.how,a),",
-			"replace": "R.owner[o]=0,R.party.push(o),R.inBall[o]=1,R.applyCap(o),e1.set(o,a.uid,a.how,a),",
+			"find": "R.owner[o]=0,R.party.push(o),R.inBall[o]=1,Z$.set(o,a.uid,a.how,a),",
+			"replace": "R.owner[o]=0,R.party.push(o),R.inBall[o]=1,R.applyCap(o),Z$.set(o,a.uid,a.how,a),",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "e1.came(e.actor,`caught`,r4(R.level[e.actor],e.ball))",
-			"replace": "e1.came(e.actor,`caught`,r4(R.trueLevel(e.actor),e.ball))",
+			"find": "Z$.came(e.actor,`caught`,t4(R.level[e.actor],e.ball))",
+			"replace": "Z$.came(e.actor,`caught`,t4(R.trueLevel(e.actor),e.ball))",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "Pat.stand(R,L.key,{flags:Z.progress.flags,version:Z.progress.version,tid:$$(),eventExp:fnt*jq.mul(`exp`)},!0),",
-			"replace": "Pat.stand(R,L.key,{flags:Z.progress.flags,version:Z.progress.version,tid:$$(),eventExp:fnt*jq.mul(`exp`)},!0),(()=>{let _w=R,_b=_w.me.badges,_lg=_w.league??``,_m=globalThis.__pfCapBadges&&typeof globalThis.__pfCapBadges===`object`?globalThis.__pfCapBadges:(globalThis.__pfCapBadges={});if(_m[_lg]===void 0)_m[_lg]=_b;let _c=_w.syncCap();if(_b!==_m[_lg]){let _p=_m[_lg];_m[_lg]=_b;let _cap=_w.gymCap(_b);if(_b>_p){G7(),U.which&&U.refresh(),GV(A(_cap>=100?`main.gymCapMax`:`main.gymCapUp`,_cap>=100?`All Gym caps cleared! Pokémon can now level up to Lv 100.`:`Gym cap raised to Lv {cap}! Party levels restored up to Lv {cap}.`,{cap:_cap}))}else _c.length&&G7()}else _c.length&&G7()})();",
+			"find": "Ort.stand(R,L.key,{flags:Z.progress.flags,version:Z.progress.version,tid:X$(),eventExp:nV*yY.mul(`exp`)},!0),",
+			"replace": "Ort.stand(R,L.key,{flags:Z.progress.flags,version:Z.progress.version,tid:X$(),eventExp:nV*yY.mul(`exp`)},!0),(()=>{let _w=R,_b=_w.me.badges,_lg=_w.league??``,_m=globalThis.__pfCapBadges&&typeof globalThis.__pfCapBadges===`object`?globalThis.__pfCapBadges:(globalThis.__pfCapBadges={});if(_m[_lg]===void 0)_m[_lg]=_b;let _c=_w.syncCap();if(_b!==_m[_lg]){let _p=_m[_lg];_m[_lg]=_b;let _cap=_w.gymCap(_b);if(_b>_p){G7(),U.which&&U.refresh(),sG(k(_cap>=100?`main.gymCapMax`:`main.gymCapUp`,_cap>=100?`All Gym caps cleared! Pokémon can now level up to Lv 100.`:`Gym cap raised to Lv {cap}! Party levels restored up to Lv {cap}.`,{cap:_cap}))}else _c.length&&G7()}else _c.length&&G7()})();",
 			"expected": 1
 		},
 		{
@@ -851,20 +851,20 @@
 		},
 		{
 			"asset": "game.js",
-			"find": "${A(`menus.lv`,`Lv {n}`,{n:e.level[n]})}",
-			"replace": "${A(`menus.lv`,`Lv {n}`,{n:e.origLevel?.[n]>e.level[n]?`${e.level[n]} (${e.origLevel[n]})`:e.level[n]})}",
+			"find": "${k(`menus.lv`,`Lv {n}`,{n:e.level[n]})}",
+			"replace": "${k(`menus.lv`,`Lv {n}`,{n:e.origLevel?.[n]>e.level[n]?`${e.level[n]} (${e.origLevel[n]})`:e.level[n]})}",
 			"expected": 2
 		},
 		{
 			"asset": "game.js",
-			"find": "${e.level[n]>=100?A(`menus.max`,`max`):e.level[n]>=e.levelTop(n)?A(`menus.capped`,`cap Lv {n}`,{n:e.level[n]}):A(`menus.toNext`,`{n} to next`,{n:Math.max(0,Math.ceil(s-e.exp[n]))})}",
-			"replace": "${e.level[n]>=100?A(`menus.max`,`max`):e.origLevel?.[n]>e.level[n]||e.capForActor?.(n)<100&&e.level[n]>=e.capForActor(n)&&Math.ceil(s-e.exp[n])<=1?A(`menus.cap`,`cap (Lv {n})`,{n:e.capForActor(n)}):e.levelTop&&e.level[n]>=e.levelTop(n)?A(`menus.capped`,`cap Lv {n}`,{n:e.level[n]}):A(`menus.toNext`,`{n} to next`,{n:Math.ceil(s-e.exp[n])})}",
+			"find": "${e.level[n]>=100?k(`menus.max`,`max`):e.level[n]>=e.levelTop(n)?k(`menus.capped`,`cap Lv {n}`,{n:e.level[n]}):k(`menus.toNext`,`{n} to next`,{n:Math.max(0,Math.ceil(s-e.exp[n]))})}",
+			"replace": "${e.level[n]>=100?k(`menus.max`,`max`):e.origLevel?.[n]>e.level[n]||e.capForActor?.(n)<100&&e.level[n]>=e.capForActor(n)&&Math.ceil(s-e.exp[n])<=1?k(`menus.cap`,`cap (Lv {n})`,{n:e.capForActor(n)}):e.levelTop&&e.level[n]>=e.levelTop(n)?k(`menus.capped`,`cap Lv {n}`,{n:e.level[n]}):k(`menus.toNext`,`{n} to next`,{n:Math.ceil(s-e.exp[n])})}",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "statsOf(e){return this.h.stats(e.national,e.level,lKe(e),uKe(e),GE(e),dKe(e))}",
-			"replace": "gymCap(){return this.h.gymCap?.()??100}effLv(e){return e&&e.egg===void 0?Math.min(e.level,this.gymCap()):e?.level??1}lvStr(e){let t=this.effLv(e);return e&&e.egg===void 0&&e.level>t?`${t} (${e.level})`:`${t}`}statsOf(e){return this.h.stats(e.national,this.effLv(e),lKe(e),uKe(e),GE(e),dKe(e))}",
+			"find": "statsOf(e){return this.h.stats(e.national,e.level,iGe(e),aGe(e),pO(e),oGe(e))}",
+			"replace": "gymCap(){return this.h.gymCap?.()??100}effLv(e){return e&&e.egg===void 0?Math.min(e.level,this.gymCap()):e?.level??1}lvStr(e){let t=this.effLv(e);return e&&e.egg===void 0&&e.level>t?`${t} (${e.level})`:`${t}`}statsOf(e){return this.h.stats(e.national,this.effLv(e),iGe(e),aGe(e),pO(e),oGe(e))}",
 			"expected": 1
 		},
 		{
@@ -875,26 +875,26 @@
 		},
 		{
 			"asset": "game.js",
-			"find": "<span class=\"lv\">${j(A(`pokebox.levelShort`,`Lv. {n}`,{n:e.level}))}</span>\n            <span class=\"pkb-hp\">",
-			"replace": "<span class=\"lv\">${j(A(`pokebox.levelShort`,`Lv. {n}`,{n:this.lvStr(e)}))}</span>\n            <span class=\"pkb-hp\">",
+			"find": "<span class=\"lv\">${A(k(`pokebox.levelShort`,`Lv. {n}`,{n:e.level}))}</span>\n            <span class=\"pkb-hp\">",
+			"replace": "<span class=\"lv\">${A(k(`pokebox.levelShort`,`Lv. {n}`,{n:this.lvStr(e)}))}</span>\n            <span class=\"pkb-hp\">",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "<span class=\"lv\">${j(A(`pokebox.levelShort`,`Lv. {n}`,{n:e.level}))}</span>\n      </button>",
-			"replace": "<span class=\"lv\">${j(A(`pokebox.levelShort`,`Lv. {n}`,{n:this.lvStr(e)}))}</span>\n      </button>",
+			"find": "<span class=\"lv\">${A(k(`pokebox.levelShort`,`Lv. {n}`,{n:e.level}))}</span>\n      </button>",
+			"replace": "<span class=\"lv\">${A(k(`pokebox.levelShort`,`Lv. {n}`,{n:this.lvStr(e)}))}</span>\n      </button>",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "<span class=\"pkb-ty\" style=\"background:#e4e2dc;color:#1b1c18\">${j(A(`pokebox.levelShort`,`Lv. {n}`,{n:e.level}))}</span>",
-			"replace": "<span class=\"pkb-ty\" style=\"background:#e4e2dc;color:#1b1c18\">${j(A(`pokebox.levelShort`,`Lv. {n}`,{n:this.lvStr(e)}))}</span>",
+			"find": "<span class=\"pkb-ty\" style=\"background:#e4e2dc;color:#1b1c18\">${A(k(`pokebox.levelShort`,`Lv. {n}`,{n:e.level}))}</span>",
+			"replace": "<span class=\"pkb-ty\" style=\"background:#e4e2dc;color:#1b1c18\">${A(k(`pokebox.levelShort`,`Lv. {n}`,{n:this.lvStr(e)}))}</span>",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "pic(e,t=``,n=!0){return qE(e)?`<div class=\"pkb-pic${t}\">${Wu()}</div>`:`<div class=\"pkb-pic${t}\"><canvas data-icon=\"${e.national}\"${vl(e)}></canvas>${n&&e.shiny?`<span class=\"lv shiny\" title=\"${j(A(`pokebox.shiny`,`Shiny`))}\">✦</span>`:``}</div>`}name(e){",
-			"replace": "pic(e,t=``,n=!0){if(qE(e))return`<div class=\"pkb-pic${t}\">${Wu()}</div>`;let _tr=GE(e),_cls=t+(e.crystal?` is-crystal`:``)+(_tr===2?` is-titan`:_tr===1?` is-strong`:``);return`<div class=\"pkb-pic${_cls}\"><canvas data-icon=\"${e.national}\"${vl(e)}></canvas>${n&&e.shiny?`<span class=\"lv shiny\" title=\"${j(A(`pokebox.shinyBenefit`,`Rare alternate colouration. Purely visual — does not boost stats.`))}\" data-tip-head=\"${j(A(`pokebox.shiny`,`Shiny`))}\" data-tip-kind=\"${j(A(`pokebox.markKind`,`Special Trait`))}\" data-tip-body=\"${j(A(`pokebox.shinyBenefit`,`Rare alternate colouration. Purely visual — does not boost stats.`))}\">✦</span>`:``}</div>`}specialMarks(e){if(!e||qE(e))return``;let t=GE(e),m=[];return e.shiny&&m.push(`<span class=\"pkb-mark shiny\" title=\"${j(A(`pokebox.shinyBenefit`,`Rare alternate colouration. Purely visual — does not boost stats.`))}\" data-tip-head=\"${j(A(`pokebox.shiny`,`Shiny`))}\" data-tip-kind=\"${j(A(`pokebox.markKind`,`Special Trait`))}\" data-tip-body=\"${j(A(`pokebox.shinyBenefit`,`Rare alternate colouration. Purely visual — does not boost stats.`))}\">✦ ${j(A(`pokebox.shiny`,`Shiny`))}</span>`),e.crystal&&m.push(`<span class=\"pkb-mark crystal\" title=\"${j(A(`pokebox.crystalBenefit`,`Rare crystalline form. Purely visual — does not boost stats.`))}\" data-tip-head=\"${j(A(`pokebox.crystal`,`Crystal`))}\" data-tip-kind=\"${j(A(`pokebox.markKind`,`Special Trait`))}\" data-tip-body=\"${j(A(`pokebox.crystalBenefit`,`Rare crystalline form. Purely visual — does not boost stats.`))}\">❖ ${j(A(`pokebox.crystal`,`Crystal`))}</span>`),t===1&&m.push(`<span class=\"pkb-mark strong\" title=\"${j(A(`pokebox.strongBenefit`,`Strong tier grants +15% Max HP and tends to roll higher base stat grades than normal.`))}\" data-tip-head=\"${j(A(`pokebox.strong`,`Strong`))}\" data-tip-kind=\"${j(A(`pokebox.markKind`,`Special Trait`))}\" data-tip-body=\"${j(A(`pokebox.strongBenefit`,`Strong tier grants +15% Max HP and tends to roll higher base stat grades than normal.`))}\">${j(A(`pokebox.strong`,`Strong`))}</span>`),t===2&&m.push(`<span class=\"pkb-mark titan\" title=\"${j(A(`pokebox.titanBenefit`,`Titan tier grants +60% Max HP, larger size (1.5× weight), and tends to roll higher base stat grades.`))}\" data-tip-head=\"${j(A(`pokebox.titan`,`Titan`))}\" data-tip-kind=\"${j(A(`pokebox.markKind`,`Special Trait`))}\" data-tip-body=\"${j(A(`pokebox.titanBenefit`,`Titan tier grants +60% Max HP, larger size (1.5× weight), and tends to roll higher base stat grades.`))}\">${j(A(`pokebox.titan`,`Titan`))}</span>`),m.join(``)}name(e){",
+			"find": "pic(e,t=``,n=!0){return hO(e)?`<div class=\"pkb-pic${t}\">${md()}</div>`:`<div class=\"pkb-pic${t}\"><canvas data-icon=\"${e.national}\"${Nd(e)}></canvas>${n&&e.shiny?`<span class=\"lv shiny\" title=\"${A(k(`pokebox.shiny`,`Shiny`))}\">✦</span>`:``}</div>`}name(e){",
+			"replace": "pic(e,t=``,n=!0){if(hO(e))return`<div class=\"pkb-pic${t}\">${md()}</div>`;let _tr=pO(e),_cls=t+(e.crystal?` is-crystal`:``)+(_tr===2?` is-titan`:_tr===1?` is-strong`:``);return`<div class=\"pkb-pic${_cls}\"><canvas data-icon=\"${e.national}\"${Nd(e)}></canvas>${n&&e.shiny?`<span class=\"lv shiny\" title=\"${A(k(`pokebox.shinyBenefit`,`Rare alternate colouration. Purely visual — does not boost stats.`))}\" data-tip-head=\"${A(k(`pokebox.shiny`,`Shiny`))}\" data-tip-kind=\"${A(k(`pokebox.markKind`,`Special Trait`))}\" data-tip-body=\"${A(k(`pokebox.shinyBenefit`,`Rare alternate colouration. Purely visual — does not boost stats.`))}\">✦</span>`:``}</div>`}specialMarks(e){if(!e||hO(e))return``;let t=pO(e),m=[];return e.shiny&&m.push(`<span class=\"pkb-mark shiny\" title=\"${A(k(`pokebox.shinyBenefit`,`Rare alternate colouration. Purely visual — does not boost stats.`))}\" data-tip-head=\"${A(k(`pokebox.shiny`,`Shiny`))}\" data-tip-kind=\"${A(k(`pokebox.markKind`,`Special Trait`))}\" data-tip-body=\"${A(k(`pokebox.shinyBenefit`,`Rare alternate colouration. Purely visual — does not boost stats.`))}\">✦ ${A(k(`pokebox.shiny`,`Shiny`))}</span>`),e.crystal&&m.push(`<span class=\"pkb-mark crystal\" title=\"${A(k(`pokebox.crystalBenefit`,`Rare crystalline form. Purely visual — does not boost stats.`))}\" data-tip-head=\"${A(k(`pokebox.crystal`,`Crystal`))}\" data-tip-kind=\"${A(k(`pokebox.markKind`,`Special Trait`))}\" data-tip-body=\"${A(k(`pokebox.crystalBenefit`,`Rare crystalline form. Purely visual — does not boost stats.`))}\">❖ ${A(k(`pokebox.crystal`,`Crystal`))}</span>`),t===1&&m.push(`<span class=\"pkb-mark strong\" title=\"${A(k(`pokebox.strongBenefit`,`Strong tier grants +15% Max HP and tends to roll higher base stat grades than normal.`))}\" data-tip-head=\"${A(k(`pokebox.strong`,`Strong`))}\" data-tip-kind=\"${A(k(`pokebox.markKind`,`Special Trait`))}\" data-tip-body=\"${A(k(`pokebox.strongBenefit`,`Strong tier grants +15% Max HP and tends to roll higher base stat grades than normal.`))}\">${A(k(`pokebox.strong`,`Strong`))}</span>`),t===2&&m.push(`<span class=\"pkb-mark titan\" title=\"${A(k(`pokebox.titanBenefit`,`Titan tier grants +60% Max HP, larger size (1.5× weight), and tends to roll higher base stat grades.`))}\" data-tip-head=\"${A(k(`pokebox.titan`,`Titan`))}\" data-tip-kind=\"${A(k(`pokebox.markKind`,`Special Trait`))}\" data-tip-body=\"${A(k(`pokebox.titanBenefit`,`Titan tier grants +60% Max HP, larger size (1.5× weight), and tends to roll higher base stat grades.`))}\">${A(k(`pokebox.titan`,`Titan`))}</span>`),m.join(``)}name(e){",
 			"expected": 1
 		},
 		{
@@ -905,50 +905,50 @@
 		},
 		{
 			"asset": "game.js",
-			"find": "</span> · ${[...new Set(this.h.types(e.national))].map(e=>j(this.h.typeName(e))).join(` / `)}</div>",
-			"replace": "</span> · ${[...new Set(this.h.types(e.national))].map(e=>j(this.h.typeName(e))).join(` / `)}</div>${(()=>{let _m=this.specialMarks(e);return _m?`<div class=\"pkb-tags\" style=\"margin-top:3px\">${_m}</div>`:``})()}",
+			"find": "</span> · ${[...new Set(this.h.types(e.national))].map(e=>A(this.h.typeName(e))).join(` / `)}</div>",
+			"replace": "</span> · ${[...new Set(this.h.types(e.national))].map(e=>A(this.h.typeName(e))).join(` / `)}</div>${(()=>{let _m=this.specialMarks(e);return _m?`<div class=\"pkb-tags\" style=\"margin-top:3px\">${_m}</div>`:``})()}",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
 			"find": "${e.shiny?`<span class=\"dot shiny\"></span>`:typeof e.item==`string`&&e.item?`<span class=\"dot\"></span>`:``}",
-			"replace": "${(()=>{let t=GE(e),d=[];return e.crystal&&d.push(`<span class=\"dot crystal\" title=\"${j(A(`pokebox.crystalBenefit`,`Rare crystalline form. Purely visual — does not boost stats.`))}\" data-tip-head=\"${j(A(`pokebox.crystal`,`Crystal`))}\" data-tip-kind=\"${j(A(`pokebox.markKind`,`Special Trait`))}\" data-tip-body=\"${j(A(`pokebox.crystalBenefit`,`Rare crystalline form. Purely visual — does not boost stats.`))}\"></span>`),t===1&&d.push(`<span class=\"dot strong\" title=\"${j(A(`pokebox.strongBenefit`,`Strong tier grants +15% Max HP and tends to roll higher base stat grades than normal.`))}\" data-tip-head=\"${j(A(`pokebox.strong`,`Strong`))}\" data-tip-kind=\"${j(A(`pokebox.markKind`,`Special Trait`))}\" data-tip-body=\"${j(A(`pokebox.strongBenefit`,`Strong tier grants +15% Max HP and tends to roll higher base stat grades than normal.`))}\"></span>`),t===2&&d.push(`<span class=\"dot titan\" title=\"${j(A(`pokebox.titanBenefit`,`Titan tier grants +60% Max HP, larger size (1.5× weight), and tends to roll higher base stat grades.`))}\" data-tip-head=\"${j(A(`pokebox.titan`,`Titan`))}\" data-tip-kind=\"${j(A(`pokebox.markKind`,`Special Trait`))}\" data-tip-body=\"${j(A(`pokebox.titanBenefit`,`Titan tier grants +60% Max HP, larger size (1.5× weight), and tends to roll higher base stat grades.`))}\"></span>`),d.length?`<span class=\"pkb-cdots\">${d.join(``)}</span>`:``})()}${e.shiny?`<span class=\"dot shiny\"></span>`:typeof e.item==`string`&&e.item?`<span class=\"dot\"></span>`:``}",
+			"replace": "${(()=>{let t=pO(e),d=[];return e.crystal&&d.push(`<span class=\"dot crystal\" title=\"${A(k(`pokebox.crystalBenefit`,`Rare crystalline form. Purely visual — does not boost stats.`))}\" data-tip-head=\"${A(k(`pokebox.crystal`,`Crystal`))}\" data-tip-kind=\"${A(k(`pokebox.markKind`,`Special Trait`))}\" data-tip-body=\"${A(k(`pokebox.crystalBenefit`,`Rare crystalline form. Purely visual — does not boost stats.`))}\"></span>`),t===1&&d.push(`<span class=\"dot strong\" title=\"${A(k(`pokebox.strongBenefit`,`Strong tier grants +15% Max HP and tends to roll higher base stat grades than normal.`))}\" data-tip-head=\"${A(k(`pokebox.strong`,`Strong`))}\" data-tip-kind=\"${A(k(`pokebox.markKind`,`Special Trait`))}\" data-tip-body=\"${A(k(`pokebox.strongBenefit`,`Strong tier grants +15% Max HP and tends to roll higher base stat grades than normal.`))}\"></span>`),t===2&&d.push(`<span class=\"dot titan\" title=\"${A(k(`pokebox.titanBenefit`,`Titan tier grants +60% Max HP, larger size (1.5× weight), and tends to roll higher base stat grades.`))}\" data-tip-head=\"${A(k(`pokebox.titan`,`Titan`))}\" data-tip-kind=\"${A(k(`pokebox.markKind`,`Special Trait`))}\" data-tip-body=\"${A(k(`pokebox.titanBenefit`,`Titan tier grants +60% Max HP, larger size (1.5× weight), and tends to roll higher base stat grades.`))}\"></span>`),d.length?`<span class=\"pkb-cdots\">${d.join(``)}</span>`:``})()}${e.shiny?`<span class=\"dot shiny\"></span>`:typeof e.item==`string`&&e.item?`<span class=\"dot\"></span>`:``}",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "A(`pokebox.slotLevel`,`Slot {n} · Lv. {level}`,{n:n+1,level:t.level})",
-			"replace": "A(`pokebox.slotLevel`,`Slot {n} · Lv. {level}`,{n:n+1,level:this.lvStr(t)})",
+			"find": "k(`pokebox.slotLevel`,`Slot {n} · Lv. {level}`,{n:n+1,level:t.level})",
+			"replace": "k(`pokebox.slotLevel`,`Slot {n} · Lv. {level}`,{n:n+1,level:this.lvStr(t)})",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "<small>${j(A(`pokebox.levelShort`,`Lv. {n}`,{n:e.level}))}${typeof e.item",
-			"replace": "<small>${j(A(`pokebox.levelShort`,`Lv. {n}`,{n:this.lvStr(e)}))}${typeof e.item",
+			"find": "<small>${A(k(`pokebox.levelShort`,`Lv. {n}`,{n:e.level}))}${typeof e.item",
+			"replace": "<small>${A(k(`pokebox.levelShort`,`Lv. {n}`,{n:this.lvStr(e)}))}${typeof e.item",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "var sgt={species:e=>U7(e),types:e=>$.types.get(e)??[],eggGroups:",
-			"replace": "var sgt={gymCap:()=>R.gymCap(Z.progress.badges.length),nextGymCap:()=>R.gymCap(Z.progress.badges.length+1),species:e=>U7(e),types:e=>$.types.get(e)??[],eggGroups:",
+			"find": "var Ngt={species:e=>U7(e),types:e=>$.types.get(e)??[],eggGroups:",
+			"replace": "var Ngt={gymCap:()=>R.gymCap(Z.progress.badges.length),nextGymCap:()=>R.gymCap(Z.progress.badges.length+1),species:e=>U7(e),types:e=>$.types.get(e)??[],eggGroups:",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "Cgt=new kge({...sgt,menus:U,",
-			"replace": "Cgt=new kge({...sgt,menus:U,gymCap:()=>100,nextGymCap:()=>100,",
+			"find": "Ygt=new Qhe({...Ngt,menus:U,",
+			"replace": "Ygt=new Qhe({...Ngt,menus:U,gymCap:()=>100,nextGymCap:()=>100,",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "${rt(e.kind[n]-2)&&!e.breed.isEgg(n)?`<p class=\"crownnote\">${j(w_e())}</p>`:``}",
-			"replace": "${!e.breed.isEgg(n)&&e.capForActor&&(e.origLevel?.[n]>e.level[n]||(e.capForActor(n)<100&&e.level[n]>=e.capForActor(n)))?`<p class=\"crownnote\">${j((()=>{let _c=e.capForActor(n),_nx=e.gymCap?.((e.me?.badges??0)+1)??100;return e.origLevel?.[n]>e.level[n]?A(`menus.capOverNote`,`Level capped at Lv {cap} (true: Lv {orig}) by your Gym badge limit. Defeat 1 more Gym Leader to unlock Lv {next} and restore its level.`,{cap:_c,orig:e.origLevel[n],next:_nx}):A(`menus.capAtNote`,`Reached your current Gym Leader level cap (Lv {cap}). Defeat 1 more Gym Leader to raise the cap to Lv {next}.`,{cap:_c,next:_nx})})())}</p>`:``}${rt(e.kind[n]-2)&&!e.breed.isEgg(n)?`<p class=\"crownnote\">${j(w_e())}</p>`:``}",
+			"find": "${rt(e.kind[n]-2)&&!e.breed.isEgg(n)?`<p class=\"crownnote\">${A(Qge())}</p>`:``}",
+			"replace": "${!e.breed.isEgg(n)&&e.capForActor&&(e.origLevel?.[n]>e.level[n]||(e.capForActor(n)<100&&e.level[n]>=e.capForActor(n)))?`<p class=\"crownnote\">${A((()=>{let _c=e.capForActor(n),_nx=e.gymCap?.((e.me?.badges??0)+1)??100;return e.origLevel?.[n]>e.level[n]?k(`menus.capOverNote`,`Level capped at Lv {cap} (true: Lv {orig}) by your Gym badge limit. Defeat 1 more Gym Leader to unlock Lv {next} and restore its level.`,{cap:_c,orig:e.origLevel[n],next:_nx}):k(`menus.capAtNote`,`Reached your current Gym Leader level cap (Lv {cap}). Defeat 1 more Gym Leader to raise the cap to Lv {next}.`,{cap:_c,next:_nx})})())}</p>`:``}${rt(e.kind[n]-2)&&!e.breed.isEgg(n)?`<p class=\"crownnote\">${A(Qge())}</p>`:``}",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "<div class=\"held\"><i class=\"pki\">backpack</i>${j(i?A(`pokebox.held`,`Held: {item}`,{item:i}):A(`pokebox.nothingHeld`,`Nothing held`))}</div>",
-			"replace": "<div class=\"held\"><i class=\"pki\">backpack</i>${j(i?A(`pokebox.held`,`Held: {item}`,{item:i}):A(`pokebox.nothingHeld`,`Nothing held`))}</div>${e.egg===void 0&&this.gymCap()<100&&e.level>=this.gymCap()?`<div style=\"margin-top:6px;padding:5px 9px;border-radius:9px;background:#efe6cf;color:#4a3912;font-size:11.5px;line-height:1.35\">${j((()=>{let _c=this.gymCap(),_nx=this.h.nextGymCap?.()??100;return e.level>this.effLv(e)?A(`menus.capOverNote`,`Level capped at Lv {cap} (true: Lv {orig}) by your Gym badge limit. Defeat 1 more Gym Leader to unlock Lv {next} and restore its level.`,{cap:_c,orig:e.level,next:_nx}):A(`menus.capAtNote`,`Reached your current Gym Leader level cap (Lv {cap}). Defeat 1 more Gym Leader to raise the cap to Lv {next}.`,{cap:_c,next:_nx})})())}</div>`:``}",
+			"find": "<div class=\"held\"><i class=\"pki\">backpack</i>${A(i?k(`pokebox.held`,`Held: {item}`,{item:i}):k(`pokebox.nothingHeld`,`Nothing held`))}</div>",
+			"replace": "<div class=\"held\"><i class=\"pki\">backpack</i>${A(i?k(`pokebox.held`,`Held: {item}`,{item:i}):k(`pokebox.nothingHeld`,`Nothing held`))}</div>${e.egg===void 0&&this.gymCap()<100&&e.level>=this.gymCap()?`<div style=\"margin-top:6px;padding:5px 9px;border-radius:9px;background:#efe6cf;color:#4a3912;font-size:11.5px;line-height:1.35\">${A((()=>{let _c=this.gymCap(),_nx=this.h.nextGymCap?.()??100;return e.level>this.effLv(e)?k(`menus.capOverNote`,`Level capped at Lv {cap} (true: Lv {orig}) by your Gym badge limit. Defeat 1 more Gym Leader to unlock Lv {next} and restore its level.`,{cap:_c,orig:e.level,next:_nx}):k(`menus.capAtNote`,`Reached your current Gym Leader level cap (Lv {cap}). Defeat 1 more Gym Leader to raise the cap to Lv {next}.`,{cap:_c,next:_nx})})())}</div>`:``}",
 			"expected": 1
 		},
 		{
@@ -959,14 +959,14 @@
 		},
 		{
 			"asset": "authoredworld.js",
-			"find": "function r5(e,t){let n=e.world(),r=n.kind[t]-2;return{dex:r,name:e.name(t),species:e.species?.(r)??e.name(t),level:n.level[t],",
-			"replace": "function r5(e,t){let n=e.world(),r=n.kind[t]-2;return{dex:r,name:e.name(t),species:e.species?.(r)??e.name(t),level:n.level[t],...n.origLevel?.[t]>n.level[t]?{origLevel:n.origLevel[t]}:{},",
+			"find": "function t5(e,t){let n=e.world(),r=n.kind[t]-2;return{dex:r,name:e.name(t),species:e.species?.(r)??e.name(t),level:n.level[t],",
+			"replace": "function t5(e,t){let n=e.world(),r=n.kind[t]-2;return{dex:r,name:e.name(t),species:e.species?.(r)??e.name(t),level:n.level[t],...n.origLevel?.[t]>n.level[t]?{origLevel:n.origLevel[t]}:{},",
 			"expected": 1
 		},
 		{
 			"asset": "authoredworld.js",
-			"find": "function Mce(e,t,n,r){let i=e.world(),a=e.species?.(t)??``;return{dex:t,name:r.nick||a,species:a,level:n,shiny:!!r.shiny,...r.crystal?{crystal:!0}:{},gender:r.gender??0,nature:jo[r.nature]?.name??``,ability:i.abil.idFor(t,r.abil??-1,r.nature),types:[...new Set(i.speciesTypes.get(t)??[])],stats:$8(i,i.speciesStats(t),n,",
-			"replace": "function Mce(e,t,n,r){let i=e.world(),a=e.species?.(t)??``,_c=i?.gymCap?Math.min(n,i.gymCap(i.me?.badges??0)):n;return{dex:t,name:r.nick||a,species:a,level:_c,...n>_c?{origLevel:n}:{},shiny:!!r.shiny,...r.crystal?{crystal:!0}:{},gender:r.gender??0,nature:jo[r.nature]?.name??``,ability:i.abil.idFor(t,r.abil??-1,r.nature),types:[...new Set(i.speciesTypes.get(t)??[])],stats:$8(i,i.speciesStats(t),_c,",
+			"find": "function tle(e,t,n,r){let i=e.world(),a=e.species?.(t)??``;return{dex:t,name:r.nick||a,species:a,level:n,shiny:!!r.shiny,...r.crystal?{crystal:!0}:{},gender:r.gender??0,nature:Vi[r.nature]?.name??``,ability:i.abil.idFor(t,r.abil??-1,r.nature),types:[...new Set(i.speciesTypes.get(t)??[])],stats:Z8(i,i.speciesStats(t),n,",
+			"replace": "function tle(e,t,n,r){let i=e.world(),a=e.species?.(t)??``,_c=i?.gymCap?Math.min(n,i.gymCap(i.me?.badges??0)):n;return{dex:t,name:r.nick||a,species:a,level:_c,...n>_c?{origLevel:n}:{},shiny:!!r.shiny,...r.crystal?{crystal:!0}:{},gender:r.gender??0,nature:Vi[r.nature]?.name??``,ability:i.abil.idFor(t,r.abil??-1,r.nature),types:[...new Set(i.speciesTypes.get(t)??[])],stats:Z8(i,i.speciesStats(t),_c,",
 			"expected": 1
 		},
 		{
@@ -989,32 +989,32 @@
 		},
 		{
 			"asset": "authoredworld.js",
-			"find": "var i5=e=>e===qi.Titan?` <em class=\"mark titan\">${z(`hud.titan`,`Titan`)}</em>`:e===qi.Strong?` <em class=\"mark strong\">${z(`hud.strong`,`Strong`)}</em>`:``,Nce=()=>` <em class=\"mark shiny\" title=\"${z(`hud.shiny`,`Shiny`)}\">★</em>`;function a5(e,t,n=l5(t.gender)+i5(t.tier??0)+(t.shiny?Nce():``)",
-			"replace": "var i5=e=>e===qi.Titan?` <em class=\"mark titan\" title=\"${z(`pokebox.titanBenefit`,`Titan tier grants +60% Max HP, larger size (1.5× weight), and tends to roll higher base stat grades.`)}\" ${M8(z(`hud.titan`,`Titan`),z(`pokebox.markKind`,`Special Trait`),z(`pokebox.titanBenefit`,`Titan tier grants +60% Max HP, larger size (1.5× weight), and tends to roll higher base stat grades.`))}>${z(`hud.titan`,`Titan`)}</em>`:e===qi.Strong?` <em class=\"mark strong\" title=\"${z(`pokebox.strongBenefit`,`Strong tier grants +15% Max HP and tends to roll higher base stat grades than normal.`)}\" ${M8(z(`hud.strong`,`Strong`),z(`pokebox.markKind`,`Special Trait`),z(`pokebox.strongBenefit`,`Strong tier grants +15% Max HP and tends to roll higher base stat grades than normal.`))}>${z(`hud.strong`,`Strong`)}</em>`:``,Nce=()=>` <em class=\"mark shiny\" title=\"${z(`pokebox.shinyBenefit`,`Rare alternate colouration. Purely visual — does not boost stats.`)}\" ${M8(z(`pokebox.shiny`,`Shiny`),z(`pokebox.markKind`,`Special Trait`),z(`pokebox.shinyBenefit`,`Rare alternate colouration. Purely visual — does not boost stats.`))}>★</em>`,__pfCrystalMark=()=>` <em class=\"mark crystal\" title=\"${z(`pokebox.crystalBenefit`,`Rare crystalline form. Purely visual — does not boost stats.`)}\" ${M8(z(`pokebox.crystal`,`Crystal`),z(`pokebox.markKind`,`Special Trait`),z(`pokebox.crystalBenefit`,`Rare crystalline form. Purely visual — does not boost stats.`))}>❖</em>`;function a5(e,t,n=l5(t.gender)+i5(t.tier??0)+(t.shiny?Nce():``)+(t.crystal?__pfCrystalMark():``)",
+			"find": "var n5=e=>e===Ei.Titan?` <em class=\"mark titan\">${z(`hud.titan`,`Titan`)}</em>`:e===Ei.Strong?` <em class=\"mark strong\">${z(`hud.strong`,`Strong`)}</em>`:``,nle=()=>` <em class=\"mark shiny\" title=\"${z(`hud.shiny`,`Shiny`)}\">★</em>`;function r5(e,t,n=s5(t.gender)+n5(t.tier??0)+(t.shiny?nle():``)",
+			"replace": "var n5=e=>e===Ei.Titan?` <em class=\"mark titan\" title=\"${z(`pokebox.titanBenefit`,`Titan tier grants +60% Max HP, larger size (1.5× weight), and tends to roll higher base stat grades.`)}\" ${A8(z(`hud.titan`,`Titan`),z(`pokebox.markKind`,`Special Trait`),z(`pokebox.titanBenefit`,`Titan tier grants +60% Max HP, larger size (1.5× weight), and tends to roll higher base stat grades.`))}>${z(`hud.titan`,`Titan`)}</em>`:e===Ei.Strong?` <em class=\"mark strong\" title=\"${z(`pokebox.strongBenefit`,`Strong tier grants +15% Max HP and tends to roll higher base stat grades than normal.`)}\" ${A8(z(`hud.strong`,`Strong`),z(`pokebox.markKind`,`Special Trait`),z(`pokebox.strongBenefit`,`Strong tier grants +15% Max HP and tends to roll higher base stat grades than normal.`))}>${z(`hud.strong`,`Strong`)}</em>`:``,nle=()=>` <em class=\"mark shiny\" title=\"${z(`pokebox.shinyBenefit`,`Rare alternate colouration. Purely visual — does not boost stats.`)}\" ${A8(z(`pokebox.shiny`,`Shiny`),z(`pokebox.markKind`,`Special Trait`),z(`pokebox.shinyBenefit`,`Rare alternate colouration. Purely visual — does not boost stats.`))}>★</em>`,__pfCrystalMark=()=>` <em class=\"mark crystal\" title=\"${z(`pokebox.crystalBenefit`,`Rare crystalline form. Purely visual — does not boost stats.`)}\" ${A8(z(`pokebox.crystal`,`Crystal`),z(`pokebox.markKind`,`Special Trait`),z(`pokebox.crystalBenefit`,`Rare crystalline form. Purely visual — does not boost stats.`))}>❖</em>`;function r5(e,t,n=s5(t.gender)+n5(t.tier??0)+(t.shiny?nle():``)+(t.crystal?__pfCrystalMark():``)",
 			"expected": 1
 		},
 		{
 			"asset": "authoredworld.js",
-			"find": "\n    <dl class=\"grades\">${t5(c.stats,c.focus)}</dl>",
-			"replace": "${!n.breed?.isEgg(t)&&n.capForActor&&(n.origLevel?.[t]>i||(n.capForActor(t)<100&&i>=n.capForActor(t)))?`<div class=\"pf-cap-hint\" style=\"grid-column:1/-1;margin:5px 0 2px;padding:6px 10px;border-radius:8px;background:rgba(217,165,32,.14);border:1px solid rgba(217,165,32,.32);font-size:11.5px;line-height:1.35\">${(()=>{let _c=n.capForActor(t),_nx=n.gymCap?.((n.me?.badges??0)+1)??100;return n.origLevel?.[t]>i?z(`hud.capOverNote`,`Gym badge cap: Lv {cap} (true Lv {orig}) · Beat 1 Gym Leader → Lv {next}`,{cap:_c,orig:n.origLevel[t],next:_nx}):z(`hud.capAtNote`,`At Gym cap (Lv {cap}) · Beat 1 Gym Leader to unlock Lv {next}`,{cap:_c,next:_nx})})()}</div>`:``}\n    <dl class=\"grades\">${t5(c.stats,c.focus)}</dl>",
+			"find": "\n    <dl class=\"grades\">${$8(c.stats,c.focus)}</dl>",
+			"replace": "${!n.breed?.isEgg(t)&&n.capForActor&&(n.origLevel?.[t]>i||(n.capForActor(t)<100&&i>=n.capForActor(t)))?`<div class=\"pf-cap-hint\" style=\"grid-column:1/-1;margin:5px 0 2px;padding:6px 10px;border-radius:8px;background:rgba(217,165,32,.14);border:1px solid rgba(217,165,32,.32);font-size:11.5px;line-height:1.35\">${(()=>{let _c=n.capForActor(t),_nx=n.gymCap?.((n.me?.badges??0)+1)??100;return n.origLevel?.[t]>i?z(`hud.capOverNote`,`Gym badge cap: Lv {cap} (true Lv {orig}) · Beat 1 Gym Leader → Lv {next}`,{cap:_c,orig:n.origLevel[t],next:_nx}):z(`hud.capAtNote`,`At Gym cap (Lv {cap}) · Beat 1 Gym Leader to unlock Lv {next}`,{cap:_c,next:_nx})})()}</div>`:``}\n    <dl class=\"grades\">${$8(c.stats,c.focus)}</dl>",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "let i=Qut(t,n);if(!i){H1=!0,Z1=null;return}",
-			"replace": "let i=Qut(t,n);if(!i){H1=!0,Z1=null,globalThis.__pfLiftWait=null;return}",
+			"find": "let i=Edt(t,n);if(!i){z1=!0,J1=null;return}",
+			"replace": "let i=Edt(t,n);if(!i){z1=!0,J1=null,globalThis.__pfLiftWait=null;return}",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "if(!(q1(i)?!bae(Y1(),i,t,n,V.moveX,V.moveY,H1)||!H1&&W1:!H1&&!s)){if(i.kind===`lift`){if(q||!i.lifts?.length){H1=!1;return}let e=i.stop===void 0?L.key:i.toMap,t=yw(e,FA()),n=i.stop??t.stop,r=i.lifts[n];if(n>=0&&use(t,n)&&(H1||s)){let t=i.stop===void 0?r?{...i,toMap:r.toMap,toX:r.toX,toZ:r.toZ}:null:i;t&&Rdt({...t,kind:`stairs`}).then(()=>{i.stop!==void 0&&L.key===e&&Yut(e)});return}if(!H1)return;if(H1=!1,i.stop===void 0){Yut(e);return}Jut(e,i.stop)",
-			"replace": "let _lw=i.kind===`lift`&&!q&&globalThis.__pfLiftWait===i;if(i.kind===`lift`&&!q&&i.lifts?.length){let _lc=i.stop===void 0?L.key:i.toMap,_ls=yw(_lc,FA()),_ln=i.stop??_ls.stop;(_ln<0||!use(_ls,_ln))&&(globalThis.__pfLiftWait=i,_lw=!0)}if(!(q1(i)?!bae(Y1(),i,t,n,V.moveX,V.moveY,H1)||!H1&&W1:!H1&&!s&&!_lw)){if(i.kind===`lift`){if(q||!i.lifts?.length){H1=!1,globalThis.__pfLiftWait=null;return}let e=i.stop===void 0?L.key:i.toMap,t=yw(e,FA()),n=i.stop??t.stop,r=i.lifts[n];if(n>=0&&use(t,n)&&(H1||s||globalThis.__pfLiftWait===i)){globalThis.__pfLiftWait=null;let t=i.stop===void 0?r?{...i,toMap:r.toMap,toX:r.toX,toZ:r.toZ}:null:i;t&&Rdt({...t,kind:`stairs`}).then(()=>{i.stop!==void 0&&L.key===e&&Yut(e)});return}if(!H1)return;if(H1=!1,i.stop===void 0){Yut(e);return}globalThis.__pfLiftWait=i,Jut(e,i.stop)",
+			"find": "if(!(W1(i)?!lle(K1(),i,t,n,V.moveX,V.moveY,z1)||!z1&&V1:!z1&&!s)){if(i.kind===`lift`){if(q||!i.lifts?.length){z1=!1;return}let e=i.stop===void 0?L.key:i.toMap,t=UC(e,nN()),n=i.stop??t.stop,r=i.lifts[n];if(n>=0&&Zse(t,n)&&(z1||s)){let t=i.stop===void 0?r?{...i,toMap:r.toMap,toX:r.toX,toZ:r.toZ}:null:i;t&&D0({...t,kind:`stairs`}).then(()=>{i.stop!==void 0&&L.key===e&&Cdt(e)});return}if(!z1)return;if(z1=!1,i.stop===void 0){Cdt(e);return}Sdt(e,i.stop)",
+			"replace": "let _lw=i.kind===`lift`&&!q&&globalThis.__pfLiftWait===i;if(i.kind===`lift`&&!q&&i.lifts?.length){let _lc=i.stop===void 0?L.key:i.toMap,_ls=UC(_lc,nN()),_ln=i.stop??_ls.stop;(_ln<0||!Zse(_ls,_ln))&&(globalThis.__pfLiftWait=i,_lw=!0)}if(!(W1(i)?!lle(K1(),i,t,n,V.moveX,V.moveY,z1)||!z1&&V1:!z1&&!s&&!_lw)){if(i.kind===`lift`){if(q||!i.lifts?.length){z1=!1,globalThis.__pfLiftWait=null;return}let e=i.stop===void 0?L.key:i.toMap,t=UC(e,nN()),n=i.stop??t.stop,r=i.lifts[n];if(n>=0&&Zse(t,n)&&(z1||s||globalThis.__pfLiftWait===i)){globalThis.__pfLiftWait=null;let t=i.stop===void 0?r?{...i,toMap:r.toMap,toX:r.toX,toZ:r.toZ}:null:i;t&&D0({...t,kind:`stairs`}).then(()=>{i.stop!==void 0&&L.key===e&&Cdt(e)});return}if(!z1)return;if(z1=!1,i.stop===void 0){Cdt(e);return}globalThis.__pfLiftWait=i,Sdt(e,i.stop)",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "p2e=9e5,m2e=6e5,h2e=6e5,KA=3e4,g2e=15e3,",
-			"replace": "p2e=9e5,m2e=6e4,h2e=6e4,KA=3e4,g2e=15e3,",
+			"find": "_1e=9e5,v1e=6e5,y1e=6e5,pN=3e4,b1e=15e3,",
+			"replace": "_1e=9e5,v1e=6e4,y1e=6e4,pN=3e4,b1e=15e3,",
 			"expected": 1
 		},
 		{
@@ -1025,50 +1025,50 @@
 		},
 		{
 			"asset": "game.js",
-			"find": "p1.progress=a,p1.pos=s,p1.region=o.region,p1.posAt=c,await GDe(V$,u),G.saveChanged(Bt,u,a)}",
-			"replace": "p1.progress=a,p1.pos=s,p1.region=o.region,p1.posAt=c,G.saveChanged(Bt,u,a),await GDe(V$,u)}",
+			"find": "u1.progress=a,u1.pos=s,u1.region=o.region,u1.posAt=c,await Jke(R$,u),G.saveChanged($t,u,a)}",
+			"replace": "u1.progress=a,u1.pos=s,u1.region=o.region,u1.posAt=c,G.saveChanged($t,u,a),await Jke(R$,u)}",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "addEventListener(`pagehide`,()=>void u1()),document.addEventListener(`visibilitychange`,()=>{document.hidden&&u1().then(()=>G.flushSaves(!0))})",
-			"replace": "addEventListener(`pagehide`,()=>{u1(`full`);for(let _e of G.dirty)G.keepLast(_e),G.push(_e,!0,!0)}),document.addEventListener(`visibilitychange`,()=>{document.hidden&&u1().then(()=>G.flushSaves(!0))})",
+			"find": "addEventListener(`pagehide`,()=>void s1()),document.addEventListener(`visibilitychange`,()=>{document.hidden&&s1().then(()=>G.flushSaves(!0))})",
+			"replace": "addEventListener(`pagehide`,()=>{s1(`full`);for(let _e of G.dirty)G.keepLast(_e),G.push(_e,!0,!0)}),document.addEventListener(`visibilitychange`,()=>{document.hidden&&s1().then(()=>G.flushSaves(!0))})",
 			"expected": 1
 		},
 		{
 			"asset": "names.js",
-			"find": "var yfe={from:0,t0:0,stops:[]},N4=2400,bfe=4e3,xfe=400;",
-			"replace": "var yfe={from:0,t0:0,stops:[]},N4=800,bfe=4e3,xfe=400;",
+			"find": "var Bfe={from:0,t0:0,stops:[]},j4=2400,Vfe=4e3,Hfe=400;",
+			"replace": "var Bfe={from:0,t0:0,stops:[]},j4=800,Vfe=4e3,Hfe=400;",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "vw=new Map,VRe=(e,t)=>{vw.set(e,t)},HRe=(e,t,n)=>{vw.set(e,Zpe(vw.get(e)??ume,t,n))}",
-			"replace": "vw=new Map,VRe=(e,t)=>{vw.set(e,t),(globalThis.__pfLiftAckAt??=new Map).set(e,Date.now())},HRe=(e,t,n)=>{vw.set(e,Zpe(vw.get(e)??ume,t,n))}",
+			"find": "HC=new Map,Dze=(e,t)=>{HC.set(e,t)},Oze=(e,t,n)=>{HC.set(e,Hpe(HC.get(e)??Ise,t,n))}",
+			"replace": "HC=new Map,Dze=(e,t)=>{HC.set(e,t),(globalThis.__pfLiftAckAt??=new Map).set(e,Date.now())},Oze=(e,t,n)=>{HC.set(e,Hpe(HC.get(e)??Ise,t,n))}",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "function Jut(e,t){G.liftCall(e,t)||HRe(e,t,FA())}",
-			"replace": "function Jut(e,t){let _r=Date.now();if(G.liftCall(e,t)){setTimeout(()=>{(globalThis.__pfLiftAckAt?.get(e)??0)<_r&&HRe(e,t,FA())},500)}else HRe(e,t,FA())}",
+			"find": "function Sdt(e,t){G.liftCall(e,t)||Oze(e,t,nN())}",
+			"replace": "function Sdt(e,t){let _r=Date.now();if(G.liftCall(e,t)){setTimeout(()=>{(globalThis.__pfLiftAckAt?.get(e)??0)<_r&&Oze(e,t,nN())},500)}else Oze(e,t,nN())}",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "r.stop!==void 0){let e=a.stop===r.stop?a.doors:0;this.nearest(r)?.set(e),o&&e>0&&!(o.stop===r.stop&&o.doors>0)&&(this.host.play(bw.chime,{x:r.x,z:r.z}),this.host.play(bw.doors,{x:r.x,z:r.z}));continue}",
-			"replace": "r.stop!==void 0){let e=a.stop===r.stop?a.doors:0;this.nearest(r)?.set(e),o&&e>0&&!(o.stop===r.stop&&o.doors>0)&&(this.host.play(bw.chime,{x:r.x,z:r.z}),this.host.play(bw.doors,{x:r.x,z:r.z}));if(globalThis.__pfLiftWait===r&&a.moving){let s=Math.max(0,Math.min(r.lifts.length-1,Math.round(a.pos)));n=`Elevator · ${r.lifts[s].label.split(` `)[0]}${a.dir>0?` ▲`:` ▼`} → ${r.lifts[r.stop]?.label.split(` `)[0]??``}`}continue}",
+			"find": "r.stop!==void 0){let e=a.stop===r.stop?a.doors:0;this.nearest(r)?.set(e),o&&e>0&&!(o.stop===r.stop&&o.doors>0)&&(this.host.play(WC.chime,{x:r.x,z:r.z}),this.host.play(WC.doors,{x:r.x,z:r.z}));continue}",
+			"replace": "r.stop!==void 0){let e=a.stop===r.stop?a.doors:0;this.nearest(r)?.set(e),o&&e>0&&!(o.stop===r.stop&&o.doors>0)&&(this.host.play(WC.chime,{x:r.x,z:r.z}),this.host.play(WC.doors,{x:r.x,z:r.z}));if(globalThis.__pfLiftWait===r&&a.moving){let s=Math.max(0,Math.min(r.lifts.length-1,Math.round(a.pos)));n=`Elevator · ${r.lifts[s].label.split(` `)[0]}${a.dir>0?` ▲`:` ▼`} → ${r.lifts[r.stop]?.label.split(` `)[0]??``}`}continue}",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "e>=0&&R.inBall[e]&&fG()&&R.party.some(lG)?((!G.fight||G.fight.allowed(e))&&(VW=e),Sat(e)):e>=0&&R.inBall[e]?t&&!(mU&&VU===e)?KU(!0,e):!t&&mU&&KU(!1):mU&&VU>=0&&KU(!1)",
-			"replace": "e>=0&&R.inBall[e]&&fG()&&!R.staging?(R.party.some(lG)?((!G.fight||G.fight.allowed(e))&&(VW=e),Sat(e)):G.fight&&!G.fight.allowed(e)?(fY(null),J(A(`main.notInYourTeam`,`Not in your team for this duel`),R.px[0],R.py[0]+R.air[0]+1.8,R.pz[0],`weak`)):(VW=e,mU&&KU(!1))):e>=0&&R.inBall[e]?t&&!(mU&&VU===e)?KU(!0,e):!t&&mU&&KU(!1):mU&&VU>=0&&KU(!1)",
+			"find": "e>=0&&R.inBall[e]&&Mrt()&&R.party.some(Rq)?((!G.fight||G.fight.allowed(e))&&(wq=e),urt(e)):e>=0&&R.inBall[e]?t&&!(sK&&AK===e)?FK(!0,e):!t&&sK&&FK(!1):sK&&AK>=0&&FK(!1)",
+			"replace": "e>=0&&R.inBall[e]&&Mrt()&&!R.staging?(R.party.some(Rq)?((!G.fight||G.fight.allowed(e))&&(wq=e),urt(e)):G.fight&&!G.fight.allowed(e)?(mX(null),J(k(`main.notInYourTeam`,`Not in your team for this duel`),R.px[0],R.py[0]+R.air[0]+1.8,R.pz[0],`weak`)):(wq=e,sK&&FK(!1))):e>=0&&R.inBall[e]?t&&!(sK&&AK===e)?FK(!0,e):!t&&sK&&FK(!1):sK&&AK>=0&&FK(!1)",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "let c=uW&&r(uW.a)&&R.inBall[uW.a]?uW:null,l=uW?{x:uW.x,z:uW.z}:void 0;RW(),a>=0?zW(a,l):c?zW(c.a,c):zW(o)",
-			"replace": "let c=uW&&r(uW.a)&&R.inBall[uW.a]?uW:null,l=uW?{x:uW.x,z:uW.z}:void 0;RW(),a>=0?zW(a,l):i!==void 0&&r(i)&&R.inBall[i]?zW(i,l):c?zW(c.a,c):zW(o)",
+			"find": "let c=ZK&&r(ZK.a)&&R.inBall[ZK.a]?ZK:null,l=ZK?{x:ZK.x,z:ZK.z}:void 0;xq(),a>=0?Sq(a,l):c?Sq(c.a,c):Sq(o)",
+			"replace": "let c=ZK&&r(ZK.a)&&R.inBall[ZK.a]?ZK:null,l=ZK?{x:ZK.x,z:ZK.z}:void 0;xq(),a>=0?Sq(a,l):i!==void 0&&r(i)&&R.inBall[i]?Sq(i,l):c?Sq(c.a,c):Sq(o)",
 			"expected": 1
 		},
 		{
@@ -1103,14 +1103,14 @@
 		},
 		{
 			"asset": "game.js",
-			"find": "function oK(e=xm.Game,t=10,n){G.fights.on?G.fights.heal(e,void 0,e=>{e||aK(),n?.(e)}):G.meansOnline()?t>0?setTimeout(()=>oK(e,t-1,n),1500):n?.(FT(Sm.NotNow)):(R.healParty(),n?.(null))}",
-			"replace": "function oK(e=xm.Game,t=10,n){G.fights.on?G.fights.heal(e,void 0,e=>{e||aK(),n?.(e)}):(R.healParty(),G.meansOnline()&&G.send?.({t:`fa`,c:[[1,0,14,0,e]]}),n?.(null))}",
+			"find": "function yJ(e=cm.Game,t=10,n){G.fights.on?G.fights.heal(e,void 0,e=>{e||vJ(),n?.(e)}):G.meansOnline()?t>0?setTimeout(()=>yJ(e,t-1,n),1500):n?.(sE(lm.NotNow)):(R.healParty(),n?.(null))}",
+			"replace": "function yJ(e=cm.Game,t=10,n){G.fights.on?G.fights.heal(e,void 0,e=>{e||vJ(),n?.(e)}):(R.healParty(),G.meansOnline()&&G.send?.({t:`fa`,c:[[1,0,14,0,e]]}),n?.(null))}",
 			"expected": 1
 		},
 		{
 			"asset": "game.js",
-			"find": "(G.meansOnline()?aK():R.healParty(),r())",
-			"replace": "(G.fights.on?aK():(R.healParty(),G.meansOnline()&&G.send?.({t:`fa`,c:[[1,0,14,0,t]]})),r())",
+			"find": "(G.meansOnline()?vJ():R.healParty(),r())",
+			"replace": "(G.fights.on?vJ():(R.healParty(),G.meansOnline()&&G.send?.({t:`fa`,c:[[1,0,14,0,t]]})),r())",
 			"expected": 1
 		}
 	]

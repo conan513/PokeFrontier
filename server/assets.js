@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { Readable } from "node:stream";
-import { createGzip } from "node:zlib";
+import { constants as zlibConstants, createBrotliCompress, createGzip } from "node:zlib";
 import { root } from "./config.js";
 import { inflightAssets, worldWarmStatus } from "./state.js";
 import { json } from "./utils.js";
@@ -97,13 +97,39 @@ const MIME_TYPES = {
   ".webmanifest": "application/manifest+json",
 };
 const COMPRESSIBLE_TYPES = new Set([".html", ".js", ".css", ".json", ".svg", ".webmanifest"]);
+let clientAssetAliasNames = new Set();
+let clientAssetManifestMtime = -1;
 
-function isContentHashedAsset(pathname) {
+export function isContentHashedAsset(pathname) {
   if (/^\/chunks\/[^/]+\.[0-9a-f]{8,}\.pk$/i.test(pathname)) return true;
+  if (/^\/maps\/[^/]+\.[0-9a-f]{8,}\.png$/i.test(pathname)) return true;
   const base = path.basename(pathname);
+  if (pathname.startsWith("/assets/") && readClientAssetAliasNames().has(base)) return true;
   if (/-\d+\.[^.]+$/.test(base)) return false;
+  const opaque = /^([A-Za-z0-9_-]{8,12})\.[^/]+$/.exec(base);
+  if (opaque && /[A-Z0-9_]/.test(opaque[1])) return true;
   const match = /-([A-Za-z0-9_-]{8,12})\.[^/]+$/.exec(base);
   return Boolean(match && /[A-Z0-9_]/.test(match[1]));
+}
+
+function readClientAssetAliasNames() {
+  const manifestPath = path.join(root, "assets", "client-assets.json");
+  let stat;
+  try {
+    stat = fs.statSync(manifestPath);
+  } catch (error) {
+    if (error.code === "ENOENT") return clientAssetAliasNames;
+    throw error;
+  }
+  if (stat.mtimeMs !== clientAssetManifestMtime) {
+    const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+    if (!manifest.aliases || typeof manifest.aliases !== "object" || Array.isArray(manifest.aliases)) {
+      throw new Error("Invalid client asset manifest aliases.");
+    }
+    clientAssetAliasNames = new Set(Object.keys(manifest.aliases));
+    clientAssetManifestMtime = stat.mtimeMs;
+  }
+  return clientAssetAliasNames;
 }
 
 function assetCacheControl(pathname, ext) {
@@ -118,12 +144,26 @@ function assetCacheControl(pathname, ext) {
     : "public, max-age=3600";
 }
 
-function acceptsGzip(req, ext) {
-  if (!COMPRESSIBLE_TYPES.has(ext)) return false;
-  return (req.headers["accept-encoding"] ?? "").split(",").some((value) => {
-    const [encoding, ...parameters] = value.trim().toLowerCase().split(";");
-    return encoding === "gzip" && !parameters.some((parameter) => /^q=0(?:\.0*)?$/.test(parameter.trim()));
-  });
+function encodingQuality(req, encoding) {
+  const entries = (req.headers["accept-encoding"] ?? "").split(",");
+  let quality = 0;
+  for (const entry of entries) {
+    const [name, ...parameters] = entry.trim().toLowerCase().split(";");
+    if (name !== encoding) continue;
+    const q = parameters.find((parameter) => parameter.trim().startsWith("q="));
+    const value = q ? Number(q.trim().slice(2)) : 1;
+    if (Number.isFinite(value) && value >= 0 && value <= 1) quality = Math.max(quality, value);
+  }
+  return quality;
+}
+
+function compressionEncoding(req, ext) {
+  if (!COMPRESSIBLE_TYPES.has(ext)) return null;
+  const brotliQuality = encodingQuality(req, "br");
+  const gzipQuality = encodingQuality(req, "gzip");
+  if (brotliQuality > 0 && brotliQuality >= gzipQuality) return "br";
+  if (gzipQuality > 0) return "gzip";
+  return null;
 }
 
 function parseByteRange(rangeHeader, size) {
@@ -162,20 +202,25 @@ function sendStaticResponse(req, res, { pathname, ext, size, modOverride, file, 
     else fs.createReadStream(file, { start, end }).pipe(res);
     return;
   }
-  const gzip = acceptsGzip(req, ext);
+  const encoding = compressionEncoding(req, ext);
   res.writeHead(200, {
     ...SECURITY_HEADERS,
     "content-type": contentType,
     "accept-ranges": "bytes",
     "cache-control": cacheControl,
     ...(COMPRESSIBLE_TYPES.has(ext) ? { vary: "Accept-Encoding" } : {}),
-    ...(gzip ? { "content-encoding": "gzip" } : { "content-length": size }),
+    ...(encoding ? { "content-encoding": encoding } : { "content-length": size }),
   });
   if (req.method === "HEAD") {
     res.end();
     return;
   }
-  if (gzip) {
+  if (encoding === "br") {
+    const source = content ? Readable.from([content]) : fs.createReadStream(file);
+    source.pipe(createBrotliCompress({
+      params: { [zlibConstants.BROTLI_PARAM_QUALITY]: 5 },
+    })).pipe(res);
+  } else if (encoding === "gzip") {
     const source = content ? Readable.from([content]) : fs.createReadStream(file);
     source.pipe(createGzip()).pipe(res);
   } else if (content) {
@@ -243,6 +288,15 @@ export function safeStatic(req, res, { upstream = upstreamAsset } = {}) {
       }
     }
   }
+  if (pathname.startsWith("/chunks/")) {
+    const chunkMatch = pathname.match(/^\/chunks\/([^/]+)\.[0-9a-f]{8,}\.pk$/i);
+    if (chunkMatch) {
+      const stable = path.resolve(root, "chunks", `${chunkMatch[1]}.pk`);
+      if (stable.startsWith(path.join(root, "chunks") + path.sep) && fs.existsSync(stable)) {
+        file = stable;
+      }
+    }
+  }
   // Serve ROM source files directly (for local-rom-autoload)
   if (pathname.startsWith("/roms-source/")) {
     if (!canAccessLocalRomSource(req)) {
@@ -292,10 +346,7 @@ export function safeStatic(req, res, { upstream = upstreamAsset } = {}) {
         || /^\/wallpapers\/[A-Za-z0-9_-]+\.webp$/.test(pathname)
         || pathname.endsWith(".json")
       ) {
-        const hashedAsset = pathname.startsWith("/assets/")
-          && !/-\d+\.[^.]+$/.test(path.basename(pathname))
-          && /-[A-Za-z0-9_-]{8}\.[^.]+$/.test(path.basename(pathname))
-          && /[A-Z0-9_]/.test(path.basename(pathname).match(/-([A-Za-z0-9_-]{8})\.[^.]+$/)?.[1] ?? "");
+        const hashedAsset = pathname.startsWith("/assets/") && isContentHashedAsset(pathname);
         const upstreamFile = hashedAsset
           ? path.join(root, "client-source", pathname.slice(1))
           : file;

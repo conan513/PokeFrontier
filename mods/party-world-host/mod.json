@@ -17,20 +17,20 @@
     },
     {
       "asset": "game.js",
-      "find": "t.onServerWild=(e,t)=>ZI.owns(e)||G.wilds.touch(e,t)",
-      "replace": "t.onServerWild=(e,t)=>{if(ZI.owns(e))return!0;let n=globalThis.__pfPartyWorld?.touchPuppet?.(e,t);return n!==null&&n!==void 0?n:G.wilds.touch(e,t)}",
+      "find": "t.onServerWild=(e,t)=>OV.owns(e)||G.wilds.touch(e,t)",
+      "replace": "t.onServerWild=(e,t)=>{if(OV.owns(e))return!0;let n=globalThis.__pfPartyWorld?.touchPuppet?.(e,t);return n!==null&&n!==void 0?n:G.wilds.touch(e,t)}",
       "expected": 1
     },
     {
       "asset": "game.js",
-      "find": "else if(e.type===O.Caught){e.actor!==void 0&&(dQ.delete(e.actor),G.wilds.fightOver(e.actor,`caught`));",
-      "replace": "else if(e.type===O.Caught){e.actor!==void 0&&(globalThis.__pfPartyWorld?.onWorldCaught?.(e),dQ.delete(e.actor),G.wilds.fightOver(e.actor,`caught`));",
+      "find": "else if(e.type===E.Caught){e.actor!==void 0&&(_Q.delete(e.actor),G.wilds.fightOver(e.actor,`caught`));",
+      "replace": "else if(e.type===E.Caught){e.actor!==void 0&&(globalThis.__pfPartyWorld?.onWorldCaught?.(e),_Q.delete(e.actor),G.wilds.fightOver(e.actor,`caught`));",
       "expected": 1
     },
     {
       "asset": "game.js",
-      "find": "case O.Escaped:I(F.ballOpen,n)||P.escaped();break;",
-      "replace": "case O.Escaped:globalThis.__pfPartyWorld?.onWorldEscaped?.(e),I(F.ballOpen,n)||P.escaped();break;",
+      "find": "case E.Escaped:I(F.ballOpen,n)||N.escaped();break;",
+      "replace": "case E.Escaped:globalThis.__pfPartyWorld?.onWorldEscaped?.(e),I(F.ballOpen,n)||N.escaped();break;",
       "expected": 1
     },
     {

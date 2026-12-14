@@ -1,6 +1,9 @@
 from html import unescape
 import json
+import os
 import re
+import shutil
+import tempfile
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -29,13 +32,28 @@ def is_hashed_asset(name):
         return False
     if name in known_sources:
         return True
-    num_match = re.search(r"-([A-Za-z0-9_-]{6,8})-\d+\.[^.]+$", name)
+    num_match = re.search(r"-([A-Za-z0-9_-]{6,12})-\d+\.[^.]+$", name)
     if num_match and re.search(r"[A-Z0-9_]", num_match.group(1)):
         return True
     if re.search(r"-\d+\.[^.]+$", name):
         return False
-    match = re.search(r"-([A-Za-z0-9_-]{8})\.[^.]+$", name)
+    bare_match = re.fullmatch(r"([A-Za-z0-9_-]{8,12})\.[^.]+", name)
+    if bare_match and re.search(r"[A-Z0-9_]", bare_match.group(1)):
+        return True
+    match = re.search(r"-([A-Za-z0-9_-]{8,12})\.[^.]+$", name)
     return bool(match and re.search(r"[A-Z0-9_]", match.group(1)))
+
+
+def atomic_write(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    descriptor, temporary_name = tempfile.mkstemp(prefix=f".{path.name}.", dir=path.parent)
+    try:
+        with os.fdopen(descriptor, "wb") as temporary:
+            temporary.write(data)
+        os.replace(temporary_name, path)
+    finally:
+        Path(temporary_name).unlink(missing_ok=True)
+
 
 if legacy_root.exists():
     for legacy in legacy_root.iterdir():
@@ -59,15 +77,12 @@ def fetch(path):
     name = path.rsplit("/", 1)[-1]
     out = root / name
     url = path if path.startswith("http") else BASE + path.lstrip("/")
-    hashed = bool(
-        re.search(r"-([A-Za-z0-9_-]{8})\.[^.]+$", name)
-        and re.search(r"[A-Z0-9_]", re.search(r"-([A-Za-z0-9_-]{8})\.[^.]+$", name).group(1))
-    )
+    hashed = is_hashed_asset(name)
     if not out.exists():
         try:
             request = urllib.request.Request(url, headers=HEADERS)
             with urllib.request.urlopen(request) as resp:
-                out.write_bytes(resp.read())
+                atomic_write(out, resp.read())
                 if not hashed:
                     asset_meta[name] = {
                         "etag": resp.headers.get("ETag"),
@@ -75,8 +90,7 @@ def fetch(path):
                     }
             print("download", name)
         except Exception as exc:
-            print("error", url, exc)
-            return False
+            raise RuntimeError(f"Could not download required asset {url}: {exc}") from exc
     elif not hashed:
         # Refresh unhashed world/asset files whenever upstream changes (ETag / Last-Modified)
         req_headers = dict(HEADERS)
@@ -88,7 +102,7 @@ def fetch(path):
         try:
             request = urllib.request.Request(url, headers=req_headers)
             with urllib.request.urlopen(request) as resp:
-                out.write_bytes(resp.read())
+                atomic_write(out, resp.read())
                 asset_meta[name] = {
                     "etag": resp.headers.get("ETag"),
                     "last_modified": resp.headers.get("Last-Modified"),
@@ -96,9 +110,9 @@ def fetch(path):
                 print("refresh", name)
         except urllib.error.HTTPError as err:
             if err.code != 304:
-                print("warn", url, err)
+                raise RuntimeError(f"Could not refresh required asset {url}: {err}") from err
         except Exception as exc:
-            print("warn", url, exc)
+            raise RuntimeError(f"Could not refresh required asset {url}: {exc}") from exc
     if name.endswith(".js"):
         text = out.read_text("utf-8", errors="replace")
         imports = re.findall(r'["\'`](/assets/[A-Za-z0-9_.-]+\.(?:js|css|json|glb))["\'`]', text)
@@ -134,8 +148,9 @@ while queue:
     if path in seen:
         continue
     seen.add(path)
-    if fetch(path):
-        completed.append(path.rsplit("/", 1)[-1])
+    if not fetch(path):
+        raise RuntimeError(f"Required client asset was not downloaded: {path}")
+    completed.append(path.rsplit("/", 1)[-1])
 
 entry = next((name for name in root_assets if name.rsplit("/", 1)[-1].startswith("main-") and name.endswith(".js")), None)
 if not entry:
@@ -145,8 +160,8 @@ manifest = {
     "styles": [name.rsplit("/", 1)[-1] for name in root_assets if name.endswith(".css")],
     "files": completed,
 }
-Path("client-build.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-meta_path.write_text(json.dumps(asset_meta, indent=2) + "\n", encoding="utf-8")
+atomic_write(Path("client-build.json"), (json.dumps(manifest, indent=2) + "\n").encode("utf-8"))
+atomic_write(meta_path, (json.dumps(asset_meta, indent=2) + "\n").encode("utf-8"))
 active_set = set(completed)
 pruned = 0
 for stale in root.iterdir():
@@ -181,17 +196,20 @@ try:
 except Exception as exc:
     print(f"Warning: could not sync index.html: {exc}")
 
-def download_static_file(rel_path):
-    target = Path(rel_path)
-    target.parent.mkdir(parents=True, exist_ok=True)
+def fetch_static_file(rel_path):
     req = urllib.request.Request(f"{BASE}{rel_path}", headers=HEADERS)
     with urllib.request.urlopen(req, timeout=30) as resp:
         if resp.status == 200:
-            data = resp.read()
-            target.write_bytes(data)
-            print(f"Downloaded {rel_path}")
-            return data
+            return resp.read()
     return None
+
+
+def download_static_file(rel_path):
+    data = fetch_static_file(rel_path)
+    if data is not None:
+        atomic_write(Path(rel_path), data)
+        print(f"Downloaded {rel_path}")
+    return data
 
 
 for static_path in ("changelog.json", "grounds/rules.json", "media/launcher/launcher.json"):
@@ -201,30 +219,80 @@ for static_path in ("changelog.json", "grounds/rules.json", "media/launcher/laun
         print(f"Warning: could not download {static_path}: {exc}")
 
 try:
-    index_bytes = download_static_file("chunks/index.v1.json")
-    if index_bytes:
-        chunks_dir = Path("chunks")
-        chunk_index = json.loads(index_bytes.decode("utf-8"))
-        active_chunks = {"index.v1.json"}
-        downloaded_chunks = 0
+    chunks_dir = Path("chunks")
+    chunks_dir.mkdir(parents=True, exist_ok=True)
+    index_bytes = fetch_static_file("chunks/index.v1.json")
+    if index_bytes is None:
+        raise RuntimeError("Could not download chunks/index.v1.json")
+    chunk_index = json.loads(index_bytes.decode("utf-8"))
+    if not isinstance(chunk_index, dict):
+        raise RuntimeError("Invalid chunks/index.v1.json")
+    hashes_path = Path("client-source/.chunk-hashes.json")
+    try:
+        previous_hashes = json.loads(hashes_path.read_text("utf-8"))
+        if not isinstance(previous_hashes, dict):
+            previous_hashes = {}
+    except (OSError, json.JSONDecodeError):
+        previous_hashes = {}
+
+    active_chunks = {"index.v1.json"}
+    current_hashes = {}
+    downloaded_chunks = 0
+    migrated_chunks = 0
+    stage_dir = Path(tempfile.mkdtemp(prefix=".chunk-update-", dir=chunks_dir))
+    try:
         for region, entry in chunk_index.items():
             if not isinstance(entry, dict) or not entry.get("h"):
                 continue
-            chunk_name = f"{region}.{entry['h']}.pk"
-            active_chunks.add(chunk_name)
-            chunk_file = chunks_dir / chunk_name
-            if chunk_file.exists():
+            chunk_hash = entry["h"]
+            if (
+                not isinstance(region, str)
+                or not re.fullmatch(r"[A-Za-z0-9_-]+", region)
+                or not isinstance(chunk_hash, str)
+                or not re.fullmatch(r"[0-9a-f]{8,}", chunk_hash)
+            ):
+                raise RuntimeError(f"Invalid chunk index entry: {region}")
+
+            stable_name = f"{region}.pk"
+            remote_name = f"{region}.{chunk_hash}.pk"
+            active_chunks.add(stable_name)
+            current_hashes[region] = chunk_hash
+            stable_path = chunks_dir / stable_name
+            staged_path = stage_dir / stable_name
+            if stable_path.is_file() and previous_hashes.get(region) == chunk_hash:
                 continue
-            try:
-                if download_static_file(f"chunks/{chunk_name}"):
-                    downloaded_chunks += 1
-            except Exception as exc:
-                print(f"Warning: could not download chunks/{chunk_name}: {exc}")
+
+            legacy_path = chunks_dir / remote_name
+            if legacy_path.is_file():
+                try:
+                    os.link(legacy_path, staged_path)
+                except OSError:
+                    shutil.copyfile(legacy_path, staged_path)
+                migrated_chunks += 1
+                continue
+
+            data = fetch_static_file(f"chunks/{remote_name}")
+            if data is None:
+                raise RuntimeError(f"Could not download required chunk chunks/{remote_name}")
+            atomic_write(staged_path, data)
+            downloaded_chunks += 1
+
+        for staged_path in stage_dir.iterdir():
+            os.replace(staged_path, chunks_dir / staged_path.name)
+        atomic_write(chunks_dir / "index.v1.json", index_bytes)
+        atomic_write(hashes_path, (json.dumps(current_hashes, indent=2) + "\n").encode("utf-8"))
+
         pruned_chunks = 0
         for stale_chunk in chunks_dir.iterdir():
             if stale_chunk.is_file() and stale_chunk.suffix == ".pk" and stale_chunk.name not in active_chunks:
                 stale_chunk.unlink(missing_ok=True)
                 pruned_chunks += 1
-        print(f"Synced chunks ({len(active_chunks) - 1} indexed, {downloaded_chunks} downloaded, {pruned_chunks} pruned)")
+        print(
+            f"Synced chunks ({len(current_hashes)} indexed, {downloaded_chunks} downloaded, "
+            f"{migrated_chunks} renamed, {pruned_chunks} pruned)"
+        )
+    finally:
+        shutil.rmtree(stage_dir, ignore_errors=True)
 except Exception as exc:
-    print(f"Warning: could not sync chunks: {exc}")
+    print(f"Error: could not sync chunks: {exc}")
+    raise

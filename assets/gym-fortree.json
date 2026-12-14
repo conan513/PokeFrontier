@@ -990,12 +990,6 @@
   }
  ],
  "arena": {
-  "cover": [
-   48,
-   20,
-   81,
-   66
-  ],
   "marks": [
    [
     64.5,
@@ -1018,7 +1012,8 @@
    69.5,
    79.5
   ],
-  "open": true
+  "open": true,
+  "reveal": false
  },
  "buildings": [
   {

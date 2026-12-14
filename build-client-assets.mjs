@@ -5,23 +5,25 @@ import { pathToFileURL } from "node:url";
 function withoutHash(filename) {
   const extension = path.extname(filename);
   const stem = filename.slice(0, -extension.length);
-  return `${stem.replace(/-[A-Za-z0-9_-]{8}$/, "")}${extension}`;
+  return `${stem.replace(/-[A-Za-z0-9_-]{8,12}$/, "")}${extension}`;
 }
 
 function isOpaqueHashFilename(filename) {
   const extension = path.extname(filename);
   const stem = filename.slice(0, -extension.length);
   if (withoutHash(filename) !== filename || /-\d+$/.test(stem)) return false;
-  return /^[A-Za-z0-9_-]{8}$/.test(stem) && /[A-Z0-9_]/.test(stem);
+  return /^[A-Za-z0-9_-]{8,12}$/.test(stem) && /[A-Z0-9_]/.test(stem);
 }
 
 function isHashedFilename(filename, knownSources, knownGenerated) {
   if (knownGenerated.has(filename)) return false;
   if (knownSources.has(filename)) return true;
-  const numMatch = /-([A-Za-z0-9_-]{6,8})-\d+\.[^.]+$/.exec(filename);
+  const numMatch = /-([A-Za-z0-9_-]{6,12})-\d+\.[^.]+$/.exec(filename);
   if (numMatch && /[A-Z0-9_]/.test(numMatch[1])) return true;
   if (/-\d+\.[^.]+$/.test(filename)) return false;
-  const match = /-([A-Za-z0-9_-]{8})\.[^.]+$/.exec(filename);
+  const bareMatch = /^([A-Za-z0-9_-]{8,12})\.[^.]+$/.exec(filename);
+  if (bareMatch && /[A-Z0-9_]/.test(bareMatch[1])) return true;
+  const match = /-([A-Za-z0-9_-]{8,12})\.[^.]+$/.exec(filename);
   return Boolean(match && /[A-Z0-9_]/.test(match[1]));
 }
 
@@ -286,17 +288,15 @@ export function buildClientAssets(projectRoot = process.cwd()) {
       fs.renameSync(sourcePath, destination);
     }
   }
-  if (!files.includes(input.entry) || !fs.existsSync(path.join(sourceDir, input.entry))) {
+  const missingFiles = files.filter((name) => !fs.existsSync(path.join(sourceDir, name)));
+  if (missingFiles.length) {
+    throw new Error(`Missing client source assets: ${missingFiles.slice(0, 10).join(", ")}`);
+  }
+  if (!files.includes(input.entry)) {
     throw new Error("The client entry must be present in client-build.json and client-source/assets/");
   }
 
-  for (const name of previousGenerated) {
-    if (path.basename(name) === name) {
-      fs.rmSync(path.join(assetsDir, name), { force: true });
-    }
-  }
-
-  const occupied = new Set(fs.readdirSync(assetsDir));
+  const occupied = new Set(fs.readdirSync(assetsDir).filter((name) => !previousGenerated.has(name)));
   const used = new Set(["client-entry.js", "client-assets.json"]);
   const aliases = {};
   aliases[input.entry] = "main.js";
@@ -325,70 +325,87 @@ export function buildClientAssets(projectRoot = process.cwd()) {
     ? new RegExp(rewriteEntries.map(([source]) => source.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"))
     : null;
   const emitted = [];
-  for (const [source, alias] of replacementEntries) {
-    const sourcePath = path.join(sourceDir, source);
-    if (!fs.existsSync(sourcePath)) continue;
-    const outputPath = path.join(assetsDir, alias);
-    if (fs.existsSync(outputPath) && !previousGenerated.has(alias)) {
-      throw new Error(`Stable alias would overwrite an existing asset: ${alias}`);
-    }
-    emitted.push(alias);
-    if (/\.(?:js|css|json)$/.test(source)) {
-      const isCode = /\.(?:js|css)$/.test(source);
-      if (!isCode && fs.statSync(sourcePath).size > 512 * 1024) {
+  const stageDir = fs.mkdtempSync(path.join(assetsDir, ".client-assets-stage-"));
+  try {
+    for (const [source, alias] of replacementEntries) {
+      const sourcePath = path.join(sourceDir, source);
+      const outputPath = path.join(stageDir, alias);
+      const destinationPath = path.join(assetsDir, alias);
+      if (fs.existsSync(destinationPath) && !previousGenerated.has(alias)) {
+        throw new Error(`Stable alias would overwrite an existing asset: ${alias}`);
+      }
+      emitted.push(alias);
+      if (/\.(?:js|css|json)$/.test(source)) {
+        const isCode = /\.(?:js|css)$/.test(source);
+        if (!isCode && fs.statSync(sourcePath).size > 512 * 1024) {
+          try {
+            fs.linkSync(sourcePath, outputPath);
+          } catch {
+            fs.copyFileSync(sourcePath, outputPath);
+          }
+          continue;
+        }
+        let text = fs.readFileSync(sourcePath, "utf8");
+        const needsRewrite = (isCode && rewriteEntries.length > 0)
+          || (rewritePattern && rewritePattern.test(text));
+        if (!needsRewrite) {
+          try {
+            fs.linkSync(sourcePath, outputPath);
+          } catch {
+            fs.copyFileSync(sourcePath, outputPath);
+          }
+          continue;
+        }
+        for (const [reference, target] of rewriteEntries) {
+          text = text.replaceAll(reference, target);
+        }
+        fs.writeFileSync(outputPath, text);
+      } else {
         try {
           fs.linkSync(sourcePath, outputPath);
         } catch {
           fs.copyFileSync(sourcePath, outputPath);
         }
-        continue;
-      }
-      let text = fs.readFileSync(sourcePath, "utf8");
-      const needsRewrite = (isCode && rewriteEntries.length > 0)
-        || (rewritePattern && rewritePattern.test(text));
-      if (!needsRewrite) {
-        try {
-          fs.linkSync(sourcePath, outputPath);
-        } catch {
-          fs.copyFileSync(sourcePath, outputPath);
-        }
-        continue;
-      }
-      for (const [reference, target] of rewriteEntries) {
-        text = text.replaceAll(reference, target);
-      }
-      fs.writeFileSync(outputPath, text);
-    } else {
-      try {
-        fs.linkSync(sourcePath, outputPath);
-      } catch {
-        fs.copyFileSync(sourcePath, outputPath);
       }
     }
+
+    const styles = [...new Set((input.styles ?? []).map((name) => aliases[name]).filter(Boolean))];
+    const loader = [
+      `for (const href of ${JSON.stringify(styles)}) {`,
+      `  const link = document.createElement("link");`,
+      `  link.rel = "stylesheet";`,
+      `  link.href = "/assets/" + href;`,
+      `  document.head.append(link);`,
+      `}`,
+      `import("/assets/${aliases[input.entry]}");`,
+      "",
+    ].join("\n");
+    fs.writeFileSync(path.join(stageDir, "client-entry-core.js"), loader);
+    fs.writeFileSync(path.join(stageDir, "client-entry.js"), 'import("/assets/client-entry-core.js");\n');
+
+    const generated = [...emitted, "client-entry-core.js", "client-entry.js"];
+    const stagedManifestPath = path.join(stageDir, "client-assets.json");
+    fs.writeFileSync(stagedManifestPath, JSON.stringify({
+      entry: aliases[input.entry],
+      styles,
+      aliases,
+      generated,
+    }, null, 2) + "\n");
+
+    for (const name of generated) {
+      fs.renameSync(path.join(stageDir, name), path.join(assetsDir, name));
+    }
+    const generatedSet = new Set(generated);
+    for (const name of previousGenerated) {
+      if (path.basename(name) === name && !generatedSet.has(name)) {
+        fs.rmSync(path.join(assetsDir, name), { force: true });
+      }
+    }
+    fs.renameSync(stagedManifestPath, outputManifestPath);
+    return { entry: aliases[input.entry], styles, count: Object.keys(aliases).length };
+  } finally {
+    fs.rmSync(stageDir, { recursive: true, force: true });
   }
-
-  const styles = [...new Set((input.styles ?? []).map((name) => aliases[name]).filter(Boolean))];
-  const loader = [
-    `for (const href of ${JSON.stringify(styles)}) {`,
-    `  const link = document.createElement("link");`,
-    `  link.rel = "stylesheet";`,
-    `  link.href = "/assets/" + href;`,
-    `  document.head.append(link);`,
-    `}`,
-    `import("/assets/${aliases[input.entry]}");`,
-    "",
-  ].join("\n");
-  fs.writeFileSync(path.join(assetsDir, "client-entry-core.js"), loader);
-  fs.writeFileSync(path.join(assetsDir, "client-entry.js"), 'import("/assets/client-entry-core.js");\n');
-
-  const generated = [...emitted, "client-entry-core.js", "client-entry.js"];
-  fs.writeFileSync(outputManifestPath, JSON.stringify({
-    entry: aliases[input.entry],
-    styles,
-    aliases,
-    generated,
-  }, null, 2) + "\n");
-  return { entry: aliases[input.entry], styles, count: Object.keys(aliases).length };
 }
 
 if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url) {

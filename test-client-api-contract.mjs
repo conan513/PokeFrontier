@@ -11,12 +11,14 @@ process.chdir(tempDir);
 
 let server;
 let wss;
+let sqlite;
 try {
   const { WebSocket, WebSocketServer } = await import("ws");
   const { requestListener } = await import(new URL("./server/routes/index.js", import.meta.url));
   const { setupWebSocket } = await import(new URL("./server/ws/index.js", import.meta.url));
-  const { mailQueue, rooms, sqlite, staffBoard, staffServerCaps, users, characters, saves, charQuests, charFactions, guilds, reports, userBlocks } =
-    await import(new URL("./server/state.js", import.meta.url));
+  const state = await import(new URL("./server/state.js", import.meta.url));
+  const { mailQueue, rooms, staffBoard, staffServerCaps, users, characters, saves, charQuests, charFactions, guilds, reports, userBlocks } = state;
+  sqlite = state.sqlite;
   const { presenceSockets } = await import(new URL("./server/rooms.js", import.meta.url));
   const { handleWebSocketMessage } = await import(new URL("./server/ws/handlers.js", import.meta.url));
   server = http.createServer(requestListener);
@@ -815,8 +817,16 @@ try {
 
   console.log("Client HTTP API contract checks passed.");
 } finally {
-  if (wss) wss.close();
-  if (server?.listening) await new Promise((resolve) => server.close(resolve));
+  if (wss) {
+    for (const client of wss.clients) client.terminate();
+    await new Promise((resolve) => wss.close(resolve));
+  }
+  if (server?.listening) {
+    const closed = new Promise((resolve) => server.close(resolve));
+    server.closeAllConnections?.();
+    await closed;
+  }
+  sqlite?.close();
   process.chdir(previousCwd);
   fs.rmSync(tempDir, { recursive: true, force: true });
 }

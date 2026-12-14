@@ -145,10 +145,21 @@ try {
   const namesBundleFile = new URL("../assets/names.js", import.meta.url);
   if (fs.existsSync(namesBundleFile)) {
     const namesSrc = fs.readFileSync(namesBundleFile, "utf8");
-    const itemsEnd = namesSrc.indexOf(".items,ace=");
-    const itemsStart = itemsEnd > 0 ? namesSrc.lastIndexOf("JSON.parse(`", itemsEnd) : -1;
-    if (itemsStart >= 0 && itemsEnd > itemsStart + 15) {
-      const liveItems = JSON.parse(namesSrc.slice(itemsStart + 12, itemsEnd - 3));
+    const itemDataMarker = "items:JSON.parse(`";
+    const itemDataStart = namesSrc.indexOf(itemDataMarker);
+    let liveItems;
+    if (itemDataStart >= 0) {
+      const jsonStart = itemDataStart + itemDataMarker.length;
+      const jsonEnd = namesSrc.indexOf("`)", jsonStart);
+      if (jsonEnd > jsonStart) liveItems = JSON.parse(namesSrc.slice(jsonStart, jsonEnd));
+    } else {
+      const itemsEnd = namesSrc.indexOf(".items,ace=");
+      const itemsStart = itemsEnd > 0 ? namesSrc.lastIndexOf("JSON.parse(`", itemsEnd) : -1;
+      if (itemsStart >= 0 && itemsEnd > itemsStart + 15) {
+        liveItems = JSON.parse(namesSrc.slice(itemsStart + 12, itemsEnd - 3));
+      }
+    }
+    if (liveItems && typeof liveItems === "object") {
       for (const [itemId, def] of Object.entries(liveItems)) {
         if (!def || typeof def !== "object") continue;
         const prev = itemSaleData[itemId] && typeof itemSaleData[itemId] === "object" ? itemSaleData[itemId] : {};
