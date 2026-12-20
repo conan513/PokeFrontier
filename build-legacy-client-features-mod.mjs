@@ -379,6 +379,7 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
   const worldLetterCaseMatch = game.match(/case`mail`:this\.claim\(e\.n\);return;/);
   const fetchLettersReadyMatch = game.match(/async fetchLetters\(\)\{if\(!this\.session\)return;/);
   const phoneLetterDedupMatch = game.match(/else this\.write\(\{who:c,t:this\.h\.time\(\),irl:o,text:n,k:`chat`,\.\.\.s&&!r\?\{tr:s\}:\{\},\.\.\.i\?\.length&&!r\?\{from:t\|\|`@\$\{e\}`,fu:e\}:\{\},\.\.\.r\?\{me:!0,read:!0\}:\{\}\},!r&&!l\.muted&&!this\.h\.dnd\(`social`\)\)/);
+  const itemPickupMatch = game.match(/if\(pW\.ask\(\{op:r\?`mine`:`take`,id:rU\.items\[e\]\.id\}\)\)return;/);
   const catchKeptMatch = game.match(/([\w$]+)\.catchKept=\(\)=>!([\w$]+)\.meansOnline\(\)/);
   const healOkFnMatch = game.match(
     /function ([\w$]+)\(e=([\w$]+)\.Game,t=10,n\)\{([\w$]+)\.fights\.on\?\3\.fights\.heal\(e,void 0,e=>\{e\|\|([\w$]+)\(\),n\?\.\(e\)\}\):\3\.meansOnline\(\)\?t>0\?setTimeout\(\(\)=>\1\(e,t-1,n\),1500\):n\?\.\(([\w$]+)\(([\w$]+)\.NotNow\)\):\(([\w$]+)\.healParty\(\),n\?\.\(null\)\)\}/
@@ -417,7 +418,7 @@ export async function buildLegacyClientFeaturesMod(projectRoot = process.cwd()) 
     artClearPortalMatch, artLiftBlockMatch,
     saveCadenceMatch, flushIntervalMatch, saveSyncFlushMatch, pagehideSaveMatch,
     liftSpeedMatch, liftStateAckMatch, liftCallZ1Match, liftWaitBannerMatch,
-    battlePickSendMatch, battleDuelDeniedMatch, battleSelectedMatch, battleRecallFallbackMatch, phoneBoatsGoMatch, worldLetterCaseMatch, fetchLettersReadyMatch, phoneLetterDedupMatch, catchKeptMatch, healOkFnMatch, healGzFallbackMatch,
+    battlePickSendMatch, battleDuelDeniedMatch, battleSelectedMatch, battleRecallFallbackMatch, phoneBoatsGoMatch, worldLetterCaseMatch, fetchLettersReadyMatch, phoneLetterDedupMatch, itemPickupMatch, catchKeptMatch, healOkFnMatch, healGzFallbackMatch,
   }).filter(([, v]) => !v).map(([k]) => k);
   if (missingGame.length) {
     throw new Error(`Could not detect game.js anchors for legacy-client-features: ${missingGame.join(", ")}`);
@@ -1679,6 +1680,12 @@ em.mark[data-tip-head]{cursor:help}\`;document.head.appendChild(s)})();` +
         asset: "game.js",
         find: catchKeptMatch[0],
         replace: `${catchKeptMatch[1]}.catchKept=(e,n)=>globalThis.__pfPartyWorld?.canCatch?globalThis.__pfPartyWorld.canCatch(n,e):!0`,
+        expected: 1,
+      },
+      {
+        asset: "game.js",
+        find: itemPickupMatch[0],
+        replace: "if(!pW.on&&G.inChannel()&&!t){G.ask({op:r?`mine`:`take`,id:n.id});return}if(pW.ask({op:r?`mine`:`take`,id:rU.items[e].id}))return;",
         expected: 1,
       },
       {

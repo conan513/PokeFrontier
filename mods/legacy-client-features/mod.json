@@ -1103,6 +1103,12 @@
 		},
 		{
 			"asset": "game.js",
+			"find": "if(pW.ask({op:r?`mine`:`take`,id:rU.items[e].id}))return;",
+			"replace": "if(!pW.on&&G.inChannel()&&!t){G.ask({op:r?`mine`:`take`,id:n.id});return}if(pW.ask({op:r?`mine`:`take`,id:rU.items[e].id}))return;",
+			"expected": 1
+		},
+		{
+			"asset": "game.js",
 			"find": "function yJ(e=cm.Game,t=10,n){G.fights.on?G.fights.heal(e,void 0,e=>{e||vJ(),n?.(e)}):G.meansOnline()?t>0?setTimeout(()=>yJ(e,t-1,n),1500):n?.(sE(lm.NotNow)):(R.healParty(),n?.(null))}",
 			"replace": "function yJ(e=cm.Game,t=10,n){G.fights.on?G.fights.heal(e,void 0,e=>{e||vJ(),n?.(e)}):(R.healParty(),G.meansOnline()&&G.send?.({t:`fa`,c:[[1,0,14,0,e]]}),n?.(null))}",
 			"expected": 1
