@@ -2,7 +2,6 @@ import crypto from "node:crypto";
 import { WebSocket } from "ws";
 import { roomPiles, farmPlots, playerMarks, regionMarks, worldEdits, worldEvents, matchmakingQueue, charFactions, saves, daycareState, maskKits, snagState, boards, reports, safetyRules, activeParties, saveMap, characters, rooms, liftStates, users, guilds, harvestDrives, tourneys, mailQueue } from "../state.js";
 import { getRegionMarks, getPlayerInitialMarks, getActiveRegionPiles, getRegionFarmCrops, FARM_RIPE_MS, FARM_KEPT_MS } from "../dig.js";
-import { getWorldItem, getWorldItemFlag } from "../world-items.js";
 import { isStaff } from "../utils.js";
 import { broadcastToRoom, findActiveParty, broadcastPartyState } from "../rooms.js";
 import { normalizeFrameTs, forRegionPlayers, normalizePartyList, buildRosterPlayerEntry } from "./movement.js";
@@ -351,84 +350,6 @@ function getActivePlaceSnacks(place) {
     list.push([s.id, s.x, s.z, Math.max(1, s.until - now), s.ownerId, s.visitor || 0, s.g || 0]);
   }
   return list;
-}
-
-function handleWorldItemPickup(ctx, message) {
-  const { ws, charId, id, room, currentRegion } = ctx;
-  const itemId = String(message.id ?? "");
-  const fail = (why) => {
-    ws.send(JSON.stringify({ t: "w", no: { op: message.op, id: itemId, why } }));
-  };
-  let item;
-  try {
-    item = getWorldItem(currentRegion, itemId);
-  } catch (error) {
-    console.error(`[WORLD ITEMS] could not load item data for ${currentRegion}: ${error.message}`);
-    fail("off");
-    return;
-  }
-  if (!item || typeof item.item !== "string" || !item.item) {
-    fail("off");
-    return;
-  }
-
-  const player = room.get(id);
-  const at = player?.lastA ?? player?.state?.a ?? player?.join?.a;
-  const x = Number(at?.[0]);
-  const z = Number(at?.[2] ?? at?.[1]);
-  const itemX = Number(item.x);
-  const itemZ = Number(item.z);
-  if (!Number.isFinite(x) || !Number.isFinite(z)
-    || !Number.isFinite(itemX) || !Number.isFinite(itemZ)
-    || Math.hypot(x - itemX, z - itemZ) > 3) {
-    fail("far");
-    return;
-  }
-
-  const flag = getWorldItemFlag(currentRegion, item);
-  if (!flag) {
-    fail("gone");
-    return;
-  }
-  const marks = playerMarks.get(charId) ?? [];
-  const markSet = new Set(marks.map((entry) => Array.isArray(entry) ? entry[0] : entry));
-  if (markSet.has(flag)) {
-    ws.send(JSON.stringify({ t: "marks", add: [[flag, 0]] }));
-    return;
-  }
-
-  const quantity = Math.max(1, Math.round(Number(item.n) || 1));
-  const saveKey = `${charId}:MAIN`;
-  const currentSave = saves.get(saveKey);
-  let rev = Date.now();
-  if (currentSave?.data && typeof currentSave.data === "object") {
-    const data = structuredClone(currentSave.data);
-    const inventory = data.items && typeof data.items === "object" && !Array.isArray(data.items)
-      ? data.items
-      : {};
-    inventory[item.item] = Math.max(0, Number(inventory[item.item] ?? 0)) + quantity;
-    data.items = inventory;
-    rev = (currentSave.rev ?? 0) + 1;
-    saves.set(saveKey, { ...currentSave, data, rev, savedAt: Date.now() });
-    saveMap("saves", saves);
-  }
-
-  markSet.add(flag);
-  playerMarks.set(charId, [...markSet]);
-  saveMap("marks", playerMarks);
-  ws.send(JSON.stringify({
-    t: "settled",
-    id: `world_item_${charId}_${item.id}`,
-    why: "world item",
-    delta: { items: { [item.item]: quantity } },
-    rev,
-    quiet: true,
-  }));
-  ws.send(JSON.stringify({ t: "marks", add: [[flag, 0]] }));
-  ws.send(JSON.stringify({
-    t: "w",
-    got: { id: item.id, what: "take", items: { [item.item]: quantity } },
-  }));
 }
 
 function processGameplay(ctx, message) {
@@ -1512,10 +1433,6 @@ function processGameplay(ctx, message) {
       }
 
       if (type === "w") {
-        if (message.op === "take" || message.op === "mine") {
-          handleWorldItemPickup(ctx, message);
-          return;
-        }
         ws.send(JSON.stringify({ t: "w", on: 1, ...message }));
         for (const [otherId, other] of room) {
           if (otherId !== id && other.ws.readyState === WebSocket.OPEN) {

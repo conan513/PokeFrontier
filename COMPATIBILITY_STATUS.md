@@ -60,7 +60,6 @@
 - Dynamic weather synchronization (`sky` clear, rain, sun, fog) and regional weather commands (`/weather`)
 - Synchronized server clock (`clock`)
 - Ground loot and dropped items/Pokéballs (`piles`, `loot` drop/claim/settled) with world position tags and pickup settlement
-- Static overworld item pickups (`w` `take`/`mine`) validated against map item definitions, with per-character one-time claims, inventory settlement, and saved progress marks
 - Ball throwing action frame synchronization in motion frames (`s.b`)
 - Roaming Pokémon herds, baits, and call whistle relay (`roamers`, `herds`, `baits`, `call`)
 - Cooperative world boss and raid action event relay (`boss`, `raid`)
