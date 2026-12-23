@@ -424,27 +424,6 @@
     ]
    ],
    "mat": "rock"
-  },
-  {
-   "poly": [
-    [
-     50,
-     24
-    ],
-    [
-     78,
-     24
-    ],
-    [
-     78,
-     62
-    ],
-    [
-     50,
-     62
-    ]
-   ],
-   "mat": "moss"
   }
  ],
  "places": [
@@ -469,14 +448,13 @@
     ]
    ],
    "music": "johto-gym",
-   "blurb": "Clair's hall: a stone court of moss between the galleries, the shrine on its dais at the far end, and a deep pool across the lobby, crossed by a dry causeway, that the Dragon Clan says the dragons come up to look at."
+   "blurb": "Clair's hall: a deep blue court under the Dragon Clan's crest, with stone lanterns down its sides and the galleries looking on."
   }
  ],
  "wild": {
   "budget": 0
  },
  "arena": {
-  "lid": "mg08_r13@0,0,16,16",
   "cover": [
    50,
    24,
@@ -504,7 +482,8 @@
   "queue": [
    69.5,
    79.5
-  ]
+  ],
+  "reveal": false
  },
  "buildings": [
   {
@@ -637,22 +616,6 @@
   },
   {
    "x": 50.5,
-   "z": 40,
-   "w": 4.3,
-   "d": 4.3,
-   "model": "d15_pillar",
-   "interior": "none"
-  },
-  {
-   "x": 74.2,
-   "z": 40,
-   "w": 4.3,
-   "d": 4.3,
-   "model": "d15_pillar",
-   "interior": "none"
-  },
-  {
-   "x": 50.5,
    "z": 62,
    "w": 4.3,
    "d": 4.3,
@@ -686,22 +649,6 @@
   {
    "x": 69.4,
    "z": 19,
-   "w": 2.6,
-   "d": 2.6,
-   "model": "kk_tourou",
-   "interior": "none"
-  },
-  {
-   "x": 51,
-   "z": 54.7,
-   "w": 2.6,
-   "d": 2.6,
-   "model": "kk_tourou",
-   "interior": "none"
-  },
-  {
-   "x": 75.4,
-   "z": 54.7,
    "w": 2.6,
    "d": 2.6,
    "model": "kk_tourou",

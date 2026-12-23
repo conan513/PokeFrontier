@@ -1,0 +1,3349 @@
+{
+ "about": "People of the orre-phenac region (content/world/orre-phenac.json): Phenac City, its Stadium and Pre Gym, and the roads east to the Outskirt Stand and north. Cipher Peons stand by the Stadium and on the roads. Format: docs/content/townsfolk.md.",
+ "spots": {
+  "stadium-west": [
+   96.5,
+   625.5
+  ],
+  "stadium-east": [
+   160.5,
+   625.5
+  ],
+  "stadium-steps": [
+   128.5,
+   632.5
+  ],
+  "nw-court": [
+   80.5,
+   655.5
+  ],
+  "ne-court": [
+   176.5,
+   655.5
+  ],
+  "mayor-front": [
+   66.5,
+   655.5
+  ],
+  "pregym-front": [
+   128.5,
+   695.5
+  ],
+  "west-lane": [
+   88.5,
+   700.5
+  ],
+  "east-lane": [
+   170.5,
+   700.5
+  ],
+  "west-street": [
+   100.5,
+   720.5
+  ],
+  "east-street": [
+   156.5,
+   720.5
+  ],
+  "fountain-west": [
+   105.5,
+   752.5
+  ],
+  "fountain-east": [
+   150.5,
+   752.5
+  ],
+  "south-gate": [
+   121.5,
+   789.5
+  ],
+  "center-front": [
+   194.5,
+   764.5
+  ],
+  "shop-front": [
+   62.5,
+   764.5
+  ],
+  "south-west": [
+   106.5,
+   768.5
+  ],
+  "south-east": [
+   149.5,
+   768.5
+  ],
+  "center-door": [
+   194.7,
+   757
+  ],
+  "home-1": [
+   49.4,
+   695.6
+  ],
+  "home-2": [
+   47.4,
+   713.8
+  ],
+  "home-3": [
+   57,
+   714.1
+  ],
+  "home-4": [
+   47.4,
+   733.8
+  ],
+  "home-5": [
+   57,
+   734.1
+  ],
+  "home-6": [
+   63.8,
+   668.1
+  ],
+  "home-7": [
+   206.6,
+   695.6
+  ],
+  "home-8": [
+   208.6,
+   713.8
+  ],
+  "home-9": [
+   199,
+   714.1
+  ],
+  "home-10": [
+   208.6,
+   733.8
+  ],
+  "home-11": [
+   199,
+   734.1
+  ],
+  "home-12": [
+   190.6,
+   647.6
+  ],
+  "home-13": [
+   192.2,
+   668.1
+  ],
+  "stand-yard": [
+   716.5,
+   720.5
+  ],
+  "stand-west": [
+   694.5,
+   732.5
+  ],
+  "stand-east": [
+   744.5,
+   724.5
+  ],
+  "stand-wagons": [
+   704.5,
+   740.5
+  ],
+  "mayor-door": [
+   65.5,
+   647.5
+  ],
+  "stand-door": [
+   716.9,
+   708.5
+  ],
+  "fountain-north": [
+   128.5,
+   736.5
+  ],
+  "fountain-south": [
+   128.5,
+   772.5
+  ],
+  "west-plaza": [
+   82.5,
+   742.5
+  ],
+  "east-plaza": [
+   174.5,
+   742.5
+  ],
+  "west-bench": [
+   88.5,
+   764.5
+  ],
+  "east-bench": [
+   168.5,
+   764.5
+  ],
+  "depot-yard": [
+   145.5,
+   790.5
+  ],
+  "stadium-plaza-west": [
+   110.5,
+   640.5
+  ],
+  "stadium-plaza-east": [
+   146.5,
+   640.5
+  ],
+  "hall-west": [
+   100.5,
+   675.5
+  ],
+  "hall-east": [
+   156.5,
+   675.5
+  ],
+  "pregym-west": [
+   112.5,
+   692.5
+  ],
+  "pregym-east": [
+   144.5,
+   692.5
+  ],
+  "west-row": [
+   60.5,
+   724.5
+  ],
+  "east-row": [
+   196.5,
+   724.5
+  ],
+  "nw-garden": [
+   64.5,
+   687.5
+  ],
+  "ne-garden": [
+   192.5,
+   687.5
+  ],
+  "mayor-walk": [
+   78.5,
+   648.5
+  ],
+  "west-court": [
+   70.5,
+   775.5
+  ],
+  "east-court": [
+   186.5,
+   775.5
+  ],
+  "stand-porch": [
+   724.5,
+   714.5
+  ],
+  "stand-north": [
+   706.5,
+   700.5
+  ],
+  "stand-south": [
+   716.5,
+   736.5
+  ]
+ },
+ "people": [
+  {
+   "name": "Sweeper Lio",
+   "id": "phenac-sweeper-lio",
+   "look": "man-orange-shirt",
+   "home": "home-9",
+   "day": [
+    {
+     "at": 6,
+     "to": "fountain-west",
+     "roam": 4
+    },
+    {
+     "at": 12,
+     "to": "south-gate",
+     "roam": 3
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[sweat] Sand blows in over the wall every night, and every morning it’s in the fountain. Somebody has to fish it out.",
+    "The fountain’s water comes up under the Pre Gym. It’s all one spring, every drop in town."
+   ],
+   "say": [
+    "Mind the wet stones.",
+    "Sand again…"
+   ],
+   "emotes": [
+    "sweat",
+    "silence"
+   ]
+  },
+  {
+   "name": "Gardener Mira",
+   "id": "phenac-gardener-mira",
+   "look": "woman-apron",
+   "home": "home-3",
+   "day": [
+    {
+     "at": 7,
+     "to": "west-street",
+     "roam": 4
+    },
+    {
+     "at": 13,
+     "to": "nw-court",
+     "roam": 4
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Everything green in Phenac drinks from the one spring. If it ever stopped, so would we.",
+    "[happy] People walk in off the desert and stop dead at the first tree. I never get tired of watching it."
+   ],
+   "say": [
+    "Don’t step on the beds!",
+    "Lovely, isn’t it?"
+   ],
+   "emotes": [
+    "happy",
+    "heart"
+   ],
+   "pet": {
+    "national": 182,
+    "level": 30
+   }
+  },
+  {
+   "name": "Old Wes",
+   "id": "phenac-old-wes",
+   "look": "old-man",
+   "home": "home-1",
+   "day": [
+    {
+     "at": 8,
+     "to": "west-lane",
+     "roam": 3
+    },
+    {
+     "at": 15,
+     "to": "fountain-west",
+     "roam": 3
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "There are people in dark uniforms by the Stadium doors these days. They don’t buy a ticket, and nobody asks them to.",
+    "[...] I’ve walked past them every morning this week. They watch every Pokémon that goes by. Not the trainers. The Pokémon."
+   ],
+   "say": [
+    "Hm.",
+    "Morning."
+   ],
+   "emotes": [
+    "silence",
+    "question"
+   ]
+  },
+  {
+   "name": "Courier Tanis",
+   "id": "phenac-courier-tanis",
+   "look": "guard",
+   "home": "home-13",
+   "day": [
+    {
+     "at": 7,
+     "to": "east-street",
+     "roam": 3
+    },
+    {
+     "at": 11,
+     "to": "center-front",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "south-gate",
+     "roam": 3
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I carry letters out to the Outskirt Stand and back. Open sand the whole way, and the sun on your neck.",
+    "[angry] Someone in a black uniform stopped me on the north road and went through my bag. Took nothing. That’s what bothers me."
+   ],
+   "say": [
+    "Post!",
+    "Out of the way, please!"
+   ],
+   "emotes": [
+    "alert",
+    "anger"
+   ]
+  },
+  {
+   "name": "Scholar Iva",
+   "id": "phenac-scholar-iva",
+   "look": "scientist-woman",
+   "home": "home-7",
+   "day": [
+    {
+     "at": 9,
+     "to": "pregym-front",
+     "roam": 3
+    },
+    {
+     "at": 14,
+     "to": "stadium-east",
+     "roam": 4
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Have you been down in the Pre Gym? There’s a whole hall under it, with the spring welling up in the middle.",
+    "[idea] The lift’s in the white tower at the head of the ring. Ride it down and have a look at the water."
+   ],
+   "say": [
+    "Fascinating.",
+    "Where did I put my notes?"
+   ],
+   "emotes": [
+    "idea",
+    "question"
+   ]
+  },
+  {
+   "name": "Oren",
+   "id": "phenac-kid-oren",
+   "look": "boy-blond",
+   "home": "home-4",
+   "day": [
+    {
+     "at": 9,
+     "to": "fountain-west",
+     "roam": 5
+    },
+    {
+     "at": 12,
+     "to": "south-west",
+     "roam": 4
+    },
+    {
+     "at": 17,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[happy] I can swim right across the spring in the Pre Gym! Well. Most of the way.",
+    "Grown-ups keep telling me not to go near the Stadium now. They won’t say why."
+   ],
+   "say": [
+    "Splash!",
+    "Race you!"
+   ],
+   "emotes": [
+    "happy",
+    "alert"
+   ]
+  },
+  {
+   "name": "Sela",
+   "id": "phenac-kid-sela",
+   "look": "girl-pigtails",
+   "home": "home-5",
+   "day": [
+    {
+     "at": 9,
+     "to": "fountain-east",
+     "roam": 4
+    },
+    {
+     "at": 13,
+     "to": "south-east",
+     "roam": 4
+    },
+    {
+     "at": 17,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "The swimmer down in the Pre Gym has a Lanturn. Its light shines right through the water!",
+    "Do you have a Water Pokémon? Can I see it? Please?"
+   ],
+   "say": [
+    "Ooh!",
+    "Look, look!"
+   ],
+   "emotes": [
+    "heart",
+    "happy"
+   ]
+  },
+  {
+   "name": "Traveller Jun",
+   "id": "phenac-traveller-jun",
+   "look": "backpacker",
+   "home": "center-door",
+   "day": [
+    {
+     "at": 8,
+     "to": "center-front",
+     "roam": 3
+    },
+    {
+     "at": 11,
+     "to": "east-street",
+     "roam": 4
+    },
+    {
+     "at": 15,
+     "to": "stadium-steps",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I came over from Pyrite. Three days, and at every water stop somebody wanted a battle.",
+    "Don’t go out on the roads with tired Pokémon. Out there nobody waits for you to heal."
+   ],
+   "say": [
+    "My feet…",
+    "Water, water."
+   ],
+   "emotes": [
+    "sweat",
+    "sleep"
+   ]
+  },
+  {
+   "name": "Mrs. Dela",
+   "id": "phenac-mrs-dela",
+   "look": "woman-brown",
+   "home": "home-2",
+   "day": [
+    {
+     "at": 7,
+     "to": "shop-front",
+     "roam": 3
+    },
+    {
+     "at": 10,
+     "to": "west-street",
+     "roam": 4
+    },
+    {
+     "at": 16,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "The shop’s stock comes off the freighters at Gateon, then over the sand. If you see something you need, buy it while it’s there.",
+    "Have you been up to see the Mayor? He’ll give you a glass of water and an hour of talk. Both are good."
+   ],
+   "say": [
+    "Busy, busy.",
+    "Hello, dear."
+   ],
+   "emotes": [
+    "happy",
+    "question"
+   ]
+  },
+  {
+   "name": "Water clerk Hollis",
+   "id": "phenac-clerk-hollis",
+   "look": "man-brown-suit",
+   "home": "home-12",
+   "day": [
+    {
+     "at": 8,
+     "to": "ne-court",
+     "roam": 3
+    },
+    {
+     "at": 13,
+     "to": "pregym-front",
+     "roam": 3
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Every pipe in this city runs downhill from the Pre Gym. I know, I’ve crawled through most of them.",
+    "The Mayor wants channels on the roofs. More water for the gardens, less lost to the sand."
+   ],
+   "say": [
+    "Pressure’s good today.",
+    "Hm, a drip."
+   ],
+   "emotes": [
+    "idea",
+    "silence"
+   ]
+  },
+  {
+   "name": "Stadium fan Rika",
+   "id": "phenac-fan-rika",
+   "look": "woman-blonde",
+   "home": "home-10",
+   "day": [
+    {
+     "at": 10,
+     "to": "stadium-east",
+     "roam": 4
+    },
+    {
+     "at": 15,
+     "to": "east-street",
+     "roam": 4
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[happy] Have you been in the Stadium? The water runs right round the battle floor. Best seats are by the falls.",
+    "[sweat] I didn’t go in today. Those people by the doors asked me which Pokémon I had. Why would they want to know that?"
+   ],
+   "say": [
+    "Go, go!",
+    "What a match!"
+   ],
+   "emotes": [
+    "happy",
+    "alert"
+   ]
+  },
+  {
+   "name": "Elder Nima",
+   "id": "phenac-elder-nima",
+   "look": "old-woman-purple",
+   "home": "home-6",
+   "day": [
+    {
+     "at": 7,
+     "to": "mayor-front",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "nw-court",
+     "roam": 3
+    },
+    {
+     "at": 17,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "When I was a girl, Phenac was a well and a handful of houses. Now look at it.",
+    "The Mayor writes back to every letter. Mine too, and I only ever write to complain."
+   ],
+   "say": [
+    "Ah, the young.",
+    "Mm-hm."
+   ],
+   "emotes": [
+    "silence",
+    "happy"
+   ]
+  },
+  {
+   "name": "Gatewatch Abel",
+   "id": "phenac-gatewatch-abel",
+   "look": "man-green-jacket",
+   "home": "home-11",
+   "day": [
+    {
+     "at": 6,
+     "to": "south-gate",
+     "roam": 3
+    },
+    {
+     "at": 14,
+     "to": "south-east",
+     "roam": 4
+    },
+    {
+     "at": 21,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I watch the south gate. Mostly that means waving at people who’ve walked a long way.",
+    "[!] Strangers in black came through here this week. Very polite. They went straight to the Stadium and haven’t left."
+   ],
+   "say": [
+    "Safe travels.",
+    "Welcome in."
+   ],
+   "emotes": [
+    "alert",
+    "happy"
+   ]
+  },
+  {
+   "name": "Painter Lune",
+   "id": "phenac-painter-lune",
+   "look": "woman-grey-orange",
+   "home": "home-8",
+   "day": [
+    {
+     "at": 9,
+     "to": "east-lane",
+     "roam": 3
+    },
+    {
+     "at": 14,
+     "to": "fountain-east",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I paint the white walls. Everyone thinks they stay that white on their own.",
+    "[sweat] One sandstorm and I start again from the gate."
+   ],
+   "say": [
+    "A bit more white…",
+    "Hold still, wall."
+   ],
+   "emotes": [
+    "music",
+    "sweat"
+   ]
+  },
+  {
+   "name": "Tam",
+   "id": "phenac-kid-tam",
+   "look": "boy-redhair",
+   "home": "home-9",
+   "day": [
+    {
+     "at": 10,
+     "to": "east-street",
+     "roam": 4
+    },
+    {
+     "at": 13,
+     "to": "fountain-east",
+     "roam": 4
+    },
+    {
+     "at": 16,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I found a Sandshrew curled up by the south gate! When I came back it was gone.",
+    "Is it true there are whole forests in other places? Trees everywhere, not just by the water?"
+   ],
+   "say": [
+    "Hey!",
+    "Watch this!"
+   ],
+   "emotes": [
+    "question",
+    "happy"
+   ]
+  },
+  {
+   "name": "Shop porter Gil",
+   "id": "phenac-porter-gil",
+   "look": "man-red-vest",
+   "home": "home-2",
+   "day": [
+    {
+     "at": 7,
+     "to": "shop-front",
+     "roam": 2
+    },
+    {
+     "at": 12,
+     "to": "west-street",
+     "roam": 3
+    },
+    {
+     "at": 17,
+     "to": "shop-front",
+     "roam": 2
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Crates in, crates up the stairs, crates down again. The shop has two floors and I know every step.",
+    "Need something for the road? The upstairs shelves have what the downstairs ran out of. Usually."
+   ],
+   "say": [
+    "Coming through!",
+    "Heavy one…"
+   ],
+   "emotes": [
+    "sweat",
+    "happy"
+   ]
+  },
+  {
+   "name": "Retired trainer Osk",
+   "id": "phenac-trainer-osk",
+   "look": "elder-cane",
+   "home": "home-7",
+   "day": [
+    {
+     "at": 8,
+     "to": "stadium-west",
+     "roam": 3
+    },
+    {
+     "at": 13,
+     "to": "pregym-front",
+     "roam": 3
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Two Pokémon at once, that’s how we battle in Orre. Watch both of the other side’s, or you won’t see the second one coming.",
+    "The Pre Gym’s trainers fight the same way. Go and practise on them before you leave town."
+   ],
+   "say": [
+    "Two at once, mind.",
+    "Heh."
+   ],
+   "emotes": [
+    "idea",
+    "silence"
+   ]
+  },
+  {
+   "name": "Fountain painter Ama",
+   "id": "phenac-artist-ama",
+   "look": "woman-pink-dress",
+   "home": "home-5",
+   "day": [
+    {
+     "at": 9,
+     "to": "fountain-west",
+     "roam": 3
+    },
+    {
+     "at": 15,
+     "to": "stadium-west",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I come out every morning to paint the fountain. The light on the water’s never the same twice.",
+    "[...] Someone in a black uniform looked at my picture yesterday and laughed. I don’t think he was laughing at the picture."
+   ],
+   "say": [
+    "So pretty.",
+    "Just a little more blue."
+   ],
+   "emotes": [
+    "heart",
+    "music"
+   ]
+  },
+  {
+   "name": "Scrapper Odie",
+   "id": "outskirt-scrapper-odie",
+   "look": "man-red-vest",
+   "home": "stand-wagons",
+   "day": [
+    {
+     "at": 6,
+     "to": "stand-west",
+     "roam": 4
+    },
+    {
+     "at": 12,
+     "to": "stand-yard",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "stand-wagons",
+     "roam": 2
+    }
+   ],
+   "talk": [
+    "Everything in Orre ends up as scrap sooner or later. I just get there first.",
+    "[sweat] My cart’s three wheels and a prayer. Don’t lean on it."
+   ],
+   "when": [
+    {
+     "if": "quest.outskirt-ship-in-the-sand.done",
+     "talk": [
+      "Got a porthole off that ship. Brass. Somebody in Realgam will pay silly money for it.",
+      "The Trapinch can keep the rest. I’ve still got both legs."
+     ]
+    }
+   ],
+   "say": [
+    "Scrap!",
+    "Mind the cart."
+   ],
+   "emotes": [
+    "sweat",
+    "idea"
+   ]
+  },
+  {
+   "name": "Teamster Bea",
+   "id": "outskirt-teamster-bea",
+   "look": "woman-grey-orange",
+   "home": "stand-east",
+   "day": [
+    {
+     "at": 7,
+     "to": "stand-yard",
+     "roam": 4
+    },
+    {
+     "at": 14,
+     "to": "stand-east",
+     "roam": 3
+    },
+    {
+     "at": 20,
+     "to": "stand-wagons",
+     "roam": 2
+    }
+   ],
+   "talk": [
+    "I run the wagon from Phenac to the Stand and back. Water out, scrap in. Somebody tries their luck every other trip.",
+    "[angry] I used to take the Canyon road north too. Not since Snagem put a man on it charging tolls."
+   ],
+   "when": [
+    {
+     "if": "quest.outskirt-canyon-toll.done",
+     "talk": [
+      "[happy] The toll-taker’s gone off the Canyon road! I took a load up it this morning and nobody asked me for a thing.",
+      "Don’t think Snagem’s done with that road, mind. They never are."
+     ]
+    }
+   ],
+   "say": [
+    "Wagon coming!",
+    "Hot one today."
+   ],
+   "emotes": [
+    "anger",
+    "happy"
+   ]
+  },
+  {
+   "name": "Rusk",
+   "id": "outskirt-rusk",
+   "look": "man-brown-suit",
+   "home": "stand-wagons",
+   "face": "w",
+   "talk": [
+    "[...] Looking for work? I might have some. Ask the keeper inside about me first. I like people who ask.",
+    "Eclo Canyon's east of here. Nobody goes up it by accident."
+   ],
+   "when": [
+    {
+     "if": "quest.orre-snag-machine.done",
+     "talk": [
+      "[sweat] We never met. I sell wagon wheels. Ask anybody."
+     ]
+    }
+   ],
+   "say": [
+    "Hm.",
+    "Seen a crate go by?"
+   ],
+   "emotes": [
+    "silence",
+    "question"
+   ],
+   "day": [
+    {
+     "at": 0,
+     "to": "stand-wagons"
+    }
+   ]
+  },
+  {
+   "name": "Clerk Odessa",
+   "id": "phenac-clerk-odessa",
+   "look": "woman-blue-outfit",
+   "home": "mayor-door",
+   "day": [
+    {
+     "at": 8,
+     "to": "mayor-walk",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "nw-court",
+     "roam": 3
+    },
+    {
+     "at": 15,
+     "to": "mayor-walk",
+     "roam": 2
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Are you after a stall in Phenac? The Mayor reads every contract before the shop hands it out.",
+    "On a quiet day it’s ₽1,500 down, and the city takes six in every hundred you sell.\n\nAsk what Pyrite charges, if you want a fright."
+   ],
+   "say": [
+    "Contracts, contracts.",
+    "Where did I put that pen?"
+   ],
+   "emotes": [
+    "idea",
+    "sweat"
+   ]
+  },
+  {
+   "name": "Runner Dov",
+   "id": "phenac-runner-dov",
+   "look": "man-orange-jacket",
+   "home": "mayor-door",
+   "day": [
+    {
+     "at": 7,
+     "to": "stadium-plaza-west",
+     "roam": 4
+    },
+    {
+     "at": 11,
+     "to": "west-plaza",
+     "roam": 5
+    },
+    {
+     "at": 15,
+     "to": "hall-west",
+     "roam": 4
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[sweat] A note to the Stadium, a note to the Pre Gym, a note to the gate. All before noon, he says.",
+    "Every time I pass the Stadium doors, those people in black ask me where I’m going. I tell them lunch."
+   ],
+   "say": [
+    "Coming through!",
+    "Message for the Mayor!"
+   ],
+   "emotes": [
+    "sweat",
+    "alert"
+   ]
+  },
+  {
+   "name": "Doorman Hask",
+   "id": "phenac-doorman-hask",
+   "look": "guard",
+   "home": "mayor-door",
+   "day": [
+    {
+     "at": 7,
+     "to": "mayor-front",
+     "face": "s"
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Here to see the Mayor? Go on in. He sees anyone who knocks.",
+    "[...] Two of the dark uniforms called on him yesterday. He went out to talk to them himself and sent me for water."
+   ],
+   "say": [
+    "Morning.",
+    "Go on in."
+   ],
+   "emotes": [
+    "silence"
+   ]
+  },
+  {
+   "name": "Yara",
+   "id": "phenac-shopper-yara",
+   "look": "woman-purple",
+   "home": "home-10",
+   "day": [
+    {
+     "at": 9,
+     "to": "shop-front",
+     "roam": 3
+    },
+    {
+     "at": 13,
+     "to": "west-court",
+     "roam": 4
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[happy] I come for the Lemonade. No other shop in Orre keeps it.",
+    "Have you been up to the second floor? It’s cooler up there, so I take my time choosing."
+   ],
+   "say": [
+    "Lemonade!",
+    "So hot today."
+   ],
+   "emotes": [
+    "happy",
+    "heart"
+   ]
+  },
+  {
+   "name": "Mr. Corbin",
+   "id": "phenac-mr-corbin",
+   "look": "man-suit-blond",
+   "home": "home-11",
+   "day": [
+    {
+     "at": 10,
+     "to": "shop-front",
+     "roam": 3
+    },
+    {
+     "at": 14,
+     "to": "fountain-north",
+     "roam": 4
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "A whole box of Ultra Balls. Phenac’s shop carries them, so I don’t have to go anywhere near Pyrite.",
+    "Have you been out on the roads? I keep meaning to go. The box is for when I do."
+   ],
+   "say": [
+    "Hm, the price…",
+    "Excuse me."
+   ],
+   "emotes": [
+    "question",
+    "silence"
+   ]
+  },
+  {
+   "name": "Old Bartol",
+   "id": "phenac-old-bartol",
+   "look": "elder-bald",
+   "home": "home-8",
+   "day": [
+    {
+     "at": 8,
+     "to": "west-bench",
+     "face": "e"
+    },
+    {
+     "at": 13,
+     "to": "fountain-north",
+     "roam": 2
+    },
+    {
+     "at": 17,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Sit a while. Nobody in Phenac hurries past the fountain, and I’d like to keep it that way.",
+    "[sleep] I only closed my eyes. The sound of the water does that to you."
+   ],
+   "say": [
+    "Ahh.",
+    "Sit, sit."
+   ],
+   "emotes": [
+    "sleep",
+    "happy"
+   ]
+  },
+  {
+   "name": "Sia",
+   "id": "phenac-sia",
+   "look": "woman-pink-dress",
+   "home": "home-4",
+   "day": [
+    {
+     "at": 10,
+     "to": "east-bench",
+     "roam": 3
+    },
+    {
+     "at": 15,
+     "to": "fountain-south",
+     "roam": 3
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "We crossed the desert for a wedding and never went home. Can you blame us?",
+    "[heart] My husband’s at the Pre Gym again. He calls it training. I’ve seen him nap on the ring."
+   ],
+   "say": [
+    "Isn’t it lovely?",
+    "Dax!"
+   ],
+   "emotes": [
+    "heart",
+    "happy"
+   ],
+   "pet": {
+    "national": 183,
+    "level": 22
+   }
+  },
+  {
+   "name": "Busker Ilan",
+   "id": "phenac-busker-ilan",
+   "look": "young-man",
+   "home": "home-13",
+   "day": [
+    {
+     "at": 11,
+     "to": "fountain-south",
+     "roam": 2
+    },
+    {
+     "at": 16,
+     "to": "east-plaza",
+     "roam": 3
+    },
+    {
+     "at": 21,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[music] The fountain keeps time for me. You’d be surprised how many songs fit a splash.",
+    "Got a request? Something with water in it, please. Everything I know is about sand."
+   ],
+   "say": [
+    "La la la…",
+    "One more!"
+   ],
+   "emotes": [
+    "music",
+    "happy"
+   ],
+   "react": {
+    "music": [
+     "[music] Now you’re singing!"
+    ]
+   }
+  },
+  {
+   "name": "Nanny Prue",
+   "id": "phenac-nanny-prue",
+   "look": "old-woman-purple",
+   "home": "home-4",
+   "day": [
+    {
+     "at": 9,
+     "to": "fountain-west",
+     "roam": 2
+    },
+    {
+     "at": 13,
+     "to": "west-plaza",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Six children to mind and one fountain in the middle of town. Guess where they all end up.",
+    "[angry] Don’t you go encouraging them. Last week one tried to ride a Lotad across it."
+   ],
+   "say": [
+    "Out of the water!",
+    "Careful now!"
+   ],
+   "emotes": [
+    "anger",
+    "sweat"
+   ]
+  },
+  {
+   "name": "Hopeful Dax",
+   "id": "phenac-hopeful-dax",
+   "look": "man-orange-jacket",
+   "home": "home-4",
+   "day": [
+    {
+     "at": 8,
+     "to": "pregym-west",
+     "roam": 3
+    },
+    {
+     "at": 13,
+     "to": "hall-west",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "pregym-west",
+     "roam": 2
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Old Aldo up on the ring took me apart again. Two Pokémon at once, and he watches both of mine.",
+    "[idea] Next I’m trying the training hall downstairs. Four trainers, and a whole lawn growing under a roof."
+   ],
+   "say": [
+    "Two at once…",
+    "Again!"
+   ],
+   "emotes": [
+    "idea",
+    "sweat"
+   ]
+  },
+  {
+   "name": "Hopeful Kirra",
+   "id": "phenac-hopeful-kirra",
+   "look": "woman-grey-orange",
+   "home": "home-10",
+   "day": [
+    {
+     "at": 9,
+     "to": "pregym-east",
+     "roam": 3
+    },
+    {
+     "at": 14,
+     "to": "stadium-plaza-east",
+     "roam": 4
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I’m working up to the Stadium’s tournament. They sign people up at the desk inside, every day.",
+    "[sweat] Pip beat me on the ring this morning. Pip! He’s about as tall as my bag."
+   ],
+   "say": [
+    "Focus.",
+    "Next time!"
+   ],
+   "emotes": [
+    "sweat",
+    "anger"
+   ]
+  },
+  {
+   "name": "Bo",
+   "id": "phenac-kid-bo",
+   "look": "boy-cap-chubby",
+   "home": "home-11",
+   "day": [
+    {
+     "at": 10,
+     "to": "pregym-east",
+     "roam": 4
+    },
+    {
+     "at": 14,
+     "to": "fountain-south",
+     "roam": 5
+    },
+    {
+     "at": 17,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Pip lets me watch from the steps of the ring. One day I’m going up there too.",
+    "[!] Do you battle with two at once? Show me how you stand!"
+   ],
+   "say": [
+    "Go, go!",
+    "Wow!"
+   ],
+   "emotes": [
+    "alert",
+    "happy"
+   ]
+  },
+  {
+   "name": "Trader Fenwick",
+   "id": "phenac-trader-fenwick",
+   "look": "man-grey-green",
+   "home": "home-1",
+   "day": [
+    {
+     "at": 7,
+     "to": "depot-yard",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "south-east",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "east-court",
+     "roam": 3
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Buying at the depot by the gate? Spring water and silk, that’s what Phenac sells.",
+    "Silk’s light, but it crushes. Put the water crates at the bottom, never on top of it.",
+    "Sell a crate back where you bought it and you’ll lose on it. Carry it somewhere, or don’t buy it."
+   ],
+   "say": [
+    "Water and silk.",
+    "Mind the load."
+   ],
+   "emotes": [
+    "idea",
+    "silence"
+   ]
+  },
+  {
+   "name": "Trader Opal",
+   "id": "phenac-trader-opal",
+   "look": "woman-blonde",
+   "home": "home-2",
+   "day": [
+    {
+     "at": 8,
+     "to": "depot-yard",
+     "roam": 3
+    },
+    {
+     "at": 13,
+     "to": "fountain-south",
+     "roam": 3
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[happy] The ship stuck in the sand up north pays more for silk than a town would. Long walk, and nobody guards it.",
+    "Orre Colosseum takes spring water too. That’s the far side of the desert, mind."
+   ],
+   "say": [
+    "Silk, silk…",
+    "Long road."
+   ],
+   "emotes": [
+    "happy",
+    "idea"
+   ]
+  },
+  {
+   "name": "Caravan guard Rook",
+   "id": "phenac-guard-rook",
+   "look": "hiker",
+   "home": "home-13",
+   "day": [
+    {
+     "at": 7,
+     "to": "depot-yard",
+     "roam": 4
+    },
+    {
+     "at": 13,
+     "to": "east-court",
+     "roam": 4
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Near the depot, nobody tries anything. Strike somebody there and the gate wardens come for you.",
+    "Past that it’s you and your Pokémon. A heavy load slows whoever carries it, so bring someone along."
+   ],
+   "say": [
+    "Eyes open.",
+    "Hm."
+   ],
+   "emotes": [
+    "alert",
+    "silence"
+   ],
+   "pet": {
+    "national": 232,
+    "level": 40
+   }
+  },
+  {
+   "name": "Lark",
+   "id": "phenac-kid-lark",
+   "look": "girl-ponytail",
+   "home": "home-3",
+   "day": [
+    {
+     "at": 9,
+     "to": "fountain-north",
+     "roam": 5
+    },
+    {
+     "at": 13,
+     "to": "west-plaza",
+     "roam": 6
+    },
+    {
+     "at": 17,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[happy] Hold your hand in the fountain long enough and your fingers go all wrinkly. Try it!",
+    "Are you going in the Stadium? Grown-ups won’t let us near it now. What’s it like inside?"
+   ],
+   "say": [
+    "Splash!",
+    "Tag, you’re it!"
+   ],
+   "emotes": [
+    "happy",
+    "question"
+   ]
+  },
+  {
+   "name": "Fia",
+   "id": "phenac-kid-fia",
+   "look": "girl-bandana",
+   "home": "home-8",
+   "day": [
+    {
+     "at": 10,
+     "to": "east-plaza",
+     "roam": 5
+    },
+    {
+     "at": 14,
+     "to": "east-bench",
+     "roam": 4
+    },
+    {
+     "at": 17,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Mum paints the walls white. I paint the steps when she isn’t looking.",
+    "[?] Is your Pokémon from a desert too? It doesn’t look sandy."
+   ],
+   "say": [
+    "Hee hee.",
+    "Paint!"
+   ],
+   "emotes": [
+    "happy",
+    "question"
+   ]
+  },
+  {
+   "name": "Rollo",
+   "id": "phenac-kid-rollo",
+   "look": "boy-chubby-blond",
+   "home": "home-1",
+   "day": [
+    {
+     "at": 9,
+     "to": "west-plaza",
+     "roam": 5
+    },
+    {
+     "at": 14,
+     "to": "fountain-south",
+     "roam": 4
+    },
+    {
+     "at": 17,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I’m counting the palm trees. Every time I get to the gate I’ve lost count.",
+    "Did you come in on the Stand road? Did anybody jump out at you?"
+   ],
+   "say": [
+    "Twelve… thirteen…",
+    "Wait for me!"
+   ],
+   "emotes": [
+    "question",
+    "happy"
+   ]
+  },
+  {
+   "name": "Desi",
+   "id": "phenac-kid-desi",
+   "look": "kid-greenhair",
+   "home": "home-6",
+   "day": [
+    {
+     "at": 10,
+     "to": "nw-garden",
+     "roam": 4
+    },
+    {
+     "at": 14,
+     "to": "mayor-walk",
+     "roam": 3
+    },
+    {
+     "at": 17,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "The Mayor gave me a sweet once. I walk past his door every day in case he does it again.",
+    "Pim has to stay in and mind the house. So I play for both of us."
+   ],
+   "say": [
+    "Sweets?",
+    "La la!"
+   ],
+   "emotes": [
+    "happy",
+    "heart"
+   ]
+  },
+  {
+   "name": "Usher Calder",
+   "id": "phenac-usher-calder",
+   "look": "man-orange-shirt",
+   "home": "home-12",
+   "day": [
+    {
+     "at": 9,
+     "to": "stadium-plaza-east",
+     "roam": 2
+    },
+    {
+     "at": 13,
+     "to": "stadium-steps",
+     "roam": 3
+    },
+    {
+     "at": 17,
+     "to": "stadium-plaza-west",
+     "roam": 2
+    },
+    {
+     "at": 21,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[sweat] I’m meant to show people to their seats. Nobody has sat where I showed them yet.",
+    "The ones in black by the doors never come in. They just watch who goes in, and with what."
+   ],
+   "say": [
+    "This way!",
+    "Seats inside!"
+   ],
+   "emotes": [
+    "sweat",
+    "question"
+   ]
+  },
+  {
+   "name": "Pipe fitter Nico",
+   "id": "phenac-fitter-nico",
+   "look": "young-man",
+   "home": "home-12",
+   "day": [
+    {
+     "at": 8,
+     "to": "hall-east",
+     "roam": 3
+    },
+    {
+     "at": 13,
+     "to": "east-row",
+     "roam": 3
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Hollis has me checking every tap on the east side. Three drip, and one of them sings.",
+    "[idea] Hear water under the street? That’s the spring on its way to the fountain. Lovely sound, once you know it."
+   ],
+   "say": [
+    "Drip, drip.",
+    "Found it!"
+   ],
+   "emotes": [
+    "idea",
+    "sweat"
+   ]
+  },
+  {
+   "name": "Tailor Ysolde",
+   "id": "phenac-tailor-ysolde",
+   "look": "woman-blue-ponytail",
+   "home": "home-7",
+   "day": [
+    {
+     "at": 9,
+     "to": "west-row",
+     "roam": 2
+    },
+    {
+     "at": 13,
+     "to": "shop-front",
+     "roam": 3
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Phenac silk keeps the sun off better than anything off the ships. I’d make you a scarf, but you’d only fill it with sand.",
+    "[sweat] The depot sells our silk by the crate to anyone who’ll carry it. I hope they keep it dry."
+   ],
+   "say": [
+    "Needle, thread…",
+    "Lovely weave."
+   ],
+   "emotes": [
+    "heart",
+    "sweat"
+   ]
+  },
+  {
+   "name": "Oiler Garth",
+   "id": "outskirt-oiler-garth",
+   "look": "man-green-jacket",
+   "home": "stand-door",
+   "day": [
+    {
+     "at": 7,
+     "to": "stand-yard",
+     "roam": 4
+    },
+    {
+     "at": 13,
+     "to": "stand-porch",
+     "roam": 2
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "The depot out here sells engine oil and nothing else. Heavy stuff, but Dr. Kaminko pays well for it.",
+    "[idea] That ship stuck in the sand takes oil too, and it’s a lot closer. Pick whichever road you trust."
+   ],
+   "say": [
+    "Oil’s up.",
+    "Heavy load."
+   ],
+   "emotes": [
+    "idea",
+    "silence"
+   ]
+  },
+  {
+   "name": "Drifter Sable",
+   "id": "outskirt-drifter-sable",
+   "look": "woman-grey-orange",
+   "home": "stand-door",
+   "day": [
+    {
+     "at": 9,
+     "to": "stand-north",
+     "roam": 3
+    },
+    {
+     "at": 15,
+     "to": "stand-east",
+     "roam": 3
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I stopped here for one meal and stayed for the stools. That was spring.",
+    "[...] Don’t walk out toward the canyon alone. Snagem watches that road."
+   ],
+   "say": [
+    "Hm.",
+    "Sit down."
+   ],
+   "emotes": [
+    "silence",
+    "sleep"
+   ]
+  },
+  {
+   "name": "Old Moe",
+   "id": "outskirt-old-moe",
+   "look": "old-man",
+   "home": "stand-door",
+   "day": [
+    {
+     "at": 8,
+     "to": "stand-west",
+     "roam": 2
+    },
+    {
+     "at": 14,
+     "to": "stand-porch",
+     "roam": 2
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Fancy a hand of cards? Nobody here will play with me any more.",
+    "I’ve watched the sand eat those rails for forty years. A few more and you won’t see them at all."
+   ],
+   "say": [
+    "Deal you in?",
+    "Heh."
+   ],
+   "emotes": [
+    "happy",
+    "silence"
+   ]
+  },
+  {
+   "name": "Rider Jace",
+   "id": "outskirt-rider-jace",
+   "look": "young-man",
+   "home": "stand-door",
+   "day": [
+    {
+     "at": 10,
+     "to": "stand-south",
+     "roam": 4
+    },
+    {
+     "at": 16,
+     "to": "stand-yard",
+     "roam": 4
+    },
+    {
+     "at": 21,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I ride the Stand road twice a day. Somebody’s always waiting halfway, so I never stop.",
+    "Heal at Phenac’s Center before you come out. The Stand has stools, not nurses."
+   ],
+   "say": [
+    "Vroom.",
+    "Out of the way!"
+   ],
+   "emotes": [
+    "alert",
+    "happy"
+   ],
+   "pet": {
+    "national": 84,
+    "level": 36
+   }
+  }
+ ],
+ "trainers": [
+  {
+   "class": "Ace Trainer",
+   "name": "Sorrel",
+   "look": "woman-blue-ponytail",
+   "at": [
+    128.5,
+    702.5
+   ],
+   "face": "s",
+   "range": 2,
+   "music": "girl",
+   "field": 2,
+   "party": [
+    {
+     "national": 281,
+     "level": 41
+    },
+    {
+     "national": 162,
+     "level": 40
+    }
+   ],
+   "intro": "Off to the Pre Gym? Warm up with me first. Two each, Orre style.",
+   "lose": "You’re ready for the Pre Gym. More than I was.",
+   "after": [
+    "The trainers in the Pre Gym all battle two at a time. You’ll be fine."
+   ],
+   "id": "orre-phenac.town.sorrel"
+  },
+  {
+   "class": "Bird Keeper",
+   "name": "Ivo",
+   "look": "man-green-jacket",
+   "at": [
+    170.5,
+    700.5
+   ],
+   "face": "w",
+   "range": 2,
+   "music": "boy",
+   "field": 2,
+   "party": [
+    {
+     "national": 277,
+     "level": 41
+    },
+    {
+     "national": 164,
+     "level": 41
+    }
+   ],
+   "intro": "My birds fly the whole way round the city walls every morning. Let’s see yours.",
+   "lose": "Grounded! Fair enough.",
+   "after": [
+    "From above, Phenac looks like a white ring with a green middle. Every bird sees it from miles off."
+   ],
+   "id": "orre-phenac.town.ivo"
+  },
+  {
+   "class": "Pokémon Breeder",
+   "name": "Asha",
+   "look": "woman-brown",
+   "at": [
+    150.5,
+    752.5
+   ],
+   "face": "w",
+   "range": 2,
+   "music": "girl",
+   "field": 2,
+   "party": [
+    {
+     "national": 183,
+     "level": 39
+    },
+    {
+     "national": 301,
+     "level": 40
+    }
+   ],
+   "intro": "Mine are a bit soft from all this good water. Battle them, would you?",
+   "lose": "[sweat] Too soft, maybe.",
+   "after": [
+    "Clean water, good food, and a battle now and then. That’s all a Pokémon needs."
+   ],
+   "id": "orre-phenac.town.asha"
+  },
+  {
+   "class": "Cipher Peon",
+   "name": "Vesk",
+   "look": "man-dark-suit",
+   "tint": 0,
+   "at": [
+    96.5,
+    618.5
+   ],
+   "face": "e",
+   "range": 3,
+   "music": "boy",
+   "field": 2,
+   "party": [
+    {
+     "national": 228,
+     "level": 42
+    },
+    {
+     "national": 296,
+     "level": 43,
+     "shadow": true
+    }
+   ],
+   "intro": "Cipher business. Walk on, or battle.",
+   "lose": "Tch. That wasn’t supposed to happen.",
+   "after": [
+    "You didn’t see anybody by the Stadium. Nobody did."
+   ],
+   "id": "orre-phenac.cipher.vesk"
+  },
+  {
+   "class": "Cipher Peon",
+   "name": "Kloot",
+   "look": "woman-dark-dress",
+   "tint": 0,
+   "at": [
+    159.5,
+    618.5
+   ],
+   "face": "w",
+   "range": 3,
+   "music": "girl",
+   "field": 2,
+   "party": [
+    {
+     "national": 262,
+     "level": 43
+    },
+    {
+     "national": 159,
+     "level": 43,
+     "shadow": true
+    }
+   ],
+   "intro": "The Stadium isn’t taking visitors. Not ones like you.",
+   "lose": "Hmph. Lucky.",
+   "after": [
+    "Keep your Pokémon close, trainer. Some of them wander off."
+   ],
+   "id": "orre-phenac.cipher.kloot"
+  },
+  {
+   "class": "Cipher Peon",
+   "name": "Remba",
+   "look": "man-dark-suit",
+   "tint": 0,
+   "at": [
+    122.5,
+    646.5
+   ],
+   "face": "s",
+   "range": 3,
+   "music": "boy",
+   "field": 2,
+   "party": [
+    {
+     "national": 42,
+     "level": 43
+    },
+    {
+     "national": 153,
+     "level": 44,
+     "shadow": true
+    },
+    {
+     "national": 198,
+     "level": 42
+    }
+   ],
+   "intro": "[!] You’ve been looking at us. Don’t.",
+   "lose": "I’ll be reporting this.",
+   "after": [
+    "Go and drink from your fountain. Leave the Stadium to us."
+   ],
+   "id": "orre-phenac.cipher.remba"
+  },
+  {
+   "class": "Cipher Peon",
+   "name": "Tross",
+   "look": "woman-dark-dress",
+   "tint": 0,
+   "at": [
+    134.5,
+    646.5
+   ],
+   "face": "s",
+   "range": 3,
+   "music": "girl",
+   "field": 2,
+   "party": [
+    {
+     "national": 215,
+     "level": 43
+    },
+    {
+     "national": 156,
+     "level": 44,
+     "shadow": true
+    },
+    {
+     "national": 109,
+     "level": 42
+    }
+   ],
+   "intro": "Our Pokémon don’t hold back. Do yours?",
+   "lose": "Not bad. For now.",
+   "after": [
+    "You’ll see what Cipher’s Pokémon can do soon enough."
+   ],
+   "id": "orre-phenac.cipher.tross"
+  },
+  {
+   "class": "Cipher Peon",
+   "name": "Grevo",
+   "look": "man-dark-suit",
+   "tint": 0,
+   "at": [
+    420.5,
+    787.5
+   ],
+   "face": "w",
+   "range": 4,
+   "music": "boy",
+   "field": 2,
+   "party": [
+    {
+     "national": 110,
+     "level": 43
+    },
+    {
+     "national": 207,
+     "level": 44,
+     "shadow": true
+    }
+   ],
+   "intro": "This road belongs to Cipher today. Toll’s a battle.",
+   "lose": "Fine. Pass.",
+   "after": [
+    "Nobody walks these roads alone for long."
+   ],
+   "id": "orre-phenac.cipher.grevo"
+  },
+  {
+   "class": "Cipher Peon",
+   "name": "Silk",
+   "look": "woman-dark-dress",
+   "tint": 0,
+   "at": [
+    757.5,
+    610.5
+   ],
+   "face": "s",
+   "range": 4,
+   "music": "girl",
+   "field": 2,
+   "party": [
+    {
+     "national": 262,
+     "level": 44
+    },
+    {
+     "national": 188,
+     "level": 44,
+     "shadow": true
+    }
+   ],
+   "intro": "Out here, nobody will hear you lose.",
+   "lose": "Hmph. I’ll remember your face.",
+   "after": [
+    "Phenac’s a long walk from here. Good luck getting there."
+   ],
+   "id": "orre-phenac.cipher.silk"
+  },
+  {
+   "class": "Cipher Peons",
+   "name": "Tarn and Fenn",
+   "look": "man-dark-suit",
+   "partner": "woman-dark-dress",
+   "tint": 0,
+   "at": [
+    247.5,
+    719
+   ],
+   "face": "s",
+   "range": 4,
+   "music": "boy",
+   "field": 2,
+   "weekly": true,
+   "patrol": true,
+   "party": [
+    {
+     "national": 88,
+     "level": 36
+    },
+    {
+     "national": 296,
+     "level": 38,
+     "shadow": true
+    },
+    {
+     "national": 229,
+     "level": 35
+    },
+    {
+     "national": 180,
+     "level": 37,
+     "shadow": true
+    }
+   ],
+   "intro": "Two of us, and nobody to help you. Shall we?",
+   "lose": "Report it to the admin. Go!",
+   "after": [
+    "We walk this road every day. You will meet us again, and next time we will not be alone."
+   ],
+   "day": [
+    {
+     "at": 0,
+     "to": [
+      198.5,
+      326
+     ],
+     "roam": 2
+    },
+    {
+     "at": 0.5,
+     "to": [
+      199.5,
+      406
+     ],
+     "roam": 2
+    },
+    {
+     "at": 1,
+     "to": [
+      218.5,
+      483.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 1.5,
+     "to": [
+      242,
+      560
+     ],
+     "roam": 2
+    },
+    {
+     "at": 2,
+     "to": [
+      251,
+      639.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 2.5,
+     "to": [
+      247.5,
+      719
+     ],
+     "roam": 2
+    },
+    {
+     "at": 3,
+     "to": [
+      251,
+      639.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 3.5,
+     "to": [
+      242,
+      560
+     ],
+     "roam": 2
+    },
+    {
+     "at": 4,
+     "to": [
+      218.5,
+      483.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 4.5,
+     "to": [
+      199.5,
+      406
+     ],
+     "roam": 2
+    },
+    {
+     "at": 5,
+     "to": [
+      198.5,
+      326
+     ],
+     "roam": 2
+    },
+    {
+     "at": 5.5,
+     "to": [
+      207.5,
+      247
+     ],
+     "roam": 2
+    },
+    {
+     "at": 6,
+     "to": [
+      238,
+      174.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 6.5,
+     "to": [
+      314,
+      159
+     ],
+     "roam": 2
+    },
+    {
+     "at": 7,
+     "to": [
+      238,
+      174.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 7.5,
+     "to": [
+      207.5,
+      247
+     ],
+     "roam": 2
+    },
+    {
+     "at": 8,
+     "to": [
+      198.5,
+      326
+     ],
+     "roam": 2
+    },
+    {
+     "at": 8.5,
+     "to": [
+      199.5,
+      406
+     ],
+     "roam": 2
+    },
+    {
+     "at": 9,
+     "to": [
+      218.5,
+      483.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 9.5,
+     "to": [
+      242,
+      560
+     ],
+     "roam": 2
+    },
+    {
+     "at": 10,
+     "to": [
+      251,
+      639.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 10.5,
+     "to": [
+      247.5,
+      719
+     ],
+     "roam": 2
+    },
+    {
+     "at": 11,
+     "to": [
+      251,
+      639.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 11.5,
+     "to": [
+      242,
+      560
+     ],
+     "roam": 2
+    },
+    {
+     "at": 12,
+     "to": [
+      218.5,
+      483.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 12.5,
+     "to": [
+      199.5,
+      406
+     ],
+     "roam": 2
+    },
+    {
+     "at": 13,
+     "to": [
+      198.5,
+      326
+     ],
+     "roam": 2
+    },
+    {
+     "at": 13.5,
+     "to": [
+      207.5,
+      247
+     ],
+     "roam": 2
+    },
+    {
+     "at": 14,
+     "to": [
+      238,
+      174.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 14.5,
+     "to": [
+      314,
+      159
+     ],
+     "roam": 2
+    },
+    {
+     "at": 15,
+     "to": [
+      238,
+      174.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 15.5,
+     "to": [
+      207.5,
+      247
+     ],
+     "roam": 2
+    },
+    {
+     "at": 16,
+     "to": [
+      198.5,
+      326
+     ],
+     "roam": 2
+    },
+    {
+     "at": 16.5,
+     "to": [
+      199.5,
+      406
+     ],
+     "roam": 2
+    },
+    {
+     "at": 17,
+     "to": [
+      218.5,
+      483.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 17.5,
+     "to": [
+      242,
+      560
+     ],
+     "roam": 2
+    },
+    {
+     "at": 18,
+     "to": [
+      251,
+      639.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 18.5,
+     "to": [
+      247.5,
+      719
+     ],
+     "roam": 2
+    },
+    {
+     "at": 19,
+     "to": [
+      251,
+      639.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 19.5,
+     "to": [
+      242,
+      560
+     ],
+     "roam": 2
+    },
+    {
+     "at": 20,
+     "to": [
+      218.5,
+      483.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 20.5,
+     "to": [
+      199.5,
+      406
+     ],
+     "roam": 2
+    },
+    {
+     "at": 21,
+     "to": [
+      198.5,
+      326
+     ],
+     "roam": 2
+    },
+    {
+     "at": 21.5,
+     "to": [
+      207.5,
+      247
+     ],
+     "roam": 2
+    },
+    {
+     "at": 22,
+     "to": [
+      238,
+      174.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 22.5,
+     "to": [
+      314,
+      159
+     ],
+     "roam": 2
+    },
+    {
+     "at": 23,
+     "to": [
+      238,
+      174.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 23.5,
+     "to": [
+      207.5,
+      247
+     ],
+     "roam": 2
+    }
+   ],
+   "id": "orre-phenac.patrol.0"
+  },
+  {
+   "class": "Snagem Grunts",
+   "name": "Nyle and Pike",
+   "look": "man-orange-jacket",
+   "partner": "man-suit-blond",
+   "tint": 0,
+   "at": [
+    746.5,
+    637.5
+   ],
+   "face": "s",
+   "range": 4,
+   "music": "boy",
+   "field": 2,
+   "weekly": true,
+   "patrol": true,
+   "party": [
+    {
+     "national": 331,
+     "level": 36
+    },
+    {
+     "national": 42,
+     "level": 38
+    },
+    {
+     "national": 336,
+     "level": 35
+    },
+    {
+     "national": 335,
+     "level": 37
+    }
+   ],
+   "intro": "Everything you carry is Snagem property now.",
+   "lose": "Fine, fine! Keep your junk!",
+   "after": [
+    "This stretch is ours. Walk it again and we will be waiting."
+   ],
+   "day": [
+    {
+     "at": 0,
+     "to": [
+      705.5,
+      421.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 0.5,
+     "to": [
+      756,
+      483
+     ],
+     "roam": 2
+    },
+    {
+     "at": 1,
+     "to": [
+      768.5,
+      560.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 1.5,
+     "to": [
+      746.5,
+      637.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 2,
+     "to": [
+      768.5,
+      560.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 2.5,
+     "to": [
+      756,
+      483
+     ],
+     "roam": 2
+    },
+    {
+     "at": 3,
+     "to": [
+      705.5,
+      421.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 3.5,
+     "to": [
+      651,
+      363
+     ],
+     "roam": 2
+    },
+    {
+     "at": 4,
+     "to": [
+      605.5,
+      297.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 4.5,
+     "to": [
+      562,
+      230
+     ],
+     "roam": 2
+    },
+    {
+     "at": 5,
+     "to": [
+      522,
+      161
+     ],
+     "roam": 2
+    },
+    {
+     "at": 5.5,
+     "to": [
+      491.5,
+      87
+     ],
+     "roam": 2
+    },
+    {
+     "at": 6,
+     "to": [
+      522,
+      161
+     ],
+     "roam": 2
+    },
+    {
+     "at": 6.5,
+     "to": [
+      562,
+      230
+     ],
+     "roam": 2
+    },
+    {
+     "at": 7,
+     "to": [
+      605.5,
+      297.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 7.5,
+     "to": [
+      651,
+      363
+     ],
+     "roam": 2
+    },
+    {
+     "at": 8,
+     "to": [
+      705.5,
+      421.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 8.5,
+     "to": [
+      756,
+      483
+     ],
+     "roam": 2
+    },
+    {
+     "at": 9,
+     "to": [
+      768.5,
+      560.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 9.5,
+     "to": [
+      746.5,
+      637.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 10,
+     "to": [
+      768.5,
+      560.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 10.5,
+     "to": [
+      756,
+      483
+     ],
+     "roam": 2
+    },
+    {
+     "at": 11,
+     "to": [
+      705.5,
+      421.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 11.5,
+     "to": [
+      651,
+      363
+     ],
+     "roam": 2
+    },
+    {
+     "at": 12,
+     "to": [
+      605.5,
+      297.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 12.5,
+     "to": [
+      562,
+      230
+     ],
+     "roam": 2
+    },
+    {
+     "at": 13,
+     "to": [
+      522,
+      161
+     ],
+     "roam": 2
+    },
+    {
+     "at": 13.5,
+     "to": [
+      491.5,
+      87
+     ],
+     "roam": 2
+    },
+    {
+     "at": 14,
+     "to": [
+      522,
+      161
+     ],
+     "roam": 2
+    },
+    {
+     "at": 14.5,
+     "to": [
+      562,
+      230
+     ],
+     "roam": 2
+    },
+    {
+     "at": 15,
+     "to": [
+      605.5,
+      297.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 15.5,
+     "to": [
+      651,
+      363
+     ],
+     "roam": 2
+    },
+    {
+     "at": 16,
+     "to": [
+      705.5,
+      421.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 16.5,
+     "to": [
+      756,
+      483
+     ],
+     "roam": 2
+    },
+    {
+     "at": 17,
+     "to": [
+      768.5,
+      560.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 17.5,
+     "to": [
+      746.5,
+      637.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 18,
+     "to": [
+      768.5,
+      560.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 18.5,
+     "to": [
+      756,
+      483
+     ],
+     "roam": 2
+    },
+    {
+     "at": 19,
+     "to": [
+      705.5,
+      421.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 19.5,
+     "to": [
+      651,
+      363
+     ],
+     "roam": 2
+    },
+    {
+     "at": 20,
+     "to": [
+      605.5,
+      297.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 20.5,
+     "to": [
+      562,
+      230
+     ],
+     "roam": 2
+    },
+    {
+     "at": 21,
+     "to": [
+      522,
+      161
+     ],
+     "roam": 2
+    },
+    {
+     "at": 21.5,
+     "to": [
+      491.5,
+      87
+     ],
+     "roam": 2
+    },
+    {
+     "at": 22,
+     "to": [
+      522,
+      161
+     ],
+     "roam": 2
+    },
+    {
+     "at": 22.5,
+     "to": [
+      562,
+      230
+     ],
+     "roam": 2
+    },
+    {
+     "at": 23,
+     "to": [
+      605.5,
+      297.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 23.5,
+     "to": [
+      651,
+      363
+     ],
+     "roam": 2
+    }
+   ],
+   "id": "orre-phenac.patrol.1"
+  },
+  {
+   "class": "Snagem Grunt",
+   "name": "Brack",
+   "look": "man-orange-jacket",
+   "tint": 0,
+   "at": [
+    768.5,
+    556.5
+   ],
+   "face": "s",
+   "range": 4,
+   "music": "boy",
+   "field": 2,
+   "if": "quest.outskirt-canyon-toll.active",
+   "party": [
+    {
+     "national": 262,
+     "level": 45
+    },
+    {
+     "national": 28,
+     "level": 44
+    },
+    {
+     "national": 332,
+     "level": 46
+    }
+   ],
+   "intro": "Canyon road toll. Cash or a Pokémon. Or a battle, if you want to lose both.",
+   "lose": "[angry] Fine! Keep your cash. The boss will hear who wrecked my toll.",
+   "after": [
+    "I’m going back up the canyon. Don’t follow me. Really. Don’t."
+   ],
+   "id": "orre-phenac.snagem.brack"
+  }
+ ],
+ "rooms": {
+  "Phenac Home 1": {
+   "residents": [
+    {
+     "name": "Mrs. Wes",
+     "look": "old-woman",
+     "talk": [
+      "Wes goes out walking every morning and comes back with sand in his pockets. Every single morning.",
+      "Sit down a moment. Anybody who comes in off the sand looks thirsty."
+     ]
+    }
+   ]
+  },
+  "Phenac Home 2": {
+   "residents": [
+    {
+     "name": "Mr. Dela",
+     "look": "man-grey-green",
+     "talk": [
+      "My wife’s gone to the shop again. If you see her, tell her we’re out of rope."
+     ]
+    }
+   ]
+  },
+  "Phenac Home 3": {
+   "residents": [
+    {
+     "name": "Grandpa Teo",
+     "look": "elder-bald",
+     "talk": [
+      "Mira’s out with her plants. She waters them before she waters herself.",
+      "[sleep] The well used to be right outside this door. Now it’s a pipe and a tap."
+     ],
+     "pet": {
+      "national": 270,
+      "level": 24
+     }
+    }
+   ]
+  },
+  "Phenac Home 4": {
+   "residents": [
+    {
+     "name": "Mrs. Calla",
+     "look": "woman-pink-dress",
+     "talk": [
+      "Have you seen Oren? If he’s in the Pre Gym’s spring again, send him home. Wet, I don’t mind."
+     ]
+    }
+   ]
+  },
+  "Phenac Home 5": {
+   "residents": [
+    {
+     "name": "Mr. Hale",
+     "look": "man-orange-jacket",
+     "talk": [
+      "Sela wants a Water Pokémon of her own. I keep saying we live in a desert. She keeps telling me about the Pre Gym."
+     ]
+    }
+   ]
+  },
+  "Phenac Home 6": {
+   "residents": [
+    {
+     "name": "Pim",
+     "look": "boy-blueshirt",
+     "talk": [
+      "Grandma’s out. She said not to let anyone in. …You don’t count, right?"
+     ]
+    }
+   ]
+  },
+  "Phenac Home 7": {
+   "residents": [
+    {
+     "name": "Mr. Iva",
+     "look": "elder-scientist",
+     "talk": [
+      "My wife maps the old wells round Phenac. Most are dry now. The spring under the Pre Gym is the only one that never was."
+     ]
+    }
+   ]
+  },
+  "Phenac Home 8": {
+   "residents": [
+    {
+     "name": "Cas",
+     "look": "man-orange-shirt",
+     "talk": [
+      "There’s white paint on everything in this house. The table, the cat, me."
+     ],
+     "pet": {
+      "national": 300,
+      "level": 18
+     }
+    }
+   ]
+  },
+  "Phenac Home 9": {
+   "residents": [
+    {
+     "name": "Hedda",
+     "look": "old-woman",
+     "talk": [
+      "Lio sweeps the fountain every morning, and I sweep this floor. The sand wins, but we keep at it.",
+      "Tam’s off chasing Sandshrew again. He’ll be back when he’s hungry."
+     ]
+    }
+   ]
+  },
+  "Phenac Home 10": {
+   "residents": [
+    {
+     "name": "Juno",
+     "look": "woman-blue-outfit",
+     "talk": [
+      "[sleep] Rika came in late from the Stadium again. Is it morning already?"
+     ]
+    }
+   ]
+  },
+  "Phenac Home 11": {
+   "residents": [
+    {
+     "name": "Mae",
+     "look": "woman-blonde",
+     "talk": [
+      "Abel says the strangers in black give him a bad feeling. He’s hardly ever wrong about people."
+     ]
+    }
+   ]
+  },
+  "Phenac Home 12": {
+   "residents": [
+    {
+     "name": "Wren",
+     "look": "girl-orange",
+     "talk": [
+      "Dad crawls through the pipes all day. He says he can hear the spring from down there."
+     ]
+    }
+   ]
+  },
+  "Phenac Home 13": {
+   "residents": [
+    {
+     "name": "Old Fenn",
+     "look": "old-man-bald",
+     "talk": [
+      "My son runs letters across the sand. I count the days till he’s home. It’s usually two."
+     ],
+     "pet": {
+      "national": 27,
+      "level": 20
+     }
+    }
+   ]
+  },
+  "Mayor's House": {
+   "residents": [
+    {
+     "name": "Steward Amon",
+     "id": "phenac-steward-amon",
+     "look": "man-brown-suit",
+     "talk": [
+      "Wipe your boots, please. The Mayor likes the floor as white as the walls.",
+      "Odessa’s in and out with stall papers all day. Half of Orre seems to want a pitch in Phenac."
+     ]
+    }
+   ]
+  },
+  "Phenac Shop": {
+   "residents": [
+    {
+     "name": "Stockkeeper Wen",
+     "id": "phenac-stockkeeper-wen",
+     "look": "man-orange-shirt",
+     "talk": [
+      "Gil carries the crates up and I fill the shelves. Then somebody buys the last Revive and I start again.",
+      "Most trainers buy a Max Repel before the desert road. Then they meet another trainer anyway."
+     ]
+    }
+   ]
+  },
+  "Phenac Pokémon Center": {
+   "residents": [
+    {
+     "name": "Hiker Brin",
+     "id": "phenac-hiker-brin",
+     "look": "backpacker",
+     "talk": [
+      "[sweat] The nurse had my Pokémon right again in a minute. I’m going to need longer.",
+      "I came the south road from Pyrite. Next time I’ll try the north road, past Realgam Tower."
+     ]
+    }
+   ]
+  },
+  "Phenac Pre Gym": {
+   "residents": [
+    {
+     "name": "Ring sweeper Tova",
+     "id": "phenac-sweeper-tova",
+     "look": "old-woman",
+     "talk": [
+      "Every match leaves sand on the ring. Every single one!",
+      "There’s a tree growing in the training hall downstairs. I sweep up its leaves as well."
+     ]
+    }
+   ]
+  },
+  "Phenac Stadium": {
+   "residents": [
+    {
+     "name": "Hopeful Mags",
+     "id": "phenac-hopeful-mags",
+     "look": "woman-blue-outfit",
+     "talk": [
+      "Third day running I’ve signed up for the tournament. Today’s the day. Probably.",
+      "[happy] Have you watched from the seats by the falls? You come out damp and you don’t mind a bit."
+     ]
+    }
+   ]
+  },
+  "Outskirt Stand": {
+   "residents": [
+    {
+     "name": "Regular Dunn",
+     "id": "outskirt-regular-dunn",
+     "look": "old-man-bald",
+     "talk": [
+      "Pull up a stool. Not that one, it wobbles.",
+      "Rusk sits out by the wagons all day. Nobody here asks what he’s selling."
+     ]
+    }
+   ]
+  },
+  "S.S. Libra": {
+   "residents": [
+    {
+     "name": "Salvager Kesh",
+     "id": "outskirt-salvager-kesh",
+     "look": "explorer",
+     "talk": [
+      "[!] Oh! I thought you were the sand shifting. Nobody comes all the way out here.",
+      "Bring scrap or engine oil out to the trader by the hull. Pays more than a town would for the same load."
+     ]
+    }
+   ]
+  }
+ }
+}

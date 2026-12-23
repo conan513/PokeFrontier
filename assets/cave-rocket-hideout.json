@@ -196,6 +196,45 @@
           ]
         }
       ]
+    },
+    {
+      "id": "engineer@rocket-hideout",
+      "name": "Rocket Engineer",
+      "look": "man-dark-suit",
+      "if": {
+        "standing": {
+          "rocket": 1
+        }
+      },
+      "barter": {
+        "give": {
+          "stylerDisc": 1,
+          "stylerEmitter": 1,
+          "stylerCell": 1
+        },
+        "get": "blackStyler",
+        "money": 60000,
+        "ask": "A Disc, an Emitter and a Cell, all three. Putting a Styler together from Ranger scraps costs ₽60,000, and you never saw this bench. Shall I build you one?",
+        "done": "There. A Black Market Styler. It loops as well as the Rangers' own, and nobody needs to swear an oath to carry it. Sell it on if you like: that's what it's for."
+      },
+      "home": [
+        53,
+        61
+      ],
+      "day": [
+        {
+          "at": 0,
+          "to": [
+            53,
+            61
+          ],
+          "face": "n"
+        }
+      ],
+      "talk": [
+        "[...] Rangers leave bits of their prototypes all over the rifts. A Styler Disc, an Emitter, a Cell. Bring me one of each from the top tiers of a rift, plus the fee, and I'll build you a Styler of your own.",
+        "Those parts are tied to whoever finds them. The Styler I build isn't: it changes hands like anything else the crew sells."
+      ]
     }
   ]
 }

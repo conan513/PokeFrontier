@@ -1999,11 +1999,11 @@
    "party": [
     {
      "national": 73,
-     "level": 43
+     "level": 38
     },
     {
      "national": 320,
-     "level": 43
+     "level": 38
     }
    ],
    "intro": "The Long Trench is just ahead! I swim out to the bridge and back every day. Race you there? No? Battle, then!",
@@ -2025,15 +2025,15 @@
    "party": [
     {
      "national": 370,
-     "level": 44
+     "level": 39
     },
     {
      "national": 120,
-     "level": 44
+     "level": 39
     },
     {
      "national": 118,
-     "level": 43
+     "level": 38
     }
    ],
    "intro": "You waded all this way? Then you won't mind getting a little wetter!",
@@ -2055,11 +2055,11 @@
    "party": [
     {
      "national": 319,
-     "level": 45
+     "level": 40
     },
     {
      "national": 72,
-     "level": 44
+     "level": 39
     }
    ],
    "intro": "Something big bit my line and took it down into the trench. Since you're here, you'll do instead!",
@@ -2081,11 +2081,11 @@
    "party": [
     {
      "national": 279,
-     "level": 45
+     "level": 40
     },
     {
      "national": 277,
-     "level": 45
+     "level": 40
     }
    ],
    "intro": "Swim, run, swim again! The shoals to Mossdeep are my training course. You're in my lane!",
@@ -2107,11 +2107,11 @@
    "party": [
     {
      "national": 67,
-     "level": 45
+     "level": 40
     },
     {
      "national": 297,
-     "level": 45
+     "level": 40
     }
    ],
    "intro": "Hup! Up the shoulder and down again, a hundred times! I'm on number sixty. You'll be my rest!",
@@ -2133,11 +2133,11 @@
    "party": [
     {
      "national": 307,
-     "level": 44
+     "level": 39
     },
     {
      "national": 296,
-     "level": 44
+     "level": 39
     }
    ],
    "intro": "Meditation first, then training, then battle! I've done the meditating. Let's skip to the end.",
@@ -2160,11 +2160,11 @@
    "party": [
     {
      "national": 68,
-     "level": 47
+     "level": 43
     },
     {
      "national": 297,
-     "level": 46
+     "level": 42
     }
    ],
    "intro": "[!] New recruit! Everyone on Muscle Island battles two-on-two. Your Pokémon cover each other or they fall together. Show me!",
@@ -2186,11 +2186,11 @@
    "party": [
     {
      "national": 73,
-     "level": 46
+     "level": 42
     },
     {
      "national": 319,
-     "level": 47
+     "level": 43
     }
    ],
    "intro": "I race my Sharpedo up the channel every morning. It always wins. Maybe you won't!",
@@ -2212,11 +2212,11 @@
    "party": [
     {
      "national": 311,
-     "level": 46
+     "level": 42
     },
     {
      "national": 312,
-     "level": 46
+     "level": 42
     }
    ],
    "intro": "We're twins! And so are our Pokémon! Sort of! Two against one!",
@@ -2238,11 +2238,11 @@
    "party": [
     {
      "national": 67,
-     "level": 47
+     "level": 43
     },
     {
      "national": 279,
-     "level": 47
+     "level": 43
     }
    ],
    "intro": "Waiting for the tide to go out so I can get my bell. Might as well battle!",
@@ -2264,11 +2264,11 @@
    "party": [
     {
      "national": 171,
-     "level": 48
+     "level": 45
     },
     {
      "national": 119,
-     "level": 48
+     "level": 45
     }
    ],
    "intro": "South of here the water gets dark and the trainers get tough. Let's see if you're ready!",
@@ -2291,11 +2291,11 @@
    "party": [
     {
      "national": 359,
-     "level": 49
+     "level": 46
     },
     {
      "national": 310,
-     "level": 49
+     "level": 46
     }
    ],
    "intro": "Exhibition match! Audrey, start the scoreboard. You there, step up to the plaza!",
@@ -2318,11 +2318,11 @@
    "party": [
     {
      "national": 308,
-     "level": 49
+     "level": 46
     },
     {
      "national": 286,
-     "level": 49
+     "level": 46
     }
    ],
    "intro": "Rafe got the last one. This one's mine. On the plaza, now!",
@@ -2345,11 +2345,11 @@
    "party": [
     {
      "national": 336,
-     "level": 46
+     "level": 42
     },
     {
      "national": 24,
-     "level": 46
+     "level": 42
     }
    ],
    "intro": "[angry] A rocket! A real rocket! The boss will make me an executive if I bring it home. Out of the way, kid!",
@@ -2371,11 +2371,11 @@
    "party": [
     {
      "national": 366,
-     "level": 44
+     "level": 39
     },
     {
      "national": 370,
-     "level": 45
+     "level": 40
     }
    ],
    "intro": "The Clamperl beds are just below me. Don't splash them. Battle quietly!",
@@ -2397,11 +2397,11 @@
    "party": [
     {
      "national": 318,
-     "level": 45
+     "level": 40
     },
     {
      "national": 319,
-     "level": 46
+     "level": 42
     }
    ],
    "intro": "Route 124's trench is right under us. Don't look down. Look at me, we're battling!",
@@ -2423,11 +2423,11 @@
    "party": [
     {
      "national": 363,
-     "level": 45
+     "level": 40
     },
     {
      "national": 364,
-     "level": 47
+     "level": 43
     }
    ],
    "intro": "Shoal Isle's ice cave chills the water out here. My Spheal loves it!",
@@ -2449,11 +2449,11 @@
    "party": [
     {
      "national": 72,
-     "level": 45
+     "level": 40
     },
     {
      "national": 73,
-     "level": 46
+     "level": 42
     }
    ],
    "intro": "I swim laps round Shoal Isle! Forty so far. Battle makes forty-one!",
@@ -2475,11 +2475,11 @@
    "party": [
     {
      "national": 320,
-     "level": 45
+     "level": 40
     },
     {
      "national": 321,
-     "level": 48
+     "level": 45
     }
    ],
    "intro": "The Wailord come up past Mossdeep's south shore at dawn. I swim out to meet them!",
@@ -2501,11 +2501,11 @@
    "party": [
     {
      "national": 369,
-     "level": 46
+     "level": 42
     },
     {
      "national": 222,
-     "level": 45
+     "level": 40
     }
    ],
    "intro": "Relicanth hide in the deep water past the A-B-C Islands. I'm looking for one. Battle first!",

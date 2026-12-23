@@ -1,0 +1,226 @@
+{
+ "about": "People of Team Aqua's hideout (content/world/cave-aqua-hideout.json): the grunts left to guard the sea cave under the Horn, and Admin Matt by the vault. Format: docs/content/townsfolk.md.",
+ "trainers": [
+  {
+   "music": "boy",
+   "class": "Team Aqua Grunt",
+   "name": "Grunt",
+   "id": "cave-aqua-hideout.aqua-grunt-door",
+   "look": "man-dark-suit",
+   "at": [
+    204,
+    218
+   ],
+   "face": "e",
+   "range": 2,
+   "party": [
+    {
+     "national": 318,
+     "level": 39
+    },
+    {
+     "national": 262,
+     "level": 39
+    }
+   ],
+   "intro": "A kid in the hideout?! Who left the cove door open?",
+   "lose": "The boss is going to hear about this. Not from me.",
+   "after": [
+    "We were told to guard the door. Nobody said from what."
+   ]
+  },
+  {
+   "music": "girl",
+   "class": "Team Aqua Grunt",
+   "name": "Grunt",
+   "id": "cave-aqua-hideout.aqua-grunt-pen",
+   "look": "woman-blue-outfit",
+   "at": [
+    62,
+    206
+   ],
+   "face": "e",
+   "range": 2,
+   "party": [
+    {
+     "national": 42,
+     "level": 39
+    },
+    {
+     "national": 319,
+     "level": 40
+    }
+   ],
+   "intro": "The sea belongs to everyone, which means it belongs to us! Get out!",
+   "lose": "Washed out.",
+   "after": [
+    "Don't tell anyone, but the sub's for sneaking about under other people's boats."
+   ]
+  },
+  {
+   "music": "boy",
+   "class": "Team Aqua Grunt",
+   "name": "Grunt",
+   "id": "cave-aqua-hideout.aqua-grunt-stores",
+   "look": "young-man",
+   "at": [
+    44,
+    96
+   ],
+   "face": "s",
+   "range": 2,
+   "party": [
+    {
+     "national": 262,
+     "level": 40
+    },
+    {
+     "national": 42,
+     "level": 40
+    }
+   ],
+   "intro": "These stores are for the cause! And for snacks! Mostly snacks!",
+   "lose": "Fine, take a snack.",
+   "after": [
+    "The admin's office is up the stair. Knock first. He hates that."
+   ]
+  },
+  {
+   "music": "boy",
+   "class": "Team Aqua Grunt",
+   "name": "Grunt",
+   "id": "cave-aqua-hideout.aqua-grunt-stair",
+   "look": "man-orange-jacket",
+   "at": [
+    140,
+    64
+   ],
+   "face": "w",
+   "range": 2,
+   "party": [
+    {
+     "national": 319,
+     "level": 40
+    },
+    {
+     "national": 262,
+     "level": 40
+    }
+   ],
+   "intro": "Nobody goes up to the vault without the admin's say-so!",
+   "lose": "Nobody except you, apparently.",
+   "after": [
+    "The red one's already gone to the boss. You're too late. I think. Nobody tells me anything."
+   ]
+  },
+  {
+   "music": "boy",
+   "class": "Team Aqua Admin",
+   "name": "Matt",
+   "id": "cave-aqua-hideout.aqua-admin-matt",
+   "look": "man-orange-shirt",
+   "at": [
+    212,
+    62
+   ],
+   "face": "w",
+   "range": 3,
+   "party": [
+    {
+     "national": 262,
+     "level": 42
+    },
+    {
+     "national": 42,
+     "level": 42
+    },
+    {
+     "national": 319,
+     "level": 42
+    }
+   ],
+   "intro": "Hah! You found the vault! Too bad it's empty. The orb's with the boss now, and the sea's about to get a whole lot bigger!",
+   "lose": "Hah! Strong! Good! The boss'll love you. Not in a nice way.",
+   "after": [
+    "The orb's gone east, past Mossdeep. Go and look. The sea's big. Hah!"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "id": "desk@aqua-hideout",
+   "name": "Aqua Quartermaster",
+   "look": "woman-blue-outfit",
+   "home": [
+    214,
+    64
+   ],
+   "day": [
+    {
+     "at": 0,
+     "to": [
+      214,
+      64
+     ],
+     "face": "s"
+    }
+   ],
+   "talk": [
+    "[?] You're not crew. How did you even find the cove?",
+    "[...] The sea doesn't need tourists. Go on, back the way you came."
+   ],
+   "when": [
+    {
+     "if": {
+      "standing": {
+       "aqua": 1
+      }
+     },
+     "talk": [
+      "[happy] Hey, crewmate! The tide's turning our way. Need work?",
+      "The Admins want more hands on the water. Check the board with me."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "engineer@aqua-hideout",
+   "name": "Aqua Engineer",
+   "look": "boy-blueshirt",
+   "if": {
+    "standing": {
+     "aqua": 1
+    }
+   },
+   "barter": {
+    "give": {
+     "stylerDisc": 1,
+     "stylerEmitter": 1,
+     "stylerCell": 1
+    },
+    "get": "blackStyler",
+    "money": 60000,
+    "ask": "A Disc, an Emitter and a Cell, all three. Putting a Styler together from Ranger scraps costs ₽60,000, and you never saw this bench. Shall I build you one?",
+    "done": "There. A Black Market Styler. It loops as well as the Rangers' own, and nobody needs to swear an oath to carry it. Sell it on if you like: that's what it's for."
+   },
+   "home": [
+    218,
+    64
+   ],
+   "day": [
+    {
+     "at": 0,
+     "to": [
+      218,
+      64
+     ],
+     "face": "s"
+    }
+   ],
+   "talk": [
+    "[...] Rangers leave bits of their prototypes all over the rifts. A Styler Disc, an Emitter, a Cell. Bring me one of each from the top tiers of a rift, plus the fee, and I'll build you a Styler of your own.",
+    "Those parts are tied to whoever finds them. The Styler I build isn't: it changes hands like anything else the crew sells."
+   ]
+  }
+ ]
+}

@@ -918,13 +918,13 @@
    "species": [
     {
      "national": 341,
-     "min": 47,
-     "max": 50
+     "min": 43,
+     "max": 47
     },
     {
      "national": 342,
-     "min": 51,
-     "max": 53
+     "min": 49,
+     "max": 51
     }
    ]
   },
@@ -934,13 +934,13 @@
    "species": [
     {
      "national": 341,
-     "min": 47,
-     "max": 50
+     "min": 43,
+     "max": 47
     },
     {
      "national": 342,
-     "min": 51,
-     "max": 53
+     "min": 49,
+     "max": 51
     }
    ],
    "at": [66.6, 58.9]
@@ -975,15 +975,15 @@
    "cave": [
     {
      "national": 42,
-     "min": 48,
-     "max": 51
+     "min": 45,
+     "max": 49
     }
    ],
    "water": [
     {
      "national": 72,
-     "min": 46,
-     "max": 48
+     "min": 42,
+     "max": 45
     }
    ]
   }
@@ -1375,13 +1375,13 @@
    "species": [
     {
      "national": 341,
-     "min": 47,
-     "max": 50
+     "min": 43,
+     "max": 47
     },
     {
      "national": 342,
-     "min": 51,
-     "max": 53
+     "min": 49,
+     "max": 51
     }
    ]
   },

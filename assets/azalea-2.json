@@ -2333,11 +2333,11 @@
    "party": [
     {
      "national": 165,
-     "level": 25
+     "level": 12
     },
     {
      "national": 167,
-     "level": 25
+     "level": 12
     }
    ],
    "intro": "This forest is full of Bug Pokémon, and I'm going to battle every one of them. Starting with yours!",
@@ -2360,11 +2360,11 @@
    "party": [
     {
      "national": 187,
-     "level": 26
+     "level": 13
     },
     {
      "national": 183,
-     "level": 26
+     "level": 13
     }
    ],
    "intro": "I was having lunch, and now I'm having a battle. Both are better with company!",
@@ -2387,11 +2387,11 @@
    "party": [
     {
      "national": 74,
-     "level": 27
+     "level": 15
     },
     {
      "national": 95,
-     "level": 27
+     "level": 15
     }
    ],
    "intro": "Route 33's a rough road, and so am I! Let's see how you handle rocks!",
@@ -2414,11 +2414,11 @@
    "party": [
     {
      "national": 162,
-     "level": 28
+     "level": 17
     },
     {
      "national": 190,
-     "level": 27
+     "level": 15
     }
    ],
    "intro": "I took the long way round the ridge on purpose. The short way's for people who don't like battles!",
@@ -2441,11 +2441,11 @@
    "party": [
     {
      "national": 95,
-     "level": 29
+     "level": 19
     },
     {
      "national": 185,
-     "level": 28
+     "level": 17
     }
    ],
    "intro": "The Onix took a thousand years to bore this tunnel. I got through it in an hour. Battle!",
@@ -2468,11 +2468,11 @@
    "party": [
     {
      "national": 228,
-     "level": 30
+     "level": 20
     },
     {
      "national": 5,
-     "level": 31
+     "level": 22
     }
    ],
    "intro": "Training on the valley rim. If the Charizard down there won't battle me, you will!",
@@ -2495,11 +2495,11 @@
    "party": [
     {
      "national": 241,
-     "level": 29
+     "level": 19
     },
     {
      "national": 187,
-     "level": 28
+     "level": 17
     }
    ],
    "intro": "Greenfield's quiet, so my Pokémon got bored. Let's fix that!",
@@ -2522,15 +2522,15 @@
    "party": [
     {
      "national": 223,
-     "level": 30
+     "level": 20
     },
     {
      "national": 222,
-     "level": 30
+     "level": 20
     },
     {
      "national": 211,
-     "level": 29
+     "level": 19
     }
    ],
    "intro": "The tide's out and the fish are in! Wait, you're not a fish. Battle anyway!",
@@ -2553,11 +2553,11 @@
    "party": [
     {
      "national": 170,
-     "level": 29
+     "level": 19
     },
     {
      "national": 226,
-     "level": 31
+     "level": 22
     }
    ],
    "intro": "Palmpona's sailors fight like the sea: all at once, then very calmly!",
@@ -2580,11 +2580,11 @@
    "party": [
     {
      "national": 177,
-     "level": 28
+     "level": 17
     },
     {
      "national": 178,
-     "level": 30
+     "level": 20
     }
    ],
    "intro": "I saw this battle coming. I also saw myself losing it. I'm hoping I was wrong!",
@@ -2607,11 +2607,11 @@
    "party": [
     {
      "national": 163,
-     "level": 26
+     "level": 13
     },
     {
      "national": 164,
-     "level": 27
+     "level": 15
     }
    ],
    "intro": "The forest owls are asleep, so I brought my own to keep watch. Care to wake them?",
@@ -2638,11 +2638,11 @@
    "party": [
     {
      "national": 161,
-     "level": 25
+     "level": 12
     },
     {
      "national": 19,
-     "level": 27
+     "level": 15
     }
    ],
    "intro": "I walk up here every day looking for a fight. You'll do!",
@@ -2669,11 +2669,11 @@
    "party": [
     {
      "national": 66,
-     "level": 28
+     "level": 17
     },
     {
      "national": 111,
-     "level": 29
+     "level": 19
     }
    ],
    "intro": "Nothing like a hard walk and a harder battle! Let's go!",
@@ -2696,11 +2696,11 @@
    "party": [
     {
      "national": 58,
-     "level": 30
+     "level": 20
     },
     {
      "national": 156,
-     "level": 31
+     "level": 22
     }
    ],
    "intro": "Fire types and a long road. That's my kind of day. Show me yours!",
@@ -2727,11 +2727,11 @@
    "party": [
     {
      "national": 231,
-     "level": 28
+     "level": 17
     },
     {
      "national": 111,
-     "level": 29
+     "level": 19
     }
    ],
    "intro": "I'll hike this valley with or without your approval. Battle?",
@@ -2754,11 +2754,11 @@
    "party": [
     {
      "national": 179,
-     "level": 26
+     "level": 13
     },
     {
      "national": 52,
-     "level": 27
+     "level": 15
     }
    ],
    "intro": "I set up camp on the bluff road and nobody's battled me yet. You're the first!",
@@ -2785,11 +2785,11 @@
    "party": [
     {
      "national": 183,
-     "level": 28
+     "level": 17
     },
     {
      "national": 86,
-     "level": 29
+     "level": 19
     }
    ],
    "intro": "The sea air does wonders for the skin and the Pokémon. Let me show you!",
@@ -2816,11 +2816,11 @@
    "party": [
     {
      "national": 209,
-     "level": 26
+     "level": 13
     },
     {
      "national": 216,
-     "level": 27
+     "level": 15
     }
    ],
    "intro": "Walking with my Pokémon is lovely. Walking and battling is lovelier!",
@@ -2847,11 +2847,11 @@
    "party": [
     {
      "national": 209,
-     "level": 29
+     "level": 19
     },
     {
      "national": 53,
-     "level": 30
+     "level": 20
     }
    ],
    "intro": "A gentleman always meets a challenger on the road. Do keep up!",
@@ -2874,11 +2874,11 @@
    "party": [
     {
      "national": 204,
-     "level": 25
+     "level": 12
     },
     {
      "national": 46,
-     "level": 26
+     "level": 13
     }
    ],
    "intro": "This stretch is full of Bug Pokémon, and I want them all. Starting with yours!",

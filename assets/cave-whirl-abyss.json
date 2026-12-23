@@ -14,35 +14,35 @@
    "water": [
     {
      "national": 72,
-     "min": 30,
-     "max": 36
+     "min": 20,
+     "max": 31
     },
     {
      "national": 116,
-     "min": 30,
-     "max": 36
+     "min": 20,
+     "max": 31
     },
     {
      "national": 98,
-     "min": 30,
-     "max": 36
+     "min": 20,
+     "max": 31
     },
     {
      "national": 170,
-     "min": 30,
-     "max": 36
+     "min": 20,
+     "max": 31
     }
    ],
    "cave": [
     {
      "national": 41,
-     "min": 30,
-     "max": 34
+     "min": 20,
+     "max": 27
     },
     {
      "national": 74,
-     "min": 30,
-     "max": 34
+     "min": 20,
+     "max": 27
     }
    ]
   }
@@ -1081,13 +1081,13 @@
    "species": [
     {
      "national": 72,
-     "min": 30,
-     "max": 34
+     "min": 20,
+     "max": 27
     },
     {
      "national": 116,
-     "min": 30,
-     "max": 34
+     "min": 20,
+     "max": 27
     }
    ],
    "at": [96.9, 147.5]
@@ -1098,13 +1098,13 @@
    "species": [
     {
      "national": 98,
-     "min": 30,
-     "max": 34
+     "min": 20,
+     "max": 27
     },
     {
      "national": 90,
-     "min": 30,
-     "max": 34
+     "min": 20,
+     "max": 27
     }
    ],
    "at": [96, 121]
@@ -1115,13 +1115,13 @@
    "species": [
     {
      "national": 222,
-     "min": 34,
-     "max": 38
+     "min": 27,
+     "max": 34
     },
     {
      "national": 226,
-     "min": 34,
-     "max": 38
+     "min": 27,
+     "max": 34
     }
    ],
    "at": [102.4, 102.7]
@@ -1132,13 +1132,13 @@
    "species": [
     {
      "national": 230,
-     "min": 38,
-     "max": 42
+     "min": 34,
+     "max": 41
     },
     {
      "national": 171,
-     "min": 36,
-     "max": 40
+     "min": 31,
+     "max": 38
     }
    ],
    "at": [93.2, 29.3]
@@ -1149,7 +1149,7 @@
    "species": [
     {
      "national": 131,
-     "min": 40,
+     "min": 38,
      "max": 44,
      "rare": 1
     }

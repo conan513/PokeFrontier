@@ -1,0 +1,2154 @@
+{
+ "about": "People of the orre-agate region (content/world/orre-agate.json): Agate Village's retired trainers and their families, the keepers of the Relic Stone and the forest, anglers, gardeners, the herb and honey trade, and the folk of every home; Cipher Peons by the Relic Forest and on the road into Agate, and one more at the forest's mouth while a quest sends a trainer after him. Format: docs/content/townsfolk.md.",
+ "spots": {
+  "shop-front": [
+   566.5,
+   194.5
+  ],
+  "center-front": [
+   620.5,
+   194.5
+  ],
+  "tree-foot": [
+   600.5,
+   114.5
+  ],
+  "forest-gate": [
+   566.5,
+   110.5
+  ],
+  "pond-edge": [
+   636.5,
+   150.5
+  ],
+  "square-mid": [
+   590.5,
+   200.5
+  ],
+  "square-west": [
+   551.5,
+   199.5
+  ],
+  "bridge-end": [
+   560.5,
+   222.5
+  ],
+  "lake-walk": [
+   506.5,
+   204.5
+  ],
+  "front-lane": [
+   546.5,
+   170.5
+  ],
+  "well-green": [
+   525.5,
+   154.5
+  ],
+  "back-lane": [
+   520.5,
+   139.5
+  ],
+  "green-south": [
+   600.5,
+   146.5
+  ],
+  "green-west": [
+   586.5,
+   130.5
+  ],
+  "green-east": [
+   614.5,
+   130.5
+  ],
+  "green-bench": [
+   588.5,
+   130.5
+  ],
+  "log-bridge": [
+   626.5,
+   130.5
+  ],
+  "east-bank": [
+   676.5,
+   170.5
+  ],
+  "east-bridge": [
+   662.5,
+   190.5
+  ],
+  "stair-top": [
+   582.5,
+   88.5
+  ],
+  "glade-path": [
+   566.5,
+   68.5
+  ],
+  "shrine-south": [
+   546.5,
+   60.5
+  ],
+  "shrine-east": [
+   556.5,
+   50.5
+  ],
+  "shrine-west": [
+   536.5,
+   50.5
+  ],
+  "center-door": [
+   623,
+   181
+  ],
+  "west-terrace-home": [
+   540.5,
+   163.5
+  ],
+  "cave-home": [
+   561.5,
+   161
+  ],
+  "pond-home": [
+   626,
+   107
+  ],
+  "home-1": [
+   470,
+   162
+  ],
+  "home-2": [
+   483,
+   160
+  ],
+  "home-3": [
+   508,
+   162.5
+  ],
+  "home-4": [
+   470,
+   132
+  ],
+  "home-5": [
+   482,
+   131
+  ],
+  "home-6": [
+   506,
+   132
+  ],
+  "home-7": [
+   525,
+   132
+  ],
+  "home-8": [
+   555,
+   133
+  ],
+  "home-9": [
+   666,
+   181
+  ],
+  "home-10": [
+   684,
+   178
+  ],
+  "home-11": [
+   668,
+   152.5
+  ],
+  "home-12": [
+   686,
+   151
+  ],
+  "home-13": [
+   677,
+   127
+  ],
+  "pond-west": [
+   632.5,
+   112.5
+  ],
+  "lake-walk-west": [
+   476.5,
+   204.5
+  ],
+  "lake-walk-east": [
+   530.5,
+   204.5
+  ],
+  "east-bank-south": [
+   690.5,
+   190.5
+  ]
+ },
+ "people": [
+  {
+   "name": "Woodcutter Tal",
+   "id": "agate-woodcutter-tal",
+   "look": "man-green-jacket",
+   "home": "home-8",
+   "day": [
+    {
+     "at": 6,
+     "to": "forest-gate",
+     "roam": 3
+    },
+    {
+     "at": 13,
+     "to": "shop-front",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[sweat] Half the forest came down in the last wind, and most of it fell across the path. Guess who gets to shift it.",
+    "Going up past the stair? Mind the Spinarak webs. They string them right across at face height."
+   ],
+   "say": [
+    "Mind the logs.",
+    "Hmph."
+   ],
+   "emotes": [
+    "sweat",
+    "silence"
+   ],
+   "when": [
+    {
+     "if": "quest.agate-forest-watch.active",
+     "talk": [
+      "[angry] There’s a man in black at the mouth of the forest path, turning back anyone who walks up to the Relic Stone. Me included.",
+      "The Elder asked him to leave. Politely. He laughed. Nobody laughs at the Elder."
+     ]
+    },
+    {
+     "if": "quest.agate-forest-watch.done",
+     "talk": [
+      "[happy] Path’s open again, and I’m back up it every morning. A week of wood to catch up on, mind."
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Nell",
+   "id": "agate-kid-nell",
+   "look": "girl-pigtails",
+   "home": "west-terrace-home",
+   "day": [
+    {
+     "at": 8,
+     "to": "pond-edge",
+     "roam": 4
+    },
+    {
+     "at": 12,
+     "to": "tree-foot",
+     "roam": 4
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[happy] A Heracross came down to the big tree once! Grandpa on the west terrace says they used to come every summer.",
+    "I wait by the trees every day now. Murkrow come, mostly. They steal my hair ribbons."
+   ],
+   "say": [
+    "Heracross? Heracross!",
+    "Shoo, Murkrow!"
+   ],
+   "emotes": [
+    "happy",
+    "question"
+   ],
+   "when": [
+    {
+     "if": "quest.agate-heracross.done",
+     "talk": [
+      "[happy] I saw a Heracross! A real one, on the big tree! I ran all the way up the terrace to tell Grandpa."
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Mrs. Ondine",
+   "id": "agate-mrs-ondine",
+   "look": "old-woman-purple",
+   "home": "home-2",
+   "day": [
+    {
+     "at": 9,
+     "to": "center-front",
+     "roam": 3
+    },
+    {
+     "at": 15,
+     "to": "shop-front",
+     "roam": 2
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "The shop’s lost three thimbles and a silver spoon this week. Everybody knows it’s the Murkrow. Nobody will catch it.",
+    "[...] It sits on the shop roof in the mornings, bold as anything, with something shiny in its beak."
+   ],
+   "say": [
+    "Thieving bird.",
+    "Good morning, dear."
+   ],
+   "emotes": [
+    "silence",
+    "sweat"
+   ],
+   "when": [
+    {
+     "if": "quest.agate-bright-things.done",
+     "talk": [
+      "[happy] Did you hear? Somebody caught that Murkrow at last. The shop’s spoons are safe for a week, anyway."
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Stone keeper Hesta",
+   "id": "agate-keeper-hesta",
+   "look": "old-woman",
+   "home": "home-7",
+   "day": [
+    {
+     "at": 7,
+     "to": "shrine-south",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "shrine-east",
+     "roam": 2
+    },
+    {
+     "at": 16,
+     "to": "shrine-south",
+     "roam": 3
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Put your hand on it. Go on. Warm, isn’t it? It’s warm at midnight too. I’ve been up to check.",
+    "[angry] That man in black by the path stands there every day now. He never looks at the stone. He watches who comes up.",
+    "[...] My mother used to bring her Pokémon up here when they were sick at heart. She said they always walked home lighter."
+   ],
+   "say": [
+    "Mind the moss.",
+    "Gently, now."
+   ],
+   "emotes": [
+    "silence",
+    "heart"
+   ],
+   "react": {
+    "heart": [
+     "[happy] Bless you. Come and sit by the stone a while."
+    ]
+   },
+   "pet": {
+    "national": 178,
+    "level": 40
+   }
+  },
+  {
+   "name": "Forest keeper Rowan",
+   "id": "agate-forester-rowan",
+   "look": "explorer",
+   "home": "home-4",
+   "day": [
+    {
+     "at": 6,
+     "to": "stair-top",
+     "roam": 3
+    },
+    {
+     "at": 11,
+     "to": "glade-path",
+     "roam": 4
+    },
+    {
+     "at": 16,
+     "to": "forest-gate",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "tree-foot",
+     "roam": 3
+    },
+    {
+     "at": 22,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[!] Shh. Did you hear that? Scyther. There’s one living up past the stone. I’ve seen it twice in ten years.",
+    "Heracross come down to the old trees for the sap. You hear them before you see them, scraping at the bark.",
+    "I stay out till dark to count the Hoothoot. Fewer this week than last, and I don’t like it."
+   ],
+   "say": [
+    "Shh!",
+    "Hear that?"
+   ],
+   "emotes": [
+    "alert",
+    "question"
+   ],
+   "pet": {
+    "national": 164,
+    "level": 40
+   }
+  },
+  {
+   "name": "Angler Doro",
+   "id": "agate-angler-doro",
+   "look": "old-man-bald",
+   "home": "home-11",
+   "day": [
+    {
+     "at": 5,
+     "to": "bridge-end",
+     "roam": 2
+    },
+    {
+     "at": 11,
+     "to": "lake-walk-west",
+     "roam": 2
+    },
+    {
+     "at": 15,
+     "to": "bridge-end",
+     "roam": 2
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Barboach all morning. Little whiskery things. I throw them back and they come straight back for more.",
+    "[idea] There’s a Whiscash under this bridge as long as I am. I’ve seen its shadow go by twice. You fish? Try for it, and tell me if it’s real.",
+    "This one at my feet came off the west jetty when he was the size of my hand. Look at him now."
+   ],
+   "say": [
+    "Bite! …No.",
+    "Quiet, please."
+   ],
+   "emotes": [
+    "sweat",
+    "silence"
+   ],
+   "pet": {
+    "national": 340,
+    "level": 42
+   }
+  },
+  {
+   "name": "Pim",
+   "id": "agate-kid-pim",
+   "look": "boy-blue",
+   "home": "home-12",
+   "day": [
+    {
+     "at": 9,
+     "to": "lake-walk",
+     "roam": 4
+    },
+    {
+     "at": 12,
+     "to": "lake-walk-east",
+     "roam": 3
+    },
+    {
+     "at": 15,
+     "to": "bridge-end",
+     "roam": 2
+    },
+    {
+     "at": 17,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[happy] Look, look! Surskit! They skate right across the water and never get wet. How do they do that?",
+    "Grandma’s knitting me a jumper. I said it’s too hot. She said wait till I sleep out in the desert."
+   ],
+   "say": [
+    "Skate, Surskit!",
+    "Wooper!"
+   ],
+   "emotes": [
+    "happy",
+    "question"
+   ]
+  },
+  {
+   "name": "Gardener Odile",
+   "id": "agate-gardener-odile",
+   "look": "old-woman-purple",
+   "home": "home-6",
+   "day": [
+    {
+     "at": 7,
+     "to": "well-green",
+     "roam": 4
+    },
+    {
+     "at": 12,
+     "to": "back-lane",
+     "roam": 3
+    },
+    {
+     "at": 15,
+     "to": "well-green",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[angry] Something’s been digging up my bulbs round the well. It leaves feathers. Black ones.",
+    "Could you keep off the round bed by the well? It’s only just come back after the last lot of trainers sat in it."
+   ],
+   "say": [
+    "Not on the beds!",
+    "Lovely morning."
+   ],
+   "emotes": [
+    "angry",
+    "happy"
+   ],
+   "pet": {
+    "national": 182,
+    "level": 36
+   }
+  },
+  {
+   "name": "Herb picker Ume",
+   "id": "agate-herbs-ume",
+   "look": "man-grey-green",
+   "home": "pond-home",
+   "day": [
+    {
+     "at": 6,
+     "to": "pond-west",
+     "roam": 3
+    },
+    {
+     "at": 11,
+     "to": "green-east",
+     "roam": 4
+    },
+    {
+     "at": 14,
+     "to": "shop-front",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Picking by the pond? Leave the roots in, would you. I sell what grows there to the shop, and I’d like some next year too.",
+    "The shop takes all I bring. Energy Root, Heal Powder, Revival Herb. Bitter as anything, the lot.",
+    "[sweat] Dad makes tea from the leftovers. Anyone who visits has to drink a cup. Sorry in advance."
+   ],
+   "say": [
+    "Leave the roots!",
+    "Smells good, doesn’t it?"
+   ],
+   "emotes": [
+    "sweat",
+    "idea"
+   ]
+  },
+  {
+   "name": "Beekeeper Sora",
+   "id": "agate-beekeeper-sora",
+   "look": "woman-brown",
+   "home": "home-9",
+   "day": [
+    {
+     "at": 7,
+     "to": "east-bank",
+     "roam": 4
+    },
+    {
+     "at": 11,
+     "to": "east-bank-south",
+     "roam": 3
+    },
+    {
+     "at": 14,
+     "to": "shop-front",
+     "roam": 3
+    },
+    {
+     "at": 17,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Carrying honey for the depot? Put it at the bottom of your load. It’s heavy, and it won’t crush.",
+    "[angry] Never stack honey on a crate of herbs. You’ll get where you’re going with a box of green paste.",
+    "[sweat] Teddiursa, no. That is not your honey. None of it is your honey."
+   ],
+   "say": [
+    "Teddiursa, no!",
+    "Fresh honey!"
+   ],
+   "emotes": [
+    "sweat",
+    "heart"
+   ],
+   "pet": {
+    "national": 216,
+    "level": 34
+   }
+  },
+  {
+   "name": "Carter Joss",
+   "id": "agate-carter-joss",
+   "look": "man-orange-jacket",
+   "home": "home-10",
+   "day": [
+    {
+     "at": 7,
+     "to": "shop-front",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "square-west",
+     "roam": 3
+    },
+    {
+     "at": 15,
+     "to": "shop-front",
+     "roam": 3
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Carrying for the depot? Watch the wood road to Gateon. Trainers sit in the trees there and wait for anyone with a load.",
+    "Near the village the wardens keep the road. Out past them, whoever knocks your carrier out can help themselves to the crates.",
+    "[idea] Herbs and honey both sell well up at Mt. Battle. The climbers can’t get enough of either."
+   ],
+   "say": [
+    "Loading!",
+    "Mind your back."
+   ],
+   "emotes": [
+    "idea",
+    "alert"
+   ],
+   "pet": {
+    "national": 128,
+    "level": 38
+   }
+  },
+  {
+   "name": "Old Corran",
+   "id": "agate-old-corran",
+   "look": "elder-cane",
+   "home": "home-5",
+   "day": [
+    {
+     "at": 8,
+     "to": "green-bench",
+     "roam": 2
+    },
+    {
+     "at": 14,
+     "to": "green-south",
+     "roam": 3
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Sit down a minute, if you’re not in a hurry. I don’t get many trainers up the stair.",
+    "Out here they send two Pokémon at you at once. Took me a year to stop watching only the one in front.",
+    "[happy] Did you see my Machamp shifting stones on the green this morning? Retired forty years, and he still wants a job."
+   ],
+   "say": [
+    "Ah, a trainer.",
+    "My knees…"
+   ],
+   "emotes": [
+    "happy",
+    "sleep"
+   ],
+   "pet": {
+    "national": 68,
+    "level": 55
+   }
+  },
+  {
+   "name": "Granny Maud",
+   "id": "agate-granny-maud",
+   "look": "old-woman",
+   "home": "home-3",
+   "day": [
+    {
+     "at": 9,
+     "to": "square-mid",
+     "roam": 4
+    },
+    {
+     "at": 13,
+     "to": "log-bridge",
+     "roam": 3
+    },
+    {
+     "at": 17,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Have you seen a little boy in a red cap? That’s my Kip. He was meant to fetch Moomoo Milk from the shop an hour ago.",
+    "[sweat] He’s been at that pond again, I know it. He comes home with his shoes full of water."
+   ],
+   "say": [
+    "Kip!",
+    "Where has he got to?"
+   ],
+   "emotes": [
+    "question",
+    "sweat"
+   ],
+   "pet": {
+    "national": 162,
+    "level": 30
+   }
+  },
+  {
+   "name": "Kip",
+   "id": "agate-kid-kip",
+   "look": "boy-redcap",
+   "home": "home-3",
+   "day": [
+    {
+     "at": 9,
+     "to": "log-bridge",
+     "roam": 3
+    },
+    {
+     "at": 13,
+     "to": "pond-edge",
+     "roam": 4
+    },
+    {
+     "at": 17,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Don’t tell Grandma you saw me. I’m going up to the forest when I’m bigger. Everybody says I’m too small.",
+    "[!] I saw a Wooper climb out of the pond and walk right down the stream. Where do you think it was going?"
+   ],
+   "say": [
+    "Shh!",
+    "Can’t catch me!"
+   ],
+   "emotes": [
+    "happy",
+    "alert"
+   ]
+  },
+  {
+   "name": "Tessa",
+   "id": "agate-kid-tessa",
+   "look": "girl-orange",
+   "home": "home-13",
+   "day": [
+    {
+     "at": 9,
+     "to": "square-west",
+     "roam": 4
+    },
+    {
+     "at": 12,
+     "to": "well-green",
+     "roam": 4
+    },
+    {
+     "at": 15,
+     "to": "bridge-end",
+     "roam": 3
+    },
+    {
+     "at": 17,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[sweat] A Murkrow took the button off my coat. Right off it! Grandma says it’ll be up on the shop roof with the spoons.",
+    "I’m staying with Grandma and Grandpa all summer. Is there anybody my age in this whole village?"
+   ],
+   "say": [
+    "Go away, Murkrow!",
+    "Grandma!"
+   ],
+   "emotes": [
+    "sweat",
+    "angry"
+   ]
+  },
+  {
+   "name": "Mr. Abel",
+   "id": "agate-mr-abel",
+   "look": "man-brown-suit",
+   "home": "cave-home",
+   "day": [
+    {
+     "at": 8,
+     "to": "green-west",
+     "roam": 3
+    },
+    {
+     "at": 13,
+     "to": "square-mid",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "green-bench",
+     "roam": 2
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Everybody up here has beaten everybody else a hundred times. Tell me something new from outside. Who’s winning out there?",
+    "[...] I came home to look after my parents. Most days they look after me."
+   ],
+   "say": [
+    "Morning.",
+    "Any news?"
+   ],
+   "emotes": [
+    "question",
+    "happy"
+   ],
+   "pet": {
+    "national": 210,
+    "level": 44
+   }
+  },
+  {
+   "name": "Trainer Jun",
+   "id": "agate-trainer-jun",
+   "look": "young-man",
+   "home": "center-door",
+   "day": [
+    {
+     "at": 8,
+     "to": "shrine-west",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "green-east",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "square-mid",
+     "roam": 4
+    },
+    {
+     "at": 21,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Everyone on the road told me to see the Relic Stone. I sat by it all morning, and it’s warm even in the shade. Is that what everyone comes for?",
+    "I’m sleeping at the Center till I head up the mountain road. There are beds downstairs, if you need one."
+   ],
+   "say": [
+    "Hi there!",
+    "Off to Mt. Battle soon."
+   ],
+   "emotes": [
+    "happy",
+    "idea"
+   ],
+   "pet": {
+    "national": 156,
+    "level": 38
+   }
+  },
+  {
+   "name": "Courier Fen",
+   "id": "agate-courier-fen",
+   "look": "guard",
+   "home": "home-1",
+   "day": [
+    {
+     "at": 7,
+     "to": "square-west",
+     "roam": 3
+    },
+    {
+     "at": 11,
+     "to": "green-south",
+     "roam": 3
+    },
+    {
+     "at": 15,
+     "to": "front-lane",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Letters for half the village, and everyone wants a chat with theirs. I’ll be done by next week.",
+    "[angry] One of those black-coated lot stopped me on the road in. Asked if I carried anything for the Elder. I said I carry for everyone."
+   ],
+   "say": [
+    "Post!",
+    "Letter for you? …No, sorry."
+   ],
+   "emotes": [
+    "alert",
+    "sweat"
+   ],
+   "pet": {
+    "national": 177,
+    "level": 32
+   }
+  }
+ ],
+ "trainers": [
+  {
+   "class": "Cipher Peon",
+   "name": "Pell",
+   "look": "man-dark-suit",
+   "tint": 0,
+   "at": [
+    570.5,
+    66.5
+   ],
+   "face": "n",
+   "range": 3,
+   "music": "boy",
+   "field": 2,
+   "party": [
+    {
+     "national": 109,
+     "level": 39
+    },
+    {
+     "national": 163,
+     "level": 40,
+     "shadow": true
+    }
+   ],
+   "intro": "Going into the forest? Cipher would rather you didn’t.",
+   "lose": "Grr. Fine. Look at your old stone.",
+   "after": [
+    "That stone in the forest. People say it does something to Pokémon. Cipher doesn’t like it."
+   ],
+   "id": "orre-agate.cipher.pell"
+  },
+  {
+   "class": "Cipher Peon",
+   "name": "Wix",
+   "look": "woman-dark-dress",
+   "tint": 0,
+   "at": [
+    543.5,
+    232.5
+   ],
+   "face": "e",
+   "range": 4,
+   "music": "girl",
+   "field": 2,
+   "party": [
+    {
+     "national": 41,
+     "level": 39
+    },
+    {
+     "national": 209,
+     "level": 41,
+     "shadow": true
+    }
+   ],
+   "intro": "Visiting the village? Visit me first.",
+   "lose": "Hmph. Enjoy the trees.",
+   "after": [
+    "Old people and trees. I don’t know why we bother watching this place."
+   ],
+   "id": "orre-agate.cipher.wix"
+  },
+  {
+   "class": "Cipher Peons",
+   "name": "Lisk and Quill",
+   "look": "man-dark-suit",
+   "partner": "woman-dark-dress",
+   "tint": 0,
+   "at": [
+    24,
+    317
+   ],
+   "face": "s",
+   "range": 4,
+   "music": "boy",
+   "field": 2,
+   "weekly": true,
+   "patrol": true,
+   "party": [
+    {
+     "national": 67,
+     "level": 34
+    },
+    {
+     "national": 206,
+     "level": 36,
+     "shadow": true
+    },
+    {
+     "national": 89,
+     "level": 33
+    },
+    {
+     "national": 209,
+     "level": 35,
+     "shadow": true
+    }
+   ],
+   "intro": "Cipher takes what it likes out here. Today that is yours.",
+   "lose": "Tch. Fall back!",
+   "after": [
+    "We walk this road every day. You will meet us again, and next time we will not be alone."
+   ],
+   "day": [
+    {
+     "at": 0,
+     "to": [
+      101.5,
+      296
+     ],
+     "roam": 2
+    },
+    {
+     "at": 0.5,
+     "to": [
+      178,
+      273.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 1,
+     "to": [
+      255.5,
+      253
+     ],
+     "roam": 2
+    },
+    {
+     "at": 1.5,
+     "to": [
+      334.5,
+      247
+     ],
+     "roam": 2
+    },
+    {
+     "at": 2,
+     "to": [
+      412.5,
+      264.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 2.5,
+     "to": [
+      491,
+      253
+     ],
+     "roam": 2
+    },
+    {
+     "at": 3,
+     "to": [
+      412.5,
+      264.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 3.5,
+     "to": [
+      334.5,
+      247
+     ],
+     "roam": 2
+    },
+    {
+     "at": 4,
+     "to": [
+      255.5,
+      253
+     ],
+     "roam": 2
+    },
+    {
+     "at": 4.5,
+     "to": [
+      178,
+      273.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 5,
+     "to": [
+      101.5,
+      296
+     ],
+     "roam": 2
+    },
+    {
+     "at": 5.5,
+     "to": [
+      24,
+      317
+     ],
+     "roam": 2
+    },
+    {
+     "at": 6,
+     "to": [
+      101.5,
+      296
+     ],
+     "roam": 2
+    },
+    {
+     "at": 6.5,
+     "to": [
+      178,
+      273.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 7,
+     "to": [
+      255.5,
+      253
+     ],
+     "roam": 2
+    },
+    {
+     "at": 7.5,
+     "to": [
+      334.5,
+      247
+     ],
+     "roam": 2
+    },
+    {
+     "at": 8,
+     "to": [
+      412.5,
+      264.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 8.5,
+     "to": [
+      491,
+      253
+     ],
+     "roam": 2
+    },
+    {
+     "at": 9,
+     "to": [
+      412.5,
+      264.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 9.5,
+     "to": [
+      334.5,
+      247
+     ],
+     "roam": 2
+    },
+    {
+     "at": 10,
+     "to": [
+      255.5,
+      253
+     ],
+     "roam": 2
+    },
+    {
+     "at": 10.5,
+     "to": [
+      178,
+      273.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 11,
+     "to": [
+      101.5,
+      296
+     ],
+     "roam": 2
+    },
+    {
+     "at": 11.5,
+     "to": [
+      24,
+      317
+     ],
+     "roam": 2
+    },
+    {
+     "at": 12,
+     "to": [
+      101.5,
+      296
+     ],
+     "roam": 2
+    },
+    {
+     "at": 12.5,
+     "to": [
+      178,
+      273.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 13,
+     "to": [
+      255.5,
+      253
+     ],
+     "roam": 2
+    },
+    {
+     "at": 13.5,
+     "to": [
+      334.5,
+      247
+     ],
+     "roam": 2
+    },
+    {
+     "at": 14,
+     "to": [
+      412.5,
+      264.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 14.5,
+     "to": [
+      491,
+      253
+     ],
+     "roam": 2
+    },
+    {
+     "at": 15,
+     "to": [
+      412.5,
+      264.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 15.5,
+     "to": [
+      334.5,
+      247
+     ],
+     "roam": 2
+    },
+    {
+     "at": 16,
+     "to": [
+      255.5,
+      253
+     ],
+     "roam": 2
+    },
+    {
+     "at": 16.5,
+     "to": [
+      178,
+      273.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 17,
+     "to": [
+      101.5,
+      296
+     ],
+     "roam": 2
+    },
+    {
+     "at": 17.5,
+     "to": [
+      24,
+      317
+     ],
+     "roam": 2
+    },
+    {
+     "at": 18,
+     "to": [
+      101.5,
+      296
+     ],
+     "roam": 2
+    },
+    {
+     "at": 18.5,
+     "to": [
+      178,
+      273.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 19,
+     "to": [
+      255.5,
+      253
+     ],
+     "roam": 2
+    },
+    {
+     "at": 19.5,
+     "to": [
+      334.5,
+      247
+     ],
+     "roam": 2
+    },
+    {
+     "at": 20,
+     "to": [
+      412.5,
+      264.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 20.5,
+     "to": [
+      491,
+      253
+     ],
+     "roam": 2
+    },
+    {
+     "at": 21,
+     "to": [
+      412.5,
+      264.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 21.5,
+     "to": [
+      334.5,
+      247
+     ],
+     "roam": 2
+    },
+    {
+     "at": 22,
+     "to": [
+      255.5,
+      253
+     ],
+     "roam": 2
+    },
+    {
+     "at": 22.5,
+     "to": [
+      178,
+      273.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 23,
+     "to": [
+      101.5,
+      296
+     ],
+     "roam": 2
+    },
+    {
+     "at": 23.5,
+     "to": [
+      24,
+      317
+     ],
+     "roam": 2
+    }
+   ],
+   "id": "orre-agate.patrol.0"
+  },
+  {
+   "class": "Cipher Peons",
+   "name": "Bryn and Quill",
+   "look": "man-dark-suit",
+   "partner": "woman-dark-dress",
+   "tint": 0,
+   "at": [
+    635,
+    254
+   ],
+   "face": "s",
+   "range": 4,
+   "music": "boy",
+   "field": 2,
+   "weekly": true,
+   "patrol": true,
+   "party": [
+    {
+     "national": 88,
+     "level": 34
+    },
+    {
+     "national": 193,
+     "level": 36,
+     "shadow": true
+    },
+    {
+     "national": 198,
+     "level": 33
+    },
+    {
+     "national": 217,
+     "level": 35,
+     "shadow": true
+    }
+   ],
+   "intro": "Cipher takes what it likes out here. Today that is yours.",
+   "lose": "Tch. Fall back!",
+   "after": [
+    "We walk this road every day. You will meet us again, and next time we will not be alone."
+   ],
+   "day": [
+    {
+     "at": 0,
+     "to": [
+      813.5,
+      115
+     ],
+     "roam": 2
+    },
+    {
+     "at": 0.5,
+     "to": [
+      760,
+      174.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 1,
+     "to": [
+      708,
+      235.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 1.5,
+     "to": [
+      635,
+      254
+     ],
+     "roam": 2
+    },
+    {
+     "at": 2,
+     "to": [
+      708,
+      235.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 2.5,
+     "to": [
+      760,
+      174.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 3,
+     "to": [
+      813.5,
+      115
+     ],
+     "roam": 2
+    },
+    {
+     "at": 3.5,
+     "to": [
+      866.5,
+      55.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 4,
+     "to": [
+      813.5,
+      115
+     ],
+     "roam": 2
+    },
+    {
+     "at": 4.5,
+     "to": [
+      760,
+      174.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 5,
+     "to": [
+      708,
+      235.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 5.5,
+     "to": [
+      635,
+      254
+     ],
+     "roam": 2
+    },
+    {
+     "at": 6,
+     "to": [
+      708,
+      235.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 6.5,
+     "to": [
+      760,
+      174.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 7,
+     "to": [
+      813.5,
+      115
+     ],
+     "roam": 2
+    },
+    {
+     "at": 7.5,
+     "to": [
+      866.5,
+      55.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 8,
+     "to": [
+      813.5,
+      115
+     ],
+     "roam": 2
+    },
+    {
+     "at": 8.5,
+     "to": [
+      760,
+      174.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 9,
+     "to": [
+      708,
+      235.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 9.5,
+     "to": [
+      635,
+      254
+     ],
+     "roam": 2
+    },
+    {
+     "at": 10,
+     "to": [
+      708,
+      235.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 10.5,
+     "to": [
+      760,
+      174.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 11,
+     "to": [
+      813.5,
+      115
+     ],
+     "roam": 2
+    },
+    {
+     "at": 11.5,
+     "to": [
+      866.5,
+      55.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 12,
+     "to": [
+      813.5,
+      115
+     ],
+     "roam": 2
+    },
+    {
+     "at": 12.5,
+     "to": [
+      760,
+      174.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 13,
+     "to": [
+      708,
+      235.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 13.5,
+     "to": [
+      635,
+      254
+     ],
+     "roam": 2
+    },
+    {
+     "at": 14,
+     "to": [
+      708,
+      235.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 14.5,
+     "to": [
+      760,
+      174.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 15,
+     "to": [
+      813.5,
+      115
+     ],
+     "roam": 2
+    },
+    {
+     "at": 15.5,
+     "to": [
+      866.5,
+      55.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 16,
+     "to": [
+      813.5,
+      115
+     ],
+     "roam": 2
+    },
+    {
+     "at": 16.5,
+     "to": [
+      760,
+      174.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 17,
+     "to": [
+      708,
+      235.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 17.5,
+     "to": [
+      635,
+      254
+     ],
+     "roam": 2
+    },
+    {
+     "at": 18,
+     "to": [
+      708,
+      235.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 18.5,
+     "to": [
+      760,
+      174.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 19,
+     "to": [
+      813.5,
+      115
+     ],
+     "roam": 2
+    },
+    {
+     "at": 19.5,
+     "to": [
+      866.5,
+      55.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 20,
+     "to": [
+      813.5,
+      115
+     ],
+     "roam": 2
+    },
+    {
+     "at": 20.5,
+     "to": [
+      760,
+      174.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 21,
+     "to": [
+      708,
+      235.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 21.5,
+     "to": [
+      635,
+      254
+     ],
+     "roam": 2
+    },
+    {
+     "at": 22,
+     "to": [
+      708,
+      235.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 22.5,
+     "to": [
+      760,
+      174.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 23,
+     "to": [
+      813.5,
+      115
+     ],
+     "roam": 2
+    },
+    {
+     "at": 23.5,
+     "to": [
+      866.5,
+      55.5
+     ],
+     "roam": 2
+    }
+   ],
+   "id": "orre-agate.patrol.1"
+  },
+  {
+   "class": "Cipher Peon",
+   "name": "Oda",
+   "look": "man-dark-suit",
+   "tint": 0,
+   "at": [
+    581.5,
+    90.5
+   ],
+   "face": "s",
+   "range": 4,
+   "music": "boy",
+   "field": 2,
+   "if": "quest.agate-forest-watch.active",
+   "party": [
+    {
+     "national": 198,
+     "level": 40
+    },
+    {
+     "national": 214,
+     "level": 41,
+     "shadow": true
+    }
+   ],
+   "intro": "The forest’s closed. Cipher says so, and Cipher outranks an old man in a tree.",
+   "lose": "[angry] Go on, then. Go and look at your stone.",
+   "after": [
+    "You’ll be back down that path soon enough. Everybody is."
+   ],
+   "id": "orre-agate.cipher.oda"
+  }
+ ],
+ "rooms": {
+  "Elder's Tree House": {
+   "residents": [
+    {
+     "name": "Elder's granddaughter Saya",
+     "id": "agate-saya",
+     "look": "girl-ponytail",
+     "talk": [
+      "[happy] Grandma’s soup is nearly ready. Grandpa says I can’t have any till I’ve polished one of his cups.",
+      "Are you going up to the stone? Tell Grandpa how it looks when you come down. He can’t do the stair every day now."
+     ]
+    }
+   ]
+  },
+  "Agate Shop": {
+   "residents": [
+    {
+     "name": "Herbalist Wren",
+     "id": "agate-herbalist-wren",
+     "look": "woman-blonde",
+     "talk": [
+      "Energy Powder for a scrape, Energy Root when it’s bad. The root does twice as much, and tastes twice as awful.",
+      "A Revival Herb brings a fainted Pokémon round. Ume picks them by the pond. Don’t ask him where exactly; he won’t say."
+     ]
+    }
+   ]
+  },
+  "Agate Pokémon Center": {
+   "residents": [
+    {
+     "name": "Hiker Dunn",
+     "id": "agate-hiker-dunn",
+     "look": "hiker",
+     "talk": [
+      "Going up the mountain road? It climbs out of the woods and doesn’t stop. Rest here first. I wish I had.",
+      "[sleep] My Pokémon are fine. It’s me the nurse should be looking at."
+     ]
+    }
+   ]
+  },
+  "House on the West Terrace": {
+   "residents": [
+    {
+     "name": "Grandma Ivy",
+     "id": "agate-grandma-ivy",
+     "look": "old-woman",
+     "talk": [
+      "Nell’s out by the big tree again, waiting for her Heracross. She takes a sandwich and forgets to eat it.",
+      "My husband won’t stop talking about the summers the Heracross came. Have you seen one? It would make his week."
+     ]
+    }
+   ]
+  },
+  "House over the Cave": {
+   "residents": [
+    {
+     "name": "Mrs. Corinne",
+     "id": "agate-mrs-corinne",
+     "look": "woman-purple",
+     "talk": [
+      "Abel’s up on the green, I expect. If you see him, tell him his mother wants him for the sleeves.",
+      "[question] Is it just me, or is the floor warm in here? I keep meaning to ask somebody about the cave under us."
+     ]
+    }
+   ]
+  },
+  "House by the Pond": {
+   "residents": [
+    {
+     "name": "Posy",
+     "id": "agate-posy",
+     "look": "girl-bandana",
+     "talk": [
+      "[happy] You can hear the waterfall from my bed! At night it sounds like rain that never stops.",
+      "Grandpa’s tea is nice if you put honey in. Lots of honey."
+     ]
+    }
+   ]
+  },
+  "Agate Home 1": {
+   "residents": [
+    {
+     "name": "Mrs. Mae",
+     "id": "agate-mrs-mae",
+     "look": "woman-blue-outfit",
+     "talk": [
+      "If you see Fen, the letter on the table is for the Elder, and it’s been on the table three days.",
+      "Natu sits at the window waiting for Fen to come home. I don’t know how it knows the time."
+     ]
+    }
+   ]
+  },
+  "Agate Home 2": {
+   "residents": [
+    {
+     "name": "Mr. Ondine",
+     "id": "agate-mr-ondine",
+     "look": "old-man",
+     "talk": [
+      "My wife’s gone to the shop to see what else has gone missing. She enjoys it more than she lets on.",
+      "[sleep] Sit down if you like. I was only resting my eyes."
+     ]
+    }
+   ]
+  },
+  "Agate Home 3": {
+   "residents": [
+    {
+     "name": "Dot",
+     "id": "agate-kid-dot",
+     "look": "kid-greenhair",
+     "talk": [
+      "Kip went out. Granny went out after Kip. I’m minding the house.",
+      "[question] Have you got a Pokémon? Can I see it? Granny’s Furret is asleep."
+     ]
+    }
+   ]
+  },
+  "Agate Home 4": {
+   "residents": [
+    {
+     "name": "Old Sorrel",
+     "id": "agate-old-sorrel",
+     "look": "elder-bald",
+     "talk": [
+      "Rowan’s up in the forest till dark again. Did you see him? Did he look like he’d eaten?",
+      "[question] Has the Scyther come back up there? He won’t tell me. He thinks I’ll try the stair."
+     ]
+    }
+   ]
+  },
+  "Agate Home 5": {
+   "residents": [
+    {
+     "name": "Mrs. Wilma",
+     "id": "agate-mrs-wilma",
+     "look": "old-woman",
+     "talk": [
+      "Corran and I battled as a pair for thirty years. He sent out the big one, and I did the thinking.",
+      "He’s on the green with his Machamp, I expect. Tell him supper’s at six, would you?"
+     ]
+    }
+   ]
+  },
+  "Agate Home 6": {
+   "residents": [
+    {
+     "name": "Mr. Bertram",
+     "id": "agate-mr-bertram",
+     "look": "old-man",
+     "talk": [
+      "Odile’s out fighting the Murkrow for her bulbs again. Has she roped you in yet?",
+      "[happy] Have you eaten? There’s honey cake. Sora from the east bank brings us a jar every week."
+     ]
+    }
+   ]
+  },
+  "Agate Home 7": {
+   "residents": [
+    {
+     "name": "Arlo",
+     "id": "agate-kid-arlo",
+     "look": "boy-brown",
+     "talk": [
+      "Grandma sweeps round the Relic Stone every single day. I went up with her once and it just sat there. Is that all it does?",
+      "[!] Do you battle? Nobody here will battle me. They all say they’re retired."
+     ]
+    }
+   ]
+  },
+  "Agate Home 8": {
+   "residents": [
+    {
+     "name": "Mrs. Marga",
+     "id": "agate-mrs-marga",
+     "look": "woman-pink-dress",
+     "talk": [
+      "Tal’s in the forest again, or at the shop grumbling about it. Either way, he’s out from under my feet.",
+      "[sweat] Mind the woodpile on your way out. It comes down on somebody about once a month."
+     ]
+    }
+   ]
+  },
+  "Agate Home 9": {
+   "residents": [
+    {
+     "name": "Grandma Ama",
+     "id": "agate-grandma-ama",
+     "look": "old-woman",
+     "talk": [
+      "Sora’s down at the hives. If you see her, tell her the jars are washed and waiting.",
+      "[...] I kept the bees before Sora was born. My hands shake too much for the hives now, so I do the jars."
+     ]
+    }
+   ]
+  },
+  "Agate Home 10": {
+   "residents": [
+    {
+     "name": "Granny Pip",
+     "id": "agate-granny-pip",
+     "look": "old-woman-purple",
+     "talk": [
+      "Joss carries crates down the wood road. Every time, I sit by the window till he’s back.",
+      "I battled up and down Orre when I was your age. Ask Corran on the green. He lost to me twice."
+     ]
+    }
+   ]
+  },
+  "Agate Home 11": {
+   "residents": [
+    {
+     "name": "Mrs. Doro",
+     "id": "agate-mrs-doro",
+     "look": "old-woman-purple",
+     "talk": [
+      "Doro’s out on the bridge after that Whiscash again. If he ever lands it, I’m not cleaning it.",
+      "Sit down, dear. You look like you came the long way round the lake."
+     ]
+    }
+   ]
+  },
+  "Agate Home 12": {
+   "residents": [
+    {
+     "name": "Mrs. Lena",
+     "id": "agate-mrs-lena",
+     "look": "woman-blue-ponytail",
+     "talk": [
+      "We walked in on the wood road from Gateon. Two trainers jumped out at us under the trees. Pim thought it was wonderful.",
+      "Is Pim down by the lake? Tell him if he falls in, he’s drying off outside."
+     ]
+    }
+   ]
+  },
+  "Agate Home 13": {
+   "residents": [
+    {
+     "name": "Ned",
+     "id": "agate-kid-ned",
+     "look": "boy-chubby-blond",
+     "talk": [
+      "Tessa’s scared of the Murkrow. I’m not. I’m saving up for a Poké Ball from the shop to catch one.",
+      "Grandpa makes tea for anybody who walks in, even the Murkrow. Do you want to play something?"
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -2724,11 +2724,11 @@
    "party": [
     {
      "national": 16,
-     "level": 22
+     "level": 6
     },
     {
      "national": 21,
-     "level": 23
+     "level": 8
     }
    ],
    "intro": "We've been up since five waiting for someone! Watch the wind, then watch my birds!",
@@ -2751,11 +2751,11 @@
    "party": [
     {
      "national": 165,
-     "level": 23
+     "level": 8
     },
     {
      "national": 167,
-     "level": 24
+     "level": 10
     }
    ],
    "intro": "Hey, you! Wanna see my Ledyba and Spinarak? They're the best bugs in these woods!",
@@ -2778,11 +2778,11 @@
    "party": [
     {
      "national": 19,
-     "level": 23
+     "level": 8
     },
     {
      "national": 161,
-     "level": 24
+     "level": 10
     }
    ],
    "intro": "Hey! You're in my way. Battle me!",
@@ -2805,11 +2805,11 @@
    "party": [
     {
      "national": 74,
-     "level": 24
+     "level": 10
     },
     {
      "national": 56,
-     "level": 24
+     "level": 10
     }
    ],
    "intro": "Hold it! This hill's where I train. You want past, you fight me.",
@@ -2829,11 +2829,11 @@
    "party": [
     {
      "national": 69,
-     "level": 24
+     "level": 10
     },
     {
      "national": 43,
-     "level": 24
+     "level": 10
     }
    ],
    "intro": "Oh, are you here for the picnic? No? A battle, then! Bellsprout and Oddish, you're up!",
@@ -2856,11 +2856,11 @@
    "party": [
     {
      "national": 161,
-     "level": 23
+     "level": 8
     },
     {
      "national": 16,
-     "level": 23
+     "level": 8
     }
    ],
    "intro": "Hey, you camping out here too? Then you know the rule. We battle!",
@@ -2883,11 +2883,11 @@
    "party": [
     {
      "national": 165,
-     "level": 22
+     "level": 6
     },
     {
      "national": 167,
-     "level": 22
+     "level": 6
     }
    ],
    "intro": "[idea] I've got a new plan for my bugs! Wanna help me test it?",
@@ -2910,11 +2910,11 @@
    "party": [
     {
      "national": 187,
-     "level": 22
+     "level": 6
     },
     {
      "national": 191,
-     "level": 22
+     "level": 6
     }
    ],
    "intro": "Are you going to Bloomingvale? Hoppip and I are! Battle first, though.",
@@ -2937,11 +2937,11 @@
    "party": [
     {
      "national": 56,
-     "level": 24
+     "level": 10
     },
     {
      "national": 27,
-     "level": 23
+     "level": 8
     }
    ],
    "intro": "Only one Pokémon? You'll want more than that to get past these rocks. Show me.",
@@ -2964,11 +2964,11 @@
    "party": [
     {
      "national": 21,
-     "level": 25
+     "level": 12
     },
     {
      "national": 198,
-     "level": 25
+     "level": 12
     }
    ],
    "intro": "Feel the wind up here? My flock lives on it. Try and keep up!",
@@ -2991,11 +2991,11 @@
    "party": [
     {
      "national": 177,
-     "level": 25
+     "level": 12
     },
     {
      "national": 343,
-     "level": 26
+     "level": 13
     }
    ],
    "intro": "Have you worked out these letters yet? No? Then you'll have to beat me instead.",
@@ -3018,11 +3018,11 @@
    "party": [
     {
      "national": 191,
-     "level": 22
+     "level": 6
     },
     {
      "national": 187,
-     "level": 22
+     "level": 6
     }
    ],
    "intro": "I've been sitting in flowers all day and I'm so bored. Battle me!",
@@ -3045,11 +3045,11 @@
    "party": [
     {
      "national": 179,
-     "level": 25
+     "level": 12
     },
     {
      "national": 113,
-     "level": 26
+     "level": 13
     }
    ],
    "intro": "Everyone here's so cheerful. Not me. I came to win, so let's go.",
@@ -3076,11 +3076,11 @@
    "party": [
     {
      "national": 27,
-     "level": 24
+     "level": 10
     },
     {
      "national": 41,
-     "level": 23
+     "level": 8
     }
    ],
    "intro": "The road ahead's a long one and I'm bored. Let's battle.",
@@ -3107,11 +3107,11 @@
    "party": [
     {
      "national": 187,
-     "level": 23
+     "level": 8
     },
     {
      "national": 69,
-     "level": 24
+     "level": 10
     }
    ],
    "intro": "Oh! A battler. I packed lunch, and I'll share it, but first my Hoppip wants a turn.",
@@ -3138,11 +3138,11 @@
    "party": [
     {
      "national": 16,
-     "level": 24
+     "level": 10
     },
     {
      "national": 163,
-     "level": 25
+     "level": 12
     }
    ],
    "intro": "Hush! Listen. You hear it? There's a Hoothoot calling in daylight. Now battle me.",
@@ -3169,11 +3169,11 @@
    "party": [
     {
      "national": 204,
-     "level": 22
+     "level": 6
     },
     {
      "national": 165,
-     "level": 22
+     "level": 6
     }
    ],
    "intro": "I've got a Pineco that hasn't moved all week! Do you want to fight it?",
@@ -3200,11 +3200,11 @@
    "party": [
     {
      "national": 209,
-     "level": 23
+     "level": 8
     },
     {
      "national": 52,
-     "level": 23
+     "level": 8
     }
    ],
    "intro": "Hey! You look like you could use a fight. Snubbull's in the mood.",
@@ -3231,11 +3231,11 @@
    "party": [
     {
      "national": 74,
-     "level": 25
+     "level": 12
     },
     {
      "national": 66,
-     "level": 24
+     "level": 10
     }
    ],
    "intro": "Hey, wait a minute! I haven't had a good fight all week!",
@@ -3262,11 +3262,11 @@
    "party": [
     {
      "national": 77,
-     "level": 25
+     "level": 12
     },
     {
      "national": 58,
-     "level": 25
+     "level": 12
     }
    ],
    "intro": "You've come a long way if you're out here. Show me it was worth it.",
@@ -3293,11 +3293,11 @@
    "party": [
     {
      "national": 74,
-     "level": 24
+     "level": 10
     },
     {
      "national": 41,
-     "level": 24
+     "level": 10
     }
    ],
    "intro": "The cave's just ahead and it's no place for the unprepared. Let's see if you are.",

@@ -2381,11 +2381,11 @@
    "party": [
     {
      "national": 16,
-     "level": 30
+     "level": 20
     },
     {
      "national": 163,
-     "level": 31
+     "level": 22
     }
    ],
    "intro": "Route 38 is my training ground! Let's go!",
@@ -2408,11 +2408,11 @@
    "party": [
     {
      "national": 165,
-     "level": 31
+     "level": 22
     },
     {
      "national": 167,
-     "level": 31
+     "level": 22
     }
    ],
    "intro": "Spinarak and Ledyba are my favourite bug friends. Battle me!",
@@ -2435,11 +2435,11 @@
    "party": [
     {
      "national": 216,
-     "level": 34
+     "level": 27
     },
     {
      "national": 204,
-     "level": 33
+     "level": 26
     }
    ],
    "intro": "The woods are cold and the rocks are sharp. Let's see what you're made of!",
@@ -2462,11 +2462,11 @@
    "party": [
     {
      "national": 198,
-     "level": 34
+     "level": 27
     },
     {
      "national": 203,
-     "level": 34
+     "level": 27
     }
    ],
    "intro": "A whole week I've camped out here waiting for the Murkrow at dusk. You'll do in the meantime. Battle!",
@@ -2489,11 +2489,11 @@
    "party": [
     {
      "national": 218,
-     "level": 34
+     "level": 27
     },
     {
      "national": 77,
-     "level": 34
+     "level": 27
     }
    ],
    "intro": "The gorge is hot if you're going fast. Race you through it!",
@@ -2516,11 +2516,11 @@
    "party": [
     {
      "national": 209,
-     "level": 33
+     "level": 26
     },
     {
      "national": 161,
-     "level": 33
+     "level": 26
     }
    ],
    "intro": "I brought lunch for my Pokémon. Now they want a battle!",
@@ -2543,11 +2543,11 @@
    "party": [
     {
      "national": 361,
-     "level": 36
+     "level": 31
     },
     {
      "national": 238,
-     "level": 36
+     "level": 31
     }
    ],
    "intro": "Cold up here, isn't it? My Snorunt loves it. Let's battle and warm up!",
@@ -2570,11 +2570,11 @@
    "party": [
     {
      "national": 118,
-     "level": 31
+     "level": 22
     },
     {
      "national": 129,
-     "level": 30
+     "level": 20
     }
    ],
    "intro": "The pond's full of fish! Let's see who's the better catch!",
@@ -2597,11 +2597,11 @@
    "party": [
     {
      "national": 58,
-     "level": 33
+     "level": 26
     },
     {
      "national": 37,
-     "level": 32
+     "level": 24
     }
    ],
    "intro": "Keep it down! I'm keeping the fire-types in the Ash Pit warm and quiet. You want a battle? Fine!",
@@ -2624,11 +2624,11 @@
    "party": [
     {
      "national": 187,
-     "level": 31
+     "level": 22
     },
     {
      "national": 69,
-     "level": 31
+     "level": 22
     }
    ],
    "intro": "The sunflowers are making my Hoppip dizzy. Let's do something about it!",
@@ -2651,11 +2651,11 @@
    "party": [
     {
      "national": 360,
-     "level": 33
+     "level": 26
     },
     {
      "national": 41,
-     "level": 32
+     "level": 24
     }
    ],
    "intro": "I'm going down into the hollow. First, you battle me!",
@@ -2682,11 +2682,11 @@
    "party": [
     {
      "national": 241,
-     "level": 31
+     "level": 22
     },
     {
      "national": 162,
-     "level": 30
+     "level": 20
     }
    ],
    "intro": "The herd's grazing and I've nothing to do. Perfect time for a battle!",
@@ -2712,11 +2712,11 @@
    "party": [
     {
      "national": 17,
-     "level": 31
+     "level": 22
     },
     {
      "national": 22,
-     "level": 31
+     "level": 22
     }
    ],
    "intro": "My birds spotted you from way up. Don't you have anything better to dodge?",
@@ -2743,11 +2743,11 @@
    "party": [
     {
      "national": 84,
-     "level": 31
+     "level": 22
     },
     {
      "national": 33,
-     "level": 31
+     "level": 22
     }
    ],
    "intro": "I pitched my tent right by the road! Fair spot, fair fight!",
@@ -2774,11 +2774,11 @@
    "party": [
     {
      "national": 166,
-     "level": 30
+     "level": 20
     },
     {
      "national": 168,
-     "level": 31
+     "level": 22
     }
    ],
    "intro": "Bugs love this road! Ledian, Ariados, and me!",
@@ -2804,11 +2804,11 @@
    "party": [
     {
      "national": 67,
-     "level": 33
+     "level": 26
     },
     {
      "national": 57,
-     "level": 33
+     "level": 26
     }
    ],
    "intro": "Training on the road is training twice. Come, spar with me!",
@@ -2835,11 +2835,11 @@
    "party": [
     {
      "national": 70,
-     "level": 31
+     "level": 22
     },
     {
      "national": 44,
-     "level": 31
+     "level": 22
     }
    ],
    "intro": "I picked flowers and now they want to fight!",
@@ -2865,11 +2865,11 @@
    "party": [
     {
      "national": 93,
-     "level": 34
+     "level": 27
     },
     {
      "national": 200,
-     "level": 33
+     "level": 26
     }
    ],
    "intro": "Quiet, child. Do you hear the whisper in the grass? Mine do.",
@@ -2895,11 +2895,11 @@
    "party": [
     {
      "national": 75,
-     "level": 33
+     "level": 26
     },
     {
      "national": 95,
-     "level": 34
+     "level": 27
     }
    ],
    "intro": "The gorge walls are warm in the afternoon! Rock and roll!",
@@ -2926,11 +2926,11 @@
    "party": [
     {
      "national": 20,
-     "level": 32
+     "level": 24
     },
     {
      "national": 42,
-     "level": 32
+     "level": 24
     }
    ],
    "intro": "Race you through the gorge, but first a battle!",
@@ -2957,11 +2957,11 @@
    "party": [
     {
      "national": 231,
-     "level": 32
+     "level": 24
     },
     {
      "national": 216,
-     "level": 32
+     "level": 24
     }
    ],
    "intro": "My Teddiursa lost its honey. Maybe you took it!",
@@ -2987,11 +2987,11 @@
    "party": [
     {
      "national": 179,
-     "level": 30
+     "level": 20
     },
     {
      "national": 180,
-     "level": 32
+     "level": 24
     }
    ],
    "intro": "I walked up from the paddies to stretch my legs. You'll do for the rest.",
@@ -3017,11 +3017,11 @@
    "party": [
     {
      "national": 178,
-     "level": 33
+     "level": 26
     },
     {
      "national": 203,
-     "level": 33
+     "level": 26
     }
    ],
    "intro": "I felt you coming three steps ago. Shall we?",

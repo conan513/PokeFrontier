@@ -226,8 +226,8 @@
    "species": [
     {
      "national": 50,
-     "min": 20,
-     "max": 23
+     "min": 3,
+     "max": 8
     }
    ],
    "at": [39, 22.2]
@@ -238,8 +238,8 @@
    "species": [
     {
      "national": 206,
-     "min": 21,
-     "max": 24
+     "min": 5,
+     "max": 10
     }
    ],
    "at": [25.1, 27.9]
@@ -307,13 +307,13 @@
    "species": [
     {
      "national": 50,
-     "min": 20,
-     "max": 23
+     "min": 3,
+     "max": 8
     },
     {
      "national": 206,
-     "min": 21,
-     "max": 24
+     "min": 5,
+     "max": 10
     }
    ]
   },

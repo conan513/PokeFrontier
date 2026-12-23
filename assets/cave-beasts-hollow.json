@@ -12,36 +12,36 @@
    "cave": [
     {
      "national": 228,
-     "min": 38,
-     "max": 42
+     "min": 34,
+     "max": 41
     },
     {
      "national": 58,
-     "min": 38,
-     "max": 41,
+     "min": 34,
+     "max": 40,
      "rare": 0
     },
     {
      "national": 179,
-     "min": 38,
-     "max": 41
+     "min": 34,
+     "max": 40
     },
     {
      "national": 239,
-     "min": 38,
-     "max": 42,
+     "min": 34,
+     "max": 41,
      "rare": 1
     },
     {
      "national": 240,
-     "min": 39,
-     "max": 42,
+     "min": 36,
+     "max": 41,
      "rare": 1
     },
     {
      "national": 60,
-     "min": 38,
-     "max": 41
+     "min": 34,
+     "max": 40
     }
    ]
   }
@@ -1313,13 +1313,13 @@
    "species": [
     {
      "national": 228,
-     "min": 38,
-     "max": 41
+     "min": 34,
+     "max": 40
     },
     {
      "national": 58,
-     "min": 38,
-     "max": 41,
+     "min": 34,
+     "max": 40,
      "rare": 0
     }
    ],
@@ -1331,13 +1331,13 @@
    "species": [
     {
      "national": 60,
-     "min": 38,
-     "max": 41
+     "min": 34,
+     "max": 40
     },
     {
      "national": 179,
-     "min": 38,
-     "max": 41
+     "min": 34,
+     "max": 40
     }
    ],
    "at": [82.4, 112.5]
@@ -1348,14 +1348,14 @@
    "species": [
     {
      "national": 240,
-     "min": 39,
-     "max": 42,
+     "min": 36,
+     "max": 41,
      "rare": 1
     },
     {
      "national": 239,
-     "min": 39,
-     "max": 42,
+     "min": 36,
+     "max": 41,
      "rare": 1
     }
    ],
@@ -1367,7 +1367,7 @@
    "species": [
     {
      "national": 229,
-     "min": 42,
+     "min": 41,
      "max": 46
     },
     {

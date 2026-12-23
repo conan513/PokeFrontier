@@ -1,0 +1,1096 @@
+{
+ "about": "People of the orre-eclo region (content/world/orre-eclo.json): Snagem lookouts and grunts on the canyon road to their Hideout, and a treasure hunter at the Pyramid. Format: docs/content/townsfolk.md.",
+ "spots": {
+  "hideout-door": [
+   718,
+   621
+  ],
+  "rook-post": [
+   700.5,
+   630.5
+  ],
+  "jessa-post": [
+   736.5,
+   632.5
+  ],
+  "pyramid-door": [
+   314,
+   238.5
+  ],
+  "pyr-west": [
+   300.5,
+   250.5
+  ],
+  "pyr-east": [
+   330.5,
+   256.5
+  ]
+ },
+ "people": [
+  {
+   "name": "Snagem Grunt Vane",
+   "id": "orre-eclo-snagem-vane",
+   "look": "man-suit-blond",
+   "home": [
+    705.5,
+    672.5
+   ],
+   "day": [
+    {
+     "at": 0,
+     "to": [
+      705.5,
+      672.5
+     ],
+     "roam": 2
+    }
+   ],
+   "talk": [
+    "This road goes one place: the Hideout. You lost, or looking for work?",
+    "The boss pays for a good snag. Bring one in and you'll see."
+   ]
+  },
+  {
+   "name": "Snagem Lookout Rook",
+   "id": "orre-eclo-snagem-rook",
+   "look": "man-orange-jacket",
+   "home": "hideout-door",
+   "day": [
+    {
+     "at": 5,
+     "to": "rook-post",
+     "roam": 2
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[!] Hold it. Nobody walks up to the Hideout without me seeing them. …Go on, then. I’ve seen you.",
+    "Got something to sell? The fence inside takes anything you carry. Less than a depot pays, but he asks no questions."
+   ],
+   "say": [
+    "I see you.",
+    "Keep walking."
+   ],
+   "emotes": [
+    "alert",
+    "anger"
+   ]
+  },
+  {
+   "name": "Snagem Lookout Jessa",
+   "id": "orre-eclo-snagem-jessa",
+   "look": "woman-grey-orange",
+   "home": "hideout-door",
+   "day": [
+    {
+     "at": 12,
+     "to": "jessa-post",
+     "roam": 2
+    },
+    {
+     "at": 23,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Caravans, Hunters, Lab trucks. I count everything that comes up this canyon and tell the fence.",
+    "[question] You’re not a Hunter, are you? Beating Hunters is how you get noticed at the Hideout, you know."
+   ],
+   "say": [
+    "Who goes there?",
+    "Hm."
+   ],
+   "emotes": [
+    "question",
+    "alert"
+   ]
+  },
+  {
+   "name": "Treasure hunter Harlan",
+   "id": "orre-eclo-hunter-harlan",
+   "look": "explorer",
+   "home": "pyramid-door",
+   "day": [
+    {
+     "at": 7,
+     "to": "pyr-west",
+     "roam": 4
+    },
+    {
+     "at": 13,
+     "to": "pyr-east",
+     "roam": 4
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[idea] There’s a trader at the Pyramid’s door who buys instruments and machine parts, and asks nothing about them. Who’s building in there?",
+    "[sweat] I’ve walked round this pyramid forty times looking for a second door. If you find one, I’ll split whatever’s behind it."
+   ],
+   "say": [
+    "Treasure… somewhere…",
+    "Hm, a seam?"
+   ],
+   "emotes": [
+    "idea",
+    "question"
+   ]
+  }
+ ],
+ "trainers": [
+  {
+   "class": "Snagem Grunt",
+   "name": "Moss",
+   "look": "man-orange-jacket",
+   "tint": 0,
+   "at": [
+    722.5,
+    690.5
+   ],
+   "face": "s",
+   "range": 3,
+   "music": "boy",
+   "field": 2,
+   "party": [
+    {
+     "national": 28,
+     "level": 51
+    },
+    {
+     "national": 297,
+     "level": 52
+    }
+   ],
+   "intro": "The Hideout’s up there. You’re not getting near it without a battle.",
+   "lose": "Ow. Go on, then. Knock first.",
+   "after": [
+    "Mind the gate when you get there. It bites."
+   ],
+   "id": "orre-eclo.snagem.moss"
+  },
+  {
+   "class": "Snagem Grunt",
+   "name": "Torq",
+   "look": "man-suit-blond",
+   "tint": 0,
+   "at": [
+    716.5,
+    660.5
+   ],
+   "face": "s",
+   "range": 3,
+   "music": "boy",
+   "field": 2,
+   "party": [
+    {
+     "national": 342,
+     "level": 52
+    },
+    {
+     "national": 319,
+     "level": 51
+    }
+   ],
+   "intro": "Snagem’s front door. I’m the doorman. Battle!",
+   "lose": "Doorman’s off duty now, I guess.",
+   "after": [
+    "The boss says anyone who gets this far is either brave or lost."
+   ],
+   "id": "orre-eclo.snagem.torq"
+  },
+  {
+   "class": "Snagem Grunt",
+   "name": "Flint",
+   "look": "man-orange-jacket",
+   "tint": 0,
+   "at": [
+    694.5,
+    791.5
+   ],
+   "face": "e",
+   "range": 4,
+   "music": "boy",
+   "field": 2,
+   "party": [
+    {
+     "national": 332,
+     "level": 53
+    },
+    {
+     "national": 275,
+     "level": 53
+    },
+    {
+     "national": 262,
+     "level": 52
+    }
+   ],
+   "intro": "Anyone who comes up this canyon answers to Snagem. Battle me!",
+   "lose": "[sweat] Okay, okay. You can answer to the boss.",
+   "after": [
+    "The Hideout’s at the top of the canyon. Nobody comes up here by accident."
+   ],
+   "id": "orre-eclo.snagem.flint"
+  },
+  {
+   "class": "Snagem Grunts",
+   "name": "Zale and Tarn",
+   "look": "man-orange-jacket",
+   "partner": "man-suit-blond",
+   "tint": 0,
+   "at": [
+    37.5,
+    174.5
+   ],
+   "face": "s",
+   "range": 4,
+   "music": "boy",
+   "field": 2,
+   "weekly": true,
+   "patrol": true,
+   "party": [
+    {
+     "national": 332,
+     "level": 46
+    },
+    {
+     "national": 262,
+     "level": 48
+    },
+    {
+     "national": 335,
+     "level": 45
+    },
+    {
+     "national": 342,
+     "level": 47
+    }
+   ],
+   "intro": "Nobody walks the canyon without paying the toll.",
+   "lose": "Fine, fine! Keep your junk!",
+   "after": [
+    "This stretch is ours. Walk it again and we will be waiting."
+   ],
+   "day": [
+    {
+     "at": 0,
+     "to": [
+      189,
+      225.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 0.5,
+     "to": [
+      113,
+      200
+     ],
+     "roam": 2
+    },
+    {
+     "at": 1,
+     "to": [
+      37.5,
+      174.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 1.5,
+     "to": [
+      113,
+      200
+     ],
+     "roam": 2
+    },
+    {
+     "at": 2,
+     "to": [
+      189,
+      225.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 2.5,
+     "to": [
+      264,
+      253.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 3,
+     "to": [
+      336,
+      288
+     ],
+     "roam": 2
+    },
+    {
+     "at": 3.5,
+     "to": [
+      401,
+      334
+     ],
+     "roam": 2
+    },
+    {
+     "at": 4,
+     "to": [
+      460,
+      388.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 4.5,
+     "to": [
+      516,
+      445.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 5,
+     "to": [
+      566.5,
+      507.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 5.5,
+     "to": [
+      516,
+      445.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 6,
+     "to": [
+      460,
+      388.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 6.5,
+     "to": [
+      401,
+      334
+     ],
+     "roam": 2
+    },
+    {
+     "at": 7,
+     "to": [
+      336,
+      288
+     ],
+     "roam": 2
+    },
+    {
+     "at": 7.5,
+     "to": [
+      264,
+      253.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 8,
+     "to": [
+      189,
+      225.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 8.5,
+     "to": [
+      113,
+      200
+     ],
+     "roam": 2
+    },
+    {
+     "at": 9,
+     "to": [
+      37.5,
+      174.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 9.5,
+     "to": [
+      113,
+      200
+     ],
+     "roam": 2
+    },
+    {
+     "at": 10,
+     "to": [
+      189,
+      225.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 10.5,
+     "to": [
+      264,
+      253.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 11,
+     "to": [
+      336,
+      288
+     ],
+     "roam": 2
+    },
+    {
+     "at": 11.5,
+     "to": [
+      401,
+      334
+     ],
+     "roam": 2
+    },
+    {
+     "at": 12,
+     "to": [
+      460,
+      388.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 12.5,
+     "to": [
+      516,
+      445.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 13,
+     "to": [
+      566.5,
+      507.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 13.5,
+     "to": [
+      516,
+      445.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 14,
+     "to": [
+      460,
+      388.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 14.5,
+     "to": [
+      401,
+      334
+     ],
+     "roam": 2
+    },
+    {
+     "at": 15,
+     "to": [
+      336,
+      288
+     ],
+     "roam": 2
+    },
+    {
+     "at": 15.5,
+     "to": [
+      264,
+      253.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 16,
+     "to": [
+      189,
+      225.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 16.5,
+     "to": [
+      113,
+      200
+     ],
+     "roam": 2
+    },
+    {
+     "at": 17,
+     "to": [
+      37.5,
+      174.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 17.5,
+     "to": [
+      113,
+      200
+     ],
+     "roam": 2
+    },
+    {
+     "at": 18,
+     "to": [
+      189,
+      225.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 18.5,
+     "to": [
+      264,
+      253.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 19,
+     "to": [
+      336,
+      288
+     ],
+     "roam": 2
+    },
+    {
+     "at": 19.5,
+     "to": [
+      401,
+      334
+     ],
+     "roam": 2
+    },
+    {
+     "at": 20,
+     "to": [
+      460,
+      388.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 20.5,
+     "to": [
+      516,
+      445.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 21,
+     "to": [
+      566.5,
+      507.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 21.5,
+     "to": [
+      516,
+      445.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 22,
+     "to": [
+      460,
+      388.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 22.5,
+     "to": [
+      401,
+      334
+     ],
+     "roam": 2
+    },
+    {
+     "at": 23,
+     "to": [
+      336,
+      288
+     ],
+     "roam": 2
+    },
+    {
+     "at": 23.5,
+     "to": [
+      264,
+      253.5
+     ],
+     "roam": 2
+    }
+   ],
+   "id": "orre-eclo.patrol.0"
+  },
+  {
+   "class": "Snagem Grunts",
+   "name": "Delle and Pike",
+   "look": "man-orange-jacket",
+   "partner": "man-suit-blond",
+   "tint": 0,
+   "at": [
+    498,
+    992
+   ],
+   "face": "s",
+   "range": 4,
+   "music": "boy",
+   "field": 2,
+   "weekly": true,
+   "patrol": true,
+   "party": [
+    {
+     "national": 331,
+     "level": 46
+    },
+    {
+     "national": 319,
+     "level": 48
+    },
+    {
+     "national": 336,
+     "level": 45
+    },
+    {
+     "national": 297,
+     "level": 47
+    }
+   ],
+   "intro": "Nobody walks the canyon without paying the toll.",
+   "lose": "The boss is not going to like this.",
+   "after": [
+    "This stretch is ours. Walk it again and we will be waiting."
+   ],
+   "day": [
+    {
+     "at": 0,
+     "to": [
+      712,
+      767
+     ],
+     "roam": 2
+    },
+    {
+     "at": 0.5,
+     "to": [
+      653,
+      819
+     ],
+     "roam": 2
+    },
+    {
+     "at": 1,
+     "to": [
+      584.5,
+      860.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 1.5,
+     "to": [
+      532.5,
+      920
+     ],
+     "roam": 2
+    },
+    {
+     "at": 2,
+     "to": [
+      498,
+      992
+     ],
+     "roam": 2
+    },
+    {
+     "at": 2.5,
+     "to": [
+      532.5,
+      920
+     ],
+     "roam": 2
+    },
+    {
+     "at": 3,
+     "to": [
+      584.5,
+      860.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 3.5,
+     "to": [
+      653,
+      819
+     ],
+     "roam": 2
+    },
+    {
+     "at": 4,
+     "to": [
+      712,
+      767
+     ],
+     "roam": 2
+    },
+    {
+     "at": 4.5,
+     "to": [
+      653,
+      819
+     ],
+     "roam": 2
+    },
+    {
+     "at": 5,
+     "to": [
+      584.5,
+      860.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 5.5,
+     "to": [
+      532.5,
+      920
+     ],
+     "roam": 2
+    },
+    {
+     "at": 6,
+     "to": [
+      498,
+      992
+     ],
+     "roam": 2
+    },
+    {
+     "at": 6.5,
+     "to": [
+      532.5,
+      920
+     ],
+     "roam": 2
+    },
+    {
+     "at": 7,
+     "to": [
+      584.5,
+      860.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 7.5,
+     "to": [
+      653,
+      819
+     ],
+     "roam": 2
+    },
+    {
+     "at": 8,
+     "to": [
+      712,
+      767
+     ],
+     "roam": 2
+    },
+    {
+     "at": 8.5,
+     "to": [
+      653,
+      819
+     ],
+     "roam": 2
+    },
+    {
+     "at": 9,
+     "to": [
+      584.5,
+      860.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 9.5,
+     "to": [
+      532.5,
+      920
+     ],
+     "roam": 2
+    },
+    {
+     "at": 10,
+     "to": [
+      498,
+      992
+     ],
+     "roam": 2
+    },
+    {
+     "at": 10.5,
+     "to": [
+      532.5,
+      920
+     ],
+     "roam": 2
+    },
+    {
+     "at": 11,
+     "to": [
+      584.5,
+      860.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 11.5,
+     "to": [
+      653,
+      819
+     ],
+     "roam": 2
+    },
+    {
+     "at": 12,
+     "to": [
+      712,
+      767
+     ],
+     "roam": 2
+    },
+    {
+     "at": 12.5,
+     "to": [
+      653,
+      819
+     ],
+     "roam": 2
+    },
+    {
+     "at": 13,
+     "to": [
+      584.5,
+      860.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 13.5,
+     "to": [
+      532.5,
+      920
+     ],
+     "roam": 2
+    },
+    {
+     "at": 14,
+     "to": [
+      498,
+      992
+     ],
+     "roam": 2
+    },
+    {
+     "at": 14.5,
+     "to": [
+      532.5,
+      920
+     ],
+     "roam": 2
+    },
+    {
+     "at": 15,
+     "to": [
+      584.5,
+      860.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 15.5,
+     "to": [
+      653,
+      819
+     ],
+     "roam": 2
+    },
+    {
+     "at": 16,
+     "to": [
+      712,
+      767
+     ],
+     "roam": 2
+    },
+    {
+     "at": 16.5,
+     "to": [
+      653,
+      819
+     ],
+     "roam": 2
+    },
+    {
+     "at": 17,
+     "to": [
+      584.5,
+      860.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 17.5,
+     "to": [
+      532.5,
+      920
+     ],
+     "roam": 2
+    },
+    {
+     "at": 18,
+     "to": [
+      498,
+      992
+     ],
+     "roam": 2
+    },
+    {
+     "at": 18.5,
+     "to": [
+      532.5,
+      920
+     ],
+     "roam": 2
+    },
+    {
+     "at": 19,
+     "to": [
+      584.5,
+      860.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 19.5,
+     "to": [
+      653,
+      819
+     ],
+     "roam": 2
+    },
+    {
+     "at": 20,
+     "to": [
+      712,
+      767
+     ],
+     "roam": 2
+    },
+    {
+     "at": 20.5,
+     "to": [
+      653,
+      819
+     ],
+     "roam": 2
+    },
+    {
+     "at": 21,
+     "to": [
+      584.5,
+      860.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 21.5,
+     "to": [
+      532.5,
+      920
+     ],
+     "roam": 2
+    },
+    {
+     "at": 22,
+     "to": [
+      498,
+      992
+     ],
+     "roam": 2
+    },
+    {
+     "at": 22.5,
+     "to": [
+      532.5,
+      920
+     ],
+     "roam": 2
+    },
+    {
+     "at": 23,
+     "to": [
+      584.5,
+      860.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 23.5,
+     "to": [
+      653,
+      819
+     ],
+     "roam": 2
+    }
+   ],
+   "id": "orre-eclo.patrol.1"
+  }
+ ]
+}

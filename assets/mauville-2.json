@@ -2093,11 +2093,11 @@
    "party": [
     {
      "national": 315,
-     "level": 27
+     "level": 15
     },
     {
      "national": 43,
-     "level": 26
+     "level": 14
     }
    ],
    "intro": "Are you here for the flowers too? My Roselia says the flowers are hers.",
@@ -2119,11 +2119,11 @@
    "party": [
     {
      "national": 313,
-     "level": 28
+     "level": 17
     },
     {
      "national": 314,
-     "level": 28
+     "level": 17
     }
    ],
    "intro": "I'm catching fireflies for the festival! You can be a firefly too!",
@@ -2145,11 +2145,11 @@
    "party": [
     {
      "national": 263,
-     "level": 26
+     "level": 14
     },
     {
      "national": 264,
-     "level": 28
+     "level": 17
     }
    ],
    "intro": "Sandwiches on the beach, and a battle for dessert!",
@@ -2171,11 +2171,11 @@
    "party": [
     {
      "national": 278,
-     "level": 27
+     "level": 15
     },
     {
      "national": 279,
-     "level": 29
+     "level": 18
     }
    ],
    "intro": "Out here on the bars, it's just me and the gulls. And now you.",
@@ -2197,11 +2197,11 @@
    "party": [
     {
      "national": 309,
-     "level": 28
+     "level": 17
     },
     {
      "national": 311,
-     "level": 29
+     "level": 18
     }
    ],
    "intro": "Running Route 110 end to end! Slateport and back before lunch!",
@@ -2223,11 +2223,11 @@
    "party": [
     {
      "national": 316,
-     "level": 29
+     "level": 18
     },
     {
      "national": 88,
-     "level": 29
+     "level": 18
     }
    ],
    "intro": "Got kicked off the deck for doing wheelies. Now I do wheelies down here.",
@@ -2249,11 +2249,11 @@
    "party": [
     {
      "national": 72,
-     "level": 29
+     "level": 18
     },
     {
      "national": 318,
-     "level": 30
+     "level": 20
     }
    ],
    "intro": "The water off the jetty bites back. Want to see?",
@@ -2275,11 +2275,11 @@
    "party": [
     {
      "national": 310,
-     "level": 32
+     "level": 22
     },
     {
      "national": 352,
-     "level": 31
+     "level": 21
     }
    ],
    "intro": "I patrol the bluffs. Something with a red stripe has been following me. It's my Kecleon. I hope.",
@@ -2301,11 +2301,11 @@
    "party": [
     {
      "national": 318,
-     "level": 31
+     "level": 21
     },
     {
      "national": 319,
-     "level": 32
+     "level": 22
     }
    ],
    "intro": "Hooked a Sharpedo once. It hooked me back.",
@@ -2327,15 +2327,15 @@
    "party": [
     {
      "national": 343,
-     "level": 31
+     "level": 21
     },
     {
      "national": 74,
-     "level": 31
+     "level": 21
     },
     {
      "national": 27,
-     "level": 32
+     "level": 22
     }
    ],
    "intro": "Sand in my boots, sand in my lunch, and a battle in my future!",
@@ -2357,11 +2357,11 @@
    "party": [
     {
      "national": 343,
-     "level": 32
+     "level": 22
     },
     {
      "national": 328,
-     "level": 33
+     "level": 24
     }
    ],
    "intro": "The Baltoy round here spin toward something buried. I intend to find it!",
@@ -2383,11 +2383,11 @@
    "party": [
     {
      "national": 277,
-     "level": 31
+     "level": 21
     },
     {
      "national": 264,
-     "level": 31
+     "level": 21
     }
    ],
    "intro": "Welcome to the Winstrate house! First, a drink. Second, a battle. I'm Victor, and I'm second.",
@@ -2410,11 +2410,11 @@
    "party": [
     {
      "national": 315,
-     "level": 32
+     "level": 22
     },
     {
      "national": 323,
-     "level": 33
+     "level": 24
     }
    ],
    "intro": "Victor lost? Then it's my turn, and Camerupt has been waiting all morning.",
@@ -2437,15 +2437,15 @@
    "party": [
     {
      "national": 184,
-     "level": 31
+     "level": 21
     },
     {
      "national": 286,
-     "level": 32
+     "level": 22
     },
     {
      "national": 322,
-     "level": 31
+     "level": 21
     }
    ],
    "intro": "Mum and Dad lost?! Okay. Okay. Grandma's watching, so I have to win.",
@@ -2468,11 +2468,11 @@
    "party": [
     {
      "national": 315,
-     "level": 27
+     "level": 15
     },
     {
      "national": 43,
-     "level": 28
+     "level": 17
     }
    ],
    "intro": "Can you smell that? Route 117's flowers are at their best today. My Roselia agrees.",
@@ -2494,11 +2494,11 @@
    "party": [
     {
      "national": 313,
-     "level": 27
+     "level": 15
     },
     {
      "national": 290,
-     "level": 26
+     "level": 14
     }
    ],
    "intro": "I'm waiting for the Festival of Lights! Until then I'm battling everyone!",
@@ -2520,11 +2520,11 @@
    "party": [
     {
      "national": 309,
-     "level": 28
+     "level": 17
     },
     {
      "national": 81,
-     "level": 29
+     "level": 18
     }
    ],
    "intro": "Feel that buzz? That's my amp, my Electrike and my Magnemite all at once!",
@@ -2546,11 +2546,11 @@
    "party": [
     {
      "national": 311,
-     "level": 28
+     "level": 17
     },
     {
      "national": 312,
-     "level": 28
+     "level": 17
     }
    ],
    "intro": "My Plusle and Minun cheer me through every lap. Now they'll cheer me through you!",
@@ -2572,11 +2572,11 @@
    "party": [
     {
      "national": 318,
-     "level": 30
+     "level": 20
     },
     {
      "national": 129,
-     "level": 31
+     "level": 21
     }
    ],
    "intro": "The channel's full of Carvanha today. So is my line!",
@@ -2598,11 +2598,11 @@
    "party": [
     {
      "national": 263,
-     "level": 26
+     "level": 14
     },
     {
      "national": 278,
-     "level": 27
+     "level": 15
     }
    ],
    "intro": "I packed a picnic and a battle! You get the battle part!",

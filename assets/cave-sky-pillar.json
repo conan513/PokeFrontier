@@ -681,8 +681,8 @@
    "species": [
     {
      "national": 334,
-     "min": 46,
-     "max": 48
+     "min": 42,
+     "max": 45
     }
    ]
   },
@@ -696,13 +696,13 @@
    "species": [
     {
      "national": 354,
-     "min": 45,
-     "max": 47
+     "min": 40,
+     "max": 43
     },
     {
      "national": 353,
-     "min": 44,
-     "max": 45
+     "min": 39,
+     "max": 40
     }
    ]
   }
@@ -766,24 +766,24 @@
    "cave": [
     {
      "national": 42,
-     "min": 44,
-     "max": 46
+     "min": 39,
+     "max": 42
     },
     {
      "national": 302,
-     "min": 44,
-     "max": 46,
+     "min": 39,
+     "max": 42,
      "rare": 0
     },
     {
      "national": 344,
-     "min": 45,
-     "max": 47
+     "min": 40,
+     "max": 43
     },
     {
      "national": 354,
-     "min": 45,
-     "max": 47
+     "min": 40,
+     "max": 43
     }
    ]
   }

@@ -1894,11 +1894,11 @@
    "party": [
     {
      "national": 309,
-     "level": 27
+     "level": 15
     },
     {
      "national": 310,
-     "level": 30
+     "level": 20
     }
    ],
    "intro": "I'm on my ninth lap of Route 110. Let's call this lap ten!",
@@ -1920,15 +1920,15 @@
    "party": [
     {
      "national": 63,
-     "level": 27
+     "level": 15
     },
     {
      "national": 177,
-     "level": 28
+     "level": 17
     },
     {
      "national": 280,
-     "level": 27
+     "level": 15
     }
    ],
    "intro": "I saw you coming before you left Mauville.",
@@ -1950,15 +1950,15 @@
    "party": [
     {
      "national": 270,
-     "level": 27
+     "level": 15
     },
     {
      "national": 271,
-     "level": 29
+     "level": 18
     },
     {
      "national": 129,
-     "level": 26
+     "level": 14
     }
    ],
    "intro": "Shh! The Lotad are biting! ...Fine, a quick battle.",
@@ -1980,11 +1980,11 @@
    "party": [
     {
      "national": 311,
-     "level": 28
+     "level": 17
     },
     {
      "national": 312,
-     "level": 28
+     "level": 17
     }
    ],
    "intro": "Aren't my Plusle and Minun just perfect together?",
@@ -2006,11 +2006,11 @@
    "party": [
     {
      "national": 74,
-     "level": 28
+     "level": 17
     },
     {
      "national": 299,
-     "level": 30
+     "level": 20
     }
    ],
    "intro": "The bluff road is steep. My Nosepass always points up it.",
@@ -2032,15 +2032,15 @@
    "party": [
     {
      "national": 276,
-     "level": 28
+     "level": 17
     },
     {
      "national": 333,
-     "level": 29
+     "level": 18
     },
     {
      "national": 279,
-     "level": 30
+     "level": 20
     }
    ],
    "intro": "The wind on the crest is perfect for flying!",
@@ -2062,15 +2062,15 @@
    "party": [
     {
      "national": 315,
-     "level": 30
+     "level": 20
     },
     {
      "national": 284,
-     "level": 31
+     "level": 21
     },
     {
      "national": 330,
-     "level": 32
+     "level": 22
     }
    ],
    "intro": "A battle? Fine. Roselia could use the practice, even if you can't give it much.",
@@ -2092,11 +2092,11 @@
    "party": [
     {
      "national": 183,
-     "level": 25
+     "level": 13
     },
     {
      "national": 298,
-     "level": 24
+     "level": 11
     }
    ],
    "intro": "My inner tube says I'm a champion!",
@@ -2118,11 +2118,11 @@
    "party": [
     {
      "national": 116,
-     "level": 26
+     "level": 14
     },
     {
      "national": 278,
-     "level": 26
+     "level": 14
     }
    ],
    "intro": "Splash attack!",
@@ -2144,11 +2144,11 @@
    "party": [
     {
      "national": 296,
-     "level": 29
+     "level": 18
     },
     {
      "national": 278,
-     "level": 29
+     "level": 18
     }
    ],
    "intro": "Every sailor on this pier battles. It's the law of the sea!",
@@ -2170,15 +2170,15 @@
    "party": [
     {
      "national": 72,
-     "level": 28
+     "level": 17
     },
     {
      "national": 278,
-     "level": 28
+     "level": 17
     },
     {
      "national": 318,
-     "level": 29
+     "level": 18
     }
    ],
    "intro": "The sand bars are my training ground!",
@@ -2200,11 +2200,11 @@
    "party": [
     {
      "national": 118,
-     "level": 29
+     "level": 18
     },
     {
      "national": 320,
-     "level": 30
+     "level": 20
     }
    ],
    "intro": "Don't go near the wreck. Battle me instead!",
@@ -2226,11 +2226,11 @@
    "party": [
     {
      "national": 341,
-     "level": 29
+     "level": 18
     },
     {
      "national": 73,
-     "level": 30
+     "level": 20
     }
    ],
    "intro": "Corphish everywhere on this beach! I'll show you mine!",
@@ -2252,11 +2252,11 @@
    "party": [
     {
      "national": 116,
-     "level": 30
+     "level": 20
     },
     {
      "national": 319,
-     "level": 31
+     "level": 21
     }
    ],
    "intro": "These currents could carry you to Pacifidlog!",
@@ -2278,11 +2278,11 @@
    "party": [
     {
      "national": 309,
-     "level": 27
+     "level": 15
     },
     {
      "national": 261,
-     "level": 28
+     "level": 17
     }
    ],
    "intro": "I'm training for the Mauville Gym! Wattson won't know what hit him!",
@@ -2304,11 +2304,11 @@
    "party": [
     {
      "national": 309,
-     "level": 28
+     "level": 17
     },
     {
      "national": 316,
-     "level": 29
+     "level": 18
     }
    ],
    "intro": "I play by the cycling deck so the riders get a song going past. Battle me between verses!",
@@ -2330,11 +2330,11 @@
    "party": [
     {
      "national": 264,
-     "level": 29
+     "level": 18
     },
     {
      "national": 277,
-     "level": 30
+     "level": 20
     }
    ],
    "intro": "The bluffs are my patrol. Anyone walking them battles me first. Ranger's rules!",
@@ -2356,11 +2356,11 @@
    "party": [
     {
      "national": 276,
-     "level": 28
+     "level": 17
     },
     {
      "national": 277,
-     "level": 29
+     "level": 18
     }
    ],
    "intro": "My birds ride the wind off the bluffs like it's nothing. Can yours?",
@@ -2382,11 +2382,11 @@
    "party": [
     {
      "national": 183,
-     "level": 26
+     "level": 14
     },
     {
      "national": 278,
-     "level": 27
+     "level": 15
     }
    ],
    "intro": "I can float all the way to the sand bars! Battle me while I dry off!",
@@ -2408,11 +2408,11 @@
    "party": [
     {
      "national": 315,
-     "level": 28
+     "level": 17
     },
     {
      "national": 267,
-     "level": 29
+     "level": 18
     }
    ],
    "intro": "Mr. Big lets me walk his garden if I don't pick anything. Battling isn't picking!",

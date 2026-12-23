@@ -1938,8 +1938,6 @@
     "Dim again."
    ]
   },
-  {"name": "Jasmine", "id": "jasmine-lighthouse", "look": "jasmine", "home": [104.5, 324.5], "face": "s", "if": "quest.johto-lighthouse-light.medicine",
-   "talk": ["[sweat] I can't stay down long. Every time she coughs, I'm halfway up the stairs before I know it."], "say": ["Hold on, Amphy."], "day": [{"at": 0, "to": [104.5, 324.5], "face": "s"}]},
   {"name": "Jasmine", "id": "jasmine", "look": "jasmine", "home": [370.3, 497.5], "face": "s", "if": "quest.johto-lighthouse-light.return",
    "talk": ["[happy] The Gym opens again today. Amphy's light is steady, and so am I."], "say": ["Good morning."], "day": [{"at": 0, "to": [370.3, 497.5], "face": "s"}]},
   {"name": "Ranger Mio", "id": "olivine-ranger-mio", "look": {"body": "summer", "skin": "#f1d2bd", "hair": "#3a2c24", "outfit": "#c8462e", "trim": "#2f2f2f", "scarf": "#f2f2f2", "height": 0}, "home": [175.5, 424.5], "face": "n", "if": "quest.johto-lighthouse-light.ranger",
@@ -2160,11 +2158,11 @@
    "party": [
     {
      "national": 95,
-     "level": 31
+     "level": 22
     },
     {
      "national": 185,
-     "level": 32
+     "level": 24
     }
    ],
    "intro": "Everyone has to come through this gap. That means everyone has to battle me!",
@@ -2186,15 +2184,15 @@
    "party": [
     {
      "national": 179,
-     "level": 31
+     "level": 22
     },
     {
      "national": 187,
-     "level": 30
+     "level": 20
     },
     {
      "national": 165,
-     "level": 31
+     "level": 22
     }
    ],
    "intro": "Lunch can wait. Battle first!",
@@ -2216,11 +2214,11 @@
    "party": [
     {
      "national": 161,
-     "level": 30
+     "level": 20
     },
     {
      "national": 162,
-     "level": 33
+     "level": 26
     }
    ],
    "intro": "I help on the farm. My Furret herds the Miltank!",
@@ -2242,11 +2240,11 @@
    "party": [
     {
      "national": 223,
-     "level": 32
+     "level": 24
     },
     {
      "national": 222,
-     "level": 33
+     "level": 26
     }
    ],
    "intro": "The current here is gentle. My Pokémon aren't!",
@@ -2268,15 +2266,15 @@
    "party": [
     {
      "national": 17,
-     "level": 33
+     "level": 26
     },
     {
      "national": 163,
-     "level": 32
+     "level": 24
     },
     {
      "national": 164,
-     "level": 34
+     "level": 27
     }
    ],
    "intro": "My birds have flown this coast a thousand times. Have yours?",
@@ -2298,11 +2296,11 @@
    "party": [
     {
      "national": 226,
-     "level": 34
+     "level": 27
     },
     {
      "national": 211,
-     "level": 33
+     "level": 26
     }
    ],
    "intro": "The shoals go all the way to Cianwood. You'll have to get past me first!",
@@ -2324,11 +2322,11 @@
    "party": [
     {
      "national": 180,
-     "level": 34
+     "level": 27
     },
     {
      "national": 183,
-     "level": 33
+     "level": 26
     }
    ],
    "intro": "I come up here for the view. And to battle anyone who blocks it!",
@@ -2350,11 +2348,11 @@
    "party": [
     {
      "national": 21,
-     "level": 33
+     "level": 26
     },
     {
      "national": 22,
-     "level": 36
+     "level": 31
     }
    ],
    "intro": "The wind off the headland is perfect for flying. Let's go!",
@@ -2376,11 +2374,11 @@
    "party": [
     {
      "national": 67,
-     "level": 36
+     "level": 31
     },
     {
      "national": 237,
-     "level": 37
+     "level": 33
     }
    ],
    "intro": "Training for the Battle Tower. Climbing these stairs every day. You're my warm-up!",
@@ -2402,11 +2400,11 @@
    "party": [
     {
      "national": 216,
-     "level": 34
+     "level": 27
     },
     {
      "national": 217,
-     "level": 37
+     "level": 33
     }
    ],
    "intro": "My Ursaring and I camp at the foot of the tower. Want to see why?",
@@ -2428,15 +2426,15 @@
    "party": [
     {
      "national": 204,
-     "level": 32
+     "level": 24
     },
     {
      "national": 165,
-     "level": 31
+     "level": 22
     },
     {
      "national": 167,
-     "level": 32
+     "level": 24
     }
    ],
    "intro": "The trees in Arborville are full of Bug Pokémon. I caught them all!",
@@ -2458,11 +2456,11 @@
    "party": [
     {
      "national": 81,
-     "level": 34
+     "level": 27
     },
     {
      "national": 100,
-     "level": 34
+     "level": 27
     }
    ],
    "intro": "I'm surveying the bay road. You're in my measurements!",
@@ -2484,11 +2482,11 @@
    "party": [
     {
      "national": 95,
-     "level": 35
+     "level": 29
     },
     {
      "national": 75,
-     "level": 35
+     "level": 29
     }
    ],
    "intro": "The Iron Pit is my mountain. You'll have to go through me to reach the bottom!",
@@ -2514,11 +2512,11 @@
    "party": [
     {
      "national": 241,
-     "level": 32
+     "level": 24
     },
     {
      "national": 183,
-     "level": 31
+     "level": 22
     }
    ],
    "intro": "Fresh milk makes a Pokémon strong! That's what I think, anyway. Let's see!",
@@ -2544,11 +2542,11 @@
    "party": [
     {
      "national": 57,
-     "level": 35
+     "level": 29
     },
     {
      "national": 107,
-     "level": 36
+     "level": 31
     }
    ],
    "intro": "Hands, feet and a Pokémon at my side. Come on, trainer!",
@@ -2574,11 +2572,11 @@
    "party": [
     {
      "national": 72,
-     "level": 33
+     "level": 26
     },
     {
      "national": 211,
-     "level": 34
+     "level": 27
     }
    ],
    "intro": "The bay gives what it gives. You're not what I was after, but all right!",
@@ -2604,11 +2602,11 @@
    "party": [
     {
      "national": 28,
-     "level": 34
+     "level": 27
     },
     {
      "national": 111,
-     "level": 35
+     "level": 29
     }
    ],
    "intro": "I slept on the shore last night. My Pokémon are rested. I'm not!",
@@ -2634,11 +2632,11 @@
    "party": [
     {
      "national": 67,
-     "level": 34
+     "level": 27
     },
     {
      "national": 73,
-     "level": 35
+     "level": 29
     }
    ],
    "intro": "Land legs! Let's see if yours are any good!",
@@ -2664,11 +2662,11 @@
    "party": [
     {
      "national": 118,
-     "level": 32
+     "level": 24
     },
     {
      "national": 119,
-     "level": 34
+     "level": 27
     }
    ],
    "intro": "I'm in the water all day, so you're out of your depth!",
@@ -2694,11 +2692,11 @@
    "party": [
     {
      "national": 62,
-     "level": 34
+     "level": 27
     },
     {
      "national": 222,
-     "level": 33
+     "level": 26
     }
    ],
    "intro": "You smell like a landlubber. Fight me and prove me wrong!",
@@ -2719,6 +2717,22 @@
       "Ottilie keeps the lamp. I keep the stairs swept, which is the harder job, ask anyone who's carried a broom up them.",
       "The light is lit from dusk to dawn. Every ship on this coast steers by it."
      ]
+    },
+    {
+     "name": "Jasmine",
+     "id": "jasmine-lighthouse",
+     "look": "jasmine",
+     "floor": 5,
+     "at": [15, 17],
+     "face": "e",
+     "if": { "all": ["quest.johto-lighthouse-light.active"], "none": ["quest.johto-lighthouse-light.light", "quest.johto-lighthouse-light.return"] },
+     "talk": [
+      "[sweat] I'm not leaving her. Every time she coughs, the beam skips with her, and every ship out there feels it."
+     ],
+     "say": [
+      "Hold on, Amphy."
+     ],
+     "pet": { "national": 181, "level": 40 }
     }
    ]
   },

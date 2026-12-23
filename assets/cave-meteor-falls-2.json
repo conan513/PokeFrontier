@@ -17,11 +17,11 @@
    "party": [
     {
      "national": 333,
-     "level": 35
+     "level": 27
     },
     {
      "national": 334,
-     "level": 37
+     "level": 29
     }
    ],
    "intro": "Altaria and I came to hear the falls. Sing over it, Altaria, then let's battle!",
@@ -44,15 +44,15 @@
    "party": [
     {
      "national": 338,
-     "level": 36
+     "level": 28
     },
     {
      "national": 337,
-     "level": 36
+     "level": 28
     },
     {
      "national": 344,
-     "level": 37
+     "level": 29
     }
    ],
    "intro": "Sun and moon fell into this cave together. Can you hear them arguing? I come to listen.",
@@ -75,15 +75,15 @@
    "party": [
     {
      "national": 74,
-     "level": 35
+     "level": 27
     },
     {
      "national": 75,
-     "level": 36
+     "level": 28
     },
     {
      "national": 299,
-     "level": 36
+     "level": 28
     }
    ],
    "intro": "Rustboro's just outside! But first, a battle. Hikers' rules.",
@@ -106,11 +106,11 @@
    "party": [
     {
      "national": 371,
-     "level": 37
+     "level": 29
     },
     {
      "national": 334,
-     "level": 38
+     "level": 31
     }
    ],
    "intro": "[angry] You want the deep chamber? That's where dragons are raised. Prove you're worth a dragon's time!",

@@ -1744,6 +1744,62 @@
   "Indigo Stadium": {
    "residents": [
     {
+     "name": "League Tutor Rowena",
+     "look": "old-woman-purple",
+     "id": "league-vendor-tutor",
+     "one": true,
+     "at": [46, 34],
+     "talk": [
+      "I taught the League's challengers for thirty years. Now I teach anyone who has earned a place in a tournament."
+     ],
+     "say": [
+      "Every type has its tricks."
+     ],
+     "emotes": ["idea"]
+    },
+    {
+     "name": "Quartermaster Dalton",
+     "look": "man-brown-suit",
+     "id": "league-vendor-kit",
+     "one": true,
+     "at": [50, 54],
+     "talk": [
+      "I kept the League's stores in order for longer than I care to count. Mints, capsules, patches: all accounted for."
+     ],
+     "say": [
+      "Everything in its place."
+     ],
+     "emotes": ["!"]
+    },
+    {
+     "name": "League Breeder Maribel",
+     "look": "woman-apron",
+     "id": "league-vendor-breeder",
+     "one": true,
+     "at": [14, 46],
+     "talk": [
+      "[heart] The Elite Four's partners came from my nursery, once. I still raise the strongest lines there are."
+     ],
+     "say": [
+      "Eggs keep warm in here."
+     ],
+     "emotes": ["heart"]
+    },
+    {
+     "name": "Former Champion Thaddeus",
+     "look": "elder-cane",
+     "id": "league-vendor-champion",
+     "one": true,
+     "at": [14, 56],
+     "talk": [
+      "I held the title for a while, long ago. Now I keep a few good Pokémon for trainers who prove themselves in a tournament."
+     ],
+     "say": [
+      "A title is borrowed, never owned."
+     ],
+     "emotes": ["happy"]
+    },
+    {
      "name": "Registrar Mina",
      "look": "woman-blue-outfit",
      "id": "stadium-registrar",

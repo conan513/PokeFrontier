@@ -1684,11 +1684,11 @@
    "party": [
     {
      "national": 72,
-     "level": 46
+     "level": 42
     },
     {
      "national": 279,
-     "level": 47
+     "level": 43
     }
    ],
    "intro": "All the way from Pacifidlog without getting my hair wet. Well. Mostly.",
@@ -1711,11 +1711,11 @@
    "party": [
     {
      "national": 320,
-     "level": 47
+     "level": 43
     },
     {
      "national": 73,
-     "level": 48
+     "level": 45
     }
    ],
    "intro": "The reef behind me's full of Corsola. Get past me first.",
@@ -1738,15 +1738,15 @@
    "party": [
     {
      "national": 279,
-     "level": 48
+     "level": 45
     },
     {
      "national": 264,
-     "level": 47
+     "level": 43
     },
     {
      "national": 277,
-     "level": 48
+     "level": 45
     }
    ],
    "intro": "Swim, run, battle! The sandbars are the running part.",
@@ -1769,15 +1769,15 @@
    "party": [
     {
      "national": 129,
-     "level": 48
+     "level": 45
     },
     {
      "national": 320,
-     "level": 49
+     "level": 46
     },
     {
      "national": 319,
-     "level": 49
+     "level": 46
     }
    ],
    "intro": "Three routes meet at this cay, and the fish from all three swim past my line.",
@@ -1800,15 +1800,15 @@
    "party": [
     {
      "national": 67,
-     "level": 49
+     "level": 46
     },
     {
      "national": 279,
-     "level": 49
+     "level": 46
     },
     {
      "national": 320,
-     "level": 50
+     "level": 47
     }
    ],
    "intro": "My ship's in dry dock, so I'm wading. Don't laugh.",
@@ -1831,11 +1831,11 @@
    "party": [
     {
      "national": 73,
-     "level": 49
+     "level": 46
     },
     {
      "national": 319,
-     "level": 50
+     "level": 47
     }
    ],
    "intro": "East of here the shoals get lonely. Let's battle while there's company.",
@@ -1858,15 +1858,15 @@
    "party": [
     {
      "national": 277,
-     "level": 50
+     "level": 47
     },
     {
      "national": 279,
-     "level": 50
+     "level": 47
     },
     {
      "national": 227,
-     "level": 51
+     "level": 49
     }
    ],
    "intro": "The gulls nest on Spout Rock and I nest next to them.",
@@ -1889,11 +1889,11 @@
    "party": [
     {
      "national": 264,
-     "level": 50
+     "level": 47
     },
     {
      "national": 310,
-     "level": 51
+     "level": 49
     }
    ],
    "intro": "I time my laps by the whirlpools. They're fast today. So am I.",
@@ -1916,15 +1916,15 @@
    "party": [
     {
      "national": 171,
-     "level": 51
+     "level": 49
     },
     {
      "national": 121,
-     "level": 52
+     "level": 50
     },
     {
      "national": 370,
-     "level": 50
+     "level": 47
     }
    ],
    "intro": "The whirlpools pull at my ankles even out here. Battle me before they win.",
@@ -1947,11 +1947,11 @@
    "party": [
     {
      "national": 319,
-     "level": 51
+     "level": 49
     },
     {
      "national": 68,
-     "level": 52
+     "level": 50
     }
    ],
    "intro": "Heading for the Frontier? You'll have to get past the reef chain. And me.",
@@ -1974,15 +1974,15 @@
    "party": [
     {
      "national": 286,
-     "level": 53
+     "level": 51
     },
     {
      "national": 330,
-     "level": 53
+     "level": 51
     },
     {
      "national": 334,
-     "level": 52
+     "level": 50
     }
    ],
    "intro": "I came for the Frontier's opening. While I wait, I practise on new arrivals.",
@@ -2005,15 +2005,15 @@
    "party": [
     {
      "national": 282,
-     "level": 53
+     "level": 51
     },
     {
      "national": 308,
-     "level": 52
+     "level": 50
     },
     {
      "national": 310,
-     "level": 52
+     "level": 50
     }
    ],
    "intro": "The Factory makes you use rentals. I want one last battle with my own team first.",
@@ -2036,11 +2036,11 @@
    "party": [
     {
      "national": 297,
-     "level": 53
+     "level": 51
     },
     {
      "national": 68,
-     "level": 53
+     "level": 51
     }
    ],
    "intro": "Greta said I had good Body and no Mind. I'm working on the Mind. Battle me!",
@@ -2063,15 +2063,15 @@
    "party": [
     {
      "national": 344,
-     "level": 53
+     "level": 51
     },
     {
      "national": 178,
-     "level": 53
+     "level": 51
     },
     {
      "national": 326,
-     "level": 52
+     "level": 50
     }
    ],
    "intro": "The Pyramid hums at night. I came to listen. You came to battle. Fine.",
@@ -2093,11 +2093,11 @@
    "party": [
     {
      "national": 320,
-     "level": 48
+     "level": 45
     },
     {
      "national": 72,
-     "level": 48
+     "level": 45
     }
    ],
    "intro": "I'm swimming to the Battle Frontier! Practice battle on the way?",
@@ -2119,11 +2119,11 @@
    "party": [
     {
      "national": 222,
-     "level": 48
+     "level": 45
     },
     {
      "national": 370,
-     "level": 49
+     "level": 46
     }
    ],
    "intro": "The Frontier's banners show from here. One more battle and I'll swim in!",
@@ -2145,11 +2145,11 @@
    "party": [
     {
      "national": 116,
-     "level": 49
+     "level": 46
     },
     {
      "national": 117,
-     "level": 50
+     "level": 47
     }
    ],
    "intro": "I train in the shallows off the Frontier before every challenge. Today's challenge is you!",

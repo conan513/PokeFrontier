@@ -269,7 +269,7 @@
     ]
    ],
    "music": "gym",
-   "blurb": "Brock's Gym. The floor slides back on a field of pale rock heaped with boulders and sharp peaks: cover for anyone, footing for a Rock type."
+   "blurb": "Brock's Gym: a field of pale rock heaped with boulders and sharp peaks. Cover for anyone, footing for a Rock type."
   }
  ],
  "wild": {
@@ -303,9 +303,7 @@
   "queue": [
    69.5,
    79.5
-  ],
-  "lid": "proc:marble-ice"
- },
+  ], "reveal": false },
  "buildings": [
   {
    "x": 43,

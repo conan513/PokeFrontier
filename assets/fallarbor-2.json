@@ -1336,15 +1336,15 @@
    "party": [
     {
      "national": 278,
-     "level": 30
+     "level": 20
     },
     {
      "national": 129,
-     "level": 30
+     "level": 20
     },
     {
      "national": 72,
-     "level": 31
+     "level": 21
     }
    ],
    "intro": "Shh! You'll scare the... oh, they're gone. Well, now you have to battle me.",
@@ -1367,11 +1367,11 @@
    "party": [
     {
      "national": 333,
-     "level": 30
+     "level": 20
     },
     {
      "national": 39,
-     "level": 31
+     "level": 21
     }
    ],
    "intro": "My Jigglypuff sings and my Swablu hums along. Want to hear? Too late, battle!",
@@ -1394,11 +1394,11 @@
    "party": [
     {
      "national": 296,
-     "level": 31
+     "level": 21
     },
     {
      "national": 66,
-     "level": 32
+     "level": 22
     }
    ],
    "intro": "[angry] I run this beach every morning, sand in both shoes! Show me your strength!",
@@ -1421,11 +1421,11 @@
    "party": [
     {
      "national": 276,
-     "level": 31
+     "level": 21
     },
     {
      "national": 277,
-     "level": 32
+     "level": 22
     }
    ],
    "intro": "The wind off these bluffs is perfect for Swellow. Watch it dive!",
@@ -1448,11 +1448,11 @@
    "party": [
     {
      "national": 74,
-     "level": 32
+     "level": 22
     },
     {
      "national": 299,
-     "level": 33
+     "level": 24
     }
    ],
    "intro": "I came to see the Fossil Maniac's tunnel. He talked for three hours. Battle me so I can stretch my legs!",
@@ -1475,11 +1475,11 @@
    "party": [
     {
      "national": 274,
-     "level": 33
+     "level": 24
     },
     {
      "national": 333,
-     "level": 33
+     "level": 24
     }
    ],
    "intro": "I'm camping on the bluffs so I can hear the Swablu sing! Battle me while we wait!",
@@ -1502,15 +1502,15 @@
    "party": [
     {
      "national": 270,
-     "level": 33
+     "level": 24
     },
     {
      "national": 339,
-     "level": 33
+     "level": 24
     },
     {
      "national": 271,
-     "level": 34
+     "level": 25
     }
    ],
    "intro": "Careful! Half the lily pads here are Lotad. The other half are also Lotad. Fish with me!",
@@ -1534,11 +1534,11 @@
    "party": [
     {
      "national": 336,
-     "level": 34
+     "level": 25
     },
     {
      "national": 202,
-     "level": 34
+     "level": 25
     }
    ],
    "intro": "Prepare for trouble! Lucky ribbons, only five thousand each, guaranteed to win any contest! What, you're not buying? Then you're battling!",
@@ -1562,11 +1562,11 @@
    "party": [
     {
      "national": 331,
-     "level": 34
+     "level": 25
     },
     {
      "national": 110,
-     "level": 35
+     "level": 27
     }
    ],
    "intro": "And make it double! Every coordinator in Fallarbor needs a lucky ribbon, and we have a whole crate of them!",
@@ -1589,11 +1589,11 @@
    "party": [
     {
      "national": 336,
-     "level": 34
+     "level": 25
     },
     {
      "national": 271,
-     "level": 35
+     "level": 27
     }
    ],
    "intro": "Seviper are misunderstood! Look at those fangs. Aren't they lovely? Battle me and see!",
@@ -1616,11 +1616,11 @@
    "party": [
     {
      "national": 327,
-     "level": 34
+     "level": 25
     },
     {
      "national": 218,
-     "level": 35
+     "level": 27
     }
    ],
    "intro": "[!] You found me under the ash! Nobody finds me under the ash!",
@@ -1643,11 +1643,11 @@
    "party": [
     {
      "national": 327,
-     "level": 35
+     "level": 27
     },
     {
      "national": 351,
-     "level": 35
+     "level": 27
     }
    ],
    "intro": "A parasol in the ash is only sensible. A battle in the ash is only polite.",
@@ -1670,11 +1670,11 @@
    "party": [
     {
      "national": 343,
-     "level": 36
+     "level": 28
     },
     {
      "national": 344,
-     "level": 37
+     "level": 29
     }
    ],
    "intro": "These stones fell from the sky, and Baltoy sleep among them. Coincidence? I think not!",
@@ -1697,15 +1697,15 @@
    "party": [
     {
      "national": 337,
-     "level": 37
+     "level": 29
     },
     {
      "national": 338,
-     "level": 37
+     "level": 29
     },
     {
      "national": 358,
-     "level": 36
+     "level": 28
     }
    ],
    "intro": "The sun stone and the moon stone came here together. I saw you coming before either of them did.",
@@ -1727,11 +1727,11 @@
    "party": [
     {
      "national": 270,
-     "level": 32
+     "level": 22
     },
     {
      "national": 271,
-     "level": 33
+     "level": 24
     }
    ],
    "intro": "The Lotad on Route 114 float right up to my line. Then they float away. Battle?",
@@ -1753,11 +1753,11 @@
    "party": [
     {
      "national": 333,
-     "level": 32
+     "level": 22
     },
     {
      "national": 273,
-     "level": 31
+     "level": 21
     }
    ],
    "intro": "My Swablu sang all the way here from Fallarbor! Want to hear it battle?",
@@ -1779,11 +1779,11 @@
    "party": [
     {
      "national": 343,
-     "level": 34
+     "level": 25
     },
     {
      "national": 337,
-     "level": 35
+     "level": 27
     }
    ],
    "intro": "The meteorites up here hum if you listen. My Lunatone hums back. Battle us.",
@@ -1805,11 +1805,11 @@
    "party": [
     {
      "national": 333,
-     "level": 34
+     "level": 25
     },
     {
      "national": 334,
-     "level": 36
+     "level": 28
     }
    ],
    "intro": "Every Altaria starts as a fluffy little Swablu. Mine took years. Show me yours!",

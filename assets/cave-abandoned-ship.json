@@ -1185,13 +1185,13 @@
    "species": [
     {
      "national": 72,
-     "min": 26,
-     "max": 30
+     "min": 14,
+     "max": 20
     },
     {
      "national": 73,
-     "min": 30,
-     "max": 33
+     "min": 20,
+     "max": 24
     }
    ]
   },
@@ -1205,13 +1205,13 @@
    "species": [
     {
      "national": 353,
-     "min": 27,
-     "max": 30
+     "min": 15,
+     "max": 20
     },
     {
      "national": 355,
-     "min": 27,
-     "max": 30
+     "min": 15,
+     "max": 20
     }
    ]
   },
@@ -1225,8 +1225,8 @@
    "species": [
     {
      "national": 302,
-     "min": 28,
-     "max": 31,
+     "min": 17,
+     "max": 21,
      "rare": 0
     }
    ]
@@ -1241,8 +1241,8 @@
    "species": [
     {
      "national": 259,
-     "min": 28,
-     "max": 30,
+     "min": 17,
+     "max": 20,
      "tame": true
     }
    ]

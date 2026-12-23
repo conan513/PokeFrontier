@@ -263,14 +263,14 @@
    "species": [
     {
      "national": 132,
-     "min": 36,
-     "max": 38,
+     "min": 28,
+     "max": 31,
      "rare": 1
     },
     {
      "national": 294,
-     "min": 37,
-     "max": 38
+     "min": 29,
+     "max": 31
     }
    ]
   },
@@ -281,14 +281,14 @@
    "species": [
     {
      "national": 132,
-     "min": 36,
-     "max": 38,
+     "min": 28,
+     "max": 31,
      "rare": 1
     },
     {
      "national": 294,
-     "min": 37,
-     "max": 38
+     "min": 29,
+     "max": 31
     }
    ]
   },
@@ -298,14 +298,14 @@
    "species": [
     {
      "national": 132,
-     "min": 36,
-     "max": 38,
+     "min": 28,
+     "max": 31,
      "rare": 1
     },
     {
      "national": 294,
-     "min": 37,
-     "max": 38
+     "min": 29,
+     "max": 31
     }
    ],
    "at": [92, 36]
@@ -317,18 +317,18 @@
    "cave": [
     {
      "national": 293,
-     "min": 34,
-     "max": 36
+     "min": 25,
+     "max": 28
     },
     {
      "national": 294,
-     "min": 36,
-     "max": 38
+     "min": 28,
+     "max": 31
     },
     {
      "national": 132,
-     "min": 35,
-     "max": 38,
+     "min": 27,
+     "max": 31,
      "rare": 1
     }
    ]

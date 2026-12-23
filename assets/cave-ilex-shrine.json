@@ -2043,48 +2043,48 @@
    "species": [
     {
      "national": 187,
+     "min": 13,
+     "max": 19
+    },
+    {
+     "national": 191,
+     "min": 19,
+     "max": 22
+    },
+    {
+     "national": 43,
+     "min": 15,
+     "max": 19
+    },
+    {
+     "national": 46,
+     "min": 15,
+     "max": 19
+    },
+    {
+     "national": 285,
+     "min": 17,
+     "max": 20
+    },
+    {
+     "national": 273,
+     "min": 17,
+     "max": 20
+    },
+    {
+     "national": 182,
+     "min": 24,
+     "max": 29
+    },
+    {
+     "national": 286,
      "min": 26,
      "max": 29
     },
     {
-     "national": 191,
-     "min": 29,
-     "max": 31
-    },
-    {
-     "national": 43,
-     "min": 27,
-     "max": 29
-    },
-    {
-     "national": 46,
-     "min": 27,
-     "max": 29
-    },
-    {
-     "national": 285,
-     "min": 28,
-     "max": 30
-    },
-    {
-     "national": 273,
-     "min": 28,
-     "max": 30
-    },
-    {
-     "national": 182,
-     "min": 32,
-     "max": 35
-    },
-    {
-     "national": 286,
-     "min": 33,
-     "max": 35
-    },
-    {
      "national": 275,
-     "min": 33,
-     "max": 35
+     "min": 26,
+     "max": 29
     }
    ]
   },
@@ -2095,48 +2095,48 @@
    "species": [
     {
      "national": 187,
+     "min": 13,
+     "max": 19
+    },
+    {
+     "national": 191,
+     "min": 19,
+     "max": 22
+    },
+    {
+     "national": 43,
+     "min": 15,
+     "max": 19
+    },
+    {
+     "national": 46,
+     "min": 15,
+     "max": 19
+    },
+    {
+     "national": 285,
+     "min": 17,
+     "max": 20
+    },
+    {
+     "national": 273,
+     "min": 17,
+     "max": 20
+    },
+    {
+     "national": 182,
+     "min": 24,
+     "max": 29
+    },
+    {
+     "national": 286,
      "min": 26,
      "max": 29
     },
     {
-     "national": 191,
-     "min": 29,
-     "max": 31
-    },
-    {
-     "national": 43,
-     "min": 27,
-     "max": 29
-    },
-    {
-     "national": 46,
-     "min": 27,
-     "max": 29
-    },
-    {
-     "national": 285,
-     "min": 28,
-     "max": 30
-    },
-    {
-     "national": 273,
-     "min": 28,
-     "max": 30
-    },
-    {
-     "national": 182,
-     "min": 32,
-     "max": 35
-    },
-    {
-     "national": 286,
-     "min": 33,
-     "max": 35
-    },
-    {
      "national": 275,
-     "min": 33,
-     "max": 35
+     "min": 26,
+     "max": 29
     }
    ]
   },
@@ -2147,48 +2147,48 @@
    "species": [
     {
      "national": 187,
+     "min": 13,
+     "max": 19
+    },
+    {
+     "national": 191,
+     "min": 19,
+     "max": 22
+    },
+    {
+     "national": 43,
+     "min": 15,
+     "max": 19
+    },
+    {
+     "national": 46,
+     "min": 15,
+     "max": 19
+    },
+    {
+     "national": 285,
+     "min": 17,
+     "max": 20
+    },
+    {
+     "national": 273,
+     "min": 17,
+     "max": 20
+    },
+    {
+     "national": 182,
+     "min": 24,
+     "max": 29
+    },
+    {
+     "national": 286,
      "min": 26,
      "max": 29
     },
     {
-     "national": 191,
-     "min": 29,
-     "max": 31
-    },
-    {
-     "national": 43,
-     "min": 27,
-     "max": 29
-    },
-    {
-     "national": 46,
-     "min": 27,
-     "max": 29
-    },
-    {
-     "national": 285,
-     "min": 28,
-     "max": 30
-    },
-    {
-     "national": 273,
-     "min": 28,
-     "max": 30
-    },
-    {
-     "national": 182,
-     "min": 32,
-     "max": 35
-    },
-    {
-     "national": 286,
-     "min": 33,
-     "max": 35
-    },
-    {
      "national": 275,
-     "min": 33,
-     "max": 35
+     "min": 26,
+     "max": 29
     }
    ]
   },
@@ -2199,48 +2199,48 @@
    "species": [
     {
      "national": 187,
+     "min": 13,
+     "max": 19
+    },
+    {
+     "national": 191,
+     "min": 19,
+     "max": 22
+    },
+    {
+     "national": 43,
+     "min": 15,
+     "max": 19
+    },
+    {
+     "national": 46,
+     "min": 15,
+     "max": 19
+    },
+    {
+     "national": 285,
+     "min": 17,
+     "max": 20
+    },
+    {
+     "national": 273,
+     "min": 17,
+     "max": 20
+    },
+    {
+     "national": 182,
+     "min": 24,
+     "max": 29
+    },
+    {
+     "national": 286,
      "min": 26,
      "max": 29
     },
     {
-     "national": 191,
-     "min": 29,
-     "max": 31
-    },
-    {
-     "national": 43,
-     "min": 27,
-     "max": 29
-    },
-    {
-     "national": 46,
-     "min": 27,
-     "max": 29
-    },
-    {
-     "national": 285,
-     "min": 28,
-     "max": 30
-    },
-    {
-     "national": 273,
-     "min": 28,
-     "max": 30
-    },
-    {
-     "national": 182,
-     "min": 32,
-     "max": 35
-    },
-    {
-     "national": 286,
-     "min": 33,
-     "max": 35
-    },
-    {
      "national": 275,
-     "min": 33,
-     "max": 35
+     "min": 26,
+     "max": 29
     }
    ]
   },
@@ -2251,48 +2251,48 @@
    "species": [
     {
      "national": 187,
+     "min": 13,
+     "max": 19
+    },
+    {
+     "national": 191,
+     "min": 19,
+     "max": 22
+    },
+    {
+     "national": 43,
+     "min": 15,
+     "max": 19
+    },
+    {
+     "national": 46,
+     "min": 15,
+     "max": 19
+    },
+    {
+     "national": 285,
+     "min": 17,
+     "max": 20
+    },
+    {
+     "national": 273,
+     "min": 17,
+     "max": 20
+    },
+    {
+     "national": 182,
+     "min": 24,
+     "max": 29
+    },
+    {
+     "national": 286,
      "min": 26,
      "max": 29
     },
     {
-     "national": 191,
-     "min": 29,
-     "max": 31
-    },
-    {
-     "national": 43,
-     "min": 27,
-     "max": 29
-    },
-    {
-     "national": 46,
-     "min": 27,
-     "max": 29
-    },
-    {
-     "national": 285,
-     "min": 28,
-     "max": 30
-    },
-    {
-     "national": 273,
-     "min": 28,
-     "max": 30
-    },
-    {
-     "national": 182,
-     "min": 32,
-     "max": 35
-    },
-    {
-     "national": 286,
-     "min": 33,
-     "max": 35
-    },
-    {
      "national": 275,
-     "min": 33,
-     "max": 35
+     "min": 26,
+     "max": 29
     }
    ]
   },
@@ -2303,28 +2303,28 @@
    "species": [
     {
      "national": 187,
-     "min": 29,
-     "max": 32
+     "min": 19,
+     "max": 24
     },
     {
      "national": 191,
-     "min": 29,
-     "max": 31
+     "min": 19,
+     "max": 22
     },
     {
      "national": 182,
-     "min": 32,
-     "max": 35
+     "min": 24,
+     "max": 29
     },
     {
      "national": 286,
-     "min": 33,
-     "max": 36
+     "min": 26,
+     "max": 31
     },
     {
      "national": 275,
-     "min": 33,
-     "max": 36
+     "min": 26,
+     "max": 31
     }
    ]
   },
@@ -2335,28 +2335,28 @@
    "species": [
     {
      "national": 187,
-     "min": 29,
-     "max": 32
+     "min": 19,
+     "max": 24
     },
     {
      "national": 191,
-     "min": 29,
-     "max": 31
+     "min": 19,
+     "max": 22
     },
     {
      "national": 182,
-     "min": 32,
-     "max": 35
+     "min": 24,
+     "max": 29
     },
     {
      "national": 286,
-     "min": 33,
-     "max": 36
+     "min": 26,
+     "max": 31
     },
     {
      "national": 275,
-     "min": 33,
-     "max": 36
+     "min": 26,
+     "max": 31
     }
    ]
   },
@@ -2367,28 +2367,28 @@
    "species": [
     {
      "national": 187,
-     "min": 29,
-     "max": 32
+     "min": 19,
+     "max": 24
     },
     {
      "national": 191,
-     "min": 29,
-     "max": 31
+     "min": 19,
+     "max": 22
     },
     {
      "national": 182,
-     "min": 32,
-     "max": 35
+     "min": 24,
+     "max": 29
     },
     {
      "national": 286,
-     "min": 33,
-     "max": 36
+     "min": 26,
+     "max": 31
     },
     {
      "national": 275,
-     "min": 33,
-     "max": 36
+     "min": 26,
+     "max": 31
     }
    ]
   },
@@ -2399,28 +2399,28 @@
    "species": [
     {
      "national": 187,
-     "min": 29,
-     "max": 32
+     "min": 19,
+     "max": 24
     },
     {
      "national": 191,
-     "min": 29,
-     "max": 31
+     "min": 19,
+     "max": 22
     },
     {
      "national": 182,
-     "min": 32,
-     "max": 35
+     "min": 24,
+     "max": 29
     },
     {
      "national": 286,
-     "min": 33,
-     "max": 36
+     "min": 26,
+     "max": 31
     },
     {
      "national": 275,
-     "min": 33,
-     "max": 36
+     "min": 26,
+     "max": 31
     }
    ]
   },
@@ -2431,28 +2431,28 @@
    "species": [
     {
      "national": 187,
-     "min": 29,
-     "max": 32
+     "min": 19,
+     "max": 24
     },
     {
      "national": 191,
-     "min": 29,
-     "max": 31
+     "min": 19,
+     "max": 22
     },
     {
      "national": 182,
-     "min": 32,
-     "max": 35
+     "min": 24,
+     "max": 29
     },
     {
      "national": 286,
-     "min": 33,
-     "max": 36
+     "min": 26,
+     "max": 31
     },
     {
      "national": 275,
-     "min": 33,
-     "max": 36
+     "min": 26,
+     "max": 31
     }
    ]
   },
@@ -2463,28 +2463,28 @@
    "species": [
     {
      "national": 187,
-     "min": 29,
-     "max": 32
+     "min": 19,
+     "max": 24
     },
     {
      "national": 191,
-     "min": 29,
-     "max": 31
+     "min": 19,
+     "max": 22
     },
     {
      "national": 182,
-     "min": 32,
-     "max": 35
+     "min": 24,
+     "max": 29
     },
     {
      "national": 286,
-     "min": 33,
-     "max": 36
+     "min": 26,
+     "max": 31
     },
     {
      "national": 275,
-     "min": 33,
-     "max": 36
+     "min": 26,
+     "max": 31
     }
    ]
   },
@@ -2495,28 +2495,28 @@
    "species": [
     {
      "national": 187,
-     "min": 29,
-     "max": 32
+     "min": 19,
+     "max": 24
     },
     {
      "national": 191,
-     "min": 29,
-     "max": 31
+     "min": 19,
+     "max": 22
     },
     {
      "national": 182,
-     "min": 32,
-     "max": 35
+     "min": 24,
+     "max": 29
     },
     {
      "national": 286,
-     "min": 33,
-     "max": 36
+     "min": 26,
+     "max": 31
     },
     {
      "national": 275,
-     "min": 33,
-     "max": 36
+     "min": 26,
+     "max": 31
     }
    ]
   },
@@ -2527,28 +2527,28 @@
    "species": [
     {
      "national": 187,
-     "min": 29,
-     "max": 32
+     "min": 19,
+     "max": 24
     },
     {
      "national": 191,
-     "min": 29,
-     "max": 31
+     "min": 19,
+     "max": 22
     },
     {
      "national": 182,
-     "min": 32,
-     "max": 35
+     "min": 24,
+     "max": 29
     },
     {
      "national": 286,
-     "min": 33,
-     "max": 36
+     "min": 26,
+     "max": 31
     },
     {
      "national": 275,
-     "min": 33,
-     "max": 36
+     "min": 26,
+     "max": 31
     }
    ]
   },
@@ -2558,13 +2558,13 @@
    "species": [
     {
      "national": 187,
-     "min": 26,
-     "max": 29
+     "min": 13,
+     "max": 19
     },
     {
      "national": 191,
-     "min": 26,
-     "max": 28
+     "min": 13,
+     "max": 17
     }
    ],
    "at": [98.7, 145.1]
@@ -2575,13 +2575,13 @@
    "species": [
     {
      "national": 43,
-     "min": 27,
-     "max": 29
+     "min": 15,
+     "max": 19
     },
     {
      "national": 46,
-     "min": 27,
-     "max": 29
+     "min": 15,
+     "max": 19
     }
    ],
    "at": [77.1, 106.3]
@@ -2592,13 +2592,13 @@
    "species": [
     {
      "national": 285,
-     "min": 28,
-     "max": 30
+     "min": 17,
+     "max": 20
     },
     {
      "national": 273,
-     "min": 28,
-     "max": 30
+     "min": 17,
+     "max": 20
     }
    ],
    "at": [157.1, 111.2]
@@ -2609,13 +2609,13 @@
    "species": [
     {
      "national": 191,
-     "min": 29,
-     "max": 31
+     "min": 19,
+     "max": 22
     },
     {
      "national": 182,
-     "min": 30,
-     "max": 32
+     "min": 20,
+     "max": 24
     }
    ],
    "at": [108.6, 107.4]
@@ -2626,18 +2626,18 @@
    "species": [
     {
      "national": 182,
-     "min": 32,
-     "max": 35
+     "min": 24,
+     "max": 29
     },
     {
      "national": 286,
-     "min": 33,
-     "max": 35
+     "min": 26,
+     "max": 29
     },
     {
      "national": 275,
-     "min": 33,
-     "max": 35
+     "min": 26,
+     "max": 29
     }
    ],
    "at": [92, 38]
@@ -2680,28 +2680,28 @@
    "cave": [
     {
      "national": 187,
-     "min": 26,
-     "max": 29
+     "min": 13,
+     "max": 19
     },
     {
      "national": 191,
-     "min": 26,
-     "max": 28
+     "min": 13,
+     "max": 17
     },
     {
      "national": 43,
-     "min": 26,
-     "max": 28
+     "min": 13,
+     "max": 17
     },
     {
      "national": 46,
-     "min": 26,
-     "max": 28
+     "min": 13,
+     "max": 17
     },
     {
      "national": 273,
-     "min": 26,
-     "max": 28
+     "min": 13,
+     "max": 17
     }
    ]
   }
@@ -4275,48 +4275,48 @@
    "species": [
     {
      "national": 187,
+     "min": 13,
+     "max": 19
+    },
+    {
+     "national": 191,
+     "min": 19,
+     "max": 22
+    },
+    {
+     "national": 43,
+     "min": 15,
+     "max": 19
+    },
+    {
+     "national": 46,
+     "min": 15,
+     "max": 19
+    },
+    {
+     "national": 285,
+     "min": 17,
+     "max": 20
+    },
+    {
+     "national": 273,
+     "min": 17,
+     "max": 20
+    },
+    {
+     "national": 182,
+     "min": 24,
+     "max": 29
+    },
+    {
+     "national": 286,
      "min": 26,
      "max": 29
     },
     {
-     "national": 191,
-     "min": 29,
-     "max": 31
-    },
-    {
-     "national": 43,
-     "min": 27,
-     "max": 29
-    },
-    {
-     "national": 46,
-     "min": 27,
-     "max": 29
-    },
-    {
-     "national": 285,
-     "min": 28,
-     "max": 30
-    },
-    {
-     "national": 273,
-     "min": 28,
-     "max": 30
-    },
-    {
-     "national": 182,
-     "min": 32,
-     "max": 35
-    },
-    {
-     "national": 286,
-     "min": 33,
-     "max": 35
-    },
-    {
      "national": 275,
-     "min": 33,
-     "max": 35
+     "min": 26,
+     "max": 29
     }
    ]
   },
@@ -4510,28 +4510,28 @@
    "species": [
     {
      "national": 187,
-     "min": 29,
-     "max": 32
+     "min": 19,
+     "max": 24
     },
     {
      "national": 191,
-     "min": 29,
-     "max": 31
+     "min": 19,
+     "max": 22
     },
     {
      "national": 182,
-     "min": 32,
-     "max": 35
+     "min": 24,
+     "max": 29
     },
     {
      "national": 286,
-     "min": 33,
-     "max": 36
+     "min": 26,
+     "max": 31
     },
     {
      "national": 275,
-     "min": 33,
-     "max": 36
+     "min": 26,
+     "max": 31
     }
    ]
   },

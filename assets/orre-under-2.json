@@ -1,0 +1,1398 @@
+{
+ "about": "People of The Under (content/world/orre-under.json, tools/orre/under.ts): the lift foot, the town under Pyrite, its colosseums and the Under Subway down to its platform, where the Undersea Line's train runs to Sunyshore. Format: docs/content/townsfolk.md.",
+ "spots": {
+  "house-door": [
+   167.5,
+   218.1
+  ],
+  "hotel-door": [
+   143,
+   218.3
+  ],
+  "street-west": [
+   50.5,
+   232.5
+  ],
+  "street-mid": [
+   96.5,
+   252.5
+  ],
+  "street-east": [
+   210.5,
+   244.5
+  ],
+  "boardwalk-west": [
+   40.5,
+   278.5
+  ],
+  "boardwalk-mid": [
+   118.5,
+   278.5
+  ],
+  "boardwalk-east": [
+   214.5,
+   278.5
+  ],
+  "rubble-edge": [
+   154.5,
+   242.5
+  ],
+  "shopfronts-west": [
+   72.5,
+   228.5
+  ],
+  "shopfronts-east": [
+   156.5,
+   228.5
+  ],
+  "alley": [
+   99.5,
+   170.5
+  ],
+  "alley-foot": [
+   99.5,
+   186.5
+  ],
+  "raised-west": [
+   194.5,
+   200.5
+  ],
+  "colo-front": [
+   213.5,
+   160.5
+  ],
+  "deep-front": [
+   194.5,
+   100.5
+  ],
+  "subway-mouth": [
+   228.5,
+   104.5
+  ],
+  "sub-b1": [
+   160.5,
+   60.5
+  ],
+  "sub-b2-east": [
+   236.5,
+   70.5
+  ],
+  "platform-north": [
+   258.5,
+   120.5
+  ],
+  "platform-mid": [
+   258.5,
+   170.5
+  ],
+  "platform-south": [
+   258.5,
+   262.5
+  ]
+ },
+ "people": [
+  {
+   "name": "Lift operator Brune",
+   "look": "man-orange-shirt",
+   "home": [
+    68.5,
+    46.5
+   ],
+   "day": [
+    {
+     "at": 0,
+     "to": [
+      68.5,
+      46.5
+     ],
+     "face": "w"
+    }
+   ],
+   "talk": [
+    "Going up? The doors behind me take you to Pyrite Town.",
+    "The tunnel at the other end of this hall comes out on the main street."
+   ]
+  },
+  {
+   "name": "Ticket clerk Imre",
+   "look": "guard",
+   "home": [
+    102.5,
+    47.5
+   ],
+   "day": [
+    {
+     "at": 0,
+     "to": [
+      102.5,
+      47.5
+     ],
+     "face": "s"
+    }
+   ],
+   "talk": [
+    "Trains run under the sea to Sunyshore, in Sinnoh. The board on the platform says when, and whether they take passengers yet.",
+    "The stairs go all the way down to the platform. The train comes in from under the sea, waits a while, and goes back."
+   ]
+  },
+  {
+   "name": "Bettor Cass",
+   "look": "man-dark-suit",
+   "home": [
+    202.5,
+    156.5
+   ],
+   "day": [
+    {
+     "at": 0,
+     "to": [
+      202.5,
+      156.5
+     ],
+     "roam": 5
+    }
+   ],
+   "talk": [
+    "The Under Colosseum is right here. Got a team? Then what are you waiting for?",
+    "The Deep Colosseum is below us. Only the UFO by the colosseum goes down there, and only with its D-Disk."
+   ]
+  },
+  {
+   "name": "Stallkeeper Ada",
+   "look": "woman-apron",
+   "home": [
+    62.5,
+    272.5
+   ],
+   "day": [
+    {
+     "at": 0,
+     "to": [
+      62.5,
+      272.5
+     ],
+     "face": "n"
+    }
+   ],
+   "talk": [
+    "That heap in the middle of the street? Things fall down here from the rift in Pyrite. Rocks, planks, now and then a trainer.",
+    "If you ever fall in up there, this is where you come down. Right in the open middle of the heap."
+   ]
+  },
+  {
+   "name": "Old miner Tobin",
+   "look": "old-man",
+   "home": [
+    116.5,
+    244.5
+   ],
+   "day": [
+    {
+     "at": 0,
+     "to": [
+      116.5,
+      244.5
+     ],
+     "face": "e"
+    }
+   ],
+   "talk": [
+    "See the light on the rubble? It comes all the way down from Pyrite's rift.",
+    "I dug these tunnels when there was still ore in them. Now people live in them."
+   ]
+  },
+  {
+   "name": "Hotel guest Myra",
+   "look": "woman-blue-ponytail",
+   "home": [
+    144.5,
+    232.5
+   ],
+   "day": [
+    {
+     "at": 0,
+     "to": [
+      144.5,
+      232.5
+     ],
+     "roam": 6
+    }
+   ],
+   "talk": [
+    "The front desk at the Under Hotel looked after my Pokémon for nothing. Go see them if yours are tired."
+   ]
+  },
+  {
+   "name": "Herb buyer Nell",
+   "look": "old-woman",
+   "home": [
+    84.5,
+    230.5
+   ],
+   "day": [
+    {
+     "at": 0,
+     "to": [
+      84.5,
+      230.5
+     ],
+     "face": "n"
+    }
+   ],
+   "talk": [
+    "The Herb Shop sells Energy Root and Heal Powder. Bitter, but cheaper than what the Mart sells for the same job."
+   ]
+  },
+  {
+   "name": "Lab watcher Fen",
+   "look": "scientist",
+   "home": [
+    98.5,
+    158.5
+   ],
+   "day": [
+    {
+     "at": 0,
+     "to": [
+      98.5,
+      158.5
+     ],
+     "face": "n"
+    }
+   ],
+   "talk": [
+    "Somebody works in that lab at the head of the alley. Its lights never go off."
+   ]
+  },
+  {
+   "name": "Street kid Pim",
+   "look": "kid-explorer",
+   "home": [
+    182.5,
+    246.5
+   ],
+   "day": [
+    {
+     "at": 0,
+     "to": [
+      182.5,
+      246.5
+     ],
+     "roam": 8
+    }
+   ],
+   "talk": [
+    "The stalls on the boardwalk sell nothing. I asked them all.",
+    "Up the steps at the end of the street is where the colosseums are. And the subway, with its train under the sea to Sinnoh."
+   ]
+  },
+  {
+   "name": "Down-and-out Gus",
+   "id": "under-gus",
+   "look": "old-man-bald",
+   "home": "hotel-door",
+   "day": [
+    {
+     "at": 9,
+     "to": "boardwalk-mid",
+     "roam": 2
+    },
+    {
+     "at": 15,
+     "to": "rubble-edge",
+     "roam": 2
+    },
+    {
+     "at": 21,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[sleep] Hm? I'm not asleep. I'm waiting for something good to fall out of the rift.",
+    "The Hotel's cheap room has a door that won't shut. Suits me. I like to hear the street."
+   ],
+   "say": [
+    "Spare a moment?",
+    "Zzz…"
+   ],
+   "emotes": [
+    "sleep",
+    "silence"
+   ],
+   "pet": {
+    "national": 52,
+    "level": 20
+   }
+  },
+  {
+   "name": "Drifter Mol",
+   "id": "under-mol",
+   "look": "woman-grey-orange",
+   "home": "hotel-door",
+   "day": [
+    {
+     "at": 10,
+     "to": "shopfronts-east",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "boardwalk-east",
+     "roam": 3
+    },
+    {
+     "at": 22,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I came down the lift for one night and lost count of the days. No sun down here to keep them for you.",
+    "Is it hot up top right now? I can't even tell you if it's noon."
+   ],
+   "say": [
+    "What time is it?",
+    "Hm."
+   ],
+   "emotes": [
+    "question",
+    "silence"
+   ]
+  },
+  {
+   "name": "Dealer Vance",
+   "id": "under-vance",
+   "look": "man-suit-blond",
+   "home": "hotel-door",
+   "day": [
+    {
+     "at": 11,
+     "to": "alley-foot",
+     "roam": 2
+    },
+    {
+     "at": 17,
+     "to": "raised-west",
+     "roam": 2
+    },
+    {
+     "at": 23,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[...] Need something sold quietly? Not here. The fence at the Snagem Hideout takes anything, and pays like they know it.",
+    "Up the Canyon road from the Outskirt Stand. Tell them nobody sent you."
+   ],
+   "say": [
+    "Psst.",
+    "Not here."
+   ],
+   "emotes": [
+    "silence",
+    "question"
+   ]
+  },
+  {
+   "name": "Tout Rennick",
+   "id": "under-rennick",
+   "look": "man-orange-jacket",
+   "home": "hotel-door",
+   "day": [
+    {
+     "at": 12,
+     "to": "colo-front",
+     "roam": 3
+    },
+    {
+     "at": 18,
+     "to": "deep-front",
+     "roam": 3
+    },
+    {
+     "at": 23,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[!] You've got a look about you. Go and win something on the Under floor so I can say I spotted you.",
+    "The Deep Colosseum's for the ones who don't want a crowd. The UFO takes you down, if you've got its D-Disk."
+   ],
+   "say": [
+    "Who's next?",
+    "Big match!"
+   ],
+   "emotes": [
+    "alert",
+    "happy"
+   ]
+  },
+  {
+   "name": "Colosseum regular Stav",
+   "id": "under-stav",
+   "look": "man-orange-shirt",
+   "home": "hotel-door",
+   "day": [
+    {
+     "at": 13,
+     "to": "colo-front",
+     "roam": 2
+    },
+    {
+     "at": 19,
+     "to": "raised-west",
+     "roam": 3
+    },
+    {
+     "at": 23,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[angry] Three losses in a row on the Under floor. The steel stands ring when you lose, and everybody hears it.",
+    "Been down to the Deep one yet? I haven't. You need the UFO's D-Disk, and I'd rather keep my feet on the floor."
+   ],
+   "say": [
+    "Ugh.",
+    "Next time."
+   ],
+   "emotes": [
+    "anger",
+    "sweat"
+   ]
+  },
+  {
+   "name": "Scrap picker Ivy",
+   "id": "under-ivy",
+   "look": "woman-blue-outfit",
+   "home": "house-door",
+   "day": [
+    {
+     "at": 7,
+     "to": "rubble-edge",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "street-mid",
+     "roam": 3
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "The rubble's been picked over since dawn. You have to be here when something falls, not after.",
+    "[!] Last week a whole trainer came down the rift. Landed right in the middle, got up and walked off."
+   ],
+   "say": [
+    "Mine!",
+    "Anything new?"
+   ],
+   "emotes": [
+    "alert",
+    "idea"
+   ],
+   "pet": {
+    "national": 261,
+    "level": 24
+   }
+  },
+  {
+   "name": "Lampman Orrin",
+   "id": "under-orrin",
+   "look": "man-grey-green",
+   "home": "house-door",
+   "day": [
+    {
+     "at": 8,
+     "to": "shopfronts-west",
+     "roam": 4
+    },
+    {
+     "at": 13,
+     "to": "alley",
+     "roam": 3
+    },
+    {
+     "at": 17,
+     "to": "street-east",
+     "roam": 3
+    },
+    {
+     "at": 22,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[sweat] One lamp out and the whole street feels it. I've got three to look at before noon.",
+    "When a lamp flickers down here, people stop and look up at it. Like it's weather."
+   ],
+   "say": [
+    "Flicker…",
+    "There we go."
+   ],
+   "emotes": [
+    "sweat",
+    "idea"
+   ]
+  },
+  {
+   "name": "Porter Hamm",
+   "id": "under-hamm",
+   "look": "man-red-vest",
+   "home": "house-door",
+   "day": [
+    {
+     "at": 7,
+     "to": "shopfronts-west",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "street-west",
+     "roam": 3
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Every crate on the Mart's shelves comes down that lift on my back. Mind out.",
+    "When the lift doors open, step out quick. I'm usually right behind you with a box."
+   ],
+   "say": [
+    "Heavy!",
+    "Coming through!"
+   ],
+   "emotes": [
+    "sweat",
+    "alert"
+   ]
+  },
+  {
+   "name": "Mender Ines",
+   "id": "under-ines",
+   "look": "woman-apron",
+   "home": "house-door",
+   "day": [
+    {
+     "at": 9,
+     "to": "street-west",
+     "roam": 2
+    },
+    {
+     "at": 14,
+     "to": "shopfronts-east",
+     "roam": 2
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Hold still, your sleeve's caught. Everybody's sleeve catches on something down here.",
+    "Have you seen my girls? If they're at the rubble again, send them home."
+   ],
+   "say": [
+    "Hold still.",
+    "Dot! Nim!"
+   ],
+   "emotes": [
+    "sweat",
+    "anger"
+   ]
+  },
+  {
+   "name": "Courier Sal",
+   "id": "under-sal",
+   "look": "guard",
+   "home": "hotel-door",
+   "day": [
+    {
+     "at": 8,
+     "to": "shopfronts-east",
+     "roam": 3
+    },
+    {
+     "at": 13,
+     "to": "street-west",
+     "roam": 3
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Up to Pyrite and back down, ten times a day. The lift man knows my name and nothing else about me.",
+    "[...] Nobody down here writes letters. They send me with what they won't put on paper."
+   ],
+   "say": [
+    "Post.",
+    "Out of the way."
+   ],
+   "emotes": [
+    "alert",
+    "silence"
+   ]
+  },
+  {
+   "name": "Hawker Merle",
+   "id": "under-merle",
+   "look": "old-woman-purple",
+   "home": "house-door",
+   "day": [
+    {
+     "at": 9,
+     "to": "boardwalk-west",
+     "roam": 2
+    },
+    {
+     "at": 15,
+     "to": "street-west",
+     "roam": 2
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "These stalls were full when the mine still paid. Now we sit in them out of habit.",
+    "If you need medicine, the herb shop's cheaper than the Mart. Your Pokémon will pull a face, that's all."
+   ],
+   "say": [
+    "Nothing for sale.",
+    "Sit, sit."
+   ],
+   "emotes": [
+    "silence",
+    "sleep"
+   ]
+  },
+  {
+   "name": "Dot",
+   "id": "under-kid-dot",
+   "look": "girl-red",
+   "home": "house-door",
+   "day": [
+    {
+     "at": 9,
+     "to": "rubble-edge",
+     "roam": 5
+    },
+    {
+     "at": 13,
+     "to": "boardwalk-mid",
+     "roam": 5
+    },
+    {
+     "at": 17,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Race you to the rubble! Whoever touches it first gets the next thing that falls.",
+    "Mum says the rift's dangerous. So why does everybody stand right under it?"
+   ],
+   "say": [
+    "Race you!",
+    "Mine!"
+   ],
+   "emotes": [
+    "happy",
+    "alert"
+   ]
+  },
+  {
+   "name": "Nim",
+   "id": "under-kid-nim",
+   "look": "girl-orange",
+   "home": "house-door",
+   "day": [
+    {
+     "at": 10,
+     "to": "street-mid",
+     "roam": 4
+    },
+    {
+     "at": 14,
+     "to": "raised-west",
+     "roam": 4
+    },
+    {
+     "at": 17,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I went down to the platform and the man in white told me to go back up. He's no fun.",
+    "[?] Is it true the sky goes dark at night up top? Who turns it off?"
+   ],
+   "say": [
+    "Hee hee.",
+    "Wait up!"
+   ],
+   "emotes": [
+    "question",
+    "happy"
+   ]
+  },
+  {
+   "name": "Rafi",
+   "id": "under-kid-rafi",
+   "look": "boy-brown",
+   "home": "hotel-door",
+   "day": [
+    {
+     "at": 9,
+     "to": "shopfronts-east",
+     "roam": 4
+    },
+    {
+     "at": 14,
+     "to": "boardwalk-east",
+     "roam": 5
+    },
+    {
+     "at": 17,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "We live at the Hotel. The lady at the desk lets me ring her bell.",
+    "[!] Have you got a Pokémon that glows? It'd be handy down here."
+   ],
+   "say": [
+    "Ding!",
+    "Look!"
+   ],
+   "emotes": [
+    "happy",
+    "alert"
+   ]
+  },
+  {
+   "name": "Toby",
+   "id": "under-kid-toby",
+   "look": "boy-blue",
+   "home": "hotel-door",
+   "day": [
+    {
+     "at": 10,
+     "to": "alley-foot",
+     "roam": 4
+    },
+    {
+     "at": 15,
+     "to": "colo-front",
+     "roam": 3
+    },
+    {
+     "at": 17,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Can you take me up the lift? Mum won't. I just want to see what noon looks like.",
+    "I watch from the top row of the Under Colosseum. You can hear every Pokémon land up there."
+   ],
+   "say": [
+    "Up, up!",
+    "Wow!"
+   ],
+   "emotes": [
+    "question",
+    "heart"
+   ]
+  },
+  {
+   "name": "Busker Juna",
+   "id": "under-juna",
+   "look": "woman-pink-dress",
+   "home": "sub-b1",
+   "day": [
+    {
+     "at": 0,
+     "to": "sub-b1",
+     "roam": 2
+    }
+   ],
+   "talk": [
+    "[music] The stairs carry a tune all the way down to the platform. Best room in the Under, and no rent.",
+    "Folk waiting on the train have time to kill. They actually stop and listen."
+   ],
+   "say": [
+    "La la…",
+    "Thank you!"
+   ],
+   "emotes": [
+    "music",
+    "happy"
+   ],
+   "react": {
+    "music": [
+     "[music] Now we're a band!"
+    ]
+   }
+  },
+  {
+   "name": "Sleeper Wick",
+   "id": "under-wick",
+   "look": "man-green-jacket",
+   "home": "sub-b2-east",
+   "day": [
+    {
+     "at": 0,
+     "to": "sub-b2-east",
+     "face": "w"
+    }
+   ],
+   "talk": [
+    "[sleep] Shh. The concourse is the quietest spot in the Under, and I found it first.",
+    "The train runs all the way under the sea to Sinnoh. I've never been. Wake me if you go."
+   ],
+   "say": [
+    "Zzz…",
+    "Shh."
+   ],
+   "emotes": [
+    "sleep"
+   ]
+  },
+  {
+   "name": "Old conductor Haldis",
+   "id": "under-haldis",
+   "look": "old-man",
+   "home": "platform-north",
+   "day": [
+    {
+     "at": 0,
+     "to": "platform-north",
+     "roam": 3
+    },
+    {
+     "at": 10,
+     "to": "platform-mid",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "platform-north",
+     "roam": 3
+    }
+   ],
+   "talk": [
+    "I punched tickets on this line for years. Sunyshore and back, under the sea. I've never found a good reason to leave the platform.",
+    "Past the far end of the platform there's a ladder down into the Underground. Dark the whole way, and full of wrong turns."
+   ],
+   "say": [
+    "All aboard… no.",
+    "Hm."
+   ],
+   "emotes": [
+    "silence",
+    "sleep"
+   ],
+   "pet": {
+    "national": 41,
+    "level": 22
+   }
+  },
+  {
+   "name": "Tunneller Brisco",
+   "id": "under-brisco",
+   "look": "backpacker",
+   "home": "platform-south",
+   "day": [
+    {
+     "at": 0,
+     "to": "platform-south",
+     "roam": 3
+    }
+   ],
+   "talk": [
+    "Going down the ladder? Take Escape Ropes. Down there it's one way between any two places, and dead ends everywhere else.",
+    "[sweat] I've been down twice. Both times I came up somewhere I never meant to."
+   ],
+   "say": [
+    "Rope, check.",
+    "Which way…"
+   ],
+   "emotes": [
+    "sweat",
+    "idea"
+   ]
+  }
+ ],
+ "trainers": [
+  {
+   "class": "Hunter",
+   "name": "Garrick",
+   "look": {
+    "body": "ben",
+    "skin": "#5a3622",
+    "hair": "#946241",
+    "outfit": "#9babb2",
+    "trim": "#4d65b4",
+    "scarf": "#fbb954",
+    "height": 0,
+    "hairStyle": 2180
+   },
+   "at": [
+    92.5,
+    162.5
+   ],
+   "face": "e",
+   "range": 4,
+   "music": "boy",
+   "party": [
+    {
+     "national": 168,
+     "level": 47
+    },
+    {
+     "national": 215,
+     "level": 48
+    },
+    {
+     "national": 229,
+     "level": 49
+    }
+   ],
+   "intro": "You walked up my alley like you own it. Let's see if you can keep it.",
+   "lose": "Fine. Walk on, then.",
+   "after": [
+    "I track things on the dunes for money. Down here I just wait for the next job."
+   ]
+  },
+  {
+   "class": "Thief",
+   "name": "Lotte",
+   "look": {
+    "body": "summer",
+    "skin": "#efc2a2",
+    "hair": "#efd88c",
+    "outfit": "#484a77",
+    "trim": "#9e4539",
+    "scarf": "#1ebc73",
+    "height": 0,
+    "hairStyle": 2094
+   },
+   "at": [
+    106.5,
+    182.5
+   ],
+   "face": "w",
+   "range": 3,
+   "music": "girl",
+   "party": [
+    {
+     "national": 352,
+     "level": 48
+    },
+    {
+     "national": 215,
+     "level": 49
+    }
+   ],
+   "intro": "Hands where I can see them. Now, your Pokémon!",
+   "lose": "Keep your wallet. You earned it.",
+   "after": [
+    "Everybody in the Under has a past. Mine just has more pockets in it."
+   ]
+  },
+  {
+   "class": "Rider",
+   "name": "Brask",
+   "look": {
+    "body": "ben",
+    "skin": "#c58b62",
+    "hair": "#523931",
+    "outfit": "#e83b3b",
+    "trim": "#a2a947",
+    "scarf": "#4d65b4",
+    "height": 0,
+    "hairStyle": 2128
+   },
+   "at": [
+    192.5,
+    156.5
+   ],
+   "face": "e",
+   "range": 4,
+   "music": "boy",
+   "party": [
+    {
+     "national": 203,
+     "level": 47
+    },
+    {
+     "national": 85,
+     "level": 48
+    },
+    {
+     "national": 78,
+     "level": 49
+    }
+   ],
+   "intro": "Rode all night from the desert to bet on the colosseum. Warm me up first!",
+   "lose": "Out-raced on foot. That's a first.",
+   "after": [
+    "My Rapidash hates the dark down here. We never stay longer than the battles."
+   ]
+  },
+  {
+   "class": "Hunter",
+   "name": "Wren",
+   "look": {
+    "body": "summer",
+    "skin": "#efc2a2",
+    "hair": "#c99a50",
+    "outfit": "#fb6b1d",
+    "trim": "#a884f3",
+    "scarf": "#4d65b4",
+    "height": 0,
+    "hairStyle": 2128
+   },
+   "at": [
+    186.5,
+    101.5
+   ],
+   "face": "e",
+   "range": 4,
+   "music": "girl",
+   "party": [
+    {
+     "national": 24,
+     "level": 48
+    },
+    {
+     "national": 262,
+     "level": 49
+    }
+   ],
+   "intro": "I watch who rides the UFO down to the Deep Colosseum. You look like you're next.",
+   "lose": "Maybe you are ready for it.",
+   "after": [
+    "The UFO's D-Disk takes it down to the Deep. Gonzap of Team Snagem keeps one on his table."
+   ]
+  },
+  {
+   "class": "Thief",
+   "name": "Dace",
+   "look": {
+    "body": "ben",
+    "skin": "#dfa883",
+    "hair": "#efd88c",
+    "outfit": "#0eaf9b",
+    "trim": "#625565",
+    "scarf": "#484a77",
+    "height": 0,
+    "hairStyle": 2173
+   },
+   "at": [
+    222.5,
+    262.5
+   ],
+   "face": "n",
+   "range": 3,
+   "music": "boy",
+   "party": [
+    {
+     "national": 302,
+     "level": 46
+    },
+    {
+     "national": 198,
+     "level": 47
+    },
+    {
+     "national": 53,
+     "level": 48
+    }
+   ],
+   "intro": "Nice bag. Shame if a battle emptied it.",
+   "lose": "All right, all right. I didn't touch anything.",
+   "after": [
+    "The rubble in the street is where things land when they fall from Pyrite. I check it every morning."
+   ]
+  },
+  {
+   "class": "Worker",
+   "name": "Holt",
+   "look": {
+    "body": "ben",
+    "skin": "#5a3622",
+    "hair": "#efd88c",
+    "outfit": "#a884f3",
+    "trim": "#f9c22b",
+    "scarf": "#4d9be6",
+    "height": 0,
+    "hairStyle": 2144
+   },
+   "at": [
+    162.5,
+    56.5
+   ],
+   "face": "s",
+   "range": 3,
+   "music": "boy",
+   "party": [
+    {
+     "national": 67,
+     "level": 47
+    },
+    {
+     "national": 76,
+     "level": 48
+    },
+    {
+     "national": 82,
+     "level": 50
+    }
+   ],
+   "intro": "I keep these stairs from falling in. Battle me or go back up!",
+   "lose": "Ugh. Back to work, then.",
+   "after": [
+    "The stairs go down three floors to the platform. Mind your step on the way."
+   ]
+  },
+  {
+   "class": "Worker",
+   "name": "Pell",
+   "look": {
+    "body": "summer",
+    "skin": "#7d4f33",
+    "hair": "#c43c30",
+    "outfit": "#0eaf9b",
+    "trim": "#a2a947",
+    "scarf": "#cd683d",
+    "height": 0,
+    "hairStyle": 2111
+   },
+   "at": [
+    218.5,
+    70.5
+   ],
+   "face": "w",
+   "range": 3,
+   "music": "girl",
+   "party": [
+    {
+     "national": 75,
+     "level": 48
+    },
+    {
+     "national": 208,
+     "level": 49
+    },
+    {
+     "national": 297,
+     "level": 50
+    }
+   ],
+   "intro": "The train's not in, so it's just you. You'll have to do!",
+   "lose": "You hit harder than a rockfall.",
+   "after": [
+    "They keep paying us to look after a line that doesn't run. I'm not complaining."
+   ]
+  },
+  {
+   "class": "Agent",
+   "name": "Sorrel",
+   "look": {
+    "body": "ben",
+    "skin": "#dfa883",
+    "hair": "#523931",
+    "outfit": "#ffffff",
+    "trim": "#1ebc73",
+    "scarf": "#4d65b4",
+    "height": 0,
+    "hairStyle": 2100
+   },
+   "at": [
+    258.5,
+    210.5
+   ],
+   "face": "n",
+   "range": 4,
+   "music": "boy",
+   "party": [
+    {
+     "national": 169,
+     "level": 49
+    },
+    {
+     "national": 94,
+     "level": 50
+    },
+    {
+     "national": 65,
+     "level": 51
+    },
+    {
+     "national": 229,
+     "level": 52
+    }
+   ],
+   "intro": "Nobody comes down to this platform without a reason. Let's hear yours, in battle.",
+   "lose": "Hm. Then go back up and forget this platform.",
+   "after": [
+    "This train isn't going anywhere with you on it. Not today."
+   ]
+  },
+  {
+   "class": "Cipher Peon",
+   "name": "Dolf",
+   "look": {
+    "body": "ben",
+    "skin": "#efc2a2",
+    "hair": "#905ea9",
+    "outfit": "#ffffff",
+    "trim": "#a884f3",
+    "scarf": "#ed8099",
+    "height": 0,
+    "hairStyle": 2128
+   },
+   "at": [
+    220.5,
+    268.5
+   ],
+   "face": "s",
+   "range": 3,
+   "music": "boy",
+   "party": [
+    {
+     "national": 198,
+     "level": 47
+    },
+    {
+     "national": 353,
+     "level": 48
+    },
+    {
+     "national": 200,
+     "level": 49
+    }
+   ],
+   "intro": "Lady Venus is on the big screen tonight and you're standing in my light. Battle!",
+   "lose": "[sweat] Gwaah! Fine, take it! The L-Disk Lady Venus gave me to mind. She'll understand... won't she?",
+   "after": [
+    "That L-Disk turns Cipher's UFO left at the junction. Don't tell Lady Venus where you got it."
+   ],
+   "prize": {
+    "lDisk": 1
+   }
+  }
+ ],
+ "rooms": {
+  "Under House": {
+   "residents": [
+    {
+     "name": "Grandad Mott",
+     "id": "under-grandad-mott",
+     "look": "old-man",
+     "talk": [
+      "Sit down, sit down. The girls are out at the rubble again, so it's quiet for once.",
+      "Ines mends half the Under's clothes at that table. I hold the thread."
+     ]
+    }
+   ]
+  },
+  "Under Hotel": {
+   "residents": [
+    {
+     "name": "Night porter Lem",
+     "id": "under-porter-lem",
+     "look": "man-brown-suit",
+     "talk": [
+      "Late in? The desk's still open. Nobody down here keeps the hours they keep up top.",
+      "I carry bags down to the rooms. Mostly they're empty. People down here travel light."
+     ]
+    }
+   ]
+  },
+  "Under Mart": {
+   "residents": [
+    {
+     "name": "Stocker Rudd",
+     "id": "under-stocker-rudd",
+     "look": "man-orange-shirt",
+     "talk": [
+      "Hamm brings the crates, I stack them. The Ultra Balls go first. Nobody down here wants to miss twice.",
+      "[...] If you're counting your change, count it in here."
+     ]
+    }
+   ]
+  },
+  "Under Herb Shop": {
+   "residents": [
+    {
+     "name": "Herb grinder Wila",
+     "id": "under-grinder-wila",
+     "look": "old-woman",
+     "talk": [
+      "Energy Root, ground fine. The finer it is, the less your Pokémon can taste it. Not much less.",
+      "[sweat] Mind the dust. A pinch of Heal Powder up your nose and you'll be sneezing till supper."
+     ]
+    }
+   ]
+  },
+  "Under Junk Shop": {
+   "residents": [
+    {
+     "name": "Junk sorter Abe",
+     "id": "under-sorter-abe",
+     "look": "man-grey-green",
+     "talk": [
+      "Bolts in that bin, springs in this one. Don't ask me what the springs came off.",
+      "[...] I sort. I don't ask who brought it in. That's how I keep the job."
+     ]
+    }
+   ]
+  },
+  "Under Lab": {
+   "residents": [
+    {
+     "name": "Lab hand Petra",
+     "id": "under-labhand-petra",
+     "look": "scientist-woman",
+     "talk": [
+      "We keep the lights on day and night. The rock doesn't care what time it is.",
+      "[...] I wash the tanks. That's the whole job, and I'm not paid to wonder about the rest."
+     ]
+    }
+   ]
+  },
+  "Under Colosseum": {
+   "residents": [
+    {
+     "name": "Stands sweeper Clem",
+     "id": "under-sweeper-clem",
+     "look": "man-green-jacket",
+     "talk": [
+      "Every match, somebody in the stands throws something. Guess who picks it up.",
+      "[happy] Best seat's the top row, by the lamps. I'd sit there myself if I ever sat."
+     ]
+    }
+   ]
+  },
+  "Deep Colosseum": {
+   "residents": [
+    {
+     "name": "Stair climber Ola",
+     "id": "under-climber-ola",
+     "look": "woman-blue-ponytail",
+     "talk": [
+      "I counted the steps on the way down. I lost count on the way back up, and I'm not starting again.",
+      "[sweat] Bring something to drink. Nobody sells anything at the bottom."
+     ]
+    }
+   ]
+  }
+ }
+}

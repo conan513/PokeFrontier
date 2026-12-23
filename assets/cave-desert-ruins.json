@@ -829,13 +829,13 @@
    "species": [
     {
      "national": 343,
-     "min": 35,
-     "max": 37
+     "min": 27,
+     "max": 29
     },
     {
      "national": 344,
-     "min": 37,
-     "max": 37
+     "min": 29,
+     "max": 30
     }
    ]
   }
@@ -846,18 +846,18 @@
    "cave": [
     {
      "national": 343,
-     "min": 35,
-     "max": 37
+     "min": 27,
+     "max": 29
     },
     {
      "national": 27,
-     "min": 35,
-     "max": 37
+     "min": 27,
+     "max": 29
     },
     {
      "national": 74,
-     "min": 35,
-     "max": 37
+     "min": 27,
+     "max": 29
     }
    ]
   }

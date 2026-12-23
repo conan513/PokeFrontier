@@ -925,11 +925,11 @@
    "party": [
     {
      "national": 72,
-     "level": 34
+     "level": 25
     },
     {
      "national": 278,
-     "level": 35
+     "level": 27
     }
    ],
    "intro": "Fresh off the Slateport boat? The water's colder out here. Come on, let's warm up!",
@@ -952,15 +952,15 @@
    "party": [
     {
      "national": 129,
-     "level": 34
+     "level": 25
     },
     {
      "national": 318,
-     "level": 35
+     "level": 27
     },
     {
      "national": 320,
-     "level": 36
+     "level": 28
     }
    ],
    "intro": "Ssh! You'll scare the fish. Oh, too late. Battle, then.",
@@ -983,11 +983,11 @@
    "party": [
     {
      "national": 370,
-     "level": 36
+     "level": 28
     },
     {
      "national": 116,
-     "level": 36
+     "level": 28
     }
    ],
    "intro": "I swim the Narrows every morning. Beating you is the easy part of my day.",
@@ -1010,11 +1010,11 @@
    "party": [
     {
      "national": 343,
-     "level": 36
+     "level": 28
     },
     {
      "national": 344,
-     "level": 37
+     "level": 29
     }
    ],
    "intro": "You're here for the chamber too? Get in line. Behind me. Way behind me.",
@@ -1037,15 +1037,15 @@
    "party": [
     {
      "national": 278,
-     "level": 36
+     "level": 28
     },
     {
      "national": 279,
-     "level": 37
+     "level": 29
     },
     {
      "national": 277,
-     "level": 37
+     "level": 29
     }
    ],
    "intro": "Gull Skerry belongs to me and my birds. You can visit. After a battle.",
@@ -1068,15 +1068,15 @@
    "party": [
     {
      "national": 72,
-     "level": 37
+     "level": 29
     },
     {
      "national": 183,
-     "level": 37
+     "level": 29
     },
     {
      "national": 184,
-     "level": 38
+     "level": 31
     }
    ],
    "intro": "Swim, run, wade, battle! I've added a fourth event!",
@@ -1099,15 +1099,15 @@
    "party": [
     {
      "national": 320,
-     "level": 38
+     "level": 31
     },
     {
      "national": 370,
-     "level": 38
+     "level": 31
     },
     {
      "national": 170,
-     "level": 39
+     "level": 32
     }
    ],
    "intro": "Going to try the Race? Battle me first. If you lose, you're not ready.",
@@ -1130,11 +1130,11 @@
    "party": [
     {
      "national": 67,
-     "level": 39
+     "level": 32
     },
     {
      "national": 279,
-     "level": 39
+     "level": 32
     }
    ],
    "intro": "Ahoy! Everyone comes round the Rip Ford sooner or later. And everyone battles Brannigan!",
@@ -1157,11 +1157,11 @@
    "party": [
     {
      "national": 319,
-     "level": 40
+     "level": 33
     },
     {
      "national": 117,
-     "level": 39
+     "level": 32
     }
    ],
    "intro": "Off to Pacifidlog? It's just east. You'll battle me first, everyone does.",
@@ -1184,11 +1184,11 @@
    "party": [
     {
      "national": 278,
-     "level": 38
+     "level": 31
     },
     {
      "national": 264,
-     "level": 38
+     "level": 31
     }
    ],
    "intro": "Low tide, time for training! High tide, time for battling! It's always time for something!",
@@ -1211,11 +1211,11 @@
    "party": [
     {
      "national": 73,
-     "level": 39
+     "level": 32
     },
     {
      "national": 319,
-     "level": 39
+     "level": 32
     }
    ],
    "intro": "Halfway to the island! Halfway to beating you, too!",
@@ -1238,11 +1238,11 @@
    "party": [
     {
      "national": 341,
-     "level": 38
+     "level": 31
     },
     {
      "national": 342,
-     "level": 40
+     "level": 33
     }
    ],
    "intro": "The Skerries are full of Corphish. So is my bait bucket now. Battle?",
@@ -1265,11 +1265,11 @@
    "party": [
     {
      "national": 333,
-     "level": 40
+     "level": 33
     },
     {
      "national": 334,
-     "level": 42
+     "level": 36
     }
    ],
    "intro": "Nobody hears the hollow's Altaria sing. Let's see if mine will sing for you.",
@@ -1292,15 +1292,15 @@
    "party": [
     {
      "national": 177,
-     "level": 40
+     "level": 33
     },
     {
      "national": 178,
-     "level": 41
+     "level": 35
     },
     {
      "national": 281,
-     "level": 41
+     "level": 35
     }
    ],
    "intro": "The tree is thinking. Slowly. About you. Battle!",
@@ -1322,11 +1322,11 @@
    "party": [
     {
      "national": 72,
-     "level": 37
+     "level": 29
     },
     {
      "national": 320,
-     "level": 38
+     "level": 31
     }
    ],
    "intro": "The race runs right past here. Swim across it with me, if you can stay afloat for a battle!",
@@ -1348,11 +1348,11 @@
    "party": [
     {
      "national": 116,
-     "level": 37
+     "level": 29
     },
     {
      "national": 117,
-     "level": 39
+     "level": 32
     }
    ],
    "intro": "I'm swimming the whole of Route 132 in one day! Battle stop!",
@@ -1374,11 +1374,11 @@
    "party": [
     {
      "national": 370,
-     "level": 38
+     "level": 31
     },
     {
      "national": 222,
-     "level": 38
+     "level": 31
     }
    ],
    "intro": "The water here's so clear I can see my own feet. And your mistakes!",
@@ -1400,11 +1400,11 @@
    "party": [
     {
      "national": 320,
-     "level": 38
+     "level": 31
     },
     {
      "national": 73,
-     "level": 39
+     "level": 32
     }
    ],
    "intro": "Route 133's shallow enough to stand in. Stand and battle, then!",
@@ -1426,11 +1426,11 @@
    "party": [
     {
      "national": 120,
-     "level": 38
+     "level": 31
     },
     {
      "national": 121,
-     "level": 40
+     "level": 33
     }
    ],
    "intro": "The Long Shoal floods twice a day. I swim it whatever the tide does!",

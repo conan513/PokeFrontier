@@ -1497,11 +1497,11 @@
    "party": [
     {
      "national": 263,
-     "level": 19
+     "level": 4
     },
     {
      "national": 261,
-     "level": 19
+     "level": 4
     }
    ],
    "intro": "This is my grass! Well, the professor's grass. Well, nobody's grass. Battle!",
@@ -1523,15 +1523,15 @@
    "party": [
     {
      "national": 265,
-     "level": 18
+     "level": 3
     },
     {
      "national": 266,
-     "level": 20
+     "level": 5
     },
     {
      "national": 267,
-     "level": 22
+     "level": 7
     }
    ],
    "intro": "Wurmple, Silcoon, Beautifly! I raised the whole family!",
@@ -1553,11 +1553,11 @@
    "party": [
     {
      "national": 270,
-     "level": 21
+     "level": 6
     },
     {
      "national": 298,
-     "level": 20
+     "level": 5
     }
    ],
    "intro": "You walked right past my Lotad. It was offended.",
@@ -1579,11 +1579,11 @@
    "party": [
     {
      "national": 276,
-     "level": 22
+     "level": 8
     },
     {
      "national": 278,
-     "level": 22
+     "level": 8
     }
    ],
    "intro": "Feel that wind off the bluff? Perfect. My birds have been waiting for you.",
@@ -1605,11 +1605,11 @@
    "party": [
     {
      "national": 183,
-     "level": 21
+     "level": 6
     },
     {
      "national": 298,
-     "level": 21
+     "level": 6
     }
    ],
    "intro": "I'm not allowed past the sand bar. So battle me here!",
@@ -1631,11 +1631,11 @@
    "party": [
     {
      "national": 72,
-     "level": 21
+     "level": 6
     },
     {
      "national": 318,
-     "level": 22
+     "level": 7
     }
    ],
    "intro": "Middle of the bar, best spot in Hoenn. You're scaring the fish!",
@@ -1657,11 +1657,11 @@
    "party": [
     {
      "national": 72,
-     "level": 22
+     "level": 10
     },
     {
      "national": 278,
-     "level": 22
+     "level": 10
     }
    ],
    "intro": "I swim Route 105 every morning. Pale water only. You?",
@@ -1683,11 +1683,11 @@
    "party": [
     {
      "national": 183,
-     "level": 22
+     "level": 10
     },
     {
      "national": 320,
-     "level": 23
+     "level": 11
     }
    ],
    "intro": "My Wailmer pulled me all the way here from Route 104! Battle before it pulls me back!",
@@ -1710,15 +1710,15 @@
    "party": [
     {
      "national": 129,
-     "level": 20
+     "level": 8
     },
     {
      "national": 318,
-     "level": 23
+     "level": 11
     },
     {
      "national": 318,
-     "level": 23
+     "level": 11
     }
    ],
    "intro": "This reef's my fishing ground. Chum in the water, Carvanha in the net. Clear off!",
@@ -1740,11 +1740,11 @@
    "party": [
     {
      "national": 296,
-     "level": 24
+     "level": 12
     },
     {
      "national": 66,
-     "level": 24
+     "level": 12
     }
    ],
    "intro": "I climb Granite Peak every morning before the Gym opens. You're my warm-up!",
@@ -1766,11 +1766,11 @@
    "party": [
     {
      "national": 66,
-     "level": 23
+     "level": 11
     },
     {
      "national": 278,
-     "level": 23
+     "level": 11
     }
    ],
    "intro": "No passing on my pier without a battle! Captain's orders! I'm the captain!",
@@ -1792,11 +1792,11 @@
    "party": [
     {
      "national": 72,
-     "level": 24
+     "level": 12
     },
     {
      "national": 279,
-     "level": 26
+     "level": 14
     }
    ],
    "intro": "Route 107's a long swim. Want to make it longer?",
@@ -1818,11 +1818,11 @@
    "party": [
     {
      "national": 320,
-     "level": 25
+     "level": 13
     },
     {
      "national": 278,
-     "level": 24
+     "level": 12
     }
    ],
    "intro": "Slateport's that way. You'll have to get past me and my Wailmer.",
@@ -1844,11 +1844,11 @@
    "party": [
     {
      "national": 307,
-     "level": 25
+     "level": 11
     },
     {
      "national": 296,
-     "level": 25
+     "level": 11
     }
    ],
    "intro": "Brawly's students train in the spray. Show me how you move when you can't see!",
@@ -1870,11 +1870,11 @@
    "party": [
     {
      "national": 261,
-     "level": 19
+     "level": 4
     },
     {
      "national": 263,
-     "level": 20
+     "level": 5
     }
    ],
    "intro": "Professor Birch got chased up a tree on this route once! I'm here so it doesn't happen again!",
@@ -1896,11 +1896,11 @@
    "party": [
     {
      "national": 276,
-     "level": 21
+     "level": 6
     },
     {
      "national": 278,
-     "level": 22
+     "level": 7
     }
    ],
    "intro": "The wind off Seaview Bluff is perfect for flying. Let's see if yours can keep up!",
@@ -1922,11 +1922,11 @@
    "party": [
     {
      "national": 265,
-     "level": 20
+     "level": 5
     },
     {
      "national": 285,
-     "level": 21
+     "level": 6
     }
    ],
    "intro": "The woods are full of Wurmple! I caught the best one. Want to see?",
@@ -1948,11 +1948,11 @@
    "party": [
     {
      "national": 278,
-     "level": 21
+     "level": 6
     },
     {
      "national": 72,
-     "level": 21
+     "level": 6
     }
    ],
    "intro": "I swam all the way out to the sand bar and back! Now battle me!",
@@ -1974,11 +1974,11 @@
    "party": [
     {
      "national": 296,
-     "level": 23
+     "level": 11
     },
     {
      "national": 66,
-     "level": 23
+     "level": 11
     }
    ],
    "intro": "I train on Granite Heights because the wind tries to knock me down. Try it yourself!",
@@ -2000,11 +2000,11 @@
    "party": [
     {
      "national": 129,
-     "level": 22
+     "level": 10
     },
     {
      "national": 318,
-     "level": 23
+     "level": 11
     }
    ],
    "intro": "Route 106's Carvanha bite through anything. Let's see if they bite through you!",

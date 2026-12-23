@@ -1411,15 +1411,15 @@
    "party": [
     {
      "national": 269,
-     "level": 36
+     "level": 28
     },
     {
      "national": 267,
-     "level": 36
+     "level": 28
     },
     {
      "national": 291,
-     "level": 38
+     "level": 31
     }
    ],
    "intro": "The grass on Route 119 is taller than me! Do you know what lives in grass this tall? Bugs. Wonderful bugs!",
@@ -1441,11 +1441,11 @@
    "party": [
     {
      "national": 279,
-     "level": 37
+     "level": 29
     },
     {
      "national": 318,
-     "level": 38
+     "level": 31
     }
    ],
    "intro": "Hush! The fish in this river spook if you so much as think loudly. Too late. Battle!",
@@ -1467,11 +1467,11 @@
    "party": [
     {
      "national": 333,
-     "level": 38
+     "level": 31
     },
     {
      "national": 279,
-     "level": 39
+     "level": 32
     }
    ],
    "intro": "The updraft off this bluff is the best on Route 119. My birds ride it all morning. Want to see?",
@@ -1494,11 +1494,11 @@
    "party": [
     {
      "national": 318,
-     "level": 39
+     "level": 32
     },
     {
      "national": 262,
-     "level": 39
+     "level": 32
     }
    ],
    "intro": "Team Aqua is borrowing this Institute! The weather records are ours now. Scram!",
@@ -1521,15 +1521,15 @@
    "party": [
     {
      "national": 318,
-     "level": 40
+     "level": 33
     },
     {
      "national": 262,
-     "level": 40
+     "level": 33
     },
     {
      "national": 319,
-     "level": 41
+     "level": 35
     }
    ],
    "intro": "Ahahaha! A kid wandering in during a heist. These records say where the ancient sea Pokémon sleeps, and we're taking them!",
@@ -1551,11 +1551,11 @@
    "party": [
     {
      "national": 357,
-     "level": 39
+     "level": 32
     },
     {
      "national": 277,
-     "level": 40
+     "level": 33
     }
    ],
    "intro": "You climbed all the way up to the lookout? Then you've earned a battle in the treetops!",
@@ -1578,15 +1578,15 @@
    "party": [
     {
      "national": 331,
-     "level": 40
+     "level": 33
     },
     {
      "national": 110,
-     "level": 40
+     "level": 33
     },
     {
      "national": 358,
-     "level": 39
+     "level": 32
     }
    ],
    "intro": "[!] Prepare for trouble! Er, alone. Jessie's at the carnival. This Chimecho and I have a beautiful friendship, and you will not come between us!",
@@ -1608,11 +1608,11 @@
    "party": [
     {
      "national": 183,
-     "level": 40
+     "level": 33
     },
     {
      "national": 184,
-     "level": 41
+     "level": 35
     }
    ],
    "intro": "Rain again on Route 120. My parasol and I don't mind. Do you?",
@@ -1634,11 +1634,11 @@
    "party": [
     {
      "national": 343,
-     "level": 41
+     "level": 35
     },
     {
      "national": 344,
-     "level": 42
+     "level": 36
     }
    ],
    "intro": "Those dots on the tomb door are writing! I've been reading them for a month. Don't interrupt me, battle me!",
@@ -1660,15 +1660,15 @@
    "party": [
     {
      "national": 177,
-     "level": 42
+     "level": 36
     },
     {
      "national": 178,
-     "level": 43
+     "level": 38
     },
     {
      "national": 344,
-     "level": 43
+     "level": 38
     }
    ],
    "intro": "The mist is thick with old thoughts up here. Mine are clearer. Shall we see?",
@@ -1691,15 +1691,15 @@
    "party": [
     {
      "national": 279,
-     "level": 41
+     "level": 35
     },
     {
      "national": 334,
-     "level": 42
+     "level": 36
     },
     {
      "national": 277,
-     "level": 43
+     "level": 38
     }
    ],
    "intro": "I've won the Wind Festival three years running! You want the sky race? Then beat me first, in the crosswind!",
@@ -1721,11 +1721,11 @@
    "party": [
     {
      "national": 310,
-     "level": 43
+     "level": 38
     },
     {
      "national": 262,
-     "level": 43
+     "level": 38
     }
    ],
    "intro": "Off to Lilycove? A gentleman never lets a trainer pass without a proper greeting. This is a proper greeting.",
@@ -1747,11 +1747,11 @@
    "party": [
     {
      "national": 357,
-     "level": 43
+     "level": 38
     },
     {
      "national": 286,
-     "level": 44
+     "level": 39
     }
    ],
    "intro": "This grove is under my watch. Show me you can treat its Pokémon right!",
@@ -1773,11 +1773,11 @@
    "party": [
     {
      "national": 75,
-     "level": 41
+     "level": 35
     },
     {
      "national": 305,
-     "level": 42
+     "level": 36
     }
    ],
    "intro": "You came up the crag in the rain? Then you're tough enough for a battle!",
@@ -1799,11 +1799,11 @@
    "party": [
     {
      "national": 283,
-     "level": 38
+     "level": 31
     },
     {
      "national": 284,
-     "level": 40
+     "level": 33
     }
    ],
    "intro": "Route 120's rain makes the best puddles for Surskit! Battle me in the wet!",
@@ -1825,11 +1825,11 @@
    "party": [
     {
      "national": 353,
-     "level": 40
+     "level": 33
     },
     {
      "national": 359,
-     "level": 41
+     "level": 35
     }
    ],
    "intro": "The white one on the crag came to me in a dream. And then down the path. Battle?",
@@ -1851,11 +1851,11 @@
    "party": [
     {
      "national": 264,
-     "level": 39
+     "level": 32
     },
     {
      "national": 44,
-     "level": 39
+     "level": 32
     }
    ],
    "intro": "Rain on Route 119 again! Good thing I brought my parasol. Battle under it?",
@@ -1877,11 +1877,11 @@
    "party": [
     {
      "national": 357,
-     "level": 41
+     "level": 35
     },
     {
      "national": 274,
-     "level": 40
+     "level": 33
     }
    ],
    "intro": "I watch the Tropius on Route 119. You'll have to get past me to bother them.",
@@ -1903,11 +1903,11 @@
    "party": [
     {
      "national": 262,
-     "level": 40
+     "level": 33
     },
     {
      "national": 279,
-     "level": 40
+     "level": 33
     }
    ],
    "intro": "Off to the Safari Zone? A gentleman always offers a battle first.",
@@ -1929,11 +1929,11 @@
    "party": [
     {
      "national": 43,
-     "level": 38
+     "level": 31
     },
     {
      "national": 44,
-     "level": 39
+     "level": 32
     }
    ],
    "intro": "Berry Hill smells sweeter than any shop. My Gloom disagrees. Let's settle it.",

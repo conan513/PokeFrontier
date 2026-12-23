@@ -1073,11 +1073,11 @@
    "party": [
     {
      "national": 229,
-     "level": 43
+     "level": 38
     },
     {
      "national": 326,
-     "level": 42
+     "level": 36
     }
    ],
    "intro": "A battle before the contest? Good. Houndoom performs better after a warm-up, and so do I.",
@@ -1099,11 +1099,11 @@
    "party": [
     {
      "national": 73,
-     "level": 43
+     "level": 38
     },
     {
      "national": 320,
-     "level": 42
+     "level": 36
     }
    ],
    "intro": "You walked out here? Huh. I swam. Battle the swimmer!",
@@ -1126,11 +1126,11 @@
    "party": [
     {
      "national": 264,
-     "level": 43
+     "level": 38
     },
     {
      "national": 263,
-     "level": 41
+     "level": 35
     }
    ],
    "intro": "Have you seen any Poké Balls lying around? My Linoone keeps picking them up! Battle me while I think where it hid them.",
@@ -1152,15 +1152,15 @@
    "party": [
     {
      "national": 319,
-     "level": 42
+     "level": 36
     },
     {
      "national": 320,
-     "level": 41
+     "level": 35
     },
     {
      "national": 129,
-     "level": 40
+     "level": 33
     }
    ],
    "intro": "Shh! ...Too late, it heard you. Battle me instead.",
@@ -1182,11 +1182,11 @@
    "party": [
     {
      "national": 130,
-     "level": 42
+     "level": 36
     },
     {
      "national": 116,
-     "level": 41
+     "level": 35
     }
    ],
    "intro": "Halfway to Donto, halfway through my lunch, and here's a trainer. Fine!",
@@ -1208,15 +1208,15 @@
    "party": [
     {
      "national": 344,
-     "level": 46
+     "level": 42
     },
     {
      "national": 337,
-     "level": 45
+     "level": 40
     },
     {
      "national": 338,
-     "level": 45
+     "level": 40
     }
    ],
    "intro": "The Sky Pillar! Older than Hoenn, some say. You want in? Show me you can handle what lives in there.",
@@ -1238,15 +1238,15 @@
    "party": [
     {
      "national": 334,
-     "level": 47
+     "level": 43
     },
     {
      "national": 330,
-     "level": 47
+     "level": 43
     },
     {
      "national": 227,
-     "level": 46
+     "level": 42
     }
    ],
    "intro": "Every morning I try for the summit, and my Altaria can't get above it. Nothing can. Let's see how you do down here.",
@@ -1268,11 +1268,11 @@
    "party": [
     {
      "national": 319,
-     "level": 45
+     "level": 40
     },
     {
      "national": 73,
-     "level": 45
+     "level": 40
     }
    ],
    "intro": "Route 130 is mine! Me and the Sharpedo. Mostly the Sharpedo.",
@@ -1294,15 +1294,15 @@
    "party": [
     {
      "national": 277,
-     "level": 45
+     "level": 40
     },
     {
      "national": 279,
-     "level": 46
+     "level": 42
     },
     {
      "national": 178,
-     "level": 46
+     "level": 42
     }
    ],
    "intro": "My birds spotted you from a mile off. Now let them see you up close!",
@@ -1324,15 +1324,15 @@
    "party": [
     {
      "national": 202,
-     "level": 46
+     "level": 42
     },
     {
      "national": 178,
-     "level": 46
+     "level": 42
     },
     {
      "national": 326,
-     "level": 47
+     "level": 43
     }
    ],
    "intro": "I foresaw you. I foresaw this battle. I did not foresee the result, which is why we are having it.",
@@ -1354,11 +1354,11 @@
    "party": [
     {
      "national": 232,
-     "level": 44
+     "level": 39
     },
     {
      "national": 357,
-     "level": 43
+     "level": 38
     }
    ],
    "intro": "The herd's restless today. Prove you can keep your head and I'll let you past the grounds.",
@@ -1380,15 +1380,15 @@
    "party": [
     {
      "national": 231,
-     "level": 41
+     "level": 35
     },
     {
      "national": 184,
-     "level": 42
+     "level": 36
     },
     {
      "national": 301,
-     "level": 42
+     "level": 36
     }
    ],
    "intro": "My babies need a battle! Gently, now.",
@@ -1410,15 +1410,15 @@
    "party": [
     {
      "national": 340,
-     "level": 45
+     "level": 40
     },
     {
      "national": 75,
-     "level": 44
+     "level": 39
     },
     {
      "national": 76,
-     "level": 45
+     "level": 40
     }
    ],
    "intro": "Feel that tremor? That's my cue. Battle!",
@@ -1440,11 +1440,11 @@
    "party": [
     {
      "national": 117,
-     "level": 44
+     "level": 39
     },
     {
      "national": 171,
-     "level": 44
+     "level": 39
     }
    ],
    "intro": "The Pillar Shoals are the longest wade in Hoenn. Want a break? Battle me!",
@@ -1466,11 +1466,11 @@
    "party": [
     {
      "national": 72,
-     "level": 43
+     "level": 38
     },
     {
      "national": 320,
-     "level": 44
+     "level": 39
     }
    ],
    "intro": "I swim out to Wingull Rocks every morning to count the gulls. You're not a gull. Battle!",
@@ -1492,11 +1492,11 @@
    "party": [
     {
      "national": 318,
-     "level": 43
+     "level": 38
     },
     {
      "national": 319,
-     "level": 45
+     "level": 40
     }
    ],
    "intro": "The currents round here drag you east. I swim against them for fun. Battle me for fun too!",

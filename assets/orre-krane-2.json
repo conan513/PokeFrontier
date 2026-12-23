@@ -1,0 +1,1233 @@
+{
+ "about": "People of the orre-krane region (content/world/orre-krane.json): the Pokémon HQ Lab’s researchers, aides, staff families and guests, about the plaza, the test ground, the pond garden and the gate square, and at home in the lodges, the Glasshouse and Staff Row; a Cipher Peon on the River Road while a quest sends a trainer after him. Professor Krane and the lab’s desk are room staff (content/interiors). Format: docs/content/townsfolk.md.",
+ "spots": {
+  "lab-yard": [
+   372.5,
+   112.5
+  ],
+  "lodge-path": [
+   330.5,
+   140.5
+  ],
+  "glasshouse-front": [
+   418.5,
+   84.5
+  ],
+  "south-lawn": [
+   372.5,
+   200.5
+  ],
+  "road-head": [
+   376.5,
+   236.5
+  ],
+  "researchers-lodge": [
+   295,
+   88.5
+  ],
+  "visitors-lodge": [
+   449,
+   88.5
+  ],
+  "glasshouse": [
+   418,
+   69.5
+  ],
+  "staff-house-1": [
+   289.5,
+   232.5
+  ],
+  "staff-house-2": [
+   316.5,
+   228.5
+  ],
+  "staff-house-3": [
+   333.5,
+   232.5
+  ],
+  "staff-house-4": [
+   410.5,
+   232.5
+  ],
+  "staff-house-5": [
+   427.5,
+   228.5
+  ],
+  "staff-house-6": [
+   454.5,
+   232.5
+  ],
+  "lab-front": [
+   384.5,
+   84.5
+  ],
+  "plaza-west": [
+   352.5,
+   100.5
+  ],
+  "plaza-east": [
+   394.5,
+   100.5
+  ],
+  "test-terrace": [
+   320.5,
+   147.5
+  ],
+  "test-ground": [
+   321.5,
+   162.5
+  ],
+  "test-ground-south": [
+   321.5,
+   186.5
+  ],
+  "pond-west": [
+   406.5,
+   174.5
+  ],
+  "pond-north": [
+   424.5,
+   158.5
+  ],
+  "pond-east": [
+   437.5,
+   174.5
+  ],
+  "west-green": [
+   339.5,
+   205.5
+  ],
+  "east-green": [
+   405.5,
+   205.5
+  ],
+  "square-nw": [
+   352.5,
+   226.5
+  ],
+  "square-ne": [
+   392.5,
+   226.5
+  ],
+  "square-sw": [
+   350.5,
+   256.5
+  ],
+  "row-west": [
+   305.5,
+   240.5
+  ],
+  "row-east": [
+   440.5,
+   240.5
+  ],
+  "gate": [
+   372.5,
+   276.5
+  ]
+ },
+ "people": [
+  {
+   "name": "Researcher Odile",
+   "id": "krane-researcher-odile",
+   "look": "scientist-woman",
+   "home": "researchers-lodge",
+   "day": [
+    {
+     "at": 7,
+     "to": "lab-yard",
+     "roam": 4
+    },
+    {
+     "at": 12,
+     "to": "glasshouse-front",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "The professor wants readings from a Pokémon whose heart has been closed. Cipher won’t lend us one, funnily enough.",
+    "[...] They walk the River Road now. Black suits, two Pokémon each, and one of the two fights like it can’t stop."
+   ],
+   "say": [
+    "Where did I put that gauge…",
+    "Readings, readings."
+   ],
+   "emotes": [
+    "question",
+    "idea"
+   ]
+  },
+  {
+   "name": "Groundskeeper Bram",
+   "id": "krane-groundskeeper-bram",
+   "look": "man-green-jacket",
+   "home": "staff-house-3",
+   "day": [
+    {
+     "at": 6,
+     "to": "south-lawn",
+     "roam": 5
+    },
+    {
+     "at": 14,
+     "to": "road-head",
+     "roam": 3
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Green all the way to the gate, and then the road goes south to Gateon. Past the gate it’s anybody’s.",
+    "[sweat] The courier came in limping yesterday. Trainers jumped him on the road and he dropped half of what he carried."
+   ],
+   "say": [
+    "Keep off the wet grass.",
+    "Lovely morning."
+   ],
+   "emotes": [
+    "happy",
+    "sweat"
+   ]
+  },
+  {
+   "name": "Aide Corin",
+   "id": "krane-aide-corin",
+   "look": "scientist",
+   "home": "staff-house-1",
+   "day": [
+    {
+     "at": 7,
+     "to": "test-terrace",
+     "roam": 3
+    },
+    {
+     "at": 11,
+     "to": "test-ground",
+     "roam": 5
+    },
+    {
+     "at": 16,
+     "to": "test-terrace",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[sweat] Mind the white line, please. I’ve chalked it twice today, and somebody’s Pokémon keeps scuffing it out.",
+    "When trainers battle on this ground, I write down every move. Ever fought a Pokémon that wouldn’t stop attacking? Tell me how it moved."
+   ],
+   "say": [
+    "Line’s still wet!",
+    "Ready… and go."
+   ],
+   "emotes": [
+    "sweat",
+    "idea"
+   ],
+   "react": {
+    "question": [
+     "A reading? Battle on the ground, I’ll take it down."
+    ]
+   }
+  },
+  {
+   "name": "Researcher Hal",
+   "id": "krane-researcher-hal",
+   "look": "scientist",
+   "home": "visitors-lodge",
+   "day": [
+    {
+     "at": 8,
+     "to": "square-ne",
+     "roam": 4
+    },
+    {
+     "at": 13,
+     "to": "lab-front",
+     "roam": 3
+    },
+    {
+     "at": 17,
+     "to": "square-nw",
+     "roam": 3
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Our instrument crates leave from the depot by the gate every day. I asked where they end up. The Pyramid, the old lab in the Shadow Flats… and Snagem’s fence.",
+    "[...] Not one town buys them. So who out there is building with our gauges?"
+   ],
+   "say": [
+    "Hm. Another crate gone.",
+    "Where to, I wonder…"
+   ],
+   "emotes": [
+    "question",
+    "silence"
+   ]
+  },
+  {
+   "name": "Packer Ivo",
+   "id": "krane-packer-ivo",
+   "look": "man-orange-shirt",
+   "home": "staff-house-5",
+   "day": [
+    {
+     "at": 7,
+     "to": "square-sw",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "row-east",
+     "roam": 4
+    },
+    {
+     "at": 14,
+     "to": "square-sw",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[angry] Somebody stacked a crate of ore on our instruments yesterday. Instruments ride on top. They can’t bear a thing on them!",
+    "Glass from Realgam’s the same. Heavy crates go on first, and the fragile ones last."
+   ],
+   "say": [
+    "Top of the stack!",
+    "Gently, gently."
+   ],
+   "emotes": [
+    "anger",
+    "sweat"
+   ]
+  },
+  {
+   "name": "Deputy Sorrel",
+   "id": "krane-deputy-sorrel",
+   "look": "guard",
+   "home": "staff-house-6",
+   "day": [
+    {
+     "at": 6,
+     "to": "gate",
+     "roam": 3
+    },
+    {
+     "at": 13,
+     "to": "square-sw",
+     "roam": 4
+    },
+    {
+     "at": 15,
+     "to": "gate",
+     "roam": 3
+    },
+    {
+     "at": 21,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[!] You came up the River Road? Did anyone jump you near the gate? That close to town, we come running.",
+    "Further down the road, though, you’re on your own. Every road in Orre is like that."
+   ],
+   "say": [
+    "Mind the road.",
+    "All quiet."
+   ],
+   "emotes": [
+    "alert",
+    "silence"
+   ]
+  },
+  {
+   "name": "Researcher Nell",
+   "id": "krane-researcher-nell",
+   "look": "woman-blue-outfit",
+   "home": "staff-house-2",
+   "day": [
+    {
+     "at": 8,
+     "to": "lab-front",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "plaza-west",
+     "roam": 4
+    },
+    {
+     "at": 13,
+     "to": "lab-front",
+     "roam": 3
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Have you seen a little girl with orange hair? If she’s at the fountain again, tell her lunch was an hour ago.",
+    "[sweat] I’m meant to be logging readings, and I can hear her singing to the rings from here."
+   ],
+   "say": [
+    "Pia? Pia!",
+    "Where is that child…"
+   ],
+   "emotes": [
+    "question",
+    "sweat"
+   ]
+  },
+  {
+   "name": "Pia",
+   "id": "krane-kid-pia",
+   "look": "girl-orange",
+   "home": "staff-house-2",
+   "day": [
+    {
+     "at": 9,
+     "to": "plaza-west",
+     "roam": 5
+    },
+    {
+     "at": 13,
+     "to": "west-green",
+     "roam": 4
+    },
+    {
+     "at": 17,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[happy] Mum says the lab is for work. The fountain isn’t, so I play here.",
+    "Dov kicks his ball on the test ground. The aide shouts, and then Dov kicks it again."
+   ],
+   "say": [
+    "La la la…",
+    "Splash!"
+   ],
+   "emotes": [
+    "happy",
+    "music"
+   ],
+   "react": {
+    "heart": [
+     "[happy] Hee! Do it again!"
+    ]
+   }
+  },
+  {
+   "name": "Dov",
+   "id": "krane-kid-dov",
+   "look": "boy-blue",
+   "home": "staff-house-5",
+   "day": [
+    {
+     "at": 9,
+     "to": "test-ground-south",
+     "roam": 5
+    },
+    {
+     "at": 14,
+     "to": "pond-west",
+     "roam": 4
+    },
+    {
+     "at": 17,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[happy] The ball painted in the middle of the ground makes the best goal. The aide doesn’t think so.",
+    "When I grow up, I’ll battle out there and the aide will have to write down every move I make."
+   ],
+   "say": [
+    "Goal!",
+    "Kick it here!"
+   ],
+   "emotes": [
+    "happy",
+    "alert"
+   ]
+  },
+  {
+   "name": "Mr. Hallam",
+   "id": "krane-elder-hallam",
+   "look": "old-man",
+   "home": "staff-house-4",
+   "day": [
+    {
+     "at": 8,
+     "to": "pond-north",
+     "roam": 3
+    },
+    {
+     "at": 13,
+     "to": "pond-east",
+     "roam": 3
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[...] Leaves again. I fish them out every morning, and every evening the wind brings more off the greens.",
+    "My Marill swims the pond to keep it clear. It does a better job of it than I do."
+   ],
+   "say": [
+    "Leaves, leaves.",
+    "Lovely and still."
+   ],
+   "emotes": [
+    "silence",
+    "happy"
+   ],
+   "pet": {
+    "national": 183,
+    "level": 24
+   }
+  },
+  {
+   "name": "Dr. Ambrose",
+   "id": "krane-visitor-ambrose",
+   "look": "elder-scientist",
+   "home": "visitors-lodge",
+   "day": [
+    {
+     "at": 9,
+     "to": "glasshouse-front",
+     "roam": 3
+    },
+    {
+     "at": 13,
+     "to": "plaza-east",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "pond-east",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I came off the freighter at Gateon and walked the River Road here. Two battles on the way, and I’m no battler!",
+    "[idea] I hear the professor gives a Shadow Scouter to trainers who help him. I would very much like to see one up close."
+   ],
+   "say": [
+    "Remarkable.",
+    "Water, in Orre!"
+   ],
+   "emotes": [
+    "idea",
+    "happy"
+   ]
+  },
+  {
+   "name": "Aide Mae",
+   "id": "krane-aide-mae",
+   "look": "scientist-woman",
+   "home": "glasshouse",
+   "day": [
+    {
+     "at": 7,
+     "to": "glasshouse-front",
+     "roam": 3
+    },
+    {
+     "at": 11,
+     "to": "pond-north",
+     "roam": 3
+    },
+    {
+     "at": 15,
+     "to": "glasshouse-front",
+     "roam": 3
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[sweat] The botanist wants spores from a Hoppip. The nearest ones float over the Oasis Poké Spot, east of Pyrite. That’s a long way to carry a seed.",
+    "Pond water for the glasshouse beds, one can at a time. Please don’t tell the botanist I spilled half of it on the avenue."
+   ],
+   "say": [
+    "One more can…",
+    "Oops."
+   ],
+   "emotes": [
+    "sweat",
+    "happy"
+   ]
+  },
+  {
+   "name": "Researcher Tam",
+   "id": "krane-researcher-tam",
+   "look": "young-man",
+   "home": "researchers-lodge",
+   "day": [
+    {
+     "at": 6,
+     "to": "gate",
+     "roam": 4
+    },
+    {
+     "at": 7,
+     "to": "row-west",
+     "roam": 4
+    },
+    {
+     "at": 8,
+     "to": "plaza-east",
+     "roam": 4
+    },
+    {
+     "at": 12,
+     "to": "east-green",
+     "roam": 4
+    },
+    {
+     "at": 17,
+     "to": "row-east",
+     "roam": 4
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[happy] Twice round the campus before the lab opens. My Electrike does it four times.",
+    "I don’t run past the gate, though. Out there, a trainer who sees you is a trainer who wants a battle."
+   ],
+   "say": [
+    "Morning!",
+    "Keep up, Electrike!"
+   ],
+   "emotes": [
+    "happy",
+    "music"
+   ],
+   "pet": {
+    "national": 309,
+    "level": 22
+   }
+  }
+ ],
+ "trainers": [
+  {
+   "class": "Cipher Peons",
+   "name": "Bryn and Zale",
+   "look": "man-dark-suit",
+   "partner": "woman-dark-dress",
+   "tint": 0,
+   "at": [
+    404,
+    334
+   ],
+   "face": "s",
+   "range": 4,
+   "music": "boy",
+   "field": 2,
+   "weekly": true,
+   "patrol": true,
+   "party": [
+    {
+     "national": 169,
+     "level": 32
+    },
+    {
+     "national": 164,
+     "level": 34,
+     "shadow": true
+    },
+    {
+     "national": 110,
+     "level": 31
+    },
+    {
+     "national": 227,
+     "level": 33,
+     "shadow": true
+    }
+   ],
+   "intro": "Hand over the goods, and your Pokémon while you are at it.",
+   "lose": "Report it to the admin. Go!",
+   "after": [
+    "We walk this road every day. You will meet us again, and next time we will not be alone."
+   ],
+   "day": [
+    {
+     "at": 0,
+     "to": [
+      493.5,
+      788.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 0.5,
+     "to": [
+      468.5,
+      864.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 1,
+     "to": [
+      438.5,
+      938.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 1.5,
+     "to": [
+      468.5,
+      864.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 2,
+     "to": [
+      493.5,
+      788.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 2.5,
+     "to": [
+      514.5,
+      711.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 3,
+     "to": [
+      519,
+      632
+     ],
+     "roam": 2
+    },
+    {
+     "at": 3.5,
+     "to": [
+      499,
+      554.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 4,
+     "to": [
+      467,
+      481.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 4.5,
+     "to": [
+      435,
+      408
+     ],
+     "roam": 2
+    },
+    {
+     "at": 5,
+     "to": [
+      404,
+      334
+     ],
+     "roam": 2
+    },
+    {
+     "at": 5.5,
+     "to": [
+      435,
+      408
+     ],
+     "roam": 2
+    },
+    {
+     "at": 6,
+     "to": [
+      467,
+      481.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 6.5,
+     "to": [
+      499,
+      554.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 7,
+     "to": [
+      519,
+      632
+     ],
+     "roam": 2
+    },
+    {
+     "at": 7.5,
+     "to": [
+      514.5,
+      711.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 8,
+     "to": [
+      493.5,
+      788.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 8.5,
+     "to": [
+      468.5,
+      864.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 9,
+     "to": [
+      438.5,
+      938.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 9.5,
+     "to": [
+      468.5,
+      864.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 10,
+     "to": [
+      493.5,
+      788.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 10.5,
+     "to": [
+      514.5,
+      711.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 11,
+     "to": [
+      519,
+      632
+     ],
+     "roam": 2
+    },
+    {
+     "at": 11.5,
+     "to": [
+      499,
+      554.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 12,
+     "to": [
+      467,
+      481.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 12.5,
+     "to": [
+      435,
+      408
+     ],
+     "roam": 2
+    },
+    {
+     "at": 13,
+     "to": [
+      404,
+      334
+     ],
+     "roam": 2
+    },
+    {
+     "at": 13.5,
+     "to": [
+      435,
+      408
+     ],
+     "roam": 2
+    },
+    {
+     "at": 14,
+     "to": [
+      467,
+      481.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 14.5,
+     "to": [
+      499,
+      554.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 15,
+     "to": [
+      519,
+      632
+     ],
+     "roam": 2
+    },
+    {
+     "at": 15.5,
+     "to": [
+      514.5,
+      711.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 16,
+     "to": [
+      493.5,
+      788.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 16.5,
+     "to": [
+      468.5,
+      864.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 17,
+     "to": [
+      438.5,
+      938.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 17.5,
+     "to": [
+      468.5,
+      864.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 18,
+     "to": [
+      493.5,
+      788.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 18.5,
+     "to": [
+      514.5,
+      711.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 19,
+     "to": [
+      519,
+      632
+     ],
+     "roam": 2
+    },
+    {
+     "at": 19.5,
+     "to": [
+      499,
+      554.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 20,
+     "to": [
+      467,
+      481.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 20.5,
+     "to": [
+      435,
+      408
+     ],
+     "roam": 2
+    },
+    {
+     "at": 21,
+     "to": [
+      404,
+      334
+     ],
+     "roam": 2
+    },
+    {
+     "at": 21.5,
+     "to": [
+      435,
+      408
+     ],
+     "roam": 2
+    },
+    {
+     "at": 22,
+     "to": [
+      467,
+      481.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 22.5,
+     "to": [
+      499,
+      554.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 23,
+     "to": [
+      519,
+      632
+     ],
+     "roam": 2
+    },
+    {
+     "at": 23.5,
+     "to": [
+      514.5,
+      711.5
+     ],
+     "roam": 2
+    }
+   ],
+   "id": "orre-krane.patrol.0"
+  },
+  {
+   "class": "Cipher Peon",
+   "name": "Sallow",
+   "look": "man-dark-suit",
+   "tint": 0,
+   "at": [
+    424.5,
+    382.5
+   ],
+   "face": "n",
+   "range": 4,
+   "music": "boy",
+   "field": 2,
+   "if": "quest.krane-road-readings.active",
+   "party": [
+    {
+     "national": 198,
+     "level": 36
+    },
+    {
+     "national": 207,
+     "level": 37,
+     "shadow": true
+    }
+   ],
+   "intro": "The Lab sent you? Then the Lab can watch you lose.",
+   "lose": "Hmph. Tell your professor his readings won’t help it.",
+   "after": [
+    "That Gligar wears itself down with every move. Cipher has more where it came from."
+   ],
+   "id": "orre-krane.cipher.sallow"
+  }
+ ],
+ "rooms": {
+  "Krane's Laboratory": {
+   "residents": [
+    {
+     "name": "Night aide Wren",
+     "id": "krane-lab-wren",
+     "look": "scientist-woman",
+     "talk": [
+      "[sleep] Hm? Sorry. I watch the machines all night, so the day is when I nap.",
+      "If the front desk is busy, be patient. Half of Orre seems to bring their Shadow Scouter here to be mended."
+     ]
+    }
+   ]
+  },
+  "Researchers' Lodge": {
+   "residents": [
+    {
+     "name": "Porter Gus",
+     "id": "krane-lodge-gus",
+     "look": "man-grey-green",
+     "talk": [
+      "Boots off at the door, please. The cook mops this floor twice a day, and she’ll know it was you.",
+      "[sweat] Odile has left her gauge on the stairs again. If you see her, would you tell her?"
+     ]
+    }
+   ]
+  },
+  "Visitors' Lodge": {
+   "residents": [
+    {
+     "name": "Lodge keeper Ines",
+     "id": "krane-lodge-ines",
+     "look": "woman-brown",
+     "talk": [
+      "Dr. Ambrose asked for a second blanket last night. The desert gets cold after dark, and nobody believes it till they’re here.",
+      "[question] Did you walk up from Gateon too? Sit by the window a minute. The view of the glasshouse is the best thing we have."
+     ]
+    }
+   ]
+  },
+  "Glasshouse": {
+   "residents": [
+    {
+     "name": "Student Ruel",
+     "id": "krane-glasshouse-ruel",
+     "look": "young-man",
+     "talk": [
+      "I water the benches in order, one to forty. If I lose count, I start again at one.",
+      "[happy] Mae sleeps on a cot behind the cabbages. She says it’s the only warm room on the campus."
+     ]
+    }
+   ]
+  },
+  "Staff House 1": {
+   "residents": [
+    {
+     "name": "Corin's father",
+     "id": "krane-staff1-father",
+     "look": "old-man-bald",
+     "talk": [
+      "Corin’s out on the test ground, chalking lines. He did that as a boy too, on my kitchen floor."
+     ]
+    }
+   ]
+  },
+  "Staff House 2": {
+   "residents": [
+    {
+     "name": "Pia's grandmother",
+     "id": "krane-staff2-gran",
+     "look": "old-woman",
+     "talk": [
+      "Pia has gone to the fountain. She’ll come home wet to the elbows and starving.",
+      "[happy] Nell works such hours. I tell her the rings will still be there in the morning."
+     ]
+    }
+   ]
+  },
+  "Staff House 3": {
+   "residents": [
+    {
+     "name": "Olla",
+     "id": "krane-staff3-olla",
+     "look": "woman-apron",
+     "talk": [
+      "Bram’s out on the lawns till the light goes. If you see him, tell him the soup’s on."
+     ]
+    }
+   ]
+  },
+  "Staff House 4": {
+   "residents": [
+    {
+     "name": "Mrs. Hallam",
+     "id": "krane-staff4-hallam",
+     "look": "old-woman-purple",
+     "talk": [
+      "My husband’s down at the pond again, isn’t he? Tell him his tea’s gone cold."
+     ]
+    }
+   ]
+  },
+  "Staff House 5": {
+   "residents": [
+    {
+     "name": "Dov's mother",
+     "id": "krane-staff5-mother",
+     "look": "woman-pink-dress",
+     "talk": [
+      "[sweat] Dov took the good ball again. If the aide on the test ground sends him home, I hope he sends the ball too.",
+      "Ivo packs crates at the gate all day. Has he told you which way up the instruments go? He tells everyone."
+     ]
+    }
+   ]
+  },
+  "Staff House 6": {
+   "residents": [
+    {
+     "name": "Sorrel's sister Ada",
+     "id": "krane-staff6-ada",
+     "look": "woman-grey-orange",
+     "talk": [
+      "My brother keeps the gate. He comes home with sand in his cap and a story about every trainer who came up the road.",
+      "[question] Are you one of his stories? You look like you’ve been on the road."
+     ]
+    }
+   ]
+  }
+ }
+}

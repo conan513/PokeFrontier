@@ -12037,8 +12037,8 @@
    "species": [
     {
      "national": 344,
-     "min": 52,
-     "max": 55
+     "min": 50,
+     "max": 54
     }
    ],
    "titan": true
@@ -12109,24 +12109,24 @@
    "cave": [
     {
      "national": 42,
-     "min": 44,
-     "max": 46
+     "min": 39,
+     "max": 42
     },
     {
      "national": 302,
-     "min": 44,
-     "max": 46,
+     "min": 39,
+     "max": 42,
      "rare": 0
     },
     {
      "national": 344,
-     "min": 45,
-     "max": 47
+     "min": 40,
+     "max": 43
     },
     {
      "national": 354,
-     "min": 45,
-     "max": 47
+     "min": 40,
+     "max": 43
     }
    ]
   }

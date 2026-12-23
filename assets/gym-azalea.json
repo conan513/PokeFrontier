@@ -167,52 +167,6 @@
    "height": 2.6,
    "edge": "slope",
    "slope": 2
-  },
-  {
-   "poly": [
-    [
-     51,
-     38
-    ],
-    [
-     56,
-     38
-    ],
-    [
-     56,
-     48
-    ],
-    [
-     51,
-     48
-    ]
-   ],
-   "height": 3.6,
-   "edge": "slope",
-   "slope": 4
-  },
-  {
-   "poly": [
-    [
-     73,
-     38
-    ],
-    [
-     78,
-     38
-    ],
-    [
-     78,
-     48
-    ],
-    [
-     73,
-     48
-    ]
-   ],
-   "height": 3.6,
-   "edge": "slope",
-   "slope": 4
   }
  ],
  "sheer": [
@@ -381,195 +335,6 @@
     ]
    ],
    "mat": "pavement"
-  },
-  {
-   "poly": [
-    [
-     50,
-     24
-    ],
-    [
-     78,
-     24
-    ],
-    [
-     78,
-     62
-    ],
-    [
-     50,
-     62
-    ]
-   ],
-   "mat": "moss"
-  },
-  {
-   "poly": [
-    [
-     55,
-     34
-    ],
-    [
-     74,
-     34
-    ],
-    [
-     74,
-     52
-    ],
-    [
-     55,
-     52
-    ]
-   ],
-   "mat": "meadow"
-  },
-  {
-   "poly": [
-    [
-     50,
-     24
-    ],
-    [
-     78,
-     24
-    ],
-    [
-     78,
-     25
-    ],
-    [
-     50,
-     25
-    ]
-   ],
-   "mat": "pavement"
-  },
-  {
-   "poly": [
-    [
-     50,
-     61
-    ],
-    [
-     78,
-     61
-    ],
-    [
-     78,
-     62
-    ],
-    [
-     50,
-     62
-    ]
-   ],
-   "mat": "pavement"
-  },
-  {
-   "poly": [
-    [
-     50,
-     24
-    ],
-    [
-     51,
-     24
-    ],
-    [
-     51,
-     62
-    ],
-    [
-     50,
-     62
-    ]
-   ],
-   "mat": "pavement"
-  },
-  {
-   "poly": [
-    [
-     77,
-     24
-    ],
-    [
-     78,
-     24
-    ],
-    [
-     78,
-     62
-    ],
-    [
-     77,
-     62
-    ]
-   ],
-   "mat": "pavement"
-  },
-  {
-   "poly": [
-    [
-     50,
-     43
-    ],
-    [
-     78,
-     43
-    ],
-    [
-     78,
-     44
-    ],
-    [
-     50,
-     44
-    ]
-   ],
-   "mat": "pavement"
-  },
-  {
-   "poly": [
-    [
-     62,
-     54
-    ],
-    [
-     67,
-     54
-    ],
-    [
-     67,
-     59
-    ],
-    [
-     62,
-     59
-    ]
-   ],
-   "mat": "pavement"
-  },
-  {
-   "poly": [
-    [
-     62,
-     28
-    ],
-    [
-     67,
-     28
-    ],
-    [
-     67,
-     33
-    ],
-    [
-     62,
-     33
-    ]
-   ],
-   "mat": "pavement"
   }
  ],
  "places": [
@@ -600,8 +365,13 @@
  "wild": {
   "budget": 0
  },
- "arena": {"lid":"g02yuka_b@0,0,32,32",
-  "cover": [50, 24, 78, 62],
+ "arena": {
+  "cover": [
+   50,
+   24,
+   78,
+   62
+  ],
   "marks": [
    [
     64.5,
@@ -623,7 +393,8 @@
   "queue": [
    69.5,
    79.5
-  ]
+  ],
+  "reveal": false
  },
  "buildings": [
   {
@@ -797,30 +568,6 @@
  ],
  "props": [
   {
-   "kind": "bush",
-   "x": 52.5,
-   "z": 28.5,
-   "scale": 1.1
-  },
-  {
-   "kind": "bush",
-   "x": 76.5,
-   "z": 28.5,
-   "scale": 1.1
-  },
-  {
-   "kind": "bush",
-   "x": 52.5,
-   "z": 54.5,
-   "scale": 1.0
-  },
-  {
-   "kind": "bush",
-   "x": 76.5,
-   "z": 54.5,
-   "scale": 1.0
-  },
-  {
    "kind": "round",
    "x": 33.5,
    "z": 22.5,
@@ -930,9 +677,5 @@
    ],
    "kind": "grassy"
   }
- ],
- "obstacles": [
-  {"id": "azalea-hedge-w", "kind": "brush", "hp": 1, "regrow": 90, "hint": "A clipped hedge between the beds. Something sharp or hot might clear it.", "at": [55.5,43.5], "r": 1, "wall": {"points": [[55,35.4],[55,50.6]], "kind": "bush"}},
-  {"id": "azalea-hedge-e", "kind": "brush", "hp": 1, "regrow": 90, "hint": "A clipped hedge between the beds. Something sharp or hot might clear it.", "at": [74.5,43.5], "r": 1, "wall": {"points": [[74,35.4],[74,50.6]], "kind": "bush"}}
  ]
 }

@@ -2084,15 +2084,15 @@
    "party": [
     {
      "national": 44,
-     "level": 39
+     "level": 32
     },
     {
      "national": 45,
-     "level": 40
+     "level": 33
     },
     {
      "national": 182,
-     "level": 39
+     "level": 32
     }
    ],
    "intro": "A picnic on Route 121 isn't complete without a battle. Here's dessert!",
@@ -2115,11 +2115,11 @@
    "party": [
     {
      "national": 352,
-     "level": 40
+     "level": 33
     },
     {
      "national": 286,
-     "level": 40
+     "level": 33
     }
    ],
    "intro": "You can't see half of what lives on this road. Let me show you one of them!",
@@ -2142,15 +2142,15 @@
    "party": [
     {
      "national": 333,
-     "level": 39
+     "level": 32
     },
     {
      "national": 334,
-     "level": 41
+     "level": 35
     },
     {
      "national": 279,
-     "level": 40
+     "level": 33
     }
    ],
    "intro": "My birds can see all the way to Mt. Pyre from the lookout. They saw you coming!",
@@ -2173,11 +2173,11 @@
    "party": [
     {
      "national": 337,
-     "level": 41
+     "level": 35
     },
     {
      "national": 178,
-     "level": 40
+     "level": 33
     }
    ],
    "intro": "The moon told me to battle the next person on the bay road. Hello, next person.",
@@ -2200,15 +2200,15 @@
    "party": [
     {
      "national": 322,
-     "level": 40
+     "level": 33
     },
     {
      "national": 323,
-     "level": 42
+     "level": 36
     },
     {
      "national": 75,
-     "level": 41
+     "level": 35
     }
    ],
    "intro": "I climb the humps of Camerupt Point every morning. Today I'll climb over you!",
@@ -2231,11 +2231,11 @@
    "party": [
     {
      "national": 73,
-     "level": 41
+     "level": 35
     },
     {
      "national": 279,
-     "level": 42
+     "level": 36
     }
    ],
    "intro": "The Route 122 shallows are my lap pool. You're in my lane!",
@@ -2258,15 +2258,15 @@
    "party": [
     {
      "national": 353,
-     "level": 42
+     "level": 36
     },
     {
      "national": 355,
-     "level": 42
+     "level": 36
     },
     {
      "national": 354,
-     "level": 43
+     "level": 38
     }
    ],
    "intro": "The ones resting here don't like noise. Let's be quick and quiet about this.",
@@ -2289,15 +2289,15 @@
    "party": [
     {
      "national": 358,
-     "level": 43
+     "level": 38
     },
     {
      "national": 326,
-     "level": 43
+     "level": 38
     },
     {
      "national": 356,
-     "level": 44
+     "level": 39
     }
    ],
    "intro": "The fog only thins for those strong enough to reach the summit. Prove you are!",
@@ -2320,15 +2320,15 @@
    "party": [
     {
      "national": 320,
-     "level": 42
+     "level": 36
     },
     {
      "national": 278,
-     "level": 41
+     "level": 35
     },
     {
      "national": 279,
-     "level": 43
+     "level": 38
     }
    ],
    "intro": "Swimming to Mossdeep! Battling you first!",
@@ -2351,15 +2351,15 @@
    "party": [
     {
      "national": 319,
-     "level": 44
+     "level": 39
     },
     {
      "national": 73,
-     "level": 43
+     "level": 38
     },
     {
      "national": 130,
-     "level": 44
+     "level": 39
     }
    ],
    "intro": "Something big's been taking my bait. Was that you?",
@@ -2382,15 +2382,15 @@
    "party": [
     {
      "national": 67,
-     "level": 44
+     "level": 39
     },
     {
      "national": 279,
-     "level": 44
+     "level": 39
     },
     {
      "national": 320,
-     "level": 45
+     "level": 40
     }
    ],
    "intro": "Last bar before Mossdeep! Nobody passes without a battle!",
@@ -2413,15 +2413,15 @@
    "party": [
     {
      "national": 277,
-     "level": 44
+     "level": 39
     },
     {
      "national": 310,
-     "level": 44
+     "level": 39
     },
     {
      "national": 320,
-     "level": 45
+     "level": 40
     }
    ],
    "intro": "Wade, swim, battle! The Route 124 triathlon!",
@@ -2445,15 +2445,15 @@
    "party": [
     {
      "national": 336,
-     "level": 44
+     "level": 39
     },
     {
      "national": 269,
-     "level": 44
+     "level": 39
     },
     {
      "national": 202,
-     "level": 45
+     "level": 40
     }
    ],
    "intro": "Prepare for trouble! Those three starters on the court belong to Team Rocket now!",
@@ -2477,15 +2477,15 @@
    "party": [
     {
      "national": 331,
-     "level": 44
+     "level": 39
     },
     {
      "national": 358,
-     "level": 44
+     "level": 39
     },
     {
      "national": 110,
-     "level": 45
+     "level": 40
     }
    ],
    "intro": "And make it double! A referee school is just a school full of Pokémon nobody's watching!",
@@ -2507,11 +2507,11 @@
    "party": [
     {
      "national": 352,
-     "level": 42
+     "level": 36
     },
     {
      "national": 262,
-     "level": 41
+     "level": 35
     }
    ],
    "intro": "On the way to the Safari Zone? A battle first, as a gentleman insists.",
@@ -2533,11 +2533,11 @@
    "party": [
     {
      "national": 43,
-     "level": 41
+     "level": 35
     },
     {
      "national": 44,
-     "level": 42
+     "level": 36
     }
    ],
    "intro": "I came to Route 121 for the flowers. You'll do for a battle.",
@@ -2559,11 +2559,11 @@
    "party": [
     {
      "national": 327,
-     "level": 40
+     "level": 33
     },
     {
      "national": 333,
-     "level": 41
+     "level": 35
     }
    ],
    "intro": "I'm camping on Volley Downs for film night! Battle me till the film starts?",
@@ -2585,11 +2585,11 @@
    "party": [
     {
      "national": 177,
-     "level": 41
+     "level": 35
     },
     {
      "national": 178,
-     "level": 43
+     "level": 38
     }
    ],
    "intro": "Something landed on Camerupt Point once. My Xatu still stares at the spot. Battle us.",
@@ -2611,11 +2611,11 @@
    "party": [
     {
      "national": 353,
-     "level": 42
+     "level": 36
     },
     {
      "national": 355,
-     "level": 43
+     "level": 38
     }
    ],
    "intro": "Mt. Pyre's ghosts walk the shore at night. So do I. Battle?",
@@ -2637,11 +2637,11 @@
    "party": [
     {
      "national": 322,
-     "level": 42
+     "level": 36
     },
     {
      "national": 323,
-     "level": 44
+     "level": 39
     }
    ],
    "intro": "Camerupt Point's grass is scorched in a ring. My Camerupt didn't do it. Probably.",

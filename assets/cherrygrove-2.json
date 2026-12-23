@@ -2312,11 +2312,11 @@
    "party": [
     {
      "national": 16,
-     "level": 20
+     "level": 3
     },
     {
      "national": 187,
-     "level": 21
+     "level": 5
     }
    ],
    "intro": "A road with a river of Pidgey in it! Ha. Battle!",
@@ -2338,11 +2338,11 @@
    "party": [
     {
      "national": 161,
-     "level": 21
+     "level": 5
     },
     {
      "national": 179,
-     "level": 21
+     "level": 5
     }
    ],
    "intro": "This road's mine! Let's see what you've got!",
@@ -2364,15 +2364,15 @@
    "party": [
     {
      "national": 74,
-     "level": 21
+     "level": 5
     },
     {
      "national": 50,
-     "level": 21
+     "level": 5
     },
     {
      "national": 216,
-     "level": 22
+     "level": 6
     }
    ],
    "intro": "I walk up Route 30 every day. Let me see your legs!",
@@ -2394,15 +2394,15 @@
    "party": [
     {
      "national": 10,
-     "level": 20
+     "level": 3
     },
     {
      "national": 167,
-     "level": 21
+     "level": 5
     },
     {
      "national": 69,
-     "level": 21
+     "level": 5
     }
    ],
    "intro": "The Spinarak came down from the trees. You're going to battle them now!",
@@ -2424,11 +2424,11 @@
    "party": [
     {
      "national": 163,
-     "level": 22
+     "level": 6
     },
     {
      "national": 16,
-     "level": 22
+     "level": 6
     }
    ],
    "intro": "I'm going to be the best in the school. Let's make it quick.",
@@ -2450,15 +2450,15 @@
    "party": [
     {
      "national": 191,
-     "level": 22
+     "level": 6
     },
     {
      "national": 187,
-     "level": 22
+     "level": 6
     },
     {
      "national": 161,
-     "level": 23
+     "level": 8
     }
    ],
    "intro": "I camped out for three nights waiting for you. Battle time!",
@@ -2480,15 +2480,15 @@
    "party": [
     {
      "national": 69,
-     "level": 23
+     "level": 8
     },
     {
      "national": 43,
-     "level": 23
+     "level": 8
     },
     {
      "national": 191,
-     "level": 23
+     "level": 8
     }
    ],
    "intro": "My picnic got cold. Now I'm angry, and so are my Pokémon!",
@@ -2510,15 +2510,15 @@
    "party": [
     {
      "national": 19,
-     "level": 22
+     "level": 6
     },
     {
      "national": 16,
-     "level": 22
+     "level": 6
     },
     {
      "national": 179,
-     "level": 22
+     "level": 6
     }
    ],
    "intro": "The Azalea road is mine. And the corridor too.",
@@ -2540,15 +2540,15 @@
    "party": [
     {
      "national": 72,
-     "level": 23
+     "level": 8
     },
     {
      "national": 98,
-     "level": 23
+     "level": 8
     },
     {
      "national": 120,
-     "level": 24
+     "level": 10
     }
    ],
    "intro": "Seaside duel! Show me your nerve on the sand!",
@@ -2570,15 +2570,15 @@
    "party": [
     {
      "national": 190,
-     "level": 24
+     "level": 10
     },
     {
      "national": 204,
-     "level": 23
+     "level": 8
     },
     {
      "national": 16,
-     "level": 23
+     "level": 8
     }
    ],
    "intro": "The hollow is mine. Every palm in it has a bird on it.",
@@ -2600,15 +2600,15 @@
    "party": [
     {
      "national": 74,
-     "level": 23
+     "level": 8
     },
     {
      "national": 27,
-     "level": 23
+     "level": 8
     },
     {
      "national": 231,
-     "level": 24
+     "level": 10
     }
    ],
    "intro": "The gorge is steep. You must be tough to be here!",
@@ -2630,15 +2630,15 @@
    "party": [
     {
      "national": 129,
-     "level": 21
+     "level": 5
     },
     {
      "national": 118,
-     "level": 21
+     "level": 5
     },
     {
      "national": 183,
-     "level": 22
+     "level": 6
     }
    ],
    "intro": "The sink is mine to fish, and I fish it every morning. Battle!",
@@ -2660,15 +2660,15 @@
    "party": [
     {
      "national": 17,
-     "level": 22
+     "level": 6
     },
     {
      "national": 163,
-     "level": 21
+     "level": 5
     },
     {
      "national": 16,
-     "level": 21
+     "level": 5
     }
    ],
    "intro": "Hoothoot kept me up all night, so now I'm cross. Battle!",
@@ -2695,15 +2695,15 @@
    "party": [
     {
      "national": 187,
-     "level": 21
+     "level": 5
     },
     {
      "national": 191,
-     "level": 21
+     "level": 5
     },
     {
      "national": 43,
-     "level": 22
+     "level": 6
     }
    ],
    "intro": "I picked flowers all the way here. My Pokémon are just as pretty!",
@@ -2725,15 +2725,15 @@
    "party": [
     {
      "national": 19,
-     "level": 22
+     "level": 6
     },
     {
      "national": 161,
-     "level": 21
+     "level": 5
     },
     {
      "national": 21,
-     "level": 22
+     "level": 6
     }
    ],
    "intro": "You walk like you're going somewhere. I'll walk you into a battle first!",
@@ -2759,15 +2759,15 @@
    "party": [
     {
      "national": 74,
-     "level": 22
+     "level": 6
     },
     {
      "national": 66,
-     "level": 22
+     "level": 6
     },
     {
      "national": 95,
-     "level": 23
+     "level": 8
     }
    ],
    "intro": "Rocks are friendlier than people. Let's see about your Pokémon.",
@@ -2789,15 +2789,15 @@
    "party": [
     {
      "national": 129,
-     "level": 22
+     "level": 6
     },
     {
      "national": 118,
-     "level": 22
+     "level": 6
     },
     {
      "national": 183,
-     "level": 23
+     "level": 8
     }
    ],
    "intro": "Nothing's biting, so you'll have to do. Battle!",
@@ -2824,15 +2824,15 @@
    "party": [
     {
      "national": 27,
-     "level": 22
+     "level": 6
     },
     {
      "national": 165,
-     "level": 22
+     "level": 6
     },
     {
      "national": 74,
-     "level": 23
+     "level": 8
     }
    ],
    "intro": "I slept in a ditch last night and I'm proud of it. Battle!",
@@ -2854,15 +2854,15 @@
    "party": [
     {
      "national": 16,
-     "level": 22
+     "level": 6
     },
     {
      "national": 183,
-     "level": 22
+     "level": 6
     },
     {
      "national": 209,
-     "level": 23
+     "level": 8
     }
    ],
    "intro": "I packed rice balls for the whole walk. Win first, then I'll think about sharing.",
@@ -2888,15 +2888,15 @@
    "party": [
     {
      "national": 11,
-     "level": 21
+     "level": 5
     },
     {
      "national": 165,
-     "level": 21
+     "level": 5
     },
     {
      "national": 14,
-     "level": 22
+     "level": 6
     }
    ],
    "intro": "Shh! Don't scare the bugs. Okay, now battle!",
@@ -2918,15 +2918,15 @@
    "party": [
     {
      "national": 161,
-     "level": 22
+     "level": 6
     },
     {
      "national": 187,
-     "level": 22
+     "level": 6
     },
     {
      "national": 183,
-     "level": 22
+     "level": 6
     }
    ],
    "intro": "I'm walking to my gran's. Stand there and I'll beat you on the way.",
@@ -2953,15 +2953,15 @@
    "party": [
     {
      "national": 66,
-     "level": 23
+     "level": 8
     },
     {
      "national": 74,
-     "level": 22
+     "level": 6
     },
     {
      "national": 95,
-     "level": 23
+     "level": 8
     }
    ],
    "intro": "A good boot lasts ten years. Let's see if your team does.",
@@ -2983,15 +2983,15 @@
    "party": [
     {
      "national": 19,
-     "level": 22
+     "level": 6
     },
     {
      "national": 41,
-     "level": 22
+     "level": 6
     },
     {
      "national": 194,
-     "level": 22
+     "level": 6
     }
    ],
    "intro": "Everything past here is Azalea's problem. Battle me before you go!",
@@ -3017,15 +3017,15 @@
    "party": [
     {
      "national": 16,
-     "level": 22
+     "level": 6
     },
     {
      "national": 21,
-     "level": 22
+     "level": 6
     },
     {
      "national": 163,
-     "level": 23
+     "level": 8
     }
    ],
    "intro": "A sharp eye catches the bird before it flies. Mine caught you.",
@@ -3047,15 +3047,15 @@
    "party": [
     {
      "national": 25,
-     "level": 22
+     "level": 6
     },
     {
      "national": 161,
-     "level": 22
+     "level": 6
     },
     {
      "national": 187,
-     "level": 23
+     "level": 8
     }
    ],
    "intro": "Is that a Pokémon at your feet? Mine's cuter. Prove me wrong!",
@@ -3082,15 +3082,15 @@
    "party": [
     {
      "national": 167,
-     "level": 22
+     "level": 6
     },
     {
      "national": 165,
-     "level": 22
+     "level": 6
     },
     {
      "national": 46,
-     "level": 23
+     "level": 8
     }
    ],
    "intro": "I followed the webs. They led me straight to you.",
@@ -3112,15 +3112,15 @@
    "party": [
     {
      "national": 27,
-     "level": 23
+     "level": 8
     },
     {
      "national": 23,
-     "level": 22
+     "level": 6
     },
     {
      "national": 74,
-     "level": 22
+     "level": 6
     }
    ],
    "intro": "I pitched my tent right here. You're standing in my yard!",
@@ -3146,15 +3146,15 @@
    "party": [
     {
      "national": 194,
-     "level": 22
+     "level": 6
     },
     {
      "national": 60,
-     "level": 22
+     "level": 6
     },
     {
      "national": 183,
-     "level": 23
+     "level": 8
     }
    ],
    "intro": "The springs are quiet today and I came for quiet. Battle.",
@@ -3176,15 +3176,15 @@
    "party": [
     {
      "national": 183,
-     "level": 22
+     "level": 6
     },
     {
      "national": 209,
-     "level": 23
+     "level": 8
     },
     {
      "national": 16,
-     "level": 22
+     "level": 6
     }
    ],
    "intro": "I climbed the Palm Hills for the view and you're standing in it!",
@@ -3211,15 +3211,15 @@
    "party": [
     {
      "national": 163,
-     "level": 23
+     "level": 8
     },
     {
      "national": 177,
-     "level": 23
+     "level": 8
     },
     {
      "national": 17,
-     "level": 24
+     "level": 10
     }
    ],
    "intro": "My Natu saw you coming. It sees everything.",

@@ -639,13 +639,13 @@
    "species": [
     {
      "national": 66,
-     "min": 43,
-     "max": 45
+     "min": 38,
+     "max": 40
     },
     {
      "national": 296,
-     "min": 43,
-     "max": 45
+     "min": 38,
+     "max": 40
     }
    ]
   },
@@ -656,13 +656,13 @@
    "species": [
     {
      "national": 66,
-     "min": 43,
-     "max": 45
+     "min": 38,
+     "max": 40
     },
     {
      "national": 296,
-     "min": 43,
-     "max": 45
+     "min": 38,
+     "max": 40
     }
    ]
   },
@@ -673,13 +673,13 @@
    "species": [
     {
      "national": 66,
-     "min": 43,
-     "max": 45
+     "min": 38,
+     "max": 40
     },
     {
      "national": 296,
-     "min": 43,
-     "max": 45
+     "min": 38,
+     "max": 40
     }
    ]
   },
@@ -689,13 +689,13 @@
    "species": [
     {
      "national": 66,
-     "min": 43,
-     "max": 45
+     "min": 38,
+     "max": 40
     },
     {
      "national": 296,
-     "min": 43,
-     "max": 45
+     "min": 38,
+     "max": 40
     }
    ],
    "at": [64, 66]
@@ -830,23 +830,23 @@
    "cave": [
     {
      "national": 42,
-     "min": 44,
-     "max": 46
+     "min": 39,
+     "max": 42
     },
     {
      "national": 66,
-     "min": 43,
-     "max": 45
+     "min": 38,
+     "max": 40
     },
     {
      "national": 296,
-     "min": 43,
-     "max": 45
+     "min": 38,
+     "max": 40
     },
     {
      "national": 75,
-     "min": 43,
-     "max": 45
+     "min": 38,
+     "max": 40
     }
    ]
   }
@@ -1094,13 +1094,13 @@
    "species": [
     {
      "national": 66,
-     "min": 43,
-     "max": 45
+     "min": 38,
+     "max": 40
     },
     {
      "national": 296,
-     "min": 43,
-     "max": 45
+     "min": 38,
+     "max": 40
     }
    ]
   },

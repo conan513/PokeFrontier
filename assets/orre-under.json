@@ -1,0 +1,1987 @@
+{
+ "name": "The Under",
+ "league": "orre",
+ "size": 320,
+ "base": 4,
+ "seaLevel": -40,
+ "ground": "cave",
+ "underground": true,
+ "wall": "cave",
+ "scatter": 0,
+ "relief": false,
+ "wilderness": false,
+ "plateaus": [
+  {
+   "poly": [
+    [
+     -8,
+     -8
+    ],
+    [
+     328,
+     -8
+    ],
+    [
+     328,
+     328
+    ],
+    [
+     -8,
+     328
+    ]
+   ],
+   "height": 22,
+   "edge": "sheer"
+  }
+ ],
+ "floor": {
+  "x": 32,
+  "z": 32,
+  "y": 4,
+  "room": {
+   "label": "The Under",
+   "area": 11,
+   "outdoor": true,
+   "stepped": true,
+   "tiles": [
+    "                                                                                                                                ",
+    "                                                                                                                                ",
+    "                                                                                                                                ",
+    "    .......,,,,,,,,.......     .....dggggggd.....     .dggggggd...onnnnnno.     ..onnnnnnno....dgggggggd..  ponnnnnnnoprrrrrrrr ",
+    "    .......,,,,,,,,.......     .....dffffffd.....     .dffffffd...mllllllm.     ..mlllllllm....dfffffffd..  pmlllllllmprrrrrrrr ",
+    "    .......,,,,,,,,.......     .....deeeeeed.....     .deeeeeed...kjjjjjjk.     ..kjjjjjjjk....deeeeeeed..  pkjjjjjjjkqrrrrrrrr ",
+    "    .......,,,,,,,,.......     .....dccccccd.....     .dccccccd...ihhhhhhi.     ..ihhhhhhhi....dcccccccd..  pihhhhhhhiqrrrrrrrr ",
+    "    .......,,,,,,,,.......     ..................     .....................     ..........................  ppppppppppqrrrrrrrr ",
+    "    ...a...,,,,,,,,...a...     ..................     .....................     ..........................  ppppppppppqrrrrrrrr ",
+    "    .......,,,,,,,,.......     .bbbbbb...........     .....................     ..........................  ppppppppppqrrrrrrrr ",
+    "    .......,,,,,,,,.......     .bbbbbb...........     .....................     ..........................  ppppppppppqrrrrrrrr ",
+    "    .......,,,,,,,,.......     ..................     .....................     ..........................  ppppppppppqrrrrrrrr ",
+    "    .......,,,,,,,,.......     ..................     .....................     ..........................  ppppppppppqrrrrrrrr ",
+    "    .......,,,,,,,,.......     ..................     .....................     ..........................  ppppppppppqrrrrrrrr ",
+    "    .......,,,,,,,,.......     ..................     .....................     ..........................  ppppppppppqrrrrrrrr ",
+    "    ...a...,,,,,,,,...a...     ..................     .....................     ..........................  ppppppppppqrrrrrrrr ",
+    "    .......,,,,,,,,.......     ..................     .....................     ..........................  ppppppppppqrrrrrrrr ",
+    "    .......,,,,,,,,.......     ..................     .....................     ..........................  ppppppppppqrrrrrrrr ",
+    "    .......,,,,,,,,.......     ..................     .....................     ..........................  ppppppppppqrrrrrrrr ",
+    "    .......,,,,,,,,.......     ..................     .....................     ..........................  ppppppppppqrrrrrrrr ",
+    "    .......,,,,,,,,.......     ..................                               ..........................  ppppppppppqrrrrrrrr ",
+    "                               ..................                               ..........................  ppppppppppqrrrrrrrr ",
+    "                               ..................                               ..........................  ppppppppppqrrrrrrrr ",
+    "                               ..................                               ..........................  ppppppppppqrrrrrrrr ",
+    "                                                                                ..........................  ppppppppppqrrrrrrrr ",
+    "                                                                                                            ppppppppppqrrrrrrrr ",
+    "                                                                                                            ppppppppppqrrrrrrrr ",
+    "                                                                                                            ppppppppppqrrrrrrrr ",
+    "                                                                                                            ppppppppppqrrrrrrrr ",
+    "                                                                           vuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "    ...................                     ..............    ...........  vuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "    ...................                     ..............    ...........  vuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "    ...................                     ..............    ...........  vuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "    ...................                     ..............    ...........  vuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "    ...................                     ..............    ...........  vuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "    ...................                     ..............    ...........  vuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "    ...................                     ..............    ...........  vuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "    ...................                     ..............    ...........  vuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "    ...................                     ..............    ...........  vuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "    ...................                     ..............    ...........  vuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "    ...................                     ..............    ...........  vuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "    ...................                     ..............    ...........  vuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "    ...................                                       ...........  vuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "    ...................                                       ...........  vuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "    ...................                                       ...........  vuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "                                                              ...........  vuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "                                                              ...........  vuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "                                                              ...........  vuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "                                            ..............    ...........  vuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "                                            ..............    ...........  vuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "    ......,,,,,,,,,,,,...                   ..............    ...........  vuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "    ......,,,,,,,,,,,,...                   ..............    ...........  vuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "    ......,,,,,,,,,,,,...  sssssssssssss    ..............                 vuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "    ......,,,,,,,,,,,,...  sssssssssssss    ..............                 vuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "    ......,,,,,,,,,,,,...  sssssssssssss    ..............                 vuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "    ......,,,,,,,,,,,,...  sssssssssssss    ..............                 vuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "    ......,,,,,,,,,,,,...  sssssssssssss    ..............                 vuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "    ......,,,,,,,,,,,,...  sssssssssssss    ..............                 vuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "    ......,,,,,,,,,,,,...  sssssssssssss    ..............                 vuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "    ......,,,,,,,,,,,,...  sssssssssssss    ..............                 vuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "    ......,,,,,,,,,,,,...  sssssssssssss    ..............                 vuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "    ......,,,,,,,,,,,,...  sssssssssssss    ..............                 vuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "    ......,,,,,,,,,,,,...  sssssssssssss                                   vuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "    ......,,,,,,,,,,,,...  sssssssssssss                                   vuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "    ......,,,,,,,,,,,,...  sssssssssssss                                   vuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "    ......,,,,,,,,,,,,...  sssssssssssss                                   vuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "    ......,,,,,,,,,,,,...  sssssssssssss                                   vuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "    ......,,,,,,,,,,,,...  sssssssssssss                                   vuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "    ......,,,,,,,,,,,,...  sssssssssssss                                   vuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "    ......,,,,,,,,,,,,...  sssssssssssss                                   vuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "    ......,,,,,,,,,,,,...  sssssssssssss                                   vuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "    ......,,,,,,,,,,,,...  sssssssssssss                                   vuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "    ......,,,,,,,,,,,,...  sssssssssssss                                   vuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "    ......,,,,,,,,,,,,...  sssssssssssss                                   vuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "    ......,,,,,,,,,,,,...  sssssssssssss                                   vuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "                           sssssssssssss                                   vuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "                           sssssssssssss                                   vuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "                           sssssssssssss                                   vuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "                           sssssssssssss                                   vuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "                           sssssssssssss                                   vuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "  sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssvuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "  sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssvuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "  sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssvuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "  sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssvuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "  sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssvuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "  sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssvuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "  sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssvuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "  sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssvuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "  sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssvuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "  sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssvuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "  sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssvuuuuuuuuuuuuuuuuuuuuuuuuuuuuu   ppppppppppqrrrrrrrr ",
+    "  sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssvuuuuuuuuonnnnnnnnnnnnouuuuuuu   ppppppppppqrrrrrrrr ",
+    "  sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssvuuuuuuuumllllllllllllmuuuuuuu   ppppppppppqrrrrrrrr ",
+    "  sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssvuuuuuuuukjjjjjjjjjjjjkuuuuuuu   ppppppppppqrrrrrrrr ",
+    "  sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssvvvvvvvvvihhhhhhhhhhhhivvvvvvv   ppppppppppqrrrrrrrr ",
+    "  sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss   ppppppppppqrrrrrrrr ",
+    "  sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss   ppppppppppqrrrrrrrr ",
+    "  sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss   ppppppppppqrrrrrrrr ",
+    "  sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss   ppppppppppqrrrrrrrr ",
+    "  sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss   ppppppppppqrrrrrrrr ",
+    "  ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,   ppppppppppqrrrrrrrr ",
+    "  ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,   ppppppppppqrrrrrrrr ",
+    "  ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,   ppppppppppqrrrrrrrr ",
+    "  ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,   ppppppppppqrrrrrrrr ",
+    "  ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,   ppppppppppqrrrrrrrr ",
+    "  ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,   ppppppppppqrrrrrrrr ",
+    "  ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,   ppppppppppqrrrrrrrr ",
+    "  ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,   ppppppppppqrrrrrrrr ",
+    "  ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,   ppppppppppqrrrrrrrr ",
+    "  ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,   ppppppppppqrrrrrrrr ",
+    "  ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,   ppppppppppqrrrrrrrr ",
+    "  ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,   ppppppppppqrrrrrrrr ",
+    "  ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,   ppppppppppqrrrrrrrr ",
+    "  ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,   ppppppppppqrrrrrrrr ",
+    "  sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss   ppppppppppqrrrrrrrr ",
+    "  sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss   ppppppppppqrrrrrrrr ",
+    "  sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss   ppppppppppqrrrrrrrr ",
+    "  sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss   ppppppppppqrrrrrrrr ",
+    "  sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss   ppppppppppqrrrrrrrr ",
+    "  ttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt   ppppppppppqrrrrrrrr ",
+    "  ttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt   ppppppppppqrrrrrrrr ",
+    "  ttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt   ppppppppppqrrrrrrrr ",
+    "  ttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt   ppppppppppqrrrrrrrr ",
+    "  ttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt   ppppppppppprrrrrrrr ",
+    "  ttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt   ppppppppppprrrrrrrr ",
+    "                                                                                                                                ",
+    "                                                                                                                                ",
+    "                                                                                                                                "
+   ],
+   "legend": {
+    ".": {
+     "walk": true,
+     "height": 0,
+     "top": "road01@6f6a64",
+     "side": "d22_fe01@5f5248"
+    },
+    ",": {
+     "walk": true,
+     "height": 0,
+     "top": "d22_fe01@8f8070",
+     "side": "d22_fe01@5f5248"
+    },
+    "a": {
+     "height": 5,
+     "top": "road01@746452",
+     "side": "d22_fe01@5f5248"
+    },
+    "b": {
+     "height": 1.5,
+     "top": "road01@746452",
+     "side": "d22_fe01@5f5248"
+    },
+    "c": {
+     "walk": true,
+     "height": -0.75,
+     "top": "road01@8a765c",
+     "side": "road01@5e4a38",
+     "steps": "s"
+    },
+    "d": {
+     "height": 0.75,
+     "top": "road01@746452",
+     "side": "d22_fe01@5f5248",
+     "steps": "s"
+    },
+    "e": {
+     "walk": true,
+     "height": -1.5,
+     "top": "road01@8a765c",
+     "side": "road01@5e4a38",
+     "steps": "s"
+    },
+    "f": {
+     "walk": true,
+     "height": -2.25,
+     "top": "road01@8a765c",
+     "side": "road01@5e4a38",
+     "steps": "s"
+    },
+    "g": {
+     "walk": true,
+     "height": -3,
+     "top": "road01@8a765c",
+     "side": "road01@5e4a38",
+     "steps": "s"
+    },
+    "h": {
+     "walk": true,
+     "height": 0,
+     "top": "road01@8a765c",
+     "side": "road01@5e4a38",
+     "steps": "n"
+    },
+    "i": {
+     "height": 0.75,
+     "top": "road01@746452",
+     "side": "d22_fe01@5f5248",
+     "steps": "n"
+    },
+    "j": {
+     "walk": true,
+     "height": 0.75,
+     "top": "road01@8a765c",
+     "side": "road01@5e4a38",
+     "steps": "n"
+    },
+    "k": {
+     "height": 1.5,
+     "top": "road01@746452",
+     "side": "d22_fe01@5f5248",
+     "steps": "n"
+    },
+    "l": {
+     "walk": true,
+     "height": 1.5,
+     "top": "road01@8a765c",
+     "side": "road01@5e4a38",
+     "steps": "n"
+    },
+    "m": {
+     "height": 2.25,
+     "top": "road01@746452",
+     "side": "d22_fe01@5f5248",
+     "steps": "n"
+    },
+    "n": {
+     "walk": true,
+     "height": 2.25,
+     "top": "road01@8a765c",
+     "side": "road01@5e4a38",
+     "steps": "n"
+    },
+    "o": {
+     "height": 3,
+     "top": "road01@746452",
+     "side": "d22_fe01@5f5248",
+     "steps": "n"
+    },
+    "p": {
+     "walk": true,
+     "height": 0,
+     "top": "d22_fe01@8a8780",
+     "side": "d22_fe01@5f5248"
+    },
+    "q": {
+     "walk": true,
+     "height": 0,
+     "top": "road01@b89a40",
+     "side": "d22_fe01@5f5248"
+    },
+    "r": {
+     "height": -1.5,
+     "top": "as_fe01@4a4038",
+     "side": "d22_fe01@5f5248"
+    },
+    "s": {
+     "walk": true,
+     "height": 0,
+     "top": "han_fe02@7c6a58",
+     "side": "d22_fe01@5f5248"
+    },
+    "t": {
+     "walk": true,
+     "height": 0,
+     "top": "10yuka_01@6e5640",
+     "side": "d22_fe01@5f5248"
+    },
+    "u": {
+     "walk": true,
+     "height": 3,
+     "top": "as_fe01@857258",
+     "side": "d22_fe01@5f5248"
+    },
+    "v": {
+     "height": 3.7,
+     "top": "road01@746452",
+     "side": "d22_fe01@5f5248"
+    }
+   },
+   "rings": [],
+   "props": [
+    {
+     "model": "kit:under-lamp",
+     "x": 12,
+     "z": 10
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 48,
+     "z": 10
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 12,
+     "z": 38
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 48,
+     "z": 38
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 64,
+     "z": 10
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 96,
+     "z": 10
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 64,
+     "z": 44
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 96,
+     "z": 44
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 110,
+     "z": 36
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 148,
+     "z": 36
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 162,
+     "z": 46
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 210,
+     "z": 46
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 218,
+     "z": 30
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 218,
+     "z": 70
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 218,
+     "z": 110
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 218,
+     "z": 150
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 218,
+     "z": 190
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 218,
+     "z": 230
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 6,
+     "z": 192
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 24,
+     "z": 192
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 56,
+     "z": 192
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 78,
+     "z": 192
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 100,
+     "z": 192
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 122,
+     "z": 192
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 150,
+     "z": 192
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 20,
+     "z": 236
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 50,
+     "z": 236
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 80,
+     "z": 236
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 122,
+     "z": 236
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 150,
+     "z": 236
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 180,
+     "z": 236
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 206,
+     "z": 236
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 206,
+     "z": 192
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 90,
+     "z": 62
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 114,
+     "z": 62
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 90,
+     "z": 82
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 114,
+     "z": 82
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 90,
+     "z": 122
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 114,
+     "z": 122
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 90,
+     "z": 98
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 126,
+     "z": 62
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 144,
+     "z": 62
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 126,
+     "z": 102
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 144,
+     "z": 82
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 10,
+     "z": 62
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 44,
+     "z": 62
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 10,
+     "z": 88
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 44,
+     "z": 88
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 10,
+     "z": 148
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 48,
+     "z": 148
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 48,
+     "z": 102
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 10,
+     "z": 126
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 48,
+     "z": 126
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 56,
+     "z": 110
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 78,
+     "z": 140
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 56,
+     "z": 150
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 156,
+     "z": 64
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 208,
+     "z": 70
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 156,
+     "z": 100
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 206,
+     "z": 100
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 156,
+     "z": 136
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 206,
+     "z": 136
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 156,
+     "z": 176
+    },
+    {
+     "model": "kit:under-lamp",
+     "x": 206,
+     "z": 176
+    }
+   ]
+  }
+ },
+ "places": [
+  {
+   "name": "The Under Lift",
+   "poly": [
+    [
+     40,
+     38
+    ],
+    [
+     84,
+     38
+    ],
+    [
+     84,
+     74
+    ],
+    [
+     40,
+     74
+    ]
+   ],
+   "music": "orre-under",
+   "apart": true,
+   "blurb": "The foot of the lift down from Pyrite Town, and the tunnel into The Under."
+  },
+  {
+   "name": "Under Subway 1F",
+   "poly": [
+    [
+     94,
+     38
+    ],
+    [
+     130,
+     38
+    ],
+    [
+     130,
+     80
+    ],
+    [
+     94,
+     80
+    ]
+   ],
+   "music": "orre-under",
+   "apart": true,
+   "blurb": "The Under Subway's ticket hall, under the town's raised end."
+  },
+  {
+   "name": "Under Subway B1F",
+   "poly": [
+    [
+     140,
+     38
+    ],
+    [
+     182,
+     38
+    ],
+    [
+     182,
+     72
+    ],
+    [
+     140,
+     72
+    ]
+   ],
+   "music": "orre-under",
+   "apart": true
+  },
+  {
+   "name": "Under Subway B2F",
+   "poly": [
+    [
+     192,
+     38
+    ],
+    [
+     244,
+     38
+    ],
+    [
+     244,
+     82
+    ],
+    [
+     192,
+     82
+    ]
+   ],
+   "music": "orre-under",
+   "apart": true,
+   "blurb": "The concourse under The Under, where the line runs down to its platform."
+  },
+  {
+   "name": "Under Subway B3F",
+   "poly": [
+    [
+     248,
+     38
+    ],
+    [
+     286,
+     38
+    ],
+    [
+     286,
+     282
+    ],
+    [
+     248,
+     282
+    ]
+   ],
+   "music": "orre-under",
+   "apart": true,
+   "blurb": "The platform at the bottom of The Under, where the train under the sea to Sunyshore comes in."
+  },
+  {
+   "name": "The Under",
+   "poly": [
+    [
+     36,
+     90
+    ],
+    [
+     242,
+     90
+    ],
+    [
+     242,
+     282
+    ],
+    [
+     36,
+     282
+    ]
+   ],
+   "music": "orre-under",
+   "apart": true,
+   "town": true,
+   "blurb": "A town in the rock under Pyrite, lit by its own lamps, where nobody asks where the money came from."
+  },
+  {
+   "name": "UFO Junction",
+   "poly": [
+    [
+     120,
+     92
+    ],
+    [
+     148,
+     92
+    ],
+    [
+     148,
+     116
+    ],
+    [
+     120,
+     116
+    ]
+   ],
+   "music": "orre-under",
+   "apart": true,
+   "blurb": "A bay in the rock where Cipher's UFO stops, with two more ways on."
+  },
+  {
+   "name": "Cipher Store Room",
+   "poly": [
+    [
+     120,
+     128
+    ],
+    [
+     148,
+     128
+    ],
+    [
+     148,
+     156
+    ],
+    [
+     120,
+     156
+    ]
+   ],
+   "music": "orre-under",
+   "apart": true,
+   "blurb": "Cipher's crates, stacked where nobody walks by."
+  },
+  {
+   "name": "Lab Gate",
+   "poly": [
+    [
+     156,
+     92
+    ],
+    [
+     178,
+     92
+    ],
+    [
+     178,
+     136
+    ],
+    [
+     156,
+     136
+    ]
+   ],
+   "music": "orre-under",
+   "apart": true,
+   "blurb": "The end of the UFO's trail: the Shadow Pokémon Lab's main gate."
+  },
+  {
+   "name": "Windmill Cellar",
+   "poly": [
+    [
+     40,
+     92
+    ],
+    [
+     78,
+     92
+    ],
+    [
+     78,
+     122
+    ],
+    [
+     40,
+     122
+    ]
+   ],
+   "music": "orre-under",
+   "apart": true,
+   "blurb": "A cellar under Pyrite's windmill, where the UFO comes up."
+  },
+  {
+   "name": "The Deep",
+   "poly": [
+    [
+     40,
+     132
+    ],
+    [
+     82,
+     132
+    ],
+    [
+     82,
+     182
+    ],
+    [
+     40,
+     182
+    ]
+   ],
+   "music": "orre-under",
+   "apart": true,
+   "blurb": "Below The Under, where only the UFO goes: the Deep Colosseum."
+  }
+ ],
+ "start": [
+  62,
+  62
+ ],
+ "caves": [
+  {
+   "id": "lift",
+   "at": [
+    62,
+    39.5
+   ],
+   "to": "orre-pyrite",
+   "toAt": [
+    481.5,
+    673
+   ],
+   "name": "Pyrite Town",
+   "back": "under-lift",
+   "door": true,
+   "lift": true
+  },
+  {
+   "id": "sub-1f-down",
+   "at": [
+    112,
+    38.5
+   ],
+   "to": "orre-under",
+   "toAt": [
+    172,
+    48
+   ],
+   "name": "Under Subway 1F",
+   "back": "sub-b1-up"
+  },
+  {
+   "id": "sub-b1-up",
+   "at": [
+    172,
+    38.5
+   ],
+   "to": "orre-under",
+   "toAt": [
+    112,
+    48
+   ],
+   "name": "Under Subway B1F",
+   "back": "sub-1f-down"
+  },
+  {
+   "id": "sub-b1-down",
+   "at": [
+    150,
+    38.5
+   ],
+   "to": "orre-under",
+   "toAt": [
+    205,
+    48
+   ],
+   "name": "Under Subway B1F",
+   "back": "sub-b2-up"
+  },
+  {
+   "id": "sub-b2-up",
+   "at": [
+    205,
+    38.5
+   ],
+   "to": "orre-under",
+   "toAt": [
+    150,
+    48
+   ],
+   "name": "Under Subway B2F",
+   "back": "sub-b1-down"
+  },
+  {
+   "id": "sub-b2-down",
+   "at": [
+    231,
+    38.5
+   ],
+   "to": "orre-under",
+   "toAt": [
+    259,
+    48
+   ],
+   "name": "Under Subway B2F",
+   "back": "sub-b3-up"
+  },
+  {
+   "id": "sub-b3-up",
+   "at": [
+    259,
+    38.5
+   ],
+   "to": "orre-under",
+   "toAt": [
+    231,
+    48
+   ],
+   "name": "Under Subway B3F",
+   "back": "sub-b2-down"
+  },
+  {
+   "id": "lift-tunnel",
+   "at": [
+    62,
+    73.5
+   ],
+   "to": "orre-under",
+   "toAt": [
+    48,
+    199
+   ],
+   "name": "The Under Lift",
+   "back": "town-tunnel"
+  },
+  {
+   "id": "town-tunnel",
+   "at": [
+    48,
+    192.5
+   ],
+   "to": "orre-under",
+   "toAt": [
+    62,
+    67
+   ],
+   "name": "The Under",
+   "back": "lift-tunnel"
+  },
+  {
+   "id": "town-subway",
+   "at": [
+    228,
+    93.5
+   ],
+   "to": "orre-under",
+   "toAt": [
+    112,
+    76
+   ],
+   "name": "The Under",
+   "back": "sub-1f-out"
+  },
+  {
+   "id": "sub-1f-out",
+   "at": [
+    112,
+    79.5
+   ],
+   "to": "orre-under",
+   "toAt": [
+    228,
+    99
+   ],
+   "name": "Under Subway 1F",
+   "back": "town-subway"
+  },
+  {
+   "id": "burrow",
+   "at": [
+    254,
+    275.5
+   ],
+   "to": "cave-orre-underground",
+   "toAt": [
+    185.5,
+    342.5
+   ],
+   "name": "Orre Underground",
+   "back": "to-pyrite",
+   "ladder": "down"
+  },
+  {
+   "id": "cellar-up",
+   "at": [
+    72.5,
+    98.5
+   ],
+   "to": "orre-pyrite",
+   "toAt": [
+    445.5,
+    680.5
+   ],
+   "name": "Pyrite Town",
+   "back": "windmill-cellar",
+   "ladder": "up"
+  }
+ ],
+ "buildings": [
+  {
+   "model": "kit:under-mart",
+   "x": 56.5,
+   "z": 210.69,
+   "w": 17,
+   "d": 10,
+   "kind": "mart",
+   "name": "Under Mart",
+   "interior": "under-mart",
+   "door": [
+    0,
+    2.38
+   ],
+   "solid": [
+    -7.67,
+    -4.69,
+    7.67,
+    2.38
+   ],
+   "noLane": true
+  },
+  {
+   "model": "kit:under-herbs",
+   "x": 74.5,
+   "z": 211.35,
+   "w": 11,
+   "d": 9,
+   "kind": "house",
+   "name": "Under Herb Shop",
+   "interior": "under-herbs",
+   "door": [
+    2,
+    2.39
+   ],
+   "solid": [
+    -4.77,
+    -4.22,
+    4.77,
+    2.39
+   ],
+   "noLane": true
+  },
+  {
+   "model": "kit:under-junk",
+   "x": 115.9,
+   "z": 210.7,
+   "w": 14,
+   "d": 11,
+   "kind": "house",
+   "name": "Under Junk Shop",
+   "interior": "under-junk",
+   "door": [
+    -1.23,
+    2.73
+   ],
+   "solid": [
+    -5.23,
+    -4.87,
+    5.43,
+    2.73
+   ],
+   "noLane": true
+  },
+  {
+   "model": "kit:under-hotel",
+   "x": 133,
+   "z": 209.62,
+   "w": 20,
+   "d": 13,
+   "kind": "house",
+   "name": "Under Hotel",
+   "interior": "under-hotel",
+   "door": [
+    0,
+    2.21
+   ],
+   "solid": [
+    -9.8,
+    -6.12,
+    9.8,
+    2.21
+   ],
+   "noLane": true
+  },
+  {
+   "model": "kit:under-house",
+   "x": 162.93,
+   "z": 211.33,
+   "w": 12,
+   "d": 9,
+   "kind": "house",
+   "name": "Under House",
+   "interior": "under-house",
+   "door": [
+    -1.4,
+    2.3
+   ],
+   "solid": [
+    -5.26,
+    -3.96,
+    4.07,
+    2.3
+   ],
+   "noLane": true
+  },
+  {
+   "model": "kit:under-lab",
+   "x": 92.87,
+   "z": 139.47,
+   "w": 13,
+   "d": 9,
+   "kind": "house",
+   "name": "Under Lab",
+   "interior": "under-lab",
+   "door": [
+    -0.37,
+    2.9
+   ],
+   "solid": [
+    -6.17,
+    -4.44,
+    5.43,
+    2.9
+   ],
+   "noLane": true
+  },
+  {
+   "model": "kit:under-colosseum",
+   "x": 197,
+   "z": 111.73,
+   "w": 32,
+   "d": 36,
+   "kind": "house",
+   "name": "Under Colosseum",
+   "interior": "under-colosseum",
+   "door": [
+    0,
+    16.14
+   ],
+   "solid": [
+    -15.47,
+    -17.2,
+    15.47,
+    16.14
+   ],
+   "noLane": true
+  },
+  {
+   "model": "kit:under-deep",
+   "x": 55,
+   "z": 155.57,
+   "w": 18,
+   "d": 13,
+   "kind": "house",
+   "name": "Deep Colosseum",
+   "interior": "under-deep",
+   "door": [
+    0,
+    5.13
+   ],
+   "solid": [
+    -8.53,
+    -6.07,
+    8.53,
+    5.13
+   ],
+   "noLane": true
+  }
+ ],
+ "scenery": [
+  {
+   "model": "kit:under-lift-doors",
+   "x": 55.5,
+   "z": 37.55,
+   "w": 13,
+   "d": 4,
+   "name": "The Under lift doors",
+   "solid": [
+    [
+     0.4,
+     0.45,
+     4.5,
+     3.55
+    ],
+    [
+     8.5,
+     0.45,
+     12.6,
+     3.55
+    ]
+   ]
+  },
+  {
+   "model": "kit:under-tunnel",
+   "x": 55,
+   "z": 69.16,
+   "w": 14,
+   "d": 5,
+   "name": "The Under tunnel mouth",
+   "rot": 2,
+   "solid": [
+    [
+     10,
+     0.16,
+     14,
+     4.84
+    ],
+    [
+     0,
+     0.16,
+     4,
+     4.84
+    ]
+   ]
+  },
+  {
+   "model": "kit:under-tunnel",
+   "x": 41,
+   "z": 191.84,
+   "w": 14,
+   "d": 5,
+   "name": "The Under tunnel",
+   "solid": [
+    [
+     0,
+     0.16,
+     4,
+     4.84
+    ],
+    [
+     10,
+     0.16,
+     14,
+     4.84
+    ]
+   ]
+  },
+  {
+   "model": "kit:under-subway",
+   "x": 216.5,
+   "z": 89.59,
+   "w": 23,
+   "d": 6,
+   "name": "The Under subway entrance",
+   "solid": [
+    [
+     0.3,
+     0.41,
+     7.5,
+     5.59
+    ],
+    [
+     15.5,
+     0.41,
+     22.7,
+     5.59
+    ]
+   ]
+  },
+  {
+   "model": "kit:under-ufo",
+   "x": 187,
+   "z": 89.75,
+   "w": 14,
+   "d": 7,
+   "name": "The Under UFO",
+   "solid": [
+    [
+     0,
+     0.25,
+     1.6,
+     2.25
+    ],
+    [
+     12.4,
+     0.25,
+     14,
+     2.25
+    ],
+    [
+     1.6,
+     0.25,
+     12.4,
+     0.85
+    ],
+    [
+     4.4,
+     0.45,
+     9.6,
+     5.65
+    ],
+    [
+     11.5,
+     4.25,
+     12.5,
+     5.25
+    ]
+   ]
+  },
+  {
+   "model": "kit:under-ufo",
+   "x": 127,
+   "z": 91.75,
+   "w": 14,
+   "d": 7,
+   "name": "The Under UFO",
+   "solid": [
+    [
+     0,
+     0.25,
+     1.6,
+     2.25
+    ],
+    [
+     12.4,
+     0.25,
+     14,
+     2.25
+    ],
+    [
+     1.6,
+     0.25,
+     12.4,
+     0.85
+    ],
+    [
+     4.4,
+     0.45,
+     9.6,
+     5.65
+    ],
+    [
+     11.5,
+     4.25,
+     12.5,
+     5.25
+    ]
+   ]
+  },
+  {
+   "model": "kit:under-ufo",
+   "x": 127,
+   "z": 127.75,
+   "w": 14,
+   "d": 7,
+   "name": "The Under UFO",
+   "solid": [
+    [
+     0,
+     0.25,
+     1.6,
+     2.25
+    ],
+    [
+     12.4,
+     0.25,
+     14,
+     2.25
+    ],
+    [
+     1.6,
+     0.25,
+     12.4,
+     0.85
+    ],
+    [
+     4.4,
+     0.45,
+     9.6,
+     5.65
+    ],
+    [
+     11.5,
+     4.25,
+     12.5,
+     5.25
+    ]
+   ]
+  },
+  {
+   "model": "kit:under-ufo",
+   "x": 160,
+   "z": 129.25,
+   "w": 14,
+   "d": 7,
+   "name": "The Under UFO",
+   "rot": 2,
+   "solid": [
+    [
+     12.4,
+     4.75,
+     14,
+     6.75
+    ],
+    [
+     0,
+     4.75,
+     1.6,
+     6.75
+    ],
+    [
+     1.6,
+     6.15,
+     12.4,
+     6.75
+    ],
+    [
+     4.4,
+     1.35,
+     9.6,
+     6.55
+    ],
+    [
+     1.5,
+     1.75,
+     2.5,
+     2.75
+    ]
+   ]
+  },
+  {
+   "model": "kit:under-ufo",
+   "x": 45,
+   "z": 91.75,
+   "w": 14,
+   "d": 7,
+   "name": "The Under UFO",
+   "solid": [
+    [
+     0,
+     0.25,
+     1.6,
+     2.25
+    ],
+    [
+     12.4,
+     0.25,
+     14,
+     2.25
+    ],
+    [
+     1.6,
+     0.25,
+     12.4,
+     0.85
+    ],
+    [
+     4.4,
+     0.45,
+     9.6,
+     5.65
+    ],
+    [
+     11.5,
+     4.25,
+     12.5,
+     5.25
+    ]
+   ]
+  },
+  {
+   "model": "kit:under-ufo",
+   "x": 41,
+   "z": 131.75,
+   "w": 14,
+   "d": 7,
+   "name": "The Under UFO",
+   "solid": [
+    [
+     0,
+     0.25,
+     1.6,
+     2.25
+    ],
+    [
+     12.4,
+     0.25,
+     14,
+     2.25
+    ],
+    [
+     1.6,
+     0.25,
+     12.4,
+     0.85
+    ],
+    [
+     4.4,
+     0.45,
+     9.6,
+     5.65
+    ],
+    [
+     11.5,
+     4.25,
+     12.5,
+     5.25
+    ]
+   ]
+  },
+  {
+   "model": "kit:under-maingate",
+   "x": 159.5,
+   "z": 91.6,
+   "w": 15,
+   "d": 4,
+   "name": "The Under main gate",
+   "solid": [
+    [
+     0.1,
+     0.4,
+     7.5,
+     3.6
+    ],
+    [
+     7.5,
+     0.4,
+     14.9,
+     3.6
+    ]
+   ]
+  },
+  {
+   "model": "kit:under-crates",
+   "x": 122.01,
+   "z": 134.97,
+   "w": 4,
+   "d": 2,
+   "name": "The Under crates",
+   "solid": true
+  },
+  {
+   "model": "kit:under-crates",
+   "x": 142.01,
+   "z": 136.97,
+   "w": 4,
+   "d": 2,
+   "name": "The Under crates",
+   "solid": true
+  },
+  {
+   "model": "kit:under-crates",
+   "x": 123.99,
+   "z": 151.03,
+   "w": 4,
+   "d": 2,
+   "name": "The Under crates",
+   "rot": 2,
+   "solid": true
+  },
+  {
+   "model": "kit:under-crates",
+   "x": 139.99,
+   "z": 152.03,
+   "w": 4,
+   "d": 2,
+   "name": "The Under crates",
+   "rot": 2,
+   "solid": true
+  },
+  {
+   "model": "kit:under-crates",
+   "x": 258.99,
+   "z": 271.03,
+   "w": 4,
+   "d": 2,
+   "name": "The Under crates",
+   "rot": 2,
+   "solid": true
+  },
+  {
+   "model": "kit:under-crates",
+   "x": 264.01,
+   "z": 262.97,
+   "w": 4,
+   "d": 2,
+   "name": "The Under crates",
+   "solid": true
+  },
+  {
+   "model": "kit:under-stall",
+   "x": 52.5,
+   "z": 273.46,
+   "w": 7,
+   "d": 5,
+   "name": "The Under stall",
+   "rot": 2,
+   "solid": true
+  },
+  {
+   "model": "kit:under-stall",
+   "x": 72.5,
+   "z": 273.46,
+   "w": 7,
+   "d": 5,
+   "name": "The Under stall",
+   "rot": 2,
+   "solid": true
+  },
+  {
+   "model": "kit:under-stall",
+   "x": 168.5,
+   "z": 273.46,
+   "w": 7,
+   "d": 5,
+   "name": "The Under stall",
+   "rot": 2,
+   "solid": true
+  },
+  {
+   "model": "kit:under-stall",
+   "x": 188.5,
+   "z": 273.46,
+   "w": 7,
+   "d": 5,
+   "name": "The Under stall",
+   "rot": 2,
+   "solid": true
+  },
+  {
+   "model": "kit:under-screen",
+   "x": 223,
+   "z": 279.26,
+   "w": 10,
+   "d": 2,
+   "name": "The Under screen",
+   "rot": 2,
+   "solid": true
+  },
+  {
+   "model": "kit:under-pipes",
+   "x": 36,
+   "z": 193.5,
+   "w": 4,
+   "d": 3,
+   "name": "The Under pipes",
+   "solid": true
+  },
+  {
+   "model": "kit:under-pipes",
+   "x": 176,
+   "z": 193.5,
+   "w": 4,
+   "d": 3,
+   "name": "The Under pipes",
+   "solid": true
+  },
+  {
+   "model": "kit:under-pipes",
+   "x": 87,
+   "z": 137.5,
+   "w": 4,
+   "d": 3,
+   "name": "The Under pipes",
+   "solid": true
+  },
+  {
+   "model": "kit:under-pipes",
+   "x": 230,
+   "z": 216.5,
+   "w": 4,
+   "d": 3,
+   "name": "The Under pipes",
+   "solid": true
+  },
+  {
+   "model": "kit:under-rubble",
+   "x": 121.01,
+   "z": 235.43,
+   "w": 22,
+   "d": 21,
+   "name": "The Under rubble",
+   "solid": [
+    [
+     5.49,
+     0.27,
+     9.49,
+     2.97
+    ],
+    [
+     18.49,
+     0.07,
+     21.59,
+     6.57
+    ],
+    [
+     18.59,
+     6.07,
+     21.39,
+     9.87
+    ],
+    [
+     14.19,
+     18.27,
+     17.69,
+     20.77
+    ],
+    [
+     0.39,
+     18.07,
+     3.29,
+     20.87
+    ],
+    [
+     0.69,
+     9.97,
+     3.29,
+     14.07
+    ],
+    [
+     0.69,
+     3.87,
+     2.89,
+     6.27
+    ]
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "x": 68.5,
+   "z": 228.5,
+   "kind": "town",
+   "text": [
+    "The Under",
+    "Down here, nobody asks."
+   ]
+  },
+  {
+   "x": 69.5,
+   "z": 48.5,
+   "kind": "notice",
+   "text": [
+    "The Under Lift",
+    "Up to Pyrite Town."
+   ]
+  },
+  {
+   "x": 236.5,
+   "z": 100.5,
+   "kind": "notice",
+   "text": [
+    "Under Subway",
+    "Trains under the sea to Sunyshore, Sinnoh, from the platform below."
+   ]
+  },
+  {
+   "x": 258.5,
+   "z": 160.5,
+   "kind": "notice",
+   "text": [
+    "Undersea Line: Under Subway",
+    "Trains under the sea to Sunyshore, Sinnoh."
+   ]
+  },
+  {
+   "x": 204.5,
+   "z": 156.5,
+   "kind": "notice",
+   "text": [
+    "Under Colosseum",
+    "The field is open to anyone for a friendly match."
+   ]
+  },
+  {
+   "x": 187.5,
+   "z": 98.5,
+   "kind": "notice",
+   "text": [
+    "UFO Dock",
+    "Cipher's car. It answers to its disks: F, L, R, U and D."
+   ]
+  },
+  {
+   "x": 127.5,
+   "z": 98.5,
+   "kind": "notice",
+   "text": [
+    "UFO Junction",
+    "Left: Cipher's stores. Right: the Lab Gate."
+   ]
+  },
+  {
+   "x": 127.5,
+   "z": 134.5,
+   "kind": "notice",
+   "text": [
+    "Cipher Store Room",
+    "Cipher property. Keep out."
+   ]
+  },
+  {
+   "x": 160.5,
+   "z": 98.5,
+   "kind": "notice",
+   "text": [
+    "Main Gate",
+    "The Shadow Pokémon Lab. The gate is barred from the far side."
+   ]
+  },
+  {
+   "x": 68.5,
+   "z": 100.5,
+   "kind": "notice",
+   "text": [
+    "Windmill Cellar",
+    "The ladder goes up to Pyrite Town, beside the windmill."
+   ]
+  },
+  {
+   "x": 58.5,
+   "z": 144.5,
+   "kind": "notice",
+   "text": [
+    "The Deep",
+    "The Deep Colosseum. The UFO takes you back up."
+   ]
+  }
+ ],
+ "landings": [
+  [
+   194,
+   98
+  ],
+  [
+   134,
+   100
+  ],
+  [
+   134,
+   136
+  ],
+  [
+   167,
+   128
+  ],
+  [
+   52,
+   100
+  ],
+  [
+   48,
+   140
+  ]
+ ],
+ "items": [
+  {
+   "id": "ufo-r-disk",
+   "x": 134.5,
+   "z": 145.5,
+   "item": "rDisk"
+  },
+  {
+   "id": "ufo-u-disk",
+   "x": 263.5,
+   "z": 268.5,
+   "item": "uDisk"
+  }
+ ],
+ "paths": [
+  {
+   "points": [
+    [
+     275,
+     39
+    ],
+    [
+     275,
+     281
+    ]
+   ],
+   "width": 9,
+   "mat": "gravel",
+   "rail": true,
+   "tunnel": false
+  }
+ ]
+}

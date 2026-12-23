@@ -472,8 +472,8 @@
    "species": [
     {
      "national": 41,
-     "min": 27,
-     "max": 31
+     "min": 15,
+     "max": 22
     }
    ]
   },
@@ -487,8 +487,8 @@
    "species": [
     {
      "national": 74,
-     "min": 26,
-     "max": 31
+     "min": 13,
+     "max": 22
     }
    ]
   },
@@ -502,8 +502,8 @@
    "species": [
     {
      "national": 50,
-     "min": 27,
-     "max": 32
+     "min": 15,
+     "max": 24
     }
    ]
   }

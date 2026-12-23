@@ -1608,11 +1608,11 @@
    "party": [
     {
      "national": 19,
-     "level": 20
+     "level": 3
     },
     {
      "national": 16,
-     "level": 21
+     "level": 5
     }
    ],
    "intro": "The road is mine. Well, the grass is mine. The road is for everyone.",
@@ -1635,11 +1635,11 @@
    "party": [
     {
      "national": 161,
-     "level": 21
+     "level": 5
     },
     {
      "national": 165,
-     "level": 22
+     "level": 6
     }
    ],
    "intro": "Sentret and Ledyba are the best in the grass. Let me show you what they can do!",
@@ -1662,11 +1662,11 @@
    "party": [
     {
      "national": 74,
-     "level": 22
+     "level": 6
     },
     {
      "national": 207,
-     "level": 23
+     "level": 8
     }
    ],
    "intro": "Route 46 is a hike. You want to pass me? Then you want to fight me.",
@@ -1689,11 +1689,11 @@
    "party": [
     {
      "national": 163,
-     "level": 22
+     "level": 6
     },
     {
      "national": 167,
-     "level": 23
+     "level": 8
     }
    ],
    "intro": "Owls and spiders. The best team on the north road, and I picked them myself.",
@@ -1716,11 +1716,11 @@
    "party": [
     {
      "national": 187,
-     "level": 23
+     "level": 8
     },
     {
      "national": 190,
-     "level": 23
+     "level": 8
     }
    ],
    "intro": "I came down here to camp, and somehow I have been here for three days. Battle me, and I will go home.",
@@ -1743,11 +1743,11 @@
    "party": [
     {
      "national": 129,
-     "level": 20
+     "level": 3
     },
     {
      "national": 118,
-     "level": 23
+     "level": 8
     }
    ],
    "intro": "Wait. Is that a Goldeen? No, it is just my rod. Battle!",
@@ -1770,11 +1770,11 @@
    "party": [
     {
      "national": 66,
-     "level": 25
+     "level": 12
     },
     {
      "national": 56,
-     "level": 25
+     "level": 12
     }
    ],
    "intro": "The quarry is my training ground. Every rock here has been punched at least once, by me.",
@@ -1797,11 +1797,11 @@
    "party": [
     {
      "national": 183,
-     "level": 24
+     "level": 10
     },
     {
      "national": 25,
-     "level": 25
+     "level": 12
     }
    ],
    "intro": "Lunch is in the basket and my Pokémon are hungry for a battle. Want to eat with us?",
@@ -1824,15 +1824,15 @@
    "party": [
     {
      "national": 179,
-     "level": 26
+     "level": 13
     },
     {
      "national": 175,
-     "level": 26
+     "level": 13
     },
     {
      "national": 204,
-     "level": 26
+     "level": 13
     }
    ],
    "intro": "The high town has the best view and the worst stairs. I plan to take both.",
@@ -1855,11 +1855,11 @@
    "party": [
     {
      "national": 109,
-     "level": 26
+     "level": 13
     },
     {
      "national": 88,
-     "level": 26
+     "level": 13
     }
    ],
    "intro": "My bike is at the bottom of the stairs, and I am at the top of this lookout. Battle!",

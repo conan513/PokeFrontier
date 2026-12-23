@@ -1,0 +1,2779 @@
+{
+ "about": "People of the orre-pyrite region (content/world/orre-pyrite.json): Pyrite Town's folk, their homes and workplaces, the colosseum crowd, miners on the rift's rim and the Under Lift's operator; Cipher Peons on the Colosseum approach and the east road, Snagem grunts loitering in Pyrite Town. Format: docs/content/townsfolk.md.",
+ "spots": {
+  "windmill-front": [
+   445,
+   741
+  ],
+  "mill-drain": [
+   438,
+   738
+  ],
+  "mill-lane": [
+   440,
+   746
+  ],
+  "guild-row": [
+   480,
+   690
+  ],
+  "shop-front": [
+   500,
+   740
+  ],
+  "south-street": [
+   530,
+   760
+  ],
+  "duking-lane": [
+   552,
+   806
+  ],
+  "home-19": [
+   421,
+   767
+  ],
+  "home-17": [
+   513,
+   751
+  ],
+  "home-14": [
+   540,
+   750
+  ],
+  "colo-front": [
+   518.5,
+   592.5
+  ],
+  "colo-road": [
+   482.5,
+   606.5
+  ],
+  "bridge-north": [
+   476.5,
+   626.5
+  ],
+  "rim-west": [
+   433.5,
+   662.5
+  ],
+  "rim-mid": [
+   452.5,
+   662.5
+  ],
+  "rim-east": [
+   497.5,
+   668.5
+  ],
+  "lift-side": [
+   487.5,
+   674.5
+  ],
+  "police-front": [
+   436.5,
+   681.5
+  ],
+  "guild-front": [
+   521.5,
+   686.5
+  ],
+  "bar-front": [
+   530.5,
+   693.5
+  ],
+  "eb-north": [
+   540.5,
+   706.5
+  ],
+  "depot-side": [
+   476.5,
+   742.5
+  ],
+  "hotel-front": [
+   422.5,
+   744.5
+  ],
+  "square-mid": [
+   470.5,
+   764.5
+  ],
+  "square-east": [
+   490.5,
+   772.5
+  ],
+  "square-west": [
+   442.5,
+   776.5
+  ],
+  "plaza-north": [
+   466.5,
+   700.5
+  ],
+  "market": [
+   460.5,
+   822.5
+  ],
+  "market-west": [
+   438.5,
+   830.5
+  ],
+  "market-east": [
+   500.5,
+   830.5
+  ],
+  "market-south": [
+   468.5,
+   862.5
+  ],
+  "se-gate": [
+   540.5,
+   872.5
+  ],
+  "wb-north": [
+   388.5,
+   688.5
+  ],
+  "wb-mid": [
+   396.5,
+   752.5
+  ],
+  "wb-south": [
+   392.5,
+   808.5
+  ],
+  "wb-far": [
+   385.5,
+   840.5
+  ],
+  "fortune-front": [
+   392.5,
+   746.5
+  ],
+  "eb-mid": [
+   528.5,
+   762.5
+  ],
+  "eb-south": [
+   540.5,
+   822.5
+  ],
+  "hotel-door": [
+   425,
+   739
+  ],
+  "colo-door": [
+   518,
+   585
+  ],
+  "bridge-south": [
+   458.5,
+   667.5
+  ],
+  "bar-door": [
+   535.5,
+   689
+  ],
+  "duking-door": [
+   552.5,
+   802
+  ],
+  "home-1": [
+   365,
+   670.5
+  ],
+  "home-2": [
+   382,
+   671.5
+  ],
+  "home-3": [
+   406,
+   671.5
+  ],
+  "home-4": [
+   366,
+   701
+  ],
+  "home-5": [
+   386.5,
+   702
+  ],
+  "home-6": [
+   378,
+   702.5
+  ],
+  "home-7": [
+   375.5,
+   739.5
+  ],
+  "home-8": [
+   398.5,
+   739
+  ],
+  "home-9": [
+   364.5,
+   768.5
+  ],
+  "home-10": [
+   397,
+   794
+  ],
+  "home-11": [
+   372.5,
+   792.5
+  ],
+  "home-12": [
+   375,
+   821.5
+  ],
+  "home-13": [
+   552,
+   747
+  ],
+  "home-15": [
+   525.5,
+   793
+  ],
+  "home-16": [
+   534.5,
+   792.5
+  ],
+  "home-18": [
+   489,
+   717.5
+  ],
+  "home-20": [
+   430,
+   765.5
+  ],
+  "home-21": [
+   426.5,
+   810
+  ],
+  "home-22": [
+   484.5,
+   796.5
+  ],
+  "home-23": [
+   499,
+   815.5
+  ],
+  "home-24": [
+   446.5,
+   844
+  ],
+  "home-25": [
+   435.5,
+   811
+  ],
+  "home-26": [
+   482.5,
+   846.5
+  ]
+ },
+ "people": [
+  {
+   "name": "Snagem Grunt Kade",
+   "id": "orre-pyrite-snagem-kade",
+   "look": "man-orange-jacket",
+   "home": [
+    462.5,
+    736.5
+   ],
+   "day": [
+    {
+     "at": 0,
+     "to": [
+      462.5,
+      736.5
+     ],
+     "roam": 2
+    }
+   ],
+   "talk": [
+    "You look like you can handle a Pokémon. Snagem's always hiring hands like yours.",
+    "Pike's been beaten twice this week. The boss wants to know who by. You, maybe?"
+   ]
+  },
+  {
+   "name": "Water carrier Orla",
+   "id": "pyrite-water-orla",
+   "look": "woman-apron",
+   "home": "home-19",
+   "day": [
+    {
+     "at": 6,
+     "to": "windmill-front",
+     "roam": 3
+    },
+    {
+     "at": 11,
+     "to": "shop-front",
+     "roam": 4
+    },
+    {
+     "at": 17,
+     "to": "windmill-front",
+     "roam": 3
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Every bucket in Pyrite comes up through the windmill’s pump. When the wind drops, so does the water.",
+    "[sweat] The pump’s been coughing all week. The miller swears it’s not the gear. Smells like it’s not the gear, either."
+   ],
+   "say": [
+    "Mind the buckets.",
+    "Another trip…"
+   ],
+   "emotes": [
+    "sweat",
+    "silence"
+   ]
+  },
+  {
+   "name": "Scrapper Dunn",
+   "id": "pyrite-scrapper-dunn",
+   "look": "man-red-vest",
+   "home": "home-17",
+   "day": [
+    {
+     "at": 7,
+     "to": "guild-row",
+     "roam": 4
+    },
+    {
+     "at": 13,
+     "to": "south-street",
+     "roam": 4
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[angry] There’s a Snagem man who stands by the windmill every morning with his hand out. The miller pays him. Everybody pays him.",
+    "The sheriff knows. The sheriff’s got one deputy, and the deputy guards an empty cell.",
+    "[...] I sell scrap. Scrap don’t pay twice."
+   ],
+   "say": [
+    "Scrap, cheap.",
+    "Hm."
+   ],
+   "emotes": [
+    "angry",
+    "silence"
+   ]
+  },
+  {
+   "name": "Miner Gale",
+   "id": "pyrite-miner-gale",
+   "look": "hiker",
+   "home": "home-14",
+   "day": [
+    {
+     "at": 5,
+     "to": "duking-lane",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "shop-front",
+     "roam": 3
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Duking’s little ones won’t stop on about the Oasis. Somebody told them there’s a Pokémon out there with a trunk.",
+    "[happy] There is, mind. Phanpy, out at the Oasis Poké Spot, north of town over the sand. I saw a whole line of them drinking.",
+    "The Oasis is a long walk over open sand. Nobody’s safe out there, not even little Phanpy."
+   ],
+   "say": [
+    "Morning.",
+    "Dust everywhere."
+   ],
+   "emotes": [
+    "happy",
+    "sweat"
+   ]
+  },
+  {
+   "name": "Liftman Bram",
+   "id": "pyrite-liftman-bram",
+   "look": "man-grey-green",
+   "home": "home-20",
+   "day": [
+    {
+     "at": 6,
+     "to": "lift-side",
+     "roam": 2
+    },
+    {
+     "at": 13,
+     "to": "rim-east",
+     "roam": 3
+    },
+    {
+     "at": 14,
+     "to": "lift-side",
+     "roam": 2
+    },
+    {
+     "at": 21,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Going down? Step into the lift house and hold the rail. It’s a long drop to The Under.",
+    "[sweat] Somebody walked off the rim again last night. They always land on the rubble down there, and they always ride back up with me, grumbling.",
+    "There’s a whole town at the bottom, shops and two colosseums. Folk who live down there hardly ever ride up."
+   ],
+   "say": [
+    "Going down?",
+    "Hold the rail."
+   ],
+   "emotes": [
+    "question",
+    "sweat"
+   ]
+  },
+  {
+   "name": "Digger Ross",
+   "id": "pyrite-digger-ross",
+   "look": "backpacker",
+   "home": "home-5",
+   "day": [
+    {
+     "at": 5,
+     "to": "rim-west",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "market",
+     "roam": 3
+    },
+    {
+     "at": 15,
+     "to": "rim-west",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[sweat] We chip ore out of the rift wall from ropes. Step back from the edge, would you? You’re making me nervous.",
+    "Every crate of ore at the depot came off a wall like this one. Heavy, but you can stack near anything on top of it.",
+    "My girl Wren wants to come down the ropes with me. Not while I’m breathing."
+   ],
+   "say": [
+    "Rope’s holding.",
+    "Watch the edge!"
+   ],
+   "emotes": [
+    "sweat",
+    "alert"
+   ],
+   "pet": {
+    "national": 66,
+    "level": 32
+   }
+  },
+  {
+   "name": "Digger Lena",
+   "id": "pyrite-digger-lena",
+   "look": "woman-grey-orange",
+   "home": "home-9",
+   "day": [
+    {
+     "at": 6,
+     "to": "rim-mid",
+     "roam": 3
+    },
+    {
+     "at": 13,
+     "to": "depot-side",
+     "roam": 3
+    },
+    {
+     "at": 17,
+     "to": "rim-mid",
+     "roam": 3
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Lean over if you like. Somewhere under all that dark is The Under, and they don’t thank us for dropping rocks on them.",
+    "[angry] A carrier lost half his crates on the canyon road yesterday. In this canyon it’s nearly always Snagem that jumps you.",
+    "Otto’s cooking tonight. If you smell something burning on the west bench, that’s supper."
+   ],
+   "say": [
+    "Rock coming down!",
+    "Hup."
+   ],
+   "emotes": [
+    "alert",
+    "sweat"
+   ]
+  },
+  {
+   "name": "Jory",
+   "id": "pyrite-fan-jory",
+   "look": "young-man",
+   "home": "home-22",
+   "day": [
+    {
+     "at": 9,
+     "to": "bridge-south",
+     "roam": 3
+    },
+    {
+     "at": 14,
+     "to": "plaza-north",
+     "roam": 4
+    },
+    {
+     "at": 18,
+     "to": "bar-door",
+     "in": true
+    },
+    {
+     "at": 22,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[happy] Did you see that last battle? One Pokémon left on each side, and the whole stand on its feet!",
+    "Anybody can walk down onto the Colosseum floor and ask for a battle. I never have. I’m better at shouting.",
+    "The tournament here is Duos, two trainers a side. Come alone if you like, they pair you up with somebody at the start."
+   ],
+   "say": [
+    "Go on!",
+    "What a hit!"
+   ],
+   "emotes": [
+    "happy",
+    "alert"
+   ]
+  },
+  {
+   "name": "Tamsin",
+   "id": "pyrite-regular-tamsin",
+   "look": "woman-blue-ponytail",
+   "home": "home-23",
+   "day": [
+    {
+     "at": 8,
+     "to": "market-east",
+     "roam": 3
+    },
+    {
+     "at": 11,
+     "to": "bridge-south",
+     "roam": 3
+    },
+    {
+     "at": 17,
+     "to": "square-east",
+     "roam": 3
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "When there’s no tournament on, anybody can have a duel on the Colosseum floor. Go on up, it’s just over the bridge.",
+    "[angry] Out in the first round again. They paired me with a stranger who’d never fought two a side in his life.",
+    "Want to practise doubles some time? Everyone in that tournament fights at level fifty, so your big ones won’t save you."
+   ],
+   "say": [
+    "Again!",
+    "One more round."
+   ],
+   "emotes": [
+    "angry",
+    "happy"
+   ],
+   "pet": {
+    "national": 296,
+    "level": 38
+   }
+  },
+  {
+   "name": "Visitor Noel",
+   "id": "pyrite-visitor-noel",
+   "look": "man-dark-suit",
+   "home": "colo-door",
+   "day": [
+    {
+     "at": 8,
+     "to": "colo-road",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "colo-front",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "bridge-north",
+     "roam": 3
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[happy] Just a tourist! Lovely town. Say, that Pokémon of yours, has it ever battled at the Colosseum?",
+    "[...] I don’t work for anyone. I simply keep notes on strong Pokémon. As a hobby.",
+    "[sweat] Black? It’s a very ordinary colour for a suit. Lots of people wear it."
+   ],
+   "say": [
+    "Lovely weather.",
+    "Just looking."
+   ],
+   "emotes": [
+    "sweat",
+    "question"
+   ]
+  },
+  {
+   "name": "Tourist Mara",
+   "id": "pyrite-tourist-mara",
+   "look": "woman-dark-dress",
+   "home": "hotel-door",
+   "day": [
+    {
+     "at": 9,
+     "to": "square-mid",
+     "roam": 4
+    },
+    {
+     "at": 14,
+     "to": "bridge-south",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "hotel-door",
+     "in": true
+    }
+   ],
+   "talk": [
+    "Oh, hello! I’m here for the battles. Which trainers in town have the strongest Pokémon, would you say?",
+    "[...] I’m only visiting. I’m at the hotel. My colleague? No, I don’t have a colleague.",
+    "If you ever win the tournament, do come and find me. I’d love to meet your team. All of it."
+   ],
+   "say": [
+    "How charming.",
+    "Strong, is it?"
+   ],
+   "emotes": [
+    "question",
+    "heart"
+   ]
+  },
+  {
+   "name": "Tig",
+   "id": "pyrite-lookout-tig",
+   "look": "man-orange-jacket",
+   "home": "home-15",
+   "day": [
+    {
+     "at": 7,
+     "to": "se-gate",
+     "roam": 3
+    },
+    {
+     "at": 13,
+     "to": "market-south",
+     "roam": 3
+    },
+    {
+     "at": 18,
+     "to": "bar-door",
+     "in": true
+    },
+    {
+     "at": 22,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Heading out with crates? Which road? No reason. Just being friendly.",
+    "[...] Two roads out of the canyon, north and south-east. Folk get robbed on both, so pick whichever.",
+    "Don’t look at me like that. Kade’s the one in Snagem. I just stand here."
+   ],
+   "say": [
+    "Nice load.",
+    "Where you headed?"
+   ],
+   "emotes": [
+    "silence",
+    "question"
+   ]
+  },
+  {
+   "name": "Wade",
+   "id": "pyrite-runner-wade",
+   "look": "young-man",
+   "home": "home-21",
+   "day": [
+    {
+     "at": 8,
+     "to": "market",
+     "roam": 4
+    },
+    {
+     "at": 12,
+     "to": "se-gate",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "market-west",
+     "roam": 3
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Got a Pokémon you don’t want? I know people out past the canyon who’ll take it. No questions.",
+    "[sweat] The fence at the Hideout buys anything at all. Pays short, but it never asks where it came from.",
+    "My gran thinks I run errands for the shop. Let’s keep it that way, yeah?"
+   ],
+   "say": [
+    "Psst.",
+    "No questions."
+   ],
+   "emotes": [
+    "silence",
+    "sweat"
+   ]
+  },
+  {
+   "name": "Trader Hollis",
+   "id": "pyrite-trader-hollis",
+   "look": "man-brown-suit",
+   "home": "home-18",
+   "day": [
+    {
+     "at": 7,
+     "to": "depot-side",
+     "roam": 2
+    },
+    {
+     "at": 12,
+     "to": "shop-front",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "depot-side",
+     "roam": 2
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[sweat] I’ve a load of ore for the stranded ship and nobody to ride out with me. Are you any good in a fight?",
+    "Two of them jumped my last run before I was out of the canyon. They took half the crates, the dearest first.",
+    "Every other town keeps deputies round its depot. Pyrite keeps none. You’re on your own from the moment you load."
+   ],
+   "say": [
+    "Escort wanted!",
+    "Half the crates…"
+   ],
+   "emotes": [
+    "sweat",
+    "question"
+   ]
+  },
+  {
+   "name": "Trader Pell",
+   "id": "pyrite-trader-pell",
+   "look": "woman-blue-outfit",
+   "home": "home-25",
+   "day": [
+    {
+     "at": 8,
+     "to": "market",
+     "roam": 3
+    },
+    {
+     "at": 13,
+     "to": "market-east",
+     "roam": 3
+    },
+    {
+     "at": 17,
+     "to": "shop-front",
+     "roam": 3
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[angry] ₽4,000 for a stall here, before I’ve sold a thing! In Phenac it’s ₽1,500.",
+    "And the town takes a bigger cut of every sale than anywhere in Orre. Whatever I don’t sell, it keeps three in every ten.",
+    "[...] So why sell here? Because Pyrite folk buy what nobody else will touch."
+   ],
+   "say": [
+    "Fresh stock!",
+    "Daylight robbery."
+   ],
+   "emotes": [
+    "angry",
+    "silence"
+   ]
+  },
+  {
+   "name": "Officer Nell",
+   "id": "pyrite-officer-nell",
+   "look": "guard",
+   "home": "hotel-door",
+   "day": [
+    {
+     "at": 7,
+     "to": "police-front",
+     "roam": 3
+    },
+    {
+     "at": 11,
+     "to": "square-west",
+     "roam": 4
+    },
+    {
+     "at": 15,
+     "to": "depot-side",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "hotel-door",
+     "in": true
+    }
+   ],
+   "talk": [
+    "In Phenac I could keep a thief out of the shops. Out here my badge doesn’t reach. All I can do is take back what they stole.",
+    "Had a Pokémon taken off you? Point me at the thief. My ball sends it home, and they walk off with nothing.",
+    "Sherles takes in any outlaw you bring him. Out here, that’s what an arrest looks like."
+   ],
+   "say": [
+    "Keep it civil.",
+    "Seen a thief?"
+   ],
+   "emotes": [
+    "alert",
+    "silence"
+   ]
+  },
+  {
+   "name": "Ansel",
+   "id": "pyrite-escort-ansel",
+   "look": "man-green-jacket",
+   "home": "home-13",
+   "day": [
+    {
+     "at": 7,
+     "to": "plaza-north",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "depot-side",
+     "roam": 3
+    },
+    {
+     "at": 17,
+     "to": "bar-door",
+     "in": true
+    },
+    {
+     "at": 21,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[sweat] I rode with a load to Gateon last week. Two bands on the coast road. I’m still picking sand out of my ears.",
+    "If you carry, carry with friends. One fights, the rest keep the crates moving.",
+    "Rosa wants me to quit and dig ore like everybody else. I’d rather take my chances on the road."
+   ],
+   "say": [
+    "Need a guard?",
+    "Long road."
+   ],
+   "emotes": [
+    "sweat",
+    "alert"
+   ]
+  },
+  {
+   "name": "Mrs. Ondra",
+   "id": "pyrite-mrs-ondra",
+   "look": "woman-apron",
+   "home": "home-7",
+   "day": [
+    {
+     "at": 7,
+     "to": "market",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "square-west",
+     "roam": 4
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Have you seen two little ones, a boy and a girl, both covered in dust? They’re mine. Send them home.",
+    "[angry] Pip told me he went to look over the rim. Over it! I nearly dropped the bread.",
+    "Duking keeps an eye on them while I’m at the market. I don’t know what this town would do without that man."
+   ],
+   "say": [
+    "Pip! Della!",
+    "Where are they?"
+   ],
+   "emotes": [
+    "sweat",
+    "question"
+   ]
+  },
+  {
+   "name": "Pip",
+   "id": "pyrite-kid-pip",
+   "look": "boy-redhair",
+   "home": "home-7",
+   "day": [
+    {
+     "at": 8,
+     "to": "square-mid",
+     "roam": 5
+    },
+    {
+     "at": 13,
+     "to": "duking-door",
+     "in": true
+    },
+    {
+     "at": 17,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[happy] I dropped a pebble off the rim and counted. I got all the way to seven before I stopped hearing it!",
+    "Grown-ups say the people in black suits are tourists. Tourists don’t look at your Pokémon like that."
+   ],
+   "say": [
+    "Wanna race?",
+    "Pebble!"
+   ],
+   "emotes": [
+    "happy",
+    "alert"
+   ]
+  },
+  {
+   "name": "Della",
+   "id": "pyrite-kid-della",
+   "look": "girl-bandana",
+   "home": "home-7",
+   "day": [
+    {
+     "at": 8,
+     "to": "plaza-north",
+     "roam": 4
+    },
+    {
+     "at": 13,
+     "to": "duking-door",
+     "in": true
+    },
+    {
+     "at": 17,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I want a Phanpy. Duking says they come to drink at the Oasis, north over the sand.",
+    "[?] Can you really ride a lift down into The Under? Mum says it’s full of crooks."
+   ],
+   "say": [
+    "Phanpy!",
+    "Hee hee."
+   ],
+   "emotes": [
+    "happy",
+    "question"
+   ]
+  },
+  {
+   "name": "Tomas",
+   "id": "pyrite-kid-tomas",
+   "look": "boy-cap-chubby",
+   "home": "home-10",
+   "day": [
+    {
+     "at": 9,
+     "to": "bridge-south",
+     "roam": 3
+    },
+    {
+     "at": 13,
+     "to": "plaza-north",
+     "roam": 4
+    },
+    {
+     "at": 17,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[happy] Mum won’t let me cross the bridge on my own. You can hear the whole stand shouting from here, though!",
+    "One day I’m going to fight down on that floor, and the whole stand’s going to shout my name."
+   ],
+   "say": [
+    "Go go go!",
+    "Did you see?"
+   ],
+   "emotes": [
+    "happy",
+    "alert"
+   ]
+  },
+  {
+   "name": "Nim",
+   "id": "pyrite-kid-nim",
+   "look": "girl-ponytail",
+   "home": "home-11",
+   "day": [
+    {
+     "at": 9,
+     "to": "wb-north",
+     "roam": 4
+    },
+    {
+     "at": 13,
+     "to": "rim-west",
+     "roam": 3
+    },
+    {
+     "at": 17,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[!] Don’t tell my dad I was by the rim. He says one step too far and you wake up in The Under.",
+    "The lift man says there’s a whole town at the bottom, with shops and everything. I want to see it!"
+   ],
+   "say": [
+    "Shh!",
+    "Don’t tell!"
+   ],
+   "emotes": [
+    "alert",
+    "happy"
+   ]
+  },
+  {
+   "name": "Old Corwin",
+   "id": "pyrite-old-corwin",
+   "look": "old-man",
+   "home": "home-4",
+   "day": [
+    {
+     "at": 8,
+     "to": "wb-north",
+     "roam": 2
+    },
+    {
+     "at": 14,
+     "to": "fortune-front",
+     "roam": 2
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Sit a while. My knees gave up on the mine before I did.",
+    "When I was young the Colosseum was full every night. Then that rock came down through the stands.",
+    "[...] The Snagem lot used to just pass through. Now they stand about the square like they pay rent."
+   ],
+   "say": [
+    "Hm.",
+    "Slow down, youngster."
+   ],
+   "emotes": [
+    "silence",
+    "sleep"
+   ]
+  },
+  {
+   "name": "Granny Vess",
+   "id": "pyrite-granny-vess",
+   "look": "old-woman-purple",
+   "home": "home-8",
+   "day": [
+    {
+     "at": 9,
+     "to": "fortune-front",
+     "roam": 2
+    },
+    {
+     "at": 15,
+     "to": "hotel-front",
+     "roam": 3
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I see the fortune teller every morning. She hasn’t been right once, but she makes a lovely pot of tea.",
+    "[heart] Duking carried my water up the steps for me again. Don’t let anybody tell you this town’s all bad."
+   ],
+   "say": [
+    "Morning, dear.",
+    "Mind the steps."
+   ],
+   "emotes": [
+    "heart",
+    "happy"
+   ],
+   "pet": {
+    "national": 300,
+    "level": 20
+   }
+  },
+  {
+   "name": "Lom",
+   "id": "pyrite-drifter-lom",
+   "look": "man-red-vest",
+   "home": "home-16",
+   "day": [
+    {
+     "at": 10,
+     "to": "square-east",
+     "roam": 4
+    },
+    {
+     "at": 15,
+     "to": "bar-front",
+     "roam": 3
+    },
+    {
+     "at": 18,
+     "to": "bar-door",
+     "in": true
+    },
+    {
+     "at": 23,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[sleep] What time is it? Don’t tell me. It’s too early, whatever it is.",
+    "The bar in the Pyrite Building shut years ago. We still go in every evening, out of habit.",
+    "You’re new here. Keep your bag on your front in the square, or it walks off."
+   ],
+   "say": [
+    "Spare a coin?",
+    "Hm?"
+   ],
+   "emotes": [
+    "sleep",
+    "silence"
+   ]
+  },
+  {
+   "name": "Hunter Sable",
+   "id": "pyrite-hunter-sable",
+   "look": "woman-purple",
+   "home": "home-12",
+   "day": [
+    {
+     "at": 8,
+     "to": "police-front",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "square-mid",
+     "roam": 5
+    },
+    {
+     "at": 16,
+     "to": "guild-front",
+     "roam": 3
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Hold still a moment. I’m matching faces to the files at the Guild. …No, you’re not one of them.",
+    "The Guild’s board always wants outlaws beaten. Cipher Peons, Snagem grunts, whoever’s working the sand.",
+    "[angry] Those two in black, the one at the hotel and the one up by the Colosseum. Everybody sees it, and nobody’s paying me to look."
+   ],
+   "say": [
+    "Hm. Not you.",
+    "Keep walking."
+   ],
+   "emotes": [
+    "question",
+    "silence"
+   ]
+  }
+ ],
+ "trainers": [
+  {
+   "class": "Cipher Peon",
+   "name": "Narr",
+   "look": "man-dark-suit",
+   "tint": 0,
+   "at": [
+    443.5,
+    596.5
+   ],
+   "face": "s",
+   "range": 3,
+   "music": "boy",
+   "field": 2,
+   "party": [
+    {
+     "national": 88,
+     "level": 44
+    },
+    {
+     "national": 164,
+     "level": 45,
+     "shadow": true
+    }
+   ],
+   "intro": "The Colosseum’s busy. Cipher’s busier. Battle, then turn back.",
+   "lose": "Hm. You can go. I’ll be watching.",
+   "after": [
+    "Plenty of strong trainers come through Pyrite. We like to see what they carry."
+   ],
+   "id": "orre-pyrite.cipher.narr"
+  },
+  {
+   "class": "Cipher Peon",
+   "name": "Vey",
+   "look": "woman-dark-dress",
+   "tint": 0,
+   "at": [
+    470.5,
+    629.5
+   ],
+   "face": "w",
+   "range": 3,
+   "music": "girl",
+   "field": 2,
+   "party": [
+    {
+     "national": 302,
+     "level": 44
+    },
+    {
+     "national": 162,
+     "level": 45,
+     "shadow": true
+    },
+    {
+     "national": 228,
+     "level": 44
+    }
+   ],
+   "intro": "Going up to the Colosseum? Show me your Pokémon first.",
+   "lose": "Tch. Go on up.",
+   "after": [
+    "Win a lot up there, and somebody in black might come asking about your team."
+   ],
+   "id": "orre-pyrite.cipher.vey"
+  },
+  {
+   "class": "Cipher Peon",
+   "name": "Dask",
+   "look": "man-dark-suit",
+   "tint": 0,
+   "at": [
+    620.5,
+    880.5
+   ],
+   "face": "w",
+   "range": 4,
+   "music": "boy",
+   "field": 2,
+   "party": [
+    {
+     "national": 24,
+     "level": 46
+    },
+    {
+     "national": 180,
+     "level": 46,
+     "shadow": true
+    }
+   ],
+   "intro": "Long road east. Longer if you lose.",
+   "lose": "Off you go, then.",
+   "after": [
+    "The road east runs to Realgam Tower. Cipher’s there too, if you go."
+   ],
+   "id": "orre-pyrite.cipher.dask"
+  },
+  {
+   "class": "Snagem Grunt",
+   "name": "Pike",
+   "look": "man-suit-blond",
+   "tint": 0,
+   "at": [
+    455.5,
+    740.5
+   ],
+   "face": "e",
+   "range": 3,
+   "music": "boy",
+   "field": 2,
+   "party": [
+    {
+     "national": 75,
+     "level": 44
+    },
+    {
+     "national": 42,
+     "level": 43
+    }
+   ],
+   "intro": "Team Snagem. You’ve heard of us. Now you get to battle us.",
+   "lose": "Ugh. Don’t tell anyone at the Hideout.",
+   "after": [
+    "Pyrite’s a good town. Nobody asks where anything came from."
+   ],
+   "id": "orre-pyrite.snagem.pike"
+  },
+  {
+   "class": "Snagem Grunt",
+   "name": "Rust",
+   "look": "man-orange-jacket",
+   "tint": 0,
+   "at": [
+    515.5,
+    790.5
+   ],
+   "face": "s",
+   "range": 3,
+   "music": "boy",
+   "field": 2,
+   "party": [
+    {
+     "national": 262,
+     "level": 45
+    },
+    {
+     "national": 331,
+     "level": 44
+    }
+   ],
+   "intro": "Nice Pokémon. Shame if somebody snagged one. Battle me!",
+   "lose": "[sweat] Okay, okay, I wasn’t really going to.",
+   "after": [
+    "The boss is out at the Hideout, past the canyon. He doesn’t come to town much."
+   ],
+   "id": "orre-pyrite.snagem.rust"
+  },
+  {
+   "class": "Snagem Grunt",
+   "name": "Gash",
+   "look": "man-suit-blond",
+   "tint": 0,
+   "at": [
+    420.5,
+    850.5
+   ],
+   "face": "n",
+   "range": 3,
+   "music": "boy",
+   "field": 2,
+   "party": [
+    {
+     "national": 336,
+     "level": 45
+    },
+    {
+     "national": 335,
+     "level": 45
+    }
+   ],
+   "intro": "You’re in Snagem’s town now. Battle, or pay the toll.",
+   "lose": "Fine, no toll. Today.",
+   "after": [
+    "Seviper and Zangoose. Can’t stand each other, but they fight well together."
+   ],
+   "id": "orre-pyrite.snagem.gash"
+  },
+  {
+   "class": "Snagem Grunts",
+   "name": "Nyle and Pike",
+   "look": "man-orange-jacket",
+   "partner": "man-suit-blond",
+   "tint": 0,
+   "at": [
+    266,
+    282
+   ],
+   "face": "s",
+   "range": 4,
+   "music": "boy",
+   "field": 2,
+   "weekly": true,
+   "patrol": true,
+   "party": [
+    {
+     "national": 336,
+     "level": 38
+    },
+    {
+     "national": 28,
+     "level": 40
+    },
+    {
+     "national": 275,
+     "level": 37
+    },
+    {
+     "national": 275,
+     "level": 39
+    }
+   ],
+   "intro": "Everything you carry is Snagem property now.",
+   "lose": "Run for it!",
+   "after": [
+    "This stretch is ours. Walk it again and we will be waiting."
+   ],
+   "day": [
+    {
+     "at": 0,
+     "to": [
+      266,
+      282
+     ],
+     "roam": 2
+    },
+    {
+     "at": 0.5,
+     "to": [
+      341,
+      254.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 1,
+     "to": [
+      416,
+      227
+     ],
+     "roam": 2
+    },
+    {
+     "at": 1.5,
+     "to": [
+      490,
+      196
+     ],
+     "roam": 2
+    },
+    {
+     "at": 2,
+     "to": [
+      561,
+      159.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 2.5,
+     "to": [
+      639.5,
+      156
+     ],
+     "roam": 2
+    },
+    {
+     "at": 3,
+     "to": [
+      716,
+      180
+     ],
+     "roam": 2
+    },
+    {
+     "at": 3.5,
+     "to": [
+      787,
+      216
+     ],
+     "roam": 2
+    },
+    {
+     "at": 4,
+     "to": [
+      849,
+      266.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 4.5,
+     "to": [
+      787,
+      216
+     ],
+     "roam": 2
+    },
+    {
+     "at": 5,
+     "to": [
+      716,
+      180
+     ],
+     "roam": 2
+    },
+    {
+     "at": 5.5,
+     "to": [
+      639.5,
+      156
+     ],
+     "roam": 2
+    },
+    {
+     "at": 6,
+     "to": [
+      561,
+      159.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 6.5,
+     "to": [
+      490,
+      196
+     ],
+     "roam": 2
+    },
+    {
+     "at": 7,
+     "to": [
+      416,
+      227
+     ],
+     "roam": 2
+    },
+    {
+     "at": 7.5,
+     "to": [
+      341,
+      254.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 8,
+     "to": [
+      266,
+      282
+     ],
+     "roam": 2
+    },
+    {
+     "at": 8.5,
+     "to": [
+      341,
+      254.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 9,
+     "to": [
+      416,
+      227
+     ],
+     "roam": 2
+    },
+    {
+     "at": 9.5,
+     "to": [
+      490,
+      196
+     ],
+     "roam": 2
+    },
+    {
+     "at": 10,
+     "to": [
+      561,
+      159.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 10.5,
+     "to": [
+      639.5,
+      156
+     ],
+     "roam": 2
+    },
+    {
+     "at": 11,
+     "to": [
+      716,
+      180
+     ],
+     "roam": 2
+    },
+    {
+     "at": 11.5,
+     "to": [
+      787,
+      216
+     ],
+     "roam": 2
+    },
+    {
+     "at": 12,
+     "to": [
+      849,
+      266.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 12.5,
+     "to": [
+      787,
+      216
+     ],
+     "roam": 2
+    },
+    {
+     "at": 13,
+     "to": [
+      716,
+      180
+     ],
+     "roam": 2
+    },
+    {
+     "at": 13.5,
+     "to": [
+      639.5,
+      156
+     ],
+     "roam": 2
+    },
+    {
+     "at": 14,
+     "to": [
+      561,
+      159.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 14.5,
+     "to": [
+      490,
+      196
+     ],
+     "roam": 2
+    },
+    {
+     "at": 15,
+     "to": [
+      416,
+      227
+     ],
+     "roam": 2
+    },
+    {
+     "at": 15.5,
+     "to": [
+      341,
+      254.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 16,
+     "to": [
+      266,
+      282
+     ],
+     "roam": 2
+    },
+    {
+     "at": 16.5,
+     "to": [
+      341,
+      254.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 17,
+     "to": [
+      416,
+      227
+     ],
+     "roam": 2
+    },
+    {
+     "at": 17.5,
+     "to": [
+      490,
+      196
+     ],
+     "roam": 2
+    },
+    {
+     "at": 18,
+     "to": [
+      561,
+      159.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 18.5,
+     "to": [
+      639.5,
+      156
+     ],
+     "roam": 2
+    },
+    {
+     "at": 19,
+     "to": [
+      716,
+      180
+     ],
+     "roam": 2
+    },
+    {
+     "at": 19.5,
+     "to": [
+      787,
+      216
+     ],
+     "roam": 2
+    },
+    {
+     "at": 20,
+     "to": [
+      849,
+      266.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 20.5,
+     "to": [
+      787,
+      216
+     ],
+     "roam": 2
+    },
+    {
+     "at": 21,
+     "to": [
+      716,
+      180
+     ],
+     "roam": 2
+    },
+    {
+     "at": 21.5,
+     "to": [
+      639.5,
+      156
+     ],
+     "roam": 2
+    },
+    {
+     "at": 22,
+     "to": [
+      561,
+      159.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 22.5,
+     "to": [
+      490,
+      196
+     ],
+     "roam": 2
+    },
+    {
+     "at": 23,
+     "to": [
+      416,
+      227
+     ],
+     "roam": 2
+    },
+    {
+     "at": 23.5,
+     "to": [
+      341,
+      254.5
+     ],
+     "roam": 2
+    }
+   ],
+   "id": "orre-pyrite.patrol.0"
+  },
+  {
+   "class": "Snagem Grunts",
+   "name": "Pike and Brask",
+   "look": "man-orange-jacket",
+   "partner": "man-suit-blond",
+   "tint": 0,
+   "at": [
+    72,
+    56.5
+   ],
+   "face": "s",
+   "range": 4,
+   "music": "boy",
+   "field": 2,
+   "weekly": true,
+   "patrol": true,
+   "party": [
+    {
+     "national": 28,
+     "level": 38
+    },
+    {
+     "national": 342,
+     "level": 40
+    },
+    {
+     "national": 275,
+     "level": 37
+    },
+    {
+     "national": 262,
+     "level": 39
+    }
+   ],
+   "intro": "Put it down nice and slow, or we take it the hard way.",
+   "lose": "Run for it!",
+   "after": [
+    "This stretch is ours. Walk it again and we will be waiting."
+   ],
+   "day": [
+    {
+     "at": 0,
+     "to": [
+      126.5,
+      115.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 0.5,
+     "to": [
+      179,
+      175.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 1,
+     "to": [
+      230.5,
+      237
+     ],
+     "roam": 2
+    },
+    {
+     "at": 1.5,
+     "to": [
+      279,
+      300.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 2,
+     "to": [
+      321,
+      368.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 2.5,
+     "to": [
+      363,
+      436.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 3,
+     "to": [
+      424.5,
+      486.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 3.5,
+     "to": [
+      466.5,
+      530.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 4,
+     "to": [
+      424.5,
+      486.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 4.5,
+     "to": [
+      363,
+      436.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 5,
+     "to": [
+      321,
+      368.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 5.5,
+     "to": [
+      279,
+      300.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 6,
+     "to": [
+      230.5,
+      237
+     ],
+     "roam": 2
+    },
+    {
+     "at": 6.5,
+     "to": [
+      179,
+      175.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 7,
+     "to": [
+      126.5,
+      115.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 7.5,
+     "to": [
+      72,
+      56.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 8,
+     "to": [
+      126.5,
+      115.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 8.5,
+     "to": [
+      179,
+      175.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 9,
+     "to": [
+      230.5,
+      237
+     ],
+     "roam": 2
+    },
+    {
+     "at": 9.5,
+     "to": [
+      279,
+      300.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 10,
+     "to": [
+      321,
+      368.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 10.5,
+     "to": [
+      363,
+      436.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 11,
+     "to": [
+      424.5,
+      486.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 11.5,
+     "to": [
+      466.5,
+      530.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 12,
+     "to": [
+      424.5,
+      486.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 12.5,
+     "to": [
+      363,
+      436.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 13,
+     "to": [
+      321,
+      368.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 13.5,
+     "to": [
+      279,
+      300.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 14,
+     "to": [
+      230.5,
+      237
+     ],
+     "roam": 2
+    },
+    {
+     "at": 14.5,
+     "to": [
+      179,
+      175.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 15,
+     "to": [
+      126.5,
+      115.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 15.5,
+     "to": [
+      72,
+      56.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 16,
+     "to": [
+      126.5,
+      115.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 16.5,
+     "to": [
+      179,
+      175.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 17,
+     "to": [
+      230.5,
+      237
+     ],
+     "roam": 2
+    },
+    {
+     "at": 17.5,
+     "to": [
+      279,
+      300.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 18,
+     "to": [
+      321,
+      368.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 18.5,
+     "to": [
+      363,
+      436.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 19,
+     "to": [
+      424.5,
+      486.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 19.5,
+     "to": [
+      466.5,
+      530.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 20,
+     "to": [
+      424.5,
+      486.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 20.5,
+     "to": [
+      363,
+      436.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 21,
+     "to": [
+      321,
+      368.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 21.5,
+     "to": [
+      279,
+      300.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 22,
+     "to": [
+      230.5,
+      237
+     ],
+     "roam": 2
+    },
+    {
+     "at": 22.5,
+     "to": [
+      179,
+      175.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 23,
+     "to": [
+      126.5,
+      115.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 23.5,
+     "to": [
+      72,
+      56.5
+     ],
+     "roam": 2
+    }
+   ],
+   "id": "orre-pyrite.patrol.1"
+  },
+  {
+   "class": "Snagem Grunt",
+   "name": "Slate",
+   "look": "man-suit-blond",
+   "tint": 0,
+   "at": [
+    440.5,
+    746.5
+   ],
+   "face": "n",
+   "range": 2,
+   "music": "boy",
+   "field": 2,
+   "if": "quest.pyrite-posted.active",
+   "party": [
+    {
+     "national": 228,
+     "level": 44
+    },
+    {
+     "national": 28,
+     "level": 45
+    }
+   ],
+   "intro": "[angry] The windmill pays Snagem for keeping it safe. From what? From me. Two each. Let’s go.",
+   "lose": "[sweat] Fine! Keep your windmill! It’s not even a nice windmill!",
+   "after": [
+    "Tell Sherles I was leaving anyway."
+   ],
+   "id": "orre-pyrite.snagem.slate"
+  }
+ ],
+ "rooms": {
+  "Pyrite Home 1": {
+   "residents": [
+    {
+     "name": "Grandma Ruth",
+     "id": "pyrite-grandma-ruth",
+     "look": "old-woman",
+     "talk": [
+      "My son’s home today, so he’s under my feet. Wipe your boots, or he’ll tell you to.",
+      "[sweat] I keep a lamp in the window for the night shift. Half the street finds its way home by it."
+     ]
+    }
+   ]
+  },
+  "Pyrite Home 2": {
+   "residents": [
+    {
+     "name": "Mrs. Tull",
+     "id": "pyrite-mrs-tull",
+     "look": "woman-grey-orange",
+     "talk": [
+      "[angry] He says the scrap’s worth something. It’s worth a room! Where am I meant to put a table?",
+      "Taking scrap out of town? Only Kaminko’s, the stranded ship and the Snagem fence will buy it off you."
+     ]
+    }
+   ]
+  },
+  "Pyrite Home 3": {
+   "residents": [
+    {
+     "name": "Abel",
+     "id": "pyrite-abel",
+     "look": "man-grey-green",
+     "talk": [
+      "Dad’s still chasing the glitter in his rocks. I gave up and went down the rift on a rope. At least ore pays.",
+      "My niece is staying while her mum’s in Gateon. If she asks you to sweep the porch, say no. That’s her job."
+     ]
+    }
+   ]
+  },
+  "Pyrite Home 4": {
+   "residents": [
+    {
+     "name": "Mrs. Corwin",
+     "id": "pyrite-mrs-corwin",
+     "look": "old-woman-purple",
+     "talk": [
+      "Is Corwin out on the bench again? Tell him the soup’s on. He won’t come, but tell him."
+     ]
+    }
+   ]
+  },
+  "Pyrite Home 5": {
+   "residents": [
+    {
+     "name": "Wren",
+     "id": "pyrite-kid-wren",
+     "look": "girl-orange",
+     "talk": [
+      "Dad’s down on the ropes. I watch from the window till I see his lamp come up over the rim.",
+      "[?] Do you think Machop gets scared on the ropes? Dad says no. Dad says no to everything."
+     ]
+    }
+   ]
+  },
+  "Pyrite Home 6": {
+   "residents": [
+    {
+     "name": "Ferro",
+     "id": "pyrite-ferro",
+     "look": "man-orange-shirt",
+     "talk": [
+      "[sleep] Night shift. I dig while you sleep, and I sleep while you knock. Off you go.",
+      "The rift’s cooler at night. Best thing about the night shift, that."
+     ]
+    }
+   ]
+  },
+  "Pyrite Home 7": {
+   "residents": [
+    {
+     "name": "Grandpa Ondra",
+     "id": "pyrite-grandpa-ondra",
+     "look": "elder-bald",
+     "talk": [
+      "The little ones run off the minute their mother turns her back. I did the same, over the very same rim.",
+      "[happy] Sit, sit. You came up all those steps, you’ve earned a chair."
+     ]
+    }
+   ]
+  },
+  "Pyrite Home 8": {
+   "residents": [
+    {
+     "name": "Lark",
+     "id": "pyrite-lark",
+     "look": "woman-brown",
+     "talk": [
+      "Mum’s gone to the fortune teller again. Every morning, the same question.",
+      "I patch coats for the diggers. The ropes wear through the elbows in a week."
+     ]
+    }
+   ]
+  },
+  "Pyrite Home 9": {
+   "residents": [
+    {
+     "name": "Otto",
+     "id": "pyrite-otto",
+     "look": "man-green-jacket",
+     "talk": [
+      "Lena’s out on the rim. I cook, she digs, and neither of us is any good at the other one’s job.",
+      "[sweat] Water’s short again. When the windmill stops, so does supper."
+     ]
+    }
+   ]
+  },
+  "Pyrite Home 10": {
+   "residents": [
+    {
+     "name": "Mrs. Bree",
+     "id": "pyrite-mrs-bree",
+     "look": "woman-blonde",
+     "talk": [
+      "[angry] Is Tomas hanging about the bridge again? He knows he’s not to cross it on his own."
+     ]
+    }
+   ]
+  },
+  "Pyrite Home 11": {
+   "residents": [
+    {
+     "name": "Garth",
+     "id": "pyrite-garth",
+     "look": "man-red-vest",
+     "talk": [
+      "If you see Nim by the rim, bring her home by the ear. I’ve told her what happens.",
+      "I ran crates to Phenac for years, till a band took half my load on the canyon road. Now I stay home."
+     ]
+    }
+   ]
+  },
+  "Pyrite Home 12": {
+   "residents": [
+    {
+     "name": "Ivo",
+     "id": "pyrite-ivo",
+     "look": "young-man",
+     "talk": [
+      "My sister’s out hunting outlaws for the Guild. I wait up every night till I hear her on the steps."
+     ]
+    }
+   ]
+  },
+  "Pyrite Home 13": {
+   "residents": [
+    {
+     "name": "Rosa",
+     "id": "pyrite-rosa",
+     "look": "woman-pink-dress",
+     "talk": [
+      "Ansel’s gone off with somebody’s crates again. He comes back sandy and broke and pleased with himself."
+     ]
+    }
+   ]
+  },
+  "Pyrite Home 14": {
+   "residents": [
+    {
+     "name": "Old Moss",
+     "id": "pyrite-old-moss",
+     "look": "elder-cane",
+     "talk": [
+      "Gale’s off on about Phanpy again, I suppose. When I was a lad we thought they were a tall tale.",
+      "[...] Sixty years in the mines. There’s not much left down there now. The rift wall’s what’s left."
+     ]
+    }
+   ]
+  },
+  "Pyrite Home 15": {
+   "residents": [
+    {
+     "name": "Mrs. Rook",
+     "id": "pyrite-mrs-rook",
+     "look": "old-woman",
+     "talk": [
+      "Tig says he works at the gate. What gate? There’s no gate on that road.",
+      "[sweat] He came home last week with a Pokémon that wouldn’t answer to any name. I made him take it back."
+     ]
+    }
+   ]
+  },
+  "Pyrite Home 16": {
+   "residents": [
+    {
+     "name": "Saul",
+     "id": "pyrite-saul",
+     "look": "man-orange-jacket",
+     "talk": [
+      "Lom pays his share of the rent in stories. I’ve heard every one of them twice."
+     ]
+    }
+   ]
+  },
+  "Pyrite Home 17": {
+   "residents": [
+    {
+     "name": "Mrs. Dunn",
+     "id": "pyrite-mrs-dunn",
+     "look": "woman-apron",
+     "talk": [
+      "Dunn’s out selling scrap. Ask him about the man by the windmill and you’ll be stood there an hour."
+     ]
+    }
+   ]
+  },
+  "Pyrite Home 18": {
+   "residents": [
+    {
+     "name": "Fay",
+     "id": "pyrite-fay",
+     "look": "woman-blue-ponytail",
+     "talk": [
+      "Hollis wants an escort to the stranded ship. The salvagers out there pay well for ore, if it ever gets there.",
+      "[sweat] We lost half a load in the canyon last month. I still have the receipts. I keep reading them."
+     ]
+    }
+   ]
+  },
+  "Pyrite Home 19": {
+   "residents": [
+    {
+     "name": "Benny",
+     "id": "pyrite-kid-benny",
+     "look": "boy-blue",
+     "talk": [
+      "Mum carries water all day. I carry the little bucket. It counts!",
+      "[?] Have you been in the windmill? There’s a big gear in there that eats hats."
+     ]
+    }
+   ]
+  },
+  "Pyrite Home 20": {
+   "residents": [
+    {
+     "name": "Nora",
+     "id": "pyrite-nora",
+     "look": "woman-brown",
+     "talk": [
+      "Bram runs the Under Lift. He’s brought up more folk who fell off the rim than he’ll ever admit."
+     ]
+    }
+   ]
+  },
+  "Pyrite Home 21": {
+   "residents": [
+    {
+     "name": "Mrs. Lull",
+     "id": "pyrite-mrs-lull",
+     "look": "old-woman-purple",
+     "talk": [
+      "My grandson Wade runs errands for the shop. He’s ever so busy. He never says which shop."
+     ]
+    }
+   ]
+  },
+  "Pyrite Home 22": {
+   "residents": [
+    {
+     "name": "Cass",
+     "id": "pyrite-cass",
+     "look": "woman-blonde",
+     "talk": [
+      "If Jory starts on about the Colosseum, just nod. He’s never once been down on the floor."
+     ]
+    }
+   ]
+  },
+  "Pyrite Home 23": {
+   "residents": [
+    {
+     "name": "Arlo",
+     "id": "pyrite-arlo",
+     "look": "man-brown-suit",
+     "talk": [
+      "Tamsin’s at the Colosseum, I expect. When nobody will fight her she practises on the wall out back."
+     ]
+    }
+   ]
+  },
+  "Pyrite Home 24": {
+   "residents": [
+    {
+     "name": "Old Fitch",
+     "id": "pyrite-old-fitch",
+     "look": "old-man-bald",
+     "talk": [
+      "[dizzy] I walked off the rim in a sandstorm once. Woke up on a heap of rubble down in The Under.",
+      "Rode the lift back up the same night. Bram still laughs about it."
+     ]
+    }
+   ]
+  },
+  "Pyrite Home 25": {
+   "residents": [
+    {
+     "name": "Rudi",
+     "id": "pyrite-kid-rudi",
+     "look": "boy-blond",
+     "talk": [
+      "Mum sells at the market. She says the town takes too much. I don’t know what it takes, but she says it a lot."
+     ]
+    }
+   ]
+  },
+  "Pyrite Home 26": {
+   "residents": [
+    {
+     "name": "Mrs. Hadley",
+     "id": "pyrite-mrs-hadley",
+     "look": "woman-purple",
+     "talk": [
+      "My husband’s bringing a load up from Gateon on the coast road. It’s a long way, and he goes alone.",
+      "[sweat] Did you come in from Gateon? Did you pass a man with a Donphan and too many crates?"
+     ]
+    }
+   ]
+  },
+  "Duking's House": {
+   "residents": [
+    {
+     "name": "Lucy",
+     "id": "pyrite-kid-lucy",
+     "look": "girl-pigtails",
+     "talk": [
+      "[happy] Duking lets us stay till our mums get home. He makes the best soup in Pyrite!",
+      "Pip says there’s a Pokémon with a trunk out at the Oasis. Is it true? Duking won’t say."
+     ]
+    }
+   ]
+  },
+  "Fortune Teller's House": {
+   "residents": [
+    {
+     "name": "Ada",
+     "id": "pyrite-ada",
+     "look": "woman-pink-dress",
+     "talk": [
+      "[...] I’m waiting for my reading. She said this week I’d meet a stranger. Hello, stranger."
+     ]
+    }
+   ]
+  },
+  "Pyrite Windmill": {
+   "residents": [
+    {
+     "name": "Pump hand Ezra",
+     "id": "pyrite-pump-ezra",
+     "look": "man-orange-shirt",
+     "talk": [
+      "[sweat] When the pump chokes, the whole town comes knocking. You’d think I lived in the drain."
+     ]
+    }
+   ]
+  },
+  "Pyrite Hotel": {
+   "residents": [
+    {
+     "name": "Trader Quill",
+     "id": "pyrite-trader-quill",
+     "look": "man-brown-suit",
+     "talk": [
+      "Three days I’ve waited for somebody to ride out with my crates. Everyone here is either a crook or broke.",
+      "That woman in black upstairs says she’s a tourist. Who comes to Pyrite for the sights?"
+     ]
+    }
+   ]
+  },
+  "Pyrite Shop": {
+   "residents": [
+    {
+     "name": "Penny",
+     "id": "pyrite-penny",
+     "look": "woman-brown",
+     "talk": [
+      "Max Repels, Full Heals and an Escape Rope. I buy the same three before every run.",
+      "[angry] Not a plain Potion on the shelves. Super Potions are the cheapest they’ve got."
+     ]
+    }
+   ]
+  },
+  "Pyrite Police Station": {
+   "residents": [
+    {
+     "name": "Doyle",
+     "id": "pyrite-doyle",
+     "look": "man-green-jacket",
+     "talk": [
+      "[angry] I came to report a robbery on the canyon road. The sheriff wrote it all down very nicely, and that’s all he can do."
+     ]
+    }
+   ]
+  },
+  "Pyrite Building": {
+   "residents": [
+    {
+     "name": "Sweeper Nils",
+     "id": "pyrite-sweeper-nils",
+     "look": "old-man",
+     "talk": [
+      "I sweep the bar every morning. It hasn’t opened in years, but the floor doesn’t know that."
+     ]
+    }
+   ]
+  },
+  "Pyrite Guild": {
+   "residents": [
+    {
+     "name": "Tracker Ines",
+     "id": "pyrite-tracker-ines",
+     "look": "woman-grey-orange",
+     "talk": [
+      "[...] I brought a Snagem rider in yesterday. Today his friends are waiting for me by the depot."
+     ]
+    }
+   ]
+  },
+  "Pyrite Colosseum": {
+   "residents": [
+    {
+     "name": "Bess",
+     "id": "pyrite-regular-bess",
+     "look": "old-woman",
+     "talk": [
+      "[happy] I haven’t missed a day of battles in thirty years. Not even the day the rock came down."
+     ]
+    },
+    {
+     "name": "Gus",
+     "id": "pyrite-shouter-gus",
+     "look": "man-red-vest",
+     "talk": [
+      "[!] Come on, hit it! Not you. Them, down there!"
+     ],
+     "floor": 1
+    }
+   ]
+  }
+ }
+}

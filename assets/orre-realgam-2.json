@@ -1,0 +1,1486 @@
+{
+ "about": "People of the orre-realgam region (content/world/orre-realgam.json): Realgam Tower’s attendants, a clerk, a sweeper, spectators and well-off guests about its front plaza and the yard round the spire; Cipher Peons on its steps and on the road west of it. Format: docs/content/townsfolk.md.",
+ "spots": {
+  "tower-steps": [
+   512,
+   630
+  ],
+  "west-walk": [
+   482,
+   640
+  ],
+  "east-walk": [
+   548,
+   636
+  ],
+  "front-walk": [
+   512,
+   646
+  ],
+  "door": [
+   512,
+   619.5
+  ],
+  "steps-west": [
+   496.5,
+   626.5
+  ],
+  "steps-east": [
+   536.5,
+   626.5
+  ],
+  "front-west": [
+   500.5,
+   650.5
+  ],
+  "plaza-sw": [
+   488.5,
+   650.5
+  ],
+  "plaza-se": [
+   540.5,
+   650.5
+  ],
+  "west-yard": [
+   452.5,
+   600.5
+  ],
+  "east-yard": [
+   570.5,
+   600.5
+  ],
+  "court-nw": [
+   470.5,
+   580.5
+  ],
+  "court-ne": [
+   556.5,
+   580.5
+  ],
+  "court-n": [
+   530.5,
+   568.5
+  ]
+ },
+ "people": [
+  {
+   "name": "Visitor Marlo",
+   "id": "realgam-visitor-marlo",
+   "look": "man-suit-blond",
+   "home": "tower-steps",
+   "day": [
+    {
+     "at": 8,
+     "to": "west-walk",
+     "roam": 4
+    },
+    {
+     "at": 14,
+     "to": "front-walk",
+     "roam": 4
+    },
+    {
+     "at": 21,
+     "to": "tower-steps",
+     "in": true
+    }
+   ],
+   "talk": [
+    "Have you seen the dome? Flowers, under glass, in the middle of the desert. Every one of them came off a freighter in a crate.",
+    "[...] The people in dark suits on the steps aren’t tower staff, you know. Tower staff wear red. These ones just watch.",
+    "They asked me what my Pokémon was called. Not my name. My Pokémon’s."
+   ],
+   "say": [
+    "Marvellous, isn’t it?",
+    "Hm."
+   ],
+   "emotes": [
+    "happy",
+    "question"
+   ]
+  },
+  {
+   "name": "Visitor Fenna",
+   "id": "realgam-visitor-fenna",
+   "look": "woman-blonde",
+   "home": "tower-steps",
+   "day": [
+    {
+     "at": 9,
+     "to": "east-walk",
+     "roam": 4
+    },
+    {
+     "at": 15,
+     "to": "west-walk",
+     "roam": 3
+    },
+    {
+     "at": 22,
+     "to": "tower-steps",
+     "in": true
+    }
+   ],
+   "talk": [
+    "[happy] The lounge is lovely, but so quiet! Nobody says a word all evening.",
+    "My grandmother kept a Swablu. It hummed whenever it was happy, which was always. I’d give a lot to hear that in the lounge.",
+    "[sweat] We walked from Phenac. Never again. Next time, we pay someone to carry us."
+   ],
+   "say": [
+    "What a view!",
+    "Too hot…"
+   ],
+   "emotes": [
+    "happy",
+    "music"
+   ]
+  },
+  {
+   "name": "Attendant Lenny",
+   "id": "realgam-attendant-lenny",
+   "look": "man-red-vest",
+   "home": "door",
+   "day": [
+    {
+     "at": 7,
+     "to": "steps-west",
+     "roam": 2
+    },
+    {
+     "at": 13,
+     "to": "steps-east",
+     "roam": 2
+    },
+    {
+     "at": 16,
+     "to": "steps-west",
+     "roam": 2
+    },
+    {
+     "at": 22,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[happy] Shake the sand off and go on in! The doorman just inside will point you the right way.",
+    "We wear red so you can tell us from the dark suits on the steps. Those aren’t ours, whatever they tell you."
+   ],
+   "say": [
+    "Welcome, welcome!",
+    "Mind the step!"
+   ],
+   "emotes": [
+    "happy",
+    "alert"
+   ]
+  },
+  {
+   "name": "Attendant Sola",
+   "id": "realgam-attendant-sola",
+   "look": "woman-blue-outfit",
+   "home": "door",
+   "day": [
+    {
+     "at": 8,
+     "to": "plaza-se",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "east-yard",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "plaza-se",
+     "roam": 3
+    },
+    {
+     "at": 22,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[sweat] A guest walked in from Pyrite this morning with his Pokémon loaded down like a pack train. Crates everywhere!",
+    "If you buy glass at our depot, keep it on top of the stack. A glass crate can’t bear any weight at all."
+   ],
+   "say": [
+    "Bags, anyone?",
+    "Right this way!"
+   ],
+   "emotes": [
+    "sweat",
+    "happy"
+   ]
+  },
+  {
+   "name": "Fan Teddo",
+   "id": "realgam-fan-teddo",
+   "look": "man-orange-jacket",
+   "home": "door",
+   "day": [
+    {
+     "at": 9,
+     "to": "plaza-sw",
+     "roam": 3
+    },
+    {
+     "at": 14,
+     "to": "west-yard",
+     "roam": 3
+    },
+    {
+     "at": 18,
+     "to": "plaza-sw",
+     "roam": 3
+    },
+    {
+     "at": 21,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[happy] Is there a cup on today? I came up from Pyrite on the chance.",
+    "Whoever wins up there gets called Realgam Colosseum Champion. Imagine hearing that every time you walk in!"
+   ],
+   "say": [
+    "Who’s fighting today?",
+    "Go, go, go!"
+   ],
+   "emotes": [
+    "happy",
+    "question"
+   ]
+  },
+  {
+   "name": "Spectator Kiri",
+   "id": "realgam-spectator-kiri",
+   "look": "woman-purple",
+   "home": "door",
+   "day": [
+    {
+     "at": 10,
+     "to": "court-nw",
+     "roam": 4
+    },
+    {
+     "at": 15,
+     "to": "steps-west",
+     "roam": 2
+    },
+    {
+     "at": 21,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[!] The lift goes straight up the glass to the colosseum. I kept my eyes shut the whole way.",
+    "Did you see the wheel on the colosseum floor? Red and black wedges, and somebody polishes every one."
+   ],
+   "say": [
+    "So high up…",
+    "Ooh!"
+   ],
+   "emotes": [
+    "alert",
+    "heart"
+   ]
+  },
+  {
+   "name": "Mr. Aurel",
+   "id": "realgam-guest-aurel",
+   "look": "man-brown-suit",
+   "home": "door",
+   "day": [
+    {
+     "at": 10,
+     "to": "court-ne",
+     "roam": 3
+    },
+    {
+     "at": 14,
+     "to": "court-n",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "My wife says we came for the battles. I came for the sofas in the lounge, and I’m not ashamed of it.",
+    "[question] Have you tried the tables in the games hall? Nobody plays for money there, and I keep reaching for my wallet anyway."
+   ],
+   "say": [
+    "Splendid.",
+    "Hm, a little warm."
+   ],
+   "emotes": [
+    "happy",
+    "sweat"
+   ],
+   "pet": {
+    "national": 53,
+    "level": 30
+   }
+  },
+  {
+   "name": "Lady Vanna",
+   "id": "realgam-guest-vanna",
+   "look": "woman-pink-dress",
+   "home": "door",
+   "day": [
+    {
+     "at": 9,
+     "to": "east-yard",
+     "roam": 3
+    },
+    {
+     "at": 13,
+     "to": "plaza-se",
+     "roam": 3
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "They sell crates of glass at the depot out front. I can’t think who would carry glass across a desert.",
+    "[happy] My Skitty has found every sunny spot on this plaza. We follow the sun round the spire all day."
+   ],
+   "say": [
+    "Come along, darling.",
+    "What a view."
+   ],
+   "emotes": [
+    "happy",
+    "heart"
+   ],
+   "pet": {
+    "national": 300,
+    "level": 20
+   }
+  },
+  {
+   "name": "Clerk Oona",
+   "id": "realgam-clerk-oona",
+   "look": "woman-brown",
+   "home": "door",
+   "day": [
+    {
+     "at": 8,
+     "to": "front-west",
+     "roam": 2
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[question] Here for a cup? Sign-up is at the desk in the lobby, through the dome.",
+    "I count the trainers who come up the road each morning. More every day, and most of them only want the colosseum."
+   ],
+   "say": [
+    "Good morning!",
+    "Sign-up’s inside!"
+   ],
+   "emotes": [
+    "question",
+    "happy"
+   ]
+  },
+  {
+   "name": "Sweeper Teodor",
+   "id": "realgam-sweeper-teodor",
+   "look": "man-grey-green",
+   "home": "door",
+   "day": [
+    {
+     "at": 6,
+     "to": "court-n",
+     "roam": 4
+    },
+    {
+     "at": 11,
+     "to": "west-yard",
+     "roam": 4
+    },
+    {
+     "at": 15,
+     "to": "court-ne",
+     "roam": 4
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[sweat] Sand on the plates again. I sweep the yard at dawn, and by noon you can’t tell I was here.",
+    "Mind where you step behind the spire, would you? I leave my pails there."
+   ],
+   "say": [
+    "Sand, sand, sand.",
+    "Out of the way, please!"
+   ],
+   "emotes": [
+    "sweat",
+    "silence"
+   ]
+  },
+  {
+   "name": "Bellamy",
+   "id": "realgam-kid-bellamy",
+   "look": "boy-blond",
+   "home": "door",
+   "day": [
+    {
+     "at": 10,
+     "to": "court-nw",
+     "roam": 5
+    },
+    {
+     "at": 14,
+     "to": "plaza-sw",
+     "roam": 4
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[happy] Dad says I can watch one battle up top if I sit still. I’ve been sitting still since breakfast.",
+    "A man in a dark suit asked what my Pokémon was. I said it was a secret, and he wrote something down."
+   ],
+   "say": [
+    "Is it time yet?",
+    "Vroom!"
+   ],
+   "emotes": [
+    "happy",
+    "question"
+   ]
+  }
+ ],
+ "trainers": [
+  {
+   "class": "Cipher Peon",
+   "name": "Morv",
+   "look": "man-dark-suit",
+   "tint": 0,
+   "at": [
+    500.5,
+    640.5
+   ],
+   "face": "s",
+   "range": 3,
+   "music": "boy",
+   "field": 2,
+   "party": [
+    {
+     "national": 89,
+     "level": 49
+    },
+    {
+     "national": 221,
+     "level": 50,
+     "shadow": true
+    }
+   ],
+   "intro": "Visiting Realgam Tower? Cipher looks at every visitor first.",
+   "lose": "You’re strong. Someone inside will want to know.",
+   "after": [
+    "Everything in that tower is paid for. You don’t want to know how."
+   ],
+   "id": "orre-realgam.cipher.morv"
+  },
+  {
+   "class": "Cipher Peon",
+   "name": "Ressa",
+   "look": "woman-dark-dress",
+   "tint": 0,
+   "at": [
+    524.5,
+    640.5
+   ],
+   "face": "s",
+   "range": 3,
+   "music": "girl",
+   "field": 2,
+   "party": [
+    {
+     "national": 169,
+     "level": 50
+    },
+    {
+     "national": 234,
+     "level": 50,
+     "shadow": true
+    }
+   ],
+   "intro": "Lost? The road back is that way. After the battle.",
+   "lose": "Hmph. The guests inside are stronger than me.",
+   "after": [
+    "Strong trainers get noticed round here. Remember that."
+   ],
+   "id": "orre-realgam.cipher.ressa"
+  },
+  {
+   "class": "Cipher Peon",
+   "name": "Thel",
+   "look": "man-dark-suit",
+   "tint": 0,
+   "at": [
+    470.5,
+    651.5
+   ],
+   "face": "e",
+   "range": 3,
+   "music": "boy",
+   "field": 2,
+   "party": [
+    {
+     "national": 110,
+     "level": 49
+    },
+    {
+     "national": 215,
+     "level": 49
+    },
+    {
+     "national": 200,
+     "level": 50,
+     "shadow": true
+    }
+   ],
+   "intro": "Halt. Nobody comes up this road without being looked at.",
+   "lose": "[angry] Fine. Go on.",
+   "after": [
+    "Keep walking. The tower will see you soon enough."
+   ],
+   "id": "orre-realgam.cipher.thel"
+  },
+  {
+   "class": "Cipher Peon",
+   "name": "Corra",
+   "look": "woman-dark-dress",
+   "tint": 0,
+   "at": [
+    306.5,
+    605.5
+   ],
+   "face": "e",
+   "range": 4,
+   "music": "girl",
+   "field": 2,
+   "party": [
+    {
+     "national": 262,
+     "level": 48
+    },
+    {
+     "national": 207,
+     "level": 49,
+     "shadow": true
+    }
+   ],
+   "intro": "A trainer alone on Cipher’s road. Careless.",
+   "lose": "Careless of me, it seems.",
+   "after": [
+    "Realgam Tower’s that way. All the roads round here lead there."
+   ],
+   "id": "orre-realgam.cipher.corra"
+  },
+  {
+   "class": "Cipher Peons",
+   "name": "Cato and Delle",
+   "look": "man-dark-suit",
+   "partner": "woman-dark-dress",
+   "tint": 0,
+   "at": [
+    30.5,
+    854.5
+   ],
+   "face": "s",
+   "range": 4,
+   "music": "boy",
+   "field": 2,
+   "weekly": true,
+   "patrol": true,
+   "party": [
+    {
+     "national": 109,
+     "level": 42
+    },
+    {
+     "national": 180,
+     "level": 44,
+     "shadow": true
+    },
+    {
+     "national": 24,
+     "level": 41
+    },
+    {
+     "national": 188,
+     "level": 43,
+     "shadow": true
+    }
+   ],
+   "intro": "Cipher takes what it likes out here. Today that is yours.",
+   "lose": "This road is not finished with you.",
+   "after": [
+    "We walk this road every day. You will meet us again, and next time we will not be alone."
+   ],
+   "day": [
+    {
+     "at": 0,
+     "to": [
+      589.5,
+      841
+     ],
+     "roam": 2
+    },
+    {
+     "at": 0.5,
+     "to": [
+      509.5,
+      835.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 1,
+     "to": [
+      430,
+      832.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 1.5,
+     "to": [
+      350,
+      832.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 2,
+     "to": [
+      270,
+      835
+     ],
+     "roam": 2
+    },
+    {
+     "at": 2.5,
+     "to": [
+      190,
+      840
+     ],
+     "roam": 2
+    },
+    {
+     "at": 3,
+     "to": [
+      110,
+      846.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 3.5,
+     "to": [
+      30.5,
+      854.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 4,
+     "to": [
+      110,
+      846.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 4.5,
+     "to": [
+      190,
+      840
+     ],
+     "roam": 2
+    },
+    {
+     "at": 5,
+     "to": [
+      270,
+      835
+     ],
+     "roam": 2
+    },
+    {
+     "at": 5.5,
+     "to": [
+      350,
+      832.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 6,
+     "to": [
+      430,
+      832.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 6.5,
+     "to": [
+      509.5,
+      835.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 7,
+     "to": [
+      589.5,
+      841
+     ],
+     "roam": 2
+    },
+    {
+     "at": 7.5,
+     "to": [
+      669.5,
+      846.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 8,
+     "to": [
+      589.5,
+      841
+     ],
+     "roam": 2
+    },
+    {
+     "at": 8.5,
+     "to": [
+      509.5,
+      835.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 9,
+     "to": [
+      430,
+      832.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 9.5,
+     "to": [
+      350,
+      832.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 10,
+     "to": [
+      270,
+      835
+     ],
+     "roam": 2
+    },
+    {
+     "at": 10.5,
+     "to": [
+      190,
+      840
+     ],
+     "roam": 2
+    },
+    {
+     "at": 11,
+     "to": [
+      110,
+      846.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 11.5,
+     "to": [
+      30.5,
+      854.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 12,
+     "to": [
+      110,
+      846.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 12.5,
+     "to": [
+      190,
+      840
+     ],
+     "roam": 2
+    },
+    {
+     "at": 13,
+     "to": [
+      270,
+      835
+     ],
+     "roam": 2
+    },
+    {
+     "at": 13.5,
+     "to": [
+      350,
+      832.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 14,
+     "to": [
+      430,
+      832.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 14.5,
+     "to": [
+      509.5,
+      835.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 15,
+     "to": [
+      589.5,
+      841
+     ],
+     "roam": 2
+    },
+    {
+     "at": 15.5,
+     "to": [
+      669.5,
+      846.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 16,
+     "to": [
+      589.5,
+      841
+     ],
+     "roam": 2
+    },
+    {
+     "at": 16.5,
+     "to": [
+      509.5,
+      835.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 17,
+     "to": [
+      430,
+      832.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 17.5,
+     "to": [
+      350,
+      832.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 18,
+     "to": [
+      270,
+      835
+     ],
+     "roam": 2
+    },
+    {
+     "at": 18.5,
+     "to": [
+      190,
+      840
+     ],
+     "roam": 2
+    },
+    {
+     "at": 19,
+     "to": [
+      110,
+      846.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 19.5,
+     "to": [
+      30.5,
+      854.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 20,
+     "to": [
+      110,
+      846.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 20.5,
+     "to": [
+      190,
+      840
+     ],
+     "roam": 2
+    },
+    {
+     "at": 21,
+     "to": [
+      270,
+      835
+     ],
+     "roam": 2
+    },
+    {
+     "at": 21.5,
+     "to": [
+      350,
+      832.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 22,
+     "to": [
+      430,
+      832.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 22.5,
+     "to": [
+      509.5,
+      835.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 23,
+     "to": [
+      589.5,
+      841
+     ],
+     "roam": 2
+    },
+    {
+     "at": 23.5,
+     "to": [
+      669.5,
+      846.5
+     ],
+     "roam": 2
+    }
+   ],
+   "id": "orre-realgam.patrol.0"
+  },
+  {
+   "class": "Snagem Grunts",
+   "name": "Kade and Fenn",
+   "look": "man-orange-jacket",
+   "partner": "man-suit-blond",
+   "tint": 0,
+   "at": [
+    31.5,
+    495.5
+   ],
+   "face": "s",
+   "range": 4,
+   "music": "boy",
+   "field": 2,
+   "weekly": true,
+   "patrol": true,
+   "party": [
+    {
+     "national": 332,
+     "level": 42
+    },
+    {
+     "national": 262,
+     "level": 44
+    },
+    {
+     "national": 336,
+     "level": 41
+    },
+    {
+     "national": 262,
+     "level": 43
+    }
+   ],
+   "intro": "Nobody walks the canyon without paying the toll.",
+   "lose": "Run for it!",
+   "after": [
+    "This stretch is ours. Walk it again and we will be waiting."
+   ],
+   "day": [
+    {
+     "at": 0,
+     "to": [
+      253.5,
+      586.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 0.5,
+     "to": [
+      328.5,
+      613.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 1,
+     "to": [
+      253.5,
+      586.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 1.5,
+     "to": [
+      178,
+      559.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 2,
+     "to": [
+      104.5,
+      528.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 2.5,
+     "to": [
+      31.5,
+      495.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 3,
+     "to": [
+      104.5,
+      528.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 3.5,
+     "to": [
+      178,
+      559.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 4,
+     "to": [
+      253.5,
+      586.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 4.5,
+     "to": [
+      328.5,
+      613.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 5,
+     "to": [
+      253.5,
+      586.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 5.5,
+     "to": [
+      178,
+      559.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 6,
+     "to": [
+      104.5,
+      528.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 6.5,
+     "to": [
+      31.5,
+      495.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 7,
+     "to": [
+      104.5,
+      528.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 7.5,
+     "to": [
+      178,
+      559.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 8,
+     "to": [
+      253.5,
+      586.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 8.5,
+     "to": [
+      328.5,
+      613.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 9,
+     "to": [
+      253.5,
+      586.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 9.5,
+     "to": [
+      178,
+      559.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 10,
+     "to": [
+      104.5,
+      528.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 10.5,
+     "to": [
+      31.5,
+      495.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 11,
+     "to": [
+      104.5,
+      528.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 11.5,
+     "to": [
+      178,
+      559.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 12,
+     "to": [
+      253.5,
+      586.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 12.5,
+     "to": [
+      328.5,
+      613.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 13,
+     "to": [
+      253.5,
+      586.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 13.5,
+     "to": [
+      178,
+      559.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 14,
+     "to": [
+      104.5,
+      528.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 14.5,
+     "to": [
+      31.5,
+      495.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 15,
+     "to": [
+      104.5,
+      528.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 15.5,
+     "to": [
+      178,
+      559.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 16,
+     "to": [
+      253.5,
+      586.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 16.5,
+     "to": [
+      328.5,
+      613.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 17,
+     "to": [
+      253.5,
+      586.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 17.5,
+     "to": [
+      178,
+      559.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 18,
+     "to": [
+      104.5,
+      528.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 18.5,
+     "to": [
+      31.5,
+      495.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 19,
+     "to": [
+      104.5,
+      528.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 19.5,
+     "to": [
+      178,
+      559.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 20,
+     "to": [
+      253.5,
+      586.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 20.5,
+     "to": [
+      328.5,
+      613.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 21,
+     "to": [
+      253.5,
+      586.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 21.5,
+     "to": [
+      178,
+      559.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 22,
+     "to": [
+      104.5,
+      528.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 22.5,
+     "to": [
+      31.5,
+      495.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 23,
+     "to": [
+      104.5,
+      528.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 23.5,
+     "to": [
+      178,
+      559.5
+     ],
+     "roam": 2
+    }
+   ],
+   "id": "orre-realgam.patrol.1"
+  },
+  {
+   "class": "Cipher Peon",
+   "name": "Dresk",
+   "look": "man-dark-suit",
+   "tint": 0,
+   "at": [
+    512.5,
+    634.5
+   ],
+   "face": "s",
+   "range": 2,
+   "music": "boy",
+   "field": 2,
+   "if": "quest.realgam-dark-suits.active",
+   "party": [
+    {
+     "national": 262,
+     "level": 49
+    },
+    {
+     "national": 198,
+     "level": 50,
+     "shadow": true
+    }
+   ],
+   "intro": "The doorman sent you? The doorman doesn’t give orders here. Two each. Then we’ll see who moves along.",
+   "lose": "[angry] Fine. I’ll stand somewhere else. Cipher has plenty of somewhere elses.",
+   "after": [
+    "Realgam has a lot of visitors. We remember all of them."
+   ],
+   "id": "orre-realgam.cipher.dresk"
+  }
+ ]
+}

@@ -16,17 +16,17 @@
    "cave": [
     {
      "national": 41,
-     "min": 52,
-     "max": 54
+     "min": 50,
+     "max": 53
     },
     {
      "national": 42,
-     "min": 54,
+     "min": 53,
      "max": 57
     },
     {
      "national": 302,
-     "min": 54,
+     "min": 53,
      "max": 56,
      "rare": 0
     }
@@ -34,22 +34,22 @@
    "water": [
     {
      "national": 73,
-     "min": 54,
+     "min": 53,
      "max": 56
     },
     {
      "national": 319,
-     "min": 55,
+     "min": 54,
      "max": 57
     },
     {
      "national": 171,
-     "min": 54,
+     "min": 53,
      "max": 56
     },
     {
      "national": 42,
-     "min": 54,
+     "min": 53,
      "max": 56
     }
    ]
@@ -3172,17 +3172,17 @@
     },
     {
      "national": 42,
-     "min": 55,
+     "min": 54,
      "max": 57
     },
     {
      "national": 342,
-     "min": 54,
+     "min": 53,
      "max": 56
     },
     {
      "national": 302,
-     "min": 54,
+     "min": 53,
      "max": 56,
      "rare": 0
     }
@@ -3200,17 +3200,17 @@
     },
     {
      "national": 42,
-     "min": 55,
+     "min": 54,
      "max": 57
     },
     {
      "national": 342,
-     "min": 54,
+     "min": 53,
      "max": 56
     },
     {
      "national": 302,
-     "min": 54,
+     "min": 53,
      "max": 56,
      "rare": 0
     }
@@ -3228,17 +3228,17 @@
     },
     {
      "national": 42,
-     "min": 55,
+     "min": 54,
      "max": 57
     },
     {
      "national": 342,
-     "min": 54,
+     "min": 53,
      "max": 56
     },
     {
      "national": 302,
-     "min": 54,
+     "min": 53,
      "max": 56,
      "rare": 0
     }
@@ -3256,17 +3256,17 @@
     },
     {
      "national": 42,
-     "min": 55,
+     "min": 54,
      "max": 57
     },
     {
      "national": 342,
-     "min": 54,
+     "min": 53,
      "max": 56
     },
     {
      "national": 302,
-     "min": 54,
+     "min": 53,
      "max": 56,
      "rare": 0
     }
@@ -3284,17 +3284,17 @@
     },
     {
      "national": 42,
-     "min": 55,
+     "min": 54,
      "max": 57
     },
     {
      "national": 342,
-     "min": 54,
+     "min": 53,
      "max": 56
     },
     {
      "national": 302,
-     "min": 54,
+     "min": 53,
      "max": 56,
      "rare": 0
     }
@@ -3312,17 +3312,17 @@
     },
     {
      "national": 42,
-     "min": 55,
+     "min": 54,
      "max": 57
     },
     {
      "national": 342,
-     "min": 54,
+     "min": 53,
      "max": 56
     },
     {
      "national": 302,
-     "min": 54,
+     "min": 53,
      "max": 56,
      "rare": 0
     }
@@ -3340,17 +3340,17 @@
     },
     {
      "national": 42,
-     "min": 55,
+     "min": 54,
      "max": 57
     },
     {
      "national": 342,
-     "min": 54,
+     "min": 53,
      "max": 56
     },
     {
      "national": 302,
-     "min": 54,
+     "min": 53,
      "max": 56,
      "rare": 0
     }
@@ -3368,17 +3368,17 @@
     },
     {
      "national": 42,
-     "min": 55,
+     "min": 54,
      "max": 57
     },
     {
      "national": 342,
-     "min": 54,
+     "min": 53,
      "max": 56
     },
     {
      "national": 302,
-     "min": 54,
+     "min": 53,
      "max": 56,
      "rare": 0
     }
@@ -3396,17 +3396,17 @@
     },
     {
      "national": 42,
-     "min": 55,
+     "min": 54,
      "max": 57
     },
     {
      "national": 342,
-     "min": 54,
+     "min": 53,
      "max": 56
     },
     {
      "national": 302,
-     "min": 54,
+     "min": 53,
      "max": 56,
      "rare": 0
     }
@@ -3424,17 +3424,17 @@
     },
     {
      "national": 42,
-     "min": 55,
+     "min": 54,
      "max": 57
     },
     {
      "national": 342,
-     "min": 54,
+     "min": 53,
      "max": 56
     },
     {
      "national": 302,
-     "min": 54,
+     "min": 53,
      "max": 56,
      "rare": 0
     }
@@ -3452,17 +3452,17 @@
     },
     {
      "national": 42,
-     "min": 55,
+     "min": 54,
      "max": 57
     },
     {
      "national": 342,
-     "min": 54,
+     "min": 53,
      "max": 56
     },
     {
      "national": 302,
-     "min": 54,
+     "min": 53,
      "max": 56,
      "rare": 0
     }
@@ -3480,17 +3480,17 @@
     },
     {
      "national": 42,
-     "min": 55,
+     "min": 54,
      "max": 57
     },
     {
      "national": 342,
-     "min": 54,
+     "min": 53,
      "max": 56
     },
     {
      "national": 302,
-     "min": 54,
+     "min": 53,
      "max": 56,
      "rare": 0
     }
@@ -3508,17 +3508,17 @@
     },
     {
      "national": 42,
-     "min": 55,
+     "min": 54,
      "max": 57
     },
     {
      "national": 342,
-     "min": 54,
+     "min": 53,
      "max": 56
     },
     {
      "national": 302,
-     "min": 54,
+     "min": 53,
      "max": 56,
      "rare": 0
     }
@@ -3536,17 +3536,17 @@
     },
     {
      "national": 42,
-     "min": 55,
+     "min": 54,
      "max": 57
     },
     {
      "national": 342,
-     "min": 54,
+     "min": 53,
      "max": 56
     },
     {
      "national": 302,
-     "min": 54,
+     "min": 53,
      "max": 56,
      "rare": 0
     }
@@ -3564,17 +3564,17 @@
     },
     {
      "national": 42,
-     "min": 55,
+     "min": 54,
      "max": 57
     },
     {
      "national": 342,
-     "min": 54,
+     "min": 53,
      "max": 56
     },
     {
      "national": 302,
-     "min": 54,
+     "min": 53,
      "max": 56,
      "rare": 0
     }
@@ -3592,17 +3592,17 @@
     },
     {
      "national": 42,
-     "min": 55,
+     "min": 54,
      "max": 57
     },
     {
      "national": 342,
-     "min": 54,
+     "min": 53,
      "max": 56
     },
     {
      "national": 302,
-     "min": 54,
+     "min": 53,
      "max": 56,
      "rare": 0
     }
@@ -3620,17 +3620,17 @@
     },
     {
      "national": 42,
-     "min": 55,
+     "min": 54,
      "max": 57
     },
     {
      "national": 342,
-     "min": 54,
+     "min": 53,
      "max": 56
     },
     {
      "national": 302,
-     "min": 54,
+     "min": 53,
      "max": 56,
      "rare": 0
     }
@@ -3648,17 +3648,17 @@
     },
     {
      "national": 42,
-     "min": 55,
+     "min": 54,
      "max": 57
     },
     {
      "national": 342,
-     "min": 54,
+     "min": 53,
      "max": 56
     },
     {
      "national": 302,
-     "min": 54,
+     "min": 53,
      "max": 56,
      "rare": 0
     }
@@ -3676,17 +3676,17 @@
     },
     {
      "national": 42,
-     "min": 55,
+     "min": 54,
      "max": 57
     },
     {
      "national": 342,
-     "min": 54,
+     "min": 53,
      "max": 56
     },
     {
      "national": 302,
-     "min": 54,
+     "min": 53,
      "max": 56,
      "rare": 0
     }
@@ -3704,17 +3704,17 @@
     },
     {
      "national": 42,
-     "min": 55,
+     "min": 54,
      "max": 57
     },
     {
      "national": 342,
-     "min": 54,
+     "min": 53,
      "max": 56
     },
     {
      "national": 302,
-     "min": 54,
+     "min": 53,
      "max": 56,
      "rare": 0
     }
@@ -3732,17 +3732,17 @@
     },
     {
      "national": 42,
-     "min": 55,
+     "min": 54,
      "max": 57
     },
     {
      "national": 342,
-     "min": 54,
+     "min": 53,
      "max": 56
     },
     {
      "national": 302,
-     "min": 54,
+     "min": 53,
      "max": 56,
      "rare": 0
     }
@@ -3760,17 +3760,17 @@
     },
     {
      "national": 42,
-     "min": 55,
+     "min": 54,
      "max": 57
     },
     {
      "national": 342,
-     "min": 54,
+     "min": 53,
      "max": 56
     },
     {
      "national": 302,
-     "min": 54,
+     "min": 53,
      "max": 56,
      "rare": 0
     }
@@ -3788,17 +3788,17 @@
     },
     {
      "national": 42,
-     "min": 55,
+     "min": 54,
      "max": 57
     },
     {
      "national": 342,
-     "min": 54,
+     "min": 53,
      "max": 56
     },
     {
      "national": 302,
-     "min": 54,
+     "min": 53,
      "max": 56,
      "rare": 0
     }
@@ -3815,7 +3815,7 @@
     },
     {
      "national": 42,
-     "min": 55,
+     "min": 54,
      "max": 57
     }
    ],
@@ -3827,12 +3827,12 @@
    "species": [
     {
      "national": 342,
-     "min": 54,
+     "min": 53,
      "max": 56
     },
     {
      "national": 302,
-     "min": 54,
+     "min": 53,
      "max": 56,
      "rare": 0
     }
@@ -5114,17 +5114,17 @@
     },
     {
      "national": 42,
-     "min": 55,
+     "min": 54,
      "max": 57
     },
     {
      "national": 342,
-     "min": 54,
+     "min": 53,
      "max": 56
     },
     {
      "national": 302,
-     "min": 54,
+     "min": 53,
      "max": 56,
      "rare": 0
     }
@@ -5141,17 +5141,17 @@
     },
     {
      "national": 42,
-     "min": 55,
+     "min": 54,
      "max": 57
     },
     {
      "national": 342,
-     "min": 54,
+     "min": 53,
      "max": 56
     },
     {
      "national": 302,
-     "min": 54,
+     "min": 53,
      "max": 56,
      "rare": 0
     }

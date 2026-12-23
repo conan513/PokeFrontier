@@ -1,0 +1,1101 @@
+{
+ "about": "People of the orre-shadow-flats region (content/world/orre-shadow-flats.json): a hermit camped by the Old Lab, a Lab researcher watching it, a trainer laying snacks at the Cave Poké Spot, and Cipher Peons guarding the Old Lab and the road up the flats. Format: docs/content/townsfolk.md.",
+ "spots": {
+  "camp": [
+   340.5,
+   860.5
+  ],
+  "lab-fence": [
+   352.5,
+   846.5
+  ],
+  "watch": [
+   318.5,
+   810.5
+  ],
+  "poke-spot": [
+   494.5,
+   292.5
+  ]
+ },
+ "people": [
+  {
+   "name": "Hermit Corvin",
+   "id": "shadow-flats-hermit-corvin",
+   "look": "elder-bald",
+   "home": "camp",
+   "day": [
+    {
+     "at": 0,
+     "to": "camp",
+     "roam": 2
+    },
+    {
+     "at": 9,
+     "to": "lab-fence",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "camp",
+     "roam": 2
+    }
+   ],
+   "talk": [
+    "[...] The people in dark suits go into that lab with their own Pokémon. What comes out isn’t the same Pokémon.",
+    "Somebody in there still needs medicine and clean water. The trader by the door pays more for them than any town does.",
+    "[sweat] Trapinch dig their pits all over these flats. Walk where the ground looks packed, not where it looks soft."
+   ],
+   "say": [
+    "Hmph.",
+    "Still here."
+   ],
+   "emotes": [
+    "silence",
+    "sweat"
+   ],
+   "pet": {
+    "national": 27,
+    "level": 34
+   }
+  },
+  {
+   "name": "Researcher Pell",
+   "id": "shadow-flats-researcher-pell",
+   "look": "scientist",
+   "home": "watch",
+   "day": [
+    {
+     "at": 0,
+     "to": "watch",
+     "roam": 2
+    }
+   ],
+   "talk": [
+    "[!] Shh! Keep your head down. I’m counting who goes in and out of that lab.",
+    "Cipher’s own bring their Pokémon in there. Nobody else’s. Professor Krane wants to know what they do to them."
+   ],
+   "say": [
+    "Twelve… thirteen…",
+    "Shh!"
+   ],
+   "emotes": [
+    "alert",
+    "silence"
+   ]
+  },
+  {
+   "name": "Snack setter Nia",
+   "id": "shadow-flats-nia",
+   "look": "woman-blue-ponytail",
+   "home": "poke-spot",
+   "day": [
+    {
+     "at": 0,
+     "to": "poke-spot",
+     "roam": 3
+    }
+   ],
+   "talk": [
+    "Lay a snack down here and wait. If you wait, something usually comes out of the rocks to eat it.",
+    "[happy] Three berries over a campfire make a snack. I cook mine right here, so they’re still warm."
+   ],
+   "say": [
+    "Here, little one…",
+    "Snack time!"
+   ],
+   "emotes": [
+    "happy",
+    "heart"
+   ]
+  }
+ ],
+ "trainers": [
+  {
+   "class": "Cipher Peon",
+   "name": "Jarvo",
+   "look": "man-dark-suit",
+   "tint": 0,
+   "at": [
+    420.5,
+    825.5
+   ],
+   "face": "e",
+   "range": 3,
+   "music": "boy",
+   "field": 2,
+   "party": [
+    {
+     "national": 82,
+     "level": 50
+    },
+    {
+     "national": 125,
+     "level": 51,
+     "shadow": true
+    }
+   ],
+   "intro": "This lab has been empty for years. Turn round.",
+   "lose": "Tch. There’s nothing in there for you anyway.",
+   "after": [
+    "Old labs make good hiding places. That’s all I’ll say."
+   ],
+   "id": "orre-shadow-flats.cipher.jarvo"
+  },
+  {
+   "class": "Cipher Peon",
+   "name": "Sable",
+   "look": "woman-dark-dress",
+   "tint": 0,
+   "at": [
+    455.5,
+    805.5
+   ],
+   "face": "e",
+   "range": 3,
+   "music": "girl",
+   "field": 2,
+   "party": [
+    {
+     "national": 42,
+     "level": 49
+    },
+    {
+     "national": 227,
+     "level": 52,
+     "shadow": true
+    }
+   ],
+   "intro": "You followed the road this far. Bad idea.",
+   "lose": "Hmph. Lucky road.",
+   "after": [
+    "Nobody comes out this far without a reason. What’s yours?"
+   ],
+   "id": "orre-shadow-flats.cipher.sable"
+  },
+  {
+   "class": "Cipher Peon",
+   "name": "Krell",
+   "look": "man-dark-suit",
+   "tint": 0,
+   "at": [
+    390.5,
+    850.5
+   ],
+   "face": "n",
+   "range": 2,
+   "music": "boy",
+   "field": 2,
+   "party": [
+    {
+     "national": 110,
+     "level": 50
+    },
+    {
+     "national": 237,
+     "level": 52,
+     "shadow": true
+    },
+    {
+     "national": 229,
+     "level": 50
+    }
+   ],
+   "intro": "[!] Away from the door!",
+   "lose": "I said away from the door… Fine.",
+   "after": [
+    "Whatever you heard about this lab, forget it."
+   ],
+   "id": "orre-shadow-flats.cipher.krell"
+  },
+  {
+   "class": "Cipher Peon",
+   "name": "Ivet",
+   "look": "woman-dark-dress",
+   "tint": 0,
+   "at": [
+    613.5,
+    478.5
+   ],
+   "face": "w",
+   "range": 4,
+   "music": "girl",
+   "field": 2,
+   "party": [
+    {
+     "national": 24,
+     "level": 48
+    },
+    {
+     "national": 206,
+     "level": 49,
+     "shadow": true
+    }
+   ],
+   "intro": "Cipher patrol. Hands where I can see them. Battle!",
+   "lose": "Report it as nothing.",
+   "after": [
+    "This road goes down to the Old Lab. Not that you need to know that."
+   ],
+   "id": "orre-shadow-flats.cipher.ivet"
+  },
+  {
+   "class": "Cipher Peons",
+   "name": "Tarn and Nyle",
+   "look": "man-dark-suit",
+   "partner": "woman-dark-dress",
+   "tint": 0,
+   "at": [
+    734,
+    21
+   ],
+   "face": "s",
+   "range": 4,
+   "music": "boy",
+   "field": 2,
+   "weekly": true,
+   "patrol": true,
+   "party": [
+    {
+     "national": 110,
+     "level": 44
+    },
+    {
+     "national": 234,
+     "level": 46,
+     "shadow": true
+    },
+    {
+     "national": 110,
+     "level": 43
+    },
+    {
+     "national": 193,
+     "level": 45,
+     "shadow": true
+    }
+   ],
+   "intro": "Hand over the goods, and your Pokémon while you are at it.",
+   "lose": "Tch. Fall back!",
+   "after": [
+    "We walk this road every day. You will meet us again, and next time we will not be alone."
+   ],
+   "day": [
+    {
+     "at": 0,
+     "to": [
+      759.5,
+      96
+     ],
+     "roam": 2
+    },
+    {
+     "at": 0.5,
+     "to": [
+      762,
+      176
+     ],
+     "roam": 2
+    },
+    {
+     "at": 1,
+     "to": [
+      746.5,
+      254
+     ],
+     "roam": 2
+    },
+    {
+     "at": 1.5,
+     "to": [
+      712,
+      326.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 2,
+     "to": [
+      669.5,
+      394
+     ],
+     "roam": 2
+    },
+    {
+     "at": 2.5,
+     "to": [
+      625.5,
+      460.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 3,
+     "to": [
+      576.5,
+      524
+     ],
+     "roam": 2
+    },
+    {
+     "at": 3.5,
+     "to": [
+      528.5,
+      588
+     ],
+     "roam": 2
+    },
+    {
+     "at": 4,
+     "to": [
+      576.5,
+      524
+     ],
+     "roam": 2
+    },
+    {
+     "at": 4.5,
+     "to": [
+      625.5,
+      460.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 5,
+     "to": [
+      669.5,
+      394
+     ],
+     "roam": 2
+    },
+    {
+     "at": 5.5,
+     "to": [
+      712,
+      326.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 6,
+     "to": [
+      746.5,
+      254
+     ],
+     "roam": 2
+    },
+    {
+     "at": 6.5,
+     "to": [
+      762,
+      176
+     ],
+     "roam": 2
+    },
+    {
+     "at": 7,
+     "to": [
+      759.5,
+      96
+     ],
+     "roam": 2
+    },
+    {
+     "at": 7.5,
+     "to": [
+      734,
+      21
+     ],
+     "roam": 2
+    },
+    {
+     "at": 8,
+     "to": [
+      759.5,
+      96
+     ],
+     "roam": 2
+    },
+    {
+     "at": 8.5,
+     "to": [
+      762,
+      176
+     ],
+     "roam": 2
+    },
+    {
+     "at": 9,
+     "to": [
+      746.5,
+      254
+     ],
+     "roam": 2
+    },
+    {
+     "at": 9.5,
+     "to": [
+      712,
+      326.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 10,
+     "to": [
+      669.5,
+      394
+     ],
+     "roam": 2
+    },
+    {
+     "at": 10.5,
+     "to": [
+      625.5,
+      460.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 11,
+     "to": [
+      576.5,
+      524
+     ],
+     "roam": 2
+    },
+    {
+     "at": 11.5,
+     "to": [
+      528.5,
+      588
+     ],
+     "roam": 2
+    },
+    {
+     "at": 12,
+     "to": [
+      576.5,
+      524
+     ],
+     "roam": 2
+    },
+    {
+     "at": 12.5,
+     "to": [
+      625.5,
+      460.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 13,
+     "to": [
+      669.5,
+      394
+     ],
+     "roam": 2
+    },
+    {
+     "at": 13.5,
+     "to": [
+      712,
+      326.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 14,
+     "to": [
+      746.5,
+      254
+     ],
+     "roam": 2
+    },
+    {
+     "at": 14.5,
+     "to": [
+      762,
+      176
+     ],
+     "roam": 2
+    },
+    {
+     "at": 15,
+     "to": [
+      759.5,
+      96
+     ],
+     "roam": 2
+    },
+    {
+     "at": 15.5,
+     "to": [
+      734,
+      21
+     ],
+     "roam": 2
+    },
+    {
+     "at": 16,
+     "to": [
+      759.5,
+      96
+     ],
+     "roam": 2
+    },
+    {
+     "at": 16.5,
+     "to": [
+      762,
+      176
+     ],
+     "roam": 2
+    },
+    {
+     "at": 17,
+     "to": [
+      746.5,
+      254
+     ],
+     "roam": 2
+    },
+    {
+     "at": 17.5,
+     "to": [
+      712,
+      326.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 18,
+     "to": [
+      669.5,
+      394
+     ],
+     "roam": 2
+    },
+    {
+     "at": 18.5,
+     "to": [
+      625.5,
+      460.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 19,
+     "to": [
+      576.5,
+      524
+     ],
+     "roam": 2
+    },
+    {
+     "at": 19.5,
+     "to": [
+      528.5,
+      588
+     ],
+     "roam": 2
+    },
+    {
+     "at": 20,
+     "to": [
+      576.5,
+      524
+     ],
+     "roam": 2
+    },
+    {
+     "at": 20.5,
+     "to": [
+      625.5,
+      460.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 21,
+     "to": [
+      669.5,
+      394
+     ],
+     "roam": 2
+    },
+    {
+     "at": 21.5,
+     "to": [
+      712,
+      326.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 22,
+     "to": [
+      746.5,
+      254
+     ],
+     "roam": 2
+    },
+    {
+     "at": 22.5,
+     "to": [
+      762,
+      176
+     ],
+     "roam": 2
+    },
+    {
+     "at": 23,
+     "to": [
+      759.5,
+      96
+     ],
+     "roam": 2
+    },
+    {
+     "at": 23.5,
+     "to": [
+      734,
+      21
+     ],
+     "roam": 2
+    }
+   ],
+   "id": "orre-shadow-flats.patrol.0"
+  },
+  {
+   "class": "Cipher Peons",
+   "name": "Bryn and Cato",
+   "look": "man-dark-suit",
+   "partner": "woman-dark-dress",
+   "tint": 0,
+   "at": [
+    144,
+    984
+   ],
+   "face": "s",
+   "range": 4,
+   "music": "boy",
+   "field": 2,
+   "weekly": true,
+   "patrol": true,
+   "party": [
+    {
+     "national": 88,
+     "level": 44
+    },
+    {
+     "national": 193,
+     "level": 46,
+     "shadow": true
+    },
+    {
+     "national": 198,
+     "level": 43
+    },
+    {
+     "national": 190,
+     "level": 45,
+     "shadow": true
+    }
+   ],
+   "intro": "Hand over the goods, and your Pokémon while you are at it.",
+   "lose": "This road is not finished with you.",
+   "after": [
+    "We walk this road every day. You will meet us again, and next time we will not be alone."
+   ],
+   "day": [
+    {
+     "at": 0,
+     "to": [
+      359.5,
+      879.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 0.5,
+     "to": [
+      285.5,
+      909.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 1,
+     "to": [
+      213,
+      943
+     ],
+     "roam": 2
+    },
+    {
+     "at": 1.5,
+     "to": [
+      144,
+      984
+     ],
+     "roam": 2
+    },
+    {
+     "at": 2,
+     "to": [
+      213,
+      943
+     ],
+     "roam": 2
+    },
+    {
+     "at": 2.5,
+     "to": [
+      285.5,
+      909.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 3,
+     "to": [
+      359.5,
+      879.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 3.5,
+     "to": [
+      285.5,
+      909.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 4,
+     "to": [
+      213,
+      943
+     ],
+     "roam": 2
+    },
+    {
+     "at": 4.5,
+     "to": [
+      144,
+      984
+     ],
+     "roam": 2
+    },
+    {
+     "at": 5,
+     "to": [
+      213,
+      943
+     ],
+     "roam": 2
+    },
+    {
+     "at": 5.5,
+     "to": [
+      285.5,
+      909.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 6,
+     "to": [
+      359.5,
+      879.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 6.5,
+     "to": [
+      285.5,
+      909.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 7,
+     "to": [
+      213,
+      943
+     ],
+     "roam": 2
+    },
+    {
+     "at": 7.5,
+     "to": [
+      144,
+      984
+     ],
+     "roam": 2
+    },
+    {
+     "at": 8,
+     "to": [
+      213,
+      943
+     ],
+     "roam": 2
+    },
+    {
+     "at": 8.5,
+     "to": [
+      285.5,
+      909.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 9,
+     "to": [
+      359.5,
+      879.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 9.5,
+     "to": [
+      285.5,
+      909.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 10,
+     "to": [
+      213,
+      943
+     ],
+     "roam": 2
+    },
+    {
+     "at": 10.5,
+     "to": [
+      144,
+      984
+     ],
+     "roam": 2
+    },
+    {
+     "at": 11,
+     "to": [
+      213,
+      943
+     ],
+     "roam": 2
+    },
+    {
+     "at": 11.5,
+     "to": [
+      285.5,
+      909.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 12,
+     "to": [
+      359.5,
+      879.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 12.5,
+     "to": [
+      285.5,
+      909.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 13,
+     "to": [
+      213,
+      943
+     ],
+     "roam": 2
+    },
+    {
+     "at": 13.5,
+     "to": [
+      144,
+      984
+     ],
+     "roam": 2
+    },
+    {
+     "at": 14,
+     "to": [
+      213,
+      943
+     ],
+     "roam": 2
+    },
+    {
+     "at": 14.5,
+     "to": [
+      285.5,
+      909.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 15,
+     "to": [
+      359.5,
+      879.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 15.5,
+     "to": [
+      285.5,
+      909.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 16,
+     "to": [
+      213,
+      943
+     ],
+     "roam": 2
+    },
+    {
+     "at": 16.5,
+     "to": [
+      144,
+      984
+     ],
+     "roam": 2
+    },
+    {
+     "at": 17,
+     "to": [
+      213,
+      943
+     ],
+     "roam": 2
+    },
+    {
+     "at": 17.5,
+     "to": [
+      285.5,
+      909.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 18,
+     "to": [
+      359.5,
+      879.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 18.5,
+     "to": [
+      285.5,
+      909.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 19,
+     "to": [
+      213,
+      943
+     ],
+     "roam": 2
+    },
+    {
+     "at": 19.5,
+     "to": [
+      144,
+      984
+     ],
+     "roam": 2
+    },
+    {
+     "at": 20,
+     "to": [
+      213,
+      943
+     ],
+     "roam": 2
+    },
+    {
+     "at": 20.5,
+     "to": [
+      285.5,
+      909.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 21,
+     "to": [
+      359.5,
+      879.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 21.5,
+     "to": [
+      285.5,
+      909.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 22,
+     "to": [
+      213,
+      943
+     ],
+     "roam": 2
+    },
+    {
+     "at": 22.5,
+     "to": [
+      144,
+      984
+     ],
+     "roam": 2
+    },
+    {
+     "at": 23,
+     "to": [
+      213,
+      943
+     ],
+     "roam": 2
+    },
+    {
+     "at": 23.5,
+     "to": [
+      285.5,
+      909.5
+     ],
+     "roam": 2
+    }
+   ],
+   "id": "orre-shadow-flats.patrol.1"
+  }
+ ]
+}

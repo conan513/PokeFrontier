@@ -2487,11 +2487,11 @@
    "party": [
     {
      "national": 161,
-     "level": 27
+     "level": 15
     },
     {
      "national": 162,
-     "level": 29
+     "level": 19
     }
    ],
    "intro": "This is my road! Every Sentret on Route 34 knows my hat. Battle!",
@@ -2514,15 +2514,15 @@
    "party": [
     {
      "national": 183,
-     "level": 28
+     "level": 17
     },
     {
      "national": 187,
-     "level": 28
+     "level": 17
     },
     {
      "national": 191,
-     "level": 27
+     "level": 15
     }
    ],
    "intro": "You're stepping on my picnic blanket! Well, nearly. Battle me for the trouble!",
@@ -2545,15 +2545,15 @@
    "party": [
     {
      "national": 165,
-     "level": 28
+     "level": 17
     },
     {
      "national": 167,
-     "level": 28
+     "level": 17
     },
     {
      "national": 214,
-     "level": 30
+     "level": 20
     }
    ],
    "intro": "I caught this Heracross in the woods by the forest road! You don't believe me? Battle and see!",
@@ -2576,15 +2576,15 @@
    "party": [
     {
      "national": 204,
-     "level": 28
+     "level": 17
     },
     {
      "national": 165,
-     "level": 28
+     "level": 17
     },
     {
      "national": 123,
-     "level": 30
+     "level": 20
     }
    ],
    "intro": "The Bug-Catching Contest runs twice a day, and I'm practising on you in between!",
@@ -2607,11 +2607,11 @@
    "party": [
     {
      "national": 167,
-     "level": 29
+     "level": 19
     },
     {
      "national": 168,
-     "level": 31
+     "level": 22
     }
    ],
    "intro": "I've been here since dawn waiting for night! That's when the Spinarak spin by the pond. Battle while I wait!",
@@ -2634,11 +2634,11 @@
    "party": [
     {
      "national": 209,
-     "level": 29
+     "level": 19
     },
     {
      "national": 35,
-     "level": 29
+     "level": 19
     }
    ],
    "intro": "My Snubbull looks scary, but it's the sweetest. Want to see how sweet? Battle!",
@@ -2661,15 +2661,15 @@
    "party": [
     {
      "national": 74,
-     "level": 29
+     "level": 19
     },
     {
      "national": 231,
-     "level": 30
+     "level": 20
     },
     {
      "national": 95,
-     "level": 30
+     "level": 20
     }
    ],
    "intro": "Too steep to climb that ridge, even for me. So I'm battling you instead!",
@@ -2692,11 +2692,11 @@
    "party": [
     {
      "national": 179,
-     "level": 29
+     "level": 19
     },
     {
      "national": 180,
-     "level": 31
+     "level": 22
     }
    ],
    "intro": "Mareep wool makes the best blankets. Flaaffy wool makes the best static. Let's battle!",
@@ -2719,15 +2719,15 @@
    "party": [
     {
      "national": 163,
-     "level": 29
+     "level": 19
     },
     {
      "national": 190,
-     "level": 29
+     "level": 19
     },
     {
      "national": 58,
-     "level": 30
+     "level": 20
     }
    ],
    "intro": "My tent's up and my fire's lit. You know what's next? You battle me!",
@@ -2750,11 +2750,11 @@
    "party": [
     {
      "national": 234,
-     "level": 30
+     "level": 20
     },
     {
      "national": 203,
-     "level": 30
+     "level": 20
     }
    ],
    "intro": "My Stantler's antlers make you see things. Like me winning!",
@@ -2777,11 +2777,11 @@
    "party": [
     {
      "national": 223,
-     "level": 29
+     "level": 19
     },
     {
      "national": 224,
-     "level": 31
+     "level": 22
     }
    ],
    "intro": "Nothing biting today. You will do!",
@@ -2804,15 +2804,15 @@
    "party": [
     {
      "national": 222,
-     "level": 30
+     "level": 20
     },
     {
      "national": 211,
-     "level": 30
+     "level": 20
     },
     {
      "national": 72,
-     "level": 29
+     "level": 19
     }
    ],
    "intro": "Ahoy! The causeway is mine till the tide comes in. Battle for passage!",
@@ -2835,15 +2835,15 @@
    "party": [
     {
      "national": 75,
-     "level": 31
+     "level": 22
     },
     {
      "national": 246,
-     "level": 30
+     "level": 20
     },
     {
      "national": 213,
-     "level": 30
+     "level": 20
     }
    ],
    "intro": "The quarrymen packed up, but the rocks stayed. So did I. Battle!",
@@ -2866,11 +2866,11 @@
    "party": [
     {
      "national": 198,
-     "level": 30
+     "level": 20
     },
     {
      "national": 164,
-     "level": 31
+     "level": 22
     }
    ],
    "intro": "Shh! The cubs are napping down there. Let's battle quietly.",
@@ -2893,11 +2893,11 @@
    "party": [
     {
      "national": 58,
-     "level": 29
+     "level": 19
     },
     {
      "national": 234,
-     "level": 29
+     "level": 19
     }
    ],
    "intro": "A Growlithe and a Stantler! You could say we own this road. Battle!",
@@ -2924,15 +2924,15 @@
    "party": [
     {
      "national": 39,
-     "level": 30
+     "level": 20
     },
     {
      "national": 35,
-     "level": 29
+     "level": 19
     },
     {
      "national": 183,
-     "level": 29
+     "level": 19
     }
    ],
    "intro": "Almost to Violet and I'm already tired of walking. Battle me so I can sit down!",
@@ -2959,11 +2959,11 @@
    "party": [
     {
      "national": 163,
-     "level": 28
+     "level": 17
     },
     {
      "national": 44,
-     "level": 29
+     "level": 19
     }
    ],
    "intro": "My tent leaks, my fire's out, and I'm in a mood. Battle!",
@@ -2986,11 +2986,11 @@
    "party": [
     {
      "national": 187,
-     "level": 28
+     "level": 17
     },
     {
      "national": 188,
-     "level": 30
+     "level": 20
     }
    ],
    "intro": "Mind the flowers! My Hoppip hate being stepped on. So do I!",
@@ -3017,15 +3017,15 @@
    "party": [
     {
      "national": 15,
-     "level": 29
+     "level": 19
     },
     {
      "national": 47,
-     "level": 29
+     "level": 19
     },
     {
      "national": 193,
-     "level": 30
+     "level": 20
     }
    ],
    "intro": "Bug Pokémon get a bad name. Let me show you the good one!",
@@ -3048,15 +3048,15 @@
    "party": [
     {
      "national": 48,
-     "level": 28
+     "level": 17
     },
     {
      "national": 49,
-     "level": 30
+     "level": 20
     },
     {
      "national": 12,
-     "level": 29
+     "level": 19
     }
    ],
    "intro": "I'm on a school trip! Teacher said practise battling. So, practise!",
@@ -3083,15 +3083,15 @@
    "party": [
     {
      "national": 74,
-     "level": 29
+     "level": 19
     },
     {
      "national": 95,
-     "level": 30
+     "level": 20
     },
     {
      "national": 67,
-     "level": 30
+     "level": 20
     }
    ],
    "intro": "Rocks everywhere! That means rock Pokémon everywhere. Battle!",

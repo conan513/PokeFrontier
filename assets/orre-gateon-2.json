@@ -1,0 +1,2385 @@
+{
+ "about": "People of the orre-gateon region (content/world/orre-gateon.json): Gateon Port's dockhands, fishers, freighter crew, traders waiting on the Vermilion freighter and the Sinnoh line, their families in every home, a volunteer at Dr. Kaminko's House, and the Cipher and Snagem pairs who patrol the roads out of town. Format: docs/content/townsfolk.md.",
+ "spots": {
+  "quay-west": [
+   326.5,
+   232.5
+  ],
+  "quay-east": [
+   350.5,
+   250.5
+  ],
+  "club-front": [
+   272.5,
+   166.5
+  ],
+  "shop-row": [
+   312.5,
+   176.5
+  ],
+  "harbour-steps": [
+   330.5,
+   206.5
+  ],
+  "lighthouse-path": [
+   214.5,
+   196.5
+  ],
+  "center-front": [
+   330.5,
+   170.5
+  ],
+  "plaza-west": [
+   264.5,
+   178.5
+  ],
+  "plaza-mid": [
+   292.5,
+   180.5
+  ],
+  "plaza-east": [
+   344.5,
+   180.5
+  ],
+  "bench-rim": [
+   290.5,
+   186.5
+  ],
+  "pier-head": [
+   234.5,
+   128.5
+  ],
+  "pier-north": [
+   233.5,
+   140.5
+  ],
+  "pier-mid": [
+   233.5,
+   200.5
+  ],
+  "pier-south": [
+   233.5,
+   250.5
+  ],
+  "lamp-yard": [
+   190.5,
+   195.5
+  ],
+  "outer-dock": [
+   205.5,
+   272.5
+  ],
+  "outer-dock-west": [
+   192.5,
+   270.5
+  ],
+  "hut-yard": [
+   256.5,
+   202.5
+  ],
+  "harbour-deck": [
+   292.5,
+   207.5
+  ],
+  "east-gate": [
+   372.5,
+   222.5
+  ],
+  "depot-yard": [
+   366.5,
+   238.5
+  ],
+  "south-deck": [
+   298.5,
+   233.5
+  ],
+  "parts-yard": [
+   283.5,
+   281.5
+  ],
+  "berth-west": [
+   340.5,
+   290.5
+  ],
+  "berth-east": [
+   362.5,
+   288.5
+  ],
+  "garage-front": [
+   332.5,
+   273.5
+  ],
+  "quay-crates": [
+   312.5,
+   265.5
+  ],
+  "quay-sw": [
+   250.5,
+   266.5
+  ],
+  "halt": [
+   449.5,
+   218.5
+  ],
+  "halt-2": [
+   446.5,
+   222.5
+  ],
+  "kaminko-garden": [
+   880.5,
+   345.5
+  ],
+  "kaminko-gate": [
+   880.5,
+   355.5
+  ],
+  "home-1": [
+   363,
+   160
+  ],
+  "home-2": [
+   363,
+   198
+  ],
+  "home-3": [
+   343,
+   204
+  ],
+  "home-4": [
+   363,
+   264
+  ],
+  "home-5": [
+   357,
+   284
+  ],
+  "fisher-hut": [
+   260.5,
+   197
+  ],
+  "outer-hut": [
+   200.5,
+   263
+  ],
+  "lighthouse-door": [
+   200,
+   182
+  ],
+  "kaminko-door": [
+   880,
+   322
+  ],
+  "center-door": [
+   330,
+   159.5
+  ],
+  "club-door": [
+   272,
+   158.5
+  ]
+ },
+ "people": [
+  {
+   "name": "Mate Corwin",
+   "id": "gateon-mate-corwin",
+   "look": "man-red-vest",
+   "home": "home-4",
+   "day": [
+    {
+     "at": 6,
+     "to": "quay-west",
+     "roam": 4
+    },
+    {
+     "at": 13,
+     "to": "shop-row",
+     "roam": 3
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[angry] Three crossings without a scratch, and the first cart I send inland comes back without its cart.",
+    "The Coast Road runs south to Pyrite. Long and open. Anybody waiting on it sees you an hour before you see them."
+   ],
+   "say": [
+    "Mind the ropes.",
+    "Where’s that cart…"
+   ],
+   "emotes": [
+    "angry",
+    "sweat"
+   ]
+  },
+  {
+   "name": "Netmender Pia",
+   "id": "gateon-netmender-pia",
+   "look": "woman-blue-outfit",
+   "home": "fisher-hut",
+   "day": [
+    {
+     "at": 7,
+     "to": "hut-yard",
+     "roam": 3
+    },
+    {
+     "at": 11,
+     "to": "harbour-deck",
+     "roam": 3
+    },
+    {
+     "at": 15,
+     "to": "quay-west",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Krabby cut my nets every night, out past the harbour wall. Little ones, by the dozen. I mend in the morning and they cut again by dark.",
+    "[...] The club up the street has a crab on its roof and not a live one inside. I could sell them a dozen."
+   ],
+   "say": [
+    "Snip, snip. Always the nets.",
+    "Watch your feet."
+   ],
+   "emotes": [
+    "sweat",
+    "silence"
+   ]
+  },
+  {
+   "name": "Old Harl",
+   "id": "gateon-old-harl",
+   "look": "old-man",
+   "home": "outer-hut",
+   "day": [
+    {
+     "at": 8,
+     "to": "lighthouse-path",
+     "roam": 3
+    },
+    {
+     "at": 14,
+     "to": "club-front",
+     "roam": 2
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I watch the lamp. Old habit. Forty years I rode freighters in, and that light was the first bit of Orre you saw.",
+    "[sweat] It burned low last night. Ask the stoker why. He won’t tell me."
+   ],
+   "say": [
+    "Light’s low.",
+    "Hm."
+   ],
+   "emotes": [
+    "silence",
+    "question"
+   ]
+  },
+  {
+   "name": "Harbour Master Brannock",
+   "id": "gateon-harbourmaster-brannock",
+   "look": "man-brown-suit",
+   "home": "home-2",
+   "day": [
+    {
+     "at": 6,
+     "to": "berth-west",
+     "roam": 3
+    },
+    {
+     "at": 11,
+     "to": "depot-yard",
+     "roam": 3
+    },
+    {
+     "at": 14,
+     "to": "berth-east",
+     "roam": 3
+    },
+    {
+     "at": 18,
+     "to": "harbour-steps",
+     "roam": 2
+    },
+    {
+     "at": 21,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[!] Off the freighter? The departures are on the board by the gangway. Read it before you ask me when she sails.",
+    "Lost your Freighter Ticket? Then it’s the ferryman on the quay, and another ₽3,000. I can shout at a ship, but I can’t write you a ticket.",
+    "[angry] Somebody tried to walk three crates up the gangway this morning. Crates don’t sail. Sell them at the depot by the gate, or carry them on foot."
+   ],
+   "say": [
+    "Clear the quay!",
+    "Mind the gangway!"
+   ],
+   "emotes": [
+    "alert",
+    "anger"
+   ],
+   "react": {
+    "question": [
+     "The board, by the gangway. Read the board!"
+    ]
+   }
+  },
+  {
+   "name": "Dockhand Tully",
+   "id": "gateon-dockhand-tully",
+   "look": "hiker",
+   "home": "home-1",
+   "pet": {
+    "national": 67,
+    "level": 34
+   },
+   "day": [
+    {
+     "at": 6,
+     "to": "quay-crates",
+     "roam": 4
+    },
+    {
+     "at": 12,
+     "to": "club-front",
+     "roam": 2
+    },
+    {
+     "at": 13,
+     "to": "berth-east",
+     "roam": 4
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "A crate of machine parts is forty kilos. I’ve lifted so many today my arms still think they’re holding one.",
+    "[sweat] Taking crates out on the road? Put them on your biggest Pokémon. The heavier it is, the more it carries before it slows down.",
+    "Have you met my Pip? Small, loud, and counts the crates wrong. If he’s on the quay when the freighter’s in, send him home."
+   ],
+   "say": [
+    "Heave!",
+    "Coming through!"
+   ],
+   "emotes": [
+    "sweat",
+    "happy"
+   ]
+  },
+  {
+   "name": "Pip",
+   "id": "gateon-kid-pip",
+   "look": "boy-blue",
+   "home": "home-1",
+   "day": [
+    {
+     "at": 9,
+     "to": "pier-north",
+     "roam": 4
+    },
+    {
+     "at": 12,
+     "to": "plaza-mid",
+     "roam": 5
+    },
+    {
+     "at": 15,
+     "to": "harbour-deck",
+     "roam": 3
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[happy] I counted every crate off the freighter! Then Dad moved them, and now I have to count again.",
+    "Did you come through the tunnel under the sea? On foot? Is it really dark the whole way?",
+    "Dad says I can work the quay when I can lift a crate. I tried this morning. The crate didn’t move."
+   ],
+   "say": [
+    "Freighter!",
+    "Race you!"
+   ],
+   "emotes": [
+    "happy",
+    "alert"
+   ]
+  },
+  {
+   "name": "Dockhand Rena",
+   "id": "gateon-dockhand-rena",
+   "look": "woman-blue-ponytail",
+   "home": "home-3",
+   "day": [
+    {
+     "at": 6,
+     "to": "berth-west",
+     "roam": 4
+    },
+    {
+     "at": 11,
+     "to": "depot-yard",
+     "roam": 3
+    },
+    {
+     "at": 15,
+     "to": "quay-crates",
+     "roam": 4
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[angry] Somebody piled six crates of medicine on one Pokémon this morning and marched out the gate. That much on one back, out there? They’ll be robbed by noon.",
+    "Medicine’s the light crate, twelve kilos. The climbers’ post at Mt. Battle pays more for it than any town does.",
+    "If you see my Marnie on the deck, wave. She waves at everybody and hardly anybody waves back."
+   ],
+   "say": [
+    "Next one!",
+    "Out of the way!"
+   ],
+   "emotes": [
+    "anger",
+    "sweat"
+   ]
+  },
+  {
+   "name": "Marnie",
+   "id": "gateon-kid-marnie",
+   "look": "girl-ponytail",
+   "home": "home-3",
+   "day": [
+    {
+     "at": 9,
+     "to": "harbour-deck",
+     "roam": 4
+    },
+    {
+     "at": 13,
+     "to": "pier-mid",
+     "roam": 4
+    },
+    {
+     "at": 17,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "I’m not allowed on the quay when the freighter’s in. So I watch from here and shout when it moves.",
+    "[?] Do Krabby bite? Pia says they cut right through her nets. Nets are tougher than fingers, aren’t they?",
+    "[happy] The crab on the club roof has eyes as big as my window. I say goodnight to it."
+   ],
+   "say": [
+    "Hello!",
+    "Wave!"
+   ],
+   "emotes": [
+    "happy",
+    "question"
+   ],
+   "react": {
+    "happy": [
+     "[happy] You waved back!"
+    ]
+   }
+  },
+  {
+   "name": "Grandpa Bastian",
+   "id": "gateon-grandpa-bastian",
+   "look": "elder-cane",
+   "home": "home-3",
+   "day": [
+    {
+     "at": 8,
+     "to": "bench-rim",
+     "roam": 2
+    },
+    {
+     "at": 13,
+     "to": "plaza-east",
+     "roam": 3
+    },
+    {
+     "at": 17,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Sit a minute. The stones are warm by noon. Everything in Orre is warm by noon.",
+    "[...] Rena works the quay and Marnie watches her work it. I watch Marnie. Somebody ought to.",
+    "When I was young the freighter came in twice a month, and the whole town went down to meet it. Now it comes every few hours and nobody looks up."
+   ],
+   "say": [
+    "Hm.",
+    "Warm one today."
+   ],
+   "emotes": [
+    "silence",
+    "sleep"
+   ]
+  },
+  {
+   "name": "Dockhand Bix",
+   "id": "gateon-dockhand-bix",
+   "look": "young-man",
+   "home": "home-5",
+   "day": [
+    {
+     "at": 7,
+     "to": "berth-east",
+     "roam": 4
+    },
+    {
+     "at": 12,
+     "to": "parts-yard",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "berth-west",
+     "roam": 4
+    },
+    {
+     "at": 21,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[sweat] I wanted to send my aunt in Vermilion a crate of medicine. The freighter won’t take crates. Not one.",
+    "Going to Pyrite? Snagem walk the Coast Road in pairs, out and back all day. Pick your moment.",
+    "The engineer in the Parts Shop has been building a diving boat since before I could tie a knot. Half of one, anyway. The front half."
+   ],
+   "say": [
+    "Heave!",
+    "Watch the rope!"
+   ],
+   "emotes": [
+    "sweat",
+    "silence"
+   ]
+  },
+  {
+   "name": "Ollie",
+   "id": "gateon-kid-ollie",
+   "look": "boy-chubby-blond",
+   "home": "home-5",
+   "day": [
+    {
+     "at": 9,
+     "to": "plaza-west",
+     "roam": 4
+    },
+    {
+     "at": 12,
+     "to": "pier-head",
+     "roam": 3
+    },
+    {
+     "at": 15,
+     "to": "plaza-mid",
+     "roam": 5
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[!] Did you walk the tunnel from Sinnoh? Bix says the trains come through fast and don’t stop for anybody.",
+    "I’m saving for a Freighter Ticket. I’ve got ₽40 so far. It costs ₽3,000.",
+    "Granny says I can go to Vermilion when I’m taller than the bollards. I stand next to one every day to check."
+   ],
+   "say": [
+    "Choo choo!",
+    "Freighter!"
+   ],
+   "emotes": [
+    "happy",
+    "alert"
+   ]
+  },
+  {
+   "name": "Granny Wick",
+   "id": "gateon-granny-wick",
+   "look": "old-woman-purple",
+   "home": "home-5",
+   "day": [
+    {
+     "at": 8,
+     "to": "plaza-west",
+     "roam": 2
+    },
+    {
+     "at": 12,
+     "to": "shop-row",
+     "roam": 3
+    },
+    {
+     "at": 15,
+     "to": "bench-rim",
+     "roam": 2
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Going inland? Buy Fresh Water at the shop before you go. I never trust a road without a tree on it.",
+    "[heart] Ollie wants to sail to Kanto. I told him he can go the day he carries my shopping home without dropping it.",
+    "The shopkeeper’s boy listens at the parcel tubes all day. He says he can hear the next one coming. I’ve listened, and I can’t."
+   ],
+   "say": [
+    "Ollie!",
+    "Mind your step, dear."
+   ],
+   "emotes": [
+    "heart",
+    "silence"
+   ]
+  },
+  {
+   "name": "Fisherman Arno",
+   "id": "gateon-fisherman-arno",
+   "look": "man-grey-green",
+   "home": "fisher-hut",
+   "day": [
+    {
+     "at": 5,
+     "to": "pier-head",
+     "roam": 2
+    },
+    {
+     "at": 11,
+     "to": "pier-mid",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "pier-head",
+     "roam": 2
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Shh. Something’s nibbling. …Krabby. It’s always Krabby.",
+    "[sweat] Pia’s at the nets again. Every hole she mends is a Krabby I didn’t catch.",
+    "Want one of your own? Walk the shore outside the walls. The Krabby are as thick as pebbles out there."
+   ],
+   "say": [
+    "Bite!",
+    "Nothing again."
+   ],
+   "emotes": [
+    "silence",
+    "sweat"
+   ]
+  },
+  {
+   "name": "Delphine",
+   "id": "gateon-delphine",
+   "look": "woman-brown",
+   "home": "outer-hut",
+   "day": [
+    {
+     "at": 6,
+     "to": "outer-dock",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "pier-south",
+     "roam": 3
+    },
+    {
+     "at": 17,
+     "to": "outer-dock-west",
+     "roam": 2
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Dad watches the lighthouse, and I watch Dad. He walks down the pier and talks to the lamp.",
+    "Out on the outer dock you feel the swell first. When the freighter comes in, the whole dock rocks.",
+    "[sweat] The coal boat for the lighthouse is late again. The stoker was up and down that tower all night."
+   ],
+   "say": [
+    "Dad?",
+    "Here she comes."
+   ],
+   "emotes": [
+    "sweat",
+    "question"
+   ]
+  },
+  {
+   "name": "Porter Gus",
+   "id": "gateon-porter-gus",
+   "look": "man-green-jacket",
+   "home": "lighthouse-door",
+   "day": [
+    {
+     "at": 6,
+     "to": "lamp-yard",
+     "roam": 3
+    },
+    {
+     "at": 10,
+     "to": "pier-north",
+     "roam": 3
+    },
+    {
+     "at": 14,
+     "to": "lighthouse-path",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[sweat] No coal boat, no coal. I carry what’s left up to the grate one sack at a time, and the sacks keep getting lighter.",
+    "The stoker wants a Houndour to sit by the grate. They run wild on the sand outside town. I’m not going out there to ask one.",
+    "Climbed the tower yet? The fellow at the very top sees the freighter long before anyone on the quay hears it."
+   ],
+   "say": [
+    "One more sack.",
+    "Hup!"
+   ],
+   "emotes": [
+    "sweat",
+    "silence"
+   ]
+  },
+  {
+   "name": "Bosun Hadley",
+   "id": "gateon-bosun-hadley",
+   "look": "man-orange-shirt",
+   "home": "club-door",
+   "day": [
+    {
+     "at": 6,
+     "to": "berth-west",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "club-front",
+     "roam": 2
+    },
+    {
+     "at": 15,
+     "to": "berth-east",
+     "roam": 3
+    },
+    {
+     "at": 21,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "We turn her round fast here. Unload, load, and back out past the lighthouse for Vermilion.",
+    "[!] Coming aboard? You’ll want a Freighter Ticket from the ferryman by the gangway. Any sailing takes it.",
+    "About an hour on open water and you’re in Vermilion. People here talk about Kanto like it’s the far side of the world."
+   ],
+   "say": [
+    "Lines!",
+    "Look lively!"
+   ],
+   "emotes": [
+    "alert",
+    "happy"
+   ]
+  },
+  {
+   "name": "Sailor Sully",
+   "id": "gateon-sailor-sully",
+   "look": "man-orange-jacket",
+   "home": "club-door",
+   "day": [
+    {
+     "at": 6,
+     "to": "berth-east",
+     "roam": 3
+    },
+    {
+     "at": 10,
+     "to": "pier-head",
+     "roam": 3
+    },
+    {
+     "at": 13,
+     "to": "plaza-mid",
+     "roam": 3
+    },
+    {
+     "at": 17,
+     "to": "berth-west",
+     "roam": 3
+    },
+    {
+     "at": 21,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "My first time ashore here, I walked to the gate, looked at all that sand, and walked straight back. I haven’t tried again.",
+    "[sweat] The sea I can handle. It’s the sand. It gets up the rigging. How does sand get up the rigging?",
+    "Ask me anything about Vermilion. I know every crane on that pier by its squeak."
+   ],
+   "say": [
+    "Ahoy!",
+    "Sand again…"
+   ],
+   "emotes": [
+    "sweat",
+    "happy"
+   ]
+  },
+  {
+   "name": "Cook Marisol",
+   "id": "gateon-cook-marisol",
+   "look": "woman-purple",
+   "home": "club-door",
+   "day": [
+    {
+     "at": 7,
+     "to": "shop-row",
+     "roam": 3
+    },
+    {
+     "at": 11,
+     "to": "berth-west",
+     "roam": 2
+    },
+    {
+     "at": 16,
+     "to": "center-front",
+     "roam": 3
+    },
+    {
+     "at": 21,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Shopping for the galley. Soda Pop, Fresh Water, and not an onion in the place. What do people here eat?",
+    "[heart] While we’re in port the crew live on the Krabby Club’s Moomoo Milk. Nothing I cook can compete with that."
+   ],
+   "say": [
+    "Fresh Water!",
+    "Where are the onions?"
+   ],
+   "emotes": [
+    "question",
+    "heart"
+   ]
+  },
+  {
+   "name": "Trader Abeni",
+   "id": "gateon-trader-abeni",
+   "look": "woman-blonde",
+   "home": "center-door",
+   "pet": {
+    "national": 323,
+    "level": 36
+   },
+   "day": [
+    {
+     "at": 7,
+     "to": "depot-yard",
+     "roam": 3
+    },
+    {
+     "at": 11,
+     "to": "berth-west",
+     "roam": 3
+    },
+    {
+     "at": 15,
+     "to": "east-gate",
+     "roam": 3
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[angry] Twelve crates of medicine, and the freighter won’t take a single one. I bought them to ship home to Kanto!",
+    "So now I walk them. The depot keeper says the climbers at Mt. Battle pay the most for medicine. It’s a long way to Mt. Battle.",
+    "[?] You look like you can battle. How would you feel about walking beside a very slow Camerupt for a very long way?"
+   ],
+   "say": [
+    "Twelve crates…",
+    "Easy, girl."
+   ],
+   "emotes": [
+    "anger",
+    "question"
+   ]
+  },
+  {
+   "name": "Trader Kosuke",
+   "id": "gateon-trader-kosuke",
+   "look": "man-dark-suit",
+   "home": "center-door",
+   "day": [
+    {
+     "at": 7,
+     "to": "halt",
+     "roam": 3
+    },
+    {
+     "at": 11,
+     "to": "depot-yard",
+     "roam": 3
+    },
+    {
+     "at": 15,
+     "to": "halt-2",
+     "roam": 3
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "The doctor’s house up the Wood Road buys machine parts for more than any depot. Mind the pair in dark uniforms on that road, though."
+   ],
+   "say": [
+    "Forty kilos…"
+   ],
+   "emotes": [
+    "sweat",
+    "idea"
+   ]
+  },
+  {
+   "name": "Courier Jory",
+   "id": "gateon-courier-jory",
+   "look": "backpacker",
+   "home": "home-4",
+   "day": [
+    {
+     "at": 6,
+     "to": "east-gate",
+     "roam": 3
+    },
+    {
+     "at": 8,
+     "to": "halt",
+     "roam": 3
+    },
+    {
+     "at": 11,
+     "to": "depot-yard",
+     "roam": 3
+    },
+    {
+     "at": 14,
+     "to": "halt-2",
+     "roam": 2
+    },
+    {
+     "at": 17,
+     "to": "center-front",
+     "roam": 3
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "The post from Sinnoh comes up on the train in a sack. I meet it at the halt and carry it down. The sack’s always heavier than the letters.",
+    "[!] Out in the wilds, don’t stand about. Stay in one spot too long and a band will find you. Keep walking, even if you’re lost.",
+    "Taking the River Road north? It’s the greenest road in Orre, and the quietest. Mostly."
+   ],
+   "say": [
+    "Post!",
+    "Mind the bag!"
+   ],
+   "emotes": [
+    "alert",
+    "happy"
+   ]
+  },
+  {
+   "name": "Deputy Rhoda",
+   "id": "gateon-deputy-rhoda",
+   "look": "guard",
+   "home": "home-2",
+   "pet": {
+    "national": 58,
+    "level": 36
+   },
+   "day": [
+    {
+     "at": 7,
+     "to": "east-gate",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "depot-yard",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "east-gate",
+     "roam": 3
+    },
+    {
+     "at": 21,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Trouble near the depot is my trouble. Strike anybody within sight of it and two of us come for you.",
+    "Past the gate isn’t mine to watch. Out there, nobody comes for you.",
+    "[?] Heading out with crates? Heal first. If your carrier goes down out there, the crates stay where it fell."
+   ],
+   "say": [
+    "Move along.",
+    "Keep it civil."
+   ],
+   "emotes": [
+    "alert",
+    "silence"
+   ]
+  },
+  {
+   "name": "Mr. Pell",
+   "id": "gateon-tourist-pell",
+   "look": "man-suit-blond",
+   "home": "center-door",
+   "day": [
+    {
+     "at": 9,
+     "to": "pier-north",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "plaza-mid",
+     "roam": 4
+    },
+    {
+     "at": 15,
+     "to": "lighthouse-path",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[happy] I took the freighter from Vermilion on a whim! An hour at sea, and look. Sand!",
+    "[sweat] I walked out of the gate to see the desert, and a trainer jumped me before I’d gone a hundred steps. Is that normal here?",
+    "I climbed the lighthouse. The man at the top says he spotted my freighter before anyone on the quay heard it."
+   ],
+   "say": [
+    "Marvellous!",
+    "So much sand!"
+   ],
+   "emotes": [
+    "happy",
+    "sweat"
+   ]
+  },
+  {
+   "name": "Doorman Gil",
+   "id": "gateon-doorman-gil",
+   "look": "man-red-vest",
+   "home": "home-5",
+   "day": [
+    {
+     "at": 10,
+     "to": "club-front",
+     "roam": 1
+    },
+    {
+     "at": 15,
+     "to": "plaza-west",
+     "roam": 3
+    },
+    {
+     "at": 18,
+     "to": "club-front",
+     "roam": 1
+    },
+    {
+     "at": 22,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Soda, lemonade and Moomoo Milk. That’s the whole menu, so don’t ask me for anything else.",
+    "[happy] Crews come in off a crossing walking like the floor’s still rolling. I catch the ones who tip over.",
+    "The owner’s upstairs fretting about the crab on the roof. He’d give a lot to see a real Krabby walk through that door."
+   ],
+   "say": [
+    "Evening.",
+    "In you go."
+   ],
+   "emotes": [
+    "happy",
+    "silence"
+   ]
+  },
+  {
+   "name": "Painter Oswin",
+   "id": "gateon-painter-oswin",
+   "look": "man-orange-shirt",
+   "home": "home-4",
+   "day": [
+    {
+     "at": 7,
+     "to": "garage-front",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "south-deck",
+     "roam": 3
+    },
+    {
+     "at": 15,
+     "to": "quay-sw",
+     "roam": 3
+    },
+    {
+     "at": 19,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Salt eats paint. I start on the bollards at one end of the quay, and by the time I reach the other the first one’s bare again.",
+    "[...] Somebody keeps chalking eyes on the garage door. Two big round ones, like the crab on the club."
+   ],
+   "say": [
+    "Wet paint!",
+    "Mind the brush."
+   ],
+   "emotes": [
+    "silence",
+    "question"
+   ]
+  },
+  {
+   "name": "Suki",
+   "id": "gateon-kid-suki",
+   "look": "girl-pigtails",
+   "home": "home-2",
+   "pet": {
+    "national": 183,
+    "level": 12
+   },
+   "day": [
+    {
+     "at": 9,
+     "to": "harbour-steps",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "plaza-east",
+     "roam": 4
+    },
+    {
+     "at": 15,
+     "to": "harbour-deck",
+     "roam": 3
+    },
+    {
+     "at": 18,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "Grandpa runs the harbour. He shouts at the freighter when it’s late, and it still comes when it wants.",
+    "[happy] Marill swims out to the harbour wall and back every morning. Grandpa doesn’t know, so shh.",
+    "Aunt Rhoda stands by the gate all day. She says the sand out there is full of Gligar."
+   ],
+   "say": [
+    "Marill, come!",
+    "Hi!"
+   ],
+   "emotes": [
+    "happy",
+    "heart"
+   ]
+  },
+  {
+   "name": "Trader Odile",
+   "id": "gateon-trader-odile",
+   "look": "woman-dark-dress",
+   "home": "center-door",
+   "day": [
+    {
+     "at": 8,
+     "to": "halt-2",
+     "roam": 2
+    },
+    {
+     "at": 12,
+     "to": "center-front",
+     "roam": 3
+    },
+    {
+     "at": 15,
+     "to": "halt",
+     "roam": 2
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[sweat] I lost two crates of silk on the road from Phenac. The band that beat me just stood over them, guarding them.",
+    "If you ever find a band standing over crates, beat them and the crates are yours to pick up. Mine are long gone.",
+    "[...] Next train to Sunyshore, I’m on it. A Rail Ticket’s ₽300 from the clerk at the halt, and worth every one."
+   ],
+   "say": [
+    "Next train…",
+    "Never again."
+   ],
+   "emotes": [
+    "sweat",
+    "silence"
+   ]
+  },
+  {
+   "name": "Volunteer Hobb",
+   "id": "gateon-volunteer-hobb",
+   "look": "young-man",
+   "home": "kaminko-door",
+   "day": [
+    {
+     "at": 7,
+     "to": "kaminko-garden",
+     "roam": 3
+    },
+    {
+     "at": 12,
+     "to": "kaminko-gate",
+     "roam": 3
+    },
+    {
+     "at": 15,
+     "to": "kaminko-garden",
+     "roam": 3
+    },
+    {
+     "at": 20,
+     "to": "home"
+    }
+   ],
+   "talk": [
+    "[sweat] The sign said volunteers only, so I volunteered. I’ve stood on four different plates since breakfast.",
+    "The doctor keeps asking for a Pokémon with wings for his wind plate. Swablu, Gligar, anything that flies. Have you got one?",
+    "The trader out front buys machine parts for the doctor. He pays more for them than any depot does."
+   ],
+   "say": [
+    "Testing, testing.",
+    "Is it on?"
+   ],
+   "emotes": [
+    "sweat",
+    "question"
+   ]
+  }
+ ],
+ "rooms": {
+  "Gateon Home 1": {
+   "residents": [
+    {
+     "name": "Maren Tully",
+     "look": "woman-apron",
+     "talk": [
+      "Tully’s on the quay till dark, and Pip’s wherever Tully isn’t looking. Sit down, if you can find a chair without a crate on it.",
+      "[sweat] Pip wants to be a dockhand. I want him to be anything that doesn’t involve lifting."
+     ],
+     "id": "gateon-maren-tully"
+    }
+   ]
+  },
+  "Gateon Home 2": {
+   "residents": [
+    {
+     "name": "Mrs. Brannock",
+     "look": "old-woman",
+     "talk": [
+      "My husband’s down on the quay shouting at a ship. You can hear him from here, if you open the window.",
+      "Rhoda’s at the gate and Suki’s at the water. I keep the kettle on for whoever comes back first."
+     ],
+     "id": "gateon-mrs-brannock"
+    }
+   ]
+  },
+  "Gateon Home 3": {
+   "residents": [
+    {
+     "name": "Abel",
+     "look": "man-grey-green",
+     "talk": [
+      "Rena’s on the quay and Marnie’s off watching her. Grandpa’s gone to sit on his warm stones.",
+      "[...] I mend the nets Pia hasn’t got to yet. The Krabby are faster than the two of us together."
+     ],
+     "id": "gateon-abel"
+    }
+   ]
+  },
+  "Gateon Home 4": {
+   "residents": [
+    {
+     "name": "Nan Corwin",
+     "look": "old-woman-purple",
+     "talk": [
+      "My son lost a whole cart on the Coast Road. He’s a sailor. I told him to leave the roads to people who know them.",
+      "Jory brings the Sinnoh post up from the halt, and Oswin brings paint in on his boots. This house is never clean."
+     ],
+     "id": "gateon-nan-corwin"
+    }
+   ]
+  },
+  "Gateon Home 5": {
+   "residents": [
+    {
+     "name": "Grandpa Wick",
+     "look": "elder-bald",
+     "talk": [
+      "My wife’s out with the shopping, and Ollie’s out with my wife. I’ve got the house to myself till noon.",
+      "[sleep] Bix comes home from the quay smelling of rope, and Gil comes home from the club smelling of soda."
+     ],
+     "id": "gateon-grandpa-wick"
+    }
+   ]
+  },
+  "Fisher's Hut": {
+   "residents": [
+    {
+     "name": "Tamsin",
+     "look": "girl-orange",
+     "talk": [
+      "Mum and Dad are out at the nets. I’m minding the hut, so you have to knock.",
+      "[happy] I can tie four kinds of knot. Mum says when I can tie five, I can go out on the pier by myself."
+     ],
+     "id": "gateon-kid-tamsin"
+    }
+   ]
+  },
+  "Hut on the Outer Dock": {
+   "residents": [
+    {
+     "name": "Ned",
+     "look": "man-orange-jacket",
+     "talk": [
+      "Delphine’s out on the dock, and her dad’s gone to look at his lighthouse again. Mind the floor. It moves when the freighter comes in.",
+      "[sweat] Harl rode freighters for forty years, and he still can’t sit still when one is due."
+     ],
+     "id": "gateon-ned"
+    }
+   ]
+  },
+  "Gateon Lighthouse": {
+   "residents": [
+    {
+     "name": "Mrs. Garrow",
+     "look": "old-woman",
+     "talk": [
+      "My husband’s up at the top with his log. I take his lunch up at noon. All those stairs.",
+      "[sweat] The coal boat’s late again. If the grate goes cold, the lamp goes with it."
+     ],
+     "id": "gateon-mrs-garrow"
+    }
+   ]
+  },
+  "Krabby Club": {
+   "residents": [
+    {
+     "name": "Diver Ottoline",
+     "look": "woman-blue-ponytail",
+     "talk": [
+      "Perr at the Parts Shop says his diving boat is nearly done. I’ve been waiting six years to sit in it.",
+      "[happy] Go up on the stage and do the claws. Everybody does, sooner or later."
+     ],
+     "id": "gateon-diver-ottoline"
+    }
+   ]
+  },
+  "Gateon Shop": {
+   "residents": [
+    {
+     "name": "Mrs. Dunmore",
+     "look": "woman-brown",
+     "talk": [
+      "Everything on these shelves came in on a ship. If the freighter’s late, so is the shop.",
+      "No Ultra Balls, sorry. Pyrite and Phenac carry them. Here it’s Great Balls and Potions, and plenty of both."
+     ],
+     "id": "gateon-mrs-dunmore"
+    }
+   ]
+  },
+  "Gateon Pokémon Center": {
+   "residents": [
+    {
+     "name": "Trader Sefa",
+     "look": "young-man",
+     "talk": [
+      "I’m booked on the next freighter, and the lounge downstairs let me sleep for nothing. Best bed I’ve had in Orre.",
+      "[happy] I sold my last crates in Phenac and walked back empty. First light walk I’ve had in a month."
+     ],
+     "id": "gateon-trader-sefa"
+    }
+   ]
+  },
+  "Parts Shop": {
+   "residents": [
+    {
+     "name": "Engineer Halvard",
+     "look": "man-brown-suit",
+     "talk": [
+      "My freighter’s spare pump is in pieces on Perr’s bench. I’m not leaving till it’s in one piece again.",
+      "[...] Perr found the fault in a minute. Then he spent an hour telling me about his diving boat."
+     ],
+     "id": "gateon-engineer-halvard"
+    }
+   ]
+  },
+  "Kaminko Residence": {
+   "residents": [
+    {
+     "name": "Volunteer Lacey",
+     "look": "woman-grey-orange",
+     "talk": [
+      "[dizzy] I stood on the doctor’s new plate. My hair went up, then my hat went up, and then I sat down for a while.",
+      "Chobin runs the switches downstairs. If the floor starts humming, step off whatever you’re standing on."
+     ],
+     "id": "gateon-volunteer-lacey"
+    }
+   ]
+  }
+ },
+ "trainers": [
+  {
+   "class": "Snagem Grunts",
+   "name": "Brask and Rook",
+   "look": "man-orange-jacket",
+   "partner": "man-suit-blond",
+   "tint": 0,
+   "at": [
+    408,
+    300.5
+   ],
+   "face": "s",
+   "range": 4,
+   "music": "boy",
+   "field": 2,
+   "weekly": true,
+   "patrol": true,
+   "party": [
+    {
+     "national": 262,
+     "level": 30
+    },
+    {
+     "national": 275,
+     "level": 32
+    },
+    {
+     "national": 332,
+     "level": 29
+    },
+    {
+     "national": 319,
+     "level": 31
+    }
+   ],
+   "intro": "Put it down nice and slow, or we take it the hard way.",
+   "lose": "Fine, fine! Keep your junk!",
+   "after": [
+    "This stretch is ours. Walk it again and we will be waiting."
+   ],
+   "day": [
+    {
+     "at": 0,
+     "to": [
+      688,
+      570.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 0.5,
+     "to": [
+      747,
+      624
+     ],
+     "roam": 2
+    },
+    {
+     "at": 1,
+     "to": [
+      793.5,
+      689.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 1.5,
+     "to": [
+      831,
+      760
+     ],
+     "roam": 2
+    },
+    {
+     "at": 2,
+     "to": [
+      793.5,
+      689.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 2.5,
+     "to": [
+      747,
+      624
+     ],
+     "roam": 2
+    },
+    {
+     "at": 3,
+     "to": [
+      688,
+      570.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 3.5,
+     "to": [
+      622,
+      525.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 4,
+     "to": [
+      554.5,
+      482.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 4.5,
+     "to": [
+      490,
+      435
+     ],
+     "roam": 2
+    },
+    {
+     "at": 5,
+     "to": [
+      439.5,
+      373.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 5.5,
+     "to": [
+      408,
+      300.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 6,
+     "to": [
+      439.5,
+      373.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 6.5,
+     "to": [
+      490,
+      435
+     ],
+     "roam": 2
+    },
+    {
+     "at": 7,
+     "to": [
+      554.5,
+      482.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 7.5,
+     "to": [
+      622,
+      525.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 8,
+     "to": [
+      688,
+      570.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 8.5,
+     "to": [
+      747,
+      624
+     ],
+     "roam": 2
+    },
+    {
+     "at": 9,
+     "to": [
+      793.5,
+      689.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 9.5,
+     "to": [
+      831,
+      760
+     ],
+     "roam": 2
+    },
+    {
+     "at": 10,
+     "to": [
+      793.5,
+      689.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 10.5,
+     "to": [
+      747,
+      624
+     ],
+     "roam": 2
+    },
+    {
+     "at": 11,
+     "to": [
+      688,
+      570.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 11.5,
+     "to": [
+      622,
+      525.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 12,
+     "to": [
+      554.5,
+      482.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 12.5,
+     "to": [
+      490,
+      435
+     ],
+     "roam": 2
+    },
+    {
+     "at": 13,
+     "to": [
+      439.5,
+      373.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 13.5,
+     "to": [
+      408,
+      300.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 14,
+     "to": [
+      439.5,
+      373.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 14.5,
+     "to": [
+      490,
+      435
+     ],
+     "roam": 2
+    },
+    {
+     "at": 15,
+     "to": [
+      554.5,
+      482.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 15.5,
+     "to": [
+      622,
+      525.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 16,
+     "to": [
+      688,
+      570.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 16.5,
+     "to": [
+      747,
+      624
+     ],
+     "roam": 2
+    },
+    {
+     "at": 17,
+     "to": [
+      793.5,
+      689.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 17.5,
+     "to": [
+      831,
+      760
+     ],
+     "roam": 2
+    },
+    {
+     "at": 18,
+     "to": [
+      793.5,
+      689.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 18.5,
+     "to": [
+      747,
+      624
+     ],
+     "roam": 2
+    },
+    {
+     "at": 19,
+     "to": [
+      688,
+      570.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 19.5,
+     "to": [
+      622,
+      525.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 20,
+     "to": [
+      554.5,
+      482.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 20.5,
+     "to": [
+      490,
+      435
+     ],
+     "roam": 2
+    },
+    {
+     "at": 21,
+     "to": [
+      439.5,
+      373.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 21.5,
+     "to": [
+      408,
+      300.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 22,
+     "to": [
+      439.5,
+      373.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 22.5,
+     "to": [
+      490,
+      435
+     ],
+     "roam": 2
+    },
+    {
+     "at": 23,
+     "to": [
+      554.5,
+      482.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 23.5,
+     "to": [
+      622,
+      525.5
+     ],
+     "roam": 2
+    }
+   ],
+   "id": "orre-gateon.patrol.0"
+  },
+  {
+   "class": "Cipher Peons",
+   "name": "Fenn and Nyle",
+   "look": "man-dark-suit",
+   "partner": "woman-dark-dress",
+   "tint": 0,
+   "at": [
+    441.5,
+    279.5
+   ],
+   "face": "s",
+   "range": 4,
+   "music": "boy",
+   "field": 2,
+   "weekly": true,
+   "patrol": true,
+   "party": [
+    {
+     "national": 41,
+     "level": 30
+    },
+    {
+     "national": 162,
+     "level": 32,
+     "shadow": true
+    },
+    {
+     "national": 198,
+     "level": 29
+    },
+    {
+     "national": 237,
+     "level": 31,
+     "shadow": true
+    }
+   ],
+   "intro": "Two of us, and nobody to help you. Shall we?",
+   "lose": "Report it to the admin. Go!",
+   "after": [
+    "We walk this road every day. You will meet us again, and next time we will not be alone."
+   ],
+   "day": [
+    {
+     "at": 0,
+     "to": [
+      509.5,
+      321
+     ],
+     "roam": 2
+    },
+    {
+     "at": 0.5,
+     "to": [
+      582.5,
+      354
+     ],
+     "roam": 2
+    },
+    {
+     "at": 1,
+     "to": [
+      658,
+      379.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 1.5,
+     "to": [
+      737.5,
+      387.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 2,
+     "to": [
+      816,
+      374.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 2.5,
+     "to": [
+      894.5,
+      357
+     ],
+     "roam": 2
+    },
+    {
+     "at": 3,
+     "to": [
+      816,
+      374.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 3.5,
+     "to": [
+      737.5,
+      387.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 4,
+     "to": [
+      658,
+      379.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 4.5,
+     "to": [
+      582.5,
+      354
+     ],
+     "roam": 2
+    },
+    {
+     "at": 5,
+     "to": [
+      509.5,
+      321
+     ],
+     "roam": 2
+    },
+    {
+     "at": 5.5,
+     "to": [
+      441.5,
+      279.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 6,
+     "to": [
+      509.5,
+      321
+     ],
+     "roam": 2
+    },
+    {
+     "at": 6.5,
+     "to": [
+      582.5,
+      354
+     ],
+     "roam": 2
+    },
+    {
+     "at": 7,
+     "to": [
+      658,
+      379.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 7.5,
+     "to": [
+      737.5,
+      387.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 8,
+     "to": [
+      816,
+      374.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 8.5,
+     "to": [
+      894.5,
+      357
+     ],
+     "roam": 2
+    },
+    {
+     "at": 9,
+     "to": [
+      816,
+      374.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 9.5,
+     "to": [
+      737.5,
+      387.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 10,
+     "to": [
+      658,
+      379.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 10.5,
+     "to": [
+      582.5,
+      354
+     ],
+     "roam": 2
+    },
+    {
+     "at": 11,
+     "to": [
+      509.5,
+      321
+     ],
+     "roam": 2
+    },
+    {
+     "at": 11.5,
+     "to": [
+      441.5,
+      279.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 12,
+     "to": [
+      509.5,
+      321
+     ],
+     "roam": 2
+    },
+    {
+     "at": 12.5,
+     "to": [
+      582.5,
+      354
+     ],
+     "roam": 2
+    },
+    {
+     "at": 13,
+     "to": [
+      658,
+      379.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 13.5,
+     "to": [
+      737.5,
+      387.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 14,
+     "to": [
+      816,
+      374.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 14.5,
+     "to": [
+      894.5,
+      357
+     ],
+     "roam": 2
+    },
+    {
+     "at": 15,
+     "to": [
+      816,
+      374.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 15.5,
+     "to": [
+      737.5,
+      387.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 16,
+     "to": [
+      658,
+      379.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 16.5,
+     "to": [
+      582.5,
+      354
+     ],
+     "roam": 2
+    },
+    {
+     "at": 17,
+     "to": [
+      509.5,
+      321
+     ],
+     "roam": 2
+    },
+    {
+     "at": 17.5,
+     "to": [
+      441.5,
+      279.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 18,
+     "to": [
+      509.5,
+      321
+     ],
+     "roam": 2
+    },
+    {
+     "at": 18.5,
+     "to": [
+      582.5,
+      354
+     ],
+     "roam": 2
+    },
+    {
+     "at": 19,
+     "to": [
+      658,
+      379.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 19.5,
+     "to": [
+      737.5,
+      387.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 20,
+     "to": [
+      816,
+      374.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 20.5,
+     "to": [
+      894.5,
+      357
+     ],
+     "roam": 2
+    },
+    {
+     "at": 21,
+     "to": [
+      816,
+      374.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 21.5,
+     "to": [
+      737.5,
+      387.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 22,
+     "to": [
+      658,
+      379.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 22.5,
+     "to": [
+      582.5,
+      354
+     ],
+     "roam": 2
+    },
+    {
+     "at": 23,
+     "to": [
+      509.5,
+      321
+     ],
+     "roam": 2
+    },
+    {
+     "at": 23.5,
+     "to": [
+      441.5,
+      279.5
+     ],
+     "roam": 2
+    }
+   ],
+   "id": "orre-gateon.patrol.1"
+  },
+  {
+   "class": "Snagem Grunt",
+   "name": "Gage",
+   "look": "man-orange-jacket",
+   "tint": 0,
+   "at": [
+    434.5,
+    360.5
+   ],
+   "face": "n",
+   "range": 4,
+   "music": "boy",
+   "field": 2,
+   "if": "quest.gateon-coast-road-toll.active",
+   "party": [
+    {
+     "national": 262,
+     "level": 37
+    },
+    {
+     "national": 28,
+     "level": 37
+    },
+    {
+     "national": 228,
+     "level": 36
+    }
+   ],
+   "intro": "This road has a toll now. Pay it in money, or pay it in Pokémon.",
+   "lose": "[sweat] Fine! Have your road. Carts are too heavy to run off with anyway.",
+   "after": [
+    "Tell the sailors I’m done with carts. I’ll find a softer road."
+   ],
+   "id": "orre-gateon.snagem.gage"
+  }
+ ]
+}

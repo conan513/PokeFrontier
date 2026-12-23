@@ -2397,15 +2397,15 @@
    "party": [
     {
      "national": 333,
-     "level": 24
+     "level": 13
     },
     {
      "national": 276,
-     "level": 24
+     "level": 13
     },
     {
      "national": 278,
-     "level": 25
+     "level": 14
     }
    ],
    "intro": "The Swablu on the stack sing every morning. Mine sings back!",
@@ -2427,11 +2427,11 @@
    "party": [
     {
      "national": 66,
-     "level": 25
+     "level": 14
     },
     {
      "national": 296,
-     "level": 26
+     "level": 15
     }
    ],
    "intro": "I train on this beach every morning. You're in my training!",
@@ -2453,15 +2453,15 @@
    "party": [
     {
      "national": 74,
-     "level": 25
+     "level": 14
     },
     {
      "national": 299,
-     "level": 26
+     "level": 15
     },
     {
      "national": 304,
-     "level": 25
+     "level": 14
     }
    ],
    "intro": "I'm top of the school! And every problem's got a Rock-type answer!",
@@ -2484,11 +2484,11 @@
    "party": [
     {
      "national": 263,
-     "level": 23
+     "level": 12
     },
     {
      "national": 276,
-     "level": 23
+     "level": 12
     }
    ],
    "intro": "Route 116's my road. You want through, you battle!",
@@ -2510,15 +2510,15 @@
    "party": [
     {
      "national": 74,
-     "level": 26
+     "level": 15
     },
     {
      "national": 299,
-     "level": 27
+     "level": 16
     },
     {
      "national": 75,
-     "level": 28
+     "level": 17
     }
    ],
    "intro": "Hey! This quarry's mine! Well, Devon's. But I'm standing on it!",
@@ -2540,11 +2540,11 @@
    "party": [
     {
      "national": 300,
-     "level": 25
+     "level": 13
     },
     {
      "national": 183,
-     "level": 25
+     "level": 13
     }
    ],
    "intro": "The Downs are perfect for a picnic and a battle!",
@@ -2566,15 +2566,15 @@
    "party": [
     {
      "national": 265,
-     "level": 22
+     "level": 10
     },
     {
      "national": 266,
-     "level": 23
+     "level": 11
     },
     {
      "national": 267,
-     "level": 25
+     "level": 13
     }
    ],
    "intro": "Look at all my Wurmple! Battle!",
@@ -2596,11 +2596,11 @@
    "party": [
     {
      "national": 261,
-     "level": 25
+     "level": 13
     },
     {
      "national": 318,
-     "level": 26
+     "level": 14
     }
    ],
    "intro": "Devon's parts belong to Team Aqua now. Who are you, anyway?",
@@ -2623,15 +2623,15 @@
    "party": [
     {
      "national": 278,
-     "level": 26
+     "level": 14
     },
     {
      "national": 183,
-     "level": 26
+     "level": 14
     },
     {
      "national": 279,
-     "level": 29
+     "level": 17
     }
    ],
    "intro": "Welcome to Anthony's Gym! Win, and you get the Bottle Cap Badge!",
@@ -2654,15 +2654,15 @@
    "party": [
     {
      "national": 72,
-     "level": 26
+     "level": 14
     },
     {
      "national": 278,
-     "level": 26
+     "level": 14
     },
     {
      "national": 118,
-     "level": 27
+     "level": 15
     }
    ],
    "intro": "The shoals go all the way to Dewford if you're brave!",
@@ -2684,11 +2684,11 @@
    "party": [
     {
      "national": 270,
-     "level": 23
+     "level": 9
     },
     {
      "national": 280,
-     "level": 24
+     "level": 10
     }
    ],
    "intro": "Let's battle by the pond! The Lotad will cheer for me.",
@@ -2710,15 +2710,15 @@
    "party": [
     {
      "national": 129,
-     "level": 24
+     "level": 9
     },
     {
      "national": 118,
-     "level": 25
+     "level": 10
     },
     {
      "national": 183,
-     "level": 25
+     "level": 10
     }
    ],
    "intro": "Shh! The Goldeen... oh, forget it. Battle!",
@@ -2740,11 +2740,11 @@
    "party": [
     {
      "national": 311,
-     "level": 26
+     "level": 12
     },
     {
      "national": 312,
-     "level": 26
+     "level": 12
     }
    ],
    "intro": "We're twins and so are our Pokémon!",
@@ -2766,15 +2766,15 @@
    "party": [
     {
      "national": 313,
-     "level": 27
+     "level": 15
     },
     {
      "national": 314,
-     "level": 27
+     "level": 15
     },
     {
      "national": 300,
-     "level": 28
+     "level": 16
     }
    ],
    "intro": "Aren't my Volbeat and Illumise darling? They light up!",
@@ -2796,11 +2796,11 @@
    "party": [
     {
      "national": 265,
-     "level": 22
+     "level": 9
     },
     {
      "national": 266,
-     "level": 23
+     "level": 10
     }
    ],
    "intro": "My Silcoon hasn't moved in three days. That means it's about to do something amazing!",
@@ -2822,11 +2822,11 @@
    "party": [
     {
      "national": 270,
-     "level": 23
+     "level": 9
     },
     {
      "national": 280,
-     "level": 24
+     "level": 10
     }
    ],
    "intro": "My Ralts can feel what I'm feeling. Right now it's feeling like winning!",
@@ -2848,11 +2848,11 @@
    "party": [
     {
      "national": 183,
-     "level": 24
+     "level": 13
     },
     {
      "national": 118,
-     "level": 25
+     "level": 14
     }
    ],
    "intro": "Shh! You'll scare the fish! ...Oh, you want to battle. That's louder, but fine.",
@@ -2874,11 +2874,11 @@
    "party": [
     {
      "national": 74,
-     "level": 25
+     "level": 14
     },
     {
      "national": 299,
-     "level": 26
+     "level": 15
     }
    ],
    "intro": "Rusturf Tunnel's that way, and I'm standing in the way. Battle me first!",
@@ -2900,11 +2900,11 @@
    "party": [
     {
      "national": 264,
-     "level": 24
+     "level": 12
     },
     {
      "national": 333,
-     "level": 25
+     "level": 13
     }
    ],
    "intro": "I'm camping on the Downs all week! Want to battle round my campfire?",
@@ -2926,11 +2926,11 @@
    "party": [
     {
      "national": 278,
-     "level": 25
+     "level": 11
     },
     {
      "national": 72,
-     "level": 26
+     "level": 12
     }
    ],
    "intro": "Swim, run, battle! I'm on the battle part. Let's go!",

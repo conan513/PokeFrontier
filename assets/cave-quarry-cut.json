@@ -13,13 +13,13 @@
    "cave": [
     {
      "national": 41,
-     "min": 22,
-     "max": 25
+     "min": 6,
+     "max": 12
     },
     {
      "national": 74,
-     "min": 22,
-     "max": 25
+     "min": 6,
+     "max": 12
     }
    ]
   }
@@ -856,13 +856,13 @@
    "species": [
     {
      "national": 41,
-     "min": 22,
-     "max": 25
+     "min": 6,
+     "max": 12
     },
     {
      "national": 42,
-     "min": 25,
-     "max": 27
+     "min": 12,
+     "max": 15
     }
    ]
   },
@@ -872,13 +872,13 @@
    "species": [
     {
      "national": 41,
-     "min": 22,
-     "max": 25
+     "min": 6,
+     "max": 12
     },
     {
      "national": 42,
-     "min": 25,
-     "max": 27
+     "min": 12,
+     "max": 15
     }
    ],
    "at": [81.5, 38.2]
@@ -1007,13 +1007,13 @@
    "species": [
     {
      "national": 41,
-     "min": 22,
-     "max": 25
+     "min": 6,
+     "max": 12
     },
     {
      "national": 42,
-     "min": 25,
-     "max": 27
+     "min": 12,
+     "max": 15
     }
    ]
   },

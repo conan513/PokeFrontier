@@ -41061,10 +41061,7 @@
     292.5
    ],
    "to": "cave-sable-mine",
-   "toAt": [
-    14.5,
-    66.5
-   ],
+   "toAt": [14.5, 66.5],
    "name": "Sable Mine"
   },
   {
@@ -41075,10 +41072,7 @@
     290.5
    ],
    "to": "cave-sable-mine",
-   "toAt": [
-    113.5,
-    64.5
-   ],
+   "toAt": [113.5, 64.5],
    "name": "Sable Mine"
   },
   {

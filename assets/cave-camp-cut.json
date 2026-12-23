@@ -16,13 +16,13 @@
    "cave": [
     {
      "national": 42,
-     "min": 54,
+     "min": 53,
      "max": 56
     },
     {
      "national": 41,
-     "min": 52,
-     "max": 54
+     "min": 50,
+     "max": 53
     }
    ]
   }
@@ -251,13 +251,13 @@
    "species": [
     {
      "national": 42,
-     "min": 54,
+     "min": 53,
      "max": 56
     },
     {
      "national": 41,
-     "min": 52,
-     "max": 54
+     "min": 50,
+     "max": 53
     }
    ]
   },

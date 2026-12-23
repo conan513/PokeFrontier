@@ -1749,15 +1749,15 @@
    "party": [
     {
      "national": 44,
-     "level": 43
+     "level": 38
     },
     {
      "national": 315,
-     "level": 43
+     "level": 38
     },
     {
      "national": 264,
-     "level": 42
+     "level": 36
     }
    ],
    "intro": "End-of-the-road picnic! Battle first, sandwiches after.",
@@ -1780,11 +1780,11 @@
    "party": [
     {
      "national": 73,
-     "level": 44
+     "level": 39
     },
     {
      "national": 320,
-     "level": 43
+     "level": 38
     }
    ],
    "intro": "I swam here from Lilycove! Well. Waded. Battle me!",
@@ -1807,15 +1807,15 @@
    "party": [
     {
      "national": 324,
-     "level": 46
+     "level": 42
     },
     {
      "national": 323,
-     "level": 47
+     "level": 43
     },
     {
      "national": 75,
-     "level": 46
+     "level": 42
     }
    ],
    "intro": "You came up a live volcano for a battle? Good. So did I.",
@@ -1838,15 +1838,15 @@
    "party": [
     {
      "national": 344,
-     "level": 45
+     "level": 40
     },
     {
      "national": 343,
-     "level": 44
+     "level": 39
     },
     {
      "national": 299,
-     "level": 45
+     "level": 40
     }
    ],
    "intro": "No touching the dig without a battle! Professor's rules. Well. My rules.",
@@ -1869,11 +1869,11 @@
    "party": [
     {
      "national": 277,
-     "level": 45
+     "level": 40
     },
     {
      "national": 264,
-     "level": 45
+     "level": 40
     }
    ],
    "intro": "Round the whole island before lunch! Unless you stop me!",
@@ -1897,15 +1897,15 @@
    "party": [
     {
      "national": 332,
-     "level": 47
+     "level": 43
     },
     {
      "national": 354,
-     "level": 46
+     "level": 42
     },
     {
      "national": 168,
-     "level": 46
+     "level": 42
     }
    ],
    "intro": "Oh, you're a friend of those coordinators? How sweet. Cacturne, let's give them a performance they'll never forget!",
@@ -1929,15 +1929,15 @@
    "party": [
     {
      "national": 336,
-     "level": 46
+     "level": 42
     },
     {
      "national": 269,
-     "level": 45
+     "level": 40
     },
     {
      "national": 202,
-     "level": 46
+     "level": 42
     }
    ],
    "intro": "Prepare for trouble! There's a giant Claydol in these mountains, and it's ours!",
@@ -1961,15 +1961,15 @@
    "party": [
     {
      "national": 331,
-     "level": 45
+     "level": 40
     },
     {
      "national": 358,
-     "level": 46
+     "level": 42
     },
     {
      "national": 110,
-     "level": 46
+     "level": 42
     }
    ],
    "intro": "And make it double! Nobody leaves the gorge until we find that Claydol!",
@@ -1992,11 +1992,11 @@
    "party": [
     {
      "national": 305,
-     "level": 47
+     "level": 43
     },
     {
      "national": 76,
-     "level": 48
+     "level": 45
     }
    ],
    "intro": "Nobody crosses Hana's bridge with legs that weak! Prove them!",
@@ -2019,15 +2019,15 @@
    "party": [
     {
      "national": 171,
-     "level": 47
+     "level": 43
     },
     {
      "national": 370,
-     "level": 46
+     "level": 42
     },
     {
      "national": 119,
-     "level": 46
+     "level": 42
     }
    ],
    "intro": "The trench is my training pool. You're in my lane!",
@@ -2050,11 +2050,11 @@
    "party": [
     {
      "national": 319,
-     "level": 47
+     "level": 43
     },
     {
      "national": 320,
-     "level": 46
+     "level": 42
     }
    ],
    "intro": "I raced a Sharpedo here once. Now it races with me!",
@@ -2077,11 +2077,11 @@
    "party": [
     {
      "national": 130,
-     "level": 49
+     "level": 46
     },
     {
      "national": 340,
-     "level": 48
+     "level": 45
     }
    ],
    "intro": "This current's brought me the biggest catch of my life. Want to meet it?",
@@ -2104,11 +2104,11 @@
    "party": [
     {
      "national": 279,
-     "level": 48
+     "level": 45
     },
     {
      "national": 310,
-     "level": 49
+     "level": 46
     }
    ],
    "intro": "Wading to Ever Grande counts as training, right? Battle me while I catch my breath!",
@@ -2131,11 +2131,11 @@
    "party": [
     {
      "national": 321,
-     "level": 48
+     "level": 45
     },
     {
      "national": 73,
-     "level": 48
+     "level": 45
     }
    ],
    "intro": "Nobody comes into Sootopolis by the Seagate without a sailor's say-so! Hah!",
@@ -2157,11 +2157,11 @@
    "party": [
     {
      "national": 370,
-     "level": 44
+     "level": 39
     },
     {
      "national": 222,
-     "level": 45
+     "level": 40
     }
    ],
    "intro": "Route 126's water goes from pale to black in one stroke. I swim right on the line!",
@@ -2183,11 +2183,11 @@
    "party": [
     {
      "national": 72,
-     "level": 45
+     "level": 40
     },
     {
      "national": 73,
-     "level": 47
+     "level": 43
     }
    ],
    "intro": "Sootopolis's walls are just there. I swim round them every day. Battle at the halfway mark!",
@@ -2209,11 +2209,11 @@
    "party": [
     {
      "national": 278,
-     "level": 44
+     "level": 39
     },
     {
      "national": 279,
-     "level": 45
+     "level": 40
     }
    ],
    "intro": "Mt. Pyre's fog sits on the water out here. Swim in it with me and battle blind!",

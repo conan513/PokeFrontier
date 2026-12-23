@@ -2118,11 +2118,11 @@
    "party": [
     {
      "national": 19,
-     "level": 38
+     "level": 34
     },
     {
      "national": 161,
-     "level": 38
+     "level": 34
     }
    ],
    "intro": "Route 38 runs right past my tent! Tent, sleeping bag, something wild for lunch. Battle!",
@@ -2146,11 +2146,11 @@
    "party": [
     {
      "national": 77,
-     "level": 38
+     "level": 34
     },
     {
      "national": 231,
-     "level": 39
+     "level": 36
     }
    ],
    "intro": "Steep road, isn't it? Good for the legs, bad for the pride.",
@@ -2173,11 +2173,11 @@
    "party": [
     {
      "national": 223,
-     "level": 39
+     "level": 36
     },
     {
      "national": 183,
-     "level": 39
+     "level": 36
     }
    ],
    "intro": "This is my lake! Every fish in it knows my name, and not kindly.",
@@ -2200,15 +2200,15 @@
    "party": [
     {
      "national": 10,
-     "level": 38
+     "level": 34
     },
     {
      "national": 165,
-     "level": 39
+     "level": 36
     },
     {
      "national": 167,
-     "level": 39
+     "level": 36
     }
    ],
    "intro": "I caught a Spinarak on the road! Want to see it fight?",
@@ -2232,15 +2232,15 @@
    "party": [
     {
      "national": 43,
-     "level": 39
+     "level": 36
     },
     {
      "national": 69,
-     "level": 39
+     "level": 36
     },
     {
      "national": 161,
-     "level": 39
+     "level": 36
     }
    ],
    "intro": "Sandwiches first, battle second. Those are the rules.",
@@ -2263,11 +2263,11 @@
    "party": [
     {
      "national": 216,
-     "level": 38
+     "level": 34
     },
     {
      "national": 231,
-     "level": 39
+     "level": 36
     }
    ],
    "intro": "My Teddiursa and I walked all the way up from the lake. We're ready for anything!",
@@ -2290,11 +2290,11 @@
    "party": [
     {
      "national": 74,
-     "level": 39
+     "level": 36
     },
     {
      "national": 95,
-     "level": 40
+     "level": 38
     }
    ],
    "intro": "You're standing on a lost temple! Possibly. Battle!",
@@ -2317,11 +2317,11 @@
    "party": [
     {
      "national": 234,
-     "level": 40
+     "level": 38
     },
     {
      "national": 128,
-     "level": 40
+     "level": 38
     }
    ],
    "intro": "Want to see Stantler and Tauros fight? Mine do it together. Come on!",
@@ -2344,11 +2344,11 @@
    "party": [
     {
      "national": 214,
-     "level": 41
+     "level": 40
     },
     {
      "national": 68,
-     "level": 41
+     "level": 40
     }
    ],
    "intro": "Listen. The Clarity crater rings, like a bell under water. I came to hear it.",
@@ -2371,11 +2371,11 @@
    "party": [
     {
      "national": 228,
-     "level": 40
+     "level": 38
     },
     {
      "national": 58,
-     "level": 40
+     "level": 38
     }
    ],
    "intro": "The Dell's hot, and my bike's hotter. Battle me and cool us both down!",
@@ -2398,11 +2398,11 @@
    "party": [
     {
      "national": 196,
-     "level": 41
+     "level": 40
     },
     {
      "national": 178,
-     "level": 41
+     "level": 40
     }
    ],
    "intro": "So much mental noise on this ridge. I came to find the quiet at the top.",
@@ -2425,11 +2425,11 @@
    "party": [
     {
      "national": 60,
-     "level": 39
+     "level": 36
     },
     {
      "national": 194,
-     "level": 39
+     "level": 36
     }
    ],
    "intro": "The reeds are full of Poliwag! I've caught three, and none of them will stay mine.",
@@ -2452,15 +2452,15 @@
    "party": [
     {
      "national": 16,
-     "level": 39
+     "level": 36
     },
     {
      "national": 163,
-     "level": 39
+     "level": 36
     },
     {
      "national": 17,
-     "level": 39
+     "level": 36
     }
    ],
    "intro": "The Pidgey and Hoothoot love the lowland woods. So do I! Battle!",
@@ -2483,15 +2483,15 @@
    "party": [
     {
      "national": 214,
-     "level": 41
+     "level": 40
     },
     {
      "national": 217,
-     "level": 42
+     "level": 41
     },
     {
      "national": 241,
-     "level": 41
+     "level": 40
     }
    ],
    "intro": "You're on the road to the Ranch, and I'm going to win. Ready?",
@@ -2518,11 +2518,11 @@
    "party": [
     {
      "national": 75,
-     "level": 39
+     "level": 36
     },
     {
      "national": 67,
-     "level": 39
+     "level": 36
     }
    ],
    "intro": "That gorge wind has been in my ears all morning. Battle me, I need the noise!",
@@ -2550,11 +2550,11 @@
    "party": [
     {
      "national": 180,
-     "level": 38
+     "level": 34
     },
     {
      "national": 77,
-     "level": 38
+     "level": 34
     }
    ],
    "intro": "My Flaaffy's wool crackles in the cold. Want to feel? Battle first!",
@@ -2578,11 +2578,11 @@
    "party": [
     {
      "national": 28,
-     "level": 39
+     "level": 36
     },
     {
      "national": 20,
-     "level": 38
+     "level": 34
     }
    ],
    "intro": "I ran all the way from the gorge! My legs are done but my Pokémon aren't!",
@@ -2610,11 +2610,11 @@
    "party": [
     {
      "national": 188,
-     "level": 38
+     "level": 34
     },
     {
      "national": 192,
-     "level": 39
+     "level": 36
     }
    ],
    "intro": "These flowers only open for people in a good mood. Are you in one? Battle me and find out!",
@@ -2638,11 +2638,11 @@
    "party": [
     {
      "national": 20,
-     "level": 38
+     "level": 34
     },
     {
      "national": 22,
-     "level": 39
+     "level": 36
     }
    ],
    "intro": "A Spearow stole my sandwich and I've been angry ever since! Battle!",
@@ -2670,11 +2670,11 @@
    "party": [
     {
      "national": 67,
-     "level": 40
+     "level": 38
     },
     {
      "national": 57,
-     "level": 40
+     "level": 38
     }
    ],
    "intro": "Strength starts in the legs. Come up this hill, then we'll talk about yours.",
@@ -2702,11 +2702,11 @@
    "party": [
     {
      "national": 123,
-     "level": 39
+     "level": 36
     },
     {
      "national": 127,
-     "level": 39
+     "level": 36
     }
    ],
    "intro": "I got a Pinsir out of this hedge! I'm never going home!",
@@ -2730,11 +2730,11 @@
    "party": [
     {
      "national": 210,
-     "level": 39
+     "level": 36
     },
     {
      "national": 35,
-     "level": 38
+     "level": 34
     }
    ],
    "intro": "Do you think my Granbull is scary? Everyone says it isn't. Prove them wrong!",
@@ -2762,11 +2762,11 @@
    "party": [
     {
      "national": 164,
-     "level": 38
+     "level": 34
     },
     {
      "national": 182,
-     "level": 39
+     "level": 36
     }
    ],
    "intro": "I've been waiting for someone to walk by all morning. You'll do!",
@@ -2794,11 +2794,11 @@
    "party": [
     {
      "national": 126,
-     "level": 40
+     "level": 38
     },
     {
      "national": 38,
-     "level": 40
+     "level": 38
     }
    ],
    "intro": "Cold? On the Dell road? Don't make me laugh. My Magmar is warming up!",

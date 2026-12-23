@@ -1786,11 +1786,11 @@
    "party": [
     {
      "national": 327,
-     "level": 32
+     "level": 22
     },
     {
      "national": 218,
-     "level": 33
+     "level": 24
     }
    ],
    "intro": "Ugh, the ash is on everything! My lunch, my hat, my Spinda! Battle me before it gets me too!",
@@ -1812,11 +1812,11 @@
    "party": [
     {
      "national": 28,
-     "level": 33
+     "level": 24
     },
     {
      "national": 227,
-     "level": 34
+     "level": 25
     }
    ],
    "intro": "Have you been to the glass workshop? No? Battle first, then go!",
@@ -1838,15 +1838,15 @@
    "party": [
     {
      "national": 66,
-     "level": 34
+     "level": 25
     },
     {
      "national": 322,
-     "level": 34
+     "level": 25
     },
     {
      "national": 74,
-     "level": 35
+     "level": 27
     }
    ],
    "intro": "The cable car's down, so we're walking! You too? Then let's battle on the way!",
@@ -1868,11 +1868,11 @@
    "party": [
     {
      "national": 183,
-     "level": 34
+     "level": 25
     },
     {
      "national": 322,
-     "level": 35
+     "level": 27
     }
    ],
    "intro": "Hey! My Marill's had a soak and my Numel's had a sand bath. We're all warmed up. Battle!",
@@ -1894,11 +1894,11 @@
    "party": [
     {
      "national": 66,
-     "level": 35
+     "level": 27
     },
     {
      "national": 67,
-     "level": 36
+     "level": 28
     }
    ],
    "intro": "Climbing too? Good! Fight me, and we'll both get stronger. Hyah!",
@@ -1920,15 +1920,15 @@
    "party": [
     {
      "national": 325,
-     "level": 36
+     "level": 28
     },
     {
      "national": 322,
-     "level": 36
+     "level": 28
     },
     {
      "national": 326,
-     "level": 37
+     "level": 29
     }
    ],
    "intro": "[sweat] Halfway up and I'm already soaked. A battle will cool me down, right? Right?",
@@ -1959,11 +1959,11 @@
    "party": [
     {
      "national": 322,
-     "level": 37
+     "level": 29
     },
     {
      "national": 218,
-     "level": 37
+     "level": 29
     }
    ],
    "intro": "[angry] Hey! What do you think you're doing up here? Team Magma's business is none of yours!",
@@ -1995,11 +1995,11 @@
    "party": [
     {
      "national": 323,
-     "level": 38
+     "level": 31
     },
     {
      "national": 324,
-     "level": 37
+     "level": 29
     }
    ],
    "intro": "Not one step closer to the drill! It's nearly at the lava!",
@@ -2031,15 +2031,15 @@
    "party": [
     {
      "national": 323,
-     "level": 39
+     "level": 32
     },
     {
      "national": 219,
-     "level": 38
+     "level": 31
     },
     {
      "national": 324,
-     "level": 40
+     "level": 33
     }
    ],
    "intro": "[angry] Hoo-hah! You climbed all the way up here to get in Team Magma's way? This meteorite will wake Mt. Chimney, and the land will grow!",
@@ -2062,15 +2062,15 @@
    "party": [
     {
      "national": 343,
-     "level": 35
+     "level": 27
     },
     {
      "national": 27,
-     "level": 36
+     "level": 28
     },
     {
      "national": 344,
-     "level": 37
+     "level": 29
     }
    ],
    "intro": "My Baltoy keep spinning toward the ruins. They know something. Do you know something?",
@@ -2092,11 +2092,11 @@
    "party": [
     {
      "national": 333,
-     "level": 36
+     "level": 28
     },
     {
      "national": 334,
-     "level": 37
+     "level": 29
     }
    ],
    "intro": "See my Swablu up on the pillars? Fight us from down there, if you can!",
@@ -2118,15 +2118,15 @@
    "party": [
     {
      "national": 178,
-     "level": 37
+     "level": 29
     },
     {
      "national": 286,
-     "level": 37
+     "level": 29
     },
     {
      "national": 334,
-     "level": 37
+     "level": 29
     }
    ],
    "intro": "[!] A spectator! Step closer. Watch the hollow, not my hands. Somewhere under here is a wish, and I mean to have it!",
@@ -2149,15 +2149,15 @@
    "party": [
     {
      "national": 304,
-     "level": 38
+     "level": 31
     },
     {
      "national": 305,
-     "level": 39
+     "level": 32
     },
     {
      "national": 208,
-     "level": 39
+     "level": 32
     }
    ],
    "intro": "[angry] You here for that Torkoal? It's soft and slow and it doesn't belong in this valley! Ask my Steelix!",
@@ -2180,15 +2180,15 @@
    "party": [
     {
      "national": 82,
-     "level": 39
+     "level": 32
     },
     {
      "national": 227,
-     "level": 40
+     "level": 33
     },
     {
      "national": 232,
-     "level": 40
+     "level": 33
     }
    ],
    "intro": "[angry] The Togepi will choose me, and the Mirage Kingdom will kneel. Stand aside, child, or be marched aside!",
@@ -2211,11 +2211,11 @@
    "party": [
     {
      "national": 322,
-     "level": 33
+     "level": 24
     },
     {
      "national": 66,
-     "level": 34
+     "level": 25
     }
    ],
    "intro": "I had a picnic with a Numel and it ate my blanket! Battle me while I find a new one!",
@@ -2237,11 +2237,11 @@
    "party": [
     {
      "national": 66,
-     "level": 34
+     "level": 25
     },
     {
      "national": 322,
-     "level": 35
+     "level": 27
     }
    ],
    "intro": "Lavaridge's springs are just down there. I'm not going in until I've battled someone!",
@@ -2263,11 +2263,11 @@
    "party": [
     {
      "national": 27,
-     "level": 34
+     "level": 25
     },
     {
      "national": 343,
-     "level": 35
+     "level": 27
     }
    ],
    "intro": "I'm camping on Route 111 till I find the Mirage Tower. Want to battle while I wait?",
@@ -2289,11 +2289,11 @@
    "party": [
     {
      "national": 75,
-     "level": 36
+     "level": 28
     },
     {
      "national": 28,
-     "level": 36
+     "level": 28
     }
    ],
    "intro": "The Valley of Steel's that way. Steelix live down there. Battle me first, it's safer.",
@@ -2315,11 +2315,11 @@
    "party": [
     {
      "national": 66,
-     "level": 35
+     "level": 27
     },
     {
      "national": 67,
-     "level": 36
+     "level": 28
     }
    ],
    "intro": "I run the Jagged Pass every morning! Up, down, and up again. Ready?",
@@ -2341,11 +2341,11 @@
    "party": [
     {
      "national": 327,
-     "level": 34
+     "level": 25
     },
     {
      "national": 218,
-     "level": 35
+     "level": 27
     }
    ],
    "intro": "You didn't see me under the ash, did you? Nobody does! Ninja!",

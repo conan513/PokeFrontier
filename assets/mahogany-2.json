@@ -2524,11 +2524,11 @@
    "party": [
     {
      "national": 216,
-     "level": 34
+     "level": 27
     },
     {
      "national": 75,
-     "level": 35
+     "level": 29
     }
    ],
    "intro": "The notch is my spot. I've been waiting all day for someone with nothing better to do.",
@@ -2551,15 +2551,15 @@
    "party": [
     {
      "national": 16,
-     "level": 34
+     "level": 27
     },
     {
      "national": 163,
-     "level": 35
+     "level": 29
     },
     {
      "national": 161,
-     "level": 35
+     "level": 29
     }
    ],
    "intro": "My birds need the exercise. You are the exercise.",
@@ -2582,11 +2582,11 @@
    "party": [
     {
      "national": 190,
-     "level": 35
+     "level": 29
     },
     {
      "national": 165,
-     "level": 35
+     "level": 29
     }
    ],
    "intro": "Eggseter is down the fork. You will not get past me without a battle.",
@@ -2609,15 +2609,15 @@
    "party": [
     {
      "national": 183,
-     "level": 35
+     "level": 29
     },
     {
      "national": 194,
-     "level": 35
+     "level": 29
     },
     {
      "national": 163,
-     "level": 36
+     "level": 31
     }
    ],
    "intro": "I came up here to camp, and the gully ate my tent. Battle!",
@@ -2640,15 +2640,15 @@
    "party": [
     {
      "national": 179,
-     "level": 35
+     "level": 29
     },
     {
      "national": 183,
-     "level": 36
+     "level": 31
     },
     {
      "national": 216,
-     "level": 36
+     "level": 31
     }
    ],
    "intro": "A picnic needs three things: sandwiches, sunshine and a battle!",
@@ -2671,15 +2671,15 @@
    "party": [
     {
      "national": 194,
-     "level": 36
+     "level": 31
     },
     {
      "national": 223,
-     "level": 36
+     "level": 31
     },
     {
      "national": 183,
-     "level": 37
+     "level": 33
     }
    ],
    "intro": "Fish are for eating, and you look like a good catch.",
@@ -2702,15 +2702,15 @@
    "party": [
     {
      "national": 220,
-     "level": 36
+     "level": 31
     },
     {
      "national": 203,
-     "level": 36
+     "level": 31
     },
     {
      "national": 215,
-     "level": 38
+     "level": 34
     }
    ],
    "intro": "The ice ridge is open. Want to see why they call it the Ice Path?",
@@ -2733,11 +2733,11 @@
    "party": [
     {
      "national": 19,
-     "level": 36
+     "level": 31
     },
     {
      "national": 21,
-     "level": 36
+     "level": 31
     }
    ],
    "intro": "My Rattata is in the top percentile, and I am in the top percentile of Rattata owners. Battle!",
@@ -2760,11 +2760,11 @@
    "party": [
     {
      "national": 79,
-     "level": 34
+     "level": 27
     },
     {
      "national": 72,
-     "level": 36
+     "level": 31
     }
    ],
    "intro": "The dell is quiet. Stay quiet, or I will assume you are a Pokemon thief.",
@@ -2787,15 +2787,15 @@
    "party": [
     {
      "national": 66,
-     "level": 37
+     "level": 33
     },
     {
      "national": 74,
-     "level": 37
+     "level": 33
     },
     {
      "national": 246,
-     "level": 39
+     "level": 36
     }
    ],
    "intro": "The falls are the best view in Johto. You can have it if you beat me.",
@@ -2818,15 +2818,15 @@
    "party": [
     {
      "national": 10,
-     "level": 34
+     "level": 27
     },
     {
      "national": 13,
-     "level": 34
+     "level": 27
     },
     {
      "national": 167,
-     "level": 35
+     "level": 29
     }
    ],
    "intro": "Lake bugs are the best bugs. Battle me!",
@@ -2849,15 +2849,15 @@
    "party": [
     {
      "national": 216,
-     "level": 35
+     "level": 29
     },
     {
      "national": 163,
-     "level": 35
+     "level": 29
     },
     {
      "national": 41,
-     "level": 36
+     "level": 31
     }
    ],
    "intro": "The valley is wide and full of mountain spirits. I defend it.",
@@ -2880,15 +2880,15 @@
    "party": [
     {
      "national": 43,
-     "level": 35
+     "level": 29
     },
     {
      "national": 191,
-     "level": 35
+     "level": 29
     },
     {
      "national": 163,
-     "level": 36
+     "level": 31
     }
    ],
    "intro": "The flowers in Maroon grow fast. So do my Pokemon.",
@@ -2915,15 +2915,15 @@
    "party": [
     {
      "national": 74,
-     "level": 35
+     "level": 29
     },
     {
      "national": 95,
-     "level": 36
+     "level": 31
     },
     {
      "national": 66,
-     "level": 36
+     "level": 31
     }
    ],
    "intro": "I came down off the mountain for a rest, and now I'm bored. Battle!",
@@ -2946,15 +2946,15 @@
    "party": [
     {
      "national": 162,
-     "level": 34
+     "level": 27
     },
     {
      "national": 209,
-     "level": 35
+     "level": 29
     },
     {
      "national": 216,
-     "level": 35
+     "level": 29
     }
    ],
    "intro": "My Furret can run this road in a minute flat. Can yours?",
@@ -2981,15 +2981,15 @@
    "party": [
     {
      "national": 166,
-     "level": 34
+     "level": 27
     },
     {
      "national": 168,
-     "level": 35
+     "level": 29
     },
     {
      "national": 204,
-     "level": 35
+     "level": 29
     }
    ],
    "intro": "I found a Pineco on that tree and it won't let go! Battle me!",
@@ -3012,11 +3012,11 @@
    "party": [
     {
      "national": 27,
-     "level": 35
+     "level": 29
     },
     {
      "national": 111,
-     "level": 36
+     "level": 31
     }
    ],
    "intro": "I'm camping up the hill tonight. First I need a battle to warm up.",
@@ -3043,15 +3043,15 @@
    "party": [
     {
      "national": 17,
-     "level": 34
+     "level": 27
     },
     {
      "national": 22,
-     "level": 35
+     "level": 29
     },
     {
      "national": 227,
-     "level": 36
+     "level": 31
     }
    ],
    "intro": "Look up. They're circling you.",
@@ -3074,15 +3074,15 @@
    "party": [
     {
      "national": 75,
-     "level": 36
+     "level": 31
     },
     {
      "national": 67,
-     "level": 37
+     "level": 33
     },
     {
      "national": 95,
-     "level": 37
+     "level": 33
     }
    ],
    "intro": "A good road needs a good rock to stand on. You're in my way.",
@@ -3109,11 +3109,11 @@
    "party": [
     {
      "national": 188,
-     "level": 35
+     "level": 29
     },
     {
      "national": 241,
-     "level": 36
+     "level": 31
     }
    ],
    "intro": "The grass is lovely here and so is my Miltank. Fancy a battle?",
@@ -3136,15 +3136,15 @@
    "party": [
     {
      "national": 61,
-     "level": 36
+     "level": 31
     },
     {
      "national": 195,
-     "level": 37
+     "level": 33
     },
     {
      "national": 129,
-     "level": 35
+     "level": 29
     }
    ],
    "intro": "Nothing's biting and I'm cross. Take it out on me!",

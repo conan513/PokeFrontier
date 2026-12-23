@@ -2594,15 +2594,15 @@
    "party": [
     {
      "national": 98,
-     "level": 34
+     "level": 27
     },
     {
      "national": 116,
-     "level": 34
+     "level": 27
     },
     {
      "national": 72,
-     "level": 35
+     "level": 29
     }
    ],
    "intro": "The harbour is mine, and so are the fish in it! Show me you can keep up!",
@@ -2625,15 +2625,15 @@
    "party": [
     {
      "national": 74,
-     "level": 35
+     "level": 29
     },
     {
      "national": 66,
-     "level": 35
+     "level": 29
     },
     {
      "national": 215,
-     "level": 36
+     "level": 31
     }
    ],
    "intro": "The rocks up here are my training ground. Come and see how solid they are!",
@@ -2656,15 +2656,15 @@
    "party": [
     {
      "national": 128,
-     "level": 37
+     "level": 33
     },
     {
      "national": 203,
-     "level": 37
+     "level": 33
     },
     {
      "national": 234,
-     "level": 37
+     "level": 33
     }
    ],
    "intro": "I camped out in the grass all night for a Tauros. Now I get to battle you instead!",
@@ -2687,15 +2687,15 @@
    "party": [
     {
      "national": 120,
-     "level": 36
+     "level": 31
     },
     {
      "national": 72,
-     "level": 36
+     "level": 31
     },
     {
      "national": 278,
-     "level": 36
+     "level": 31
     }
    ],
    "intro": "Ahoy! Nobody sails the whirl without a fight. Battle stations!",
@@ -2718,15 +2718,15 @@
    "party": [
     {
      "national": 217,
-     "level": 38
+     "level": 34
     },
     {
      "national": 37,
-     "level": 36
+     "level": 31
     },
     {
      "national": 20,
-     "level": 36
+     "level": 31
     }
    ],
    "intro": "The boardwalk is my racing track. You want a battle? Fine, race me!",
@@ -2749,15 +2749,15 @@
    "party": [
     {
      "national": 67,
-     "level": 39
+     "level": 36
     },
     {
      "national": 61,
-     "level": 38
+     "level": 34
     },
     {
      "national": 222,
-     "level": 38
+     "level": 34
     }
    ],
    "intro": "The factory noise is the perfect background for a battle. Shall we begin?",
@@ -2780,15 +2780,15 @@
    "party": [
     {
      "national": 167,
-     "level": 35
+     "level": 29
     },
     {
      "national": 165,
-     "level": 35
+     "level": 29
     },
     {
      "national": 46,
-     "level": 35
+     "level": 29
     }
    ],
    "intro": "The lagoon road's crawling with bugs in autumn, and I've caught every one!",
@@ -2815,15 +2815,15 @@
    "party": [
     {
      "national": 72,
-     "level": 34
+     "level": 27
     },
     {
      "national": 90,
-     "level": 34
+     "level": 27
     },
     {
      "national": 119,
-     "level": 35
+     "level": 29
     }
    ],
    "intro": "The boardwalk is quiet, and so are the fish. Maybe a battle will wake them up!",
@@ -2850,15 +2850,15 @@
    "party": [
     {
      "national": 67,
-     "level": 36
+     "level": 31
     },
     {
      "national": 278,
-     "level": 35
+     "level": 29
     },
     {
      "national": 99,
-     "level": 36
+     "level": 31
     }
    ],
    "intro": "Eyes up! I haven't had a proper shipmate in weeks.",
@@ -2885,15 +2885,15 @@
    "party": [
     {
      "national": 118,
-     "level": 33
+     "level": 26
     },
     {
      "national": 120,
-     "level": 34
+     "level": 27
     },
     {
      "national": 54,
-     "level": 34
+     "level": 27
     }
    ],
    "intro": "My tube floats and my team floats. Let's see if yours does!",
@@ -2920,15 +2920,15 @@
    "party": [
     {
      "national": 67,
-     "level": 37
+     "level": 33
     },
     {
      "national": 107,
-     "level": 37
+     "level": 33
     },
     {
      "national": 57,
-     "level": 38
+     "level": 34
     }
    ],
    "intro": "I have trained on the Whirl rocks since before I could swim. Let me test your spirit!",
@@ -2955,15 +2955,15 @@
    "party": [
     {
      "national": 117,
-     "level": 38
+     "level": 34
     },
     {
      "national": 171,
-     "level": 38
+     "level": 34
     },
     {
      "national": 195,
-     "level": 38
+     "level": 34
     }
    ],
    "intro": "The islands are lonely, so a challenger is a gift. Come on!",
@@ -2990,15 +2990,15 @@
    "party": [
     {
      "national": 183,
-     "level": 34
+     "level": 27
     },
     {
      "national": 222,
-     "level": 34
+     "level": 27
     },
     {
      "national": 194,
-     "level": 35
+     "level": 29
     }
    ],
    "intro": "Are you lost? You look lost. Battle me, then you'll know where you stand!",
@@ -3025,15 +3025,15 @@
    "party": [
     {
      "national": 75,
-     "level": 36
+     "level": 31
     },
     {
      "national": 95,
-     "level": 36
+     "level": 31
     },
     {
      "national": 111,
-     "level": 37
+     "level": 33
     }
    ],
    "intro": "I walked all the way over just to find a rock to sit on, and now there's a trainer on it. Fight!",
@@ -3060,15 +3060,15 @@
    "party": [
     {
      "national": 119,
-     "level": 37
+     "level": 33
     },
     {
      "national": 61,
-     "level": 37
+     "level": 33
     },
     {
      "national": 121,
-     "level": 38
+     "level": 34
     }
    ],
    "intro": "A pretty view and a pretty battle. Don't let me down!",
@@ -3095,15 +3095,15 @@
    "party": [
     {
      "national": 224,
-     "level": 36
+     "level": 31
     },
     {
      "national": 223,
-     "level": 35
+     "level": 29
     },
     {
      "national": 73,
-     "level": 36
+     "level": 31
     }
    ],
    "intro": "Shhh. You'll scare the Octillery. Well, battle me instead.",
@@ -3130,15 +3130,15 @@
    "party": [
     {
      "national": 278,
-     "level": 35
+     "level": 29
     },
     {
      "national": 279,
-     "level": 36
+     "level": 31
     },
     {
      "national": 183,
-     "level": 35
+     "level": 29
     }
    ],
    "intro": "I'm on a picnic and the wind keeps taking my sandwiches. Please battle me instead!",
@@ -3165,15 +3165,15 @@
    "party": [
     {
      "national": 17,
-     "level": 37
+     "level": 33
     },
     {
      "national": 22,
-     "level": 37
+     "level": 33
     },
     {
      "national": 227,
-     "level": 38
+     "level": 34
     }
    ],
    "intro": "The wind here is brutal and the birds love it. Show me your wings!",
@@ -3200,15 +3200,15 @@
    "party": [
     {
      "national": 203,
-     "level": 38
+     "level": 34
     },
     {
      "national": 241,
-     "level": 38
+     "level": 34
     },
     {
      "national": 115,
-     "level": 39
+     "level": 36
     }
    ],
    "intro": "I came for the rare ones, and I found a trainer instead. That's fine too!",

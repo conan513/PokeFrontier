@@ -801,20 +801,20 @@
    "species": [
     {
      "national": 374,
-     "min": 46,
-     "max": 48,
+     "min": 42,
+     "max": 45,
      "rare": 1
     },
     {
      "national": 35,
-     "min": 45,
-     "max": 47,
+     "min": 40,
+     "max": 43,
      "rare": 1
     },
     {
      "national": 337,
-     "min": 46,
-     "max": 48
+     "min": 42,
+     "max": 45
     }
    ]
   },
@@ -825,20 +825,20 @@
    "species": [
     {
      "national": 374,
-     "min": 46,
-     "max": 48,
+     "min": 42,
+     "max": 45,
      "rare": 1
     },
     {
      "national": 35,
-     "min": 45,
-     "max": 47,
+     "min": 40,
+     "max": 43,
      "rare": 1
     },
     {
      "national": 337,
-     "min": 46,
-     "max": 48
+     "min": 42,
+     "max": 45
     }
    ]
   },
@@ -849,20 +849,20 @@
    "species": [
     {
      "national": 374,
-     "min": 46,
-     "max": 48,
+     "min": 42,
+     "max": 45,
      "rare": 1
     },
     {
      "national": 35,
-     "min": 45,
-     "max": 47,
+     "min": 40,
+     "max": 43,
      "rare": 1
     },
     {
      "national": 337,
-     "min": 46,
-     "max": 48
+     "min": 42,
+     "max": 45
     }
    ]
   },
@@ -873,20 +873,20 @@
    "species": [
     {
      "national": 374,
-     "min": 46,
-     "max": 48,
+     "min": 42,
+     "max": 45,
      "rare": 1
     },
     {
      "national": 35,
-     "min": 45,
-     "max": 47,
+     "min": 40,
+     "max": 43,
      "rare": 1
     },
     {
      "national": 337,
-     "min": 46,
-     "max": 48
+     "min": 42,
+     "max": 45
     }
    ]
   },
@@ -897,20 +897,20 @@
    "species": [
     {
      "national": 374,
-     "min": 46,
-     "max": 48,
+     "min": 42,
+     "max": 45,
      "rare": 1
     },
     {
      "national": 35,
-     "min": 45,
-     "max": 47,
+     "min": 40,
+     "max": 43,
      "rare": 1
     },
     {
      "national": 337,
-     "min": 46,
-     "max": 48
+     "min": 42,
+     "max": 45
     }
    ]
   },
@@ -921,20 +921,20 @@
    "species": [
     {
      "national": 374,
-     "min": 46,
-     "max": 48,
+     "min": 42,
+     "max": 45,
      "rare": 1
     },
     {
      "national": 35,
-     "min": 45,
-     "max": 47,
+     "min": 40,
+     "max": 43,
      "rare": 1
     },
     {
      "national": 337,
-     "min": 46,
-     "max": 48
+     "min": 42,
+     "max": 45
     }
    ]
   },
@@ -944,8 +944,8 @@
    "species": [
     {
      "national": 374,
-     "min": 46,
-     "max": 48,
+     "min": 42,
+     "max": 45,
      "rare": 1
     }
    ],
@@ -957,14 +957,14 @@
    "species": [
     {
      "national": 35,
-     "min": 45,
-     "max": 47,
+     "min": 40,
+     "max": 43,
      "rare": 1
     },
     {
      "national": 337,
-     "min": 46,
-     "max": 48
+     "min": 42,
+     "max": 45
     }
    ],
    "at": [18, 38.1]
@@ -1147,24 +1147,24 @@
    "cave": [
     {
      "national": 337,
-     "min": 46,
-     "max": 48
+     "min": 42,
+     "max": 45
     },
     {
      "national": 338,
-     "min": 46,
-     "max": 48
+     "min": 42,
+     "max": 45
     },
     {
      "national": 35,
-     "min": 45,
-     "max": 47,
+     "min": 40,
+     "max": 43,
      "rare": 1
     },
     {
      "national": 42,
-     "min": 46,
-     "max": 48
+     "min": 42,
+     "max": 45
     }
    ]
   }
@@ -1671,20 +1671,20 @@
    "species": [
     {
      "national": 374,
-     "min": 46,
-     "max": 48,
+     "min": 42,
+     "max": 45,
      "rare": 1
     },
     {
      "national": 35,
-     "min": 45,
-     "max": 47,
+     "min": 40,
+     "max": 43,
      "rare": 1
     },
     {
      "national": 337,
-     "min": 46,
-     "max": 48
+     "min": 42,
+     "max": 45
     }
    ]
   },
@@ -1706,20 +1706,20 @@
    "species": [
     {
      "national": 374,
-     "min": 46,
-     "max": 48,
+     "min": 42,
+     "max": 45,
      "rare": 1
     },
     {
      "national": 35,
-     "min": 45,
-     "max": 47,
+     "min": 40,
+     "max": 43,
      "rare": 1
     },
     {
      "national": 337,
-     "min": 46,
-     "max": 48
+     "min": 42,
+     "max": 45
     }
    ]
   },

@@ -1,0 +1,1309 @@
+{
+ "about": "People of the orre-mt-battle region (content/world/orre-mt-battle.json): climbers resting, an attendant, a camp cook and an old climber at the hall on the mountain’s shoulder, a water seller at the foot by the courts; Cipher Peons on the path up to it and on the road below. Format: docs/content/townsfolk.md.",
+ "spots": {
+  "hall-front": [
+   494,
+   652
+  ],
+  "gate-yard": [
+   494,
+   656
+  ],
+  "cook-fire": [
+   504,
+   662
+  ],
+  "path-bend": [
+   482,
+   668
+  ],
+  "lookout": [
+   480,
+   680
+  ],
+  "east-yard": [
+   506,
+   676
+  ],
+  "foot-mid": [
+   422.5,
+   806.5
+  ],
+  "foot-west": [
+   384.5,
+   812.5
+  ],
+  "foot-east": [
+   456.5,
+   812.5
+  ],
+  "foot-south": [
+   440.5,
+   836.5
+  ],
+  "path-mid": [
+   448.5,
+   770.5
+  ]
+ },
+ "people": [
+  {
+   "name": "Camp cook Rusa",
+   "id": "mt-battle-cook-rusa",
+   "look": "woman-apron",
+   "home": "hall-front",
+   "day": [
+    {
+     "at": 5,
+     "to": "cook-fire",
+     "roam": 2
+    },
+    {
+     "at": 14,
+     "to": "east-yard",
+     "roam": 3
+    },
+    {
+     "at": 17,
+     "to": "cook-fire",
+     "roam": 2
+    },
+    {
+     "at": 22,
+     "to": "home",
+     "in": true
+    }
+   ],
+   "talk": [
+    "Every climber who comes down off that mountain wants soup. Every one. Hot, and now.",
+    "[sweat] My fire won’t stay lit in this wind. I’ve burnt through a week of wood in three days.",
+    "They say there are Numel on the slopes round here, warm as a stove all the way through. Wouldn’t that be something."
+   ],
+   "say": [
+    "Soup’s nearly on!",
+    "Blasted wind…"
+   ],
+   "emotes": [
+    "sweat",
+    "happy"
+   ]
+  },
+  {
+   "name": "Climber Bram",
+   "id": "mt-battle-climber-bram",
+   "look": "hiker",
+   "home": "hall-front",
+   "day": [
+    {
+     "at": 6,
+     "to": "lookout",
+     "roam": 2
+    },
+    {
+     "at": 12,
+     "to": "path-bend",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "lookout",
+     "roam": 2
+    },
+    {
+     "at": 21,
+     "to": "home",
+     "in": true
+    }
+   ],
+   "talk": [
+    "Something flashes over the ridge round noon. Metal, catching the sun. I’ve seen it three days running.",
+    "[?] A bird made of steel, the old climbers say. Skarmory. I won’t believe it till somebody else sees one too.",
+    "[...] Cipher’s people stand on the path up here and watch who comes down. They never climb themselves."
+   ],
+   "say": [
+    "Look up!",
+    "Hm, the ridge…"
+   ],
+   "emotes": [
+    "question",
+    "silence"
+   ]
+  },
+  {
+   "name": "Attendant Pim",
+   "id": "mt-battle-attendant-pim",
+   "look": "woman-blue-outfit",
+   "home": "hall-front",
+   "day": [
+    {
+     "at": 7,
+     "to": "gate-yard",
+     "roam": 2
+    },
+    {
+     "at": 12,
+     "to": "hall-front",
+     "roam": 3
+    },
+    {
+     "at": 20,
+     "to": "home",
+     "in": true
+    }
+   ],
+   "talk": [
+    "[happy] Heading up? Sign in with the receptionist inside. The gate behind her desk is the way onto the climb.",
+    "Every battle up there is two Pokémon a side. Bring a pair that get along."
+   ],
+   "say": [
+    "Climbers this way!",
+    "Good luck up there!"
+   ],
+   "emotes": [
+    "happy",
+    "idea"
+   ]
+  },
+  {
+   "name": "Challenger Dario",
+   "id": "mt-battle-challenger-dario",
+   "look": "young-man",
+   "home": "hall-front",
+   "day": [
+    {
+     "at": 8,
+     "to": "lookout",
+     "roam": 2
+    },
+    {
+     "at": 12,
+     "to": "foot-east",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "path-bend",
+     "roam": 2
+    },
+    {
+     "at": 21,
+     "to": "home",
+     "in": true
+    }
+   ],
+   "talk": [
+    "[sweat] I lost to the fourth trainer of the first area, so they sent me back to the first. Again.",
+    "There’s no healing inside an area. The rest stops between them have a nurse, and I’ve never been so glad to see anyone."
+   ],
+   "say": [
+    "One more go…",
+    "Ugh, my Pokémon…"
+   ],
+   "emotes": [
+    "sweat",
+    "silence"
+   ]
+  },
+  {
+   "name": "Challenger Mina",
+   "id": "mt-battle-challenger-mina",
+   "look": "woman-grey-orange",
+   "home": "hall-front",
+   "day": [
+    {
+     "at": 9,
+     "to": "east-yard",
+     "roam": 2
+    },
+    {
+     "at": 13,
+     "to": "foot-mid",
+     "roam": 3
+    },
+    {
+     "at": 17,
+     "to": "east-yard",
+     "roam": 2
+    },
+    {
+     "at": 21,
+     "to": "home",
+     "in": true
+    }
+   ],
+   "talk": [
+    "[happy] I beat an area captain today! The tenth trainer of each area hands over a prize the first time you beat them.",
+    "[question] Climbing alone? Then you field both Pokémon yourself. I’d bring one that hits the whole other side at once."
+   ],
+   "say": [
+    "Captain down!",
+    "Next area!"
+   ],
+   "emotes": [
+    "happy",
+    "question"
+   ]
+  },
+  {
+   "name": "Water seller Hobb",
+   "id": "mt-battle-vendor-hobb",
+   "look": "backpacker",
+   "home": "hall-front",
+   "day": [
+    {
+     "at": 6,
+     "to": "foot-south",
+     "roam": 3
+    },
+    {
+     "at": 11,
+     "to": "foot-west",
+     "roam": 3
+    },
+    {
+     "at": 16,
+     "to": "foot-south",
+     "roam": 3
+    },
+    {
+     "at": 20,
+     "to": "home",
+     "in": true
+    }
+   ],
+   "talk": [
+    "[happy] I carried spring water up from Phenac. The trader at the foot of the mountain pays more for it than any town.",
+    "Climbers come down thirsty and bruised. Water, honey, herbs and medicine are what sell at this mountain."
+   ],
+   "say": [
+    "Water here!",
+    "Phew, heavy…"
+   ],
+   "emotes": [
+    "happy",
+    "sweat"
+   ]
+  },
+  {
+   "name": "Old Ferris",
+   "id": "mt-battle-elder-ferris",
+   "look": "elder-cane",
+   "home": "hall-front",
+   "day": [
+    {
+     "at": 9,
+     "to": "hall-front",
+     "roam": 2
+    },
+    {
+     "at": 15,
+     "to": "lookout",
+     "roam": 1
+    },
+    {
+     "at": 19,
+     "to": "home",
+     "in": true
+    }
+   ],
+   "talk": [
+    "[...] There’s one trainer waiting in the crater at the very top, they say. I never got past the clouds.",
+    "Sit a while. From here you can watch the climbers come down and guess who won by how they walk."
+   ],
+   "say": [
+    "Hm.",
+    "Up they go."
+   ],
+   "emotes": [
+    "silence",
+    "happy"
+   ]
+  }
+ ],
+ "trainers": [
+  {
+   "class": "Cipher Peon",
+   "name": "Ober",
+   "look": "man-dark-suit",
+   "tint": 0,
+   "at": [
+    476.5,
+    740.5
+   ],
+   "face": "s",
+   "range": 3,
+   "music": "boy",
+   "field": 2,
+   "party": [
+    {
+     "national": 67,
+     "level": 47
+    },
+    {
+     "national": 217,
+     "level": 48,
+     "shadow": true
+    }
+   ],
+   "intro": "Climbing Mt. Battle? Cipher wants to see who’s strong enough.",
+   "lose": "Strong enough. I’ll pass that on.",
+   "after": [
+    "A hundred trainers up there, and every one of them worth a look."
+   ],
+   "id": "orre-mt-battle.cipher.ober"
+  },
+  {
+   "class": "Cipher Peon",
+   "name": "Linz",
+   "look": "woman-dark-dress",
+   "tint": 0,
+   "at": [
+    465.5,
+    718.5
+   ],
+   "face": "e",
+   "range": 3,
+   "music": "girl",
+   "field": 2,
+   "party": [
+    {
+     "national": 82,
+     "level": 47
+    },
+    {
+     "national": 193,
+     "level": 48,
+     "shadow": true
+    }
+   ],
+   "intro": "Halfway up, and nowhere to run. Battle!",
+   "lose": "Go on, then. Climb.",
+   "after": [
+    "The view from the top is wasted on most of you."
+   ],
+   "id": "orre-mt-battle.cipher.linz"
+  },
+  {
+   "class": "Cipher Peon",
+   "name": "Hask",
+   "look": "man-dark-suit",
+   "tint": 0,
+   "at": [
+    389.5,
+    835.5
+   ],
+   "face": "e",
+   "range": 4,
+   "music": "boy",
+   "field": 2,
+   "party": [
+    {
+     "national": 229,
+     "level": 48
+    },
+    {
+     "national": 190,
+     "level": 48,
+     "shadow": true
+    },
+    {
+     "national": 42,
+     "level": 47
+    }
+   ],
+   "intro": "On your way to the mountain? Not past me, you’re not.",
+   "lose": "Tch. Pass, then.",
+   "after": [
+    "Trainers come to Mt. Battle from all over Orre. We like to know who they are."
+   ],
+   "id": "orre-mt-battle.cipher.hask"
+  },
+  {
+   "class": "Snagem Grunts",
+   "name": "Ash and Cato",
+   "look": "man-orange-jacket",
+   "partner": "man-suit-blond",
+   "tint": 0,
+   "at": [
+    56,
+    851.5
+   ],
+   "face": "s",
+   "range": 4,
+   "music": "boy",
+   "field": 2,
+   "weekly": true,
+   "patrol": true,
+   "party": [
+    {
+     "national": 335,
+     "level": 44
+    },
+    {
+     "national": 297,
+     "level": 46
+    },
+    {
+     "national": 275,
+     "level": 43
+    },
+    {
+     "national": 42,
+     "level": 45
+    }
+   ],
+   "intro": "Nobody walks the canyon without paying the toll.",
+   "lose": "The boss is not going to like this.",
+   "after": [
+    "This stretch is ours. Walk it again and we will be waiting."
+   ],
+   "day": [
+    {
+     "at": 0,
+     "to": [
+      295.5,
+      843
+     ],
+     "roam": 2
+    },
+    {
+     "at": 0.5,
+     "to": [
+      375,
+      836
+     ],
+     "roam": 2
+    },
+    {
+     "at": 1,
+     "to": [
+      295.5,
+      843
+     ],
+     "roam": 2
+    },
+    {
+     "at": 1.5,
+     "to": [
+      215.5,
+      849.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 2,
+     "to": [
+      136,
+      848.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 2.5,
+     "to": [
+      56,
+      851.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 3,
+     "to": [
+      136,
+      848.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 3.5,
+     "to": [
+      215.5,
+      849.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 4,
+     "to": [
+      295.5,
+      843
+     ],
+     "roam": 2
+    },
+    {
+     "at": 4.5,
+     "to": [
+      375,
+      836
+     ],
+     "roam": 2
+    },
+    {
+     "at": 5,
+     "to": [
+      295.5,
+      843
+     ],
+     "roam": 2
+    },
+    {
+     "at": 5.5,
+     "to": [
+      215.5,
+      849.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 6,
+     "to": [
+      136,
+      848.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 6.5,
+     "to": [
+      56,
+      851.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 7,
+     "to": [
+      136,
+      848.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 7.5,
+     "to": [
+      215.5,
+      849.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 8,
+     "to": [
+      295.5,
+      843
+     ],
+     "roam": 2
+    },
+    {
+     "at": 8.5,
+     "to": [
+      375,
+      836
+     ],
+     "roam": 2
+    },
+    {
+     "at": 9,
+     "to": [
+      295.5,
+      843
+     ],
+     "roam": 2
+    },
+    {
+     "at": 9.5,
+     "to": [
+      215.5,
+      849.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 10,
+     "to": [
+      136,
+      848.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 10.5,
+     "to": [
+      56,
+      851.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 11,
+     "to": [
+      136,
+      848.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 11.5,
+     "to": [
+      215.5,
+      849.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 12,
+     "to": [
+      295.5,
+      843
+     ],
+     "roam": 2
+    },
+    {
+     "at": 12.5,
+     "to": [
+      375,
+      836
+     ],
+     "roam": 2
+    },
+    {
+     "at": 13,
+     "to": [
+      295.5,
+      843
+     ],
+     "roam": 2
+    },
+    {
+     "at": 13.5,
+     "to": [
+      215.5,
+      849.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 14,
+     "to": [
+      136,
+      848.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 14.5,
+     "to": [
+      56,
+      851.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 15,
+     "to": [
+      136,
+      848.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 15.5,
+     "to": [
+      215.5,
+      849.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 16,
+     "to": [
+      295.5,
+      843
+     ],
+     "roam": 2
+    },
+    {
+     "at": 16.5,
+     "to": [
+      375,
+      836
+     ],
+     "roam": 2
+    },
+    {
+     "at": 17,
+     "to": [
+      295.5,
+      843
+     ],
+     "roam": 2
+    },
+    {
+     "at": 17.5,
+     "to": [
+      215.5,
+      849.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 18,
+     "to": [
+      136,
+      848.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 18.5,
+     "to": [
+      56,
+      851.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 19,
+     "to": [
+      136,
+      848.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 19.5,
+     "to": [
+      215.5,
+      849.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 20,
+     "to": [
+      295.5,
+      843
+     ],
+     "roam": 2
+    },
+    {
+     "at": 20.5,
+     "to": [
+      375,
+      836
+     ],
+     "roam": 2
+    },
+    {
+     "at": 21,
+     "to": [
+      295.5,
+      843
+     ],
+     "roam": 2
+    },
+    {
+     "at": 21.5,
+     "to": [
+      215.5,
+      849.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 22,
+     "to": [
+      136,
+      848.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 22.5,
+     "to": [
+      56,
+      851.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 23,
+     "to": [
+      136,
+      848.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 23.5,
+     "to": [
+      215.5,
+      849.5
+     ],
+     "roam": 2
+    }
+   ],
+   "id": "orre-mt-battle.patrol.0"
+  },
+  {
+   "class": "Cipher Peons",
+   "name": "Kade and Dace",
+   "look": "man-dark-suit",
+   "partner": "woman-dark-dress",
+   "tint": 0,
+   "at": [
+    422,
+    832
+   ],
+   "face": "s",
+   "range": 4,
+   "music": "boy",
+   "field": 2,
+   "weekly": true,
+   "patrol": true,
+   "party": [
+    {
+     "national": 110,
+     "level": 44
+    },
+    {
+     "national": 180,
+     "level": 46,
+     "shadow": true
+    },
+    {
+     "national": 262,
+     "level": 43
+    },
+    {
+     "national": 193,
+     "level": 45,
+     "shadow": true
+    }
+   ],
+   "intro": "Two of us, and nobody to help you. Shall we?",
+   "lose": "Report it to the admin. Go!",
+   "after": [
+    "We walk this road every day. You will meet us again, and next time we will not be alone."
+   ],
+   "day": [
+    {
+     "at": 0,
+     "to": [
+      572,
+      887.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 0.5,
+     "to": [
+      636.5,
+      934.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 1,
+     "to": [
+      694,
+      990
+     ],
+     "roam": 2
+    },
+    {
+     "at": 1.5,
+     "to": [
+      636.5,
+      934.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 2,
+     "to": [
+      572,
+      887.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 2.5,
+     "to": [
+      498,
+      856
+     ],
+     "roam": 2
+    },
+    {
+     "at": 3,
+     "to": [
+      422,
+      832
+     ],
+     "roam": 2
+    },
+    {
+     "at": 3.5,
+     "to": [
+      498,
+      856
+     ],
+     "roam": 2
+    },
+    {
+     "at": 4,
+     "to": [
+      572,
+      887.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 4.5,
+     "to": [
+      636.5,
+      934.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 5,
+     "to": [
+      694,
+      990
+     ],
+     "roam": 2
+    },
+    {
+     "at": 5.5,
+     "to": [
+      636.5,
+      934.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 6,
+     "to": [
+      572,
+      887.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 6.5,
+     "to": [
+      498,
+      856
+     ],
+     "roam": 2
+    },
+    {
+     "at": 7,
+     "to": [
+      422,
+      832
+     ],
+     "roam": 2
+    },
+    {
+     "at": 7.5,
+     "to": [
+      498,
+      856
+     ],
+     "roam": 2
+    },
+    {
+     "at": 8,
+     "to": [
+      572,
+      887.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 8.5,
+     "to": [
+      636.5,
+      934.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 9,
+     "to": [
+      694,
+      990
+     ],
+     "roam": 2
+    },
+    {
+     "at": 9.5,
+     "to": [
+      636.5,
+      934.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 10,
+     "to": [
+      572,
+      887.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 10.5,
+     "to": [
+      498,
+      856
+     ],
+     "roam": 2
+    },
+    {
+     "at": 11,
+     "to": [
+      422,
+      832
+     ],
+     "roam": 2
+    },
+    {
+     "at": 11.5,
+     "to": [
+      498,
+      856
+     ],
+     "roam": 2
+    },
+    {
+     "at": 12,
+     "to": [
+      572,
+      887.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 12.5,
+     "to": [
+      636.5,
+      934.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 13,
+     "to": [
+      694,
+      990
+     ],
+     "roam": 2
+    },
+    {
+     "at": 13.5,
+     "to": [
+      636.5,
+      934.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 14,
+     "to": [
+      572,
+      887.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 14.5,
+     "to": [
+      498,
+      856
+     ],
+     "roam": 2
+    },
+    {
+     "at": 15,
+     "to": [
+      422,
+      832
+     ],
+     "roam": 2
+    },
+    {
+     "at": 15.5,
+     "to": [
+      498,
+      856
+     ],
+     "roam": 2
+    },
+    {
+     "at": 16,
+     "to": [
+      572,
+      887.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 16.5,
+     "to": [
+      636.5,
+      934.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 17,
+     "to": [
+      694,
+      990
+     ],
+     "roam": 2
+    },
+    {
+     "at": 17.5,
+     "to": [
+      636.5,
+      934.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 18,
+     "to": [
+      572,
+      887.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 18.5,
+     "to": [
+      498,
+      856
+     ],
+     "roam": 2
+    },
+    {
+     "at": 19,
+     "to": [
+      422,
+      832
+     ],
+     "roam": 2
+    },
+    {
+     "at": 19.5,
+     "to": [
+      498,
+      856
+     ],
+     "roam": 2
+    },
+    {
+     "at": 20,
+     "to": [
+      572,
+      887.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 20.5,
+     "to": [
+      636.5,
+      934.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 21,
+     "to": [
+      694,
+      990
+     ],
+     "roam": 2
+    },
+    {
+     "at": 21.5,
+     "to": [
+      636.5,
+      934.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 22,
+     "to": [
+      572,
+      887.5
+     ],
+     "roam": 2
+    },
+    {
+     "at": 22.5,
+     "to": [
+      498,
+      856
+     ],
+     "roam": 2
+    },
+    {
+     "at": 23,
+     "to": [
+      422,
+      832
+     ],
+     "roam": 2
+    },
+    {
+     "at": 23.5,
+     "to": [
+      498,
+      856
+     ],
+     "roam": 2
+    }
+   ],
+   "id": "orre-mt-battle.patrol.1"
+  },
+  {
+   "class": "Ace Trainer",
+   "name": "Kito",
+   "look": "woman-blue-ponytail",
+   "tint": 0,
+   "at": [
+    494.5,
+    656.5
+   ],
+   "face": "n",
+   "range": 2,
+   "music": "girl",
+   "field": 2,
+   "if": "quest.mt-battle-warm-up.active",
+   "party": [
+    {
+     "national": 227,
+     "level": 46
+    },
+    {
+     "national": 323,
+     "level": 47
+    }
+   ],
+   "intro": "[!] You’re here for the climb too? Warm up with me. Two each, the way they battle all the way up.",
+   "lose": "[happy] Good! Now I’m warm. And you’re ready, so that’s two of us.",
+   "after": [
+    "Up there it’s one battle after another. Rest your team at every stop."
+   ],
+   "id": "orre-mt-battle.town.kito"
+  }
+ ]
+}
